@@ -1,4 +1,4 @@
-# The network feature's Rust programs, built with Fedora's crates (../cargo.mk).
+# The network feature's Rust programs, built offline with Fedora's crates (.cargo/config.toml).
 [package]
 name = "network"
 version = "0.0.0"

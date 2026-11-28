@@ -9,7 +9,7 @@ Every feature has the same layout, with only the folders it needs:
 | Path | What it holds |
 | --- | --- |
 | `<folder>.spec`, `Makefile`, `README.md` | The package: its spec, its install rules (CMake for the installer), and what the code can't say. |
-| `Cargo.toml` | Its Rust programs, whose sources are in `src/` ([packaging](packaging/README.md)'s cargo.mk). |
+| `Cargo.toml`, `.cargo/` | Its Rust programs, whose sources are in `src/`, built offline with Fedora's crates (Fedora's cargo macros in the spec). |
 | `src/` | What runs: programs, modules, QML, JavaScript, Lua. |
 | `system/` | How the OS runs it: systemd units, presets, tmpfiles, sysusers, and other configuration. |
 | `data/` | What it reads: catalogs, images, fonts, license texts. |
@@ -26,7 +26,7 @@ the tree there ([image/requires.sh](../image/requires.sh) `--tools`):
 
 | Package | What it is |
 | --- | --- |
-| [packaging](packaging/README.md) | How a package is checked: the rules every package keeps to, and the license texts; and the kit that network, for now, still builds with. |
+| [packaging](packaging/README.md) | How a package is checked: the rules every package keeps to, and the license texts; and the kit the tools themselves still build with. |
 | [linting](linting/README.md) | How code is checked without running it (`make lint`). |
 | [testing](testing/README.md) | How everything is tested: the levels, the fixtures, the machines, openQA. |
 
@@ -37,8 +37,8 @@ packaging's tests run it on every package here. That shapebit-system requires
 every feature is system's own test, and that external packages are pinned is
 repositories'.
 
-**Every package is a standard Fedora package** (network, with its Rust
-program, comes next), which needs no tool of ShapeBit's to build, and could
+**Every package is a standard Fedora package**, which needs no tool of
+ShapeBit's to build, and could
 live in a repository of its own:
 
 - Its `Makefile` is plain GNU make: `install` into `DESTDIR` under `PREFIX`,

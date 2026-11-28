@@ -1,19 +1,24 @@
-# Network: joining Wi-Fi networks and VPNs from the shell. See packaging's package.macros.
-%{load:%{shapebit_macros}}
+# Network: joining Wi-Fi networks and VPNs from the shell.
+# A standard spec: Source0 is this folder as a tarball (images' rpmbuild.sh);
+# the connection agent is built with Fedora's cargo macros, offline, with
+# Fedora's crates.
 
-# The sources are outside rpmbuild's tree, so there is nothing for a debuginfo
-# package to point to; the binary is stripped as usual.
+# No debuginfo package: the image carries none; the binary is stripped as usual.
 %global debug_package %{nil}
+# The licenses of the crates the connection agent is built from, which
+# Fedora's cargo license summary prints in the build; network's test_crates.py checks
+# that this is them.
+%global crates_license (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND MIT AND Unicode-3.0
 
 Name:           shapebit-network
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        Network: joining Wi-Fi networks and VPNs from the shell
-# The connection agent, and the crates it is built from (packaging's cargo.mk).
-License:        %{shapebit_program} AND %(make -s -C %{packages}/network licenses 2>/dev/null)
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
-BuildRequires:  make
+License:        GPL-3.0-or-later AND %{crates_license}
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        network.tar.gz
+BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
@@ -33,7 +38,38 @@ The connection agent, which the shell's network panel talks to: it joins
 Wi-Fi networks with the password the person types, through NetworkManager,
 and pairs Bluetooth devices, through BlueZ.
 
-%install
-%shapebit_install network
+%prep
+%autosetup -n network
+%cargo_prep
 
-%files -f files
+%build
+%cargo_build
+%{cargo_license_summary}
+# The crates it is built from: their list, from which rpm's cargo generator
+# gives the package's Provides: bundled(crate(...)) for the SBOM.
+%cargo_vendor_manifest
+
+%install
+install -Dm755 target/rpm/connection-agent %{buildroot}%{_libexecdir}/desktop/connection-agent
+# The crates' list, and each crate's license texts, which their licenses
+# require to ship with the program, from Fedora's registry.
+licenses=%{buildroot}%{_datadir}/licenses/shapebit-network
+install -Dm644 -t $licenses cargo-vendor.txt
+while read -r name version; do
+  crate=$name-${version#v}
+  texts=$(find %{cargo_registry}/$crate -maxdepth 1 -type f \( -iname 'licen[cs]e*' -o -iname 'unlicen[cs]e*' \
+    -o -iname 'copying*' -o -iname 'notice*' \))
+  if [ -z "$texts" ]; then echo "error: the crate $crate has no license text" >&2; exit 1; fi
+  install -Dm644 -t $licenses/$crate $texts
+done <cargo-vendor.txt
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/GPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%{_libexecdir}/desktop/
+%{_datadir}/licenses/shapebit-network/

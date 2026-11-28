@@ -19,7 +19,7 @@ Requires:       python3
 %description
 How a ShapeBit package is built, for a package outside this repository: the
 macros that every spec loads (package.macros), what every feature's Makefile
-includes (package.mk, and cargo.mk for Rust programs, with crates.py), the
+includes (package.mk), the
 rpmlint findings that are accepted, and the texts of ShapeBit's licenses that
 packages install. No OS image has it.
 

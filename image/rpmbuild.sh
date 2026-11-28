@@ -25,23 +25,24 @@ for arg in "$@"; do
 done
 licenses=$PACKAGES/packaging/data/licenses
 
-# Source0 of the spec in folder $1: the folder, and LICENSES/ with the texts of
-# the licenses its License names, as /tmp/rpm/SOURCES/NAME.tar.gz; every time
-# in it the commit's, so that the same commit gives the same tarball.
+# Source0 of the spec in folder $1: the folder, but what its .gitignore
+# leaves out, such as a build's output, and LICENSES/ with the texts of the
+# licenses its License names, as /tmp/rpm/SOURCES/NAME.tar.gz; every time in
+# it the commit's, so that the same commit gives the same tarball.
 tarball() {
   local folder=$1 name stage id
   name=$(basename "$folder")
-  stage=/tmp/rpm/stage/$name
-  rm -rf "$stage" && mkdir -p "$stage/LICENSES" /tmp/rpm/SOURCES
-  cp -a "$folder/." "$stage/"
+  stage=/tmp/rpm/stage
+  mkdir -p "$stage/$name/LICENSES" /tmp/rpm/SOURCES
   # License as rpm reads it, with the defines given, such as one that names
   # licenses computed in the build.
   for id in $(rpmspec -q --srpm --qf '%{LICENSE}' --define "image_version $IMAGE_VERSION" "${options[@]}" \
       "$folder/$name.spec" | grep -oE '[A-Za-z0-9.+-]+'); do
-    if [ -f "$licenses/$id.txt" ]; then cp "$licenses/$id.txt" "$stage/LICENSES/"; fi
+    if [ -f "$licenses/$id.txt" ]; then cp "$licenses/$id.txt" "$stage/$name/LICENSES/"; fi
   done
-  tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner --exclude=__pycache__ \
-    -C /tmp/rpm/stage -cf - "$name" | gzip -n >"/tmp/rpm/SOURCES/$name.tar.gz"
+  tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
+    --exclude=__pycache__ --exclude-vcs-ignores \
+    -C "$(dirname "$folder")" -cf - "$name" -C "$stage" "$name/LICENSES" | gzip -n >"/tmp/rpm/SOURCES/$name.tar.gz"
 }
 
 for spec in "${specs[@]}"; do
