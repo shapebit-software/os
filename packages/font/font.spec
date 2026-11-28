@@ -1,23 +1,26 @@
-# Font: Instrument Sans, the system's font. See packaging's package.macros.
-%{load:%{shapebit_macros}}
-
+# Font: Instrument Sans, the system's font.
 Name:           shapebit-font
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        Font: Instrument Sans, the system's font
 # Instrument Sans, under the SIL Open Font License; nothing of ShapeBit's own.
 License:        OFL-1.1
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        font.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 
 %description
 Instrument Sans, the system's font, with its license.
 
-%install
-%shapebit_install font
-# The font's license is its %license.
-sed -i 's|^/usr/share/licenses/|%%license /usr/share/licenses/|' files
+%prep
+%autosetup -n font
 
-%files -f files
+%install
+%make_install
+
+%files
+%{_datadir}/fonts/instrument-sans/
+%dir %{_datadir}/licenses/instrument-sans
+%license %{_datadir}/licenses/instrument-sans/OFL.txt

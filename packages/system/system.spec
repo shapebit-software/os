@@ -2,16 +2,16 @@
 # Fedora's environments group a desktop's packages. The image installs this
 # package last, so that `rpm -q --requires shapebit-system` lists what the OS is
 # made of, and dnf would refuse an image that lacks a feature. The installer
-# is not here: it is only on the installer medium. See packaging's package.macros.
-%{load:%{shapebit_macros}}
+# is not here: it is only on the installer medium.
 
 Name:           shapebit-system
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        ShapeBit's system: every feature of the installed system
-License:        %{shapebit_program}
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+License:        GPL-3.0-or-later
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        system.tar.gz
 BuildArch:      noarch
 
 # Every feature, at this version (packages/; packages/test_units.py checks
@@ -50,8 +50,14 @@ Requires:       make
 %description
 ShapeBit OS: every feature of the installed system, at the image's version.
 
-%install
-: >files
-%shapebit_license_install
+%prep
+%autosetup -n system
 
-%files -f files
+%install
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/GPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt

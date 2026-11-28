@@ -1,13 +1,12 @@
-# Apps: Flathub, the built-in apps, and installing and updating apps. See packaging's package.macros.
-%{load:%{shapebit_macros}}
-
+# Apps: Flathub, the built-in apps, and installing and updating apps.
 Name:           shapebit-apps
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        Apps: Flathub, the built-in apps, and installing and updating apps
-License:        %{shapebit_program} AND %{shapebit_config}
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+License:        GPL-3.0-or-later AND MIT
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        apps.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 # Its user interface, in the shell (src/shell, feature.qml).
@@ -41,7 +40,25 @@ installs, updates, and removes them in the person's own installation. Files
 and Terminal are the built-in apps that are not Flatpaks; the desktop's
 default apps, and Distrobox's image.
 
-%install
-%shapebit_install apps
+%prep
+%autosetup -n apps
 
-%files -f files
+%install
+%make_install FEDORA=%{fedora}
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/GPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%{_userunitdir}/app-update.service
+%{_userunitdir}/app-update.timer
+%{_userunitdir}/timers.target.wants/
+%{_libexecdir}/desktop/
+%{_datadir}/applications/shapebit-mimeapps.list
+%{_datadir}/desktop/
+%{_datadir}/distrobox/
+%{_datadir}/flatpak/remotes.d/flathub.flatpakrepo

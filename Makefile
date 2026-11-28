@@ -244,10 +244,16 @@ $(IMAGE_ARCHIVE): $(KEYS) $(BUILD)/foundation.built $(BUILD)/image.inputs $(BUIL
 colors: ## Write the QML module Colors's values from the system's colors (packages/colors/data/colors.toml)
 	$(MAKE) -C packages/colors values
 
-# The shell, and the features that add to it (src/feature.qml), lint their QML.
-QML := shell $(patsubst packages/%/src/feature.qml,%,$(wildcard packages/*/src/feature.qml))
+# The packages with a lint target lint their QML against this tree's: the
+# shell (the package with src/shell.qml), and the folders of Qt's QML modules,
+# whose qmldir names a module of one word, such as Colors (the shell's are
+# qs.<folder>).
+QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Makefile))
+SHELL_QML := $(abspath $(dir $(wildcard packages/*/src/shell.qml)))
+QML_IMPORTS := $(sort $(abspath $(dir $(patsubst %/,%,$(dir $(shell grep -lE '^module [^.]+$$' packages/*/src/*/qmldir))))))
 lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
-	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint &&)) true
+	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
+	  QML_IMPORTS="$(QML_IMPORTS)" &&)) true
 	packages/linting/src/lint.sh $(SCOPE)
 
 # Every file has a license (REUSE.toml, with reuse lint).

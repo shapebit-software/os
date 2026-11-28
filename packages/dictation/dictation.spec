@@ -1,13 +1,12 @@
-# Dictation: speech written into the application in use. See packaging's package.macros.
-%{load:%{shapebit_macros}}
-
+# Dictation: speech written into the application in use.
 Name:           shapebit-dictation
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        Dictation: speech written into the application in use
-License:        %{shapebit_program} AND %{shapebit_config}
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+License:        GPL-3.0-or-later AND MIT
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        dictation.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 # pw-record hears the microphone. The text goes in as the input method, which
@@ -30,7 +29,21 @@ Dictation writes speech into the application in use, with Parakeet on the
 computer through sherpa-onnx (sherpa-onnx/ here, published in ShapeBit's
 repository).
 
-%install
-%shapebit_install dictation
+%prep
+%autosetup -n dictation
 
-%files -f files
+%install
+%make_install
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/GPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%{_userunitdir}/sockets.target.wants/speech-model.socket
+%{_userunitdir}/speech-model.service
+%{_userunitdir}/speech-model.socket
+%{_libexecdir}/desktop/

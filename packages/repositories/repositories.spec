@@ -1,13 +1,12 @@
-# Repositories: where packages come from, and dnf's settings. See packaging's package.macros.
-%{load:%{shapebit_macros}}
-
+# Repositories: where packages come from, and dnf's settings.
 Name:           shapebit-repositories
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        Repositories: where packages come from, and dnf's settings
-License:        %{shapebit_config}
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+License:        MIT
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        repositories.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 
@@ -15,7 +14,20 @@ BuildRequires:  make
 The repositories that packages come from beside Fedora's, turned off on
 installed systems, with ShapeBit's key; and dnf's settings.
 
-%install
-%shapebit_install repositories
+%prep
+%autosetup -n repositories
 
-%files -f files
+%install
+%make_install
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%{_datadir}/dnf5/libdnf.conf.d/50-no-weak-deps.conf
+%{_datadir}/dnf5/repos.d/hyprland.repo
+%{_datadir}/dnf5/repos.d/third-party.repo
+%{_datadir}/dnf5/repos.override.d/50-no-countme.repo
+%{_datadir}/pki/rpm-gpg/third-party.asc

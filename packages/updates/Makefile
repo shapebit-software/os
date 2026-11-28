@@ -1,8 +1,25 @@
 # Updates: os-update, its timer, who may run it, and which updates it accepts.
-# What this feature installs, and where; see packaging's package.mk: this
-# tree's, or the one shapebit-packaging installs.
-PACKAGING ?= $(firstword $(wildcard $(abspath ../packaging/src)) /usr/share/shapebit/packaging)
-include $(PACKAGING)/package.mk
+# A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
+# package's own tests.
+
+PREFIX   ?= /usr
+DESTDIR  ?=
+usr      := $(DESTDIR)$(PREFIX)
+share    := $(usr)/share
+systemd  := $(usr)/lib/systemd
+
+.PHONY: help install test-unit test-integration
+.DEFAULT_GOAL := help
+
+help: ## List the targets
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
+
+# A level with no tests passes (pytest's exit status 5).
+test-unit: ## Run the unit tests
+	python3 -m pytest -m unit tests || test $$? = 5
+
+test-integration: ## Run the integration tests
+	python3 -m pytest -m integration tests || test $$? = 5
 
 # The signature policy is the one file in /etc: containers read
 # /etc/containers/policy.json instead of containers-common's in /usr, and it has

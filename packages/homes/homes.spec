@@ -1,13 +1,12 @@
-# Homes: each person's encrypted home (systemd-homed). See packaging's package.macros.
-%{load:%{shapebit_macros}}
-
+# Homes: each person's encrypted home (systemd-homed).
 Name:           shapebit-homes
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        Homes: each person's encrypted home (systemd-homed)
-License:        %{shapebit_config}
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+License:        MIT
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        homes.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 
@@ -15,7 +14,17 @@ BuildRequires:  make
 Each person's home is encrypted with their password (systemd-homed), on the
 storage the installer chose.
 
-%install
-%shapebit_install homes
+%prep
+%autosetup -n homes
 
-%files -f files
+%install
+%make_install
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%{_prefix}/lib/systemd/homed.conf.d/
+%{_unitdir}/systemd-homed.service.d/

@@ -104,7 +104,7 @@ def declared(spec):
     as the crates' of a Rust program, is left out."""
     line = re.search(r"^License:\s+(.+)$", spec.read_text(), re.M)[1]
     line = re.sub(r"%\(.*\)", "", line)
-    line = re.sub(r"%\{(\w+)\}", lambda m: macros()[m[1]], line)
+    line = re.sub(r"%\{(\w+)\}", lambda m: macros().get(m[1], ""), line)
     return {term for term in line.split(" AND ") if term.strip()}
 
 

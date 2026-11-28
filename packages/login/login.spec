@@ -1,13 +1,12 @@
-# Login: the login screen, and the secrets it unlocks. See packaging's package.macros.
-%{load:%{shapebit_macros}}
-
+# Login: the login screen, and the secrets it unlocks.
 Name:           shapebit-login
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        Login: the login screen, and the secrets it unlocks
-License:        %{shapebit_program} AND %{shapebit_config}
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+License:        GPL-3.0-or-later AND MIT
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        login.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 # SDDM is the login screen; it draws with Mesa, and Fedora's presets enable
@@ -29,7 +28,21 @@ Requires:       shapebit-colors = %{version}-%{release}
 The login screen: SDDM's settings, the compositor its greeter runs in, and
 its theme; and the secrets that the login password unlocks.
 
-%install
-%shapebit_install login
+%prep
+%autosetup -n login
 
-%files -f files
+%install
+%make_install
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/GPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
+%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%{_prefix}/lib/sddm/compositor.lua
+%{_prefix}/lib/sddm/sddm.conf.d/10-login.conf
+%{_prefix}/lib/tmpfiles.d/geoclue.conf
+%{_datadir}/sddm/themes/login/

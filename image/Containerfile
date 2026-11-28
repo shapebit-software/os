@@ -172,27 +172,27 @@ openssl x509 -in /run/secrets/signing.crt -outform DER -out /tmp/signed/enroll-t
 rpmlint --config /src/packaging/data/rpmlint.toml /out/*.rpm
 EOF
 
-# A feature built and tested away from this tree, with only the tools'
-# packages installed (packages/packaging/README.md): what shows that a package
-# could live in a repository of its own. Homes, copied alone, builds its RPM
-# with the installed macros and runs its unit tests with the installed plugin.
-# The os stage depends on it, so every OS build proves it. Colors, a standard
-# package that needs no kit, is proved alone by packaging's test_standalone.py.
+# A package built away from this tree, with nothing of ShapeBit's installed:
+# what shows that a standard package could live in a repository of its own.
+# Homes, copied alone with the text of its license, as a repository of its own
+# keeps it, installs with its Makefile and builds its RPM from its folder as a
+# tarball, with rpm-build alone. The os stage depends on it, so every OS build
+# proves it; packaging's test_standalone.py does the same with Colors, with its
+# unit tests too, in make test-integration.
 FROM ${FOUNDATION} AS standalone
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
-    --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
-    dnf -y install --setopt=install_weak_deps=False \
-      /run/packages/shapebit-packaging-*.rpm $(ls /run/packages/shapebit-testing-*.rpm | grep -v -e -machines- -e -e2e-)
+    dnf -y install --setopt=install_weak_deps=False rpm-build make
 ARG IMAGE_VERSION
 RUN --mount=type=bind,target=/src <<'EOF'
 set -euo pipefail
-mkdir /tmp/alone
+mkdir -p /tmp/alone /tmp/rpm/SOURCES
 cp -r /src/homes /tmp/alone/homes
+mkdir /tmp/alone/homes/LICENSES
+cp /src/packaging/data/licenses/MIT.txt /tmp/alone/homes/LICENSES/
 cd /tmp/alone/homes
 make install DESTDIR=/tmp/root
-make test-unit
-rpmbuild -bb --quiet --define "_topdir /tmp/rpm" --define "packages /tmp/alone" \
-  --define "image_version $IMAGE_VERSION" homes.spec
+tar -C /tmp/alone -czf /tmp/rpm/SOURCES/homes.tar.gz homes
+rpmbuild -bb --quiet --define "_topdir /tmp/rpm" --define "image_version $IMAGE_VERSION" homes.spec
 touch /standalone
 EOF
 
@@ -265,7 +265,8 @@ ARG IMAGE_REVISION
 ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \
     --mount=type=cache,target=/var/cache/licenses,sharing=locked \
-    PACKAGES=/src /run/image/rpmbuild.sh /out --define "cache /var/cache/licenses" /src/licenses/licenses.spec
+    PACKAGES=/src /run/image/rpmbuild.sh /out --define "cache /var/cache/licenses" \
+      --define "notices_licenses $(python3 /src/licenses/tools/notices.py --licenses)" /src/licenses/licenses.spec
 
 FROM system AS os
 # shapebit-licenses, with the collected notices, and shapebit-system, which requires every feature: rpm

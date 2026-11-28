@@ -18,7 +18,7 @@ Every feature has the same layout, with only the folders it needs:
 | `external/` | External packages, below. |
 
 The `Makefile` installs every file of `src/`, `system/` and `data/`, but
-Rust sources, which it builds, and nothing else (`make check-package`).
+Rust sources, which it builds, and nothing else ([conformance.py](packaging/src/conformance.py)).
 
 Three packages are the tools that every package is built, checked, and
 tested with, which only the development image has, and whose code runs from
@@ -26,34 +26,37 @@ the tree there ([image/requires.sh](../image/requires.sh) `--tools`):
 
 | Package | What it is |
 | --- | --- |
-| [packaging](packaging/README.md) | How a package is built: the macros that every spec loads, what every `Makefile` includes, and the license texts. |
+| [packaging](packaging/README.md) | How a package is checked: the rules every package keeps to, and the license texts; and the kit that network, for now, still builds with. |
 | [linting](linting/README.md) | How code is checked without running it (`make lint`). |
 | [testing](testing/README.md) | How everything is tested: the levels, the fixtures, the machines, openQA. |
 
-`make check-package`, in a package's folder, checks what every package
+[conformance.py](packaging/src/conformance.py) checks what every package
 keeps to: its spec is named for its folder, its Makefile installs every file
-and no test, its License names its files' licenses, and its units parse
-([conformance.py](packaging/src/conformance.py)); packaging's tests run it on
-every package here. That shapebit-system requires every feature is system's
-own test, and that external packages are pinned is repositories'.
+and no test, its License names its files' licenses, and its units parse;
+packaging's tests run it on every package here. That shapebit-system requires
+every feature is system's own test, and that external packages are pinned is
+repositories'.
 
-**Packages are becoming standard Fedora packages**, which need no tool of
-ShapeBit's to build: a plain GNU Makefile, and a spec with Fedora's own macros
-whose Source0 is the package's folder as a tarball, with the texts of the
-licenses its License names in `LICENSES/` ([rpmbuild.sh](../image/rpmbuild.sh)
-makes it). [colors](colors/) is the first; packaging's
-[test_standalone.py](packaging/tests/test_standalone.py) builds, tests, and
-packages it in an empty folder. The others still use the kit below.
+**Every package is a standard Fedora package** (network, with its Rust
+program, comes next), which needs no tool of ShapeBit's to build, and could
+live in a repository of its own:
 
-**Every package could live in a repository of its own** and still build and
-test, with the tools installed: its `Makefile` includes `$(PACKAGING)/package.mk`,
-never `../`; its spec loads `%{load:%{shapebit_macros}}`; its tests find its
-files with `package_dir(__file__)` and another package's with
-`sibling(NAME, __file__)`, which skips where the package is alone; and
-`make test-unit` and `make test-integration` run in its own folder.
-[test_layout.py](testing/tests/test_layout.py) holds every package to
-it, and the image build proves it: its standalone stage builds and tests a
-package away from this tree, with only the tools installed.
+- Its `Makefile` is plain GNU make: `install` into `DESTDIR` under `PREFIX`,
+  `test-unit`, `test-integration`, and, for QML, `lint`, which takes the shell
+  from `SHELL_QML` (the installed one unless set) and other module folders from
+  `QML_IMPORTS`; the root's `make lint` and the development image set both to
+  this tree's.
+- Its spec uses Fedora's own macros, with its tags written out. Source0 is the
+  package's folder as a tarball, with the texts of the licenses its License
+  names in `LICENSES/` ([rpmbuild.sh](../image/rpmbuild.sh) makes it), and
+  `%files` lists what it installs.
+- Its tests find its files with `package_dir(__file__)` and another package's
+  with `sibling(NAME, __file__)`, which skips where the package is alone.
+
+[test_layout.py](testing/tests/test_layout.py) holds every package to it;
+packaging's [test_standalone.py](packaging/tests/test_standalone.py) builds,
+tests, and packages Colors in an empty folder, and the image build's
+standalone stage builds homes so, with rpm-build alone.
 
 A runtime piece that several features share, such as a QML module, is a
 package of its own that they require, as Colors is.

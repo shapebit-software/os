@@ -1,13 +1,12 @@
-# Release: ShapeBit's identity, in place of Fedora's. See packaging's package.macros.
-%{load:%{shapebit_macros}}
-
+# Release: ShapeBit's identity, in place of Fedora's.
 Name:           shapebit-release
-Version:        %{shapebit_version}
-Release:        %{shapebit_release}
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
 Summary:        ShapeBit's identity: os-release, with the image's version and commit
-License:        %{shapebit_config}
-URL:            %{shapebit_url}
-Vendor:         %{shapebit_vendor}
+License:        MIT
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        release.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 # In place of Fedora's identity packages, whose release file, CPE, and software
@@ -37,11 +36,30 @@ ShapeBit's /usr/lib/os-release, with the image's version and the commit it is
 built from, and the rest of a distribution's identity: its release file, CPE,
 login banner, RPM dist macros, and dnf's defaults.
 
-%install
-%shapebit_install release
+%prep
+%autosetup -n release
 
-%files -f files
-# Where programs add to the login banner, such as
-# console-login-helper-messages-issuegen, which requires it; the build's own
-# system has it, so the file list leaves it out.
-%dir /etc/issue.d
+%install
+%make_install FEDORA=%{fedora} IMAGE_VERSION=%{version} IMAGE_REVISION=%{?image_revision}
+# One copy of each of ShapeBit's license texts, which every package that names
+# it owns, so that Settings > Licenses lists it once.
+install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+
+%files
+%dir %{_datadir}/licenses/shapebit
+%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%{_sysconfdir}/fedora-release
+%{_sysconfdir}/issue
+%{_sysconfdir}/issue.d/
+%{_sysconfdir}/issue.net
+%{_sysconfdir}/os-release
+%{_sysconfdir}/redhat-release
+%{_sysconfdir}/system-release
+%{_sysconfdir}/system-release-cpe
+%{_prefix}/lib/fedora-release
+%{_prefix}/lib/issue
+%{_prefix}/lib/issue.net
+%{_prefix}/lib/os-release
+%{_prefix}/lib/rpm/macros.d/macros.dist
+%{_prefix}/lib/system-release-cpe
+%{_datadir}/dnf5/libdnf.conf.d/20-defaults.conf

@@ -34,7 +34,10 @@ tarball() {
   stage=/tmp/rpm/stage/$name
   rm -rf "$stage" && mkdir -p "$stage/LICENSES" /tmp/rpm/SOURCES
   cp -a "$folder/." "$stage/"
-  for id in $(sed -n 's/^License:[[:space:]]*//p' "$folder/$name.spec" | grep -oE '[A-Za-z0-9.+-]+'); do
+  # License as rpm reads it, with the defines given, such as one that names
+  # licenses computed in the build.
+  for id in $(rpmspec -q --srpm --qf '%{LICENSE}' --define "image_version $IMAGE_VERSION" "${options[@]}" \
+      "$folder/$name.spec" | grep -oE '[A-Za-z0-9.+-]+'); do
     if [ -f "$licenses/$id.txt" ]; then cp "$licenses/$id.txt" "$stage/LICENSES/"; fi
   done
   tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner --exclude=__pycache__ \
