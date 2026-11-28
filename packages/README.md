@@ -37,6 +37,14 @@ and no test, its License names its files' licenses, and its units parse
 every package here. That shapebit-system requires every feature is system's
 own test, and that external packages are pinned is repositories'.
 
+**Packages are becoming standard Fedora packages**, which need no tool of
+ShapeBit's to build: a plain GNU Makefile, and a spec with Fedora's own macros
+whose Source0 is the package's folder as a tarball, with the texts of the
+licenses its License names in `LICENSES/` ([rpmbuild.sh](../image/rpmbuild.sh)
+makes it). [colors](colors/) is the first; packaging's
+[test_standalone.py](packaging/tests/test_standalone.py) builds, tests, and
+packages it in an empty folder. The others still use the kit below.
+
 **Every package could live in a repository of its own** and still build and
 test, with the tools installed: its `Makefile` includes `$(PACKAGING)/package.mk`,
 never `../`; its spec loads `%{load:%{shapebit_macros}}`; its tests find its

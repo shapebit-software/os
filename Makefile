@@ -242,7 +242,7 @@ $(IMAGE_ARCHIVE): $(KEYS) $(BUILD)/foundation.built $(BUILD)/image.inputs $(BUIL
 	touch $@
 
 colors: ## Write the QML module Colors's values from the system's colors (packages/colors/data/colors.toml)
-	python3 packages/colors/tools/colors.py
+	$(MAKE) -C packages/colors values
 
 # The shell, and the features that add to it (src/feature.qml), lint their QML.
 QML := shell $(patsubst packages/%/src/feature.qml,%,$(wildcard packages/*/src/feature.qml))

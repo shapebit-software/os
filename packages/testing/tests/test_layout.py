@@ -53,8 +53,15 @@ FEATURES = sorted(p.parent for p in (ROOT / "packages").glob("*/*.spec") if p.pa
 def test_a_package_builds_with_the_kit_not_with_its_neighbours():
     wrong = [f"{path.relative_to(ROOT)}: includes ../; use $(PACKAGING)/"
              for path in (ROOT / "packages").glob("*/Makefile") if re.search(r"^\s*-?include\s+\.\./", path.read_text(), re.M)]
-    wrong += [f"{spec.relative_to(ROOT)}: loads %{{shapebit_macros}} first"
-              for spec in (ROOT / "packages").glob("*/*.spec") if "%{load:%{shapebit_macros}}" not in spec.read_text()]
+    # A standard spec, with a Source0, builds from its folder alone and uses
+    # none of the kit's macros; the others load them first.
+    for spec in (ROOT / "packages").glob("*/*.spec"):
+        text = spec.read_text()
+        if re.search(r"^Source0:", text, re.M):
+            if re.search(r"%\{?(shapebit_|packages\b)", text):
+                wrong.append(f"{spec.relative_to(ROOT)}: a standard spec uses the kit's macros")
+        elif "%{load:%{shapebit_macros}}" not in text:
+            wrong.append(f"{spec.relative_to(ROOT)}: loads %{{shapebit_macros}} first")
     assert wrong == []
 
 

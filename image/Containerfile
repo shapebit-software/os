@@ -174,9 +174,10 @@ EOF
 
 # A feature built and tested away from this tree, with only the tools'
 # packages installed (packages/packaging/README.md): what shows that a package
-# could live in a repository of its own. Colors, copied alone, builds its RPM
+# could live in a repository of its own. Homes, copied alone, builds its RPM
 # with the installed macros and runs its unit tests with the installed plugin.
-# The os stage depends on it, so every OS build proves it.
+# The os stage depends on it, so every OS build proves it. Colors, a standard
+# package that needs no kit, is proved alone by packaging's test_standalone.py.
 FROM ${FOUNDATION} AS standalone
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
@@ -186,12 +187,12 @@ ARG IMAGE_VERSION
 RUN --mount=type=bind,target=/src <<'EOF'
 set -euo pipefail
 mkdir /tmp/alone
-cp -r /src/colors /tmp/alone/colors
-cd /tmp/alone/colors
+cp -r /src/homes /tmp/alone/homes
+cd /tmp/alone/homes
 make install DESTDIR=/tmp/root
 make test-unit
 rpmbuild -bb --quiet --define "_topdir /tmp/rpm" --define "packages /tmp/alone" \
-  --define "image_version $IMAGE_VERSION" colors.spec
+  --define "image_version $IMAGE_VERSION" homes.spec
 touch /standalone
 EOF
 
