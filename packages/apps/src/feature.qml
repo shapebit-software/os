@@ -17,6 +17,8 @@ Feature {
         ] },
     ]
     pages: ({ "app": { title: "App details", section: "apps", component: details } })
+    // The apps' daily updates (system/app-update.timer), in Settings > Updates.
+    rows: ({ updates: [{ label: "Apps", detail: "Updated automatically every day", kind: "info" }] })
     welcome: [
         { id: "browser", order: 10, online: true, title: "Choose a browser",
           text: "It's installed for you and opens your links. You can change it later.",

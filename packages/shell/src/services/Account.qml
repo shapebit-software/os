@@ -21,6 +21,11 @@ Singleton {
         const line = osRelease.text().split("\n").find(l => l.startsWith("PRETTY_NAME="));
         return line ? line.slice("PRETTY_NAME=".length).replace(/^"|"$/g, "") : "";
     }
+    // The running build, such as "20261030_e0920a", or "dev".
+    readonly property string version: {
+        const line = osRelease.text().split("\n").find(l => l.startsWith("IMAGE_VERSION="));
+        return line ? line.slice("IMAGE_VERSION=".length).replace(/^"|"$/g, "") : "";
+    }
 
     // Makes a copy of an image the account's picture, also for the system's
     // account service where it accepts it.

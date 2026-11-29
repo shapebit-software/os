@@ -17,7 +17,6 @@ singleton Keyboard Keyboard.qml
 singleton Layouts Layouts.qml
 singleton Lock Lock.qml
 singleton Notifications Notifications.qml
-singleton OsUpdate OsUpdate.qml
 singleton Pointer Pointer.qml
 singleton Portal Portal.qml
 singleton Question Question.qml

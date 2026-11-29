@@ -37,8 +37,6 @@ Singleton {
     // browser and apps; the first time online after, a notification offers
     // them (SetupReminder.qml).
     property alias setupPending: adapter.setupPending
-    // The system update last announced (OsUpdate.qml), so each is announced once.
-    property alias updateAnnounced: adapter.updateAnnounced
 
     function welcome() {
         welcomeOn = primary || (Quickshell.screens[0]?.name ?? "");
@@ -252,7 +250,6 @@ Singleton {
             property bool shareRemember: false
             property bool welcomed: false
             property bool setupPending: false
-            property string updateAnnounced: ""
         }
     }
 }

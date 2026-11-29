@@ -14,7 +14,7 @@ Feature {
           group: "system", after: "updates", component: page, rows: [
             { label: "Licenses and notices", detail: "Read the installed materials for each component", value: "Read",
               open: () => Features.openSection("licenses") },
-            { label: "Sources", detail: `Each version's sources are published next to it: ghcr.io/shapebit-software/os:${OsUpdate.version}-sources`,
+            { label: "Sources", detail: `Each version's sources are published next to it: ghcr.io/shapebit-software/os:${Account.version}-sources`,
               value: "Read", open: () => Settings.openLink("https://shapebit.software/docs/license/#sources") },
         ] },
     ]

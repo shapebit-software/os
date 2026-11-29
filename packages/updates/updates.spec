@@ -10,6 +10,8 @@ Vendor:         ShapeBit
 Source0:        updates.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Settings > Updates is the shell feature qs.updates.
+Requires:       shapebit-shell = %{version}-%{release}
 
 %description
 os-update checks for and stages system updates with bootc, on a timer and
@@ -34,3 +36,5 @@ release image key.
 %{_datadir}/containers/registries.d/shapebit-os.yaml
 %{_datadir}/pki/containers/
 %{_datadir}/polkit-1/rules.d/50-os-update.rules
+%{_datadir}/desktop/shell/updates/
+%{_datadir}/desktop/shell/features/updates.qml

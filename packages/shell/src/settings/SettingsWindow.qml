@@ -208,13 +208,6 @@ PanelWindow {
             { label: "Downloads", detail: "What is downloading and installing: apps, browsers, and optional downloads",
               value: "Open", open: () => window.show("downloads") },
         ] },
-        { id: "updates", name: "Updates", icon: "M13 8a5 5 0 1 1-1.5-3.6M11.8 1.8v2.8H9", rows: [
-            { label: "System", detail: Account.system, value: OsUpdate.describe(OsUpdate.version) },
-            { label: "System updates", detail: OsUpdate.stateText,
-              value: OsUpdate.checking ? "Checking…" : "Check now",
-              open: () => OsUpdate.checking || OsUpdate.checkNow() },
-            { label: "Apps", detail: "Updated automatically every day", kind: "info" },
-        ] },
         { id: "sound", name: "Sound", icon: "M10.8 5.9a3 3 0 0 1 0 4.2M12.7 4.2a5.6 5.6 0 0 1 0 7.6M3 6.2h2.2L8.6 3.4v9.2L5.2 9.8H3z", rows: [
             { label: "Output", detail: Audio.output?.description ?? "No device",
               value: `${Math.round((Audio.output?.audio?.volume ?? 0) * 100)}%` },
@@ -228,7 +221,7 @@ PanelWindow {
         "personal": ["account", "language", "time"],
         "desktop": ["desktop", "shell", "notifications", "windows"],
         "devices": ["display", "pointing", "sound"],
-        "system": ["downloads", "updates"],
+        "system": ["downloads"],
     })
     // The shell's own pages that are rows, as a section's.
     readonly property var ownPageRows: ({

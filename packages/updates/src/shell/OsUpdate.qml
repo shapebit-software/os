@@ -3,21 +3,22 @@
 // writes to /run/os-update/status.json: "checking", "current", "skipped" (a
 // metered connection), "ready" with the version staged, or "failed". A new
 // version, once ready, is announced once; the next restart or shutdown
-// installs it. Check now (Settings > Updates) starts os-update@now.service,
+// installs it. Check now (Settings > Updates, feature.qml) starts os-update@now.service,
 // which the image's polkit rule lets the person at the computer start.
 pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 Singleton {
     id: update
 
-    // The running build, such as "202610301530", or "dev".
-    readonly property string version: {
-        const line = osRelease.text().split("\n").find(l => l.startsWith("IMAGE_VERSION="));
-        return line ? line.slice("IMAGE_VERSION=".length).replace(/^"|"$/g, "") : "";
-    }
+    // The running build (Account.qml).
+    readonly property string version: Account.version
+    // The version last announced, so each is announced once, kept in
+    // ~/.config/desktop/updates.json (SettingsFile.qml).
+    property alias announced: kept.announced
     readonly property var status: {
         try {
             return JSON.parse(statusFile.text() || "{}");
@@ -62,11 +63,11 @@ Singleton {
         starter.running = true;
     }
 
-    // Announces a version once: Settings keeps the last one announced.
+    // Announces a version once.
     onReadyChanged: {
-        if (!ready || Settings.updateAnnounced === status.version)
+        if (!ready || update.announced === status.version)
             return;
-        Settings.updateAnnounced = status.version;
+        update.announced = status.version;
         announcer.command = ["gdbus", "call", "--session", "--dest", "org.freedesktop.Notifications",
             "--object-path", "/org/freedesktop/Notifications", "--method", "org.freedesktop.Notifications.Notify",
             "System update", "0", "system-software-update", "Update ready",
@@ -88,8 +89,14 @@ Singleton {
         watchChanges: true
         onFileChanged: reload()
     }
-    FileView {
-        id: osRelease
-        path: "/etc/os-release"
+    SettingsFile {
+        name: "updates"
+
+        // Quickshell does not declare the adapter's type to tooling.
+        JsonAdapter { // qmllint disable unresolved-type
+            id: kept
+
+            property string announced: ""
+        }
     }
 }
