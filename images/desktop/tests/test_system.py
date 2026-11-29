@@ -37,7 +37,7 @@ def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(
     own = own_packages(sh)
     assert set(own) == COMPOSITION
     assert set(sh("rpm -q --qf '%{VERSION}\\n' " + " ".join(own)).split()) == {version}
-    paths = {"/usr/lib/os-release": "shapebit-release",
+    paths = {"/usr/lib/os-release": "shapebit-identity",
              "/usr/libexec/os-update": "shapebit-updates", "/usr/share/distrobox/distrobox.conf": "shapebit-apps",
              "/usr/share/plymouth/themes/boot/throbber-0001.png": "shapebit-splash"}
     owners = sh("rpm -qf --qf '%{NAME}\\n' " + " ".join(paths)).split()
@@ -47,14 +47,14 @@ def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(
     license_owners = sh("rpm -qf --qf '%{NAME}\\n' /usr/share/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt").split()
     assert {"shapebit-shell", "shapebit-updates"} <= set(license_owners)
     assert "shapebit-font" not in license_owners
-    # shapebit-release replaces Fedora's identity packages, whose files name
-    # Fedora, a trademark (packages/release/release.spec), and keeps their
+    # shapebit-identity replaces Fedora's identity packages, whose files name
+    # Fedora, a trademark (packages/identity/identity.spec), and keeps their
     # paths, the release dnf reads, and the dist macros.
     for name in ("fedora-release", "fedora-release-common", "fedora-release-identity-basic"):
         assert not host.package(name).is_installed, name
     assert host.file("/etc/fedora-release").content_string.startswith("ShapeBit release ")
     assert host.file("/etc/redhat-release").content_string == host.file("/etc/fedora-release").content_string
-    assert sh("rpm -qf --qf '%{NAME}' /usr/lib/rpm/macros.d/macros.dist") == "shapebit-release"
+    assert sh("rpm -qf --qf '%{NAME}' /usr/lib/rpm/macros.d/macros.dist") == "shapebit-identity"
     fedora = sh("rpm --eval '%{fedora}'").strip()
     assert fedora.isdigit() and sh("rpm --eval '%{dist}'").strip() == f".fc{fedora}"
     assert f"releasever = {fedora}" in sh("dnf --dump-variables")

@@ -68,7 +68,7 @@ Settings are variables at the top of the [Makefile](Makefile), such as
 
 | Path         | Purpose                                                               |
 | ------------ | --------------------------------------------------------------------- |
-| `packages/`  | ShapeBit's own packages, one folder per feature: `apps`, `assistant`, `boot`, `capture`, `colors`, `dictation`, `downloads`, `extras`, `font`, `homes`, `installer`, `licenses`, `login`, `network`, `portal`, `release`, `repositories`, `shell`, `sound`, `splash`, `updates`, `windows`. |
+| `packages/`  | ShapeBit's own packages, one folder per feature: `apps`, `assistant`, `boot`, `capture`, `colors`, `dictation`, `downloads`, `extras`, `font`, `homes`, `identity`, `installer`, `licenses`, `login`, `network`, `portal`, `repositories`, `shell`, `sound`, `splash`, `updates`, `windows`. |
 | `images/`    | How the packages become images, a folder each: `foundation`, `development`, `desktop`, `medium`, and `seal`, which signs them with the boot keys; what describes a build output ([images](images/README.md)). |
 | `release/` | How a tested build reaches people, and what is published with it: `release.py`, every step of the workflows with GHCR and GitHub's releases; `sources/`, the source RPMs; `sbom/`, the SBOM ([release](release/README.md)). |
 | `tools/`     | What works on ShapeBit, never installed: `dev`, `lint`, `testing`, `machines`, `sync`, `simulator`, `rpm`, each named for the `make` goals it serves ([tools](tools/README.md)). |

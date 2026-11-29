@@ -16,8 +16,8 @@ FROM ${BASE} AS base
 # in them the commit's (SOURCE_DATE_EPOCH): the same commit gives the same
 # packages. systemd-boot is signed here, with the certificate that the person
 # enrolls; the key is a build secret, and only the signed binary and the
-# certificate enter the boot package. shapebit-release replaces Fedora's
-# identity packages (packages/release). rpmlint checks every package for packaging mistakes;
+# certificate enter the boot package. shapebit-identity replaces Fedora's
+# identity packages (packages/identity). rpmlint checks every package for packaging mistakes;
 # images/rpmlint.toml says which of its findings are accepted, and why.
 # shapebit-licenses is built last (the licenses stage), once everything its
 # reads is installed. A spec at the top of a feature folder is ShapeBit's own;
@@ -86,7 +86,7 @@ LABEL org.opencontainers.image.title="ShapeBit OS" \
       org.opencontainers.image.url="https://shapebit.software" \
       org.opencontainers.image.source="https://github.com/shapebit-software/os"
 
-# ShapeBit's own packages, which need nothing the image lacks; shapebit-release
+# ShapeBit's own packages, which need nothing the image lacks; shapebit-identity
 # replaces Fedora's identity package. They are built in this build, so they
 # carry no signature. shapebit-desktop, which requires them all (desktop.spec),
 # comes last, with shapebit-licenses, which holds the collected license notices.

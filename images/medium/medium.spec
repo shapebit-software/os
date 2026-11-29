@@ -18,7 +18,7 @@ Requires:       shapebit-installer = %{version}-%{release}
 # splash, which hands the screen to the installer; and the system's identity.
 Requires:       shapebit-boot = %{version}-%{release}
 Requires:       shapebit-splash = %{version}-%{release}
-Requires:       shapebit-release = %{version}-%{release}
+Requires:       shapebit-identity = %{version}-%{release}
 # What the installer shows and does: the system's colors and font, Wi-Fi
 # through the connection agent, the encrypted home it creates, and the
 # repositories the installed system takes packages from.

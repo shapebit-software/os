@@ -18,16 +18,16 @@ spec.loader.exec_module(sync)
 def test_the_archive_holds_only_each_features_usr_owned_by_root(tmp_path):
     (tmp_path / "shell/usr/share/desktop").mkdir(parents=True)
     (tmp_path / "shell/usr/share/desktop/a.qml").write_text("Item {}")
-    (tmp_path / "release/etc").mkdir(parents=True)
-    (tmp_path / "release/etc/os-release").write_text("ID=shapebit")
-    (tmp_path / "release/usr/lib").mkdir(parents=True)
-    (tmp_path / "release/usr/lib/os-release").write_text("ID=shapebit")
+    (tmp_path / "identity/etc").mkdir(parents=True)
+    (tmp_path / "identity/etc/os-release").write_text("ID=shapebit")
+    (tmp_path / "identity/usr/lib").mkdir(parents=True)
+    (tmp_path / "identity/usr/lib/os-release").write_text("ID=shapebit")
 
     with tarfile.open(fileobj=io.BytesIO(sync.archive(tmp_path))) as tar:
         members = tar.getmembers()
 
     files = {member.name for member in members if member.isfile()}
-    assert files == {"release/usr/lib/os-release", "shell/usr/share/desktop/a.qml", "release/requires", "shell/requires"}
+    assert files == {"identity/usr/lib/os-release", "shell/usr/share/desktop/a.qml", "identity/requires", "shell/requires"}
     assert {(member.uid, member.gid, member.uname) for member in members} == {(0, 0, "root")}
 
 

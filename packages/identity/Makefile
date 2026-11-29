@@ -1,5 +1,5 @@
-# Release: ShapeBit's identity, with the image's version and commit, in place
-# of Fedora's identity package (release.spec).
+# Identity: ShapeBit's identity, with the image's version and commit, in place
+# of Fedora's identity package (identity.spec).
 # A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
 # package's own tests.
 

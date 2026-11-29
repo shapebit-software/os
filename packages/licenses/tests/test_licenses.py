@@ -1,5 +1,5 @@
 """Required notices must reach the image, not just exist in a build stage. The
-committed texts (packages/release, packages/font) are checked beside them."""
+committed texts (packages/identity, packages/font) are checked beside them."""
 
 import json
 

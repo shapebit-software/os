@@ -1,12 +1,12 @@
-# Release: ShapeBit's identity, in place of Fedora's.
-Name:           shapebit-release
+# Identity: ShapeBit's identity, in place of Fedora's.
+Name:           shapebit-identity
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
 Summary:        ShapeBit's identity: os-release, with the image's version and commit
 License:        MIT
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
-Source0:        release.tar.gz
+Source0:        identity.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 # In place of Fedora's identity packages, whose release file, CPE, and software
@@ -37,7 +37,7 @@ built from, and the rest of a distribution's identity: its release file, CPE,
 login banner, RPM dist macros, and dnf's defaults.
 
 %prep
-%autosetup -n release
+%autosetup -n identity
 
 %install
 %make_install FEDORA=%{fedora} IMAGE_VERSION=%{version} IMAGE_REVISION=%{?image_revision}
