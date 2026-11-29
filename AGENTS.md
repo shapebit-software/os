@@ -31,5 +31,5 @@
 
 ## Documentation
 
-- `guidebook/` is for people who use ShapeBit, end-users.
+- `guide/` is for people who use ShapeBit, end-users.
 - Developer documentation lives beside its code: README files.

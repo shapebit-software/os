@@ -73,7 +73,7 @@ Settings are variables at the top of the [Makefile](Makefile), such as
 | `release/` | How a tested build reaches people, and what is published with it: `release.py`, every step of the workflows with GHCR and GitHub's releases; `sources/`, the source RPMs; `sbom/`, the SBOM ([release](release/README.md)). |
 | `tools/`     | What works on ShapeBit, never installed: `dev`, `lint`, `testing`, `machines`, `sync`, `simulator`, `rpm`, each named for the `make` goals it serves ([tools](tools/README.md)). |
 | `LICENSES/`  | The texts of the licenses that REUSE.toml gives the files ([REUSE](https://reuse.software)). |
-| `guidebook/` | The guidebook for people who use ShapeBit, published to the Wiki and the website. |
+| `guide/` | The guide for people who use ShapeBit, published to the Wiki and the website. |
 | `.agents/`   | Skills for coding agents.                                             |
 | `build/`     | Generated outputs (ignored by Git).                                   |
 
@@ -94,14 +94,14 @@ only its own folder, and `PACKAGE=` may name it, as in
 
 ## Documentation
 
-- [Guidebook](guidebook/Home.md), for people who use ShapeBit.
+- [Guide](guide/Home.md), for people who use ShapeBit.
 - [Images](images/README.md): how the images are built, sealed, and signed;
   [testing](tools/testing/README.md): the tests, their levels, and the machines;
   [release](release/README.md): releases, sources, and the SBOM.
 - Each feature's README in [`packages/`](packages/), where its code doesn't
   say it all: its goals, structure, and rules.
 
-`guidebook/` is only for people who use ShapeBit. Developer documentation lives
+`guide/` is only for people who use ShapeBit. Developer documentation lives
 beside the code it describes, and says only what the code and its comments
 can't: the intent, the structure, and the rules.
 
@@ -122,10 +122,10 @@ kind of file; [REUSE.toml](REUSE.toml) says which file is under which, and
 | Programs, such as the shell, the system, and updates | GPL-3.0-or-later |
 | Code that other programs embed, such as the QML module Colors | LGPL-3.0-or-later |
 | Configuration and snippets that people copy: `system/` folders, the compositor's configuration, the boot splash's theme, keys, the assistant's built-in skills | MIT |
-| Documentation (`guidebook/`, READMEs) and artwork | CC-BY-SA-4.0 |
+| Documentation (`guide/`, READMEs) and artwork | CC-BY-SA-4.0 |
 | Brand artwork: the logo and wordmark | [LicenseRef-Brand](LICENSES/LicenseRef-Brand.txt), no open license |
 
 A new file of another kind gets an annotation in REUSE.toml; `make validate`
 runs `reuse lint`, and each package's `License` must name the licenses of the
 files it installs (packages/test_licenses.py). The software ShapeBit includes
-keeps its own licenses ([guidebook/License.md](guidebook/License.md)).
+keeps its own licenses ([guide/License.md](guide/License.md)).

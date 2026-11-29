@@ -1,4 +1,4 @@
-## ShapeBit Guidebook
+## ShapeBit Guide
 
 - [About](Home.md)
 - [Installing](Install.md)

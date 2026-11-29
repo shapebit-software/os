@@ -14,7 +14,7 @@ open licenses, chosen by what each file is:
 - **Configuration and examples** you may want to copy, such as the window
   manager's settings and the assistant's built-in skills: the
   [MIT License](https://spdx.org/licenses/MIT.html).
-- **Documentation and artwork**, such as this guidebook: the
+- **Documentation and artwork**, such as this guide: the
   [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/)
   (CC BY-SA 4.0).
 
@@ -57,9 +57,9 @@ podman artifact pull ghcr.io/shapebit-software/os:<version>-sbom
 podman artifact extract ghcr.io/shapebit-software/os:<version>-sbom <directory>
 ```
 
-## This guidebook
+## This guide
 
-Unless stated otherwise, this guidebook is licensed under the [Creative Commons
+Unless stated otherwise, this guide is licensed under the [Creative Commons
 Attribution-ShareAlike 4.0 International
 license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0).
 

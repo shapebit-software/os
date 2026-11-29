@@ -22,9 +22,9 @@ path = "packages/colors/**"
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LGPL-3.0-or-later"
 
-# Documentation: the guidebook and the READMEs, with the guidebook's screenshots.
+# Documentation: the guide and the READMEs, with the guide's screenshots.
 [[annotations]]
-path = ["**/*.md", "guidebook/**"]
+path = ["**/*.md", "guide/**"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 

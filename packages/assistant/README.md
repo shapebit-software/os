@@ -2,7 +2,7 @@
 
 The assistant's service, its actions, skills, and model catalog, the model
 server, and what the shell shows of it: the package `shapebit-assistant`.
-What a person sees is in the [guidebook](../../guidebook/Assistant.md).
+What a person sees is in the [guide](../../guide/Assistant.md).
 
 Its user interface is its own QML, the module `qs.assistant`
 ([src/shell/](src/shell/)): the bubbles, the panel and the docked panel, the

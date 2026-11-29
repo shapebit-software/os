@@ -41,7 +41,7 @@ def test_a_change_outside_the_packages_touches_every_package():
 
 
 def test_documentation_touches_no_package():
-    assert changed.touched(["packages/shell/README.md", "guidebook/Desktop.md"], GRAPH) == set()
+    assert changed.touched(["packages/shell/README.md", "guide/Desktop.md"], GRAPH) == set()
 
 
 def test_no_base_to_compare_with_checks_every_package():

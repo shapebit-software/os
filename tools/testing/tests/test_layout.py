@@ -88,7 +88,7 @@ def test_a_packages_files_reach_only_their_own_package():
 # release/: their code may read the whole tree, but each test reaches
 # only its own folder, as a package's does.
 TOP = sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.is_symlink()
-             and not p.name.startswith(".") and p.name not in {"packages", "tools", "guidebook", "build", "LICENSES"})
+             and not p.name.startswith(".") and p.name not in {"packages", "tools", "guide", "build", "LICENSES"})
 
 
 def test_a_root_folders_tests_reach_only_their_own_folder():

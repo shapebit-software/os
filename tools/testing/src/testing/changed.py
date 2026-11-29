@@ -45,7 +45,7 @@ def touched(paths, graph):
     found = set()
     for path in paths:
         parts = path.split("/")
-        if path.endswith(".md") or parts[0] == "guidebook":
+        if path.endswith(".md") or parts[0] == "guide":
             continue
         if parts[0] == "tools":
             found |= set(graph)

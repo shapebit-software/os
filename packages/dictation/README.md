@@ -2,7 +2,7 @@
 
 Speech to text, for dictation and the assistant: the package
 `shapebit-dictation`. What a person sees is in the
-[guidebook](../../guidebook/Dictation.md).
+[guide](../../guide/Dictation.md).
 
 - [hear](src/hear) turns speech into words with sherpa-onnx (an external package,
   [sherpa-onnx/](external/sherpa-onnx/)) and Parakeet, an
