@@ -21,6 +21,13 @@ Singleton {
         openOn = screen;
     }
 
+    // A web page or a folder, in its application; Settings closes, as it
+    // covers the windows.
+    function openLink(url: string) {
+        openOn = "";
+        Qt.openUrlExternally(url);
+    }
+
     // The screen Welcome is open on, by name (Welcome.qml), and whether it
     // has been finished or skipped; until then it opens with the session, on
     // the primary display.

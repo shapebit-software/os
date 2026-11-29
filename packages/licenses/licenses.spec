@@ -21,6 +21,8 @@ Vendor:         ShapeBit
 Source0:        licenses.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Settings > Licenses is the shell feature qs.licenses.
+Requires:       shapebit-shell = %{version}-%{release}
 
 %description
 The reader of every component's license texts that
@@ -51,3 +53,5 @@ python3 tools/notices.py %{buildroot} %{cache}
 %files -f notices
 %license own/*
 %{_libexecdir}/desktop/licenses
+%{_datadir}/desktop/shell/licenses/
+%{_datadir}/desktop/shell/features/licenses.qml

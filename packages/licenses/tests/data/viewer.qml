@@ -1,7 +1,7 @@
 // Exercise the actual Settings component without a compositor or a session bus.
 import QtQuick
 import Quickshell
-import qs.settings
+import qs.licenses
 
 ShellRoot {
     FloatingWindow {

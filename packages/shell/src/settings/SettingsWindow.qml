@@ -228,14 +228,6 @@ PanelWindow {
               open: () => OsUpdate.checking || OsUpdate.checkNow() },
             { label: "Apps", detail: "Updated automatically every day", kind: "info" },
         ] },
-        // What the system and its downloads are made of, and under which licenses.
-        // Its page is its own (LicensesPage.qml); the rows are for the search.
-        { id: "licenses", name: "Licenses", own: true, icon: "M4 1.8h5.6l2.8 2.8v9.6H4zM9.4 1.8v3h3M6 8h4.4M6 10.6h4.4", rows: [
-            { label: "Licenses and notices", detail: "Read the installed materials for each component", value: "Read",
-              open: () => window.show("licenses") },
-            { label: "Sources", detail: `Each version's sources are published next to it: ghcr.io/shapebit-software/os:${OsUpdate.version}-sources`,
-              value: "Read", open: () => window.openLink("https://shapebit.software/docs/license/#sources") },
-        ] },
         { id: "sound", name: "Sound", icon: "M10.8 5.9a3 3 0 0 1 0 4.2M12.7 4.2a5.6 5.6 0 0 1 0 7.6M3 6.2h2.2L8.6 3.4v9.2L5.2 9.8H3z", rows: [
             { label: "Output", detail: Audio.output?.description ?? "No device",
               value: `${Math.round((Audio.output?.audio?.volume ?? 0) * 100)}%` },
@@ -249,7 +241,7 @@ PanelWindow {
         "personal": ["account", "language", "time"],
         "desktop": ["desktop", "shell", "notifications", "windows"],
         "devices": ["display", "pointing", "network", "sound"],
-        "system": ["downloads", "updates", "licenses"],
+        "system": ["downloads", "updates"],
     })
     // The shell's own pages that are rows, as a section's.
     readonly property var ownPageRows: ({
@@ -290,8 +282,7 @@ PanelWindow {
     // A web page or a folder, in its application; Settings closes, as it covers
     // the windows.
     function openLink(url: string) {
-        close();
-        Qt.openUrlExternally(url);
+        Settings.openLink(url);
     }
 
     // A feature's row opens one of its pages (Features.openPage).
@@ -764,24 +755,29 @@ PanelWindow {
                         width: parent.width
                     }
 
-                    LicensesPage {
-                        visible: window.page === "" && !window.query && window.section.id === "licenses"
-                        width: parent.width
-                        onNavigated: settingsContent.contentY = 0
-                        onSourcesRequested: window.openLink("https://shapebit.software/docs/license/#sources")
-                    }
-
                     // Features' sections of their own (Features.qml).
                     Repeater {
                         model: window.sections.filter(s => s.component)
 
                         Loader {
+                            id: ownSection
+
                             required property var modelData
 
                             visible: window.page === "" && !window.query && window.section.id === modelData.id
                             active: visible
                             width: parent.width
                             sourceComponent: modelData.component
+
+                            // One that goes to another list or text shows it from the top.
+                            Connections {
+                                target: ownSection.item
+                                ignoreUnknownSignals: true
+
+                                function onNavigated() {
+                                    settingsContent.contentY = 0;
+                                }
+                            }
                         }
                     }
 

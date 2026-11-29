@@ -1,4 +1,4 @@
-// Settings > Licenses: each component's license texts under /usr/share/licenses,
+// Settings > Licenses (feature.qml): each component's license texts under /usr/share/licenses,
 // the optional models' included, read through licenses/src/licenses and shown verbatim.
 pragma ComponentBehavior: Bound
 import QtQuick
@@ -15,8 +15,8 @@ Column {
     property string selected
     property string body
     property string problem
+    // It went to another list or text, which Settings shows from the top.
     signal navigated()
-    signal sourcesRequested()
     readonly property string helper: "/usr/libexec/desktop/licenses"
     readonly property string query: search.text.toLowerCase()
     readonly property var shown: (opened ? opened.files : components).filter(c =>
@@ -98,7 +98,7 @@ Column {
         }
         DialogButton {
             text: "Sources"
-            onActivated: page.sourcesRequested()
+            onActivated: Settings.openLink("https://shapebit.software/docs/license/#sources")
         }
     }
     Rectangle {
