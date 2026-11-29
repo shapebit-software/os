@@ -11,7 +11,7 @@ Feature {
     sections: [
         // Its page is its own (AppsPage.qml); the row is for the search.
         { id: "apps", name: "Apps", icon: "M2.4 2.4h4.4v4.4H2.4zM9.2 2.4h4.4v4.4H9.2zM2.4 9.2h4.4v4.4H2.4zM9.2 9.2h4.4v4.4H9.2z",
-          group: 3, before: "downloads", component: store, wide: true, rows: [
+          group: "system", before: "downloads", component: store, wide: true, rows: [
             { label: "Apps", detail: "Find, install, and remove apps", value: "Open", open: () => Features.openSection("apps") },
         ] },
     ]

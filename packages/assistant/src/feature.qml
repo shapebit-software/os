@@ -31,7 +31,7 @@ Feature {
     sections: [
         // The models and the downloads of the one on this computer, how it
         // loads, what it can do, and what it may do unasked; then where it shows.
-        { id: "assistant", name: "Assistant", icon: Assistant.icon, group: 0, after: "account", rows: [
+        { id: "assistant", name: "Assistant", icon: Assistant.icon, group: "personal", after: "account", rows: [
             { label: "Models", detail: "Gemma on this computer",
               value: Assistant.model?.name ?? "None", open: () => Features.openPage("assistant-models") },
             ...assistantExtras.map(e => ({ label: e.name, detail: e.detail, kind: "extra", extra: e })),

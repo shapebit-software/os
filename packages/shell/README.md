@@ -108,8 +108,19 @@ own `~/.config/desktop/FEATURE.json`, through
 [SettingsFile](src/services/SettingsFile.qml), as the shell keeps its own.
 [Features.qml](src/services/Features.qml) loads them, so the shell names no
 feature; the assistant is the first
-([packages/assistant](../assistant/README.md)). openQA checks that the shell
-logs no QML errors.
+([packages/assistant](../assistant/README.md)).
+
+A feature that needs another imports its module, `qs.OTHER`, and its spec
+Requires that package; one that works without the other asks
+`Features.provided(name)` and does without when it is null. A service with no
+user interface of its own, such as the extras, is a module with no
+`features/FEATURE.qml`. A new hook goes into `Feature.qml` only when a second
+feature needs what the first asked for.
+
+What a feature adds that would do nothing, a misspelled key, a group that is
+not there, or a name that another already takes, the shell logs as
+`Features: ` ([features.js](src/services/features.js)), and openQA checks that
+the shell logs no QML errors and none of these.
 ## Not yet implemented
 
 - The assistant reads no files' contents and no clipboard. Dictation needs

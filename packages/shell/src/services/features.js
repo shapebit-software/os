@@ -1,7 +1,8 @@
 .pragma library
 // What features add to the shell (Feature.qml), merged into the shell's own:
 // Settings' sections, its sidebar's groups, its pages, and the keyboard
-// shortcuts. Pure, so that tst_features.qml checks it.
+// shortcuts; and what is wrong in what they add (problems). Pure, so that
+// tst_features.qml checks it.
 
 // The rows that features add to sections and pages not theirs: {id: rows}.
 function rows(features) {
@@ -30,14 +31,17 @@ function sections(own, features) {
     return withRows(own.concat(...features.map(f => f.sections ?? [])), rows(features));
 }
 
-// The sidebar's groups, with each feature's sections in theirs: in group
-// `group` (the last when there is none, or no such), before section
-// `before`, after section `after`, or last.
+// The sidebar's groups, [[id]], from the shell's own, {name: [id]}, with each
+// feature's sections in theirs: in the group named `group` (the last when
+// there is none, or no such), before section `before`, after section `after`,
+// or last.
 function groups(own, features) {
-    const result = own.map(group => group.slice());
+    const names = Object.keys(own);
+    const result = names.map(name => own[name].slice());
     for (const feature of features) {
         for (const section of feature.sections ?? []) {
-            const group = result[Math.min(section.group ?? result.length - 1, result.length - 1)];
+            const index = names.indexOf(section.group);
+            const group = result[index >= 0 ? index : result.length - 1];
             const before = section.before ? group.indexOf(section.before) : -1;
             const after = section.after ? group.indexOf(section.after) : -1;
             group.splice(before >= 0 ? before : after >= 0 ? after + 1 : group.length, 0, section.id);
@@ -108,4 +112,53 @@ function provided(features, name) {
 // feature's takes a name over an earlier one's.
 function shortcuts(features) {
     return Object.assign({}, ...features.map(f => f.shortcuts ?? {}));
+}
+
+// The keys that each kind of thing a feature adds may have, as Feature.qml
+// says; any other is a mistake, such as a misspelled one, that would do
+// nothing.
+const keys = {
+    section: ["id", "name", "icon", "rows", "group", "before", "after", "component", "wide"],
+    page: ["title", "section", "rows", "component"],
+    item: ["label", "icon", "component"],
+    action: ["name", "icon", "order", "tap"],
+};
+
+// What is wrong in what features add, beside the shell's own (`own`:
+// { sections: [id], groups: [name], pages: [id] }), each a sentence that
+// names the feature: a key that no such thing has, a group that is not
+// there, and a name that two take, which one would lose.
+function problems(own, features) {
+    const result = [];
+    const taken = { section: {}, page: {}, item: {}, action: {}, shortcut: {}, provided: {} };
+    for (const id of own.sections ?? [])
+        taken.section[id] = "the shell";
+    for (const id of own.pages ?? [])
+        taken.page[id] = "the shell";
+    const check = (feature, kind, name, value) => {
+        if (taken[kind][name] !== undefined)
+            result.push(`${feature.name}: ${kind} "${name}" is ${taken[kind][name]}'s too`);
+        else
+            taken[kind][name] = feature.name;
+        for (const key of Object.keys(value ?? {}).filter(k => keys[kind] && !keys[kind].includes(k)))
+            result.push(`${feature.name}: ${kind} "${name}" has no key "${key}"`);
+    };
+    for (const feature of features) {
+        for (const section of feature.sections ?? []) {
+            check(feature, "section", section.id, section);
+            if (section.group !== undefined && !(own.groups ?? []).includes(section.group))
+                result.push(`${feature.name}: section "${section.id}" names no group "${section.group}"`);
+        }
+        for (const [id, page] of Object.entries(feature.pages ?? {}))
+            check(feature, "page", id, page);
+        for (const [name, item] of Object.entries(feature.items ?? {}))
+            check(feature, "item", name, item);
+        for (const action of feature.actions ?? [])
+            check(feature, "action", action.name, action);
+        for (const name of Object.keys(feature.shortcuts ?? {}))
+            check(feature, "shortcut", name);
+        for (const name of Object.keys(feature.provides ?? {}))
+            check(feature, "provided", name);
+    }
+    return result;
 }

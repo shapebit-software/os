@@ -245,13 +245,14 @@ PanelWindow {
               value: `${Math.round((Audio.input?.audio?.volume ?? 0) * 100)}%` },
         ] },
     ]
-    // The shell's own sections in the sidebar's groups.
-    readonly property var ownGroups: [
-        ["account", "language", "time"],
-        ["desktop", "shell", "notifications", "windows"],
-        ["display", "pointing", "network", "sound"],
-        ["downloads", "updates", "licenses"],
-    ]
+    // The shell's own sections in the sidebar's groups, by the names that
+    // features' sections give (Feature.qml).
+    readonly property var ownGroups: ({
+        "personal": ["account", "language", "time"],
+        "desktop": ["desktop", "shell", "notifications", "windows"],
+        "devices": ["display", "pointing", "network", "sound"],
+        "system": ["downloads", "updates", "licenses"],
+    })
     // The shell's own pages that are rows, as a section's.
     readonly property var ownPageRows: ({
     })
@@ -271,6 +272,12 @@ PanelWindow {
     readonly property var groups: Features.groups(ownGroups)
     readonly property var pageRows: Features.pageRows(ownPageRows)
     readonly property var pages: Features.pages(ownPages)
+
+    Component.onCompleted: Features.check({
+        sections: ownSections.map(s => s.id),
+        groups: Object.keys(ownGroups),
+        pages: Object.keys(ownPages).concat(Object.keys(ownPageRows)),
+    })
 
     readonly property string query: search.text.trim().toLowerCase()
     readonly property var section: sections.find(s => s.id === Settings.section) ?? sections[0]

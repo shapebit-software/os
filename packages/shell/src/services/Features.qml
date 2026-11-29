@@ -59,6 +59,26 @@ Singleton {
         return Merge.groups(own, list);
     }
 
+    // What is wrong in what the features add, beside the shell's own Settings
+    // (features.js), said once in the journal, as openQA's check of the shell
+    // reads, when both the features and Settings are there: Settings gives
+    // its own, { sections, groups, pages }, on every screen.
+    property var own: null
+    property bool checked
+
+    function check(settings) {
+        own = settings;
+        report();
+    }
+
+    function report() {
+        if (checked || !own || folder.status !== FolderListModel.Ready)
+            return;
+        checked = true;
+        for (const problem of Merge.problems(own, list))
+            console.warn(`Features: ${problem}`);
+    }
+
     function pages(own) {
         return Merge.pages(own, list);
     }
@@ -81,6 +101,7 @@ Singleton {
                 console.warn(`Features: ${url}: ${component.errorString()}`);
         }
         list = loaded;
+        report();
     }
 
     FolderListModel {

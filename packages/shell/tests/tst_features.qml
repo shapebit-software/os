@@ -9,10 +9,11 @@ TestCase {
     name: "Features"
 
     readonly property var own: [{ id: "account", rows: [] }, { id: "network", rows: [] }, { id: "apps", rows: [] }]
-    readonly property var ownGroups: [["account"], ["network"], ["apps"]]
+    readonly property var ownGroups: ({ personal: ["account"], devices: ["network"], system: ["apps"] })
     readonly property var page: Component { Item {} }
     readonly property var assistant: ({
-        sections: [{ id: "assistant", rows: [], group: 0, after: "account" }],
+        name: "assistant",
+        sections: [{ id: "assistant", rows: [], group: "personal", after: "account" }],
         pages: {
             "assistant-models": { title: "Models", section: "assistant", component: page },
             "assistant-permissions": { title: "Permissions", section: "assistant", rows: [{ label: "Web" }] },
@@ -23,6 +24,7 @@ TestCase {
         provides: { tidy: text => `tidied ${text}` },
     })
     readonly property var capture: ({
+        name: "capture",
         sections: [{ id: "capture", rows: [] }],
         shortcuts: { "screenshot": () => "capture", "super-up": () => "capture" },
         actions: [{ name: "capture", icon: "M2 2" }],
@@ -34,7 +36,7 @@ TestCase {
 
     function test_without_features_the_shell_is_its_own() {
         compare(Merge.sections(own, []), own);
-        compare(Merge.groups(ownGroups, []), ownGroups);
+        compare(Merge.groups(ownGroups, []), [["account"], ["network"], ["apps"]]);
         compare(Merge.pages({ wifi: ["Wi-Fi", "network"] }, []), { wifi: ["Wi-Fi", "network"] });
         compare(Merge.pageComponents([]), []);
         compare(Merge.shortcuts([]), {});
@@ -49,13 +51,13 @@ TestCase {
     }
 
     function test_a_section_goes_before_the_one_it_names() {
-        const store = { sections: [{ id: "store", group: 2, before: "apps" }] };
+        const store = { sections: [{ id: "store", group: "system", before: "apps" }] };
         compare(Merge.groups(ownGroups, [capture, store]), [["account"], ["network"], ["store", "apps", "capture"]]);
     }
 
     function test_the_shells_groups_are_not_changed() {
         Merge.groups(ownGroups, [assistant]);
-        compare(ownGroups, [["account"], ["network"], ["apps"]]);
+        compare(ownGroups.personal, ["account"]);
     }
 
     function test_pages_are_titled_and_rows_or_their_own() {
@@ -107,5 +109,42 @@ TestCase {
         const handler = { ask: () => {} };
         compare(Merge.portals([assistant, { portals: { screenshot: handler } }]), { screenshot: handler });
         compare(Merge.portals([]), {});
+    }
+
+    readonly property var ownNames: ({ sections: ["account", "network", "apps"], groups: ["personal", "devices", "system"], pages: ["wifi"] })
+
+    function test_features_that_keep_to_feature_qml_have_no_problems() {
+        compare(Merge.problems(ownNames, [assistant, { name: "dictation", rows: {} }]), []);
+    }
+
+    function test_a_misspelled_key_is_a_problem() {
+        const typo = { name: "typo", sections: [{ id: "typo", befor: "apps" }], items: { typo: { icn: "M1 1" } },
+                       actions: [{ name: "typo", tapp: () => {} }], pages: { "typo-page": { titel: "Typo" } } };
+        compare(Merge.problems(ownNames, [typo]), [
+            'typo: section "typo" has no key "befor"',
+            'typo: page "typo-page" has no key "titel"',
+            'typo: item "typo" has no key "icn"',
+            'typo: action "typo" has no key "tapp"',
+        ]);
+    }
+
+    function test_a_group_that_is_not_there_is_a_problem() {
+        const lost = { name: "lost", sections: [{ id: "lost", group: 2 }] };
+        compare(Merge.problems(ownNames, [lost]), ['lost: section "lost" names no group "2"']);
+        compare(Merge.groups(ownGroups, [lost]), [["account"], ["network"], ["apps", "lost"]]);
+    }
+
+    function test_a_name_that_two_take_is_a_problem() {
+        const again = { name: "again", sections: [{ id: "network" }], pages: { wifi: { title: "Wi-Fi" } },
+                        items: { assistant: {} }, actions: [{ name: "capture" }], provides: { tidy: () => {} } };
+        compare(Merge.problems(ownNames, [assistant, capture]), ['capture: shortcut "super-up" is assistant\'s too']);
+        compare(Merge.problems(ownNames, [assistant, capture, again]), [
+            'capture: shortcut "super-up" is assistant\'s too',
+            'again: section "network" is the shell\'s too',
+            'again: page "wifi" is the shell\'s too',
+            'again: item "assistant" is assistant\'s too',
+            'again: action "capture" is capture\'s too',
+            'again: provided "tidy" is assistant\'s too',
+        ]);
     }
 }

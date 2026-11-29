@@ -8,7 +8,9 @@ QtObject {
     // The feature's name: its package's folder.
     property string name
     // Settings' sections, as SettingsWindow.qml's, each with where it goes in
-    // the sidebar: { id, name, icon, rows, group, before, after }; a section
+    // the sidebar: { id, name, icon, rows, group, before, after }, `group` the
+    // name of one of its groups ("personal", "desktop", "devices", "system");
+    // a section
     // with a page of its own has `component`, its rows only for the search,
     // and with `wide`, more room.
     property var sections: []
@@ -42,8 +44,10 @@ QtObject {
     // What it hears while it listens, which the hot corner shows: { listening,
     // writing, level }, or null.
     property var voice: null
-    // What it does for other features: { name: function }; another asks
-    // Features.provided(name).
+    // What it does for other features that work without it: { name: function };
+    // another asks Features.provided(name), and does without when it is null.
+    // A feature that needs another imports its module, qs.OTHER, and Requires
+    // its package instead.
     property var provides: ({})
     // The portal requests it answers (Portal.qml), by the portal's name:
     // { name: handler }, each with ask(socket, request) and dropped(socket).
