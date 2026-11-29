@@ -96,8 +96,8 @@ Feature {
     actions: [{ name: "assistant", icon: Assistant.icon, order: 0,
         tap: (screen, rect) => Assistant.tap(screen, () => Shell.toggle("assistant", screen, rect, "Bottom",
             Theme.stripHeight + Theme.gap)) }]
-    voice: Assistant.voice !== "" ? { listening: Assistant.voice === "listening",
-        writing: Assistant.voice === "writing", level: Assistant.level } : null
+    activity: Assistant.voice !== "" ? [{ kind: "voice", listening: Assistant.voice === "listening",
+        writing: Assistant.voice === "writing", level: Assistant.level }] : []
     // Dictation's Tidy up: the model writes the text again; reply hears each
     // part of what it writes (Assistant.tidied).
     provides: ({ tidy: (id, text, reply) => {

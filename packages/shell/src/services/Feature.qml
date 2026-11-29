@@ -38,14 +38,13 @@ QtObject {
     // the order of their `order`, the first nearest the screen's right edge:
     // [{ name, icon, order, tap: (screen, rect) => ... }].
     property var actions: []
-    // What it records, which the hot corner shows while its buttons are on
-    // the bars hidden: { elapsed, stop }, or null.
-    property var recording: null
+    // What it is doing now, which the hot corner shows, as its button on a
+    // bar would: { kind: "recording", elapsed, stop }, the time, which a click
+    // stops, or { kind: "voice", listening, writing, level }, what the
+    // microphone hears.
+    property var activity: []
     // Whether banners wait, as while the screen is shared.
     property bool quiet
-    // What it hears while it listens, which the hot corner shows: { listening,
-    // writing, level }, or null.
-    property var voice: null
     // What it does for other features that work without it: { name: function };
     // another asks Features.provided(name), and does without when it is null.
     // A feature that needs another imports its module, qs.OTHER, and Requires

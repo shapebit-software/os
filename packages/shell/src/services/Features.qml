@@ -20,10 +20,11 @@ Singleton {
     readonly property var items: Merge.items(list)
     readonly property var actions: Merge.actions(list)
     readonly property var portals: Merge.portals(list)
-    // What a feature hears while it listens, the first that does, or null.
-    readonly property var voice: list.map(f => f.voice).find(v => v) ?? null
-    // What a feature records, the first that does, or null.
-    readonly property var recording: list.map(f => f.recording).find(r => r) ?? null
+    // What features are doing now (Feature.activity), and of each kind, the
+    // first, or null.
+    readonly property var activity: Merge.activity(list)
+    readonly property var recording: activity.find(a => a.kind === "recording") ?? null
+    readonly property var voice: activity.find(a => a.kind === "voice") ?? null
     // Whether a feature holds banners back.
     readonly property bool quiet: list.some(f => f.quiet)
 

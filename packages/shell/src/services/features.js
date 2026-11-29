@@ -98,6 +98,11 @@ function actions(features) {
         .map(x => x[2]);
 }
 
+// What every feature is doing now, in the features' order.
+function activity(features) {
+    return [].concat(...features.map(f => f.activity ?? []));
+}
+
 // The portal requests that features answer: {name: handler}.
 function portals(features) {
     return Object.assign({}, ...features.map(f => f.portals ?? {}));

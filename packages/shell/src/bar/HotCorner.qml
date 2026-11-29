@@ -4,9 +4,9 @@
 // their order: the features' (Features.qml), such as the assistant's and
 // capture's, and dictation's (unless hidden in Settings > Shell), as in the
 // demo. While a feature records, a red pill there shows the time; a click on
-// it stops the recording (Features.recording). Dictation shows itself
+// it stops the recording (Features.activity). Dictation shows itself
 // (DictationOverlay.qml). While a feature listens or writes down what was
-// said, a pill there shows it (Features.voice), as its button on a bar would.
+// said, a pill there shows it (Features.activity), as its button on a bar would.
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell

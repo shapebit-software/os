@@ -147,4 +147,11 @@ TestCase {
             'again: provided "tidy" is assistant\'s too',
         ]);
     }
+
+    function test_activity_is_every_features_in_their_order() {
+        const shot = { activity: [{ kind: "recording", elapsed: "0:01" }] };
+        const voice = { activity: [{ kind: "voice", level: 0.5 }] };
+        compare(Merge.activity([shot, assistant, voice]).map(a => a.kind), ["recording", "voice"]);
+        compare(Merge.activity([]), []);
+    }
 }

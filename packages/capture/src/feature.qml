@@ -50,7 +50,7 @@ Feature {
     })
     items: ({ capture: { label: "Capture", icon: icon, component: barButton } })
     actions: [{ name: "capture", icon: icon, order: 2, tap: screen => begin(screen) }]
-    recording: Capture.recording ? { elapsed: Capture.elapsed, stop: () => Capture.stop() } : null
+    activity: Capture.recording ? [{ kind: "recording", elapsed: Capture.elapsed, stop: () => Capture.stop() }] : []
     quiet: SharePicker.sharing
     portals: ({ screenshot: Capture, screencast: SharePicker })
 
