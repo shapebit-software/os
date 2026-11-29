@@ -11,6 +11,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Io
 import Quickshell.Networking
+import qs.services
 
 Singleton {
     id: connectivity
@@ -41,16 +42,6 @@ Singleton {
     // device path: { busy } while it goes on, then { error } if it failed.
     property var joins: ({})
     property var pairs: ({})
-
-    // Asks NetworkManager whether it reaches the internet: it answers with
-    // its connectivity, "uint32 4" when full.
-    readonly property list<string> onlineQuery: ["gdbus", "call", "--system", "--dest", "org.freedesktop.NetworkManager",
-        "--object-path", "/org/freedesktop/NetworkManager", "--method", "org.freedesktop.DBus.Properties.Get",
-        "org.freedesktop.NetworkManager", "Connectivity"]
-
-    function online(answer: string): bool {
-        return /uint32 4\b/.test(answer);
-    }
 
     readonly property string agentPath: "/usr/libexec/desktop/connection-agent"
     // The agent's questions that are open, by its ids.

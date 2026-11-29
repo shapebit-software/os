@@ -9,6 +9,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Networking
+import qs.bar
 import qs.controls
 import qs.services
 

@@ -10,7 +10,6 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
-import Quickshell.Networking
 import Quickshell.Wayland
 import qs.controls
 import qs.services
@@ -204,18 +203,6 @@ PanelWindow {
             { label: "Mouse speed", detail: "How fast the pointer moves", kind: "slider",
               value: (Settings.mouseSpeed + 1) / 2, move: v => Settings.mouseSpeed = Math.round((v * 2 - 1) * 20) / 20 },
         ] },
-        { id: "network", name: "Network", icon: "M2.4 6.2a8 8 0 0 1 11.2 0M4.7 8.7a4.9 4.9 0 0 1 6.6 0M7.1 11.6a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0-1.8 0z", rows: [
-            ...(Connectivity.wired.length ? [{ label: "Ethernet", detail: "Wired connection",
-              value: Connectivity.wiredConnected ? "Connected" : "Disconnected" }] : []),
-            ...(Connectivity.wifi ? [{ label: "Wi-Fi", detail: Connectivity.wifiDetail, kind: "toggle",
-              on: Networking.wifiEnabled, toggle: () => Connectivity.toggleWifi() }] : []),
-            ...(Connectivity.wifi && Networking.wifiEnabled ? [{ label: "Wi-Fi networks",
-              detail: "Join, disconnect, or forget networks", value: "Manage", open: () => page = "wifi" }] : []),
-            ...(Connectivity.adapter ? [{ label: "Bluetooth", detail: Connectivity.bluetoothDetail, kind: "toggle",
-              on: Connectivity.adapter.enabled, toggle: () => Connectivity.toggleBluetooth() }] : []),
-            ...(Connectivity.adapter?.enabled ? [{ label: "Bluetooth devices",
-              detail: "Pair, connect, or forget devices", value: "Manage", open: () => page = "bluetooth" }] : []),
-        ] },
         // Its page is its own (DownloadsPage.qml); the row is for the search.
         { id: "downloads", name: "Downloads", own: true, icon: "M8 2v8.4M4.6 7l3.4 3.4L11.4 7M2.6 13.4h10.8", rows: [
             { label: "Downloads", detail: "What is downloading and installing: apps, browsers, and optional downloads",
@@ -240,7 +227,7 @@ PanelWindow {
     readonly property var ownGroups: ({
         "personal": ["account", "language", "time"],
         "desktop": ["desktop", "shell", "notifications", "windows"],
-        "devices": ["display", "pointing", "network", "sound"],
+        "devices": ["display", "pointing", "sound"],
         "system": ["downloads", "updates"],
     })
     // The shell's own pages that are rows, as a section's.
@@ -253,8 +240,6 @@ PanelWindow {
         "wallpaper": ["Choose a wallpaper", "desktop"],
         "keyboards": ["Keyboards", "language"],
         "password": ["Change password", "account"],
-        "wifi": ["Wi-Fi networks", "network"],
-        "bluetooth": ["Bluetooth devices", "network"],
     })
 
     // With what features add (Features.qml).
@@ -268,7 +253,7 @@ PanelWindow {
         groups: Object.keys(ownGroups),
         pages: Object.keys(ownPages).concat(Object.keys(ownPageRows)),
         // Welcome's own steps (Welcome.qml).
-        steps: ["network", "extras", "install", "around"],
+        steps: ["extras", "install", "around"],
     })
 
     readonly property string query: search.text.trim().toLowerCase()
@@ -743,12 +728,6 @@ PanelWindow {
 
                     PasswordPage {
                         visible: window.page === "password"
-                        width: parent.width
-                    }
-
-                    ConnectionsPage {
-                        visible: window.page === "wifi" || window.page === "bluetooth"
-                        kind: window.page
                         width: parent.width
                     }
 

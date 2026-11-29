@@ -50,11 +50,6 @@ Scope {
         screenName: panels.modelData?.name ?? ""
         name: "battery"
     }
-    NetworkPanel {
-        screen: panels.modelData
-        screenName: panels.modelData?.name ?? ""
-        name: "network"
-    }
     LanguagePanel {
         screen: panels.modelData
         screenName: panels.modelData?.name ?? ""

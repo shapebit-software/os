@@ -9,6 +9,24 @@ import Quickshell
 Singleton {
     id: setup
 
+    // Asks NetworkManager whether it reaches the internet: it answers with
+    // its connectivity, "uint32 4" when full (isOnline).
+    readonly property list<string> onlineQuery: ["gdbus", "call", "--system", "--dest", "org.freedesktop.NetworkManager",
+        "--object-path", "/org/freedesktop/NetworkManager", "--method", "org.freedesktop.DBus.Properties.Get",
+        "org.freedesktop.NetworkManager", "Connectivity"]
+
+    function isOnline(answer: string): bool {
+        return /uint32 4\b/.test(answer);
+    }
+
+    // While Welcome is open, which sets them: whether the computer reaches
+    // the internet; whether it did not when Welcome opened, which keeps the
+    // network's step; and whether it has since, which keeps the steps that
+    // need it if the network drops.
+    property bool online
+    property bool startedOffline
+    property bool wasOnline
+
     // Each choice: { kind, target, name, label, installed }, the label as the
     // install step shows it, `installed` when it is in from before.
     property var choices: []

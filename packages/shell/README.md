@@ -86,7 +86,7 @@ package:
 | `shell/` (here)    | The Quickshell configuration (QML): `services/` (singletons that hold state, with their tests), `controls/`, `wallpaper/`, `bar/`, `windows/`, `settings/`, `lock/`, `notifications/`, `dialogs/`; and `features/`, where other packages add theirs (below). |
 | `windows/`         | The Hyprland configuration (Lua): look, key bindings, layouts and resizing, workspaces; the session entry that the login screen starts, and the window button defaults. |
 | `portal/`          | The shell's portal backend, the portals' configuration, and the share picker, which Hyprland's portal asks.     |
-| `network/`         | The connection agent.                                                                                            |
+| `network/`         | The network: its panel, Settings > Network, Welcome's step that joins a network, the module `qs.network`; and the connection agent. |
 | `sound/`           | Sound, and the bar's microphone level.                                                                           |
 | `apps/`            | The helpers of Welcome and Settings > Apps, and the timer that updates the apps.                                 |
 | `assistant/`       | The assistant's service, its actions and skills, the model catalog, the units that run it and `llama-server` on demand, `llama-server` itself (an external package), and its user interface, the module `qs.assistant`. |

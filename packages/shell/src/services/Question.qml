@@ -3,7 +3,7 @@
 // such as use the camera, with the choices it offers; which application opens
 // a file or a link; and whether to share their name and picture, let an
 // application go on in the background, add a launcher to Apps, or set a
-// picture as the wallpaper. And from the connection agent (Connectivity.qml):
+// picture as the wallpaper. And from the connection agent (network/src/shell/Connectivity.qml):
 // a network's password, and a Bluetooth device's pairing code. They wait
 // their turn, the oldest shown.
 pragma Singleton

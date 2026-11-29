@@ -13,12 +13,11 @@ BuildRequires:  make
 Requires:       quickshell
 Requires:       shapebit-colors = %{version}-%{release}
 # The programs it runs: the one queue of downloads, which it keeps; the
-# microphone's level (sound); and, until their user interfaces are features of
-# their own, the extras' helper and the connection agent.
+# microphone's level (sound); and, until its user interface is a feature of
+# its own, the extras' helper.
 Requires:       shapebit-downloads = %{version}-%{release}
 Requires:       shapebit-sound = %{version}-%{release}
 Requires:       shapebit-extras = %{version}-%{release}
-Requires:       shapebit-network = %{version}-%{release}
 # Idle time, the lock screen, and sleep (services/Idle.qml).
 Requires:       hypridle
 # The clipboard, kept after the application it came from closes (services/Clipboard.qml).

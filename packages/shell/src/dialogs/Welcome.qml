@@ -1,8 +1,8 @@
 // Welcome, on each person's first login and from Settings > Account, over
-// everything with the screens dimmed: the network, only when the computer was
-// offline when it opened, with the network panel's Wi-Fi list (WifiList.qml);
-// then, only when online, features' steps (Feature.welcome), such as the
-// default browser and the recommended apps, and what can be downloaded beyond
+// everything with the screens dimmed: features' steps (Feature.welcome), such
+// as the network's, only when the computer was offline when it opened, then,
+// only when online, the default browser and the recommended apps; and what
+// can be downloaded beyond
 // the OS (Extras.qml), all kept unless turned off. Those steps only choose;
 // the next, when anything was chosen, adds it all to the one queue
 // (Setup.qml, Downloads.qml), which installs it one after the other, and
@@ -15,9 +15,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Networking
 import Quickshell.Wayland
-import qs.bar
 import qs.controls
 import qs.services
 
@@ -27,20 +25,17 @@ PanelWindow {
     required property ShellScreen modelData
 
     readonly property bool here: Settings.welcomeOn === (modelData?.name ?? "")
-    // Whether NetworkManager reaches the internet; whether it did not when
-    // Welcome opened, which keeps the network step; and whether it has since,
-    // which keeps the steps that need it if the network drops.
-    property bool online
-    property bool startedOffline
-    property bool wasOnline
+    // Whether NetworkManager reaches the internet, and the rest of what
+    // Setup.qml keeps while Welcome is open.
+    readonly property bool online: Setup.online
+    readonly property bool startedOffline: Setup.startedOffline
+    readonly property bool wasOnline: Setup.wasOnline
     // Whether the first answer came, before which Welcome waits.
     property bool known
     // The steps that choose, the shell's own and features', in their order,
     // those that show now; then the install step, when anything was chosen,
     // and the ways around the desktop.
     readonly property var ownSteps: [
-        { id: "network", order: 0, title: "Connect to the internet", shown: startedOffline,
-          text: online ? "You're connected." : "Join a Wi-Fi network to install a browser. You can do it later from the network panel." },
         { id: "extras", order: 30, online: true, title: "Optional downloads", shown: offered.length > 0, choices: extraChoices,
           text: "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant." },
     ]
@@ -115,7 +110,7 @@ PanelWindow {
             return;
         stepIndex = 0;
         known = false;
-        wasOnline = false;
+        Setup.wasOnline = false;
         // The steps choose again from the start, unless what was chosen is
         // still installing.
         if (!Setup.working) {
@@ -142,7 +137,6 @@ PanelWindow {
     Component.onCompleted: opened()
     onHereChanged: opened()
     onStepChanged: {
-        Connectivity.scan(step === "network", false);
         if (step === "install")
             Setup.installAll();
     }
@@ -154,15 +148,15 @@ PanelWindow {
 
         property bool opening
 
-        command: Connectivity.onlineQuery
+        command: Setup.onlineQuery
         stdout: StdioCollector {
             onStreamFinished: {
-                window.online = Connectivity.online(text);
-                if (window.online)
-                    window.wasOnline = true;
+                Setup.online = Setup.isOnline(text);
+                if (Setup.online)
+                    Setup.wasOnline = true;
                 if (!connectivity.opening)
                     return;
-                window.startedOffline = !window.online;
+                Setup.startedOffline = !Setup.online;
                 window.known = true;
                 connectivity.opening = false;
             }
@@ -233,18 +227,6 @@ PanelWindow {
                 text: window.current.text
                 color: Theme.inkSoft
                 font { family: Theme.font; pixelSize: 13 }
-            }
-
-            WifiList {
-                visible: window.step === "network" && Networking.wifiEnabled && Connectivity.wifi !== null
-                width: parent.width
-                listHeight: 240
-            }
-            Text {
-                visible: window.step === "network" && Connectivity.wifi === null
-                text: "This computer has no Wi-Fi. Plug in a network cable to connect."
-                color: Theme.inkFaint
-                font { family: Theme.font; pixelSize: 12 }
             }
 
             // Features' steps (Feature.welcome).

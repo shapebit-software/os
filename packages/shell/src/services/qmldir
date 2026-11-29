@@ -6,7 +6,6 @@ singleton Battery Battery.qml
 singleton Brightness Brightness.qml
 singleton Clipboard Clipboard.qml
 singleton Compositor Compositor.qml
-singleton Connectivity Connectivity.qml
 singleton Displays Displays.qml
 singleton Downloads Downloads.qml
 singleton Dragging Dragging.qml

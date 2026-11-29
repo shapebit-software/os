@@ -32,7 +32,6 @@ Singleton {
         microphone: "Microphone",
         sound: "Sound",
         brightness: "Brightness",
-        network: "Network",
         battery: "Battery",
         language: "Input language",
         tray: "Background apps",

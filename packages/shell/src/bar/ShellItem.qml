@@ -88,7 +88,6 @@ Loader {
         microphone: microphoneButton,
         sound: soundButton,
         brightness: brightnessButton,
-        network: networkButton,
         battery: batteryButton,
         language: languageButton,
         account: accountButton,
@@ -315,24 +314,6 @@ Loader {
             onClicked: item.bar.open("brightness", button)
 
             Icon { strokes: Brightness.icon }
-        }
-    }
-
-    Component {
-        id: networkButton
-
-        BarButton {
-            id: button
-            tile: item.tile
-            size: item.size
-            open: item.isOpen("network")
-            onClicked: item.bar.open("network", button)
-
-            Icon {
-                strokes: "M2.4 6.2a8 8 0 0 1 11.2 0M4.7 8.7a4.9 4.9 0 0 1 6.6 0"
-                fills: "M7.1 11.6a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0-1.8 0z"
-                capStyle: ShapePath.SquareCap
-            }
         }
     }
 

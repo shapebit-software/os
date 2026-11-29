@@ -1,6 +1,5 @@
 module qs.settings
 DownloadsPage DownloadsPage.qml
-ConnectionsPage ConnectionsPage.qml
 DisplayArrangement DisplayArrangement.qml
 ImagePicker ImagePicker.qml
 KeyboardsPage KeyboardsPage.qml

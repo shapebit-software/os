@@ -5,16 +5,12 @@ AppsPanel AppsPanel.qml
 BarPanel BarPanel.qml
 BatteryPanel BatteryPanel.qml
 BrightnessPanel BrightnessPanel.qml
-ConnectionItem ConnectionItem.qml
 HotCorner HotCorner.qml
 LanguagePanel LanguagePanel.qml
-NetworkPanel NetworkPanel.qml
 NotificationsPanel NotificationsPanel.qml
 Panels Panels.qml
 ShellBar ShellBar.qml
 ShellItem ShellItem.qml
-SignalBars SignalBars.qml
 TrayIcons TrayIcons.qml
 TrayMenu TrayMenu.qml
 VolumePanel VolumePanel.qml
-WifiList WifiList.qml

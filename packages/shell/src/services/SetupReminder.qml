@@ -23,10 +23,10 @@ Singleton {
     Process {
         id: check
 
-        command: Connectivity.onlineQuery
+        command: Setup.onlineQuery
         stdout: StdioCollector {
             onStreamFinished: {
-                if (!reminder.waiting || !Connectivity.online(text))
+                if (!reminder.waiting || !Setup.isOnline(text))
                     return;
                 Settings.setupPending = false;
                 Notifications.post("Welcome", "system-software-install", "Finish setting up",
