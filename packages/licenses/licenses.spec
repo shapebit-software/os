@@ -21,14 +21,22 @@ Vendor:         ShapeBit
 Source0:        licenses.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# Settings > Licenses is the shell feature qs.licenses.
-Requires:       shapebit-shell = %{version}-%{release}
 
 %description
 The reader of every component's license texts that
 Settings > Licenses shows; and the license notices that some installed Fedora
 packages lack, from their exact source RPMs. It shares each folder in
 /usr/share/licenses with the package the notices are for.
+
+%package shell
+Summary:        Settings > Licenses, the shell feature qs.licenses
+License:        GPL-3.0-or-later
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+
+%description shell
+Settings > Licenses, which reads every component's license texts: apart, so
+that the installer's medium keeps the texts without the shell.
 
 %prep
 %autosetup -n licenses
@@ -53,5 +61,8 @@ python3 tools/notices.py %{buildroot} %{cache}
 %files -f notices
 %license own/*
 %{_libexecdir}/desktop/licenses
+
+%files shell
+%license own/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/licenses/
 %{_datadir}/desktop/shell/features/licenses.qml

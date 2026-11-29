@@ -32,15 +32,23 @@ BuildRequires:  rust-zbus-devel
 BuildRequires:  rust-zbus+default-rt-devel
 BuildRequires:  rust-zbus+proxy-devel
 BuildRequires:  rust-zbus+service-devel
-# Its panel, its pages of Settings, and its step of Welcome are the shell
-# feature qs.network.
-Requires:       shapebit-shell = %{version}-%{release}
 
 %description
-The network's panel, its pages of Settings, and Welcome's step that joins a
-network, in the shell; and the connection agent, which they talk to: it joins
+The connection agent, which the shell's network panel talks to: it joins
 Wi-Fi networks with the password the person types, through NetworkManager,
 and pairs Bluetooth devices, through BlueZ.
+
+%package shell
+Summary:        The network in the shell: its panel, Settings > Network, Welcome's step
+License:        GPL-3.0-or-later
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+
+%description shell
+The network's panel, its pages of Settings, and Welcome's step that joins a
+network, the shell feature qs.network: apart, so that the installer's medium
+keeps the connection agent without the shell.
 
 %prep
 %autosetup -n network
@@ -76,5 +84,8 @@ done <cargo-vendor.txt
 %license cargo-vendor.txt
 %license crates/*
 %{_libexecdir}/desktop/
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/network/
 %{_datadir}/desktop/shell/features/network.qml

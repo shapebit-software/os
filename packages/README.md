@@ -66,7 +66,10 @@ tests, and packages Colors in an empty folder, and the image build's
 standalone stage builds homes so, with rpm-build alone.
 
 A runtime piece that several features share, such as a QML module, is a
-package of its own that they require, as Colors is.
+package of its own that they require, as Colors is. What a package adds to the
+shell is part of it, with the shell required; but a package that the installer's
+medium holds, which has no shell, puts that in a subpackage, `NAME-shell`, as
+network and licenses do, which the desktop's composition requires.
 
 Software that Fedora lacks is an external package in the `external/` of the
 feature that needs it, such as `dictation/external/sherpa-onnx/`, built and published apart
