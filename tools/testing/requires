@@ -1,4 +1,4 @@
-# What the tests run with, in the development image (image/requires.sh).
+# What the tests run with, in the development image (images/foundation/requires.sh).
 # The plugin, the integration tests' fixtures, and the fakes: pytest, and a bus
 # of their own for dbusmock's made-up services; QML's test runner, ffmpeg for
 # the recordings, and the ChatGPT tests' signed identities.

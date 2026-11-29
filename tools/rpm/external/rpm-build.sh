@@ -37,7 +37,7 @@ $ENGINE commit "$container" "$prepared" >/dev/null
 $ENGINE rm "$container" >/dev/null
 
 $ENGINE run --rm --name "$container" --network none -v "$dir:/package:ro,z" -v "$out:/out:z" \
-  -v "$(realpath "$(dirname "$0")/../../../image/rpmlint.toml"):/rpmlint.toml:ro,z" \
+  -v "$(realpath "$(dirname "$0")/../../../images/rpmlint.toml"):/rpmlint.toml:ro,z" \
   -e "OWNER=$(id -u):$(id -g)" "$prepared" bash -euo pipefail -c "
 rpmbuild -ba /package/$name.spec
 rpmlint --config /rpmlint.toml ~/rpmbuild/RPMS/*/*.rpm ~/rpmbuild/SRPMS/*.src.rpm

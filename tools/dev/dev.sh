@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs a command in the development image (image/Containerfile, its development stage), as the
+# Runs a command in the development image (images/development/Containerfile), as the
 # developer, in this repository, with their home folder, the host's network,
 # KVM for the VMs, the settings make exports (DEV_ENV, their names), and the
 # host's container engine (ENGINE), whose client in the image reaches it

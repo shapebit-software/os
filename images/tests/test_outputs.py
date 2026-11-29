@@ -1,4 +1,4 @@
-"""image/archive.py: an image archive's digest and labels, and a medium's record."""
+"""images/outputs.py: an image archive's digest and labels, and a medium's record."""
 
 import hashlib
 import importlib.util
@@ -13,7 +13,7 @@ import pytest
 pytestmark = pytest.mark.integration
 
 IMAGE_DIR = pathlib.Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("archive", IMAGE_DIR / "archive.py")
+spec = importlib.util.spec_from_file_location("archive", IMAGE_DIR / "outputs.py")
 archive = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(archive)
 
@@ -88,7 +88,7 @@ def test_a_medium_records_its_system_and_its_own_commit(tmp_path):
 def test_the_command_line_prints_an_archives_digest(tmp_path):
     index = {"manifests": [{"digest": "sha256:abc", "mediaType": MANIFEST}]}
     image = image_archive(tmp_path / "image.tar", index)
-    done = subprocess.run([IMAGE_DIR / "archive.py", "digest", image], capture_output=True, text=True)
+    done = subprocess.run([IMAGE_DIR / "outputs.py", "digest", image], capture_output=True, text=True)
     assert done.stdout == "sha256:abc\n"
 
 

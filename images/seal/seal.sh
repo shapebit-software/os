@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builds a bootable image in two phases: the unsealed image from CONTAINERFILE,
-# with packages/ as the build context and image/ as the context `image`, then
-# IMAGE, sealed with its signed UKI (the seal stage of image/Containerfile;
-# README.md#sealing). Saves the result as
+# with packages/ as the build context, images/ as the context `images`, and
+# LICENSES/ as `license-texts`, then IMAGE, sealed with its signed UKI
+# (images/seal/Containerfile; ../README.md#build). Saves the result as
 # the OCI archive ARCHIVE, which bootc installs from. The system image, the
 # installer medium and the update test's builds are all sealed so.
 # Usage: seal.sh CONTAINERFILE IMAGE ARCHIVE [BUILD_OPTION...]
@@ -40,7 +40,7 @@ keys_id=$({ cat "$KEYS_DIR/$SIGNING_KEY-secureboot.crt"; openssl pkey -in "$KEYS
   sha256sum | cut -d ' ' -f 1)
 
 $ENGINE build --build-arg KEYS_ID="$keys_id" "${secrets[@]}" "$@" -f "$containerfile" -t "$unsealed" \
-  --build-context image=image --build-context license-texts=LICENSES packages
+  --build-context images=images --build-context license-texts=LICENSES packages
 
 # The digest comes from the image as `bootc install` reads it: imported into
 # container storage (an anonymous volume) from an OCI archive.
@@ -54,8 +54,7 @@ digest=$($ENGINE run --rm --privileged \
   tail -n 1)
 [[ $digest =~ ^[0-9a-f]{128}$ ]] || { echo "error: bad composefs digest: $digest" >&2; exit 1; }
 
-# The seal stage starts from the unsealed image alone, but the engine reads
-# every FROM, and the foundation's BASE has no default (image/Containerfile).
+# The seal stage starts from the unsealed image alone.
 $ENGINE build --build-arg UNSEALED="$unsealed" --build-arg COMPOSEFS_DIGEST="$digest" --build-arg KEYS_ID="$keys_id" \
-  --build-arg BASE=scratch "${secrets[@]}" -f image/Containerfile --target seal -t "$image" packages
+  "${secrets[@]}" -f images/seal/Containerfile --target seal -t "$image" packages
 save "$image" "$archive"

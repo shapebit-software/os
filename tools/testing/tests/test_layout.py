@@ -94,7 +94,7 @@ TOP = sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.is_symlink()
 def test_a_root_folders_tests_reach_only_their_own_folder():
     wrong = []
     for folder in TOP:
-        for path in (folder / "tests").rglob("*.py"):
+        for path in (p for tests in folder.rglob("tests") for p in tests.rglob("*.py")):
             depth = len(path.relative_to(folder).parts) - 1
             for number, line in enumerate(path.read_text().splitlines(), 1):
                 for up in re.findall(r"__file__\)(?:\.resolve\(\))?\.parents\[(\d+)\]", line):

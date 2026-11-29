@@ -1,13 +1,13 @@
 """The image build fails on any file in /usr that no RPM owns, or that differs
 from its RPM, beyond the base image's own, the generated caches and the
-build's deliberate changes (packaged.py)."""
+build's deliberate changes (owned.py)."""
 
 import importlib.machinery
 import importlib.util
 import pathlib
 
-loader = importlib.machinery.SourceFileLoader("packaged", str(pathlib.Path(__file__).parents[1] / "packaged.py"))
-packaged = importlib.util.module_from_spec(importlib.util.spec_from_loader("packaged", loader))
+loader = importlib.machinery.SourceFileLoader("owned", str(pathlib.Path(__file__).parents[1] / "owned.py"))
+packaged = importlib.util.module_from_spec(importlib.util.spec_from_loader("owned", loader))
 loader.exec_module(packaged)
 
 

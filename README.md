@@ -69,9 +69,8 @@ Settings are variables at the top of the [Makefile](Makefile), such as
 | Path         | Purpose                                                               |
 | ------------ | --------------------------------------------------------------------- |
 | `packages/`  | ShapeBit's own packages, one folder per feature: `apps`, `assistant`, `boot`, `capture`, `colors`, `dictation`, `downloads`, `extras`, `font`, `homes`, `installer`, `licenses`, `login`, `network`, `portal`, `release`, `repositories`, `shell`, `sound`, `splash`, `system` (requires them all), `updates`, `windows`. |
-| `image/`     | How the images are built: one `Containerfile` with a stage per image (the foundation, the OS, the installer medium, the development image), sealing with the signed UKI, and what describes a build output ([image](image/README.md)). |
+| `images/`    | How the packages become images, a folder each: `foundation`, `development`, `desktop`, `medium`, and `seal`, which signs them with the boot keys; what describes a build output ([images](images/README.md)). |
 | `distribution/` | How a tested build reaches people, and what is published with it: `release.py`, every step of the workflows with GHCR and GitHub's releases; `sources/`, the source RPMs; `sbom/`, the SBOM ([distribution](distribution/README.md)). |
-| `signing/`   | What makes a build ShapeBit's: the keys that sign the boot files and the released image, how they are kept and replaced, and `keys.sh`, which makes them; never the keys themselves ([signing](signing/README.md)). |
 | `tools/`     | What works on ShapeBit, never installed: `dev`, `lint`, `testing`, `machines`, `sync`, `simulator`, `rpm`, each named for the `make` goals it serves ([tools](tools/README.md)). |
 | `LICENSES/`  | The texts of the licenses that REUSE.toml gives the files ([REUSE](https://reuse.software)). |
 | `guidebook/` | The guidebook for people who use ShapeBit, published to the Wiki and the website. |
@@ -87,9 +86,8 @@ needs it, such as `packages/dictation/external/sherpa-onnx/` (a folder with a
 its `tests/`, and their markers say their level
 ([testing](tools/testing/README.md)).
 
-The other folders with code, `image/`, `distribution/`, `signing/`, and
-`tools/`, are what builds, releases, signs, and works on the packages; no
-package installs them. Each keeps to what fits of a package: a README that
+The other folders with code, `images/`, `distribution/`, and `tools/`, are
+what builds, releases, and works on the packages; no package installs them. Each keeps to what fits of a package: a README that
 opens with its place in the pipeline, its tests in its `tests/`, which reach
 only its own folder, and `PACKAGE=` may name it, as in
 `make check PACKAGE=distribution`.
@@ -97,8 +95,7 @@ only its own folder, and `PACKAGE=` may name it, as in
 ## Documentation
 
 - [Guidebook](guidebook/Home.md), for people who use ShapeBit.
-- [Image](image/README.md): how the images are built and sealed;
-  [signing](signing/README.md): what signs them;
+- [Images](images/README.md): how the images are built, sealed, and signed;
   [testing](tools/testing/README.md): the tests, their levels, and the machines;
   [distribution](distribution/README.md): releases, sources, and the SBOM.
 - Each feature's README in [`packages/`](packages/), where its code doesn't

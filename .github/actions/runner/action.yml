@@ -3,7 +3,7 @@
 # job uses; Docker with the containerd image store; GHCR, with the job's token,
 # whose permissions (packages: read or write) decide what it may do there; and,
 # for the VMs, KVM. QEMU, its firmware, and the software TPM are in the
-# development image (image/Containerfile), where make runs.
+# development image (images/desktop/Containerfile), where make runs.
 name: Runner
 description: Prepare the runner for ShapeBit's builds and machines
 inputs:

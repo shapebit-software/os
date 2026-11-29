@@ -1,7 +1,7 @@
 # Licenses: Settings > Licenses, and the license notices
 # that some installed Fedora packages lack, taken from their exact source RPMs
 # by notices.py into /usr/share/licenses/<package>/.
-# Built last in the image build (image/Containerfile), where the
+# Built last in the image build (images/desktop/Containerfile), where the
 # packages the notices are for are installed, with
 #   --define "cache CACHE" --define "notices_licenses $(tools/notices.py --licenses)"
 # where CACHE keeps the downloaded source RPMs between builds, and

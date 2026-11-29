@@ -63,7 +63,7 @@ volume during the installation never leaves memory.
 ## Medium
 
 The medium is the installer image, built with the others in
-[image](../../image/README.md#installer): the sealed OS, this
+[image](../../images/README.md#installer): the sealed OS, this
 package, and the OS as its payload, on a disk that fits a USB drive sold as
 8 GB.
 

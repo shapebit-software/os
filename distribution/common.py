@@ -14,9 +14,9 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-# The build's own description of an image archive (image/archive.py): the
+# The build's own description of an image archive (images/outputs.py): the
 # build comes before distribution, so distribution may read it, not the reverse.
-for path in (HERE, HERE / "sources", HERE / "sbom", ROOT / "image"):
+for path in (HERE, HERE / "sources", HERE / "sbom", ROOT / "images"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 import oci  # noqa: E402

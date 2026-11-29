@@ -2,7 +2,7 @@
 
 How a computer starts ShapeBit with trust, and unlocks its disk: the package
 `shapebit-boot`. The UKI itself is made by
-[the seal stage of the Containerfile](../../image/Containerfile).
+[sealing](../../images/seal/Containerfile).
 
 ## Chain of trust
 

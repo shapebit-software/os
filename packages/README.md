@@ -2,7 +2,7 @@
 
 What the OS is made of: one folder per feature, each a package,
 `shapebit-<folder>`, with everything about the feature. `system` requires
-every feature. [image/](../image/README.md) builds them into the images.
+every feature. [image/](../images/README.md) builds them into the images.
 
 Every feature has the same layout, with only the folders it needs:
 
@@ -42,7 +42,7 @@ live in a repository of its own:
   this tree's.
 - Its spec uses Fedora's own macros, with its tags written out. Source0 is the
   package's folder as a tarball, with the texts of the licenses its License
-  names in `LICENSES/` ([rpmbuild.sh](../image/rpmbuild.sh) makes it), and
+  names in `LICENSES/` ([rpmbuild.sh](../images/rpms.sh) makes it), and
   `%files` lists what it installs.
 - Its tests find its files with `package_dir(__file__)` and another package's
   with `sibling(NAME, __file__)`, which skips where the package is alone.

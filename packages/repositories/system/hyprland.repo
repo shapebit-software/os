@@ -1,4 +1,4 @@
-# The third-party COPR that Hyprland comes from for now (image/Containerfile, its foundation stage).
+# The third-party COPR that Hyprland comes from for now (images/foundation/Containerfile).
 # Shipped beside Fedora's repositories, so that the system records where its
 # packages come from; the image build and distribution/sources/sources.py use it.
 # Off on installed systems, which never fetch from it: the image build and

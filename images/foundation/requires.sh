@@ -17,8 +17,8 @@
 #        requires.sh --tools
 set -euo pipefail
 # Where there is no tools/, as in the foundation's build, there are none.
-TOOLS=${TOOLS:-$(dirname "$(realpath "$0")")/../tools}
-cd "${PACKAGES:-$(dirname "$0")/../packages}"
+TOOLS=${TOOLS:-$(dirname "$(realpath "$0")")/../../tools}
+cd "${PACKAGES:-$(dirname "$0")/../../packages}"
 tools=()
 for list in "$TOOLS"/*/requires; do [ ! -e "$list" ] || tools+=("$(basename "$(dirname "$list")")"); done
 
@@ -50,7 +50,7 @@ fi
 : "${FEDORA_VERSION:?}"
 status=0
 # Fedora's repositories, and the two that the foundation's build turns on
-# (image/Containerfile, its foundation stage); metadata needs no signature check here.
+# (images/foundation/Containerfile); metadata needs no signature check here.
 repos=()
 for repo in hyprland third-party; do
   url=$(sed -n 's/^baseurl=//p' "repositories/system/$repo.repo" | head -1)

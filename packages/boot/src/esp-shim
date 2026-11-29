@@ -5,7 +5,7 @@
 # the certificate that signed it (enroll-this-key.cer, left on the partition
 # for shim's MOK manager). Shim starts grubx64.efi from its own folder; its
 # fbx64.efi is left out, because shim would start that instead.
-# Usage: esp-shim ESP_MOUNTPOINT (packages/installer/tools/medium.sh and the installer's backend)
+# Usage: esp-shim ESP_MOUNTPOINT (images/medium/write.sh and the installer's backend)
 set -euo pipefail
 esp=$1
 shim=$(echo /usr/lib/efi/shim/*/EFI)

@@ -11,7 +11,7 @@ import tempfile
 
 from common import (CANDIDATES, REPOSITORY, REVISION_LABEL, TRUST, VERSION_LABEL, copy, engine, exists, image_label,
                     log, push_sources, releases, run, stdout_to_stderr)
-import archive
+import outputs
 import oci
 import sbom
 import sources
@@ -98,7 +98,7 @@ def candidate(version, image, image_archive, update_archive):
 
 
 def push_candidate(version, image, image_archive, update_archive):
-    digest = archive.image_digest(image_archive)
+    digest = outputs.image_digest(image_archive)
     copy(f"oci-archive:{image_archive}", f"docker://{CANDIDATES}:{version}")
     pushed = run("skopeo", "inspect", "--format", "{{.Digest}}", f"docker://{CANDIDATES}:{version}",
                  capture=True).strip()

@@ -1,0 +1,160 @@
+# Images
+
+In the pipeline: from `packages/`, it makes the foundation, the development
+image, the sealed desktop, and the installer medium, in `build/`; `make
+foundation`, `make dev-image`, `make image`, and `make installer` call it,
+locally and in CI.
+
+How the images are built from the packages of [`packages/`](../packages/README.md):
+a folder per image, each with its Containerfile, built with `packages/` as the
+context, this folder as the context `images`, and [LICENSES](../LICENSES) as
+`license-texts`. The images share one foundation, so the desktop and the tools
+that work on it have the same packages:
+
+```
+fedora-bootc
+  └─ foundation        what ShapeBit's packages run on (their specs' Requires)
+       ├─ development  + the tools that work on ShapeBit
+       └─ desktop      + ShapeBit's packages ─ seal ─▶ desktop
+            └─ medium  + the installer and the desktop as its payload ─ seal ─▶ medium
+```
+
+| Path | What it is |
+| --- | --- |
+| [foundation/](foundation/) | The foundation: `build.sh` builds it, or takes the published one made from the same recipe; `requires.sh` lists what the specs require. |
+| [development/](development/) | The development image: the foundation with what the tools run with. |
+| [desktop/](desktop/) | The desktop: every package built and installed on the foundation; `owned.py` fails the build on a file under `/usr` that no package owns, or that differs from its package. |
+| [medium/](medium/) | The installer medium: `write.sh` writes it to `build/installer.img`. |
+| [seal/](seal/) | Sealing: `seal.sh` builds a bootable image and seals it with its signed UKI, saved as an OCI archive; `keys.sh` makes the keys it signs with ([Keys](#keys)). |
+| [rpms.sh](rpms.sh), [rpmlint.toml](rpmlint.toml) | Building ShapeBit's packages from their folders, and the rpmlint findings that are accepted. |
+| [outputs.py](outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testing](../tools/testing/README.md)) and [distribution/](../distribution/README.md) read build outputs through it. |
+
+CI tags the sealed OS `os/candidate:<version>`; once its tests pass,
+Release copies it, unchanged, to `os:<version>` and `os:stable`
+([distribution](../distribution/README.md)). How the built OS is tested is in
+[`tools/testing/`](../tools/testing/README.md); the development image's own scripts are
+in [`tools/`](../tools/README.md). The commands are in the
+[README](../README.md#usage) at the root.
+
+## Foundation
+
+[requires.sh](foundation/requires.sh) lists what the specs require;
+the foundation installs it in one transaction, without weak dependencies, so
+every package is there because a spec requires it. The OS and the development
+image start from the same foundation (`FOUNDATION`), built by the same engine
+(`ENGINE`).
+
+- **Locally**, `make foundation` builds it, and the engine's cache keeps it
+  until what the specs require changes.
+- **In CI**, Candidate builds it without a cache, so a release gets Fedora's
+  updates, and pushes it to `ghcr.io/shapebit-software/os/foundation`, tagged
+  with the commit and as `latest`. Verification pulls `latest`, so its jobs
+  don't install the packages again; it builds its own only when what the
+  specs require changed.
+
+## Build
+
+`make image` ([seal.sh](seal/seal.sh)) builds in two phases:
+
+1. The [desktop's Containerfile](desktop/Containerfile) builds every package at the image's
+   version and commit on the foundation, with every time in them the
+   commit's, so a commit always gives the same packages; rpmlint checks them.
+   [owned.py](desktop/owned.py) fails the build on a file under `/usr` that
+   no RPM owns, or that differs from its RPM, compared with Fedora's bootc
+   image. The image ships no AI model, and `generic-logos` replaces Fedora's,
+   as Fedora's trademark guidelines ask.
+2. [seal's Containerfile](seal/Containerfile) adds the signed UKI, whose
+   command line pins the OS's composefs digest and which carries signed
+   PCR 11 values ([packages/boot](../packages/boot/README.md)), with the keys
+   of `SIGNING_KEY` ([Keys](#keys)).
+
+The result is `build/image.tar`.
+
+## Installer
+
+`make installer` builds the medium in the same two phases.
+The [medium's Containerfile](medium/Containerfile) adds, to the sealed
+OS (`IMAGE`), the installer as a package
+([packages/installer](../packages/installer/README.md)) at the image's
+version, with what it requires, such as the `cage` kiosk compositor that
+shows it, and the same sealed OS, as an OCI layout, as the payload. Of the
+OS, the medium keeps only the features it boots and installs with, and every
+license text; the desktop and its apps go, so that it fits beside the
+payload. Sealing then replaces the OS's UKI with the medium's own, whose
+composefs digest covers all of it. So the Installer workflow builds from the
+released `os:<version>` alone, and no unsealed image is kept anywhere.
+
+[medium.sh](../images/medium/write.sh) writes the result to `build/installer.img`:
+an EFI System Partition and one unencrypted, compressed Btrfs filesystem,
+7 GiB in all, so that it fits a USB drive sold as 8 GB. The medium holds no
+secrets. Its record, `build/installer.img.json` ([outputs.py](outputs.py) `medium`),
+names the OS it installs: its version, which is also the installer's, and its
+image digest. `make pull-installer` (`distribution/release.py pull-installer`) takes
+a published one instead.
+
+## Not yet implemented
+
+- Trial boots with automatic rollback ([packages/updates](../packages/updates/README.md)).
+- NvPCR measurements: since systemd 262 they are initialized only from the
+  initrd, through a PCR policy signed for it (`ukify --sign-initrd-pcrs`),
+  which the UKI doesn't have yet. The TPM policy doesn't use them.
+- A minimal signed recovery UKI.
+
+## Keys
+
+What makes a build ShapeBit's: the keys that sealing signs it with, how they
+are kept, and how they are replaced; never the keys themselves. The key that
+signs releases for updates is the release's
+([distribution](../distribution/README.md#signing)).
+
+A build is signed with two keys of `SIGNING_KEY`, so that each can be
+replaced on its own:
+
+| Key | Signs | If it leaks |
+| --- | --- | --- |
+| Secure Boot (`*-secureboot.key`, `.crt`, the MOK people enroll) | systemd-boot and the UKI | Its holder can boot their code on every machine that enrolled it; without the PCR key, the TPM still refuses to unlock the disk. |
+| PCR (`*-pcr.key`) | The expected PCR 11 values in each UKI | Alone, nothing boots. |
+
+- **Development keys** (`dev-*`, "ShapeBit Development") are generated in
+  `build/keys/` by [keys.sh](seal/keys.sh). The checks of pushes and pull requests
+  use throwaway ones. They are trusted only by the developer's machines.
+- **Release keys** ("ShapeBit") sign every candidate, so every release.
+  `make release-key KEYS_DIR=<directory>` generates them once; builds never
+  do. They are the secrets `RELEASE_SECUREBOOT_KEY` and `RELEASE_PCR_KEY` of
+  the GitHub environment **Signing**, used only by the build jobs of the
+  Candidate and Installer workflows on `main`, and removed from the runner
+  before tests run ([test_workflows.py](../.github/tests/test_workflows.py)).
+  Inside a build, only the steps that sign see them, as build secrets.
+- Both are RSA-2048, which shim and every TPM accept. Firmware and shim don't
+  check certificate dates; replacing a key retires it.
+- An installer enrolls the TPM with the PCR key of its own UKI, so an
+  installer and the release it carries share the PCR key.
+
+**Limit.** During those builds the keys are files on a GitHub-hosted runner,
+which also runs the packages' scripts. Next: sign in jobs that receive only
+unsigned binaries, or through PKCS#11 from a KMS or HSM (`sbsign` and `ukify`
+support it); it takes two rounds, because the signed systemd-boot is in
+`/usr`, inside the digest that the UKI pins. The goal is an offline root key
+that delegates to release, boot, PCR, and repository keys in hardware-backed
+storage.
+
+
+### Rotation
+
+Planned; it needs code in a release that runs on every machine.
+
+- *PCR key*: release a UKI whose PCR 11 values are signed with both keys
+  (`ukify` takes several `--pcr-private-key`), with a one-time service that
+  enrolls a TPM slot for the new key with `systemd-cryptenroll` and wipes the
+  old one. Once every machine has run it, sign with the new key only. A
+  machine that missed it asks for its recovery key once.
+- *Secure Boot key*: release a build, still signed with the old key, that
+  queues the new certificate with `mokutil --import`, which the person
+  confirms at the next boot. The same release must enroll a TPM slot for the
+  new PCR 7 value (predicted with `systemd-pcrlock`), since shim measures the
+  certificate into PCR 7. Then sign with the new key and queue removal of the
+  old one (`mokutil --delete`).
+- *After a Secure Boot key leak*, nobody can revoke it remotely: every MOK
+  change needs the person at the machine. Also queue the old certificate in
+  shim's deny list (`mokutil --mokx --import`). This is why the keys stay off
+  runners as much as possible and have an offline backup.

@@ -5,10 +5,10 @@
 # one Btrfs filesystem with the @base and @machine subvolumes, compressed so that
 # the medium fits a USB drive sold as 8 GB. The layout and install run inside the
 # image, which ships every tool used.
-# Usage: medium.sh (called by `make installer`).
+# Usage: write.sh (called by `make installer`).
 set -euo pipefail
 : "${ENGINE:?}" "${INSTALLER_IMAGE:?}" "${BUILD:?}" "${MEDIUM:?}" "${MEDIUM_SIZE:?}"
-cd "$(dirname "$0")/../../.."
+cd "$(dirname "$0")/../.."
 
 archive=$BUILD/installer.tar
 [[ -f $archive ]] || { echo "error: $archive not found; run 'make installer'" >&2; exit 1; }

@@ -223,7 +223,7 @@ def wait_until(predicate, timeout=30, interval=1):
 
 
 def recorded(file, key):
-    """A value of the record beside a medium or a disk (image/archive.py medium)."""
+    """A value of the record beside a medium or a disk (images/outputs.py medium)."""
     file = pathlib.Path(file)
     return json.loads(file.with_name(file.name + ".json").read_text())[key]
 
@@ -236,9 +236,9 @@ def checks_medium(medium):
 
 
 def archive():
-    """The build's description of its image archives (image/archive.py):
+    """The build's description of its image archives (images/outputs.py):
     the tests come after the build, so they read it."""
-    spec = importlib.util.spec_from_file_location("archive", ROOT / "image/archive.py")
+    spec = importlib.util.spec_from_file_location("archive", ROOT / "images/outputs.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

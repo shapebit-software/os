@@ -8,8 +8,8 @@ both depend on the build and not on each other.
 The digest is that of the archive's own manifest: `skopeo inspect` reports
 Docker's outer index instead, which nests the manifest beside an attestation.
 
-Usage: archive.py digest ARCHIVE                    the archive's digest
-       archive.py medium ARCHIVE MEDIUM REVISION    write MEDIUM.json, the record
+Usage: outputs.py digest ARCHIVE                    the archive's digest
+       outputs.py medium ARCHIVE MEDIUM REVISION    write MEDIUM.json, the record
                                                     of MEDIUM, made from ARCHIVE
 """
 

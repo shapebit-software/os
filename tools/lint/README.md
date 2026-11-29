@@ -13,5 +13,5 @@ it.
 Its requires are the tools: also qmllint, which a feature's own `lint`
 target runs (the shell's), reuse, for every file's license, and
 license-validate, for each spec's License. Checks of this repository as a
-whole, such as what the specs require from Fedora (`image/requires.sh
+whole, such as what the specs require from Fedora (`images/foundation/requires.sh
 --check`), stay with what they check.

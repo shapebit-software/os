@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 from common import INSTALLERS, REPOSITORY, VERSION_LABEL, copy, exists, image_label, log, push_sources, stdout_to_stderr
-import archive
+import outputs
 import oci
 import sources
 
@@ -51,7 +51,7 @@ def installer(version, installer_image, medium, os_sources):
     log(f"{len(added)} source RPMs of the OS it carries, beyond the installer's")
     sources.write_tar(work / "sources", work / SOURCES_TAR)
     record_path = medium.with_name(medium.name + ".json")
-    record = json.loads(record_path.read_text()) | {"sources_sha256": archive.sha256(work / SOURCES_TAR)}
+    record = json.loads(record_path.read_text()) | {"sources_sha256": outputs.sha256(work / SOURCES_TAR)}
     record_path.write_text(json.dumps(record, indent=2) + "\n")
     shutil.copyfile(record_path, work / RECORD_FILE)
     with open(work / MEDIUM_FILE, "wb") as out:
@@ -69,7 +69,7 @@ def installer_files(version, directory):
         oci.pull(f"{INSTALLERS}:{version}-sources", work)
         sources.write_tar(work, directory / SOURCES_TAR)
     expected = json.loads((directory / RECORD_FILE).read_text())["sources_sha256"]
-    if archive.sha256(directory / SOURCES_TAR) != expected:
+    if outputs.sha256(directory / SOURCES_TAR) != expected:
         sys.exit(f"error: {SOURCES_TAR} differs from the record")
 
 
@@ -87,7 +87,7 @@ def pull_installer(ref, medium):
         with lzma.open(work / "files" / MEDIUM_FILE) as source, open(medium, "wb") as out:
             shutil.copyfileobj(source, out, 1024 * 1024)
         record = json.loads((work / "files" / RECORD_FILE).read_text())
-    if archive.sha256(medium) != record["medium_sha256"]:
+    if outputs.sha256(medium) != record["medium_sha256"]:
         sys.exit(f"error: {medium} differs from its record")
     medium.with_name(medium.name + ".json").write_text(json.dumps(record, indent=2) + "\n")
     log(f"Pulled installer {record['version']} from {ref}")

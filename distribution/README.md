@@ -46,7 +46,7 @@ signatures (`release.py prune`).
 ## Steps
 
 1. **Build.** Weekly or by hand, a fresh build picks up Fedora's updates and
-   is signed with the release keys ([signing](../signing/README.md)).
+   is signed with the release keys ([images](../images/README.md#keys)).
 2. **Test** on the path installed computers take: the published installer
    installs `stable`, which updates to the candidate
    ([Testing](../README.md#testing)). Only a build that passes everything
@@ -75,6 +75,26 @@ Third-party software comes from Fedora (into the image), and from Flathub and
 Fedora's Flatpaks (onto the computer); ShapeBit mirrors none of it.
 ShapeBit's own apps, when there are any, will be published in a Flatpak
 repository of its own, built with [AetherPak](https://github.com/aetherpak/actions).
+
+## Signing
+
+A release is signed, as it is promoted, with its own key; the boot files were
+signed when the build was sealed ([images](../images/README.md#keys)).
+
+- **The release image key** (`release-image.key`, sigstore, made by
+  `make release-key` with no passphrase, [keys.sh](keys.sh)) signs each release's image as the
+  Release workflow promotes it; computers accept updates only with its
+  signature ([packages/updates](../packages/updates/README.md#signed-updates)).
+  It is the secret `RELEASE_IMAGE_KEY` of the environment **Release**, a file
+  on the runner only while `release.py promote` runs
+  ([test_workflows.py](../.github/tests/test_workflows.py)); its public half,
+  `packages/updates/data/release-image.pub`, is committed, and every build trusts it.
+  If it leaks, its holder can offer updates that computers accept, but only
+  from `ghcr.io/shapebit-software/os`, and they boot only if Secure Boot's key
+  signed them too. To replace it: release a build that trusts both keys,
+  then one that trusts the new key only.
+- Promotion never re-signs boot files, so a development build can never become
+  a release. Whoever can approve a release can ship code to every computer.
 
 ## Planned
 

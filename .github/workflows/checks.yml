@@ -15,7 +15,7 @@ permissions:
 
 env:
   ENGINE: docker
-  # The foundation that Candidate published last (image/README.md#foundation),
+  # The foundation that Candidate published last (images/README.md#foundation),
   # which make takes when what the specs require is unchanged.
   FOUNDATION_CACHE: ghcr.io/shapebit-software/os/foundation:latest
 
@@ -38,7 +38,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: tools/testing/src/testing/changed.py "$BASE" | tee -a "$GITHUB_ENV"
       - uses: ./.github/actions/runner
-      # In the development image (image/Containerfile), as on a developer's computer.
+      # In the development image (images/desktop/Containerfile), as on a developer's computer.
       - name: Development image
         run: make dev-image
       - name: Lint

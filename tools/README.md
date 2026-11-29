@@ -16,7 +16,7 @@ is named for the `make` goals it serves:
 | [rpm/](rpm/README.md) | What every package keeps to, and `make rpm`: building and publishing the external packages (`external/`). |
 
 A tool with a `requires` lists what it runs with, which the development image
-installs: [Containerfile](../image/Containerfile), its development stage, the
+installs: [Containerfile](../images/development/Containerfile), the
 foundation with what the installer builds with and what the tools run with.
 CI uses it too.
 
@@ -27,7 +27,7 @@ developers and CI alike: lint, validate, the unit tests, the image builds, and
 the VMs and checks of the built OS. Changes are seen on a real ShapeBit: a VM,
 or this computer when it runs ShapeBit. Only the container engine runs on the
 host; its client in the image reaches it through its socket
-([image](../image/README.md)).
+([image](../images/README.md)).
 
 ## One package at a time
 

@@ -12,7 +12,7 @@ from testing import package_dir
 pytestmark = pytest.mark.integration
 
 PACKAGES = package_dir(__file__).parents[1] / "packages"
-# What the image build defines for some specs (image/Containerfile).
+# What the image build defines for some specs (images/desktop/Containerfile).
 DEFINES = ["image_version 1", "image_revision 0", "signed_dir /nonexistent", "systemd_boot 1-1",
            "notices_licenses MIT", "cache /nonexistent"]
 SPECS = sorted(PACKAGES.glob("*/*.spec"))
