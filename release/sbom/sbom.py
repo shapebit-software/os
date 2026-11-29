@@ -1,4 +1,4 @@
-"""The software bill of materials of IMAGE, as SPDX 2.3 JSON (distribution/sbom/README.md).
+"""The software bill of materials of IMAGE, as SPDX 2.3 JSON (release/sbom/README.md).
 
 syft (SYFT_IMAGE, pinned by digest) scans the image's filesystem from inside a container of it:
 its binary is mounted read-only, the container has no network, and nothing is
@@ -11,7 +11,7 @@ that each RPM declares it bundles (Fedora's `Provides: bundled(...)`, as in
 the external packages), and the models that are extras (the image's extras.json), as
 optional components.
 
-generate() writes IMAGE's sbom.spdx.json to a directory; distribution/release.py
+generate() writes IMAGE's sbom.spdx.json to a directory; release/release.py
 pushes it as an OCI artifact. ENGINE runs the containers.
 """
 

@@ -1,10 +1,10 @@
-"""distribution/candidate.py: a candidate's record, and its notes, on made-up
+"""desktop.py, a candidate: a candidate's record, and its notes, on made-up
 packages and package versions."""
 
 import json
 import subprocess
 
-import candidate
+import desktop
 import pytest
 
 pytestmark = pytest.mark.integration
@@ -22,7 +22,7 @@ SOURCES = "ghcr.io/shapebit-software/os:1-sources"
 
 
 def changes(old, new):
-    return candidate.package_changes(candidate.read_packages(old), candidate.read_packages(new))
+    return desktop.package_changes(desktop.read_packages(old), desktop.read_packages(new))
 
 
 def test_lists_added_removed_and_updated_packages_by_name():
@@ -40,7 +40,7 @@ def test_a_package_keeps_all_its_versions():
 
 
 def test_notes_name_the_build_and_its_changes():
-    notes = candidate.notes(DIGEST, SOURCES, "abc123", "abc123 Fix a thing\n", "a 1-1\n", "a 1-2\n")
+    notes = desktop.notes(DIGEST, SOURCES, "abc123", "abc123 Fix a thing\n", "a 1-1\n", "a 1-2\n")
     assert notes.startswith("- Image digest: `sha256:aaa`\n- Sources: `ghcr.io/shapebit-software/os:1-sources`\n")
     assert "- Commit: `abc123`\n" in notes
     assert "```\nabc123 Fix a thing\n```" in notes
@@ -48,18 +48,18 @@ def test_notes_name_the_build_and_its_changes():
 
 
 def test_notes_say_when_nothing_changed():
-    notes = candidate.notes(DIGEST, SOURCES, "abc123", "", "a 1-1\n", "a 1-1\n")
+    notes = desktop.notes(DIGEST, SOURCES, "abc123", "", "a 1-1\n", "a 1-1\n")
     assert "```\nNone\n```" in notes
     assert notes.endswith("## Packages changed since stable\nNone\n")
 
 
 def test_notes_of_a_bootstrap_say_that_no_update_tested_it():
-    notes = candidate.notes(DIGEST, SOURCES, "abc123", "", "", "a 1-1\n", bootstrap=True)
+    notes = desktop.notes(DIGEST, SOURCES, "abc123", "", "", "a 1-1\n", bootstrap=True)
     assert notes.startswith("**Bootstrap:** not tested by an update")
 
 
 def test_a_candidate_is_recorded_by_digest():
-    record = candidate.candidate_record("202611180300", "abc123", "sha256:img", "sha256:src", None, TRUST)
+    record = desktop.candidate_record("202611180300", "abc123", "sha256:img", "sha256:src", None, TRUST)
     assert record == {
         "version": "202611180300",
         "revision": "abc123",
@@ -83,7 +83,7 @@ def git_history(path, *messages):
 def test_notes_list_the_commits_since_stables(tmp_path, monkeypatch):
     first, _ = git_history(tmp_path, "first", "second")
     monkeypatch.chdir(tmp_path)
-    assert [line.split()[1] for line in candidate.commits_since(first).splitlines()] == ["second"]
+    assert [line.split()[1] for line in desktop.commits_since(first).splitlines()] == ["second"]
 
 
 def test_notes_list_every_commit_when_stables_is_gone_or_unknown(tmp_path, monkeypatch):
@@ -92,4 +92,4 @@ def test_notes_list_every_commit_when_stables_is_gone_or_unknown(tmp_path, monke
     git_history(tmp_path, "first", "second")
     monkeypatch.chdir(tmp_path)
     for revision in ("48ba8d02356b70b42012ed8bec1294b72b331a8d", None):
-        assert len(candidate.commits_since(revision).splitlines()) == 2
+        assert len(desktop.commits_since(revision).splitlines()) == 2

@@ -1,5 +1,5 @@
 # Releases the candidate of the draft release, which the Candidate workflow
-# tested (distribution/release.py promote): copies what its record names, by digest,
+# tested (release/release.py promote): copies what its record names, by digest,
 # unchanged, to the public os:<version>, -sources and -sbom, signs the image
 # with the release image key, checks the signature as computers do, moves
 # os:stable to it, and publishes the release. With "Undo", instead moves
@@ -48,9 +48,9 @@ jobs:
 
       - name: Undo the last release
         if: inputs.undo
-        run: distribution/release.py undo
+        run: release/release.py undo
 
-      # distribution/README.md#signing: the image key is a file only while promote runs.
+      # release/README.md#signing: the image key is a file only while promote runs.
       - name: Release the draft's candidate
         if: ${{ !inputs.undo }}
         env:
@@ -60,7 +60,7 @@ jobs:
           install -m 600 /dev/null "$RUNNER_TEMP/image.key"
           trap 'rm -f "$RUNNER_TEMP/image.key"' EXIT
           printf '%s\n' "$IMAGE_KEY" >"$RUNNER_TEMP/image.key"
-          distribution/release.py promote "$RUNNER_TEMP/image.key"
+          release/release.py promote "$RUNNER_TEMP/image.key"
 
   # What is no longer downloadable for a reason is deleted, with its sources.
   # Deleting needs this repository's Admin role on the package (Package
@@ -76,4 +76,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/runner
       - name: Delete the versions of os that are no longer needed
-        run: distribution/release.py prune
+        run: release/release.py prune

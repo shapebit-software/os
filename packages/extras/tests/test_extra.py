@@ -342,6 +342,6 @@ def test_each_extra_lists_committed_license_texts():
 
 
 def test_each_credit_has_an_spdx_license_id():
-    # A single ID: the SBOM (distribution/sbom) and the notice, which links to its page on spdx.org.
+    # A single ID: the SBOM (release/sbom) and the notice, which links to its page on spdx.org.
     entries = json.loads((HERE / "data" / "extras.json").read_text())
     assert all(re.fullmatch(r"[A-Za-z0-9.+-]+", c["license"]) for e in entries for c in e["credits"])

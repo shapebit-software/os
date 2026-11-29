@@ -1,4 +1,4 @@
-"""distribution/'s modules, which import each other by name, for its tests."""
+"""release/'s modules, which import each other by name, for its tests."""
 
 import pathlib
 import sys

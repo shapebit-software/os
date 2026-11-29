@@ -25,7 +25,7 @@ containers-common's in `/usr` (there are no drop-ins), requires it, with the
 key's public half, `release-image.pub`, installed as
 `/usr/share/pki/containers/shapebit-os.pub`. The signatures are beside the
 images in the registry (`shapebit-os.yaml`). The Release workflow signs each
-release as it copies it to `os` ([distribution](../../distribution/README.md)); every
+release as it copies it to `os` ([release](../../release/README.md)); every
 build trusts the release key, since only releases are ever on GHCR. Other
 sources, such as the installer's payload and the local registry of the
 update test, are not checked: their images come from the machine itself.

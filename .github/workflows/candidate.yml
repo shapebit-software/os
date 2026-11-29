@@ -1,8 +1,8 @@
 # Builds one OS image a week, or when started by hand, and tests it on the path
-# that existing systems take (distribution/README.md#steps): the installer on the
+# that existing systems take (release/README.md#steps): the installer on the
 # download site (os/installer:stable) installs stable, which updates to the
 # candidate. The candidate goes to the private os/candidate:<version>, which
-# the test jobs pull, with its sources and SBOM (distribution/release.py candidate).
+# the test jobs pull, with its sources and SBOM (release/release.py candidate).
 # Only if every test passes does it write the draft release, with the
 # candidate's record, for the Release workflow. Its first job builds the
 # foundation without a cache, so that it picks up Fedora's updates, and pushes
@@ -122,7 +122,7 @@ jobs:
 
       - name: Push the candidate, with its sources and SBOM
         id: push
-        run: distribution/release.py candidate "$IMAGE_VERSION" localhost/shapebit-os:dev build/image.tar build/image-next2.tar >>"$GITHUB_OUTPUT"
+        run: release/release.py candidate "$IMAGE_VERSION" localhost/shapebit-os:dev build/image.tar build/image-next2.tar >>"$GITHUB_OUTPUT"
 
   # Install stable without the UI, update to the candidate through the update
   # registry, run the system tests on it, then update again and roll back.
@@ -174,5 +174,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          distribution/release.py draft "${{ needs.build.outputs.version }}" "${{ needs.build.outputs.digest }}"
+          release/release.py draft "${{ needs.build.outputs.version }}" "${{ needs.build.outputs.digest }}"
           ${{ inputs.bootstrap && '--bootstrap' || '' }}

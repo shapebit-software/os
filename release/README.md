@@ -1,4 +1,4 @@
-# Distribution
+# Release
 
 In the pipeline: from a tested build in `build/` (the sealed OS and the
 medium), it makes releases on GHCR and GitHub; the workflows call it through
@@ -15,11 +15,10 @@ the jobs that only release run it on the runner, without the development image.
 | Path | What it is |
 | --- | --- |
 | `release.py` | The command line that the workflows call; only that. |
-| `candidate.py` | A candidate: pushed to `os/candidate` with its sources and SBOM, then its draft release, notes, and record. |
-| `channel.py` | `os:stable`, which computers update from: promote (sign, verify as computers do), undo, prune. |
-| `medium.py` | The installer medium: the OS it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
-| `common.py` | What they share: the GHCR packages, the trust files, commands, skopeo copies, GitHub's releases. |
-| `oci.py` | OCI artifacts of plain files, pushed and pulled with [ORAS](https://oras.land) from its pinned image; registry digests. |
+| `desktop.py` | The desktop, in order: a candidate pushed to `os/candidate` with its sources and SBOM, then its draft release, notes, and record; then `os:stable`, which computers update from: promote (sign, verify as computers do), undo, prune. |
+| `medium.py` | The installer medium: the desktop it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
+| `registry.py` | What they share: the GHCR packages, the trust files, commands, skopeo copies, OCI artifacts of plain files, pushed and pulled with [ORAS](https://oras.land) from its pinned image, registry digests, GitHub's releases. |
+| `keys.sh` | Makes the release image key once ([Signing](#signing)). |
 | [sources/](sources/README.md) | The source RPMs of each build, which the licenses ask for. |
 | [sbom/](sbom/README.md) | The software bill of materials of each build, for license reviews and security scanners. |
 

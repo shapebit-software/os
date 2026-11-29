@@ -29,8 +29,8 @@ as soon as Fedora ships Hyprland: remove `hyprland.repo` and the COPR from
 
 ShapeBit builds what the image needs and Fedora lacks as RPMs, so it installs
 like any other package: its license texts reach `/usr/share/licenses`, its
-source RPM reaches the published sources (`distribution/sources/sources.py`), and
-what it bundles reaches the SBOM (`distribution/sbom/sbom.py` reads
+source RPM reaches the published sources (`release/sources/sources.py`), and
+what it bundles reaches the SBOM (`release/sbom/sbom.py` reads
 `Provides: bundled(...)`). Each lives in the feature that needs it, which
 requires it:
 
@@ -60,7 +60,7 @@ requires it:
   `https://os.shapebit.software/rpms/fedora-VERSION-{x86_64,source}/`, the
   custom domain of this repository's Pages site (a CNAME record to
   `shapebit-software.github.io`).
-- The image build and `distribution/sources/sources.py` read it through
+- The image build and `release/sources/sources.py` read it through
   `third-party.repo`; dnf checks the repository's signature with
   `third-party.asc`; the metadata holds each RPM's SHA-256. `make validate`
   checks each external package's `License` against Fedora's list.

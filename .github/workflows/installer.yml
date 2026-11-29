@@ -61,7 +61,7 @@ jobs:
       # The payload, and its sources; the build starts from the same image, IMAGE.
       - name: Pull the released system and its sources
         id: system
-        run: distribution/release.py stable build/image.tar "$RUNNER_TEMP/os-sources" | tee -a "$GITHUB_OUTPUT" "$GITHUB_ENV"
+        run: release/release.py stable build/image.tar "$RUNNER_TEMP/os-sources" | tee -a "$GITHUB_OUTPUT" "$GITHUB_ENV"
 
       - uses: ./.github/actions/release-keys
         with:
@@ -75,7 +75,7 @@ jobs:
         run: rm -rf "$RUNNER_TEMP/keys"
 
       - name: Push the installer and its sources
-        run: distribution/release.py installer "$VERSION" localhost/shapebit-os-installer:dev build/installer.img "$RUNNER_TEMP/os-sources"
+        run: release/release.py installer "$VERSION" localhost/shapebit-os-installer:dev build/installer.img "$RUNNER_TEMP/os-sources"
 
   # Install from the medium, without its UI, and run the system tests.
   scripted:
@@ -115,7 +115,7 @@ jobs:
       - uses: ./.github/actions/runner
 
       - name: Pull the installer and its sources
-        run: distribution/release.py installer-files "$VERSION" build/upload
+        run: release/release.py installer-files "$VERSION" build/upload
 
       - name: Prepare the upload key
         env:

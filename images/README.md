@@ -27,11 +27,11 @@ fedora-bootc
 | [medium/](medium/) | The installer medium: `write.sh` writes it to `build/installer.img`. |
 | [seal/](seal/) | Sealing: `seal.sh` builds a bootable image and seals it with its signed UKI, saved as an OCI archive; `keys.sh` makes the keys it signs with ([Keys](#keys)). |
 | [rpms.sh](rpms.sh), [rpmlint.toml](rpmlint.toml) | Building ShapeBit's packages from their folders, and the rpmlint findings that are accepted. |
-| [outputs.py](outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testing](../tools/testing/README.md)) and [distribution/](../distribution/README.md) read build outputs through it. |
+| [outputs.py](outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testing](../tools/testing/README.md)) and [release/](../release/README.md) read build outputs through it. |
 
 CI tags the sealed OS `os/candidate:<version>`; once its tests pass,
 Release copies it, unchanged, to `os:<version>` and `os:stable`
-([distribution](../distribution/README.md)). How the built OS is tested is in
+([release](../release/README.md)). How the built OS is tested is in
 [`tools/testing/`](../tools/testing/README.md); the development image's own scripts are
 in [`tools/`](../tools/README.md). The commands are in the
 [README](../README.md#usage) at the root.
@@ -89,7 +89,7 @@ an EFI System Partition and one unencrypted, compressed Btrfs filesystem,
 7 GiB in all, so that it fits a USB drive sold as 8 GB. The medium holds no
 secrets. Its record, `build/installer.img.json` ([outputs.py](outputs.py) `medium`),
 names the OS it installs: its version, which is also the installer's, and its
-image digest. `make pull-installer` (`distribution/release.py pull-installer`) takes
+image digest. `make pull-installer` (`release/release.py pull-installer`) takes
 a published one instead.
 
 ## Not yet implemented
@@ -105,7 +105,7 @@ a published one instead.
 What makes a build ShapeBit's: the keys that sealing signs it with, how they
 are kept, and how they are replaced; never the keys themselves. The key that
 signs releases for updates is the release's
-([distribution](../distribution/README.md#signing)).
+([release](../release/README.md#signing)).
 
 A build is signed with two keys of `SIGNING_KEY`, so that each can be
 replaced on its own:

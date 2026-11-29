@@ -1,4 +1,4 @@
-"""distribution/sources/sources.py, without containers or registries."""
+"""release/sources/sources.py, without containers or registries."""
 
 import hashlib
 import importlib.util

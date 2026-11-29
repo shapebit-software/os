@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """How a build becomes a release (README.md): every step that the workflows
 take with GHCR and GitHub's releases, so that the workflows only call it. Each
-step lives with its part, where what it decides is tested: candidate.py,
-channel.py, medium.py, and what they share in common.py. This file is only the
+step lives with the image it releases, where what it decides is tested:
+desktop.py, medium.py, and what they share in registry.py. This file is only the
 command line.
 
 Usage, for developers and image builds:
@@ -30,8 +30,7 @@ Usage, in the workflows (.github/workflows):
 
 import sys
 
-import candidate
-import channel
+import desktop
 import medium
 import sbom
 
@@ -39,11 +38,11 @@ import sbom
 COMMANDS = {
     "pull-installer": (2, None, medium.pull_installer),
     "sbom": (2, None, sbom.generate),
-    "candidate": (4, None, candidate.candidate),
-    "draft": (2, "--bootstrap", candidate.draft),
-    "promote": (1, None, channel.promote),
-    "undo": (0, None, channel.undo),
-    "prune": (0, "--dry-run", channel.prune),
+    "candidate": (4, None, desktop.candidate),
+    "draft": (2, "--bootstrap", desktop.draft),
+    "promote": (1, None, desktop.promote),
+    "undo": (0, None, desktop.undo),
+    "prune": (0, "--dry-run", desktop.prune),
     "stable": (2, None, medium.stable),
     "installer": (4, None, medium.installer),
     "installer-files": (2, None, medium.installer_files),

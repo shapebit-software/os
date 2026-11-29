@@ -1,6 +1,6 @@
 """GitHub workflows and actions: third-party actions are pinned to a commit SHA
 (.github/dependabot.yml), the release keys are present only for signing builds,
-and the image key only while a release is promoted (images/README.md#keys, distribution/README.md#signing)."""
+and the image key only while a release is promoted (images/README.md#keys, release/README.md#signing)."""
 
 import pathlib
 import re
@@ -61,7 +61,7 @@ def test_the_image_key_is_a_file_only_while_a_release_is_promoted():
     step = workflow[workflow.index("secrets.RELEASE_IMAGE_KEY"):]
     step = step[:step.index("\n\n")]
     assert """trap 'rm -f "$RUNNER_TEMP/image.key"' EXIT""" in step
-    assert step.rstrip().endswith('distribution/release.py promote "$RUNNER_TEMP/image.key"')
+    assert step.rstrip().endswith('release/release.py promote "$RUNNER_TEMP/image.key"')
 
 
 def test_steps_fail_when_a_piped_command_fails():

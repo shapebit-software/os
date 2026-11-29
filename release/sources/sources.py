@@ -1,13 +1,13 @@
 """The source RPMs next to each published binary: that of every installed RPM,
 whatever its license label says, as labels can be incomplete or use unfamiliar
-names (distribution/sources/README.md). Reads the packages from IMAGE, and downloads their
+names (release/sources/README.md). Reads the packages from IMAGE, and downloads their
 source RPMs in a container of IMAGE, with dnf from Fedora's repositories, the
 Hyprland COPR and ShapeBit's own, which the image ships (packages/repositories), or
 from Fedora's Koji for a version that the repositories no longer have. Fails if any is missing. COPR deletes old
 builds, so this runs right after a build, while the repositories still match.
 
 collect() puts them in a directory, and write_tar() writes them as a tar that
-the same files always give byte for byte. distribution/release.py calls them and
+the same files always give byte for byte. release/release.py calls them and
 publishes what they make. ENGINE runs the containers.
 """
 

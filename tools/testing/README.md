@@ -29,7 +29,7 @@ refuses belongs at the next one.
 A package's `tests/` holds `test_*.py` (pytest), `tst_*` (Qt: CTest's, and the
 QML tests that the plugin runs), `conftest.py`, `CMakeLists.txt`, and `data/`
 folders, in whatever folders it likes; and `e2e/`, its openQA modules and
-needles. `image/`, `distribution/`, every tool, and `.github/` have one too.
+needles. `image/`, `release/`, every tool, and `.github/` have one too.
 [test_layout.py](tests/test_layout.py) fails on a test anywhere else.
 
 ## Rules
@@ -177,7 +177,7 @@ installation.
 | --- | --- | --- |
 | Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](src/testing/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
 | Candidate | Weekly (Monday, UTC), or by hand | Builds the image without a cache, signed with the release keys, with its sources and SBOM; installs `stable` with `os/installer:stable`, updates it to the candidate, runs the system tests and openQA's desktop modules (`FLOW=update`); if all pass, drafts the release |
-| Release | By hand | Copies the candidate to `os:<version>`, signs it, and moves `os:stable` to it, or undoes the last release; then prunes ([distribution](../../distribution/README.md)) |
+| Release | By hand | Copies the candidate to `os:<version>`, signs it, and moves `os:stable` to it, or undoes the last release; then prunes ([release](../../release/README.md)) |
 | Installer | Monthly (the 1st, UTC), or by hand | Builds the installer from `os:stable`, runs the system tests and openQA in full (`FLOW=install`), and after approval publishes it |
 
 A change touches the packages with changed files, and those that depend on

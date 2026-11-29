@@ -187,8 +187,8 @@ export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE $(DEV_ENV)
 PYTEST := python3 -m pytest --rootdir=.
 # PACKAGE's folders, or none for every package; and whether package $1 is in
 # scope. A name is a package, a tool (a folder of tools/), or a folder of the
-# root with code, such as distribution, for lint, validate, and the tests.
-TOP := images distribution
+# root with code, such as release, for lint, validate, and the tests.
+TOP := images release
 $(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec tools/$p/)$(filter $p,$(TOP)),,\
   $(error PACKAGE=$p: no packages/$p/$p.spec, no tools/$p/, nor one of $(TOP))))
 SCOPE := $(foreach p,$(PACKAGE),$(if $(filter $p,$(TOP)),$p,$(if $(wildcard tools/$p/),tools/$p,packages/$p)))
@@ -309,7 +309,7 @@ rpm: ## Build the external package RPM (a folder with a sources file), offline, 
 	tools/rpm/external/rpm-build.sh $(RPM) $(RPMS)/$(notdir $(RPM))
 
 pull-installer: ## Pull an installer medium from GHCR instead of building it: INSTALLER_REF=...
-	distribution/release.py pull-installer $(INSTALLER_REF) $(MEDIUM)
+	release/release.py pull-installer $(INSTALLER_REF) $(MEDIUM)
 
 disk: $(DISK_FILE).json ## Install to a new disk: boot the medium in QEMU, check it, and install
 
@@ -378,7 +378,7 @@ test-e2e: ## Run the end-to-end tests of the built medium itself, with openQA (F
 
 release-key: ## Generate the missing release keys once, in KEYS_DIR outside build/; store them safely
 	images/seal/keys.sh --release
-	distribution/keys.sh
+	release/keys.sh
 
 # The signing keys.
 $(KEYS) &:

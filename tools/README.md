@@ -34,7 +34,7 @@ host; its client in the image reaches it through its socket
 `PACKAGE` limits `lint`, `validate`, every `test-*`, `sync`, `unsync`, and
 `watch` to the packages it names; empty, the default, means every package.
 `lint`, `validate`, and the tests also take a folder of the root with code,
-such as `distribution`:
+such as `release`:
 
 ```sh
 make check PACKAGE=shell                 # its lint, validation, and tests

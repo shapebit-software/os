@@ -1,8 +1,15 @@
-"""distribution/release.py: the command line, without registries or GitHub."""
+"""release/release.py: the command line, without registries or GitHub."""
+
+import importlib.util
+import pathlib
 
 import pytest
 
-import release
+# By its path: `import release` would find the folder release/, which pytest
+# imports its tests from.
+spec = importlib.util.spec_from_file_location("release_command", pathlib.Path(__file__).parents[1] / "release.py")
+release = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(release)
 
 
 def test_the_command_line_refuses_wrong_arguments(monkeypatch):
