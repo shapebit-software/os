@@ -9,7 +9,6 @@ singleton Compositor Compositor.qml
 singleton Displays Displays.qml
 singleton Downloads Downloads.qml
 singleton Dragging Dragging.qml
-singleton Extras Extras.qml
 Feature Feature.qml
 singleton Features Features.qml
 singleton FileChooser FileChooser.qml

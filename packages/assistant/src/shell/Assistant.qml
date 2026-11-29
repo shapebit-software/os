@@ -25,6 +25,7 @@ import Quickshell.Io
 import Quickshell.Services.SystemTray
 import "assistant.js" as Logic
 import qs.dictation
+import qs.extras
 import qs.services
 
 Singleton {

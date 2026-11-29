@@ -30,7 +30,7 @@ test-integration: ## Run the integration tests
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
 # Colors's in this tree; FEATURE_QML, the packages of the features it imports,
-# qs.dictation, in this tree (the installed ones are in the shell's folder).
+# qs.dictation and qs.extras, in this tree (the installed ones are in the shell's folder).
 SHELL_QML   ?= /usr/share/desktop/shell
 QML_IMPORTS ?=
 FEATURE_QML ?=

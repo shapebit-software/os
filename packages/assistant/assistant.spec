@@ -16,6 +16,7 @@ Requires:       llama-server
 # Its panel, bubbles, button, and Settings > Assistant are in the shell
 # (src/shell, src/feature.qml), which shows them.
 Requires:       shapebit-dictation = %{version}-%{release}
+Requires:       shapebit-extras = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 # The assistant's soft sound when it takes a spoken request (the shell's
 # services/Assistant.qml). Other packages bring it now; it is named so it stays.

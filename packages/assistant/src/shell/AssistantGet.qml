@@ -3,6 +3,7 @@
 // how far it is. Only those who may download extras can (Extras.qml).
 import QtQuick
 import qs.controls
+import qs.extras
 import qs.services
 
 Column {

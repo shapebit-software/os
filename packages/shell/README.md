@@ -93,7 +93,7 @@ package:
 | `downloads/`       | The one queue of downloads and installs, which Settings > Downloads shows, and the unit that resumes it at sign-in. |
 | `capture/`         | Screenshots and recordings of the screen, the voice, and the camera: the capture overlay, which also picks what to share, the module `qs.capture`; and the camera's and Skip silence's helpers. |
 | `dictation/`       | Dictation: `hear` turns speech into words, for dictation and the assistant; `dictate` is the input method that delivers them; sherpa-onnx (an external package); and its user interface, the module `qs.dictation`. |
-| `extras/`          | The extras (large optional downloads, such as models) with their hashes, the helper that installs them, and their license texts. |
+| `extras/`          | The extras (large optional downloads, such as models) with their hashes, the helper that installs them, their license texts, and their user interface, the module `qs.extras`: Welcome's step and the control in a row of Settings. |
 | `licenses/`        | The reader of Settings > Licenses: each component's texts, from `/usr/share/licenses` and the RPM database.     |
 
 Development tools are in [`tools/`](../../tools/README.md).

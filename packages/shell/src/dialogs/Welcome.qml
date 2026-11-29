@@ -32,14 +32,10 @@ PanelWindow {
     readonly property bool wasOnline: Setup.wasOnline
     // Whether the first answer came, before which Welcome waits.
     property bool known
-    // The steps that choose, the shell's own and features', in their order,
+    // The steps that choose, features' (Feature.welcome), in their order,
     // those that show now; then the install step, when anything was chosen,
     // and the ways around the desktop.
-    readonly property var ownSteps: [
-        { id: "extras", order: 30, online: true, title: "Optional downloads", shown: offered.length > 0, choices: extraChoices,
-          text: "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant." },
-    ]
-    readonly property var choosing: Features.welcome(ownSteps).filter(s => s.shown !== false && (!s.online || wasOnline))
+    readonly property var choosing: Features.welcome([]).filter(s => s.shown !== false && (!s.online || wasOnline))
     readonly property var featureSteps: choosing.filter(s => s.component)
     readonly property var allSteps: [...choosing,
         ...(wasOnline && chosen ? [{ id: "install", title: "Installing",
@@ -51,15 +47,7 @@ PanelWindow {
     readonly property string step: current.id
     readonly property bool last: stepIndex >= steps.length - 1
 
-    // The extras offered, fixed when Welcome opens, so that the steps stay the same
-    // while they download; and those kept.
-    property var offered: []
-    property list<string> keptExtras
-
     // What the steps chose, for the install step (Setup.qml).
-    readonly property var extraChoices: offered.filter(e => keptExtras.includes(e.id))
-        .map(e => ({ kind: "extra", target: e.id, name: e.name, label: `${e.name} · ${Extras.sizeOf(e)}`,
-            installed: Extras.list.find(x => x.id === e.id)?.installed ?? false }))
     readonly property var choices: [].concat(...choosing.map(s => s.choices ?? []))
     readonly property bool chosen: choices.length > 0
 
@@ -68,12 +56,6 @@ PanelWindow {
         target: Setup
         property: "choices"
         value: window.choices
-    }
-
-    function offer() {
-        offered = Extras.writable ? Extras.missing.filter(e => e.welcome !== false) : [];
-        // On, unless the computer has too little memory for one.
-        keptExtras = offered.filter(e => e.fits !== false).map(e => e.id);
     }
 
     function back() {
@@ -95,7 +77,7 @@ PanelWindow {
             stepIndex += 1;
     }
 
-    visible: here && known && Extras.listed
+    visible: here && known && !Features.welcome([]).some(s => s.waiting)
     screen: modelData
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Overlay
@@ -116,21 +98,10 @@ PanelWindow {
         if (!Setup.working) {
             for (const s of Features.welcome([]))
                 s.reset?.();
-            offer();
         }
         connectivity.opening = true;
         connectivity.running = true;
         keys.forceActiveFocus();
-    }
-
-    // At login, the list may come after Welcome opens.
-    Connections {
-        target: Extras
-
-        function onListedChanged() {
-            if (window.here)
-                window.offer();
-        }
     }
 
     // It opens at login before this window exists.
@@ -240,57 +211,6 @@ PanelWindow {
                     active: visible
                     width: parent.width
                     sourceComponent: modelData.component
-                }
-            }
-
-            // The extras, each with a switch, on at first if the computer has memory enough.
-            Column {
-                visible: window.step === "extras"
-                width: parent.width
-                spacing: 8
-
-                Repeater {
-                    model: window.offered
-
-                    Item {
-                        id: extraItem
-
-                        required property var modelData
-                        readonly property bool on: window.keptExtras.includes(modelData.id)
-
-                        width: parent.width
-                        height: extraText.height + 8
-
-                        Column {
-                            id: extraText
-
-                            x: 4
-                            width: parent.width - 70
-                            anchors.verticalCenter: parent.verticalCenter
-
-                            Text {
-                                text: `${extraItem.modelData.name} · ${Extras.sizeOf(extraItem.modelData)}`
-                                color: extraItem.on ? Theme.ink : Theme.inkFaint
-                                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
-                            }
-                            Text {
-                                width: parent.width
-                                wrapMode: Text.Wrap
-                                text: extraItem.modelData.detail
-                                color: Theme.inkFaint
-                                font { family: Theme.font; pixelSize: 11 }
-                            }
-                        }
-                        Switch {
-                            anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-                            enabled: !Setup.working
-                            on: extraItem.on
-                            onToggled: {
-                                const id = extraItem.modelData.id;
-                                window.keptExtras = extraItem.on ? window.keptExtras.filter(k => k !== id) : [...window.keptExtras, id];
-                            }
-                        }
-                    }
                 }
             }
 

@@ -25,6 +25,8 @@ Requires:       python3-numpy
 Requires:       python3-onnxruntime
 # Its button, pills, and settings are the shell feature qs.dictation.
 Requires:       shapebit-shell = %{version}-%{release}
+# Parakeet, which writes speech down, is an extra.
+Requires:       shapebit-extras = %{version}-%{release}
 
 %description
 Dictation writes speech into the application in use, with Parakeet on the

@@ -23,8 +23,28 @@ test-unit: ## Run the unit tests
 test-integration: ## Run the integration tests
 	python3 -m pytest -m integration tests || test $$? = 5
 
+# Its QML (src/shell, the module qs.extras) is linted against the shell's
+# modules, which qmllint looks up in a folder named qs, as Quickshell does:
+# SHELL_QML, the installed shell's, or this tree's, which the root's make lint
+# and the development image pass; QML_IMPORTS adds module folders, such as
+# Colors's in this tree.
+SHELL_QML   ?= /usr/share/desktop/shell
+QML_IMPORTS ?=
+.PHONY: lint
+lint: ## Lint this feature's QML
+	lint=$$(mktemp -d); mkdir $$lint/qs; \
+	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	ln -sfn $(CURDIR)/src/shell $$lint/qs/extras; \
+	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
+	  src/shell/*.qml src/feature.qml; \
+	status=$$?; rm -r $$lint; exit $$status
+
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) src/extra
 	install -Dm644 -t $(data) data/extras.json
+# What it shows in the shell: its QML, the module qs.extras, in the shell's
+# folder, and what it adds there (packages/shell/src/services/Features.qml).
+	install -Dm644 -t $(data)/shell/extras src/shell/*.qml src/shell/qmldir
+	install -Dm644 src/feature.qml $(data)/shell/features/extras.qml
 	install -Dm644 system/extras.tmpfiles $(usr)/lib/tmpfiles.d/extras.conf
 	install -d $(share)/licenses && cp -r data/licenses/. $(share)/licenses/

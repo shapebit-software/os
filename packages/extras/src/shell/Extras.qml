@@ -1,4 +1,4 @@
-// What can be downloaded beyond the OS (extras/src/extra), for Welcome and Settings >
+// What can be downloaded beyond the OS (src/extra), for Welcome and Settings >
 // Assistant: listed here, downloaded and removed through the one queue
 // (Downloads.qml), which goes on if the window that asked closes, until
 // cancelled.
@@ -6,6 +6,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 Singleton {
     id: extras

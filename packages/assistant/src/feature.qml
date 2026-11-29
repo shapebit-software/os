@@ -6,6 +6,7 @@
 import QtQuick
 import qs.assistant
 import qs.dictation
+import qs.extras
 import qs.services
 
 Feature {
@@ -35,7 +36,7 @@ Feature {
         { id: "assistant", name: "Assistant", icon: Assistant.icon, group: "personal", after: "account", rows: [
             { label: "Models", detail: "Gemma on this computer",
               value: Assistant.model?.name ?? "None", open: () => Features.openPage("assistant-models") },
-            ...assistantExtras.map(e => ({ label: e.name, detail: e.detail, kind: "extra", extra: e })),
+            ...assistantExtras.map(e => ({ label: e.name, detail: e.detail, kind: "control", control: extraControl, extra: e })),
             ...(Assistant.model?.where === "local" ? [{ label: "Load the model", kind: "choice",
               detail: Assistant.loading === "used"
                   ? `When first asked, which takes some seconds; it frees about ${modelMemory} of memory after 10 minutes unused`
@@ -122,5 +123,6 @@ Feature {
     property Component dock: Component { AssistantDock {} }
     property Component edge: Component { AssistantEdge {} }
     property Component voicePill: Component { VoicePill {} }
+    property Component extraControl: Component { ExtraControl {} }
     property Component bubbles: Component { AssistantBubbles {} }
 }

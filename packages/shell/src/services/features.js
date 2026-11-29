@@ -136,7 +136,7 @@ const keys = {
     page: ["title", "section", "rows", "component"],
     item: ["label", "icon", "component"],
     action: ["name", "icon", "order", "tap"],
-    step: ["id", "order", "title", "text", "component", "choices", "reset", "online", "shown"],
+    step: ["id", "order", "title", "text", "component", "choices", "reset", "online", "shown", "waiting"],
 };
 
 // What is wrong in what features add, beside the shell's own (`own`:

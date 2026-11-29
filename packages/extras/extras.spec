@@ -9,6 +9,9 @@ Vendor:         ShapeBit
 Source0:        extras.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Welcome's step and the control that offers one in Settings are the shell
+# feature qs.extras.
+Requires:       shapebit-shell = %{version}-%{release}
 
 %description
 Downloads what is too large for the OS image and not everyone needs, such as

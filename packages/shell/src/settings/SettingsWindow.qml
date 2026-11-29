@@ -253,7 +253,7 @@ PanelWindow {
         groups: Object.keys(ownGroups),
         pages: Object.keys(ownPages).concat(Object.keys(ownPageRows)),
         // Welcome's own steps (Welcome.qml).
-        steps: ["extras", "install", "around"],
+        steps: ["install", "around"],
     })
 
     readonly property string query: search.text.trim().toLowerCase()
