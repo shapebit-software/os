@@ -54,13 +54,16 @@ def test_shapebits_own_texts_are_listed_once_and_other_words_by_their_package(tm
         (tmp_path / package / "GPL-3.0-or-later.txt").write_text(text)
     (tmp_path / "shapebit-splash").mkdir()
     (tmp_path / "shapebit-splash" / "GPL-3.0-or-later.txt").write_text("GPL, with an exception")
+    (tmp_path / "shapebit-network" / "cargo-vendor.txt").write_text("zbus v6.3.0")
     (tmp_path / "shapebit-network" / "zbus-6.3.0").mkdir()
     (tmp_path / "shapebit-network" / "zbus-6.3.0" / "LICENSE").write_text("MIT, zbus's authors")
     assert reader.listing() == [
         {"name": "shapebit", "files": [
             {"name": "GPL-3.0-or-later.txt", "path": "shapebit-boot/GPL-3.0-or-later.txt"},
             {"name": "splash/GPL-3.0-or-later.txt", "path": "shapebit-splash/GPL-3.0-or-later.txt"}]},
-        {"name": "shapebit-network", "files": [{"name": "zbus-6.3.0/LICENSE", "path": "shapebit-network/zbus-6.3.0/LICENSE"}]},
+        {"name": "shapebit-network", "files": [
+            {"name": "cargo-vendor.txt", "path": "shapebit-network/cargo-vendor.txt"},
+            {"name": "zbus-6.3.0/LICENSE", "path": "shapebit-network/zbus-6.3.0/LICENSE"}]},
     ]
     assert reader.read("shapebit-splash/GPL-3.0-or-later.txt") == "GPL, with an exception"
 

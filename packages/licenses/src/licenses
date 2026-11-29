@@ -67,9 +67,11 @@ def sources():
 
 
 # ShapeBit's own packages, each with its folder of texts, shapebit-NAME: the
-# texts at its top, such as GPL-3.0-or-later.txt, are ShapeBit's, which many of
-# them carry, so they are listed once, as the component OWN.
+# texts at its top named by an SPDX identifier, such as GPL-3.0-or-later.txt,
+# are ShapeBit's, which many of them carry, so they are listed once, as the
+# component OWN; the rest, such as a list of crates, stay the package's.
 OWN = "shapebit"
+SPDX_TEXT = re.compile(r"[A-Z][A-Za-z0-9.+-]*\.txt")
 
 
 def listing():
@@ -78,7 +80,7 @@ def listing():
     own = {}
     for key in sorted(found):
         component, name = key.split("/", 1)
-        if component.startswith(OWN + "-") and "/" not in name:
+        if component.startswith(OWN + "-") and SPDX_TEXT.fullmatch(name):
             data = found[key].read_bytes()
             seen = own.setdefault(name, [])
             if data in seen:

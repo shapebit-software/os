@@ -33,6 +33,12 @@ packages lack, from their exact source RPMs. It shares each folder in
 
 %install
 %make_install
+# Of the texts its tarball carries, those of ShapeBit's own licenses that
+# License names, the notices' included; the notices bring their own.
+mkdir own
+for id in GPL-3.0-or-later LGPL-3.0-or-later MIT CC-BY-SA-4.0 LicenseRef-Brand; do
+  if [ -f LICENSES/$id.txt ]; then cp LICENSES/$id.txt own/; fi
+done
 # The notices, the committed ones that the Makefile installs (data/notices)
 # and the collected ones, are license files, listed as they are found; the
 # folders are shared with their packages.
@@ -43,5 +49,5 @@ python3 tools/notices.py %{buildroot} %{cache}
  find . -type f ! -path './shapebit/*' | sed 's|^\.|%%license %{_datadir}/licenses|') >notices
 
 %files -f notices
-%license LICENSES/*.txt
+%license own/*
 %{_libexecdir}/desktop/licenses
