@@ -2,7 +2,7 @@
 # for dictation (packages/dictation). Upstream downloads its dependencies while it
 # builds; they are Sources here, at the versions and hashes that its
 # cmake/*.cmake pin (the build checks them), so the build runs offline and the
-# source RPM holds all the code. Built and published by packages/repositories/tools/rpm-build.sh
+# source RPM holds all the code. Built and published by tools/rpm/external/rpm-build.sh
 # (packages/repositories/README.md).
 
 %global ver 2.0.1

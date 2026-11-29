@@ -40,7 +40,7 @@ keys_id=$({ cat "$KEYS_DIR/$SIGNING_KEY-secureboot.crt"; openssl pkey -in "$KEYS
   sha256sum | cut -d ' ' -f 1)
 
 $ENGINE build --build-arg KEYS_ID="$keys_id" "${secrets[@]}" "$@" -f "$containerfile" -t "$unsealed" \
-  --build-context image=image packages
+  --build-context image=image --build-context license-texts=LICENSES packages
 
 # The digest comes from the image as `bootc install` reads it: imported into
 # container storage (an anonymous volume) from an OCI archive.

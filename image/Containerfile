@@ -11,7 +11,7 @@
 #   they start from the stage here. RECIPE is what it is made from; labels
 #   record both.
 # - development (--target development): the foundation with every tool that
-#   works on ShapeBit (development/README.md).
+#   works on ShapeBit (tools/README.md).
 # - os: ShapeBit's own packages, built here from the same commit and installed
 #   on the foundation. It is unsealed. Signing needs the key as build secrets
 #   signing.key and signing.crt, and KEYS_ID, which changes with it. Only
@@ -81,21 +81,22 @@ LABEL software.shapebit.foundation.base="$BASE" \
 # development runs on the OS's own packages, and only the tools here. make
 # builds it (dev-image) and runs every target in it, for developers and CI
 # alike; only the engine that builds the images stays on the host, which its
-# client here reaches (development/dev.sh).
+# client here reaches (tools/dev/dev.sh).
 
 # Only what the installer and the features with Rust programs (a Cargo.toml)
-# build with, and what the tools run with (each tool's `requires`: packaging,
-# linting, and testing), so that the installs below run again only when that
+# build with, and what the tools run with (each tool's `requires`, from the
+# build context tools), so that the installs below run again only when that
 # changes, not with every change to a package: make builds this image again
 # whenever a spec or a tool's list changes.
 FROM ${FOUNDATION} AS development-needs
-RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image <<'EOF'
+RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \
+    --mount=type=bind,from=tools,target=/run/tools <<'EOF'
 set -euo pipefail
 export PACKAGES=/src
 mkdir /out
 /run/image/requires.sh --build installer/installer.spec \
   $(cd /src && ls */Cargo.toml | sed 's|\(.*\)/Cargo.toml|\1/\1.spec|') >/out/build
-/run/image/requires.sh $(/run/image/requires.sh --tools | sed 's|.*|&/requires|') >/out/tools
+TOOLS=/run/tools /run/image/requires.sh /run/tools/*/requires >/out/tools
 EOF
 
 FROM ${FOUNDATION} AS development
@@ -114,8 +115,7 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     # make watch's file events.
     inotify-tools
 
-# What the tools run with, each tool's `requires` (packaging, linting, and
-# testing): building packages, lint and validate, the unit
+# What the tools run with, each tool's `requires` (tools/): building packages, lint and validate, the unit
 # and integration tests (with the fake system services that the simulator uses
 # too), the machines of the system tests and make vm, and openQA's engine. Their
 # code runs from the tree. Weak dependencies are off: os-autoinst's bring QEMU
@@ -142,7 +142,7 @@ ENV IN_DEV_IMAGE=1
 # enrolls; the key is a build secret, and only the signed binary and the
 # certificate enter the boot package. shapebit-release replaces Fedora's
 # identity packages (packages/release). rpmlint checks every package for packaging mistakes;
-# packages/packaging/data/rpmlint.toml says which of its findings are accepted, and why.
+# image/rpmlint.toml says which of its findings are accepted, and why.
 # shapebit-licenses is built last (the licenses stage), once everything its
 # reads is installed. A spec at the top of a feature folder is ShapeBit's own;
 # an external package (a folder with a sources file, below a feature) is in
@@ -158,9 +158,10 @@ ARG IMAGE_REVISION
 ARG SOURCE_DATE_EPOCH
 ARG KEYS_ID
 RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \
+    --mount=type=bind,from=license-texts,target=/run/licenses \
     --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt <<'EOF'
 set -euo pipefail
-export PACKAGES=/src
+export PACKAGES=/src LICENSES=/run/licenses
 mkdir /tmp/signed
 sbsign --key /run/secrets/signing.key --cert /run/secrets/signing.crt \
   --output /tmp/signed/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
@@ -168,7 +169,7 @@ openssl x509 -in /run/secrets/signing.crt -outform DER -out /tmp/signed/enroll-t
 /run/image/rpmbuild.sh /out --define "signed_dir /tmp/signed" \
   --define "systemd_boot $(rpm -q --qf '%{VERSION}-%{RELEASE}' systemd-boot-unsigned)" \
   $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/')
-rpmlint --config /src/packaging/data/rpmlint.toml /out/*.rpm
+rpmlint --config /run/image/rpmlint.toml /out/*.rpm
 EOF
 
 # A package built away from this tree, with nothing of ShapeBit's installed:
@@ -176,18 +177,18 @@ EOF
 # Homes, copied alone with the text of its license, as a repository of its own
 # keeps it, installs with its Makefile and builds its RPM from its folder as a
 # tarball, with rpm-build alone. The os stage depends on it, so every OS build
-# proves it; packaging's test_standalone.py does the same with Colors, with its
+# proves it; tools/rpm's test_standalone.py does the same with Colors, with its
 # unit tests too, in make test-integration.
 FROM ${FOUNDATION} AS standalone
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     dnf -y install --setopt=install_weak_deps=False rpm-build make
 ARG IMAGE_VERSION
-RUN --mount=type=bind,target=/src <<'EOF'
+RUN --mount=type=bind,target=/src --mount=type=bind,from=license-texts,target=/run/licenses <<'EOF'
 set -euo pipefail
 mkdir -p /tmp/alone /tmp/rpm/SOURCES
 cp -r /src/homes /tmp/alone/homes
 mkdir /tmp/alone/homes/LICENSES
-cp /src/packaging/data/licenses/MIT.txt /tmp/alone/homes/LICENSES/
+cp /run/licenses/MIT.txt /tmp/alone/homes/LICENSES/
 cd /tmp/alone/homes
 make install DESTDIR=/tmp/root
 tar -C /tmp/alone -czf /tmp/rpm/SOURCES/homes.tar.gz homes
@@ -262,8 +263,8 @@ ARG IMAGE_VERSION
 ARG IMAGE_REVISION
 ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \
-    --mount=type=cache,target=/var/cache/licenses,sharing=locked \
-    PACKAGES=/src /run/image/rpmbuild.sh /out --define "cache /var/cache/licenses" \
+    --mount=type=cache,target=/var/cache/licenses,sharing=locked --mount=type=bind,from=license-texts,target=/run/licenses \
+    PACKAGES=/src LICENSES=/run/licenses /run/image/rpmbuild.sh /out --define "cache /var/cache/licenses" \
       --define "notices_licenses $(python3 /src/licenses/tools/notices.py --licenses)" /src/licenses/licenses.spec
 
 FROM system AS os
@@ -351,9 +352,10 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
       --define "image_version 0" /src/installer/installer.spec
 ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \
-    . /usr/lib/os-release && export IMAGE_VERSION IMAGE_REVISION PACKAGES=/src && \
+    --mount=type=bind,from=license-texts,target=/run/licenses \
+    . /usr/lib/os-release && export IMAGE_VERSION IMAGE_REVISION PACKAGES=/src LICENSES=/run/licenses && \
     /run/image/rpmbuild.sh /out /src/installer/installer.spec && \
-    rpmlint --config /src/packaging/data/rpmlint.toml /out/*.rpm
+    rpmlint --config /run/image/rpmlint.toml /out/*.rpm
 
 FROM ${OS} AS installer
 # The installer and its Requires (packages/installer/installer.spec). It is built in this build,

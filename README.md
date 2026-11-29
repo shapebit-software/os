@@ -17,7 +17,7 @@ git clone https://github.com/shapebit-software/os.git
 Every tool that works on ShapeBit, from lint and the unit tests to the image
 builds and the VMs that check the built OS, is in
 one development image, where `make` runs every target, after building it
-([development](development/README.md)). Only the container engine runs
+([development](tools/README.md)). Only the container engine runs
 on the host, reached through its socket.
 
 ```sh
@@ -40,7 +40,7 @@ sudo apt install git make docker.io   # Debian/Ubuntu
 
 One engine builds and runs every image. The default is `sudo podman`, because
 building the installer medium needs root; its service's socket must be the
-developer's to reach ([development](development/README.md)). To use
+developer's to reach ([development](tools/README.md)). To use
 Docker instead, set it once: `export ENGINE=docker` in the shell's profile, or
 `ENGINE=docker` on a command.
 
@@ -54,7 +54,7 @@ make test-system-update # the same install, then update a clone to a new build a
 make test-e2e           # the medium itself, through its UI, with openQA; after `make installer`
 make installer-vm       # boot the installer medium in a window, to install by hand
 make vm                 # boot build/vm/disk.raw in a window, its serial console on this terminal
-make sync               # install this tree into the running VM, until it restarts (development/README.md)
+make sync               # install this tree into the running VM, until it restarts (tools/README.md)
 make ssh                # root shell in the running VM (from another terminal)
 make clean              # remove build/, including the disks, keys, and recovery key
 make clean STAGE=vm     # remove only the installed machine, build/vm/
@@ -68,11 +68,12 @@ Settings are variables at the top of the [Makefile](Makefile), such as
 
 | Path         | Purpose                                                               |
 | ------------ | --------------------------------------------------------------------- |
-| `packages/`  | ShapeBit's own packages, one folder per feature: `apps`, `assistant`, `boot`, `capture`, `colors`, `dictation`, `downloads`, `extras`, `font`, `homes`, `installer`, `licenses`, `login`, `network`, `portal`, `release`, `repositories`, `shell`, `sound`, `splash`, `system` (requires them all), `updates`, `windows`; and the tools, which only the development image has: `packaging`, `linting`, `testing`. |
+| `packages/`  | ShapeBit's own packages, one folder per feature: `apps`, `assistant`, `boot`, `capture`, `colors`, `dictation`, `downloads`, `extras`, `font`, `homes`, `installer`, `licenses`, `login`, `network`, `portal`, `release`, `repositories`, `shell`, `sound`, `splash`, `system` (requires them all), `updates`, `windows`. |
 | `image/`     | How the images are built: one `Containerfile` with a stage per image (the foundation, the OS, the installer medium, the development image), sealing with the signed UKI, and what describes a build output ([image](image/README.md)). |
 | `distribution/` | How a tested build reaches people, and what is published with it: `release.py`, every step of the workflows with GHCR and GitHub's releases; `sources/`, the source RPMs; `sbom/`, the SBOM ([distribution](distribution/README.md)). |
 | `signing/`   | What makes a build ShapeBit's: the keys that sign the boot files and the released image, how they are kept and replaced, and `keys.sh`, which makes them; never the keys themselves ([signing](signing/README.md)). |
-| `development/` | The development image's own scripts: `dev.sh`, which runs every `make` goal in it, and `make sync`, which puts a change into a running ShapeBit ([development](development/README.md)). |
+| `tools/`     | What works on ShapeBit, never installed: `dev`, `lint`, `testing`, `machines`, `sync`, `simulator`, `rpm`, each named for the `make` goals it serves ([tools](tools/README.md)). |
+| `LICENSES/`  | The texts of the licenses that REUSE.toml gives the files ([REUSE](https://reuse.software)). |
 | `guidebook/` | The guidebook for people who use ShapeBit, published to the Wiki and the website. |
 | `.agents/`   | Skills for coding agents.                                             |
 | `build/`     | Generated outputs (ignored by Git).                                   |
@@ -84,11 +85,11 @@ needs it, such as `packages/dictation/external/sherpa-onnx/` (a folder with a
 `sources` file), built and published in ShapeBit's own repository
 ([packages/repositories](packages/repositories/README.md)). Its tests are in
 its `tests/`, and their markers say their level
-([testing](packages/testing/README.md)).
+([testing](tools/testing/README.md)).
 
 The other folders with code, `image/`, `distribution/`, `signing/`, and
-`development/`, are what builds, releases, signs, and works on the packages;
-no package installs them. Each keeps to what fits of a package: a README that
+`tools/`, are what builds, releases, signs, and works on the packages; no
+package installs them. Each keeps to what fits of a package: a README that
 opens with its place in the pipeline, its tests in its `tests/`, which reach
 only its own folder, and `PACKAGE=` may name it, as in
 `make check PACKAGE=distribution`.
@@ -98,7 +99,7 @@ only its own folder, and `PACKAGE=` may name it, as in
 - [Guidebook](guidebook/Home.md), for people who use ShapeBit.
 - [Image](image/README.md): how the images are built and sealed;
   [signing](signing/README.md): what signs them;
-  [testing](packages/testing/README.md): the tests, their levels, and the machines;
+  [testing](tools/testing/README.md): the tests, their levels, and the machines;
   [distribution](distribution/README.md): releases, sources, and the SBOM.
 - Each feature's README in [`packages/`](packages/), where its code doesn't
   say it all: its goals, structure, and rules.

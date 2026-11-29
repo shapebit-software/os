@@ -9,9 +9,9 @@
 # the specs.
 # Usage: PACKAGES=DIR rpmbuild.sh OUT [RPMBUILD_OPTION...] SPEC...
 #        (called by the Containerfile, its os, licenses and installer stages,
-#        with packages/ mounted at PACKAGES)
+#        with packages/ mounted at PACKAGES and LICENSES/ at LICENSES)
 set -euo pipefail
-: "${PACKAGES:?}" "${IMAGE_VERSION:?}" "${IMAGE_REVISION:?}" "${SOURCE_DATE_EPOCH:?}"
+: "${PACKAGES:?}" "${LICENSES:?}" "${IMAGE_VERSION:?}" "${IMAGE_REVISION:?}" "${SOURCE_DATE_EPOCH:?}"
 export SOURCE_DATE_EPOCH
 out=$1
 shift
@@ -22,7 +22,7 @@ options=() specs=()
 for arg in "$@"; do
   if [[ $arg == *.spec ]]; then specs+=("$arg"); else options+=("$arg"); fi
 done
-licenses=$PACKAGES/packaging/data/licenses
+licenses=$LICENSES
 
 # Source0 of the spec in folder $1: the folder, but what its .gitignore
 # leaves out, such as a build's output, and LICENSES/ with the texts of the

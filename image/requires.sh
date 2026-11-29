@@ -6,9 +6,9 @@
 # are checked when the packages are installed. The specs are SPEC..., relative
 # to PACKAGES (packages/ by default), or those of the OS image: the one at the
 # top of each feature folder, but the installer's, which is only on the medium.
-# A tool, a folder with a `requires` file and no spec, is what only the
-# development image has, which runs its code from the tree; its `requires`, a
-# list of packages, may be given in place of a spec. With --check, fails on a
+# A tool, a folder of TOOLS (tools/ by default) with a `requires` file, is
+# what only the development image has, which runs its code from the tree; its
+# `requires`, a list of packages, may be given in place of a spec. With --check, fails on a
 # package of any spec or list that no longer exists in FEDORA_VERSION or
 # ShapeBit's repository, before an image build would find out; the query reads
 # only metadata. --tools names the tools.
@@ -16,12 +16,11 @@
 #        requires.sh --check                            (called by make validate)
 #        requires.sh --tools
 set -euo pipefail
+# Where there is no tools/, as in the foundation's build, there are none.
+TOOLS=${TOOLS:-$(dirname "$(realpath "$0")")/../tools}
 cd "${PACKAGES:-$(dirname "$0")/../packages}"
 tools=()
-for list in ./*/requires; do
-  folder=$(dirname "$list")
-  [ -e "$folder/$(basename "$folder").spec" ] || tools+=("$(basename "$folder")")
-done
+for list in "$TOOLS"/*/requires; do [ ! -e "$list" ] || tools+=("$(basename "$(dirname "$list")")"); done
 
 field=Requires check=
 case ${1:-} in
@@ -30,7 +29,7 @@ case ${1:-} in
   --tools) printf '%s\n' "${tools[@]}"; exit 0 ;;
 esac
 if (($# == 0)) && [[ -n $check ]]; then
-  set -- ./*/*.spec $(printf './%s/requires ' "${tools[@]}")
+  set -- ./*/*.spec $(printf "$TOOLS/%s/requires " "${tools[@]}")
 elif (($# == 0)); then
   set -- $(ls ./*/*.spec | grep -v -e '^\./installer/')
 fi

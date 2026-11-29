@@ -20,7 +20,7 @@
 - Dependencies follow the pipeline.
 - External packages live in the feature that needs them.
 - Verify with unit tests.
-- Tests go in `tests/` beside their code; markers say the level: none (unit), `integration`, `system_*`; openQA in `tests/e2e/` (packages/testing/README.md).
+- Tests go in `tests/` beside their code; markers say the level: none (unit), `integration`, `system_*`; openQA in `tests/e2e/` (tools/testing/README.md).
 - A package is a standard Fedora package: a plain GNU Makefile and a spec with Fedora's macros, built from its folder; never `../`; tests use `package_dir`/`sibling` (packages/README.md).
 - Prefer built-in tools.
 - Workflows only call commands.

@@ -43,7 +43,7 @@ Requires:       shapebit-windows = %{version}-%{release}
 # installer offers.
 Requires:       glibc-all-langpacks
 # Git and Make, which developing ShapeBit needs on the computer it runs on;
-# every other tool is in the development image (development/README.md).
+# every other tool is in the development image (tools/README.md).
 Requires:       git-core
 Requires:       make
 

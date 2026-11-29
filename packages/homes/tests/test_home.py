@@ -128,7 +128,7 @@ def test_session_reaches_graphical_session_target(session, wait_until):
 
 
 def test_session_runs_the_shell_as_its_unit(session, wait_until):
-    # Which make sync reloads in place (development/sync-apply.sh).
+    # Which make sync reloads in place (tools/sync/sync-apply.sh).
     assert wait_until(lambda: session.unit_active("shell.service"), timeout=20)
     shell = session.host.run(f"pgrep -u {USER} -x qs").stdout.split()[0]
     assert "/shell.service" in session.host.file(f"/proc/{shell}/cgroup").content_string

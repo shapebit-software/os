@@ -1,4 +1,4 @@
-// VS Code and JetBrains: the development image (development/README.md), as
+// VS Code and JetBrains: the development image (tools/README.md), as
 // make runs it, with Docker; initialize.sh builds it on the host first.
 {
   "name": "ShapeBit",

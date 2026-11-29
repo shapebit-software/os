@@ -70,7 +70,7 @@ to eight; a workspace goes away once it has no windows.
 `make simulate` shows the shell in a window, on fake system services, and
 `make sync` puts a change into a running ShapeBit, the VM or this computer;
 `make watch` does either at every save, and the shell reloads in place
-([development](../../development/README.md)).
+([development](../../tools/README.md)).
 
 Each folder of `shell/` is a QML module, `qs.<folder>`. Every QML file must be
 listed in its folder's `qmldir`, and a file imports the other folders it uses.
@@ -95,7 +95,7 @@ package:
 | `extras/`          | The extras (large optional downloads, such as models) with their hashes, the helper that installs them, and their license texts. |
 | `licenses/`        | The reader of Settings > Licenses: each component's texts, from `/usr/share/licenses` and the RPM database.     |
 
-Development tools are in [`development/`](../../development/README.md).
+Development tools are in [`tools/`](../../tools/README.md).
 
 
 **Features add to the shell.** A feature's package installs its QML as the

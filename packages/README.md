@@ -13,28 +13,21 @@ Every feature has the same layout, with only the folders it needs:
 | `src/` | What runs: programs, modules, QML, JavaScript, Lua. |
 | `system/` | How the OS runs it: systemd units, presets, tmpfiles, sysusers, and other configuration. |
 | `data/` | What it reads: catalogs, images, fonts, license texts. |
-| `tests/` | Its tests, arranged as it likes, each level by its markers; and `e2e/`, its openQA modules ([testing](testing/README.md)). |
+| `tests/` | Its tests, arranged as it likes, each level by its markers; and `e2e/`, its openQA modules ([testing](../tools/testing/README.md)). |
 | `tools/` | What serves the feature but is never installed, such as a generator or a publishing script. |
 | `external/` | External packages, below. |
 
 The `Makefile` installs every file of `src/`, `system/` and `data/`, but
-Rust sources, which it builds, and nothing else ([conformance.py](packaging/src/conformance.py)).
+Rust sources, which it builds, and nothing else ([conformance.py](../tools/rpm/src/conformance.py)).
 
-Three folders are the tools that every package is checked and tested with.
-They are not packages: each runs from the tree, in the development image,
-which installs what it runs with, its `requires`; no image has them, and no
-package includes them ([image/requires.sh](../image/requires.sh) `--tools`):
+Every package is checked and tested with the [tools](../tools/README.md),
+which are not packages: they run from the tree, in the development image, and
+no package includes them.
 
-| Tool | What it is |
-| --- | --- |
-| [packaging](packaging/README.md) | How a package is checked: the rules every package keeps to, rpmlint's accepted findings, and the license texts. |
-| [linting](linting/README.md) | How code is checked without running it (`make lint`). |
-| [testing](testing/README.md) | How everything is tested: the levels, the fixtures, the machines, openQA. |
-
-[conformance.py](packaging/src/conformance.py) checks what every package
+[conformance.py](../tools/rpm/src/conformance.py) checks what every package
 keeps to: its spec is named for its folder, its Makefile installs every file
 and no test, its License names its files' licenses, and its units parse;
-packaging's tests run it on every package here. That shapebit-system requires
+its tests run it on every package here. That shapebit-system requires
 every feature is system's own test, and that external packages are pinned is
 repositories'.
 
@@ -54,8 +47,8 @@ live in a repository of its own:
 - Its tests find its files with `package_dir(__file__)` and another package's
   with `sibling(NAME, __file__)`, which skips where the package is alone.
 
-[test_layout.py](testing/tests/test_layout.py) holds every package to it;
-packaging's [test_standalone.py](packaging/tests/test_standalone.py) builds,
+[test_layout.py](../tools/testing/tests/test_layout.py) holds every package to it;
+[test_standalone.py](../tools/rpm/tests/test_standalone.py) builds,
 tests, and packages Colors in an empty folder, and the image build's
 standalone stage builds homes so, with rpm-build alone.
 

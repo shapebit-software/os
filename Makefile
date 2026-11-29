@@ -1,9 +1,9 @@
 # ShapeBit OS image. Run `make help` to list targets.
 # Every variable below can be overridden, e.g. `make test OWNER_NAME=someone`.
 # They configure the build; the tests' own settings, such as the first owner and
-# the installer's locale, are in packages/testing/src/testing/machine.py.
+# the installer's locale, are in tools/machines/src/machines.py.
 #
-# Every target runs in the development image (development/README.md),
+# Every target runs in the development image (tools/README.md),
 # for developers and CI alike: on the host, make builds it, then runs itself in
 # it. Only the host's container engine works outside it, through its socket.
 
@@ -11,7 +11,7 @@
 # Podman (`sudo podman`), or Docker. To change it everywhere, set it in the
 # environment, such as `export ENGINE=docker` in the shell's profile; CI sets
 # it in each workflow. In the development image, it is the client of the
-# host's (development/dev.sh).
+# host's (tools/dev/dev.sh).
 ENGINE         ?= sudo podman
 FEDORA_VERSION ?= 45
 # The images (image/Containerfile; image/README.md): the foundation that the OS
@@ -54,7 +54,7 @@ DEV_UPDATE_REF ?= 10.0.2.2:$(REGISTRY_PORT)/shapebit-os:dev
 UPDATE_TAGS    ?= next next2
 NEXT_ARCHIVE   ?= $(BUILD)/image-next.tar
 NEXT2_ARCHIVE  ?= $(BUILD)/image-next2.tar
-# The order of the openQA modules (packages/testing/e2e/main.pm): install, everything
+# The order of the openQA modules (tools/testing/e2e/main.pm): install, everything
 # from the medium; or update, which also updates the installed system to
 # UPDATE_ARCHIVE's build before the desktop's modules.
 FLOW           ?= install
@@ -72,21 +72,21 @@ RPM            ?= packages/dictation/external/sherpa-onnx
 RPMS           ?= $(BUILD)/rpms
 # The packages that lint, validate, the tests, sync, unsync, and watch work
 # on: every one, or those named, as in PACKAGE="shell colors". CI names those
-# that a change touches (packages/testing/src/testing/changed.py).
+# that a change touches (tools/testing/src/testing/changed.py).
 PACKAGE        ?=
 # The kinds of this computer's USB devices that a VM in a window borrows,
 # camera and bluetooth, found as they are plugged in; empty lends none
-# (packages/testing/src/testing/machine.py, development/README.md#devices).
+# (tools/machines/src/machines.py, tools/README.md#devices).
 DEVICES        ?= camera
 
 # The settings that cross into the development image when they are set in the
-# environment, as in `OWNER_NAME=someone make disk` (development/dev.sh);
+# environment, as in `OWNER_NAME=someone make disk` (tools/dev/dev.sh);
 # those on make's command line cross in MAKEFLAGS. They are this file's own,
 # set with ?= above (but ENGINE, which dev.sh sets there), the test settings
 # of testing's machine.py, and those read elsewhere: test-system's IMAGE_DIGEST
 # and GUEST, and the simulator's SCENARIO.
 export DEV_ENV := $(filter-out ENGINE,$(shell sed -n 's/^\([A-Z][A-Z0-9_]*\) *?=.*/\1/p' Makefile)) \
-  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' packages/testing/src/testing/machine.py) \
+  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' tools/machines/src/machines.py) \
   IMAGE_DIGEST GUEST SCENARIO
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 
@@ -153,7 +153,7 @@ dev-image: $(BUILD)/dev-image.built ## Build the development image (image/Contai
 # what the installer builds with, and what the tools run with.
 DEV_INPUTS := image/Containerfile image/requires.sh packages/installer/installer.spec \
   $(foreach f,$(patsubst packages/%/Cargo.toml,%,$(wildcard packages/*/Cargo.toml)),packages/$f/$f.spec) \
-  $(foreach t,$(shell image/requires.sh --tools),packages/$t/requires)
+  $(wildcard tools/*/requires)
 $(BUILD)/dev-image.inputs: FORCE
 	$(call record,DEV_IMAGE=$(DEV_IMAGE) $(DEV_INPUTS))
 $(BUILD)/dev-image.id: FORCE
@@ -162,40 +162,42 @@ $(BUILD)/dev-image.id: FORCE
 $(BUILD)/dev-image.built: $(BUILD)/foundation.built $(BUILD)/dev-image.inputs $(BUILD)/dev-image.id $(DEV_INPUTS)
 	BUILDX_NO_DEFAULT_ATTESTATIONS=1 $(ENGINE) build -t $(DEV_IMAGE) --target development \
 	  --build-arg FOUNDATION=$(FOUNDATION) --build-arg BASE=$(FOUNDATION_BASE) \
-	  -f image/Containerfile --build-context image=image packages
+	  -f image/Containerfile --build-context image=image --build-context tools=tools \
+	  --build-context license-texts=LICENSES packages
 	@$(call engine-id,$(DEV_IMAGE),$(BUILD)/dev-image.id)
 	touch $@
 
 dev: dev-image ## Open a shell in the development image
-	development/dev.sh bash
+	tools/dev/dev.sh bash
 
 GOALS := $(filter-out help foundation dev-image dev clean,$(MAKECMDGOALS))
 ifneq ($(GOALS),)
 .PHONY: $(GOALS)
 $(firstword $(GOALS)): dev-image
 	$(if $(filter test-e2e,$(GOALS)),DEV_NETWORK=private) \
-	  development/dev.sh $(if $(filter vm installer-vm simulate devices,$(GOALS)),--desktop) $(MAKE) $(GOALS)
+	  tools/dev/dev.sh $(if $(filter vm installer-vm simulate devices,$(GOALS)),--desktop) $(MAKE) $(GOALS)
 $(wordlist 2,$(words $(GOALS)),$(GOALS)): $(firstword $(GOALS)) ; @:
 endif
 
 else
 # In the development image.
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE $(DEV_ENV)
-# The tests (packages/testing/README.md): in the tests/ of the code they test,
+# The tests (tools/testing/README.md): in the tests/ of the code they test,
 # of PACKAGE or every one; each level by its markers: none, a unit test
 # (-m unit), integration, or a system_* one. Each run's results go in
 # RESULTS/<time>-NAME.
 PYTEST := python3 -m pytest --rootdir=.
 # PACKAGE's folders, or none for every package; and whether package $1 is in
-# scope. A name is a package, or a folder of the root with code, such as
-# distribution, for lint, validate, and the tests.
-TOP := image distribution development signing
-$(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec)$(filter $p,$(TOP)),,$(error PACKAGE=$p: no packages/$p/$p.spec, nor one of $(TOP))))
-SCOPE := $(foreach p,$(PACKAGE),$(if $(filter $p,$(TOP)),$p,packages/$p))
+# scope. A name is a package, a tool (a folder of tools/), or a folder of the
+# root with code, such as distribution, for lint, validate, and the tests.
+TOP := image distribution signing
+$(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec tools/$p/)$(filter $p,$(TOP)),,\
+  $(error PACKAGE=$p: no packages/$p/$p.spec, no tools/$p/, nor one of $(TOP))))
+SCOPE := $(foreach p,$(PACKAGE),$(if $(filter $p,$(TOP)),$p,$(if $(wildcard tools/$p/),tools/$p,packages/$p)))
 scoped = $(if $(PACKAGE),$(filter $1,$(PACKAGE)),$1)
 # None when PACKAGE has no tests, so that pytest is not run on the whole tree.
 TESTS := $(wildcard $(if $(PACKAGE),$(addsuffix /tests,$(SCOPE)),\
-  packages/*/tests $(addsuffix /tests,$(TOP)) .github/tests))
+  packages/*/tests tools/*/tests $(addsuffix /tests,$(TOP)) .github/tests))
 junit = --junitxml=$(BUILD)/results/$(shell date -u +%Y%m%dT%H%M%SZ)-$1/junit.xml
 # The installer's CTest tests labelled $1.
 ctest = cmake -S packages/installer -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
@@ -204,7 +206,7 @@ ctest = cmake -S packages/installer -B $(BUILD)/tests/installer -G Ninja && cmak
 # says which machine it runs on.
 SYSTEM := $(PYTEST) -p testing.system
 # The machines that the system tests run on, which make vm and the others open too.
-MACHINES := python3 packages/testing/src/testing/machine.py
+MACHINES := python3 tools/machines/src/machines.py
 # The prerequisites of a target, but those in SKIP; and $2, the files of
 # target $1, unless $1 is in SKIP.
 need = $(filter-out $(SKIP),$1)
@@ -255,14 +257,14 @@ QML_IMPORTS := $(sort $(abspath $(dir $(patsubst %/,%,$(dir $(shell grep -lE '^m
 lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
 	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
 	  QML_IMPORTS="$(QML_IMPORTS)" &&)) true
-	packages/linting/src/lint.sh $(SCOPE)
+	tools/lint/src/lint.sh $(SCOPE)
 
 # Every file has a license (REUSE.toml, with reuse lint).
 validate: ## Validate the compositor configuration, the specs' Requires, and the licenses (of PACKAGE)
 	$(if $(call scoped,windows),$(MAKE) -C packages/windows validate)
 	reuse lint --quiet
 	image/requires.sh --check
-	packages/repositories/tools/check-licenses.sh $(SCOPE)
+	tools/rpm/external/check-licenses.sh $(SCOPE)
 
 check: lint validate test ## Lint, validate, and test: all that needs no image (of PACKAGE)
 
@@ -278,7 +280,7 @@ test-integration: ## Run the integration tests: pytest's marked integration, and
 	$(if $(call scoped,installer),$(call ctest,integration))
 
 # A container of the image, with nothing installed in it, which Testinfra
-# reaches through the engine (packages/testing/src/testing/system.py).
+# reaches through the engine (tools/testing/src/testing/system.py).
 test-system-image: $(call need,image) ## Build the image and run its system tests; nothing boots
 	$(SYSTEM) -m system_image $(TESTS) --machine=container://$(IMAGE) --run=image
 
@@ -306,7 +308,7 @@ $(MEDIUM): $(call unless-skipped,image,$(IMAGE_ARCHIVE)) $(KEYS) $(BUILD)/medium
 	image/archive.py medium $(IMAGE_ARCHIVE) $(MEDIUM) $(IMAGE_REVISION)
 
 rpm: ## Build the external package RPM (a folder with a sources file), offline, into RPMS/NAME
-	packages/repositories/tools/rpm-build.sh $(RPM) $(RPMS)/$(notdir $(RPM))
+	tools/rpm/external/rpm-build.sh $(RPM) $(RPMS)/$(notdir $(RPM))
 
 pull-installer: ## Pull an installer medium from GHCR instead of building it: INSTALLER_REF=...
 	distribution/release.py pull-installer $(INSTALLER_REF) $(MEDIUM)
@@ -334,16 +336,16 @@ update-vm: $(call need,image) ## Update the running VM to this tree's image, as 
 	$(MACHINES) update $(IMAGE_ARCHIVE)
 
 sync: ## Lay this tree (PACKAGE) over the running VM's /usr, or this computer's with MACHINE=local, until it restarts
-	python3 development/sync.py
+	python3 tools/sync/sync.py
 
 unsync: ## Take make sync's changes (to PACKAGE) away again, without restarting the machine
-	python3 development/sync.py --reset
+	python3 tools/sync/sync.py --reset
 
 watch: ## Sync as make sync does, at once and after every change to packages/ (PACKAGE)
-	development/watch.sh $(SCOPE)
+	tools/sync/watch.sh $(SCOPE)
 
-simulate: ## Run the tree's desktop in a window, on fake system services (SCENARIO=; development/simulator)
-	python3 development/simulator/simulate.py
+simulate: ## Run the tree's desktop in a window, on fake system services (SCENARIO=; tools/simulator)
+	python3 tools/simulator/simulate.py
 
 installer-vm: $(call need,installer) ## Boot the medium with a new disk in a window, to install by hand
 	$(MACHINES) install --window
@@ -352,7 +354,7 @@ ssh: ## Open a root shell in the running machine
 	$(MACHINES) ssh
 
 # On a disposable clone of the installed disk; or with GUEST=ADDRESS, on a
-# system that runs already, such as another computer (packages/testing/README.md).
+# system that runs already, such as another computer (tools/testing/README.md).
 test-system: $(if $(GUEST),,$(call need,test-system-image disk)) ## Install, then run the installed system's tests on a clone of it, or on GUEST=address
 	$(SYSTEM) -m system_installed $(TESTS) $(if $(GUEST),--machine=ssh://$(GUEST) --run=$(GUEST),--machine=clone --run=installed)
 
@@ -361,10 +363,10 @@ test-system-installer: $(call need,installer) ## Boot the medium with a new disk
 
 update-builds: $(UPDATE_TAGS:%=$(BUILD)/image-%.tar) ## Make the newer builds that the update test moves through (UPDATE_TAGS)
 
-# The image under test as IMAGE's tag TAG, and version IMAGE_VERSION.TAG (image/update.Containerfile).
+# The image under test as IMAGE's tag TAG, and version IMAGE_VERSION.TAG (tools/testing/updates/Containerfile).
 $(UPDATE_TAGS:%=$(BUILD)/image-%.tar): $(BUILD)/image-%.tar: $(call unless-skipped,image,$(IMAGE_ARCHIVE)) \
-  image/update.Containerfile image/seal.sh $(KEYS)
-	image/seal.sh image/update.Containerfile "$${IMAGE%:*}:$*" $@ \
+  tools/testing/updates/Containerfile image/seal.sh $(KEYS)
+	image/seal.sh tools/testing/updates/Containerfile "$${IMAGE%:*}:$*" $@ \
 	  --build-arg OS=$(IMAGE) --build-arg IMAGE_VERSION=$(IMAGE_VERSION).$*
 
 # On the next build, the installed system's tests run too, between the
@@ -374,7 +376,7 @@ test-system-update: $(call need,disk update-builds) ## On a disposable clone: up
 	  --next=$(NEXT_ARCHIVE) --next2=$(NEXT2_ARCHIVE)
 
 test-e2e: ## Run the end-to-end tests of the built medium itself, with openQA (FLOW=install|update)
-	python3 packages/testing/e2e/run.py $(FLOW) $(if $(filter update,$(FLOW)),$(UPDATE_ARCHIVE))
+	python3 tools/testing/e2e/run.py $(FLOW) $(if $(filter update,$(FLOW)),$(UPDATE_ARCHIVE))
 
 release-key: ## Generate the missing release keys once, in KEYS_DIR outside build/; store them safely
 	signing/keys.sh --release

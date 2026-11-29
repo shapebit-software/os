@@ -2,7 +2,7 @@
 # itself: each a folder with its spec and a sources file, in the feature that
 # needs it (packages/repositories/README.md); and publishes their dnf
 # repository. A package whose version has no release yet is
-# built offline (packages/repositories/tools/rpm-build.sh) and released as rpm-<name>-<version>-<release>, with
+# built offline (tools/rpm/external/rpm-build.sh) and released as rpm-<name>-<version>-<release>, with
 # its binary and source RPMs as assets; those releases are never "latest", so
 # they stay apart from the OS's. Then the repository of every rpm-* release is
 # written, signed (rpm-repo.sh), and deployed to GitHub Pages, where the image
@@ -13,7 +13,7 @@ name: Third-party packages
 on:
   push:
     branches: [main]
-    paths: ['packages/*/external/**', 'packages/repositories/**', packages/packaging/data/rpmlint.toml, .github/workflows/third-party.yml]
+    paths: ['packages/*/external/**', 'packages/repositories/**', image/rpmlint.toml, .github/workflows/third-party.yml]
   workflow_dispatch:
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
             nvr=$(docker run --rm -v "$PWD/$dir:/package:ro" "registry.fedoraproject.org/fedora:$fedora" \
               bash -c "dnf -q -y install rpm-build >/dev/null 2>&1 && rpmspec -q --srpm --qf '%{name}-%{version}-%{release}' /package/$name.spec")
             if gh release view "rpm-$nvr" >/dev/null 2>&1; then echo "rpm-$nvr is released"; continue; fi
-            packages/repositories/tools/rpm-build.sh "$dir" "build/rpms/$name"
+            tools/rpm/external/rpm-build.sh "$dir" "build/rpms/$name"
             gh release create "rpm-$nvr" build/rpms/"$name"/*.rpm --latest=false \
               --title "$nvr (package)" --notes "Built from $dir at $GITHUB_SHA, for ShapeBit's package repository (packages/repositories/README.md)."
           done
@@ -70,7 +70,7 @@ jobs:
           gh release list --limit 1000 --json tagName -q '.[].tagName | select(startswith("rpm-"))' | while read -r tag; do
             gh release download "$tag" --pattern '*.rpm' --dir "build/rpms/releases/$tag"
           done
-          packages/repositories/tools/rpm-repo.sh build/rpms/releases build/rpms/pages/rpms
+          tools/rpm/external/rpm-repo.sh build/rpms/releases build/rpms/pages/rpms
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build/rpms/pages
