@@ -1,8 +1,9 @@
 # Packages
 
 What the OS is made of: one folder per feature, each a package,
-`shapebit-<folder>`, with everything about the feature. `system` requires
-every feature. [image/](../images/README.md) builds them into the images.
+`shapebit-<folder>`, with everything about the feature, side by side, and no
+grouping of folders. [images/](../images/README.md) builds them into the
+images, each of which says what it holds in its composition.
 
 Every feature has the same layout, with only the folders it needs:
 
@@ -27,9 +28,10 @@ no package includes them.
 [conformance.py](../tools/rpm/src/conformance.py) checks what every package
 keeps to: its spec is named for its folder, its Makefile installs every file
 and no test, its License names its files' licenses, and its units parse;
-its tests run it on every package here. That shapebit-system requires
-every feature is system's own test, and that external packages are pinned is
-repositories'.
+its tests run it on every package here. What each image holds is not a
+folder's business: the images' compositions, metapackages in
+[images/](../images/README.md), say it, and their tests check it. That external
+packages are pinned is repositories' test.
 
 **Every package is a standard Fedora package**, which needs no tool of
 ShapeBit's to build, and could

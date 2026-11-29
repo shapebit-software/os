@@ -15,7 +15,7 @@ GRAPH = changed.dependents()
 
 def test_a_package_touches_itself_and_what_requires_it():
     found = changed.touched(["packages/colors/data/colors.toml"], GRAPH)
-    assert {"colors", "shell", "system"} <= found
+    assert {"colors", "shell", "login", "installer"} <= found
 
 
 def test_a_package_touches_the_packages_whose_tests_read_its_files():
@@ -29,9 +29,9 @@ def test_the_tools_touch_every_package():
         assert changed.touched([path], GRAPH) == set(GRAPH)
 
 
-def test_a_package_that_nothing_needs_touches_itself_the_system_and_what_reads_the_system():
+def test_a_package_that_nothing_needs_touches_itself_and_what_reads_it():
     found = changed.touched(["packages/downloads/src/downloads"], GRAPH)
-    assert {"downloads", "system"} <= found
+    assert "downloads" in found
     assert found.isdisjoint({"network", "assistant", "dictation", "capture"})
 
 

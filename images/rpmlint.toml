@@ -7,9 +7,11 @@ Filters = [
     'no-changelogname-tag',
     # ShapeBit's own license is not on Fedora's list of licenses.
     'invalid-license',
-    # shapebit-system only requires the features; it installs nothing itself.
-    'shapebit-system.noarch: E: no-binary',
-    'shapebit-system.noarch: W: no-documentation',
+    # The images' compositions only require packages; they install nothing.
+    'shapebit-desktop.noarch: E: no-binary',
+    'shapebit-desktop.noarch: W: no-documentation',
+    'shapebit-medium.noarch: E: no-binary',
+    'shapebit-medium.noarch: W: no-documentation',
     # Summaries and descriptions name programs and formats, such as Flathub,
     # TOML, bootc, and Hyprland, which no dictionary knows.
     'spelling-error',

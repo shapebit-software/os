@@ -101,7 +101,7 @@ def declared(spec):
 
 
 def license_problems(feature):
-    """A package that installs nothing of its own, such as shapebit-system,
+    """A package that installs nothing of its own, such as a metapackage,
     names only its license's text."""
     root = reuse_root(feature)
     if root is None:

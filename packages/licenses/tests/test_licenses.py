@@ -116,9 +116,12 @@ OWN = {"GPL-3.0-or-later": "LICENSE-GPL-3.0-or-later.txt", "LGPL-3.0-or-later": 
 
 def test_every_own_package_carries_its_licenses(sh, shapebits):
     # Each text is one file for all, which rpm lets them own together; the
-    # font is Instrument Sans, under the OFL.
+    # font is Instrument Sans, under the OFL. An image's composition, a
+    # metapackage, installs nothing, so it carries no text.
     assert shapebits
     for name in shapebits:
+        if sh("rpm -ql %s", name).strip() == "(contains no files)":
+            continue
         texts = sh("rpm -qL %s", name).split()
         license = sh("rpm -q --qf '%%{LICENSE}' %s", name)
         expected = {f"/usr/share/licenses/shapebit/{OWN[i]}" for i in license.split(" AND ") if i in OWN}

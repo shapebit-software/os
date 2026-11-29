@@ -2,9 +2,10 @@
 # Builds ShapeBit's own packages SPEC... in an image build, at the image's
 # version and commit (IMAGE_VERSION, IMAGE_REVISION), with every time in them
 # the commit's (SOURCE_DATE_EPOCH), so that a commit always gives the same
-# packages; copies them into OUT. Every spec is a standard one, which builds
-# from Source0: its folder as a tarball, with the texts of the licenses its
-# License names in LICENSES/, as a repository of its own would keep them.
+# packages; copies them into OUT. A package builds from Source0: its folder as
+# a tarball, with the texts of the licenses its License names in LICENSES/, as
+# a repository of its own would keep them; a metapackage, such as an image's
+# composition, has none.
 # Options for rpmbuild, such as a --define of what one spec needs, go before
 # the specs.
 # Usage: PACKAGES=DIR rpmbuild.sh OUT [RPMBUILD_OPTION...] SPEC...
@@ -45,7 +46,7 @@ tarball() {
 }
 
 for spec in "${specs[@]}"; do
-  tarball "$(dirname "$spec")"
+  if grep -q '^Source0:' "$spec"; then tarball "$(dirname "$spec")"; fi
   # The same commit gives the same packages: every time in them is the
   # commit's, not the build's, and the build host has no name.
   rpmbuild -bb --quiet --define "_topdir /tmp/rpm" \

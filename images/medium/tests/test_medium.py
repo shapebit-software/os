@@ -2,6 +2,7 @@
 with the serial "medium" and the target disk with the serial "target"."""
 
 import json
+import pathlib
 import re
 
 import pytest
@@ -84,9 +85,9 @@ def test_installer_has_the_screen_no_login_screen(host):
 
 def test_medium_has_no_desktop(host):
     # Only what the medium boots and installs with (the installer stage of the Containerfile).
-    for package in ["shapebit-system", "shapebit-shell", "hyprland", "llama-server", "flatpak"]:
+    for package in ["shapebit-desktop", "shapebit-shell", "hyprland", "llama-server", "flatpak"]:
         assert not host.package(package).is_installed
-    # What the whole system needs stays (packages/system/system.spec).
+    # What the medium's composition requires stays (medium.spec).
     for package in ["glibc-all-langpacks"]:
         assert host.package(package).is_installed
 
@@ -125,3 +126,17 @@ def test_medium_itself_is_not_eligible(sh):
 
 def test_other_users_cannot_reach_the_backend(succeeds):
     assert not succeeds("setpriv --reuid nobody --regid nobody --clear-groups installerctl disks")
+
+
+# What the medium holds of ShapeBit's: its composition, the packages it needs
+# (medium.spec), each of which needs nothing of ShapeBit's that the medium lacks.
+COMPOSITION = {"shapebit-medium"} | set(re.findall(r"^Requires:\s*(shapebit-\S+) = ",
+                                                  (pathlib.Path(__file__).parents[1] / "medium.spec").read_text(), re.M))
+
+
+def test_the_medium_holds_its_composition_each_at_the_images_version(sh):
+    lines = sh("rpm -qa --qf '%{NAME} %{VERSION} %{VENDOR}\\n'").splitlines()
+    own = {line.split()[0]: line.split()[1] for line in lines if line.endswith(" ShapeBit")}
+    version = sh(". /usr/lib/os-release && echo $IMAGE_VERSION").strip()
+    assert set(own) == COMPOSITION
+    assert set(own.values()) == {version}

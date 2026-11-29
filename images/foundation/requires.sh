@@ -4,8 +4,9 @@
 # (Requires), or with --build, what they build with (BuildRequires). ShapeBit's
 # own are left out, and so are Requires with a macro, the specs' own, which
 # are checked when the packages are installed. The specs are SPEC..., relative
-# to PACKAGES (packages/ by default), or those of the OS image: the one at the
-# top of each feature folder, but the installer's, which is only on the medium.
+# to PACKAGES (packages/ by default), or those of the desktop: the one at the
+# top of each feature folder, but the installer's, which is only on the medium,
+# and the desktop's composition, images/desktop/desktop.spec, beside this.
 # A tool, a folder of TOOLS (tools/ by default) with a `requires` file, is
 # what only the development image has, which runs its code from the tree; its
 # `requires`, a list of packages, may be given in place of a spec. With --check, fails on a
@@ -18,6 +19,7 @@
 set -euo pipefail
 # Where there is no tools/, as in the foundation's build, there are none.
 TOOLS=${TOOLS:-$(dirname "$(realpath "$0")")/../../tools}
+DESKTOP=$(dirname "$(realpath "$0")")/../desktop/desktop.spec
 cd "${PACKAGES:-$(dirname "$0")/../../packages}"
 tools=()
 for list in "$TOOLS"/*/requires; do [ ! -e "$list" ] || tools+=("$(basename "$(dirname "$list")")"); done
@@ -29,9 +31,9 @@ case ${1:-} in
   --tools) printf '%s\n' "${tools[@]}"; exit 0 ;;
 esac
 if (($# == 0)) && [[ -n $check ]]; then
-  set -- ./*/*.spec $(printf "$TOOLS/%s/requires " "${tools[@]}")
+  set -- ./*/*.spec "$DESKTOP" "$(dirname "$DESKTOP")/../medium/medium.spec" $(printf "$TOOLS/%s/requires " "${tools[@]}")
 elif (($# == 0)); then
-  set -- $(ls ./*/*.spec | grep -v -e '^\./installer/')
+  set -- $(ls ./*/*.spec | grep -v -e '^\./installer/') "$DESKTOP"
 fi
 
 # A spec's field, or a list's lines but its comments.

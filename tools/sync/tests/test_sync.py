@@ -40,7 +40,7 @@ def test_the_archive_lists_what_each_feature_requires(tmp_path):
 
 def test_a_feature_requires_what_its_spec_requires():
     assert sync.requires("shell") == ["colors"]
-    assert "shell" in sync.requires("system")
+    assert "shell" in sync.requires("assistant")
     assert sync.requires("colors") == []
 
 

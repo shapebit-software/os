@@ -44,7 +44,7 @@ sbsign --key /run/secrets/signing.key --cert /run/secrets/signing.crt \
 openssl x509 -in /run/secrets/signing.crt -outform DER -out /tmp/signed/enroll-this-key.cer
 /run/images/rpms.sh /out --define "signed_dir /tmp/signed" \
   --define "systemd_boot $(rpm -q --qf '%{VERSION}-%{RELEASE}' systemd-boot-unsigned)" \
-  $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/')
+  $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/') /run/images/desktop/desktop.spec
 rpmlint --config /run/images/rpmlint.toml /out/*.rpm
 EOF
 
@@ -88,11 +88,11 @@ LABEL org.opencontainers.image.title="ShapeBit OS" \
 
 # ShapeBit's own packages, which need nothing the image lacks; shapebit-release
 # replaces Fedora's identity package. They are built in this build, so they
-# carry no signature. shapebit-system, which requires them all, comes last, with
-# shapebit-licenses, which holds the collected license notices.
+# carry no signature. shapebit-desktop, which requires them all (desktop.spec),
+# comes last, with shapebit-licenses, which holds the collected license notices.
 RUN --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
     dnf -y install --disablerepo='*' --nogpgcheck --allowerasing $(ls /run/packages/*.rpm | \
-      grep -v -e '/shapebit-system-') && \
+      grep -v -e '/shapebit-desktop-') && \
     rm -rf /var/log/dnf5.log /var/lib/dnf /var/cache/ldconfig /run/dnf
 
 # The boot splash (Plymouth): ShapeBit's theme, packages/splash, with the
@@ -144,13 +144,13 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
       --define "notices_licenses $(python3 /src/licenses/tools/notices.py --licenses)" /src/licenses/licenses.spec
 
 FROM system AS os
-# shapebit-licenses, with the collected notices, and shapebit-system, which requires every feature: rpm
+# shapebit-licenses, with the collected notices, and shapebit-desktop, which requires every package: rpm
 # refuses it if one is missing. The standalone stage's mark makes every OS build
 # build it too, and nothing of it enters the image.
 RUN --mount=type=bind,from=licenses,source=/out,target=/run/notices \
     --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
     --mount=type=bind,from=standalone,source=/standalone,target=/run/standalone \
-    rpm -i --nosignature /run/notices/*.rpm /run/packages/shapebit-system-*.rpm
+    rpm -i --nosignature /run/notices/*.rpm /run/packages/shapebit-desktop-*.rpm
 # The windows' settings defaults (window-buttons.gschema.override) apply once
 # the schemas are compiled again.
 RUN glib-compile-schemas /usr/share/glib-2.0/schemas

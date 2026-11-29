@@ -2,6 +2,7 @@
 
 import base64
 import json
+import pathlib
 import re
 import struct
 
@@ -25,12 +26,16 @@ def own_packages(sh):
     return sorted(line.split()[0] for line in lines if line.endswith(" ShapeBit"))
 
 
-def test_every_feature_is_an_unchanged_package_at_the_images_version(host, sh):
-    # packages/: each feature is a package, and shapebit-system requires them all.
+# What the desktop holds: its composition's ShapeBit packages, and itself.
+COMPOSITION = {"shapebit-desktop"} | set(re.findall(r"^Requires:\s*(shapebit-\S+) = ",
+                                                   (pathlib.Path(__file__).parents[1] / "desktop.spec").read_text(), re.M))
+
+
+def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(host, sh):
+    # desktop.spec names every ShapeBit package that the desktop holds, and nothing else is.
     version = os_release(host)["IMAGE_VERSION"].strip('"')
     own = own_packages(sh)
-    required = {line.split()[0] for line in sh("rpm -q --requires shapebit-system").splitlines()}
-    assert set(own) - {"shapebit-system"} <= required
+    assert set(own) == COMPOSITION
     assert set(sh("rpm -q --qf '%{VERSION}\\n' " + " ".join(own)).split()) == {version}
     paths = {"/usr/lib/os-release": "shapebit-release",
              "/usr/libexec/os-update": "shapebit-updates", "/usr/share/distrobox/distrobox.conf": "shapebit-apps",
@@ -40,7 +45,7 @@ def test_every_feature_is_an_unchanged_package_at_the_images_version(host, sh):
     # The GPL's text is one file that every package of programs owns
     # (each spec's %install); the configuration-only ones are under MIT.
     license_owners = sh("rpm -qf --qf '%{NAME}\\n' /usr/share/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt").split()
-    assert {"shapebit-shell", "shapebit-system", "shapebit-updates"} <= set(license_owners)
+    assert {"shapebit-shell", "shapebit-updates"} <= set(license_owners)
     assert "shapebit-font" not in license_owners
     # shapebit-release replaces Fedora's identity packages, whose files name
     # Fedora, a trademark (packages/release/release.spec), and keeps their

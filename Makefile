@@ -127,6 +127,7 @@ foundation: $(BUILD)/foundation.built ## Build the foundation image, which the O
 # .id, the engine's ID of the image. Candidate builds the foundation with
 # FOUNDATION_FRESH=1: from Fedora's latest, without a cache, every time.
 FOUNDATION_INPUTS := images/foundation/Containerfile images/foundation/build.sh images/foundation/requires.sh \
+  images/desktop/desktop.spec \
   $(wildcard packages/*/*.spec packages/repositories/system/*.repo packages/repositories/data/*.asc)
 $(BUILD)/foundation.inputs: FORCE
 	$(call record,FEDORA_VERSION=$(FEDORA_VERSION) FOUNDATION=$(FOUNDATION) FOUNDATION_CACHE=$(FOUNDATION_CACHE) \
