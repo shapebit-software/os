@@ -47,18 +47,6 @@ Singleton {
             welcome();
     }
 
-    // Whether a screenshot opens for markup before it is saved (CaptureOverlay.qml).
-    property alias captureMarkup: adapter.captureMarkup
-    // Whether screen recordings take sound from the microphone.
-    property alias captureMicrophone: adapter.captureMicrophone
-    // Whether screen recordings show the camera in a bubble.
-    property alias captureBubble: adapter.captureBubble
-    // Whether camera recordings take sound from the microphone.
-    property alias cameraMicrophone: adapter.cameraMicrophone
-    // Whether voice and camera recordings skip their silences (capture/src/skip-silence).
-    property alias captureSkipSilence: adapter.captureSkipSilence
-    // Whether an application may share what was picked again without asking.
-    property alias shareRemember: adapter.shareRemember
     // One of Colors.accents, or "Custom" for `accentHue`.
     property alias accent: adapter.accent
     property alias accentHue: adapter.accentHue
@@ -242,12 +230,6 @@ Singleton {
             property var positions: ({})
             property var mirrors: ({})
             property string primary: ""
-            property bool captureMarkup: false
-            property bool captureMicrophone: false
-            property bool captureBubble: false
-            property bool cameraMicrophone: true
-            property bool captureSkipSilence: false
-            property bool shareRemember: false
             property bool welcomed: false
             property bool setupPending: false
         }
