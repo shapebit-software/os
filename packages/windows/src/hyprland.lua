@@ -102,3 +102,4 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5, bezier = "out",
 
 -- The keyboard shortcuts (shortcuts.lua).
 shortcuts = dofile(here .. "shortcuts.lua")
+shortcuts.load(here .. "shortcuts.d")

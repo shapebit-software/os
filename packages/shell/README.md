@@ -51,8 +51,9 @@ another cell or map; double-click it for full screen (Super+F), which covers
 the bars and ends from the button in the top right corner; right-click it to
 close it (Super+Q).
 
-The keyboard shortcuts are in `compositor/shortcuts.lua`, each with a
-description; Super+/ shows them on a keyboard. Super moves the focus and,
+The keyboard shortcuts are in [windows](../windows/src/shortcuts.lua), and a
+feature's in its own `src/shortcuts.lua`, which the compositor loads from
+`shortcuts.d`, each with a description; Super+/ shows them on a keyboard. Super moves the focus and,
 with Shift, the window: the arrows to the tile or screen beside, Alt with
 the arrows to the workspace before or after, and the numbers to a workspace
 by its place. Alt+Tab opens the window switcher, Super+W the window menu,

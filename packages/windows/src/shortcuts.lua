@@ -6,7 +6,10 @@
 -- other characters in other keyboard layouts, such as the numbers, are bound
 -- by their place (code:). What the shell does, it learns from "shortcut
 -- <name>" events (shell/src/services/Shortcuts.qml), and the shortcuts themselves from
--- shortcuts.report.
+-- shortcuts.report. A feature's shortcuts are its own: its package installs
+-- them in shortcuts.d/FEATURE.lua beside this file, which binds them with
+-- shortcuts.bind, shortcuts.shell, and shortcuts.held or shortcuts.locked
+-- (shortcuts.load).
 
 local shortcuts = {}
 
@@ -24,19 +27,26 @@ local function bind(keys, description, action, options)
     list[#list + 1] = keys .. "|" .. description
 end
 
+-- A shortcut that is not a binding, such as Super alone, for the shell's list.
+function shortcuts.describe(keys, description)
+    list[#list + 1] = keys .. "|" .. description
+end
+
+shortcuts.bind = bind
+shortcuts.shell = shell
+
 -- Tells the shell every shortcut, in a "shortcuts <keys>|<description>;..."
 -- event; the compositor does not tell which key a code: shortcut is on.
 function shortcuts.report()
     hl.dispatch(hl.dsp.event("shortcuts " .. table.concat(list, ";")))
 end
 
--- Super alone is the assistant's: let go soon, it opens or closes it; held,
--- the assistant listens until it is let go. The shell tells the two apart
--- (assistant/src/shell/assistant.js), from what happens here: "super-down" for
--- Super pressed with no other key down, "super-other" for any other key
--- while it is down, which makes it a shortcut, and "super-up".
+-- Super alone is a feature's, the assistant's (shortcuts.d/assistant.lua):
+-- it tells a tap from holding (assistant/src/shell/assistant.js) by what
+-- happens here: "super-down" for Super pressed with no other key down,
+-- "super-other" for any other key while it is down, which makes it a
+-- shortcut, and "super-up".
 -- Alt let go ends the window switcher, if one of its shortcuts opened it.
-list[#list + 1] = "Super_L|Assistant: tap to open, hold while you speak, or double-tap to talk on"
 local down, alone, switching = {}, false, false
 local supers = { [133] = true, [134] = true }
 local alts = { [64] = true, [108] = true }
@@ -204,14 +214,6 @@ end
 bind("SUPER + N", "Notifications", shell("notifications"))
 bind("SUPER + I", "Settings", shell("settings"))
 bind("SUPER + L", "Lock", shell("lock"))
--- A tap starts and stops dictation; held, it listens until let go. With Shift,
--- the words are only copied.
-bind("SUPER + D", "Dictate", shell("dictate"))
-hl.bind("SUPER + D", shell("dictate-release"), { release = true })
-bind("SUPER + SHIFT + D", "Dictate, only to copy", shell("dictate-copy"))
-hl.bind("SUPER + SHIFT + D", shell("dictate-release"), { release = true })
--- Tidy up what was dictated last, in its place, with the assistant's model.
-bind("SUPER + T", "Tidy up dictation", shell("tidy"))
 bind("SUPER + A", "Apps", shell("apps"))
 bind("CTRL + ALT + Delete", "System menu", shell("system"))
 bind("SUPER + code:61", "Keyboard shortcuts", shell("help"))
@@ -219,19 +221,12 @@ bind("SUPER + code:61", "Keyboard shortcuts", shell("help"))
 bind("SUPER + space", "Next keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 bind("SUPER + SHIFT + space", "Previous keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all prev"))
 
--- Capturing (shell/src/services/Capture.qml). With Alt, Print is SysRq, so it is bound by
--- its place.
-local print = "code:107"
-bind(print, "Capture", shell("capture"))
-bind("ALT + " .. print, "Capture window", shell("capture-window"))
-bind("SUPER + " .. print, "Capture screen", shell("capture-screen"))
-bind("SHIFT + " .. print, "Record", shell("capture-record"))
-
 -- The sound and media keys (shell/src/services/Audio.qml), and the brightness keys, which
 -- change the built-in display's (shell/src/services/Brightness.qml), work on the lock
 -- screen too; brightnessctl keeps it above fully dark.
 local held = { locked = true, repeating = true }
 local locked = { locked = true }
+shortcuts.held, shortcuts.locked = held, locked
 bind("XF86AudioRaiseVolume", "Volume up", shell("volume-up"), held)
 bind("XF86AudioLowerVolume", "Volume down", shell("volume-down"), held)
 bind("XF86AudioMute", "Mute", shell("mute"), locked)
@@ -244,5 +239,16 @@ bind("XF86MonBrightnessUp", "Brightness up",
     hl.dsp.exec_cmd("brightnessctl --class=backlight --quiet set 5%+"), held)
 bind("XF86MonBrightnessDown", "Brightness down",
     hl.dsp.exec_cmd("brightnessctl --class=backlight --quiet set 5%-"), held)
+
+-- The features' shortcuts: each *.lua in `folder`, shortcuts.d, in the order
+-- of their names, after the compositor's own; one that fails is an error of
+-- the configuration, which make validate finds.
+function shortcuts.load(folder)
+    local files = io.popen('ls -1 "' .. folder .. '"/*.lua 2>/dev/null')
+    local paths = {}
+    for path in files:lines() do paths[#paths + 1] = path end
+    files:close()
+    for _, path in ipairs(paths) do dofile(path) end
+end
 
 return shortcuts

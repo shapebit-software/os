@@ -42,3 +42,4 @@ repository).
 %{_userunitdir}/speech-model.service
 %{_userunitdir}/speech-model.socket
 %{_libexecdir}/desktop/
+%{_datadir}/desktop/compositor/shortcuts.d/dictation.lua

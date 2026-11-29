@@ -3,7 +3,7 @@ Name:           shapebit-capture
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
 Summary:        Capture: screenshots, screen and voice recordings, and the camera
-License:        GPL-3.0-or-later
+License:        GPL-3.0-or-later AND MIT
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        capture.tar.gz
@@ -35,5 +35,6 @@ what to share.
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
 %{_libexecdir}/desktop/
 %{_datadir}/desktop/

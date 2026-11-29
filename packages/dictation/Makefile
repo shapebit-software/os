@@ -5,6 +5,8 @@
 PREFIX   ?= /usr
 DESTDIR  ?=
 usr      := $(DESTDIR)$(PREFIX)
+share    := $(usr)/share
+data     := $(share)/desktop
 systemd  := $(usr)/lib/systemd
 userunit := $(systemd)/user
 # The desktop's programs and data, apart from the system's.
@@ -25,6 +27,7 @@ test-integration: ## Run the integration tests
 
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) src/dictate src/hear src/dictate-engine
+	install -Dm644 src/shortcuts.lua $(data)/compositor/shortcuts.d/dictation.lua
 	install -Dm644 -t $(userunit) system/speech-model.socket system/speech-model.service
 	install -d $(userunit)/sockets.target.wants
 	ln -sf ../speech-model.socket $(userunit)/sockets.target.wants/speech-model.socket

@@ -26,7 +26,9 @@ QtObject {
     // Its panels, which open by a bar's button, made for each screen as the
     // shell's are (Panels.qml), with the screen and its name, screenName.
     property list<Component> panels
-    // The keyboard shortcuts it answers (Shortcuts.qml): { name: function }.
+    // The keyboard shortcuts it answers (Shortcuts.qml): { name: function },
+    // which its package binds in the compositor's shortcuts.d
+    // (windows/src/shortcuts.lua, shortcuts.load).
     property var shortcuts: ({})
     // Its items for the bars (ShellItem.qml), by the name that Settings.zones
     // keeps: { name: { label, icon, component } }. The component's root takes

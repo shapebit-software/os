@@ -54,3 +54,4 @@ install: ## Install into DESTDIR
 # folder, and what it adds there (packages/shell/src/services/Features.qml).
 	install -Dm644 -t $(data)/shell/assistant src/shell/*.qml src/shell/assistant.js src/shell/qmldir
 	install -Dm644 src/feature.qml $(data)/shell/features/assistant.qml
+	install -Dm644 src/shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua

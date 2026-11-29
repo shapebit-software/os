@@ -36,6 +36,7 @@ path = [
   "packages/*/system/**",
   "packages/windows/**",
   "packages/login/src/compositor.lua",
+  "packages/*/src/shortcuts.lua",
   "packages/splash/data/boot.plymouth",
   "packages/apps/data/fedora.filter",
   "packages/**/*.asc",

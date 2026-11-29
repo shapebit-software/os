@@ -45,3 +45,4 @@ install: ## Install into DESTDIR
 # folder, and what it adds there (packages/shell/src/services/Features.qml).
 	install -Dm644 -t $(data)/shell/capture src/shell/*.qml src/shell/qmldir
 	install -Dm644 src/feature.qml $(data)/shell/features/capture.qml
+	install -Dm644 src/shortcuts.lua $(data)/compositor/shortcuts.d/capture.lua

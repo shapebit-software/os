@@ -262,7 +262,8 @@ lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
 
 # Every file has a license (REUSE.toml, with reuse lint).
 validate: ## Validate the compositor configuration, the specs' Requires, and the licenses (of PACKAGE)
-	$(if $(call scoped,windows),$(MAKE) -C packages/windows validate)
+	$(if $(call scoped,windows),$(MAKE) -C packages/windows validate \
+	  SHORTCUTS="$(abspath $(filter-out packages/windows/%,$(wildcard packages/*/src/shortcuts.lua)))")
 	reuse lint --quiet
 	images/foundation/requires.sh --check
 	tools/rpm/external/check-licenses.sh $(SCOPE)
