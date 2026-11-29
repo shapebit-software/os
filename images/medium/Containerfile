@@ -1,3 +1,4 @@
+# check=skip=InvalidDefaultArgInFrom
 # The installer medium: the sealed desktop, OS, with the installer and the
 # desktop to install, then sealed in the same way (images/seal). The payload is
 # the context payload; the license texts are the context license-texts.

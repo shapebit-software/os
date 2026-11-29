@@ -1,3 +1,4 @@
+# check=skip=InvalidDefaultArgInFrom
 # The desktop: ShapeBit's own packages, built here from the same commit and
 # installed on the foundation, FOUNDATION, which was built from Fedora's BASE.
 # It is unsealed: images/seal adds its signed UKI. Signing needs the key as

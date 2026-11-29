@@ -1,3 +1,4 @@
+# check=skip=InvalidDefaultArgInFrom
 # The development image: the foundation, FOUNDATION, with every tool that
 # works on ShapeBit (tools/README.md). make builds it (dev-image) and runs every
 # target in it, for developers and CI alike.

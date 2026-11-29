@@ -1,3 +1,4 @@
+# check=skip=InvalidDefaultArgInFrom
 # Sealing: any unsealed image, UNSEALED, the desktop or the medium, with its
 # signed UKI. seal.sh builds the image, computes its composefs digest, then
 # builds this.

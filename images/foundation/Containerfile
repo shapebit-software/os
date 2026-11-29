@@ -1,3 +1,4 @@
+# check=skip=InvalidDefaultArgInFrom
 # The foundation: Fedora's bootc image, BASE, by digest, with what ShapeBit's
 # packages run on, their specs' Requires, and none of ShapeBit's own files. The
 # development image and the desktop start from it, as FOUNDATION. build.sh
