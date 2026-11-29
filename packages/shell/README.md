@@ -9,8 +9,8 @@ and the demo disagree. What a person sees is in the
 The session starts Hyprland through [UWSM](https://github.com/Vladimir-csp/uwsm),
 which runs the session's systemd units (`graphical-session.target` and the
 applications that start with every session, XDG autostart), with the
-configuration in `compositor/`; the shell in `shell/` is one of those units,
-`shell.service`.
+compositor's configuration from [windows](../windows/); the shell is one of
+those units, `shell.service`.
 
 The shell draws the wallpaper, the system bar and the dock (Apps, the
 workspace maps, and the quick actions) with their panels, the tabs of the Tabs
@@ -39,14 +39,14 @@ compositor. The displays' settings, their arrangement, mirroring, the primary
 display, and each one's mode and scale, are also kept as monitor rules in
 `~/.config/desktop/displays.lua`, which the compositor runs as it starts.
 
-Dictation (`dictation/`, Super+D) writes speech into the application in use,
-and the assistant (`assistant/`, Super) answers and acts through typed
-actions; both run on the computer, with their larger models as extras
-(`extras/`).
+Dictation ([dictation](../dictation/README.md), Super+D) writes speech into
+the application in use, and the assistant ([assistant](../assistant/README.md),
+Super) answers and acts through typed actions; both run on the computer, with
+their larger models as extras ([extras](../extras/README.md)).
 
 Each bar can sit on any edge, and its items can move between the bars' zones
 or off the bars, hidden, all but the system menu; buttons on the dock can be
-half size, two to a slot (Settings > Shell, over `shell/src/services/bars.js`). With the pointer, windows move only on the maps: drag a window's cell onto
+half size, two to a slot (Settings > Shell, over `src/services/bars.js`). With the pointer, windows move only on the maps: drag a window's cell onto
 another cell or map; double-click it for full screen (Super+F), which covers
 the bars and ends from the button in the top right corner; right-click it to
 close it (Super+Q).
@@ -73,31 +73,19 @@ to eight; a workspace goes away once it has no windows.
 `make watch` does either at every save, and the shell reloads in place
 ([development](../../tools/README.md)).
 
-Each folder of `shell/` is a QML module, `qs.<folder>`. Every QML file must be
+Each folder of `src/` is a QML module, `qs.<folder>`. Every QML file must be
 listed in its folder's `qmldir`, and a file imports the other folders it uses.
 
 ## Layout
 
-The desktop is several features of [`packages/`](../), each a folder and a
-package:
-
-| Feature            | What it holds                                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `shell/` (here)    | The Quickshell configuration (QML): `services/` (singletons that hold state, with their tests), `controls/`, `wallpaper/`, `bar/`, `windows/`, `settings/`, `lock/`, `notifications/`, `dialogs/`; and `features/`, where other packages add theirs (below). |
-| `windows/`         | The Hyprland configuration (Lua): look, key bindings, layouts and resizing, workspaces; the session entry that the login screen starts, and the window button defaults. |
-| `portal/`          | The shell's portal backend, the portals' configuration, and the share picker, which Hyprland's portal asks.     |
-| `network/`         | The network: its panel, Settings > Network, Welcome's step that joins a network, the module `qs.network`; and the connection agent. |
-| `sound/`           | Sound, and the bar's microphone level.                                                                           |
-| `apps/`            | The helpers of Welcome and Settings > Apps, and the timer that updates the apps.                                 |
-| `assistant/`       | The assistant's service, its actions and skills, the model catalog, the units that run it and `llama-server` on demand, `llama-server` itself (an external package), and its user interface, the module `qs.assistant`. |
-| `downloads/`       | The one queue of downloads and installs, which Settings > Downloads shows, and the unit that resumes it at sign-in. |
-| `capture/`         | Screenshots and recordings of the screen, the voice, and the camera: the capture overlay, which also picks what to share, the module `qs.capture`; and the camera's and Skip silence's helpers. |
-| `dictation/`       | Dictation: `hear` turns speech into words, for dictation and the assistant; `dictate` is the input method that delivers them; sherpa-onnx (an external package); and its user interface, the module `qs.dictation`. |
-| `extras/`          | The extras (large optional downloads, such as models) with their hashes, the helper that installs them, their license texts, and their user interface, the module `qs.extras`: Welcome's step and the control in a row of Settings. |
-| `licenses/`        | The reader of Settings > Licenses: each component's texts, from `/usr/share/licenses` and the RPM database.     |
-
-Development tools are in [`tools/`](../../tools/README.md).
-
+`src/` is the Quickshell configuration: `services/` (singletons that hold
+state), `controls/`, `wallpaper/`, `bar/`, `windows/`, `settings/`, `lock/`,
+`notifications/`, `dialogs/`; and `features/`, empty here, where features'
+packages add theirs (below). The desktop's other parts are packages of their
+own ([packages](../README.md)): the compositor is [windows](../windows/), the
+portals' backend [portal](../portal/), and each feature that adds to the shell
+says what in its `src/feature.qml`. Development tools are in
+[tools](../../tools/README.md).
 
 **Features add to the shell.** A feature's package installs its QML as the
 module `qs.FEATURE` in the shell's folder, and `features/FEATURE.qml`, a
