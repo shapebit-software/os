@@ -104,7 +104,10 @@ module `qs.FEATURE` in the shell's folder, and `features/FEATURE.qml`, a
 [Feature](src/services/Feature.qml): its Settings sections and pages, rows
 for the shell's sections and pages, its items for the bars, its panels, what
 it shows on every screen, its quick actions for the hot corner, its keyboard
-shortcuts, and what it does for other features. It keeps its settings in its
+shortcuts, what it is doing now, its steps of Welcome, and what it does for
+other features. What Welcome installs goes through the one queue of
+downloads, which the shell keeps (Setup.qml, Downloads.qml), as it keeps
+notifications, since apps, extras, and Welcome all use it. It keeps its settings in its
 own `~/.config/desktop/FEATURE.json`, through
 [SettingsFile](src/services/SettingsFile.qml), as the shell keeps its own.
 [Features.qml](src/services/Features.qml) loads them, so the shell names no

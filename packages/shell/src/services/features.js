@@ -98,6 +98,15 @@ function actions(features) {
         .map(x => x[2]);
 }
 
+// Welcome's steps, the shell's own (`own`) and features', by their order,
+// then the features': [{ id, order, ... }].
+function welcome(own, features) {
+    return own.concat(...features.map(f => f.welcome ?? []))
+        .map((step, i) => [step.order ?? Infinity, i, step])
+        .sort((x, y) => x[0] - y[0] || x[1] - y[1])
+        .map(x => x[2]);
+}
+
 // What every feature is doing now, in the features' order.
 function activity(features) {
     return [].concat(...features.map(f => f.activity ?? []));
@@ -127,19 +136,22 @@ const keys = {
     page: ["title", "section", "rows", "component"],
     item: ["label", "icon", "component"],
     action: ["name", "icon", "order", "tap"],
+    step: ["id", "order", "title", "text", "component", "choices", "reset", "online", "shown"],
 };
 
 // What is wrong in what features add, beside the shell's own (`own`:
-// { sections: [id], groups: [name], pages: [id] }), each a sentence that
+// { sections: [id], groups: [name], pages: [id], steps: [id] }), each a sentence that
 // names the feature: a key that no such thing has, a group that is not
 // there, and a name that two take, which one would lose.
 function problems(own, features) {
     const result = [];
-    const taken = { section: {}, page: {}, item: {}, action: {}, shortcut: {}, provided: {} };
+    const taken = { section: {}, page: {}, item: {}, action: {}, shortcut: {}, provided: {}, step: {} };
     for (const id of own.sections ?? [])
         taken.section[id] = "the shell";
     for (const id of own.pages ?? [])
         taken.page[id] = "the shell";
+    for (const id of own.steps ?? [])
+        taken.step[id] = "the shell";
     const check = (feature, kind, name, value) => {
         if (taken[kind][name] !== undefined)
             result.push(`${feature.name}: ${kind} "${name}" is ${taken[kind][name]}'s too`);
@@ -164,6 +176,8 @@ function problems(own, features) {
             check(feature, "shortcut", name);
         for (const name of Object.keys(feature.provides ?? {}))
             check(feature, "provided", name);
+        for (const step of feature.welcome ?? [])
+            check(feature, "step", step.id, step);
     }
     return result;
 }

@@ -1,0 +1,53 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+
+// What Welcome installs (Welcome.qml), which its steps read, the shell's own
+// and features' (Feature.welcome): what they chose, how each goes in the one
+// queue (Downloads.qml), and whether any is still to come, failed, or all is
+// in. Welcome sets the choices while it is open.
+Singleton {
+    id: setup
+
+    // Each choice: { kind, target, name, label, installed }, the label as the
+    // install step shows it, `installed` when it is in from before.
+    property var choices: []
+    // Each, one line on the install step, with how it goes: { label, state,
+    // note, percent }, the state "" (not asked yet), "queued", "installing",
+    // "done", or "failed".
+    readonly property var tasks: choices.map(c => Object.assign({ label: c.label }, progressOf(c)))
+    readonly property bool working: tasks.some(t => t.state === "queued" || t.state === "installing")
+    readonly property bool failed: tasks.some(t => t.state === "failed")
+    readonly property bool ready: tasks.every(t => t.state === "done")
+
+    function keyOf(choice: var): string {
+        return `${choice.kind}:${choice.target}`;
+    }
+
+    function progressOf(choice: var): var {
+        const key = keyOf(choice);
+        const job = Downloads.byKey(key);
+        if (choice.installed)
+            return { state: "done", note: "", percent: 100 };
+        if (Downloads.pending.includes(key) || job?.state === "queued")
+            return { state: "queued", note: "Waiting", percent: 0 };
+        if (!job || job.action !== "install" || job.state === "cancelled")
+            return { state: "", note: "Waiting", percent: 0 };
+        if (job.state === "running")
+            return { state: "installing", note: job.note, percent: job.percent };
+        return { state: job.state, note: job.error, percent: job.state === "done" ? 100 : 0 };
+    }
+
+    // Everything chosen that is not in or on its way.
+    function installAll() {
+        for (const choice of choices) {
+            if (!["queued", "installing", "done"].includes(progressOf(choice).state))
+                Downloads.add(choice.kind, "install", choice.target, choice.name, false);
+        }
+    }
+
+    // Stops what has not finished; what is in stays.
+    function cancelAll() {
+        Downloads.cancel(choices.filter(c => ["queued", "installing"].includes(progressOf(c).state)).map(c => keyOf(c)));
+    }
+}

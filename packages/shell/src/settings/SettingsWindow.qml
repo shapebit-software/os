@@ -267,6 +267,8 @@ PanelWindow {
         sections: ownSections.map(s => s.id),
         groups: Object.keys(ownGroups),
         pages: Object.keys(ownPages).concat(Object.keys(ownPageRows)),
+        // Welcome's own steps (Welcome.qml).
+        steps: ["network", "extras", "install", "around"],
     })
 
     readonly property string query: search.text.trim().toLowerCase()

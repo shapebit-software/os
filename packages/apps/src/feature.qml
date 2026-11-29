@@ -1,7 +1,8 @@
 // What the app center adds to the shell (packages/shell/src/services/Feature.qml),
 // which its package installs as the shell's features/apps.qml, with its QML as
 // the module qs.apps beside it: Settings > Apps, to find, install, and remove
-// apps, and each app's details, which the Apps panel opens too.
+// apps, and each app's details, which the Apps panel opens too; and Welcome's
+// steps that pick the default browser and the recommended apps.
 import QtQuick
 import qs.apps
 import qs.services
@@ -16,6 +17,14 @@ Feature {
         ] },
     ]
     pages: ({ "app": { title: "App details", section: "apps", component: details } })
+    welcome: [
+        { id: "browser", order: 10, online: true, title: "Choose a browser",
+          text: "It's installed for you and opens your links. You can change it later.",
+          component: browsers, choices: Recommended.browserChoices, reset: () => Recommended.reset() },
+        { id: "apps", order: 20, online: true, title: "Recommended apps",
+          text: "These are installed for you. Turn off any you don't want.",
+          component: recommended, choices: Recommended.appChoices },
+    ]
     // An app's details, from the Apps panel, asking first if to remove it with
     // `confirming`: { id, name, summary, confirming }.
     provides: ({ "app-details": (screen, app) => {
@@ -34,4 +43,6 @@ Feature {
         }
     }
     property Component details: Component { AppPage {} }
+    property Component browsers: Component { RecommendedBrowsers {} }
+    property Component recommended: Component { RecommendedApps {} }
 }

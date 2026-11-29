@@ -50,6 +50,13 @@ QtObject {
     // A feature that needs another imports its module, qs.OTHER, and Requires
     // its package instead.
     property var provides: ({})
+    // Its steps of Welcome (Welcome.qml), in the order of their `order`
+    // among the shell's (network 0, extras 30): [{ id, order, title, text,
+    // component, choices, reset, online, shown }]. `choices` is what it chose
+    // for the install step, as Setup.qml keeps them; `reset()` chooses again
+    // from the start; a step with `online` shows only once Welcome has seen
+    // the internet, and one with `shown` false not at all.
+    property var welcome: []
     // The portal requests it answers (Portal.qml), by the portal's name:
     // { name: handler }, each with ask(socket, request) and dropped(socket).
     property var portals: ({})

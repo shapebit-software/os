@@ -154,4 +154,20 @@ TestCase {
         compare(Merge.activity([shot, assistant, voice]).map(a => a.kind), ["recording", "voice"]);
         compare(Merge.activity([]), []);
     }
+
+    function test_welcome_steps_go_by_their_order_among_the_shells() {
+        const own = [{ id: "network", order: 0 }, { id: "extras", order: 30 }];
+        const apps = { name: "apps", welcome: [{ id: "apps", order: 20 }, { id: "browser", order: 10 }] };
+        const late = { name: "late", welcome: [{ id: "late" }] };
+        compare(Merge.welcome(own, [late, apps]).map(s => s.id), ["network", "browser", "apps", "extras", "late"]);
+        compare(Merge.welcome(own, []).map(s => s.id), ["network", "extras"]);
+    }
+
+    function test_a_welcome_step_the_shell_has_is_a_problem() {
+        const again = { name: "again", welcome: [{ id: "network", titel: "Network" }] };
+        compare(Merge.problems({ steps: ["network"] }, [again]), [
+            'again: step "network" is the shell\'s too',
+            'again: step "network" has no key "titel"',
+        ]);
+    }
 }

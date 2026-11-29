@@ -56,6 +56,10 @@ Singleton {
         return Merge.sections(own, list);
     }
 
+    function welcome(own) {
+        return Merge.welcome(own, list);
+    }
+
     function groups(own) {
         return Merge.groups(own, list);
     }

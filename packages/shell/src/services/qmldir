@@ -25,6 +25,7 @@ singleton Portal Portal.qml
 singleton Question Question.qml
 singleton Settings Settings.qml
 SettingsFile SettingsFile.qml
+singleton Setup Setup.qml
 singleton SetupReminder SetupReminder.qml
 singleton Shell Shell.qml
 singleton Shortcuts Shortcuts.qml
