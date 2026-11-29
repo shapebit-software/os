@@ -21,15 +21,10 @@ release image key.
 
 %install
 %make_install
-# One copy of each of ShapeBit's license texts, which every package that names
-# it owns, so that Settings > Licenses lists it once.
-install -Dm644 LICENSES/GPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
-install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
 
 %files
-%dir %{_datadir}/licenses/shapebit
-%license %{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
-%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
 %config(noreplace) %{_sysconfdir}/containers/policy.json
 %{_prefix}/lib/systemd/system-preset/50-os-update.preset
 %{_unitdir}/os-update.timer

@@ -62,4 +62,4 @@ def test_builds_its_rpm_from_its_folder(alone, tmp_path):
     files = subprocess.run(["rpm", "-qlp", rpm], capture_output=True, text=True, check=True).stdout.split()
     assert "/usr/share/colors/colors.toml" in files
     assert "/usr/lib64/qt6/qml/Colors/qmldir" in files
-    assert "/usr/share/licenses/shapebit/LICENSE-LGPL-3.0-or-later.txt" in files
+    assert "/usr/share/licenses/shapebit-colors/LGPL-3.0-or-later.txt" in files

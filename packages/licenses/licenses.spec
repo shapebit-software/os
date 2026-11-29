@@ -33,14 +33,6 @@ packages lack, from their exact source RPMs. It shares each folder in
 
 %install
 %make_install
-# One copy of each of ShapeBit's license texts, which every package that names
-# it owns, so that Settings > Licenses lists it once: here, each of ShapeBit's
-# licenses that License names, the notices' included.
-for id in GPL-3.0-or-later LGPL-3.0-or-later MIT CC-BY-SA-4.0 LicenseRef-Brand; do
-  if [ -f LICENSES/$id.txt ]; then
-    install -Dm644 LICENSES/$id.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-${id#LicenseRef-}.txt
-  fi
-done
 # The notices, the committed ones that the Makefile installs (data/notices)
 # and the collected ones, are license files, listed as they are found; the
 # folders are shared with their packages.
@@ -51,6 +43,5 @@ python3 tools/notices.py %{buildroot} %{cache}
  find . -type f ! -path './shapebit/*' | sed 's|^\.|%%license %{_datadir}/licenses|') >notices
 
 %files -f notices
-%dir %{_datadir}/licenses/shapebit
-%license %{_datadir}/licenses/shapebit/LICENSE-*.txt
+%license LICENSES/*.txt
 %{_libexecdir}/desktop/licenses

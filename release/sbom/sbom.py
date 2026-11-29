@@ -31,7 +31,7 @@ FILE = "sbom.spdx.json"
 # the QML module Colors, configuration, and the brand artwork, in the installer
 # and the boot splash, under the terms the image ships as BRAND_FILE.
 BRAND = "LicenseRef-Brand"
-BRAND_FILE = "/usr/share/licenses/shapebit/LICENSE-Brand.txt"
+BRAND_FILE = "/usr/share/licenses/shapebit-splash/LicenseRef-Brand.txt"
 SHAPEBIT_LICENSE = f"GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT AND {BRAND}"
 REPOSITORY = "https://github.com/shapebit-software/os"
 SYFT_IMAGE = "docker.io/anchore/syft:v1.18.1@sha256:b8c170b8e51bfc4779ec3ef4399942c57290f5ce76a9c3af564c9d00d4946a6b"

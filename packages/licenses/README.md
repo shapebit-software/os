@@ -11,8 +11,8 @@ such as a Python package's metadata. ShapeBit's own licenses depend on the
 kind of file ([REUSE.toml](../../REUSE.toml)); a package's `License` names
 those of the files it installs, and its spec installs the text of each, which
 its tarball carries from the repository's [LICENSES](../../LICENSES), as
-`/usr/share/licenses/shapebit/LICENSE-<license>.txt`: the same file for every
-package that names it. There is one copy of each text. The texts of
+`/usr/share/licenses/shapebit-<package>/<license>.txt`, as Fedora's packages do;
+Settings > Licenses lists ShapeBit's texts once, as "shapebit". The texts of
 the extras are part of the system, so they are there before a model is
 downloaded.
 

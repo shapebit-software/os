@@ -66,10 +66,29 @@ def sources():
     return found
 
 
+# ShapeBit's own packages, each with its folder of texts, shapebit-NAME: the
+# texts at its top, such as GPL-3.0-or-later.txt, are ShapeBit's, which many of
+# them carry, so they are listed once, as the component OWN.
+OWN = "shapebit"
+
+
 def listing():
+    found = sources()
     components = {}
-    for key in sorted(sources()):
+    own = {}
+    for key in sorted(found):
         component, name = key.split("/", 1)
+        if component.startswith(OWN + "-") and "/" not in name:
+            data = found[key].read_bytes()
+            seen = own.setdefault(name, [])
+            if data in seen:
+                continue
+            seen.append(data)
+            # A text of the same name but other words, such as another
+            # attribution, is listed too, by its package.
+            shown = name if len(seen) == 1 else f"{component.removeprefix(OWN + '-')}/{name}"
+            components.setdefault(OWN, []).append({"name": shown, "path": key})
+            continue
         components.setdefault(component, []).append({"name": name, "path": key})
     return [{"name": name, "files": components[name]} for name in sorted(components, key=str.lower)]
 

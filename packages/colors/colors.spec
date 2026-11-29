@@ -23,12 +23,8 @@ which the shell, the login screen, and the installer use.
 
 %install
 %make_install
-# One copy of each of ShapeBit's license texts, which every package that names
-# it owns, so that Settings > Licenses lists it once.
-install -Dm644 LICENSES/LGPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-LGPL-3.0-or-later.txt
 
 %files
-%dir %{_datadir}/licenses/shapebit
-%license %{_datadir}/licenses/shapebit/LICENSE-LGPL-3.0-or-later.txt
+%license LICENSES/LGPL-3.0-or-later.txt
 %{_datadir}/colors/
 %{_prefix}/lib64/qt6/qml/Colors/

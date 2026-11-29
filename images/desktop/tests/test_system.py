@@ -42,11 +42,11 @@ def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(
              "/usr/share/plymouth/themes/boot/throbber-0001.png": "shapebit-splash"}
     owners = sh("rpm -qf --qf '%{NAME}\\n' " + " ".join(paths)).split()
     assert owners == list(paths.values())
-    # The GPL's text is one file that every package of programs owns
-    # (each spec's %install); the configuration-only ones are under MIT.
-    license_owners = sh("rpm -qf --qf '%{NAME}\\n' /usr/share/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt").split()
-    assert {"shapebit-shell", "shapebit-updates"} <= set(license_owners)
-    assert "shapebit-font" not in license_owners
+    # Every package of programs carries the GPL's text in its own folder (each
+    # spec's %license); the configuration-only ones are under MIT.
+    for package in ("shapebit-shell", "shapebit-updates"):
+        assert f"/usr/share/licenses/{package}/GPL-3.0-or-later.txt" in sh(f"rpm -qL {package}").split()
+    assert "GPL-3.0-or-later" not in sh("rpm -qL shapebit-font")
     # shapebit-identity replaces Fedora's identity packages, whose files name
     # Fedora, a trademark (packages/identity/identity.spec), and keeps their
     # paths, the release dnf reads, and the dist macros.

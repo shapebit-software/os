@@ -28,13 +28,9 @@ buttons of their own.
 
 %install
 %make_install
-# One copy of each of ShapeBit's license texts, which every package that names
-# it owns, so that Settings > Licenses lists it once.
-install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
 
 %files
-%dir %{_datadir}/licenses/shapebit
-%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%license LICENSES/MIT.txt
 %{_userunitdir}/wayland-wm@.service.d/
 %{_datadir}/desktop/
 %{_datadir}/glib-2.0/schemas/window-buttons.gschema.override

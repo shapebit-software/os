@@ -32,7 +32,7 @@ ShellRoot {
             onTriggered: {
                 if (licenses.components.length && !licenses.selected) {
                     licenses.opened = licenses.components.find(c => c.name === "shapebit");
-                    licenses.open("shapebit/LICENSE-GPL-3.0-or-later.txt");
+                    licenses.open("shapebit-apps/GPL-3.0-or-later.txt");
                 }
             }
         }

@@ -24,15 +24,10 @@ and its hand-off to the login screen without a black frame.
 
 %install
 %make_install
-# One copy of each of ShapeBit's license texts, which every package that names
-# it owns, so that Settings > Licenses lists it once.
-install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
-install -Dm644 LICENSES/LicenseRef-Brand.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-Brand.txt
 
 %files
-%dir %{_datadir}/licenses/shapebit
-%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
-%license %{_datadir}/licenses/shapebit/LICENSE-Brand.txt
+%license LICENSES/MIT.txt
+%license LICENSES/LicenseRef-Brand.txt
 %{_prefix}/lib/bootc/kargs.d/30-splash.toml
 %{_unitdir}/sddm.service.d/
 %{_datadir}/plymouth/themes/boot/

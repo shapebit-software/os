@@ -9,7 +9,7 @@ pytestmark = pytest.mark.system_image
 
 
 @pytest.mark.parametrize("path,notice", [
-    ("shapebit/LICENSE-GPL-3.0-or-later.txt", "GNU GENERAL PUBLIC LICENSE"),
+    ("shapebit-shell/GPL-3.0-or-later.txt", "GNU GENERAL PUBLIC LICENSE"),
     ("python3-sherpa-onnx/kissfft/COPYING", "Mark Borgerding"),
     ("llama-server/LICENSE-llamafile", "Copyright 2024 Mozilla Foundation"),
     ("exiv2-libs/COPYING", "GNU GENERAL PUBLIC LICENSE"),
@@ -101,22 +101,21 @@ NOTHING_TO_LICENSE = {
 }
 @pytest.fixture(scope="module")
 def shapebits(sh):
-    """ShapeBit's own packages (packages/, vendor ShapeBit): the texts of their
-    licenses are in /usr/share/licenses/shapebit, which Settings > Licenses
-    lists once, as "shapebit"; each carries those its License names (below)."""
+    """ShapeBit's own packages (packages/, vendor ShapeBit): each carries the
+    texts of the licenses its License names in its own folder,
+    /usr/share/licenses/shapebit-NAME, which Settings > Licenses lists once,
+    as "shapebit" (below)."""
     lines = sh("rpm -qa --qf '%{NAME} %{VENDOR}\\n'").splitlines()
     return {line.split()[0] for line in lines if line.endswith(" ShapeBit")}
 
 
-# The texts of ShapeBit's own licenses, by SPDX ID (each spec's %install).
-OWN = {"GPL-3.0-or-later": "LICENSE-GPL-3.0-or-later.txt", "LGPL-3.0-or-later": "LICENSE-LGPL-3.0-or-later.txt",
-       "MIT": "LICENSE-MIT.txt", "CC-BY-SA-4.0": "LICENSE-CC-BY-SA-4.0.txt",
-       "LicenseRef-Brand": "LICENSE-Brand.txt"}
+# ShapeBit's own licenses, by SPDX ID, whose texts are LICENSES/ID.txt (each
+# spec's %license).
+OWN = {"GPL-3.0-or-later", "LGPL-3.0-or-later", "MIT", "CC-BY-SA-4.0", "LicenseRef-Brand"}
 
 
 def test_every_own_package_carries_its_licenses(sh, shapebits):
-    # Each text is one file for all, which rpm lets them own together; the
-    # font is Instrument Sans, under the OFL. An image's composition, a
+    # Each in the package's own folder; the font is Instrument Sans, under the OFL. An image's composition, a
     # metapackage, installs nothing, so it carries no text.
     assert shapebits
     for name in shapebits:
@@ -124,7 +123,7 @@ def test_every_own_package_carries_its_licenses(sh, shapebits):
             continue
         texts = sh("rpm -qL %s", name).split()
         license = sh("rpm -q --qf '%%{LICENSE}' %s", name)
-        expected = {f"/usr/share/licenses/shapebit/{OWN[i]}" for i in license.split(" AND ") if i in OWN}
+        expected = {f"/usr/share/licenses/{name}/{i}.txt" for i in license.split(" AND ") if i in OWN}
         if name == "shapebit-font":
             expected = {"/usr/share/licenses/instrument-sans/OFL.txt"}
         assert expected and expected <= set(texts), name
@@ -133,7 +132,7 @@ def test_every_own_package_carries_its_licenses(sh, shapebits):
 def test_brand_artwork_comes_with_the_brands_terms(sh):
     # No open license covers the logo (LICENSES/LicenseRef-Brand.txt);
     # the boot splash's watermark is the logo. The installer is only on the medium.
-    assert "/usr/share/licenses/shapebit/LICENSE-Brand.txt" in sh("rpm -qL shapebit-splash").split()
+    assert "/usr/share/licenses/shapebit-splash/LicenseRef-Brand.txt" in sh("rpm -qL shapebit-splash").split()
     assert "LicenseRef-Brand" in sh("rpm -q --qf '%{LICENSE}' shapebit-splash")
 
 

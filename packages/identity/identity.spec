@@ -41,13 +41,9 @@ login banner, RPM dist macros, and dnf's defaults.
 
 %install
 %make_install FEDORA=%{fedora} IMAGE_VERSION=%{version} IMAGE_REVISION=%{?image_revision}
-# One copy of each of ShapeBit's license texts, which every package that names
-# it owns, so that Settings > Licenses lists it once.
-install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
 
 %files
-%dir %{_datadir}/licenses/shapebit
-%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%license LICENSES/MIT.txt
 %{_sysconfdir}/fedora-release
 %{_sysconfdir}/issue
 %{_sysconfdir}/issue.d/

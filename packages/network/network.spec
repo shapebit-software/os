@@ -51,10 +51,10 @@ and pairs Bluetooth devices, through BlueZ.
 
 %install
 install -Dm755 target/rpm/connection-agent %{buildroot}%{_libexecdir}/desktop/connection-agent
-# The crates' list, and each crate's license texts, which their licenses
-# require to ship with the program, from Fedora's registry.
-licenses=%{buildroot}%{_datadir}/licenses/shapebit-network
-install -Dm644 -t $licenses cargo-vendor.txt
+# Each crate's license texts, which their licenses require to ship with the
+# program, from Fedora's registry, in crates/, which %files lists as license
+# texts: rpm puts them, with the crates' list, in the package's own folder.
+licenses=crates
 while read -r name version; do
   crate=$name-${version#v}
   texts=$(find %{cargo_registry}/$crate -maxdepth 1 -type f \( -iname 'licen[cs]e*' -o -iname 'unlicen[cs]e*' \
@@ -62,14 +62,10 @@ while read -r name version; do
   if [ -z "$texts" ]; then echo "error: the crate $crate has no license text" >&2; exit 1; fi
   install -Dm644 -t $licenses/$crate $texts
 done <cargo-vendor.txt
-# One copy of each of ShapeBit's license texts, which every package that names
-# it owns, so that Settings > Licenses lists it once.
-install -Dm644 LICENSES/GPL-3.0-or-later.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
-install -Dm644 LICENSES/MIT.txt %{buildroot}%{_datadir}/licenses/shapebit/LICENSE-MIT.txt
 
 %files
-%dir %{_datadir}/licenses/shapebit
-%license %{_datadir}/licenses/shapebit/LICENSE-GPL-3.0-or-later.txt
-%license %{_datadir}/licenses/shapebit/LICENSE-MIT.txt
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
+%license cargo-vendor.txt
+%license crates/*
 %{_libexecdir}/desktop/
-%{_datadir}/licenses/shapebit-network/
