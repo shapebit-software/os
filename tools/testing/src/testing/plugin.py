@@ -25,7 +25,7 @@ import pytest
 
 from testing import package_dir
 
-SYSTEM = ("system_installed", "system_image", "system_installer", "system_update")
+SYSTEM = ("system_installed", "system_image", "system_medium", "system_update")
 
 
 def level(names):

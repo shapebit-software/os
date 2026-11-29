@@ -61,7 +61,7 @@ time and whenever they change, then runs itself there with the same goals and
 settings: settings on its command line cross as they are, and those in the
 environment, such as `OWNER_NAME`, when the Makefile sets them with `?=` or
 they are test settings of `tools/machines/src/machines.py` (`DEV_ENV`).
-make's own `-o` does not cross; `SKIP=image` names the prerequisites that
+make's own `-o` does not cross; `SKIP=desktop` names the prerequisites that
 count as built. In the image, `make` runs targets as they are. The image, the installer
 medium, the disk, and the update test's builds are files under `build/`, made
 again only when what they are made from changed: a file in `packages/` or
@@ -96,7 +96,7 @@ VS Code and JetBrains open the same image as a dev container
 writes `.env`, from which `compose.yaml` gives it what `dev.sh` does: the
 repository at its host path, the host's network, KVM, and the host's Docker,
 with their groups. Every target runs in the editor's terminal but those that
-open a window, `vm`, `installer-vm`, and `simulate`, and `test-e2e`,
+open a window, `vm`, `medium-vm`, and `simulate`, and `test-e2e`,
 whose VNC server needs a network of its own; those run from a terminal on the
 host. The editor rebuilds the container when asked after the image
 changes.
@@ -194,7 +194,7 @@ services, and preferably signed in as a second person, whose home the code
 under test may change. What can keep a computer from starting or signing in,
 such as login, boot, updates, and the installer, is changed in the VM. The
 features run on the dependencies of the installed system, not of this tree:
-a change to a spec's `Requires` is seen after `make image` and an update.
+a change to a spec's `Requires` is seen after `make desktop` and an update.
 
 To develop on ShapeBit, enable its Podman service for the developer, as on
 any host (Getting started); Git and Make are in the system.

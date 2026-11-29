@@ -28,7 +28,7 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
     /run/images/rpms.sh /out /src/installer/installer.spec /run/images/medium/medium.spec && \
     rpmlint --config /run/images/rpmlint.toml /out/*.rpm
 
-FROM ${OS} AS installer
+FROM ${OS} AS medium
 # The installer and the medium's composition (medium.spec), with their Requires. They are built in this build,
 # so it carries no signature; the repositories' packages are still checked.
 # dnf's cache is a build cache, never in the image; the rest of its state in
@@ -68,7 +68,7 @@ RUN systemctl set-default graphical.target && \
 # skopeo flattens Docker's nested index, which bootc cannot read in a layout.
 RUN --mount=type=bind,from=payload,target=/payload \
     mkdir -p /usr/share/installer && \
-    skopeo copy -q --preserve-digests oci-archive:/payload/image.tar oci:/usr/share/installer/image
+    skopeo copy -q --preserve-digests oci-archive:/payload/desktop.tar oci:/usr/share/installer/image
 # The medium's sources, the installer's and those of the system it carries,
 # are published beside it (release/medium.py), not with the system's.
 LABEL software.shapebit.sources="https://download.shapebit.software/shapebit-installer-sources.tar"

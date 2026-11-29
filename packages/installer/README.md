@@ -5,7 +5,7 @@ that erase one disk and install the system on it.
 
 It runs from the installer medium, which the
 [image](../../README.md) builds
-(`make installer`) and tests (`make test-system`).
+(`make medium`) and tests (`make test-system`).
 
 ## How it works
 
@@ -97,7 +97,7 @@ page.
 build/installer/src/ctl/installerctl --session disks
 ```
 
-To install for real, in a VM, use `make installer-vm` from the repository root.
+To install for real, in a VM, use `make medium-vm` from the repository root.
 
 ## Layout
 

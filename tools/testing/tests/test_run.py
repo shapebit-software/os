@@ -13,7 +13,7 @@ spec.loader.exec_module(run)
 
 
 def run_vars(tmp_path, *flow):
-    record = tmp_path / "installer.img.json"
+    record = tmp_path / "medium.img.json"
     record.write_text(json.dumps({"image_digest": "sha256:abc"}))
     key = tmp_path / "id.pub"
     key.write_bytes(b"ssh-ed25519 AAAA")

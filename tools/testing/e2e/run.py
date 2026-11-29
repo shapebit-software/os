@@ -112,7 +112,7 @@ def main(flow=None, *archive):
     medium = machines.path("MEDIUM")
     record = medium.with_name(medium.name + ".json")
     if not record.exists():
-        sys.exit(f"error: {record} not found; run 'make installer'")
+        sys.exit(f"error: {record} not found; run 'make medium'")
     if sha256(medium) != machines.recorded(medium, "medium_sha256"):
         sys.exit(f"error: {medium} differs from what was built")
 

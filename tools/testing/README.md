@@ -12,7 +12,7 @@ development image, which installs those; no image has it.
 | --- | --- | --- | --- |
 | unit | A function or a class, in the test's own process | no marker; Rust's inline `#[cfg(test)]`; CTest's label `unit`; a QML test (`tst_*.qml`) | `make test-unit` |
 | integration | A program whole, on this computer, against made-up services | `pytestmark = pytest.mark.integration`; CTest's label `integration` | `make test-integration` |
-| system | The built OS on a machine: the image, the medium, the installed system, an update | one of `system_installed`, `system_image`, `system_installer`, `system_update` | `make test-system`, `test-system-image`, `test-system-installer`, `test-system-update` |
+| system | The built OS on a machine: the image, the medium, the installed system, an update | one of `system_installed`, `system_image`, `system_medium`, `system_update` | `make test-system`, `test-system-image`, `test-system-medium`, `test-system-update` |
 | e2e | What a person does, through the screen, from installing on (openQA) | in `tests/e2e/`, which openQA reads | `make test-e2e` |
 
 `make test` runs the unit and integration tests, and `make check` lint and
@@ -87,8 +87,8 @@ test. The engine, which runs the update registry, is the host's.
   image under test as other versions
   ([update.Containerfile](../../tools/testing/updates/Containerfile)), sealed again,
   which `make update-builds` makes in minutes.
-- **The medium.** `make disk` runs the `system_installer` tests on the booted
-  medium before it installs, and `make test-system-installer` runs only them.
+- **The medium.** `make disk` runs the `system_medium` tests on the booted
+  medium before it installs, and `make test-system-medium` runs only them.
 - **The recovery key** stays on the host, and reaches the machine over
   standard input ([test_recovery_key.py](../../packages/boot/tests/test_recovery_key.py)).
 - **After each run**, the journal, the failed units, `bootc status`, and the
@@ -98,7 +98,7 @@ A disk result says nothing about the installer's pages, and `make test-e2e`
 covers less of the system's details: a release needs both. The system tests
 and openQA compare the running image's digest with the recorded one, so a
 result can't describe another build. Every machine attaches the medium as a
-snapshot, so it stays byte for byte what `build/installer.img.json` records.
+snapshot, so it stays byte for byte what `build/medium.img.json` records.
 
 ## End to end: openQA
 
@@ -129,7 +129,7 @@ medium's tests, and installs through `installerctl`, the command-line client
 of the installer's D-Bus interface. It tests only a medium built from the
 tree's commit: a published one, such as the stable medium that the update
 test installs, was tested by its own release. It never builds a disk any
-other way. `make installer-vm` opens the same machine in a window.
+other way. `make medium-vm` opens the same machine in a window.
 
 The installed machine's files are in `build/vm/`: its disk, console, and
 secrets. Its EFI variables (`build/vm/efivars.qcow2`) and TPM state
@@ -158,12 +158,12 @@ to it through `10.0.2.2`:
 ```bash
 printf '[[registry]]\nlocation = "10.0.2.2:5000"\ninsecure = true\n' \
   >/etc/containers/registries.conf.d/50-dev-registry.conf
-bootc switch 10.0.2.2:5000/shapebit-os:dev
+bootc switch 10.0.2.2:5000/shapebit-desktop:dev
 ```
 
 **Real hardware.** A medium built locally is signed with the development
 keys; later updates from `stable` would need the release keys enrolled too.
-Write `build/installer.img` to a USB drive of at least 8 GB with `dd`, and
+Write `build/medium.img` to a USB drive of at least 8 GB with `dd`, and
 install as the [guide](../../guide/Install.md) says. To run the system
 tests on it, log in on a console (Ctrl+Alt+F3), connect to the network, allow
 root to log in with `build/vm/ssh/id_ed25519.pub`, and run

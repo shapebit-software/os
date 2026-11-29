@@ -5,13 +5,13 @@
 # one Btrfs filesystem with the @base and @machine subvolumes, compressed so that
 # the medium fits a USB drive sold as 8 GB. The layout and install run inside the
 # image, which ships every tool used.
-# Usage: write.sh (called by `make installer`).
+# Usage: write.sh (called by `make medium`).
 set -euo pipefail
-: "${ENGINE:?}" "${INSTALLER_IMAGE:?}" "${BUILD:?}" "${MEDIUM:?}" "${MEDIUM_SIZE:?}"
+: "${ENGINE:?}" "${MEDIUM_IMAGE:?}" "${BUILD:?}" "${MEDIUM:?}" "${MEDIUM_SIZE:?}"
 cd "$(dirname "$0")/../.."
 
 archive=$BUILD/installer.tar
-[[ -f $archive ]] || { echo "error: $archive not found; run 'make installer'" >&2; exit 1; }
+[[ -f $archive ]] || { echo "error: $archive not found; run 'make medium'" >&2; exit 1; }
 
 rm -f "$MEDIUM"
 truncate -s "$MEDIUM_SIZE" "$MEDIUM"
@@ -21,7 +21,7 @@ $ENGINE run --rm --privileged -i \
   -v /dev:/dev \
   -v "$(realpath "$archive"):/image.tar:ro" \
   -v "$(realpath "$MEDIUM"):/disk.raw" \
-  "$INSTALLER_IMAGE" \
+  "$MEDIUM_IMAGE" \
   bash -s <<'INSTALL'
 set -euo pipefail
 top=/run/medium/top

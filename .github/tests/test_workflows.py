@@ -27,7 +27,7 @@ def test_third_party_actions_are_pinned_to_a_commit():
 
 RESTORE = "uses: ./.github/actions/release-keys"
 REMOVE = 'rm -rf "$RUNNER_TEMP/keys"'
-SIGNING_BUILD = re.compile(r"make( (image|installer|update-builds))+( [A-Z_]+=\S+)*")
+SIGNING_BUILD = re.compile(r"make( (desktop|medium|update-builds))+( [A-Z_]+=\S+)*")
 
 
 def test_release_keys_are_on_the_runner_only_for_signing_builds():

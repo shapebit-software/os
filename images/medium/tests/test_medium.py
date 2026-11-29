@@ -7,7 +7,7 @@ import re
 
 import pytest
 
-pytestmark = pytest.mark.system_installer
+pytestmark = pytest.mark.system_medium
 
 
 STUB_INFO = "/sys/firmware/efi/efivars/StubInfo-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"

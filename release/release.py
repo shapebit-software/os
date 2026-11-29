@@ -6,7 +6,7 @@ desktop.py, medium.py, and what they share in registry.py. This file is only the
 command line.
 
 Usage, for developers and image builds:
-  release.py pull-installer REF MEDIUM           a published medium, with its record, checked
+  release.py pull-medium REF MEDIUM           a published medium, with its record, checked
   release.py sbom IMAGE DIR                      IMAGE's SBOM, in SPDX, into DIR
 
 Usage, in the workflows (.github/workflows):
@@ -21,10 +21,10 @@ Usage, in the workflows (.github/workflows):
   release.py undo                                move stable back to the release before
   release.py prune                               delete what nobody may download any more
   release.py stable ARCHIVE SOURCES              os:stable, by digest, into ARCHIVE, with its
-                                                 sources; print IMAGE= and VERSION=, for GITHUB_ENV
-  release.py installer VERSION INSTALLER_IMAGE MEDIUM OS_SOURCES
+                                                 sources; print DESKTOP_IMAGE= and VERSION=, for GITHUB_ENV
+  release.py medium VERSION MEDIUM_IMAGE MEDIUM OS_SOURCES
       push a built medium and its sources to os/installer
-  release.py installer-files VERSION DIR         a pushed medium and its sources, checked, as
+  release.py medium-files VERSION DIR         a pushed medium and its sources, checked, as
                                                  the download server names them
 """
 
@@ -36,7 +36,7 @@ import sbom
 
 # Each command, with its arguments, and its optional flag.
 COMMANDS = {
-    "pull-installer": (2, None, medium.pull_installer),
+    "pull-medium": (2, None, medium.pull_installer),
     "sbom": (2, None, sbom.generate),
     "candidate": (4, None, desktop.candidate),
     "draft": (2, "--bootstrap", desktop.draft),
@@ -44,8 +44,8 @@ COMMANDS = {
     "undo": (0, None, desktop.undo),
     "prune": (0, "--dry-run", desktop.prune),
     "stable": (2, None, medium.stable),
-    "installer": (4, None, medium.installer),
-    "installer-files": (2, None, medium.installer_files),
+    "medium": (4, None, medium.installer),
+    "medium-files": (2, None, medium.installer_files),
 }
 
 

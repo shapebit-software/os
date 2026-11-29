@@ -6,7 +6,7 @@
 # the OCI archive ARCHIVE, which bootc installs from. The system image, the
 # installer medium and the update test's builds are all sealed so.
 # Usage: seal.sh CONTAINERFILE IMAGE ARCHIVE [BUILD_OPTION...]
-#        (called by `make image` and `make installer`; the build options go to
+#        (called by `make desktop` and `make medium`; the build options go to
 #        the first phase).
 set -euo pipefail
 : "${ENGINE:?}" "${BUILD:?}" "${KEYS_DIR:?}" "${SIGNING_KEY:?}"

@@ -51,8 +51,8 @@ make check              # lint, validate, and the unit and integration tests: al
 make test               # the unit and integration tests
 make test-system        # build, test the image, install with the installer, and test a clone of the installed machine
 make test-system-update # the same install, then update a clone to a new build and roll back
-make test-e2e           # the medium itself, through its UI, with openQA; after `make installer`
-make installer-vm       # boot the installer medium in a window, to install by hand
+make test-e2e           # the medium itself, through its UI, with openQA; after `make medium`
+make medium-vm       # boot the installer medium in a window, to install by hand
 make vm                 # boot build/vm/disk.raw in a window, its serial console on this terminal
 make sync               # install this tree into the running VM, until it restarts (tools/README.md)
 make ssh                # root shell in the running VM (from another terminal)

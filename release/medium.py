@@ -32,7 +32,7 @@ def stable(image_archive, sources_dir):
         pathlib.Path(image_archive).parent.mkdir(parents=True, exist_ok=True)
         copy(f"docker://{image}", f"oci-archive:{image_archive}")
         registry.pull(f"{REPOSITORY}:{version}-sources", sources_dir)
-    print(f"IMAGE={image}\nVERSION={version}")
+    print(f"DESKTOP_IMAGE={image}\nVERSION={version}")
 
 
 def installer(version, installer_image, medium, os_sources):

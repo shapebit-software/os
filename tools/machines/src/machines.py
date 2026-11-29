@@ -12,7 +12,7 @@ environment; the build's, such as BUILD and MEDIUM, come from the Makefile.
 Usage: machine.py install [--window]   install to a new DISK from MEDIUM, as a person
                                        does: check the medium, then install through
                                        installerctl; or open it in a window instead
-       machine.py check-installer      boot MEDIUM with a new disk, run its system_installer
+       machine.py check-medium      boot MEDIUM with a new disk, run its system_medium
                                        tests, and stop, without installing
        machine.py boot                 boot DISK in a window, its console on this
                                        terminal (Ctrl-A X quits), with sound and
@@ -422,7 +422,7 @@ class Machine:
         if not pathlib.Path(FIRMWARE_CODE).exists():
             sys.exit(f"error: {FIRMWARE_CODE} not found; run this in the development image")
         if self.medium and not pathlib.Path(self.medium).exists():
-            sys.exit(f"error: {self.medium} not found; run 'make installer'")
+            sys.exit(f"error: {self.medium} not found; run 'make medium'")
         self.directory.mkdir(parents=True, exist_ok=True)
         new_machine = not self.file("efivars.qcow2").exists()
         if new_machine:
@@ -531,17 +531,17 @@ def installed():
 
 
 def test_installer(machine, medium):
-    """Runs the system_installer tests on machine, which booted medium; whether
+    """Runs the system_medium tests on machine, which booted medium; whether
     they passed."""
     return subprocess.run([sys.executable, "-m", "pytest", "-c", ROOT / "pytest.ini", "-p", "testing.system",
-                           f"--rootdir={ROOT}", "-m", "system_installer", *sorted(ROOT.glob("packages/*/tests")), *sorted(ROOT.glob("images/*/tests")),
-                           f"--machine=ssh://127.0.0.1:{machine.port}", "--run=installer"],
+                           f"--rootdir={ROOT}", "-m", "system_medium", *sorted(ROOT.glob("packages/*/tests")), *sorted(ROOT.glob("images/*/tests")),
+                           f"--machine=ssh://127.0.0.1:{machine.port}", "--run=medium"],
                           env=os.environ | {"IMAGE_DIGEST": recorded(medium, "image_digest")}).returncode == 0
 
 
-def check_installer():
+def check_medium():
     """Boots the medium with a new, empty disk, in a folder of its own, runs
-    the system_installer tests on it, and stops it; nothing is installed."""
+    the system_medium tests on it, and stops it; nothing is installed."""
     medium = path("MEDIUM")
     with tempfile.TemporaryDirectory(dir=path("BUILD")) as directory:
         disk = pathlib.Path(directory) / "disk.raw"
@@ -601,8 +601,8 @@ def install(window=False):
 def main(command=None, *args):
     if command == "install" and args in ((), ("--window",)):
         install(window=bool(args))
-    elif command == "check-installer" and not args:
-        check_installer()
+    elif command == "check-medium" and not args:
+        check_medium()
     elif command == "boot" and not args:
         installed().start("window")
     elif command == "devices" and not args:

@@ -85,7 +85,7 @@ def test_the_machine_boots_secure_boot_firmware_with_a_tpm_and_the_key_as_a_cred
 
 
 def test_the_medium_boots_first_and_stays_as_built(build):
-    machine = machines.Machine(directory=build / "machine", disk=build / "disk.raw", medium=build / "installer.img")
+    machine = machines.Machine(directory=build / "machine", disk=build / "disk.raw", medium=build / "medium.img")
     args = " ".join(machine.qemu_args())
     assert "snapshot=on" in args and "serial=medium,bootindex=1" in args
 
@@ -102,17 +102,17 @@ def test_a_stale_pid_file_stops_nothing(build):
 
 
 def test_a_record_value_comes_from_the_file_beside(build):
-    (build / "installer.img.json").write_text(json.dumps({"image_digest": "sha256:abc"}))
-    assert machines.recorded(build / "installer.img", "image_digest") == "sha256:abc"
+    (build / "medium.img.json").write_text(json.dumps({"image_digest": "sha256:abc"}))
+    assert machines.recorded(build / "medium.img", "image_digest") == "sha256:abc"
 
 
 def test_only_a_medium_of_this_commit_is_checked(build, monkeypatch):
     # The update test installs the stable medium, which an older commit built.
     monkeypatch.setenv("IMAGE_REVISION", "abc")
-    (build / "installer.img.json").write_text(json.dumps({"revision": "abc"}))
-    assert machines.checks_medium(build / "installer.img")
-    (build / "installer.img.json").write_text(json.dumps({"revision": "def"}))
-    assert not machines.checks_medium(build / "installer.img")
+    (build / "medium.img.json").write_text(json.dumps({"revision": "abc"}))
+    assert machines.checks_medium(build / "medium.img")
+    (build / "medium.img.json").write_text(json.dumps({"revision": "def"}))
+    assert not machines.checks_medium(build / "medium.img")
 
 
 def test_wait_until_returns_the_last_value(monkeypatch):

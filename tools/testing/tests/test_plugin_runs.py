@@ -27,7 +27,7 @@ def run(pytester, monkeypatch):
                 integration: x
                 system_installed: x
                 system_image: x
-                system_installer: x
+                system_medium: x
                 system_update: x
             """))
         for name, code in files.items():

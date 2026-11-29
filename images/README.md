@@ -2,7 +2,7 @@
 
 In the pipeline: from `packages/`, it makes the foundation, the development
 image, the sealed desktop, and the installer medium, in `build/`; `make
-foundation`, `make dev-image`, `make image`, and `make installer` call it,
+foundation`, `make dev-image`, `make desktop`, and `make medium` call it,
 locally and in CI.
 
 How the images are built from the packages of [`packages/`](../packages/README.md):
@@ -24,7 +24,7 @@ fedora-bootc
 | [foundation/](foundation/) | The foundation: `build.sh` builds it, or takes the published one made from the same recipe; `requires.sh` lists what the specs require. |
 | [development/](development/) | The development image: the foundation with what the tools run with. |
 | [desktop/](desktop/) | The desktop: every package built and installed on the foundation; `owned.py` fails the build on a file under `/usr` that no package owns, or that differs from its package. |
-| [medium/](medium/) | The installer medium: `write.sh` writes it to `build/installer.img`. |
+| [medium/](medium/) | The installer medium: `write.sh` writes it to `build/medium.img`. |
 | [seal/](seal/) | Sealing: `seal.sh` builds a bootable image and seals it with its signed UKI, saved as an OCI archive; `keys.sh` makes the keys it signs with ([Keys](#keys)). |
 | [rpms.sh](rpms.sh), [rpmlint.toml](rpmlint.toml) | Building ShapeBit's packages from their folders, and the rpmlint findings that are accepted. |
 | [outputs.py](outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testing](../tools/testing/README.md)) and [release/](../release/README.md) read build outputs through it. |
@@ -54,7 +54,7 @@ image start from the same foundation (`FOUNDATION`), built by the same engine
 
 ## Build
 
-`make image` ([seal.sh](seal/seal.sh)) builds in two phases:
+`make desktop` ([seal.sh](seal/seal.sh)) builds in two phases:
 
 1. The [desktop's Containerfile](desktop/Containerfile) builds every package at the image's
    version and commit on the foundation, with every time in them the
@@ -68,11 +68,11 @@ image start from the same foundation (`FOUNDATION`), built by the same engine
    PCR 11 values ([packages/boot](../packages/boot/README.md)), with the keys
    of `SIGNING_KEY` ([Keys](#keys)).
 
-The result is `build/image.tar`.
+The result is `build/desktop.tar`.
 
 ## Installer
 
-`make installer` builds the medium in the same two phases.
+`make medium` builds the medium in the same two phases.
 The [medium's Containerfile](medium/Containerfile) adds, to the sealed
 OS (`IMAGE`), the installer as a package
 ([packages/installer](../packages/installer/README.md)) at the image's
@@ -84,12 +84,12 @@ payload. Sealing then replaces the OS's UKI with the medium's own, whose
 composefs digest covers all of it. So the Installer workflow builds from the
 released `os:<version>` alone, and no unsealed image is kept anywhere.
 
-[medium.sh](../images/medium/write.sh) writes the result to `build/installer.img`:
+[medium.sh](../images/medium/write.sh) writes the result to `build/medium.img`:
 an EFI System Partition and one unencrypted, compressed Btrfs filesystem,
 7 GiB in all, so that it fits a USB drive sold as 8 GB. The medium holds no
-secrets. Its record, `build/installer.img.json` ([outputs.py](outputs.py) `medium`),
+secrets. Its record, `build/medium.img.json` ([outputs.py](outputs.py) `medium`),
 names the OS it installs: its version, which is also the installer's, and its
-image digest. `make pull-installer` (`release/release.py pull-installer`) takes
+image digest. `make pull-medium` (`release/release.py pull-medium`) takes
 a published one instead.
 
 ## Not yet implemented

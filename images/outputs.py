@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What an image archive of the build is (`make image`, `make update-builds`,
+"""What an image archive of the build is (`make desktop`, `make update-builds`,
 or one pulled with `skopeo copy`): its digest, which `bootc status` reports,
 and its labels; and the record of a medium made from one. The build writes
 these; the tests (tools/testing/) and the release (release/) read them, so

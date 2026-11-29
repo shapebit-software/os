@@ -75,11 +75,11 @@ def test_label_reads_the_images_config(tmp_path):
 
 
 def test_a_medium_records_its_system_and_its_own_commit(tmp_path):
-    medium = tmp_path / "installer.img"
+    medium = tmp_path / "medium.img"
     medium.write_bytes(b"medium")
     image = labelled(tmp_path, {"org.opencontainers.image.version": "202611051112"})
     archive.write_medium_record(image, medium, "3794e90")
-    assert json.loads((tmp_path / "installer.img.json").read_text()) == {
+    assert json.loads((tmp_path / "medium.img.json").read_text()) == {
         "version": "202611051112", "image_digest": "sha256:man", "revision": "3794e90",
         "medium_sha256": hashlib.sha256(b"medium").hexdigest(),
     }  # fmt: skip
