@@ -5,6 +5,7 @@
 // the bars and in the hot corner, Super, and the tidying up of dictated text.
 import QtQuick
 import qs.assistant
+import qs.dictation
 import qs.services
 
 Feature {
@@ -44,16 +45,16 @@ Feature {
             { label: "Sound when it hears you", detail: "A soft sound as soon as it takes what you said, before the answer comes",
               kind: "toggle", on: AssistantSettings.sounds, toggle: () => AssistantSettings.sounds = !AssistantSettings.sounds },
             ...(Dictation.available ? [{ label: "Load the speech model", kind: "choice",
-              detail: Settings.speechModel === "ready"
+              detail: DictationSettings.speechModel === "ready"
                   ? "For dictation and voice: shortly after sign-in, to hear at once; it keeps about 1.1 GB of memory in use"
                   : "For dictation and voice: when first used, which takes about two seconds; it frees about 1.1 GB of memory once unused",
-              options: ["After sign-in", "When used"], selected: Settings.speechModel === "ready" ? "After sign-in" : "When used",
-              select: o => Settings.speechModel = o === "When used" ? "used" : "ready" }] : []),
-            ...(Dictation.available && Settings.speechModel === "used" ? [{ label: "Free the speech model", kind: "choice",
+              options: ["After sign-in", "When used"], selected: DictationSettings.speechModel === "ready" ? "After sign-in" : "When used",
+              select: o => DictationSettings.speechModel = o === "When used" ? "used" : "ready" }] : []),
+            ...(Dictation.available && DictationSettings.speechModel === "used" ? [{ label: "Free the speech model", kind: "choice",
               detail: "After this long without dictation or voice",
               options: ["5 min", "10 min", "20 min", "1 hour"],
-              selected: Settings.speechModelMinutes === 60 ? "1 hour" : `${Settings.speechModelMinutes} min`,
-              select: o => Settings.speechModelMinutes = o === "1 hour" ? 60 : parseInt(o) }] : []),
+              selected: DictationSettings.speechModelMinutes === 60 ? "1 hour" : `${DictationSettings.speechModelMinutes} min`,
+              select: o => DictationSettings.speechModelMinutes = o === "1 hour" ? 60 : parseInt(o) }] : []),
             { label: "Skills and tools", detail: "What the assistant knows how to do, and skills of your own",
               value: `${Assistant.skills.length} ${Assistant.skills.length === 1 ? "skill" : "skills"} · ${Assistant.tools.length} tools`,
               open: () => Features.openPage("assistant-skills") },

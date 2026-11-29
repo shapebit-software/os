@@ -104,7 +104,7 @@ class Service:
         self.models.mkdir()
         if turn:
             (self.models / "smart-turn.onnx").write_bytes(b"model")
-        (self.config / "desktop" / "settings.json").write_text(json.dumps(settings))
+        (self.config / "desktop" / "dictation.json").write_text(json.dumps(settings))
         self.socket = tmp_path / "speech-model.sock"
         own = {"FAKES": str(self.fakes), "DICTATION_PYTHON": str(self.python.parent),
                "XDG_CONFIG_HOME": str(self.config), "DICTATION_CHECK_EVERY": "0.2"}  # fmt: skip
@@ -241,7 +241,7 @@ def test_loaded_after_sign_in_it_stays_until_the_setting_changes(service):
     time.sleep(1.5)
     assert model.process.poll() is None
     # The setting counts at once, not only at the next start.
-    (model.config / "desktop" / "settings.json").write_text(json.dumps({"speechModel": "used", "speechModelMinutes": 0.01}))
+    (model.config / "desktop" / "dictation.json").write_text(json.dumps({"speechModel": "used", "speechModelMinutes": 0.01}))
     assert model.process.wait(5) == 0
 
 

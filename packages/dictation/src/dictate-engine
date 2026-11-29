@@ -63,7 +63,7 @@ LONGEST_PHRASE = 15
 TURN_SECONDS = 8
 N_FFT, HOP, MELS = 400, 160, 80
 CHECK_EVERY = float(os.environ.get("DICTATION_CHECK_EVERY", 30))
-SETTINGS = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or pathlib.Path.home() / ".config") / "desktop/settings.json"
+SETTINGS = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or pathlib.Path.home() / ".config") / "desktop/dictation.json"
 
 
 def load(models):

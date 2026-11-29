@@ -39,7 +39,6 @@ Singleton {
         account: "System menu",
         apps: "Apps",
         workspaces: "Workspaces",
-        dictation: "Dictation",
     })
 
     // The open panel: "notifications", "microphone", "sound", "brightness",

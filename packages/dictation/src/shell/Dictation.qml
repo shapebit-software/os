@@ -1,7 +1,7 @@
 // Dictation, from the quick actions and Super+D: a click starts listening,
 // another stops, and what was said goes into the text field that has the focus,
 // and to the clipboard. A right click, or Super+Shift+D, only copies. Its button
-// shows the state (bar/QuickButton.qml), and then, briefly, where the words went:
+// shows the state (DictationBarButton.qml), and then, briefly, where the words went:
 // a check when inserted, or a clipboard. The words show phrase by phrase only in the
 // text field where they would go (dictation/src/dictate); the shell shows none.
 // dictation/src/dictate decides where they go; this starts it and shows what it
@@ -12,6 +12,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 Singleton {
     id: dictation
@@ -37,7 +38,7 @@ Singleton {
     property var result: null
     // Tidy up: the text dictation inserted last, which may be tidied by the
     // assistant's model, local or online, in its place (dictate --tidy), while
-    // the field still ends with it; offered by its pill (bar/TidyPill.qml) for a
+    // the field still ends with it; offered by its pill (TidyPill.qml) for a
     // few seconds after, and by Super+T until the next dictation. tidying is
     // "", "asking" (the model), or "writing" (into the field); tidyNotice, how
     // it ended, for a moment.
@@ -45,7 +46,7 @@ Singleton {
     property bool tidyOffered
     property string tidying
     property string tidyNotice
-    // Where the pill is, as for the assistant's (QuickButton.qml).
+    // Where the pill is, by its button (DictationBarButton.qml).
     property var pillAt: null
     signal pillAsked(screen: string)
     // A short message of its own: "Needs a download", "No microphone", or
@@ -99,10 +100,10 @@ Singleton {
     // Parakeet, which writes it down, is downloaded (extras/data/extras.json).
     readonly property bool available: Extras.list.some(e => e.id === "parakeet" && e.installed)
 
-    // With Settings > Assistant's "Load the speech model" at "After sign-in",
-    // the speech model loads now, rather than with the first recording, and
-    // stays (dictation/system/speech-model.service).
-    readonly property bool keepLoaded: available && Settings.speechModel === "ready"
+    // With Settings > Assistant's "Load the speech model" at "After sign-in"
+    // (feature.qml), the speech model loads now, rather than with the first
+    // recording, and stays (dictation/system/speech-model.service).
+    readonly property bool keepLoaded: available && DictationSettings.speechModel === "ready"
     onKeepLoadedChanged: load()
     Component.onCompleted: load()
     function load() {
@@ -135,7 +136,7 @@ Singleton {
         seconds = 0;
         onlyCopy = copyOnly;
         state = "listening";
-        const sounds = `DICTATION_SOUNDS=${Settings.dictationSounds ? "1" : ""}`;
+        const sounds = `DICTATION_SOUNDS=${DictationSettings.sounds ? "1" : ""}`;
         process.command = ["env", sounds, helper(), copyOnly ? "--only-copy" : "--copy"];
         process.running = true;
     }

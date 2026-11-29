@@ -92,7 +92,7 @@ package:
 | `assistant/`       | The assistant's service, its actions and skills, the model catalog, the units that run it and `llama-server` on demand, `llama-server` itself (an external package), and its user interface, the module `qs.assistant`. |
 | `downloads/`       | The one queue of downloads and installs, which Settings > Downloads shows, and the unit that resumes it at sign-in. |
 | `capture/`         | Screenshots and recordings of the screen, the voice, and the camera: the capture overlay, which also picks what to share, the module `qs.capture`; and the camera's and Skip silence's helpers. |
-| `dictation/`       | Dictation: `hear` turns speech into words, for dictation and the assistant; `dictate` is the input method that delivers them; sherpa-onnx (an external package). |
+| `dictation/`       | Dictation: `hear` turns speech into words, for dictation and the assistant; `dictate` is the input method that delivers them; sherpa-onnx (an external package); and its user interface, the module `qs.dictation`. |
 | `extras/`          | The extras (large optional downloads, such as models) with their hashes, the helper that installs them, and their license texts. |
 | `licenses/`        | The reader of Settings > Licenses: each component's texts, from `/usr/share/licenses` and the RPM database.     |
 

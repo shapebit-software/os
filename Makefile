@@ -255,9 +255,12 @@ colors: ## Write the QML module Colors's values from the system's colors (packag
 QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Makefile))
 SHELL_QML := $(abspath $(dir $(wildcard packages/*/src/shell.qml)))
 QML_IMPORTS := $(sort $(abspath $(dir $(patsubst %/,%,$(dir $(shell grep -lE '^module [^.]+$$' packages/*/src/*/qmldir))))))
+# The features' packages, each with its module qs.FEATURE in src/shell, which
+# features that import another's lint against.
+FEATURE_QML := $(abspath $(patsubst %/src/feature.qml,%,$(wildcard packages/*/src/feature.qml)))
 lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
 	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
-	  QML_IMPORTS="$(QML_IMPORTS)" &&)) true
+	  QML_IMPORTS="$(QML_IMPORTS)" FEATURE_QML="$(FEATURE_QML)" &&)) true
 	tools/lint/src/lint.sh $(SCOPE)
 
 # Every file has a license (REUSE.toml, with reuse lint).

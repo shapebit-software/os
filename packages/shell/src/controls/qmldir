@@ -11,5 +11,6 @@ PopoverFrame PopoverFrame.qml
 SettingsChoice SettingsChoice.qml
 SettingsSelect SettingsSelect.qml
 Slider Slider.qml
+SoundBars SoundBars.qml
 Switch Switch.qml
 Tooltip Tooltip.qml

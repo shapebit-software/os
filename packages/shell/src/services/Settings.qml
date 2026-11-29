@@ -52,13 +52,6 @@ Singleton {
     property alias cameraMicrophone: adapter.cameraMicrophone
     // Whether voice and camera recordings skip their silences (capture/src/skip-silence).
     property alias captureSkipSilence: adapter.captureSkipSilence
-    // Whether dictation plays its soft sounds.
-    property alias dictationSounds: adapter.dictationSounds
-    // When the speech model, for dictation and voice, is loaded: "ready", a
-    // little after sign-in, kept; or "used", with the first recording, and
-    // freed after speechModelMinutes unused (dictation/src/dictate-engine reads both).
-    property alias speechModel: adapter.speechModel
-    property alias speechModelMinutes: adapter.speechModelMinutes
     // Whether an application may share what was picked again without asking.
     property alias shareRemember: adapter.shareRemember
     // One of Colors.accents, or "Custom" for `accentHue`.
@@ -249,9 +242,6 @@ Singleton {
             property bool captureBubble: false
             property bool cameraMicrophone: true
             property bool captureSkipSilence: false
-            property bool dictationSounds: false
-            property string speechModel: "used"
-            property int speechModelMinutes: 10
             property bool shareRemember: false
             property bool welcomed: false
             property bool setupPending: false

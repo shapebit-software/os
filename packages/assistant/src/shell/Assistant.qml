@@ -24,6 +24,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.SystemTray
 import "assistant.js" as Logic
+import qs.dictation
 import qs.services
 
 Singleton {
@@ -31,7 +32,7 @@ Singleton {
 
     // Its icon: a face, a rounded square with two eyes, as one outline; the
     // eyes are rings drawn so thick that they show as dots. The button on the
-    // bars draws it itself, to move the eyes (bar/QuickButton.qml).
+    // bars draws it itself, to move the eyes (AssistantBarButton.qml).
     readonly property string face: "M5.5 2.5h5a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3z"
     readonly property string icon: face + "M5.6 7.5a.6 .6 0 1 0 1.2 0a.6 .6 0 1 0-1.2 0zM9.2 7.5a.6 .6 0 1 0 1.2 0a.6 .6 0 1 0-1.2 0z"
 

@@ -63,7 +63,7 @@ Loader {
     // brightness shows only with a backlight, the battery with one, and the
     // bell while there is anything for it to show, and the background apps'
     // icons while there are any.
-    active: !((modelData === "dictation" || Features.actions.some(a => a.name === modelData))
+    active: !(Features.actions.some(a => a.name === modelData)
         && Settings.quickActions === "Hot corner")
         && !(modelData === "notifications" && !Notifications.present)
         && !(modelData === "brightness" && !Brightness.available)
@@ -95,7 +95,6 @@ Loader {
         tray: trayIcons,
         apps: apps,
         workspaces: workspaces,
-        dictation: quick,
     })[modelData] ?? Features.items[modelData]?.component ?? null
 
     // A feature's item takes its bar and its size.
@@ -493,17 +492,6 @@ Loader {
 
         Workspaces {
             bar: item.bar
-        }
-    }
-
-    Component {
-        id: quick
-
-        QuickButton {
-            bar: item.bar
-            kind: item.modelData
-            half: item.half
-            size: item.size
         }
     }
 }

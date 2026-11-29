@@ -1,4 +1,4 @@
-// Dictation's pill, in the bottom right corner of the focused screen, only with
+// Dictation's pill (feature.qml's surfaces), in the bottom right corner of the focused screen, only with
 // no button to show the state (Settings > Shell, or the hot corner), so that an
 // open microphone is never out of sight. It never takes the keyboard, so the
 // application keeps its text field.
@@ -55,8 +55,11 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: 9
 
-            DictationBars {
+            SoundBars {
                 visible: Dictation.listening
+                listening: Dictation.listening
+                writing: Dictation.writing
+                level: Dictation.level
             }
             // Writing the words down: a turning arc, as on the button.
             Icon {

@@ -29,7 +29,8 @@ pass HOME USER MAKEFLAGS TERM $DEV_ENV
 # in one word. The root's make lint passes the same.
 shell_qml=$(find "$PWD/packages" -mindepth 3 -maxdepth 3 -path '*/src/shell.qml' -printf '%h\n' -quit)
 qml_imports=$(grep -lE '^module [^.]+$' "$PWD"/packages/*/src/*/qmldir 2>/dev/null | xargs -r -n1 dirname | xargs -r -n1 dirname | sort -u | tr '\n' ' ')
-args+=(-e "SHELL_QML=${SHELL_QML:-$shell_qml}" -e "QML_IMPORTS=${QML_IMPORTS:-${qml_imports% }}")
+feature_qml=$(find "$PWD/packages" -mindepth 3 -maxdepth 3 -path '*/src/feature.qml' -printf '%h\n' | xargs -r -n1 dirname | sort | tr '\n' ' ')
+args+=(-e "SHELL_QML=${SHELL_QML:-$shell_qml}" -e "QML_IMPORTS=${QML_IMPORTS:-${qml_imports% }}" -e "FEATURE_QML=${FEATURE_QML:-${feature_qml% }}")
 [ "${DEV_NETWORK:-host}" = private ] || args+=(--network host)
 [ ! -t 0 ] || args+=(-it)
 

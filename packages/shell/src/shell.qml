@@ -83,16 +83,6 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        DictationOverlay {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        TidyPill {}
-    }
-    Variants {
-        model: Quickshell.screens
-
         FullscreenExit {}
     }
     Variants {

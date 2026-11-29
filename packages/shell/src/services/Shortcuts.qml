@@ -76,18 +76,6 @@ Singleton {
             else
                 Settings.open(focused, Settings.section);
             break;
-        case "dictate":
-            Dictation.press(false);
-            break;
-        case "dictate-copy":
-            Dictation.press(true);
-            break;
-        case "dictate-release":
-            Dictation.release();
-            break;
-        case "tidy":
-            Dictation.tidy();
-            break;
         case "lock":
             Lock.lock();
             break;

@@ -1,4 +1,4 @@
-// A pill by a quick action's button (QuickButton.qml): off its bar, as a panel
+// A pill by a quick action's button, such as DictationBarButton.qml: off its bar, as a panel
 // opens (Popout.qml), in the popovers' glass, with an arrow to the button; with
 // no button on the bars, in the bottom right corner. It takes no keyboard, so
 // the application keeps it. The assistant's (VoicePill.qml) and dictation's

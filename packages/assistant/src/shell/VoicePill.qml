@@ -27,7 +27,7 @@ ButtonPill {
     readonly property var last: voice ? Assistant.voiceLast : note
     readonly property string phase: Assistant.voiceState
     // The one line, and how it shows: "answer", "notice", "error", or none.
-    // The state is the button's to show (QuickButton.qml).
+    // The state is the button's to show (AssistantBarButton.qml).
     readonly property var line: {
         if (phase === "speaking")
             return { kind: "", text: "" };

@@ -1,6 +1,6 @@
-// The sound bars that show dictation listening, as in the demo; they follow what
-// the microphone hears, and are still while it writes down what was heard. The
-// assistant's button shows its own listening with them (QuickButton.qml).
+// Sound bars, as in the demo, that show a feature listening, such as
+// dictation or the assistant: they follow what the microphone hears, and are
+// still while what was heard is written down.
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services
@@ -12,9 +12,9 @@ Row {
     property real size: 16
     // The level, smoothed; half height while it writes down.
     property real shown: listening ? level : 0.35
-    property bool listening: Dictation.listening
-    property bool writing: Dictation.writing
-    property real level: Dictation.level
+    property bool listening
+    property bool writing
+    property real level
     // White on the accent, as the buttons have them.
     property color color: Theme.textOnAccent
 

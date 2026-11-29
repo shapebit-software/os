@@ -1,11 +1,10 @@
 // The quick actions in the screen's bottom right corner, when they open from
 // a hot corner (Settings.quickActions "Hot corner"): the pointer in the
 // corner fans out the buttons of the quick actions on a quarter circle, by
-// their order: the features' (Features.qml), such as the assistant's and
-// capture's, and dictation's (unless hidden in Settings > Shell), as in the
-// demo. While a feature records, a red pill there shows the time; a click on
-// it stops the recording (Features.activity). Dictation shows itself
-// (DictationOverlay.qml). While a feature listens or writes down what was
+// their order: the features' (Features.qml), such as the assistant's,
+// capture's, and dictation's, as in the demo. While a feature records, a red
+// pill there shows the time; a click on it stops the recording
+// (Features.activity). While a feature listens or writes down what was
 // said, a pill there shows it (Features.activity), as its button on a bar would.
 pragma ComponentBehavior: Bound
 import QtQuick
@@ -21,11 +20,8 @@ PanelWindow {
 
     property bool fanned
 
-    // The quick actions, by their order: the features', and dictation's.
-    readonly property var actions: [
-        ...Features.actions,
-        ...(!Settings.hiddenItems.includes("dictation") ? [{ name: "dictation", order: 1, icon: "M2 7v2M5 5v6M8 2.5v11M11 5v6M14 7v2" }] : []),
-    ].map((action, i) => [action.order ?? Infinity, i, action]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(a => a[2])
+    // The quick actions, by their order (Features.actions).
+    readonly property var actions: Features.actions
     // Their places, from the corner, on the quarter circle, then up the edge.
     function place(i: int): var {
         return [{ right: 13, bottom: 96 }, { right: 65, bottom: 65 }, { right: 96, bottom: 13 }][i]
@@ -34,11 +30,7 @@ PanelWindow {
 
     function act(action: var, button: Item) {
         fanned = false;
-        if (action.name === "dictation") {
-            Dictation.toggle(false);
-            return;
-        }
-        // A feature's: on this screen, where the button is.
+        // On this screen, where the button is.
         const at = button.mapToItem(null, 0, 0);
         action.tap(modelData.name, Qt.rect(modelData.width - width + at.x, modelData.height - height + at.y,
             button.width, button.height));
@@ -140,7 +132,7 @@ PanelWindow {
         radius: 16
         color: Theme.accent
 
-        DictationBars {
+        SoundBars {
             anchors.centerIn: parent
             listening: Features.voice?.listening ?? false
             writing: Features.voice?.writing ?? false

@@ -115,8 +115,6 @@ PanelWindow {
             { label: "Quick actions", detail: "Assistant, capture and dictation: buttons on the bars, or a hot corner", kind: "choice",
               options: ["Buttons", "Hot corner"], selected: Settings.quickActions,
               select: o => Settings.quickActions = o },
-            { label: "Dictation sounds", detail: "A soft sound when dictation starts and stops", kind: "toggle",
-              on: Settings.dictationSounds, toggle: () => Settings.dictationSounds = !Settings.dictationSounds },
             { label: "Background apps", detail: "Their icons on the bar: side by side, or stacked until the pointer is on them", kind: "choice",
               options: ["Side by side", "Stacked"], selected: Settings.trayIcons,
               select: o => Settings.trayIcons = o },

@@ -25,9 +25,29 @@ test-unit: ## Run the unit tests
 test-integration: ## Run the integration tests
 	python3 -m pytest -m integration tests || test $$? = 5
 
+# Its QML (src/shell, the module qs.dictation) is linted against the shell's
+# modules, which qmllint looks up in a folder named qs, as Quickshell does:
+# SHELL_QML, the installed shell's, or this tree's, which the root's make lint
+# and the development image pass; QML_IMPORTS adds module folders, such as
+# Colors's in this tree.
+SHELL_QML   ?= /usr/share/desktop/shell
+QML_IMPORTS ?=
+.PHONY: lint
+lint: ## Lint this feature's QML
+	lint=$$(mktemp -d); mkdir $$lint/qs; \
+	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	ln -sfn $(CURDIR)/src/shell $$lint/qs/dictation; \
+	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
+	  src/shell/*.qml src/feature.qml; \
+	status=$$?; rm -r $$lint; exit $$status
+
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) src/dictate src/hear src/dictate-engine
 	install -Dm644 src/shortcuts.lua $(data)/compositor/shortcuts.d/dictation.lua
 	install -Dm644 -t $(userunit) system/speech-model.socket system/speech-model.service
 	install -d $(userunit)/sockets.target.wants
 	ln -sf ../speech-model.socket $(userunit)/sockets.target.wants/speech-model.socket
+# What it shows in the shell: its QML, the module qs.dictation, in the shell's
+# folder, and what it adds there (packages/shell/src/services/Features.qml).
+	install -Dm644 -t $(data)/shell/dictation src/shell/*.qml src/shell/qmldir
+	install -Dm644 src/feature.qml $(data)/shell/features/dictation.qml

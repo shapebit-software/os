@@ -23,6 +23,8 @@ Requires:       python3-numpy
 # voice mode (dictate-engine); sherpa-onnx links the same library but has no
 # Python interface to it.
 Requires:       python3-onnxruntime
+# Its button, pills, and settings are the shell feature qs.dictation.
+Requires:       shapebit-shell = %{version}-%{release}
 
 %description
 Dictation writes speech into the application in use, with Parakeet on the
@@ -43,3 +45,5 @@ repository).
 %{_userunitdir}/speech-model.socket
 %{_libexecdir}/desktop/
 %{_datadir}/desktop/compositor/shortcuts.d/dictation.lua
+%{_datadir}/desktop/shell/dictation/
+%{_datadir}/desktop/shell/features/dictation.qml
