@@ -303,7 +303,7 @@ $(MEDIUM): $(call unless-skipped,desktop,$(DESKTOP_ARCHIVE)) $(KEYS) $(BUILD)/me
 	images/seal/seal.sh images/medium/Containerfile $(MEDIUM_IMAGE) $(BUILD)/medium.tar --target medium \
 	  --build-arg OS=$(DESKTOP_IMAGE) --build-arg UPDATE_REF=$(UPDATE_REF) --build-arg SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) \
 	  --build-context payload=$(BUILD)/payload
-	images/medium/write.sh
+	images/medium/write.sh $(BUILD)/medium.tar
 	images/outputs.py medium $(DESKTOP_ARCHIVE) $(MEDIUM) $(IMAGE_REVISION)
 
 rpm: ## Build the external package RPM (a folder with a sources file), offline, into RPMS/NAME

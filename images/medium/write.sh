@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Write the installer image archive (BUILD/installer.tar) to the raw disk
-# MEDIUM of MEDIUM_SIZE: the installer medium, as it would be written to a USB
+# Write the sealed medium's archive ARCHIVE, an image of MEDIUM_IMAGE, to the
+# raw disk MEDIUM of MEDIUM_SIZE: the installer medium, as it would be written to a USB
 # drive. It is not encrypted and holds no secrets: an EFI System Partition and
 # one Btrfs filesystem with the @base and @machine subvolumes, compressed so that
 # the medium fits a USB drive sold as 8 GB. The layout and install run inside the
 # image, which ships every tool used.
-# Usage: write.sh (called by `make medium`).
+# Usage: write.sh ARCHIVE (called by `make medium`).
 set -euo pipefail
-: "${ENGINE:?}" "${MEDIUM_IMAGE:?}" "${BUILD:?}" "${MEDIUM:?}" "${MEDIUM_SIZE:?}"
+: "${ENGINE:?}" "${MEDIUM_IMAGE:?}" "${MEDIUM:?}" "${MEDIUM_SIZE:?}"
+archive=${1:?usage: write.sh ARCHIVE}
 cd "$(dirname "$0")/../.."
 
-archive=$BUILD/installer.tar
 [[ -f $archive ]] || { echo "error: $archive not found; run 'make medium'" >&2; exit 1; }
 
 rm -f "$MEDIUM"
