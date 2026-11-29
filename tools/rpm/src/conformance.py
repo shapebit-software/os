@@ -10,7 +10,9 @@ package, wherever it lives: in this repository or in one of its own.
   it installs, but others' license texts.
 - Its systemd units parse.
 - Its spec requires each package whose QML module it imports (that module's
-  qmldir, in a package beside it).
+  qmldir, in a package beside it), and each whose program it runs by its
+  path, /usr/libexec/desktop/NAME (src/NAME, or a Rust [[bin]], of a package
+  beside it).
 
 Usage: conformance.py [FEATURE]   (make check-package, in the feature's folder)"""
 
@@ -155,10 +157,43 @@ def qml_problems(feature):
             for module, owner in sorted(providers(feature).items()) if module in imported and owner not in required]
 
 
+HELPER = re.compile(r"/usr/libexec/desktop/([\w/.-]+)")
+
+
+def helpers(feature):
+    """The programs that the packages beside feature install in
+    /usr/libexec/desktop, by name: each file of their src/, and each Rust
+    [[bin]]. Alone, a package has none beside it, and this checks nothing."""
+    found = {}
+    for other in feature.parent.glob("*/src"):
+        owner = other.parent.name
+        if owner == feature.name:
+            continue
+        for path in other.iterdir():
+            if path.is_file():
+                found[path.name] = owner
+        cargo = other.parent / "Cargo.toml"
+        if cargo.exists():
+            for binary in tomllib.loads(cargo.read_text()).get("bin", []):
+                found[binary["name"]] = owner
+    return found
+
+
+def helper_problems(feature):
+    """Each package whose program the feature runs by its path, which its
+    spec does not require."""
+    required = set(re.findall(r"^Requires:\s*shapebit-(\S+)", spec_of(feature).read_text(), re.M))
+    run = {pathlib.PurePath(match).name for folder in ("src", "system") for path in (feature / folder).rglob("*")
+           if path.is_file() and "__pycache__" not in path.parts and not is_test(path)
+           for match in HELPER.findall(path.read_text(errors="ignore"))}
+    return [f"{feature.name}.spec: runs {name} but does not require shapebit-{owner}"
+            for name, owner in sorted(helpers(feature).items()) if name in run and owner not in required]
+
+
 def problems(feature):
     feature = pathlib.Path(feature).resolve()
     found = (name_problems(feature) + install_problems(feature) + license_problems(feature)
-             + qml_problems(feature))
+             + qml_problems(feature) + helper_problems(feature))
     for unit in units(feature):
         found += unit_problems(unit)
     return found

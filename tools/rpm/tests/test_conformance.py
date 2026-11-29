@@ -42,6 +42,11 @@ def test_every_package_requires_the_qml_modules_it_imports(feature):
     assert conformance.qml_problems(feature) == []
 
 
+@pytest.mark.parametrize("feature", FEATURES, ids=name)
+def test_every_package_requires_the_programs_it_runs(feature):
+    assert conformance.helper_problems(feature) == []
+
+
 @pytest.mark.parametrize("unit", UNITS, ids=lambda u: f"{u.parents[1].name}/{u.name}")
 def test_every_unit_parses(unit):
     assert conformance.unit_problems(unit) == []
@@ -75,3 +80,15 @@ def test_an_imported_qml_module_not_required_is_found(tmp_path):
         "panel.spec: imports the QML module Theme but does not require shapebit-theme"]
     (tmp_path / "panel" / "panel.spec").write_text("Name: shapebit-panel\nRequires: shapebit-theme = 1\n")
     assert conformance.qml_problems(tmp_path / "panel") == []
+
+
+def test_a_program_run_by_its_path_not_required_is_found(tmp_path):
+    (tmp_path / "queue" / "src").mkdir(parents=True)
+    (tmp_path / "queue" / "src" / "queue").write_text("#!/usr/bin/python3\n")
+    (tmp_path / "panel" / "system").mkdir(parents=True)
+    (tmp_path / "panel" / "system" / "panel.service").write_text("[Service]\nExecStart=/usr/libexec/desktop/queue run\n")
+    (tmp_path / "panel" / "panel.spec").write_text("Name: shapebit-panel\n")
+    assert conformance.helper_problems(tmp_path / "panel") == [
+        "panel.spec: runs queue but does not require shapebit-queue"]
+    (tmp_path / "panel" / "panel.spec").write_text("Name: shapebit-panel\nRequires: shapebit-queue = 1\n")
+    assert conformance.helper_problems(tmp_path / "panel") == []
