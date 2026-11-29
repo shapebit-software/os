@@ -229,7 +229,7 @@ desktop: $(DESKTOP_ARCHIVE) ## Build the desktop image with its signed UKI
 
 $(BUILD)/desktop.inputs: FORCE
 	$(call record,DESKTOP_IMAGE=$(DESKTOP_IMAGE) IMAGE_VERSION=$(IMAGE_VERSION) IMAGE_REVISION=$(IMAGE_REVISION) \
-	  SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) SIGNING_KEY=$(SIGNING_KEY) $(INPUTS))
+	  SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) SIGNING_KEY=$(SIGNING_KEY) KEYS_DIR=$(abspath $(KEYS_DIR)) $(INPUTS))
 
 # The engine's DESKTOP_IMAGE, which the medium and the update test's builds start
 # from: the archive is made again when it is gone or another build replaced
@@ -292,7 +292,7 @@ medium: $(MEDIUM) ## Build the installer medium, which carries the desktop
 
 $(BUILD)/medium.inputs: FORCE
 	$(call record,MEDIUM_IMAGE=$(MEDIUM_IMAGE) MEDIUM_SIZE=$(MEDIUM_SIZE) UPDATE_REF=$(UPDATE_REF) \
-	  IMAGE_REVISION=$(IMAGE_REVISION) SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) SIGNING_KEY=$(SIGNING_KEY) $(INPUTS))
+	  IMAGE_REVISION=$(IMAGE_REVISION) SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) SIGNING_KEY=$(SIGNING_KEY) KEYS_DIR=$(abspath $(KEYS_DIR)) $(INPUTS))
 
 # The payload's build context holds only the image: the engine copies a context
 # whole, and BUILD also holds disks and other builds. A hard link costs no space.
