@@ -1,7 +1,7 @@
 # check=skip=InvalidDefaultArgInFrom
 # ShapeBit OS: bootc image, booted by systemd-boot from a signed UKI
 # (README.md). Built with packages/ as the context: a folder with a
-# spec is a package (packages/packaging/src/package.macros). These images come from here, each
+# spec is a package (packages/README.md). These images come from here, each
 # a --target:
 #
 # - foundation: Fedora's bootc image, BASE, by digest, with what ShapeBit's
@@ -84,10 +84,10 @@ LABEL software.shapebit.foundation.base="$BASE" \
 # client here reaches (development/dev.sh).
 
 # Only what the installer and the features with Rust programs (a Cargo.toml)
-# build with, and what the tools run with (their specs' Requires: packaging,
+# build with, and what the tools run with (each tool's `requires`: packaging,
 # linting, and testing), so that the installs below run again only when that
 # changes, not with every change to a package: make builds this image again
-# whenever a spec changes.
+# whenever a spec or a tool's list changes.
 FROM ${FOUNDATION} AS development-needs
 RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image <<'EOF'
 set -euo pipefail
@@ -95,7 +95,7 @@ export PACKAGES=/src
 mkdir /out
 /run/image/requires.sh --build installer/installer.spec \
   $(cd /src && ls */Cargo.toml | sed 's|\(.*\)/Cargo.toml|\1/\1.spec|') >/out/build
-/run/image/requires.sh $(/run/image/requires.sh --tools | sed 's|.*|&/&.spec|') >/out/tools
+/run/image/requires.sh $(/run/image/requires.sh --tools | sed 's|.*|&/requires|') >/out/tools
 EOF
 
 FROM ${FOUNDATION} AS development
@@ -114,8 +114,8 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     # make watch's file events.
     inotify-tools
 
-# What the tools run with, which their specs require (packaging, linting, and
-# testing, with its subpackages): building packages, lint and validate, the unit
+# What the tools run with, each tool's `requires` (packaging, linting, and
+# testing): building packages, lint and validate, the unit
 # and integration tests (with the fake system services that the simulator uses
 # too), the machines of the system tests and make vm, and openQA's engine. Their
 # code runs from the tree. Weak dependencies are off: os-autoinst's bring QEMU
@@ -147,8 +147,7 @@ ENV IN_DEV_IMAGE=1
 # reads is installed. A spec at the top of a feature folder is ShapeBit's own;
 # an external package (a folder with a sources file, below a feature) is in
 # the foundation, from ShapeBit's repository. The installer is only on the
-# medium. The tools (image/requires.sh --tools) are built and checked here too,
-# but no OS image installs them: the standalone stage below does.
+# medium.
 FROM ${FOUNDATION} AS packages-build
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \
@@ -213,11 +212,10 @@ LABEL org.opencontainers.image.title="ShapeBit OS" \
 # ShapeBit's own packages, which need nothing the image lacks; shapebit-release
 # replaces Fedora's identity package. They are built in this build, so they
 # carry no signature. shapebit-system, which requires them all, comes last, with
-# shapebit-licenses, which holds the collected license notices; the tools never.
+# shapebit-licenses, which holds the collected license notices.
 RUN --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
-    --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \
     dnf -y install --disablerepo='*' --nogpgcheck --allowerasing $(ls /run/packages/*.rpm | \
-      grep -v -e '/shapebit-system-' $(PACKAGES=/src /run/image/requires.sh --tools | sed 's|.*|-e /shapebit-&-|')) && \
+      grep -v -e '/shapebit-system-') && \
     rm -rf /var/log/dnf5.log /var/lib/dnf /var/cache/ldconfig /run/dnf
 
 # The boot splash (Plymouth): ShapeBit's theme, packages/splash, with the
@@ -349,7 +347,7 @@ FROM ${OS} AS installer-build
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src \
     dnf -y install rpm-build rpmlint dnf5-plugins && \
-    dnf -y builddep --define "packages /src" --define "shapebit_macros /src/packaging/src/package.macros" \
+    dnf -y builddep \
       --define "image_version 0" /src/installer/installer.spec
 ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,target=/src --mount=type=bind,from=image,target=/run/image \

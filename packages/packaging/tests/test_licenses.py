@@ -1,8 +1,9 @@
-"""The licenses: REUSE.toml's last matching annotation counts, and every one of
-ShapeBit's own licenses has a text to install. The repository's LICENSES/ is
+"""The licenses: REUSE.toml's last matching annotation counts, and every
+license it gives a file has a text, which a package's tarball carries. The repository's LICENSES/ is
 a link to data/licenses."""
 
 import importlib.util
+import tomllib
 
 from testing import package_dir
 
@@ -20,7 +21,6 @@ def test_the_last_matching_annotation_counts():
     assert conformance.license_of("packages/splash/data/watermark.png", ROOT) == "LicenseRef-Brand"
 
 
-def test_every_own_license_has_a_text_to_install():
-    for kind in ("program", "library", "config", "artwork", "brand"):
-        ident = conformance.macros()[f"shapebit_{kind}"]
-        assert (HERE / "data/licenses" / f"{ident}.txt").exists(), kind
+def test_every_license_has_a_text():
+    named = {a["SPDX-License-Identifier"] for a in tomllib.loads((ROOT / "REUSE.toml").read_text())["annotations"]}
+    assert named and not [i for i in named if not (HERE / "data/licenses" / f"{i}.txt").exists()]

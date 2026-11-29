@@ -43,10 +43,8 @@ import tempfile
 import time
 
 # The repository the machines are run from: this file's, in
-# packages/testing/src/testing/; or, installed (shapebit-testing-machines), the
-# current folder.
-_TREE = pathlib.Path(__file__).resolve().parents[4]
-ROOT = _TREE if (_TREE / "packages").is_dir() else pathlib.Path.cwd()
+# packages/testing/src/testing/.
+ROOT = pathlib.Path(__file__).resolve().parents[4]
 
 # The test settings, and their defaults; "{NAME}" is setting NAME, such as
 # the Makefile's BUILD. VM holds what `make disk` installed and `make vm`

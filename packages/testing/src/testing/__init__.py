@@ -8,13 +8,19 @@ import pathlib
 import pytest
 
 
+def is_package(folder):
+    """A package, with its spec, or a tool, with its list of what it runs with
+    (requires)."""
+    return (folder / f"{folder.name}.spec").exists() or (folder / "requires").exists()
+
+
 def package_dir(test_file):
-    """The folder of the package that the test file test_file belongs to: the
-    nearest above it with a spec."""
+    """The folder of the package, or the tool, that the test file test_file
+    belongs to: the nearest above it with a spec or a requires."""
     for folder in pathlib.Path(test_file).resolve().parents:
-        if next(folder.glob("*.spec"), None):
+        if is_package(folder):
             return folder
-    raise LookupError(f"{test_file}: no package folder, with a spec, above it")
+    raise LookupError(f"{test_file}: no package folder, with a spec or a requires, above it")
 
 
 def sibling(name, test_file):
@@ -22,6 +28,6 @@ def sibling(name, test_file):
     reads another package's files, as its spec declares. Where the package is
     alone, in a repository of its own, the test is skipped."""
     folder = package_dir(test_file).parent / name
-    if not (folder / f"{name}.spec").exists():
+    if not is_package(folder):
         pytest.skip(f"needs the package {name} beside this one")
     return folder

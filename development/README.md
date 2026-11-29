@@ -14,7 +14,7 @@ socket ([image](../image/README.md)).
 
 | File | What it is |
 | --- | --- |
-| [Containerfile](../image/Containerfile), its development stage | The development image: the foundation, so the OS's own packages, with what the installer builds with and what the tools run with ([packaging](../packages/packaging/README.md), [linting](../packages/linting/README.md), and [testing](../packages/testing/README.md)'s Requires). CI uses it too. |
+| [Containerfile](../image/Containerfile), its development stage | The development image: the foundation, so the OS's own packages, with what the installer builds with and what the tools run with ([packaging](../packages/packaging/README.md), [linting](../packages/linting/README.md), and [testing](../packages/testing/README.md)'s `requires`). CI uses it too. |
 | `dev.sh` | Runs a command in the image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. |
 | `sync.py` | `make sync`: installs this tree's features into a running ShapeBit. |
 | `sync-apply.sh` | What `make sync` runs as root on that machine. |

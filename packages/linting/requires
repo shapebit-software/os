@@ -1,0 +1,10 @@
+# What the checks run with, in the development image (image/requires.sh): Git
+# lists the files; pyflakes, rustfmt, and qmllint read them; reuse checks every
+# file's license, and license-validate each spec's License.
+bash
+git-core
+python3-pyflakes
+rustfmt
+qt6-qtdeclarative-devel
+reuse
+license-validate

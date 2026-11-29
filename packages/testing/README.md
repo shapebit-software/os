@@ -2,9 +2,9 @@
 
 How ShapeBit is tested, and the tests' own tools. Every test sits in the
 `tests/` of the code it tests, which its package arranges as it likes; its
-markers say its level. This package holds what the tests share, and, as its
-spec's Requires, every tool they run with. Only the development image has it;
-no OS image does.
+markers say its level. This tool holds what the tests share, and, in its
+[requires](requires), every tool they run with. It runs from the tree, in the
+development image, which installs those; no image has it.
 
 ## Levels
 
@@ -35,8 +35,8 @@ needles. `image/`, `distribution/`, `development/`, and `.github/` have one too.
 ## Rules
 
 The plugin ([plugin.py](src/testing/plugin.py)), which the root
-[pytest.ini](../../pytest.ini) loads, or an installed shapebit-testing by its
-entry point, reads a test's level from its markers and holds it to it:
+[pytest.ini](../../pytest.ini) loads (`-p testing.plugin` elsewhere, as
+packaging's test_standalone.py runs a package alone), reads a test's level from its markers and holds it to it:
 
 - **unit**: no network socket, no subprocess, one second a test; a test that
   needs more fails, saying to mark it `integration`. The plugin marks unit
@@ -54,12 +54,12 @@ Integration tests are Python, whatever language the program is.
 | --- | --- |
 | `src/testing/plugin.py` | The levels' rules, and the QML tests' runner. |
 | `src/testing/fixtures.py` | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `src/testing/fakes/`, which the simulator uses too. |
-| `src/testing/__init__.py` | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives. |
+| `src/testing/__init__.py` | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives; a tool, such as this one, has `requires` in place of a spec. |
 | `src/testing/changed.py` | The packages that a change touches, which CI checks. |
 | `src/testing/system.py` | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
 | `src/testing/machine.py` | The machines: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
 | `e2e/` | The openQA harness: `main.pm`, `lib/`, the needles that several features share, `run.py`, `new-needle.py`. |
-| `testing.spec` | Its Requires are every tool the tests run with, which the development image installs. |
+| `requires` | Every tool the tests run with, which the development image installs. |
 
 ## System tests: pytest and Testinfra
 

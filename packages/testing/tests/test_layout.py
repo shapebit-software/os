@@ -44,25 +44,29 @@ def test_no_check_prefix_is_left():
 
 
 # What every package keeps to, so that it can move to a repository of its own
-# and still build and test (../../README.md): the tools' own files and the
-# tests of packages/ as a whole read the whole repository, by their nature.
-TOOLS = {"packaging", "linting", "testing"}
-FEATURES = sorted(p.parent for p in (ROOT / "packages").glob("*/*.spec") if p.parent.name not in TOOLS)
+# and still build and test (../../README.md): the tools, folders with a list of
+# what they run with and no spec, read the whole repository by their nature.
+TOOLS = {p.parent.name for p in (ROOT / "packages").glob("*/requires") if not (p.parent / f"{p.parent.name}.spec").exists()}
+FEATURES = sorted(p.parent for p in (ROOT / "packages").glob("*/*.spec"))
 
 
-def test_a_package_builds_with_the_kit_not_with_its_neighbours():
-    wrong = [f"{path.relative_to(ROOT)}: includes ../; use $(PACKAGING)/"
-             for path in (ROOT / "packages").glob("*/Makefile") if re.search(r"^\s*-?include\s+\.\./", path.read_text(), re.M)]
-    # A standard spec, with a Source0, builds from its folder alone and uses
-    # none of the kit's macros; the others load them first.
+def test_a_package_builds_alone_not_with_its_neighbours():
+    """A plain Makefile, which includes nothing; a standard spec, with Source0,
+    and none of the old kit's macros."""
+    wrong = [f"{path.relative_to(ROOT)}: includes another file"
+             for path in (ROOT / "packages").glob("*/Makefile") if re.search(r"^\s*-?include\s", path.read_text(), re.M)]
     for spec in (ROOT / "packages").glob("*/*.spec"):
         text = spec.read_text()
-        if re.search(r"^Source0:", text, re.M):
-            if re.search(r"%\{?(shapebit_|packages\b)", text):
-                wrong.append(f"{spec.relative_to(ROOT)}: a standard spec uses the kit's macros")
-        elif "%{load:%{shapebit_macros}}" not in text:
-            wrong.append(f"{spec.relative_to(ROOT)}: loads %{{shapebit_macros}} first")
+        if not re.search(r"^Source0:", text, re.M):
+            wrong.append(f"{spec.relative_to(ROOT)}: no Source0")
+        if re.search(r"%\{?(shapebit_|packages\b|load:)", text):
+            wrong.append(f"{spec.relative_to(ROOT)}: uses the old kit's macros")
     assert wrong == []
+
+
+def test_a_tool_is_a_folder_with_its_list_and_no_spec_or_makefile():
+    assert TOOLS == {"packaging", "linting", "testing"}
+    assert [t for t in TOOLS if (ROOT / "packages" / t / "Makefile").exists()] == []
 
 
 def test_a_packages_files_reach_only_their_own_package():

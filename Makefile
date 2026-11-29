@@ -23,7 +23,7 @@ DEV_IMAGE      ?= localhost/shapebit-dev
 IMAGE          ?= localhost/shapebit-os:dev
 IMAGE_VERSION  ?= dev
 # The commit that the image is made from, and its time, which is every time in
-# ShapeBit's own packages (packages/packaging/src/package.macros).
+# ShapeBit's own packages (image/rpmbuild.sh).
 IMAGE_REVISION ?= $(shell git rev-parse HEAD)
 SOURCE_DATE_EPOCH ?= $(shell git log -1 --format=%ct)
 BUILD          ?= build
@@ -152,7 +152,8 @@ dev-image: $(BUILD)/dev-image.built ## Build the development image (image/Contai
 # What the development image is made from: the foundation, the Containerfile,
 # what the installer builds with, and what the tools run with.
 DEV_INPUTS := image/Containerfile image/requires.sh packages/installer/installer.spec \
-  $(foreach t,$(shell image/requires.sh --tools),packages/$t/$t.spec)
+  $(foreach f,$(patsubst packages/%/Cargo.toml,%,$(wildcard packages/*/Cargo.toml)),packages/$f/$f.spec) \
+  $(foreach t,$(shell image/requires.sh --tools),packages/$t/requires)
 $(BUILD)/dev-image.inputs: FORCE
 	$(call record,DEV_IMAGE=$(DEV_IMAGE) $(DEV_INPUTS))
 $(BUILD)/dev-image.id: FORCE

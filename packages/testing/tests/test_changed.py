@@ -24,7 +24,7 @@ def test_a_package_touches_the_packages_whose_tests_read_its_files():
 
 
 def test_the_tools_touch_every_package():
-    for path in ("packages/testing/src/testing/fixtures.py", "packages/packaging/src/package.mk",
+    for path in ("packages/testing/src/testing/fixtures.py", "packages/packaging/src/conformance.py",
                  "packages/linting/src/lint.sh"):
         assert changed.touched([path], GRAPH) == set(GRAPH)
 

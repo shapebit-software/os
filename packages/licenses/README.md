@@ -9,9 +9,8 @@ source, and its SBOM entry. [licenses](src/licenses) shows each component's text
 from `/usr/share/licenses/` and from what the RPM database knows elsewhere,
 such as a Python package's metadata. ShapeBit's own licenses depend on the
 kind of file ([REUSE.toml](../../REUSE.toml)); a package's `License` names
-those of the files it installs, with the macros of
-[packaging](../packaging/README.md)'s package.macros, such as `%{shapebit_config}`, and
-`%shapebit_install` installs the text of each from packaging's `data/licenses/`, as
+those of the files it installs, and its spec installs the text of each, which
+its tarball carries from [packaging](../packaging/README.md)'s `data/licenses/`, as
 `/usr/share/licenses/shapebit/LICENSE-<license>.txt`: the same file for every
 package that names it. The repository's [LICENSES](../../LICENSES) is a link to
 that folder, so there is one copy of each text. The texts of

@@ -5,18 +5,23 @@
 # own are left out, and so are Requires with a macro, the specs' own, which
 # are checked when the packages are installed. The specs are SPEC..., relative
 # to PACKAGES (packages/ by default), or those of the OS image: the one at the
-# top of each feature folder, but the installer's, which is only on the medium,
-# and the tools', which only the development image has. With --check, fails on
-# a package of any spec that no longer exists in FEDORA_VERSION or ShapeBit's
-# repository, before an image build would find out; the query reads only
-# metadata. --tools names the tools: the features whose code runs from the
-# tree, in the development image, and that no OS image has.
-# Usage: requires.sh [--build] [SPEC...]   (called by the images' Containerfiles)
-#        requires.sh --check                (called by make validate)
+# top of each feature folder, but the installer's, which is only on the medium.
+# A tool, a folder with a `requires` file and no spec, is what only the
+# development image has, which runs its code from the tree; its `requires`, a
+# list of packages, may be given in place of a spec. With --check, fails on a
+# package of any spec or list that no longer exists in FEDORA_VERSION or
+# ShapeBit's repository, before an image build would find out; the query reads
+# only metadata. --tools names the tools.
+# Usage: requires.sh [--build] [SPEC|TOOL/requires...]   (called by the images' Containerfiles)
+#        requires.sh --check                            (called by make validate)
 #        requires.sh --tools
 set -euo pipefail
 cd "${PACKAGES:-$(dirname "$0")/../packages}"
-tools=(packaging linting testing)
+tools=()
+for list in ./*/requires; do
+  folder=$(dirname "$list")
+  [ -e "$folder/$(basename "$folder").spec" ] || tools+=("$(basename "$folder")")
+done
 
 field=Requires check=
 case ${1:-} in
@@ -25,12 +30,19 @@ case ${1:-} in
   --tools) printf '%s\n' "${tools[@]}"; exit 0 ;;
 esac
 if (($# == 0)) && [[ -n $check ]]; then
-  set -- ./*/*.spec
+  set -- ./*/*.spec $(printf './%s/requires ' "${tools[@]}")
 elif (($# == 0)); then
-  set -- $(ls ./*/*.spec | grep -v -e '^\./installer/' $(printf -- "-e ^\\./%s/ " "${tools[@]}"))
+  set -- $(ls ./*/*.spec | grep -v -e '^\./installer/')
 fi
 
-packages=$(sed -n "s/^$field: *//p" "$@" | grep -v -e '%{' -e '^shapebit-' | sort -u)
+# A spec's field, or a list's lines but its comments.
+needs() {
+  local file
+  for file; do
+    if [[ $file == */requires ]]; then grep -v -e '^#' -e '^$' "$file"; else sed -n "s/^$field: *//p" "$file"; fi
+  done
+}
+packages=$(needs "$@" | grep -v -e '%{' -e '^shapebit-' | sort -u)
 if [[ -z $check ]]; then
   echo "$packages"
   exit 0
@@ -48,7 +60,7 @@ done
 for package in $packages; do
   if [[ -z $(dnf -q repoquery --releasever="$FEDORA_VERSION" --latest-limit=1 "${repos[@]}" \
     "$package" 2>/dev/null) ]]; then
-    echo "error: $(grep -l "^$field: *$package\$" "$@" | paste -sd " "): no package $package" >&2
+    echo "error: $(grep -lE "^($field: *)?$package\$" "$@" | paste -sd " "): no package $package" >&2
     status=1
   fi
 done

@@ -34,11 +34,9 @@ def dependents():
     for name in names:
         spec = (PACKAGES / name / f"{name}.spec").read_text()
         required = re.findall(r"^Requires:\s*shapebit-(\S+)", spec, re.M)
-        # The tools' own tests read every package, which needs none of them.
-        tests = [p for p in (PACKAGES / name / "tests").rglob("*") if p.suffix in (".py", ".qml", ".cpp")
-                 and name not in TOOLS]
+        tests = [p for p in (PACKAGES / name / "tests").rglob("*") if p.suffix in (".py", ".qml", ".cpp")]
         read = {other for test in tests for other in re.findall(r"packages/([a-z-]+)/", test.read_text())}
-        for other in set(required) | read | set(TOOLS):
+        for other in set(required) | read:
             if other in graph and other != name:
                 graph[other].add(name)
     return graph
@@ -51,6 +49,9 @@ def touched(paths, graph):
     for path in paths:
         parts = path.split("/")
         if path.endswith(".md") or parts[0] == "guidebook":
+            continue
+        if parts[0] == "packages" and len(parts) > 2 and parts[1] in TOOLS:
+            found |= set(graph)
             continue
         if parts[0] == "packages" and len(parts) > 2 and parts[1] in graph:
             found.add(parts[1])

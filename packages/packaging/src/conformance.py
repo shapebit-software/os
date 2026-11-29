@@ -22,9 +22,6 @@ import sys
 import tempfile
 import tomllib
 
-# This kit's folder, with package.macros: this tree's packaging/src, or where
-# shapebit-packaging installed it.
-KIT = pathlib.Path(__file__).resolve().parent
 INSTALLED = ("src", "system", "data")
 # Others' license texts, which a package carries but are not its contents.
 TEXTS = ("data/notices", "data/licenses")
@@ -94,17 +91,12 @@ def license_of(path, root):
     return found
 
 
-def macros():
-    """package.macros' licenses, such as shapebit_program."""
-    return dict(re.findall(r"^%(shapebit_\w+)\s+(\S+)$", (KIT / "package.macros").read_text(), re.M))
-
-
 def declared(spec):
-    """The licenses that spec's License names; a computed part, %(...), such
-    as the crates' of a Rust program, is left out."""
+    """The licenses that spec's License names; a part named by a macro, such as
+    the crates' of a Rust program, or computed, %(...), is left out."""
     line = re.search(r"^License:\s+(.+)$", spec.read_text(), re.M)[1]
     line = re.sub(r"%\(.*\)", "", line)
-    line = re.sub(r"%\{(\w+)\}", lambda m: macros().get(m[1], ""), line)
+    line = re.sub(r"%\{\w+\}", "", line)
     return {term for term in line.split(" AND ") if term.strip()}
 
 

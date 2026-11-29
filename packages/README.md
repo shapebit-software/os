@@ -20,13 +20,14 @@ Every feature has the same layout, with only the folders it needs:
 The `Makefile` installs every file of `src/`, `system/` and `data/`, but
 Rust sources, which it builds, and nothing else ([conformance.py](packaging/src/conformance.py)).
 
-Three packages are the tools that every package is built, checked, and
-tested with, which only the development image has, and whose code runs from
-the tree there ([image/requires.sh](../image/requires.sh) `--tools`):
+Three folders are the tools that every package is checked and tested with.
+They are not packages: each runs from the tree, in the development image,
+which installs what it runs with, its `requires`; no image has them, and no
+package includes them ([image/requires.sh](../image/requires.sh) `--tools`):
 
-| Package | What it is |
+| Tool | What it is |
 | --- | --- |
-| [packaging](packaging/README.md) | How a package is checked: the rules every package keeps to, and the license texts; and the kit the tools themselves still build with. |
+| [packaging](packaging/README.md) | How a package is checked: the rules every package keeps to, rpmlint's accepted findings, and the license texts. |
 | [linting](linting/README.md) | How code is checked without running it (`make lint`). |
 | [testing](testing/README.md) | How everything is tested: the levels, the fixtures, the machines, openQA. |
 

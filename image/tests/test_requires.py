@@ -28,6 +28,7 @@ def test_leaves_out_the_installer_which_is_only_on_the_medium():
 
 
 def test_leaves_out_the_tools_which_only_the_development_image_has():
-    assert requires("--tools") == ["packaging", "linting", "testing"]
+    # A tool is a folder with a list of what it runs with, and no spec.
+    assert requires("--tools") == ["linting", "packaging", "testing"]
     assert "python3-pytest" not in requires()
-    assert "python3-pytest" in requires("testing/testing.spec")
+    assert "python3-pytest" in requires("testing/requires")

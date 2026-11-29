@@ -14,10 +14,7 @@ pytestmark = pytest.mark.integration
 PACKAGES = package_dir(__file__).parent
 # What the image build defines for some specs (image/Containerfile).
 DEFINES = ["image_version 1", "image_revision 0", "signed_dir /nonexistent", "systemd_boot 1-1",
-           "notices_licenses MIT", "cache /nonexistent",
-           # The tools' specs, until they are plain folders, load the kit.
-           f"shapebit_macros {package_dir(__file__) / 'src/package.macros'}",
-           f"shapebit_licenses {package_dir(__file__) / 'data/licenses'}", f"packages {PACKAGES}"]
+           "notices_licenses MIT", "cache /nonexistent"]
 SPECS = sorted(PACKAGES.glob("*/*.spec"))
 
 
