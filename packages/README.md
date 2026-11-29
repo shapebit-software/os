@@ -5,6 +5,17 @@ What the OS is made of: one folder per feature, each a package,
 grouping of folders. [images/](../images/README.md) builds them into the
 images, each of which says what it holds in its composition.
 
+How the computer works, from power-on to apps, and the packages of each part:
+
+| Part | Packages |
+| --- | --- |
+| Starting | [boot](boot/README.md) (the boot chain), [splash](splash/), [identity](identity/) (os-release) |
+| The system | [repositories](repositories/README.md), [homes](homes/) (encrypted homes), [network](network/), [sound](sound/), [updates](updates/README.md), [licenses](licenses/README.md) |
+| Its look | [colors](colors/README.md), [font](font/) |
+| Signing in and the session | [login](login/), [windows](windows/) (the compositor), [portal](portal/) |
+| The desktop | [shell](shell/README.md), and what adds to it: [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [dictation](dictation/README.md), [downloads](downloads/), [extras](extras/) |
+| Installing | [installer](installer/README.md), only on the medium |
+
 Every feature has the same layout, with only the folders it needs:
 
 | Path | What it holds |

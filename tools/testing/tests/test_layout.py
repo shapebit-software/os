@@ -107,3 +107,13 @@ def test_make_knows_every_root_folder():
     """PACKAGE may name one, and make finds its tests (the Makefile's TOP)."""
     listed = re.search(r"^TOP := (.+)$", (ROOT / "Makefile").read_text(), re.M)[1].split()
     assert sorted(listed) == [p.name for p in TOP]
+
+
+def test_the_maps_name_every_folder():
+    """The root README's table names every folder of the root, and tools/'s
+    every tool, so that the folders explain themselves."""
+    readme = (ROOT / "README.md").read_text()
+    root = {p.name for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".") and p.name != "build"}
+    assert [f for f in sorted(root) if f"| `{f}/`" not in readme] == []
+    tools = (ROOT / "tools/README.md").read_text()
+    assert [t for t in sorted(TOOLS) if f"[{t}/](" not in tools] == []
