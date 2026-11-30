@@ -3,7 +3,7 @@
 The system's colors, and the QML module made from them: the package `shapebit-colors`.
 
 Every color is named once, in
-[colors.toml](data/colors.toml),
+[colors.toml](colors.toml),
 which the image installs, so the installer medium has it too. It holds the
 brand's violet `#5b2fd6`, the default accent; night; ramps of greys, darks,
 lavenders, inks, and reds; the accents to choose from; and the roles on light
@@ -11,7 +11,7 @@ and on dark surfaces. The person's choices, such as the accent, stay in the
 shell's settings; the file holds the defaults and what there is to choose.
 
 QML reads it through the module `Colors`
-([Colors](src/Colors)),
+([Colors](Colors)),
 in Qt's own folder of modules. Its values, `ColorValues.qml`, are generated
 from the file by `make colors` and committed; `Colors.qml` adds what needs
 computing, such as the accent from the person's choice. The shell, the login

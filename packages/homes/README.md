@@ -9,13 +9,13 @@ first owner, an administrator (`wheel`), directly on the installed disk.
 systemd-homework leaves that Btrfs without SELinux labels, which keeps the
 login screen out of the home; homed mounts it with `defcontext=` so it reads
 as a home directory
-([selinux-labels.conf](system/selinux-labels.conf)).
+([selinux-labels.conf](selinux-labels.conf)).
 
 ## Storage
 
 The computer keeps a **reserve** that homes can't take, so it always has room
 for logs, recovery, and staging an update; its size is in
-[disks.h](../installer/src/backend/disks.h). Today only the installer applies it,
+[disks.h](../installer/backend/disks.h). Today only the installer applies it,
 by sizing the first owner's home; later homes take systemd-homed's default.
 
 **Planned:** homes share one pool instead of fixed sizes. Each is guaranteed

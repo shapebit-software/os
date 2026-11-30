@@ -20,7 +20,7 @@ def module(name, path):
     return result
 
 
-collector = module("notices", "tools/notices.py")
+collector = module("notices", "notices/collect.py")
 
 
 def archive(files):
@@ -81,11 +81,19 @@ def test_a_notice_in_an_archive_inside_another_is_found():
 
 
 def test_committed_texts_are_whole_and_their_packages_get_notices():
-    folders = list(collector.COMMITTED.iterdir())
-    assert folders and all(p.is_dir() for p in folders)
-    for path in collector.COMMITTED.rglob("*"):
-        assert path.is_dir() or (path.parent.parent == collector.COMMITTED and path.read_text().strip())
+    folders = [p for p in collector.COMMITTED.iterdir() if p.is_dir() and p.name != "__pycache__"]
+    assert folders
+    for folder in folders:
+        paths = list(folder.iterdir())
+        assert paths and all(path.is_file() and path.read_text().strip() for path in paths)
     assert {"ca-certificates", "microcode_ctl", "shim-x64"} <= set(collector.packages())
+
+
+def test_rpm_file_list_has_its_own_path():
+    lines = (HERE / "licenses.spec").read_text().splitlines()
+    manifest = next(line.split()[2] for line in lines if line.startswith("%files -f "))
+    assert not (HERE / manifest).exists()
+
 
 
 def test_header_preserves_copyright_terms_and_disclaimer():

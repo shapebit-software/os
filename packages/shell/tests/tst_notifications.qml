@@ -1,4 +1,4 @@
-// The notifications' rules as data (packages/shell/src/services/notifications.js),
+// The notifications' rules as data (packages/shell/quickshell/services/notifications.js),
 // run by test_shell_logic.py with qmltestrunner.
 import QtQuick
 import QtTest

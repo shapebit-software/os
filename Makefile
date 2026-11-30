@@ -54,7 +54,7 @@ DEV_UPDATE_REF ?= 10.0.2.2:$(REGISTRY_PORT)/shapebit-desktop:dev
 UPDATE_TAGS    ?= next next2
 NEXT_ARCHIVE   ?= $(BUILD)/desktop-next.tar
 NEXT2_ARCHIVE  ?= $(BUILD)/desktop-next2.tar
-# The order of the openQA modules (tools/testing/e2e/main.pm): install, everything
+# The order of the openQA modules (e2e/main.pm): install, everything
 # from the medium; or update, which also updates the installed system to
 # UPDATE_ARCHIVE's build before the desktop's modules.
 FLOW           ?= install
@@ -68,7 +68,7 @@ UPDATE_ARCHIVE ?= $(DESKTOP_ARCHIVE)
 SKIP           ?=
 # External packages, which ShapeBit builds and publishes in its own repository
 # (packages/repositories/README.md): the one that `make rpm` builds, and where.
-RPM            ?= packages/dictation/external/sherpa-onnx
+RPM            ?= sherpa-onnx
 RPMS           ?= $(BUILD)/rpms
 # The packages that lint, validate, the tests, sync, unsync, and watch work
 # on: every one, or those named, as in PACKAGE="shell colors". CI names those
@@ -128,7 +128,7 @@ foundation: $(BUILD)/foundation.built ## Build the foundation image, which the O
 # FOUNDATION_FRESH=1: from Fedora's latest, without a cache, every time.
 FOUNDATION_INPUTS := images/foundation/Containerfile images/foundation/build.sh images/foundation/requires.sh \
   images/desktop/desktop.spec \
-  $(wildcard packages/*/*.spec packages/repositories/system/*.repo packages/repositories/data/*.asc)
+  $(wildcard packages/*/*.spec packages/repositories/*.repo packages/repositories/*.asc)
 $(BUILD)/foundation.inputs: FORCE
 	$(call record,FEDORA_VERSION=$(FEDORA_VERSION) FOUNDATION=$(FOUNDATION) FOUNDATION_CACHE=$(FOUNDATION_CACHE) \
 	  $(FOUNDATION_INPUTS))
@@ -189,19 +189,17 @@ PYTEST := python3 -m pytest --rootdir=.
 # PACKAGE's folders, or none for every package; and whether package $1 is in
 # scope. A name is a package, a tool (a folder of tools/), or a folder of the
 # root with code, such as release, for lint, validate, and the tests.
-TOP := images release
+TOP := images release e2e
 $(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec tools/$p/)$(filter $p,$(TOP)),,\
   $(error PACKAGE=$p: no packages/$p/$p.spec, no tools/$p/, nor one of $(TOP))))
 SCOPE := $(foreach p,$(PACKAGE),$(if $(filter $p,$(TOP)),$p,$(if $(wildcard tools/$p/),tools/$p,packages/$p)))
 scoped = $(if $(PACKAGE),$(filter $1,$(PACKAGE)),$1)
-# None when PACKAGE has no tests, so that pytest is not run on the whole tree.
-# A folder of the root keeps its tests in tests/ beside each part, such as
-# images/desktop/tests.
-TESTS := $(wildcard $(if $(PACKAGE),$(foreach s,$(SCOPE),$s/tests $(if $(filter $s,$(TOP)),$s/*/tests)),\
-  packages/*/tests tools/*/tests $(foreach t,$(TOP),$t/tests $t/*/tests) .github/tests))
+# Pytest finds tests recursively inside each selected package, tool or step.
+TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(wildcard tools/*/tests) $(TOP) .github/tests)
+TESTS := $(patsubst %/,%,$(dir $(filter %.spec,$(TESTS)))) $(filter-out %.spec,$(TESTS))
 junit = --junitxml=$(BUILD)/results/$(shell date -u +%Y%m%dT%H%M%SZ)-$1/junit.xml
 # The installer's CTest tests labelled $1.
-ctest = cmake -S packages/installer -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
+ctest = cmake -S packages/installer -DCOLORS_IMPORT_PATH=$(abspath packages/colors) -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
   ctest --test-dir $(BUILD)/tests/installer -L $1 --output-on-failure
 # The system tests, on the machine that --machine says; each file's marker
 # says which machine it runs on.
@@ -245,19 +243,14 @@ $(DESKTOP_ARCHIVE): $(KEYS) $(BUILD)/foundation.built $(BUILD)/desktop.inputs $(
 	@$(call engine-id,$(DESKTOP_IMAGE),$(BUILD)/desktop.id)
 	touch $@
 
-colors: ## Write the QML module Colors's values from the system's colors (packages/colors/data/colors.toml)
+colors: ## Write the QML module Colors's values from the system's colors (packages/colors/colors.toml)
 	$(MAKE) -C packages/colors values
 
-# The packages with a lint target lint their QML against this tree's: the
-# shell (the package with src/shell.qml), and the folders of Qt's QML modules,
-# whose qmldir names a module of one word, such as Colors (the shell's are
-# qs.<folder>).
+# Lint against the checkout's shell and modules.
 QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Makefile))
-SHELL_QML := $(abspath $(dir $(wildcard packages/*/src/shell.qml)))
-QML_IMPORTS := $(sort $(abspath $(dir $(patsubst %/,%,$(dir $(shell grep -lE '^module [^.]+$$' packages/*/src/*/qmldir))))))
-# The features' packages, each with its module qs.FEATURE in src/shell, which
-# features that import another's lint against.
-FEATURE_QML := $(abspath $(patsubst %/src/feature.qml,%,$(wildcard packages/*/src/feature.qml)))
+SHELL_QML := $(shell python3 tools/lint/src/qml.py shell)
+QML_IMPORTS := $(shell python3 tools/lint/src/qml.py imports)
+FEATURE_QML := $(shell python3 tools/lint/src/qml.py features)
 lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
 	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
 	  QML_IMPORTS="$(QML_IMPORTS)" FEATURE_QML="$(FEATURE_QML)" &&)) true
@@ -266,7 +259,7 @@ lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
 # Every file has a license (REUSE.toml, with reuse lint).
 validate: ## Validate the compositor configuration, the specs' Requires, and the licenses (of PACKAGE)
 	$(if $(call scoped,windows),$(MAKE) -C packages/windows validate \
-	  SHORTCUTS="$(abspath $(filter-out packages/windows/%,$(wildcard packages/*/src/shortcuts.lua)))")
+	  SHORTCUTS="$(abspath $(filter-out packages/windows/%,$(wildcard packages/*/shortcuts.lua)))")
 	reuse lint --quiet
 	images/foundation/requires.sh --check
 	tools/rpm/external/check-licenses.sh $(SCOPE)
@@ -311,7 +304,8 @@ $(MEDIUM): $(call unless-skipped,desktop,$(DESKTOP_ARCHIVE)) $(KEYS) $(BUILD)/me
 	images/outputs.py medium $(DESKTOP_ARCHIVE) $(MEDIUM) $(IMAGE_REVISION)
 
 rpm: ## Build the external package RPM (a folder with a sources file), offline, into RPMS/NAME
-	tools/rpm/external/rpm-build.sh $(RPM) $(RPMS)/$(notdir $(RPM))
+	recipe=$$(tools/rpm/external/recipes.py --resolve "$(RPM)") && \
+	  tools/rpm/external/rpm-build.sh "$$recipe" "$(RPMS)/$$(basename "$$recipe")"
 
 pull-medium: ## Pull an installer medium from GHCR instead of building it: MEDIUM_REF=...
 	release/release.py pull-medium $(MEDIUM_REF) $(MEDIUM)

@@ -17,14 +17,14 @@
 
 ## Architecture Guidelines
 
-- Folders are features or steps, never file types (inside a package, `src/`, `system/`, `data/` are the exception).
+- Name folders for features, responsibilities, or build steps. Use a tool’s native layout where it helps.
 - One word per thing: installer (the app), medium (its image), desktop (the image computers run), foundation, fedora.
 - Dependencies follow the pipeline: `packages/` → `images/` → `release/`; `tools/` may read anything, and nothing calls `tools/`.
 - What an image holds is its composition, a metapackage in `images/<image>/`, never a folder grouping.
 - External packages live in the package that needs them.
 - Verify with unit tests.
-- Tests go in `tests/` beside their code; markers say the level: none (unit), `integration`, `system_*`; openQA in `tests/e2e/` (tools/testing/README.md).
-- A package is a standard Fedora package: a plain GNU Makefile and a spec with Fedora's macros, built from its folder; never `../`; tests use `package_dir`/`sibling` (packages/README.md).
+- Test files may live anywhere in their package. Markers say the level: none (unit), `integration`, `system_*` (tools/testing/README.md). End-to-end tests test the whole medium, together in `e2e/` (e2e/README.md).
+- A package builds from its own source archive, with its spec and native build entry point at the root. Tests use `package_dir` and `sibling` (packages/README.md).
 - Prefer built-in tools.
 - Workflows only call commands.
 - A bug becomes a regression test

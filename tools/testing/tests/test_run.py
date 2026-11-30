@@ -37,22 +37,26 @@ def test_vars_name_the_runs_paths(tmp_path):
     assert values["QEMUTPM_PATH_PREFIX"] == str(tmp_path / "pool/tpm")
 
 
-def test_the_case_holds_the_harness_and_each_features_modules_and_needles(tmp_path):
+def test_the_case_holds_the_tests_and_their_needles(tmp_path):
     run.assemble(tmp_path)
     assert (tmp_path / "main.pm").exists() and (tmp_path / "lib" / "sut.py").exists()
     assert (tmp_path / "tests" / "installer" / "install.py").exists()
-    assert (tmp_path / "tests" / "shell" / "settings.py").exists()
-    # Shared, and a feature's own.
     assert (tmp_path / "needles" / "desktop.png").exists()
-    assert (tmp_path / "needles" / "installer-welcome.json").exists()
+    # Their own tests stay behind.
+    assert not list(tmp_path.rglob("test_*.py"))
 
 
 def test_every_module_that_main_pm_loads_is_in_the_case(tmp_path):
     run.assemble(tmp_path)
-    code = [line for line in (tmp_path / "main.pm").read_text().splitlines() if not line.startswith("#")]
-    modules = set(re.findall(r"\b([a-z]+/[a-z_]+)\b", "\n".join(code)))
+    lists = re.findall(r"qw\(([^)]*)\)|'(\w+/\w+)'", (tmp_path / "main.pm").read_text())
+    modules = [name for words, single in lists for name in (words.split() or [single])]
     assert "shell/settings" in modules and "updates/update" in modules
     assert [m for m in modules if not (tmp_path / "tests" / f"{m}.py").exists()] == []
+
+
+def test_every_needle_has_its_picture_and_its_areas():
+    needles = run.E2E / "needles"
+    assert sorted(p.stem for p in needles.glob("*.json")) == sorted(p.stem for p in needles.glob("*.png"))
 
 
 def test_openqa_boots_the_firmware_of_every_test_machine(tmp_path):

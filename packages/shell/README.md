@@ -27,8 +27,8 @@ for an administrator's password, its notification server, and, through the
 portals, what applications ask: the file chooser, screenshots and what to
 share, which capture's overlay shows (Features), and questions such as permissions, which
 application opens a file, the person's details, running in the background,
-launchers, and the wallpaper (the backends in `portal/src/portal` and
-`portal/src/share-picker` hand it their questions). The portal backend also
+launchers, and the wallpaper (the backends in `portal/backend/portal` and
+`portal/screen-sharing/share-picker` hand it their questions). The portal backend also
 passes applications' notifications to the shell, keeps the computer awake
 through logind, and gives applications their settings. It runs
 hypridle, which locks the screen and turns it off after the idle times in
@@ -46,13 +46,13 @@ their larger models as extras ([extras](../extras/README.md)).
 
 Each bar can sit on any edge, and its items can move between the bars' zones
 or off the bars, hidden, all but the system menu; buttons on the dock can be
-half size, two to a slot (Settings > Shell, over `src/services/bars.js`). With the pointer, windows move only on the maps: drag a window's cell onto
+half size, two to a slot (Settings > Shell, over `quickshell/services/bars.js`). With the pointer, windows move only on the maps: drag a window's cell onto
 another cell or map; double-click it for full screen (Super+F), which covers
 the bars and ends from the button in the top right corner; right-click it to
 close it (Super+Q).
 
-The keyboard shortcuts are in [windows](../windows/src/shortcuts.lua), and a
-feature's in its own `src/shortcuts.lua`, which the compositor loads from
+The keyboard shortcuts are in [windows](../windows/compositor/shortcuts.lua), and a
+feature's in its own `shortcuts.lua`, which the compositor loads from
 `shortcuts.d`, each with a description; Super+/ shows them on a keyboard. Super moves the focus and,
 with Shift, the window: the arrows to the tile or screen beside, Alt with
 the arrows to the workspace before or after, and the numbers to a workspace
@@ -73,23 +73,23 @@ to eight; a workspace goes away once it has no windows.
 `make watch` does either at every save, and the shell reloads in place
 ([development](../../tools/README.md)).
 
-Each folder of `src/` is a QML module, `qs.<folder>`. Every QML file must be
+Each folder of `quickshell/` is a QML module, `qs.<folder>`. Every QML file must be
 listed in its folder's `qmldir`, and a file imports the other folders it uses.
 
 ## Layout
 
-`src/` is the Quickshell configuration: `services/` (singletons that hold
+`quickshell/` is the Quickshell configuration: `services/` (singletons that hold
 state), `controls/`, `wallpaper/`, `bar/`, `windows/`, `settings/`, `lock/`,
 `notifications/`, `dialogs/`; and `features/`, empty here, where features'
 packages add theirs (below). The desktop's other parts are packages of their
 own ([packages](../README.md)): the compositor is [windows](../windows/), the
 portals' backend [portal](../portal/), and each feature that adds to the shell
-says what in its `src/feature.qml`. Development tools are in
+says what in its `feature.qml`, beside its module's `qmldir`. Development tools are in
 [tools](../../tools/README.md).
 
 **Features add to the shell.** A feature's package installs its QML as the
 module `qs.FEATURE` in the shell's folder, and `features/FEATURE.qml`, a
-[Feature](src/services/Feature.qml): its Settings sections and pages, rows
+[Feature](quickshell/services/Feature.qml): its Settings sections and pages, rows
 for the shell's sections and pages, its items for the bars, its panels, what
 it shows on every screen, its quick actions for the hot corner, its keyboard
 shortcuts, what it is doing now, its steps of Welcome, and what it does for
@@ -97,8 +97,8 @@ other features. What Welcome installs goes through the one queue of
 downloads, which the shell keeps (Setup.qml, Downloads.qml), as it keeps
 notifications, since apps, extras, and Welcome all use it. It keeps its settings in its
 own `~/.config/desktop/FEATURE.json`, through
-[SettingsFile](src/services/SettingsFile.qml), as the shell keeps its own.
-[Features.qml](src/services/Features.qml) loads them, so the shell names no
+[SettingsFile](quickshell/services/SettingsFile.qml), as the shell keeps its own.
+[Features.qml](quickshell/services/Features.qml) loads them, so the shell names no
 feature; the assistant is the first
 ([packages/assistant](../assistant/README.md)).
 
@@ -111,7 +111,7 @@ feature needs what the first asked for.
 
 What a feature adds that would do nothing, a misspelled key, a group that is
 not there, or a name that another already takes, the shell logs as
-`Features: ` ([features.js](src/services/features.js)), and openQA checks that
+`Features: ` ([features.js](quickshell/services/features.js)), and openQA checks that
 the shell logs no QML errors and none of these.
 ## Not yet implemented
 

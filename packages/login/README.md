@@ -5,9 +5,9 @@ The login screen, and the secrets its password unlocks: the package `shapebit-lo
 [SDDM](https://github.com/sddm/sddm) shows the login screen on the first
 virtual terminal; its greeter runs in Hyprland, the desktop's compositor, with
 its own configuration
-([compositor.lua](src/compositor.lua)).
+([compositor.lua](compositor.lua)).
 Weston, SDDM's usual compositor, shows it without a cursor. The theme, in
-[theme](src/theme), draws
+[theme](theme), draws
 the screen: the date and time, the accessibility and power menus, and the
 person who signs in with their password. It lists systemd-homed users, uses
 the Instrument Sans font (SIL Open Font License, in
@@ -23,5 +23,5 @@ installer medium has no login screen: the installer takes the screen there.
 To change the theme, run it in a window on a machine with SDDM:
 
 ```bash
-sddm-greeter-qt6 --test-mode --theme packages/login/src/theme
+sddm-greeter-qt6 --test-mode --theme packages/login/theme
 ```

@@ -1,4 +1,4 @@
-"""The system's colors (packages/colors/data/colors.toml): the QML
+"""The system's colors (packages/colors/colors.toml): the QML
 module's values are generated from them and up to date, what cannot read them
 keeps copies that match, the parts that use QML name no color of their own,
 and the accent reads where it is used. The other packages' files are read
@@ -14,7 +14,7 @@ from testing import package_dir, sibling
 
 HERE = package_dir(__file__)
 
-spec = importlib.util.spec_from_file_location("colors", HERE / "tools/colors.py")
+spec = importlib.util.spec_from_file_location("colors", HERE / "generate.py")
 colors = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(colors)
 
@@ -67,7 +67,7 @@ def test_no_name_reads_as_a_signal_handler():
 
 
 def test_roles_are_the_ones_qml_declares():
-    declared = set(re.findall(r"property color (\w+)", read("packages/colors/src/Colors/Roles.qml")))
+    declared = set(re.findall(r"property color (\w+)", read("packages/colors/Colors/Roles.qml")))
     for surface, roles in TABLE["roles"].items():
         assert set(roles) <= declared, surface
 
@@ -78,13 +78,13 @@ def test_default_accent_is_the_brand_violet():
 
 
 def test_shell_defaults_to_the_default_accent():
-    assert f'property string accent: "{ACCENTS["default"]}"' in read("packages/shell/src/services/Settings.qml")
+    assert f'property string accent: "{ACCENTS["default"]}"' in read("packages/shell/quickshell/services/Settings.qml")
 
 
 def test_portal_computes_colors_as_the_generator_does():
     # The portal reads the accents from the colors at run time, and computes
     # the accent from OKLCH in a copy of the same function.
-    tree = ast.parse(read("packages/portal/src/portal"))
+    tree = ast.parse(read("packages/portal/backend/portal"))
     function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "oklch")
     scope = {"math": math}
     exec(compile(ast.Module([function], []), "portal", "exec"), scope)
@@ -95,7 +95,7 @@ def test_portal_computes_colors_as_the_generator_does():
 
 def test_boot_splash_has_the_colors():
     splash = dict(re.findall(r"^(\w+)=0x([0-9a-f]{6})$",
-                             read("packages/splash/data/boot.plymouth"), re.M))
+                             read("packages/splash/plymouth/boot.plymouth"), re.M))
     assert "#" + splash["BackgroundStartColor"] == NAMED["night"]
     assert "#" + splash["BackgroundEndColor"] == NAMED["night"]
     assert "#" + splash["ProgressBarBackgroundColor"] == NAMED["nightTrack"]
@@ -103,13 +103,13 @@ def test_boot_splash_has_the_colors():
 
 
 def test_console_background_is_night():
-    kargs = read("packages/splash/system/30-splash.toml")
+    kargs = read("packages/splash/30-splash.toml")
     channels = {name: re.search(rf"vt\.default_{name}=0x([0-9a-f]{{2}})", kargs)[1] for name in ("red", "grn", "blu")}
     assert "#" + channels["red"] + channels["grn"] + channels["blu"] == NAMED["night"]
 
 
 def test_compositor_has_the_colors():
-    compositor = read("packages/windows/src/hyprland.lua")
+    compositor = read("packages/windows/compositor/hyprland.lua")
     assert f'background_color         = "rgb({NAMED["night"][1:]})"' in compositor
     edge = f'"rgba({NAMED["windowEdge"][1:]}7a)"'
     assert f"active_border = {edge}, inactive_border = {edge}" in compositor
@@ -137,9 +137,9 @@ def themed():
     wallpapers."""
     shell, login, installer = (sibling(name, __file__) for name in ("shell", "login", "installer"))
     return [*sorted(p for p in shell.rglob("*.qml") if not p.name.startswith("tst_")
-                    and "src/wallpaper" not in p.relative_to(shell).as_posix()),
-            *sorted((login / "src/theme").glob("*.qml")),
-            *sorted((installer / "src/ui/qml").glob("*.qml"))]
+                    and "quickshell/wallpaper" not in p.relative_to(shell).as_posix()),
+            *sorted((login / "theme").glob("*.qml")),
+            *sorted((installer / "ui/qml").glob("*.qml"))]
 
 
 # A color written out: hex, rgba, OKLCH with numbers, or a named color.

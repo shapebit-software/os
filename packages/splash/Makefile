@@ -16,17 +16,17 @@ help: ## List the targets
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests
-	python3 -m pytest -m unit tests || test $$? = 5
+	python3 -m pytest -m unit . || test $$? = 5
 
 test-integration: ## Run the integration tests
-	python3 -m pytest -m integration tests || test $$? = 5
+	python3 -m pytest -m integration . || test $$? = 5
 
 # The theme takes the images of Fedora's spinner theme, except its watermark,
 # where that theme is installed (in the image build: the spec's BuildRequires).
 spinner := $(filter-out %/watermark.png,$(wildcard /usr/share/plymouth/themes/spinner/*.png))
 
 install: ## Install into DESTDIR
-	install -Dm644 system/30-splash.toml $(usr)/lib/bootc/kargs.d/30-splash.toml
-	install -Dm644 -t $(share)/plymouth/themes/boot data/boot.plymouth data/watermark.png
+	install -Dm644 30-splash.toml $(usr)/lib/bootc/kargs.d/30-splash.toml
+	install -Dm644 -t $(share)/plymouth/themes/boot plymouth/boot.plymouth plymouth/watermark.png
 	$(foreach image,$(spinner),ln -sf ../spinner/$(notdir $(image)) $(share)/plymouth/themes/boot/;)
-	install -Dm644 system/sddm-splash.conf $(systemd)/system/sddm.service.d/10-splash.conf
+	install -Dm644 sddm-splash.conf $(systemd)/system/sddm.service.d/10-splash.conf

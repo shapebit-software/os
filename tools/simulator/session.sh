@@ -14,7 +14,7 @@ DBUS_SYSTEM_BUS_ADDRESS=$(dbus-daemon --config-file="$here/system-bus.conf" --fo
 export DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS
 python3 "$here/fakes.py" "$1"
 
-# The compositor, as the session starts it (packages/windows/system/desktop.desktop);
+# The compositor, as the session starts it (packages/windows/session/desktop.desktop);
 # its sockets are the only ones in this runtime folder.
 start-hyprland -- --config /usr/share/desktop/compositor/hyprland.lua &
 compositor=$!

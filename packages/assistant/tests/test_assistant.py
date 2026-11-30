@@ -1,4 +1,4 @@
-"""packages/assistant/src/assistant, against a made-up model server and made-up
+"""packages/assistant/daemon/assistant, against a made-up model server and made-up
 system commands: answers stream into conversations that persist, actions ask
 as their risk says, requests run one at a time in order, and Stop stops. The
 model is told the computer's facts and its skills, a skill sets how it
@@ -21,7 +21,7 @@ from testing import package_dir
 pytestmark = pytest.mark.integration
 
 HERE = package_dir(__file__)
-ASSISTANT = HERE / "src" / "assistant"
+ASSISTANT = HERE / "daemon" / "assistant"
 
 # The system's commands, each logging how it was called. Brightness is 40%.
 # Workspace 1 is on the screen, with Firefox, focused, and foot; workspace 3

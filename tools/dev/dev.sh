@@ -23,14 +23,11 @@ pass() {
 
 args=(--rm --init --security-opt label=disable -v "$HOME:$HOME" -v "$PWD:$PWD" -w "$PWD")
 pass HOME USER MAKEFLAGS TERM $DEV_ENV
-# A package's own make lint, run in its folder here, checks against this tree's
-# shell and Qt QML modules (such as Colors), which the image doesn't install:
-# the shell is the package with src/shell.qml, and a module's qmldir names it
-# in one word. The root's make lint passes the same.
-shell_qml=$(find "$PWD/packages" -mindepth 3 -maxdepth 3 -path '*/src/shell.qml' -printf '%h\n' -quit)
-qml_imports=$(grep -lE '^module [^.]+$' "$PWD"/packages/*/src/*/qmldir 2>/dev/null | xargs -r -n1 dirname | xargs -r -n1 dirname | sort -u | tr '\n' ' ')
-feature_qml=$(find "$PWD/packages" -mindepth 3 -maxdepth 3 -path '*/src/feature.qml' -printf '%h\n' | xargs -r -n1 dirname | sort | tr '\n' ' ')
-args+=(-e "SHELL_QML=${SHELL_QML:-$shell_qml}" -e "QML_IMPORTS=${QML_IMPORTS:-${qml_imports% }}" -e "FEATURE_QML=${FEATURE_QML:-${feature_qml% }}")
+# Package lint can resolve modules from the checkout inside the development image.
+shell_qml=$(python3 tools/lint/src/qml.py shell)
+qml_imports=$(python3 tools/lint/src/qml.py imports)
+feature_qml=$(python3 tools/lint/src/qml.py features)
+args+=(-e "SHELL_QML=${SHELL_QML:-$shell_qml}" -e "QML_IMPORTS=${QML_IMPORTS:-$qml_imports}" -e "FEATURE_QML=${FEATURE_QML:-$feature_qml}")
 [ "${DEV_NETWORK:-host}" = private ] || args+=(--network host)
 [ ! -t 0 ] || args+=(-it)
 

@@ -5,7 +5,7 @@ Licenses: the package `shapebit-licenses`.
 
 Every file under `/usr` comes from an RPM, so the RPM database is the complete
 list of what the system contains, and each entry brings its license, its
-source, and its SBOM entry. [licenses](src/licenses) shows each component's texts,
+source, and its SBOM entry. [licenses](viewer/licenses) shows each component's texts,
 from `/usr/share/licenses/` and from what the RPM database knows elsewhere,
 such as a Python package's metadata. ShapeBit's own licenses depend on the
 kind of file ([REUSE.toml](../../REUSE.toml)); a package's `License` names
@@ -17,8 +17,8 @@ the extras are part of the system, so they are there before a model is
 downloaded.
 
 Some Fedora packages leave out a notice that their license asks to keep, or
-install no text at all; [notices.py](tools/notices.py) adds it from the package's
-exact source RPM, or, where that holds none, from [data/notices](data/notices),
+install no text at all; [notices.py](notices/collect.py) adds it from the package's
+exact source RPM, or, where that holds none, from [notices](notices),
 one folder per package, whose origin notices.py names (such as shim-x64, whose
 source RPM holds only signed binaries). An image test fails on an installed
 package without a license text, except those with nothing to license.
@@ -30,13 +30,13 @@ Its license texts come in the same change:
 - **Software that Fedora lacks** is an external package
   ([packages/repositories](../repositories/README.md)), with each bundled
   library's texts as `%license` and a `Provides: bundled(...)`.
-- **An extra** has its texts in `packages/extras/data/licenses/<id>/`, listed in
-  its `licenses` in `packages/extras/data/extras.json`, including `<id>/NOTICE`,
+- **An extra** has its texts in `packages/extras/model-licenses/<id>/`, listed in
+  its `licenses` in `packages/extras/extras.json`, including `<id>/NOTICE`,
   which `extra` writes from its `credits`; each credit's `license` is an SPDX
   ID.
 - **A Fedora package that lacks a notice** gets a rule in `notices.py`, which
   goes when Fedora ships the notice; if its source RPM lacks it too, the text
-  is committed unchanged in `data/notices/<package>/`, with its origin in
+  is committed unchanged in `notices/<package>/`, with its origin in
   `notices.py`.
 - **A fixed text**, such as the font's, is committed unchanged in the feature
-  that installs it, such as `packages/font/data/OFL.txt`.
+  that installs it, such as `packages/font/OFL.txt`.

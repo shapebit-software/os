@@ -15,18 +15,18 @@ enable_testing()
 # Colors, the system's colors, is a QML module of the image, which the
 # installer medium carries in Qt's own folder. Built from the repository, the
 # installer takes it from the image's source instead, for tooling and tests.
-set(COLORS_IMPORT_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../colors/src"
+set(COLORS_IMPORT_PATH ""
     CACHE PATH "The folder that holds the Colors QML module, if not Qt's own")
 if(NOT EXISTS "${COLORS_IMPORT_PATH}/Colors/qmldir")
     set(COLORS_IMPORT_PATH "")
 endif()
 
-add_subdirectory(src/interface)
-add_subdirectory(src/backend)
-add_subdirectory(src/ctl)
-add_subdirectory(src/ui)
+add_subdirectory(interface)
+add_subdirectory(backend)
+add_subdirectory(ctl)
+add_subdirectory(ui)
 add_subdirectory(tests)
 
 # Both programs' units are enabled by the preset; each program installs its own.
-install(FILES system/units.preset
+install(FILES units.preset
         DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system-preset RENAME 50-installer.preset)

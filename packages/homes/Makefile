@@ -15,11 +15,11 @@ help: ## List the targets
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests
-	python3 -m pytest -m unit tests || test $$? = 5
+	python3 -m pytest -m unit . || test $$? = 5
 
 test-integration: ## Run the integration tests
-	python3 -m pytest -m integration tests || test $$? = 5
+	python3 -m pytest -m integration . || test $$? = 5
 
 install: ## Install into DESTDIR
-	install -Dm644 system/storage.conf $(systemd)/homed.conf.d/10-storage.conf
-	install -Dm644 system/selinux-labels.conf $(systemd)/system/systemd-homed.service.d/10-selinux-labels.conf
+	install -Dm644 storage.conf $(systemd)/homed.conf.d/10-storage.conf
+	install -Dm644 selinux-labels.conf $(systemd)/system/systemd-homed.service.d/10-selinux-labels.conf

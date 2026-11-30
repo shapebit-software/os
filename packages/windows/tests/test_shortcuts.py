@@ -1,6 +1,6 @@
-"""Every shortcut that the compositor sends the shell, its own (src/shortcuts.lua)
-and features' (FEATURE/src/shortcuts.lua, in shortcuts.d), is one that the
-shell answers (shell/src/services/Shortcuts.qml) or a feature does (its
+"""Every shortcut that the compositor sends the shell, its own (compositor/shortcuts.lua)
+and features' (FEATURE/shortcuts.lua, in shortcuts.d), is one that the
+shell answers (shell/quickshell/services/Shortcuts.qml) or a feature does (its
 feature.qml's shortcuts)."""
 
 import re
@@ -26,12 +26,11 @@ def test_every_shortcut_is_answered():
     windows = package_dir(__file__)
     shell = sibling("shell", __file__)
     packages = windows.parent
-    names = sent((windows / "src" / "shortcuts.lua").read_text())
-    for dropin in packages.glob("*/src/shortcuts.lua"):
-        if dropin.parent.parent != windows:
-            names |= sent(dropin.read_text())
-    answered = set(CASE.findall((shell / "src" / "services" / "Shortcuts.qml").read_text()))
-    for feature in packages.glob("*/src/feature.qml"):
+    names = sent((windows / "compositor" / "shortcuts.lua").read_text())
+    for dropin in packages.glob("*/shortcuts.lua"):
+        names |= sent(dropin.read_text())
+    answered = set(CASE.findall((shell / "quickshell" / "services" / "Shortcuts.qml").read_text()))
+    for feature in packages.glob("*/**/feature.qml"):
         for block in FEATURE_SHORTCUTS.findall(feature.read_text()):
             answered |= set(KEY.findall(block))
     assert names, "no shortcuts found"

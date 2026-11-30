@@ -87,7 +87,7 @@ signed when the build was sealed ([images](../images/README.md#keys)).
   It is the secret `RELEASE_IMAGE_KEY` of the environment **Release**, a file
   on the runner only while `release.py promote` runs
   ([test_workflows.py](../.github/tests/test_workflows.py)); its public half,
-  `packages/updates/data/release-image.pub`, is committed, and every build trusts it.
+  `packages/updates/trust/release-image.pub`, is committed, and every build trusts it.
   If it leaks, its holder can offer updates that computers accept, but only
   from `ghcr.io/shapebit-software/os`, and they boot only if Secure Boot's key
   signed them too. To replace it: release a build that trusts both keys,

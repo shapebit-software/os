@@ -1,4 +1,4 @@
-"""packages/apps/src/app-install: it tells Flatpak's progress; cancelling it stops
+"""packages/apps/flatpak/app-install: it tells Flatpak's progress; cancelling it stops
 the flatpak under way too, so nothing goes on installing unseen, and removes
 what that fetched; and updates remove what no app uses any more."""
 
@@ -14,7 +14,7 @@ import pytest
 pytestmark = pytest.mark.integration
 
 HERE = package_dir(__file__)
-APP_INSTALL = HERE / "src" / "app-install"
+APP_INSTALL = HERE / "flatpak" / "app-install"
 
 # A flatpak that writes its pid, then installs for a minute; it logs the rest.
 FAKE_FLATPAK = """#!/bin/bash

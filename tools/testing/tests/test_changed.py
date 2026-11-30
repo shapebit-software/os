@@ -14,13 +14,13 @@ GRAPH = changed.dependents()
 
 
 def test_a_package_touches_itself_and_what_requires_it():
-    found = changed.touched(["packages/colors/data/colors.toml"], GRAPH)
+    found = changed.touched(["packages/colors/colors.toml"], GRAPH)
     assert {"colors", "shell", "login", "installer"} <= found
 
 
 def test_a_package_touches_the_packages_whose_tests_read_its_files():
     # packages/colors/tests/test_colors.py reads the splash's theme.
-    assert "colors" in changed.touched(["packages/splash/data/boot.plymouth"], GRAPH)
+    assert "colors" in changed.touched(["packages/splash/plymouth/boot.plymouth"], GRAPH)
 
 
 def test_the_tools_touch_every_package():
@@ -29,14 +29,22 @@ def test_the_tools_touch_every_package():
         assert changed.touched([path], GRAPH) == set(GRAPH)
 
 
-def test_a_package_that_nothing_needs_touches_itself_and_what_reads_it():
-    found = changed.touched(["packages/downloads/src/downloads"], GRAPH)
-    assert "downloads" in found
-    assert found.isdisjoint({"network", "assistant", "dictation", "capture"})
+def test_a_package_without_dependents_only_touches_itself():
+    assert changed.touched(["packages/font/InstrumentSans.ttf"], GRAPH) == {"font"}
+
+
+def test_dependencies_are_found_in_colocated_tests(tmp_path, monkeypatch):
+    monkeypatch.setattr(changed, "PACKAGES", tmp_path)
+    for name in ("daemon", "frontend"):
+        package = tmp_path / name
+        package.mkdir()
+        (package / f"{name}.spec").touch()
+    (tmp_path / "frontend" / "test_frontend.py").write_text('sibling("daemon", __file__)')
+    assert changed.dependents()["daemon"] == {"frontend"}
 
 
 def test_a_change_outside_the_packages_touches_every_package():
-    assert changed.touched(["packages/shell/src/shell.qml", "Makefile"], GRAPH) is None
+    assert changed.touched(["packages/shell/quickshell/shell.qml", "Makefile"], GRAPH) is None
     assert changed.touched(["packages/package-notes.txt"], GRAPH) is None
 
 

@@ -1,4 +1,4 @@
-"""packages/capture/src/skip-silence: which pieces of a recording it keeps, and, with
+"""packages/capture/skip-silence: which pieces of a recording it keeps, and, with
 ffmpeg, that a voice and a camera recording come out shorter in their own
 format, or stay as they are."""
 
@@ -13,7 +13,7 @@ from testing import package_dir
 
 pytestmark = pytest.mark.integration
 
-SKIP = package_dir(__file__) / "src" / "skip-silence"
+SKIP = package_dir(__file__) / "skip-silence"
 
 loader = importlib.machinery.SourceFileLoader("skip_silence", str(SKIP))
 spec = importlib.util.spec_from_loader("skip_silence", loader)

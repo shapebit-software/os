@@ -4,7 +4,7 @@ os-update, its timer, who may run it, and which updates the system accepts:
 the package `shapebit-updates`.
 
 `os-update.timer` runs `os-update`
-([os-update](src/os-update)) soon after
+([os-update](updater/os-update)) soon after
 boot and every 6 hours, except on metered connections; Settings' **Check
 now** starts `os-update@now.service`, which a polkit rule lets the person at
 the computer start. It downloads and stages a new build with

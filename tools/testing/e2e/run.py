@@ -5,9 +5,9 @@ install, boot, sign in, and so on (main.pm). The medium is never written, and
 its checksum is checked against its record first; the target disk and the TPM
 are new. Results stay in RESULTS/<time>-release-FLOW; a module that fails
 keeps its screenshots. It runs in the development image, with a network of
-its own, as isotovideo's VNC server listens on every address. openQA reads
-one folder of tests and one of needles: each run assembles them in its pool,
-from this harness and each feature's tests/e2e/ (assemble).
+its own, as isotovideo's VNC server listens on every address. The tests are
+openQA's test distribution in the repository's e2e/, which each run copies to
+its pool, so the results keep what ran.
 
 Usage: run.py install           everything from the medium
        run.py update ARCHIVE    install, then update to ARCHIVE's build, which the
@@ -30,6 +30,9 @@ sys.path.insert(0, str(HERE.parent / "src"))
 sys.path.insert(0, str(HERE.parents[1] / "machines" / "src"))
 import machines  # noqa: E402
 
+# The tests: openQA's test distribution (e2e/README.md).
+E2E = machines.ROOT / "e2e"
+
 # Large enough, and sparse, that the installer leaves the whole reserve beside
 # the home (packages/homes/README.md), as on a real computer.
 DISK_SIZE = "256G"
@@ -38,26 +41,8 @@ SSH_PORT = "2222"
 
 
 def assemble(case):
-    """openQA's test distribution in CASE: main.pm and lib/ from here; each
-    feature's packages/FEATURE/tests/e2e/ modules in tests/FEATURE/, and its
-    needles, with those that several features share (needles/), in needles/.
-    Two needles of one name fail: openQA would pick either."""
-    shutil.copy(HERE / "main.pm", case / "main.pm")
-    shutil.copytree(HERE / "lib", case / "lib", ignore=shutil.ignore_patterns("__pycache__"))
-    needles = case / "needles"
-    needles.mkdir()
-    sources = [HERE / "needles"]
-    for e2e in sorted(machines.ROOT.glob("packages/*/tests/e2e")):
-        feature = e2e.parents[1].name
-        (case / "tests" / feature).mkdir(parents=True)
-        for module in e2e.glob("*.py"):
-            shutil.copy(module, case / "tests" / feature / module.name)
-        sources.append(e2e / "needles")
-    for source in sources:
-        for needle in sorted(source.glob("*")):
-            if (needles / needle.name).exists():
-                raise ValueError(f"{needle}: another feature has a needle of this name")
-            shutil.copy(needle, needles / needle.name)
+    """openQA's test distribution, e2e/, copied to CASE."""
+    shutil.copytree(E2E, case, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "test_*.py"))
 
 
 def run_vars(record, public_key, owner, medium_size, medium, pool, flow="install", update_digest=""):
@@ -70,7 +55,7 @@ def run_vars(record, public_key, owner, medium_size, medium, pool, flow="install
         raise ValueError(f"FLOW {flow!r} with UPDATE_DIGEST {update_digest!r}")
     credential = base64.b64encode(pathlib.Path(public_key).read_bytes()).decode()
     pool = pathlib.Path(pool)
-    return json.loads((HERE / "vars.json").read_text()) | {
+    return json.loads((E2E / "vars.json").read_text()) | {
         "CASEDIR": str(pool / "case"),
         "PRODUCTDIR": str(pool / "case"),
         "NEEDLES_DIR": str(pool / "case" / "needles"),

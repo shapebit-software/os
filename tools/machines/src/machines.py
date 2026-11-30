@@ -3,7 +3,7 @@
 firmware and a software TPM, as a PC has, reached over SSH with the
 development key, which QEMU passes as the systemd credential
 ssh.authorized_keys.root; nothing is baked into a disk. The checks' fixtures
-(system.py), openQA's (../../e2e/lib/sut.py), `make disk`, `make vm`,
+(system.py), openQA's (e2e/lib/sut.py), `make disk`, `make vm`,
 `make ssh`, `make publish` and `make sync` (tools/sync/sync.py) all use this.
 
 The test settings are here, in SETTINGS, each overridable from the
@@ -76,7 +76,7 @@ SETTINGS = {
     "MACHINE": "vm",
 }
 
-# edk2-ovmf's 4 MB build, which openQA's machine boots too (../../e2e/run.py):
+# edk2-ovmf's 4 MB build, which openQA's machine boots too (tools/testing/e2e/run.py):
 # with the 2 MB one, the installer's check that the TPM unlocks the new volume
 # fails. The variables hold Microsoft's keys with Secure Boot on, as a factory
 # PC has, so shim starts and the image's certificate must be enrolled once.
@@ -534,7 +534,7 @@ def test_installer(machine, medium):
     """Runs the system_medium tests on machine, which booted medium; whether
     they passed."""
     return subprocess.run([sys.executable, "-m", "pytest", "-c", ROOT / "pytest.ini", "-p", "testing.system",
-                           f"--rootdir={ROOT}", "-m", "system_medium", *sorted(ROOT.glob("packages/*/tests")), *sorted(ROOT.glob("images/*/tests")),
+                           f"--rootdir={ROOT}", "-m", "system_medium", ROOT / "packages", ROOT / "images",
                            f"--machine=ssh://127.0.0.1:{machine.port}", "--run=medium"],
                           env=os.environ | {"IMAGE_DIGEST": recorded(medium, "image_digest")}).returncode == 0
 

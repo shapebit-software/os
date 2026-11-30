@@ -4,15 +4,15 @@ Speech to text, for dictation and the assistant: the package
 `shapebit-dictation`. What a person sees is in the
 [guide](../../guide/Dictation.md).
 
-- [hear](src/hear) turns speech into words with sherpa-onnx (an external package,
-  [sherpa-onnx/](external/sherpa-onnx/)) and Parakeet, an
+- [hear](recognition/hear) turns speech into words with sherpa-onnx (an external package,
+  [sherpa-onnx/](recognition/sherpa-onnx/)) and Parakeet, an
   [extra](../extras/README.md). It runs as its own user service,
   `speech-model.service`, so dictation and the assistant's voice share one
   loaded model.
-- [dictate](src/dictate) is the input method that delivers the words.
+- [dictate](dictate) is the input method that delivers the words.
 - What the shell shows, its button, pills, and settings, is the module
-  `qs.dictation` ([src/shell](src/shell/)), which [feature.qml](src/feature.qml)
-  adds to the shell, with its shortcuts in [shortcuts.lua](src/shortcuts.lua).
+  `qs.dictation` ([overlay](overlay/)), which [feature.qml](overlay/feature.qml)
+  adds to the shell, with its shortcuts in [shortcuts.lua](shortcuts.lua).
 
 ## Rules
 

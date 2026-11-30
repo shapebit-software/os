@@ -113,7 +113,7 @@ test goes in the first that can catch it.
 | The simulator | The shell and what it shows, on fake system services | `make simulate`, `make watch MACHINE=simulator` |
 | A running ShapeBit | The tree on the real system: services, login, sessions | `make vm`, `make watch` |
 | The built image | Its files, a fresh install, updates (system tests) | `make test-system-image`, `make test-system`, `make test-system-update` |
-| The built medium | Everything a person does, from installing on (`tests/e2e/`) | `make test-e2e` |
+| The built medium | Everything a person does, from installing on ([e2e](../e2e/README.md)) | `make test-e2e` |
 
 ## Seeing a change on ShapeBit
 

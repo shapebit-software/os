@@ -1,4 +1,4 @@
-"""packages/assistant/src/web.py: a page's main text, without menus, lists of links, and scripts,
+"""packages/assistant/daemon/web.py: a page's main text, without menus, lists of links, and scripts,
 cut to what the model holds; pages that need JavaScript or are files say so;
 only public addresses are reached, redirects too; and Wikipedia is searched
 in the person's language, then in English."""
@@ -13,7 +13,7 @@ from testing import package_dir
 
 pytestmark = pytest.mark.integration
 
-sys.path.insert(0, str(package_dir(__file__) / "src"))
+sys.path.insert(0, str(package_dir(__file__) / "daemon"))
 import web  # noqa: E402
 
 ARTICLE = """<!doctype html><html><head><meta charset="utf-8"><title> The  Otter </title>

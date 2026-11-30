@@ -47,8 +47,14 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "unit: a unit test, which the testing plugin marks: one with no level's marker")
 
 
+def pytest_ignore_collect(collection_path, config):
+    if collection_path.is_dir() and (collection_path / "sources").is_file():
+        return (collection_path / f"{collection_path.name}.spec").is_file()
+    return None
+
+
 def pytest_collect_file(file_path, parent):
-    if file_path.name.startswith("tst_") and file_path.suffix == ".qml" and "tests" in file_path.parts:
+    if file_path.name.startswith("tst_") and file_path.suffix == ".qml":
         return QmlFile.from_parent(parent, path=file_path)
     return None
 
@@ -64,7 +70,7 @@ class QmlFailed(Exception):
 
 class QmlTest(pytest.Item):
     """A QML test, which qmltestrunner runs offscreen from a copy beside its
-    package's scripts (src/**/*.js): beside the sources, the qmldir would
+    package's JavaScript modules: beside the sources, the qmldir would
     import modules that load only in their own program, such as Quickshell."""
 
     def runtest(self):
@@ -72,7 +78,7 @@ class QmlTest(pytest.Item):
         runner = shutil.which("qmltestrunner-qt6") or shutil.which("qmltestrunner")
         assert runner, "qmltestrunner is missing: install qt6-qtdeclarative-devel"
         with tempfile.TemporaryDirectory() as copy:
-            for script in (package_dir(self.path) / "src").rglob("*.js"):
+            for script in package_dir(self.path).rglob("*.js"):
                 shutil.copy(script, copy)
             shutil.copy(self.path, copy)
             result = subprocess.run([runner, "-platform", "offscreen", "-input", os.path.join(copy, self.path.name)],

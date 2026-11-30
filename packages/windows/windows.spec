@@ -11,7 +11,7 @@ BuildArch:      noarch
 BuildRequires:  make
 # The compositor and the session. Hyprland, its dialogs, hypridle,
 # xdg-desktop-portal-hyprland, and Quickshell come from a third-party COPR
-# (repositories/system/hyprland.repo); Fedora has no Hyprland.
+# (repositories/hyprland.repo); Fedora has no Hyprland.
 Requires:       hyprland
 Requires:       uwsm
 # Hyprland's own dialogs, such as when an application stops responding; it

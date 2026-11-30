@@ -54,18 +54,18 @@ def test_every_unit_parses(unit):
 
 def test_a_file_that_nothing_installs_and_a_wrong_name_are_found(tmp_path):
     feature = tmp_path / "demo"
-    (feature / "src").mkdir(parents=True)
-    (feature / "src" / "kept").write_text("kept")
-    (feature / "src" / "forgotten").write_text("forgotten")
+    (feature / "runtime").mkdir(parents=True)
+    (feature / "kept").write_text("kept")
+    (feature / "runtime" / "forgotten").write_text("forgotten")
     (feature / "demo.spec").write_text("Name: shapebit-other\nLicense: GPL-3.0-or-later\n")
     (feature / "Makefile").write_text(textwrap.dedent("""\
         install:
-        \tinstall -Dm644 -t $(DESTDIR)/usr/share/demo src/kept
+        \tinstall -Dm644 -t $(DESTDIR)/usr/share/demo kept
         """))
     (tmp_path / "REUSE.toml").write_text('version = 1\n[[annotations]]\npath = "**"\nSPDX-License-Identifier = "MIT"\n')
     found = conformance.problems(feature)
     assert "demo.spec: Name is not shapebit-demo" in found
-    assert "demo: not installed by its Makefile: src/forgotten" in found
+    assert "demo: not installed by its Makefile: runtime/forgotten" in found
     assert "demo.spec: License names GPL-3.0-or-later; its files are MIT" in found
     assert len(found) == 3
 

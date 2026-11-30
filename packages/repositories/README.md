@@ -36,8 +36,8 @@ requires it:
 
 | Package | Where | Why |
 | --- | --- | --- |
-| `llama-server` | `packages/assistant/external/llama-server/` | The assistant's language model server, from llama.cpp; Fedora's `llama-cpp` is too old for Gemma 4. Its libraries stay private in `/usr/libexec/llama`. |
-| `python3-sherpa-onnx` | `packages/dictation/external/sherpa-onnx/` | Dictation's speech recognition; Fedora has no package. Built against Fedora's ONNX Runtime, not upstream's bundled copy. |
+| `llama-server` | `packages/assistant/inference/llama-server/` | The assistant's language model server, from llama.cpp; Fedora's `llama-cpp` is too old for Gemma 4. Its libraries stay private in `/usr/libexec/llama`. |
+| `python3-sherpa-onnx` | `packages/dictation/recognition/sherpa-onnx/` | Dictation's speech recognition; Fedora has no package. Built against Fedora's ONNX Runtime, not upstream's bundled copy. |
 
 ### How it works
 
@@ -48,11 +48,11 @@ requires it:
   Upstream downloads during its build become Sources, so the build runs
   without network and the source RPM holds all the code. A patch goes beside
   the spec, as `PatchN:`.
-- `make rpm RPM=packages/FEATURE/NAME` builds one into `build/rpms/NAME`, in a
+- `make rpm RPM=NAME` builds one into `build/rpms/NAME`, in a
   Fedora container of `FEDORA_VERSION` (`rpm-build.sh`), and checks it with
   rpmlint.
 - The workflow [Third-party packages](../../.github/workflows/third-party.yml)
-  runs when one changes on `main`. A version that has no release yet becomes
+  checks for recipe and publishing changes on `main`. A version that has no release yet becomes
   the release `rpm-NAME-VERSION-RELEASE`, with the binary and source RPMs as
   assets; anything else changing builds nothing. It then writes the
   repository of all those releases, signed (`rpm-repo.sh`), and deploys it to
@@ -73,7 +73,7 @@ requires it:
    commits of a package's own repository; in a folder of this one it cannot.)
 2. Download its Sources and write their hashes to `sources`, in Fedora's
    format: `spectool -g NAME.spec`, then `sha512sum --tag FILE... > sources`.
-3. `make rpm RPM=packages/FEATURE/NAME`, then test what it built in a container
+3. `make rpm RPM=NAME`, then test what it built in a container
    of the image's Fedora version.
 4. Require it in the feature's spec, and merge: the workflow publishes it
    before the next image build can use it.
@@ -86,7 +86,7 @@ Create the key on your own computer, put the private key in the environment
 ```sh
 export GNUPGHOME=$(mktemp -d)
 gpg --batch --passphrase '' --quick-gen-key "ShapeBit packages" ed25519 sign never
-gpg --armor --export > packages/repositories/data/third-party.asc
+gpg --armor --export > packages/repositories/third-party.asc
 gpg --armor --export-secret-keys | gh secret set RPM_SIGNING_KEY --env Signing
 rm -rf "$GNUPGHOME"
 ```

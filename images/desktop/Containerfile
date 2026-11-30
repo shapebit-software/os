@@ -142,7 +142,7 @@ ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
     --mount=type=cache,target=/var/cache/licenses,sharing=locked --mount=type=bind,from=license-texts,target=/run/licenses \
     PACKAGES=/src LICENSES=/run/licenses /run/images/rpms.sh /out --define "cache /var/cache/licenses" \
-      --define "notices_licenses $(python3 /src/licenses/tools/notices.py --licenses)" /src/licenses/licenses.spec
+      --define "notices_licenses $(python3 /src/licenses/notices/collect.py --licenses)" /src/licenses/licenses.spec
 
 FROM system AS desktop
 # shapebit-licenses, with the collected notices, and shapebit-desktop, which requires every package: rpm

@@ -1,6 +1,4 @@
-"""Every test is where the convention says (../README.md): in the tests/ of
-the code it tests, arranged as its package likes, named for its kind; its
-markers, not its folder, say its level."""
+"""Check test names and standalone package boundaries."""
 
 import os
 import pathlib
@@ -12,7 +10,7 @@ ROOT = package_dir(__file__).parents[1]
 SKIPPED = {".git", "build", "__pycache__", "node_modules"}
 # What tests/ holds, in any folders: pytest's tests, Qt's (CTest's, and the QML
 # tests that the plugin runs), fixtures, and CTest's list; anything in a data/
-# folder; and openQA's modules and needles, in e2e/.
+# folder. The root's e2e/ is openQA's, whose tests/ holds its modules.
 TEST = re.compile(r"(test_.+\.py|tst_.+\.(cpp|qml|py)|conftest\.py|CMakeLists\.txt)$")
 
 
@@ -26,16 +24,17 @@ def files():
 def test_every_file_in_tests_is_named_for_its_kind():
     wrong = []
     for path in files():
-        if "tests" not in path.parts:
+        if "tests" not in path.parts or path.parts[0] == "e2e":
             continue
         inside = path.parts[len(path.parts) - path.parts[::-1].index("tests"):]
-        if inside[0] != "e2e" and "data" not in inside[:-1] and not TEST.match(inside[-1]):
-            wrong.append(f"{path}: tests/ holds test_*.py, tst_*, conftest.py, CMakeLists.txt, data/, and e2e/")
+        if "data" not in inside[:-1] and not TEST.match(inside[-1]):
+            wrong.append(f"{path}: tests/ holds test_*.py, tst_*, conftest.py, CMakeLists.txt, and data/")
     assert wrong == []
 
 
-def test_no_test_is_outside_tests():
-    loose = [str(p) for p in files() if re.match(r"(test_|check_|tst_)", p.name) and "tests" not in p.parts]
+def test_tests_outside_packages_are_beside_their_tools_or_steps():
+    loose = [str(p) for p in files() if re.match(r"(test_|check_|tst_)", p.name) and "tests" not in p.parts
+             and p.parts[0] not in ("packages", "e2e")]
     assert loose == []
 
 

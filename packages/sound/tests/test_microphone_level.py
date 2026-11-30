@@ -1,4 +1,4 @@
-"""packages/sound/src/microphone-level: the peak of each tenth of a second, from 0
+"""packages/sound/microphone-level: the peak of each tenth of a second, from 0
 to 1, with a made-up recorder; it names its stream, which the shell then
 counts as no one recording."""
 
@@ -10,7 +10,7 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-LEVEL = package_dir(__file__) / "src" / "microphone-level"
+LEVEL = package_dir(__file__) / "microphone-level"
 
 
 def test_each_tenth_of_a_second_is_its_peak(tmp_path):

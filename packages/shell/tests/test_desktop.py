@@ -83,7 +83,7 @@ def test_dictation_helpers_are_installed(host, sh, helper):
 
 
 def test_the_assistant_has_its_sound_when_it_hears_a_request(host):
-    # assistant/src/shell/Assistant.qml plays it with pw-play.
+    # assistant/conversation/Assistant.qml plays it with pw-play.
     assert host.file("/usr/share/sounds/freedesktop/stereo/message.oga").size > 0
     assert host.exists("pw-play")
 
@@ -98,7 +98,7 @@ def test_dictation_has_its_runtime_but_no_speech_model(sh, host):
 
 
 def test_sherpa_is_shapebits_build_on_fedoras_onnx_runtime(sh, host):
-    # packages/dictation/external/sherpa-onnx: one ONNX Runtime in the image, Fedora's, and the bundled
+    # packages/dictation/recognition/sherpa-onnx: one ONNX Runtime in the image, Fedora's, and the bundled
     # libraries' licenses with the package.
     assert sh("rpm -q --qf '%{NAME}' python3-sherpa-onnx") == "python3-sherpa-onnx"
     module = sh("python3 -c 'import sherpa_onnx.lib._sherpa_onnx as m; print(m.__file__)'").strip()
@@ -151,7 +151,7 @@ def test_assistant_model_is_an_extra_not_in_the_image(host, sh):
 
 
 def test_llama_server_is_shapebits_package_with_its_own_libraries(sh, host):
-    # packages/assistant/external/llama-server: every file is the package's, its libraries stay
+    # packages/assistant/inference/llama-server: every file is the package's, its libraries stay
     # private, and its notices come with it.
     assert "version: " in sh("/usr/libexec/llama/llama-server --version 2>&1")
     assert "not found" not in sh("ldd /usr/libexec/llama/llama-server")

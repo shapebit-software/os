@@ -1,4 +1,4 @@
-"""packages/capture/src/camera: which format and size it reads a camera in, and the
+"""packages/capture/camera: which format and size it reads a camera in, and the
 ffmpeg command for the preview alone or with a recording."""
 
 import importlib.machinery
@@ -9,7 +9,7 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-CAMERA = package_dir(__file__) / "src" / "camera"
+CAMERA = package_dir(__file__) / "camera"
 
 loader = importlib.machinery.SourceFileLoader("camera", str(CAMERA))
 spec = importlib.util.spec_from_loader("camera", loader)

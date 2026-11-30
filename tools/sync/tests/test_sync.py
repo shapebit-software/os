@@ -35,11 +35,11 @@ def test_the_archive_lists_what_each_feature_requires(tmp_path):
     # So that sync-apply.sh also refreshes the shell when Colors changes.
     (tmp_path / "shell/usr/share").mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(sync.archive(tmp_path))) as tar:
-        assert tar.extractfile("shell/requires").read() == b"colors\n"
+        assert tar.extractfile("shell/requires").read() == b"colors\ndownloads\nsound\n"
 
 
 def test_a_feature_requires_what_its_spec_requires():
-    assert sync.requires("shell") == ["colors"]
+    assert sync.requires("shell") == ["colors", "downloads", "sound"]
     assert "shell" in sync.requires("assistant")
     assert sync.requires("colors") == []
 

@@ -81,6 +81,7 @@ tools/  ────────────┘  what works on it: never install
 | `packages/`  | What ShapeBit is made of: one standard Fedora package per folder, `shapebit-<folder>`, side by side, no folder grouping them ([packages](packages/README.md)). |
 | `images/`    | How the packages become images, a folder each: `foundation`, `development`, `desktop`, `medium`, and `seal`, which signs them with the boot keys; each image's composition, a metapackage, says what it holds ([images](images/README.md)). |
 | `release/`   | How a tested build reaches people: a module per image, `desktop.py` and `medium.py`, what they share, `registry.py`, and `release.py`, the one command the workflows call; `sources/`, the source RPMs; `sbom/`, the SBOM; the release image key ([release](release/README.md)). |
+| `e2e/`       | The end-to-end tests: what a person does with the built medium, from installing on, in openQA's layout ([e2e](e2e/README.md)). |
 | `tools/`     | What works on ShapeBit, never installed: `dev`, `lint`, `testing`, `machines`, `sync`, `simulator`, `rpm`, each named for the `make` goals it serves ([tools](tools/README.md)). |
 | `guide/`     | The guide for people who use ShapeBit, published to the Wiki and the website. |
 | `LICENSES/`  | The texts of the licenses that REUSE.toml gives the files ([REUSE](https://reuse.software)). |
@@ -94,12 +95,13 @@ computers run and update; the **foundation** is what ShapeBit's packages run on.
 Dependencies go one way, down the line: `images/` reads `packages/`,
 `release/` reads `images/`' outputs, and none of them calls `tools/`, which may
 read anything. Software that Fedora lacks is an external package inside the
-package that needs it, such as `packages/dictation/external/sherpa-onnx/` (a
+package that needs it, such as `packages/dictation/recognition/sherpa-onnx/` (a
 folder with a `sources` file), built and published in ShapeBit's own repository
-([packages/repositories](packages/repositories/README.md)). Every test is in the
-`tests/` of what it tests, and its markers say its level
-([testing](tools/testing/README.md)); `PACKAGE=` names a package, a tool, or
-`images` or `release`, as in `make check PACKAGE=release`.
+([packages/repositories](packages/repositories/README.md)). Tests live with the
+code they exercise, and their markers say their level
+([testing](tools/testing/README.md)); the end-to-end tests, which test the
+whole medium, are together in `e2e/`. `PACKAGE=` names a package, a tool, or
+`images`, `release`, or `e2e`, as in `make check PACKAGE=release`.
 
 ## Documentation
 
@@ -131,11 +133,11 @@ kind of file; [REUSE.toml](REUSE.toml) says which file is under which, and
 | ----- | ------- |
 | Programs, such as the shell, the system, and updates | GPL-3.0-or-later |
 | Code that other programs embed, such as the QML module Colors | LGPL-3.0-or-later |
-| Configuration and snippets that people copy: `system/` folders, the compositor's configuration, the boot splash's theme, keys, the assistant's built-in skills | MIT |
+| Configuration and snippets that people copy: system settings, the compositor's configuration, the boot splash's theme, keys, the assistant's built-in skills | MIT |
 | Documentation (`guide/`, READMEs) and artwork | CC-BY-SA-4.0 |
 | Brand artwork: the logo and wordmark | [LicenseRef-Brand](LICENSES/LicenseRef-Brand.txt), no open license |
 
 A new file of another kind gets an annotation in REUSE.toml; `make validate`
 runs `reuse lint`, and each package's `License` must name the licenses of the
-files it installs (packages/test_licenses.py). The software ShapeBit includes
+files it installs ([conformance](tools/rpm/src/conformance.py)). The software ShapeBit includes
 keeps its own licenses ([guide/License.md](guide/License.md)).

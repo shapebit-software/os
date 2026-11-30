@@ -16,7 +16,7 @@ label() { $ENGINE image inspect --format "{{index .Config.Labels \"software.shap
 recipe=$({
   echo "$FEDORA_VERSION"
   cat images/foundation/Containerfile
-  cat packages/repositories/system/{hyprland.repo,third-party.repo} packages/repositories/data/third-party.asc
+  cat packages/repositories/{hyprland.repo,third-party.repo} packages/repositories/third-party.asc
   images/foundation/requires.sh
 } | sha256sum | cut -d ' ' -f 1)
 

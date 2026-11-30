@@ -1,11 +1,11 @@
 # Licenses: Settings > Licenses, and the license notices
 # that some installed Fedora packages lack, taken from their exact source RPMs
-# by notices.py into /usr/share/licenses/<package>/.
+# by notices/collect.py into /usr/share/licenses/<package>/.
 # Built last in the image build (images/desktop/Containerfile), where the
 # packages the notices are for are installed, with
-#   --define "cache CACHE" --define "notices_licenses $(tools/notices.py --licenses)"
+#   --define "cache CACHE" --define "notices_licenses $(notices/collect.py --licenses)"
 # where CACHE keeps the downloaded source RPMs between builds, and
-# notices_licenses names the licenses of the notices that notices.py's rules
+# notices_licenses names the licenses of the notices that the collector's rules
 # are for.
 
 Name:           shapebit-licenses
@@ -14,7 +14,7 @@ Release:        1%{?dist}
 Summary:        Licenses: Settings > Licenses, and the notices some packages lack
 # ShapeBit's, for the reader; each notice is under the terms of
 # the package whose folder holds it: the licenses of the installed packages
-# that notices.py's rules are for.
+# that the collector's rules are for.
 License:        GPL-3.0-or-later AND %{notices_licenses}
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
@@ -49,16 +49,16 @@ mkdir own
 for id in GPL-3.0-or-later LGPL-3.0-or-later MIT CC-BY-SA-4.0 LicenseRef-Brand; do
   if [ -f LICENSES/$id.txt ]; then cp LICENSES/$id.txt own/; fi
 done
-# The notices, the committed ones that the Makefile installs (data/notices)
+# The notices, the committed ones that the Makefile installs (notices)
 # and the collected ones, are license files, listed as they are found; the
 # folders are shared with their packages.
-python3 tools/notices.py %{buildroot} %{cache}
+python3 notices/collect.py %{buildroot} %{cache}
 (cd %{buildroot}%{_datadir}/licenses
  find . -mindepth 1 -maxdepth 1 -type d ! -name shapebit | sed 's|^\.|%%dir %{_datadir}/licenses|'
  find . -mindepth 2 -type d ! -path './shapebit*' | sed 's|^\.|%%dir %{_datadir}/licenses|'
- find . -type f ! -path './shapebit/*' | sed 's|^\.|%%license %{_datadir}/licenses|') >notices
+ find . -type f ! -path './shapebit/*' | sed 's|^\.|%%license %{_datadir}/licenses|') >notices.files
 
-%files -f notices
+%files -f notices.files
 %license own/*
 %{_libexecdir}/desktop/licenses
 

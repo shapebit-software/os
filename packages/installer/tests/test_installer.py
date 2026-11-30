@@ -1,8 +1,8 @@
-"""packages/installer/system/installer.service, read as a file."""
+"""packages/installer/ui/installer.service, read as a file."""
 
 from testing import package_dir
 
-UNIT = package_dir(__file__) / "system" / "installer.service"
+UNIT = package_dir(__file__) / "ui" / "installer.service"
 
 
 def values(key):

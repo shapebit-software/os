@@ -55,7 +55,7 @@ status=0
 # (images/foundation/Containerfile); metadata needs no signature check here.
 repos=()
 for repo in hyprland third-party; do
-  url=$(sed -n 's/^baseurl=//p' "repositories/system/$repo.repo" | head -1)
+  url=$(sed -n 's/^baseurl=//p' "repositories/$repo.repo" | head -1)
   repos+=(--repofrompath="$repo,$url" --setopt="$repo.repo_gpgcheck=0")
 done
 for package in $packages; do

@@ -22,11 +22,11 @@ help: ## List the targets
 install: build ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(CARGO_TARGET_DIR)/release/connection-agent
 # What it shows in the shell: its QML, the module qs.network, in the shell's
-# folder, and what it adds there (packages/shell/src/services/Features.qml).
-	install -Dm644 -t $(data)/shell/network src/shell/*.qml src/shell/qmldir
-	install -Dm644 src/feature.qml $(data)/shell/features/network.qml
+# folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
+	install -Dm644 -t $(data)/shell/network $(filter-out connections/feature.qml,$(wildcard connections/*.qml)) connections/qmldir
+	install -Dm644 connections/feature.qml $(data)/shell/features/network.qml
 
-# Its QML (src/shell, the module qs.network) is linted against the shell's
+# Its QML (connections, the module qs.network) is linted against the shell's
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
@@ -37,9 +37,9 @@ QML_IMPORTS ?=
 lint: ## Lint this feature's QML
 	lint=$$(mktemp -d); mkdir $$lint/qs; \
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
-	ln -sfn $(CURDIR)/src/shell $$lint/qs/network; \
+	ln -sfn $(CURDIR)/connections $$lint/qs/network; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  src/shell/*.qml src/feature.qml; \
+	  connections/*.qml; \
 	status=$$?; rm -r $$lint; exit $$status
 
 lock:
@@ -53,7 +53,7 @@ test: lock ## Run the Rust programs' unit tests
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests
-	python3 -m pytest -m unit tests || test $$? = 5
+	python3 -m pytest -m unit . || test $$? = 5
 
 test-integration: ## Run the integration tests
-	python3 -m pytest -m integration tests || test $$? = 5
+	python3 -m pytest -m integration . || test $$? = 5

@@ -1,0 +1,49 @@
+// What the network adds to the shell (packages/shell/quickshell/services/Feature.qml),
+// which its package installs as the shell's features/network.qml, with its QML
+// as the module qs.network beside it: its button on the bars and its panel,
+// Settings > Network with the pages of Wi-Fi networks and Bluetooth devices,
+// Welcome's step that joins a network, and the connection agent, which joins
+// networks with a password and pairs devices (Connectivity.qml).
+import QtQuick
+import Quickshell.Networking
+import qs.network
+import qs.services
+
+Feature {
+    readonly property string icon: "M2.4 6.2a8 8 0 0 1 11.2 0M4.7 8.7a4.9 4.9 0 0 1 6.6 0M7.1 11.6a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0-1.8 0z"
+    // The connection agent registers with NetworkManager and BlueZ from the
+    // start, before they ask.
+    readonly property string agent: Connectivity.agentPath
+
+    name: "network"
+    sections: [
+        { id: "network", name: "Network", icon: icon, group: "devices", after: "pointing", rows: [
+            ...(Connectivity.wired.length ? [{ label: "Ethernet", detail: "Wired connection",
+              value: Connectivity.wiredConnected ? "Connected" : "Disconnected" }] : []),
+            ...(Connectivity.wifi ? [{ label: "Wi-Fi", detail: Connectivity.wifiDetail, kind: "toggle",
+              on: Networking.wifiEnabled, toggle: () => Connectivity.toggleWifi() }] : []),
+            ...(Connectivity.wifi && Networking.wifiEnabled ? [{ label: "Wi-Fi networks",
+              detail: "Join, disconnect, or forget networks", value: "Manage", open: () => Features.openPage("wifi") }] : []),
+            ...(Connectivity.adapter ? [{ label: "Bluetooth", detail: Connectivity.bluetoothDetail, kind: "toggle",
+              on: Connectivity.adapter.enabled, toggle: () => Connectivity.toggleBluetooth() }] : []),
+            ...(Connectivity.adapter?.enabled ? [{ label: "Bluetooth devices",
+              detail: "Pair, connect, or forget devices", value: "Manage", open: () => Features.openPage("bluetooth") }] : []),
+        ] },
+    ]
+    pages: ({
+        "wifi": { title: "Wi-Fi networks", section: "network", component: wifiPage },
+        "bluetooth": { title: "Bluetooth devices", section: "network", component: bluetoothPage },
+    })
+    items: ({ network: { label: "Network", icon: icon, component: barButton } })
+    panels: [panel]
+    welcome: [
+        { id: "network", order: 0, title: "Connect to the internet", shown: Setup.startedOffline, component: step,
+          text: Setup.online ? "You're connected." : "Join a Wi-Fi network to install a browser. You can do it later from the network panel." },
+    ]
+
+    property Component barButton: Component { NetworkBarButton {} }
+    property Component panel: Component { NetworkPanel { name: "network" } }
+    property Component wifiPage: Component { ConnectionsPage { kind: "wifi" } }
+    property Component bluetoothPage: Component { ConnectionsPage { kind: "bluetooth" } }
+    property Component step: Component { NetworkStep {} }
+}

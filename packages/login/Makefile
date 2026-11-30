@@ -15,13 +15,13 @@ help: ## List the targets
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests
-	python3 -m pytest -m unit tests || test $$? = 5
+	python3 -m pytest -m unit . || test $$? = 5
 
 test-integration: ## Run the integration tests
-	python3 -m pytest -m integration tests || test $$? = 5
+	python3 -m pytest -m integration . || test $$? = 5
 
 install: ## Install into DESTDIR
-	install -Dm644 src/compositor.lua $(usr)/lib/sddm/compositor.lua
-	install -Dm644 system/login.conf $(usr)/lib/sddm/sddm.conf.d/10-login.conf
-	install -Dm644 -t $(share)/sddm/themes/login src/theme/*
-	install -Dm644 system/geoclue.tmpfiles $(usr)/lib/tmpfiles.d/geoclue.conf
+	install -Dm644 compositor.lua $(usr)/lib/sddm/compositor.lua
+	install -Dm644 login.conf $(usr)/lib/sddm/sddm.conf.d/10-login.conf
+	install -Dm644 -t $(share)/sddm/themes/login theme/*
+	install -Dm644 geoclue.tmpfiles $(usr)/lib/tmpfiles.d/geoclue.conf

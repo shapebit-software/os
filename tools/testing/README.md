@@ -13,7 +13,7 @@ development image, which installs those; no image has it.
 | unit | A function or a class, in the test's own process | no marker; Rust's inline `#[cfg(test)]`; CTest's label `unit`; a QML test (`tst_*.qml`) | `make test-unit` |
 | integration | A program whole, on this computer, against made-up services | `pytestmark = pytest.mark.integration`; CTest's label `integration` | `make test-integration` |
 | system | The built OS on a machine: the image, the medium, the installed system, an update | one of `system_installed`, `system_image`, `system_medium`, `system_update` | `make test-system`, `test-system-image`, `test-system-medium`, `test-system-update` |
-| e2e | What a person does, through the screen, from installing on (openQA) | in `tests/e2e/`, which openQA reads | `make test-e2e` |
+| e2e | What a person does, through the screen, from installing on (openQA) | a module in the root's [e2e/](../../e2e/README.md), which `main.pm` loads | `make test-e2e` |
 
 `make test` runs the unit and integration tests, and `make check` lint and
 validation too ([lint](../lint/README.md)): all that needs no image, at
@@ -26,11 +26,10 @@ refuses belongs at the next one.
 
 ## Layout
 
-A package's `tests/` holds `test_*.py` (pytest), `tst_*` (Qt: CTest's, and the
-QML tests that the plugin runs), `conftest.py`, `CMakeLists.txt`, and `data/`
-folders, in whatever folders it likes; and `e2e/`, its openQA modules and
-needles. `image/`, `release/`, every tool, and `.github/` have one too.
-[test_layout.py](tests/test_layout.py) fails on a test anywhere else.
+Pytest collects Python tests and `tst_*.qml` throughout the selected package.
+A small package can keep a test beside its implementation. A package with a
+shared suite can keep it under `tests/`. Cargo and CTest register their native
+tests. Tools and repository steps keep their tests beside the code they exercise.
 
 ## Rules
 
@@ -58,7 +57,7 @@ Integration tests are Python, whatever language the program is.
 | `src/testing/changed.py` | The packages that a change touches, which CI checks. |
 | `src/testing/system.py` | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
 | [machines](../machines/src/machines.py) | The machines: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
-| `e2e/` | The openQA harness: `main.pm`, `lib/`, the needles that several features share, `run.py`, `new-needle.py`. |
+| `e2e/` | What runs the end-to-end tests ([e2e](../../e2e/README.md)): `run.py`, which `make test-e2e` calls, and `new-needle.py`. |
 | `requires` | Every tool the tests run with, which the development image installs. |
 
 ## System tests: pytest and Testinfra
@@ -102,24 +101,9 @@ snapshot, so it stays byte for byte what `build/medium.img.json` records.
 
 ## End to end: openQA
 
-[e2e/](e2e/) is an openQA harness, run without a server by isotovideo in the
-development image, with a network of its own ([run.py](e2e/run.py)). Each
-feature's modules are Python, in its `tests/e2e/`, with their needles in
-`tests/e2e/needles/`; each run assembles them in one test distribution, with
-`main.pm`, which lists them in the order `FLOW` chooses. Their helpers are in
-`e2e/lib/`. The update flow installs with the published installer, whose
-screens its own release tested: it installs through `installerctl` and waits
-on state until the candidate runs, so only the tree's needles are used.
-
-- Each module pairs what the screen shows (`assert_screen`) with the state
-  beneath it (`e2e/lib/sut.py`, over SSH): a check that only looks would pass
-  on a right picture of a wrong system.
-- Use a needle only where the picture is what is tested. Elsewhere, wait on
-  state, such as `Installer page: <name>` in the journal. When the UI changes
-  on purpose, change its needle in the same commit: `e2e/new-needle.py
-  FEATURE SCREENSHOT TAG ...`.
-- After failure, `pool/testresults/` keeps each step's screenshot, and
-  `pool/` the log and `video.webm`.
+The end-to-end tests are in the root's [e2e/](../../e2e/README.md);
+[e2e/run.py](e2e/run.py) runs them and [e2e/new-needle.py](e2e/new-needle.py)
+makes their needles.
 
 ## Machines
 

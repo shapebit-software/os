@@ -1,9 +1,8 @@
 # Packages
 
-What the OS is made of: one folder per feature, each a package,
-`shapebit-<folder>`, with everything about the feature, side by side, and no
-grouping of folders. [images/](../images/README.md) builds them into the
-images, each of which says what it holds in its composition.
+Each feature has a top-level directory for its `shapebit-<folder>` package.
+The [image compositions](../images/README.md) say which packages each image
+holds.
 
 How the computer works, from power-on to apps, and the packages of each part:
 
@@ -16,54 +15,33 @@ How the computer works, from power-on to apps, and the packages of each part:
 | The desktop | [shell](shell/README.md), and what adds to it: [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [dictation](dictation/README.md), [downloads](downloads/), [extras](extras/) |
 | Installing | [installer](installer/README.md), only on the medium |
 
-Every feature has the same layout, with only the folders it needs:
+## Building a package
 
-| Path | What it holds |
-| --- | --- |
-| `<folder>.spec`, `Makefile`, `README.md` | The package: its spec, its install rules (CMake for the installer), and what the code can't say. |
-| `Cargo.toml`, `.cargo/` | Its Rust programs, whose sources are in `src/`, built offline with Fedora's crates (Fedora's cargo macros in the spec). |
-| `src/` | What runs: programs, modules, QML, JavaScript, Lua. |
-| `system/` | How the OS runs it: systemd units, presets, tmpfiles, sysusers, and other configuration. |
-| `data/` | What it reads: catalogs, images, fonts, license texts. |
-| `tests/` | Its tests, arranged as it likes, each level by its markers; and `e2e/`, its openQA modules ([testing](../tools/testing/README.md)). |
-| `tools/` | What serves the feature but is never installed, such as a generator or a publishing script. |
-| `external/` | External packages, below. |
+Each package builds from its own source archive, with its spec and native
+build entry point at the root. The spec uses Fedora's macros and lists the
+installed paths in `%files`. [rpms.sh](../images/rpms.sh) packages the
+source and includes the license texts. Most packages use a plain Makefile
+with `install` under `DESTDIR` and `PREFIX`. The installer uses CMake.
 
-The `Makefile` installs every file of `src/`, `system/` and `data/`, but
-Rust sources, which it builds, and nothing else ([conformance.py](../tools/rpm/src/conformance.py)).
+Keep small packages readable at the root. Group files when the directory can
+name the part of the feature they belong to. Downloads puts its executable
+beside its systemd unit and test. Dictation groups its speech service and
+tests under `recognition/`. The Shell keeps the Quickshell configuration
+together under `quickshell/`.
 
-Every package is checked and tested with the [tools](../tools/README.md),
-which are not packages: they run from the tree, in the development image, and
-no package includes them.
+The [repository tools](../tools/README.md) check and test these packages.
+[conformance.py](../tools/rpm/src/conformance.py) checks installation,
+licenses, units, and package dependencies. A Makefile can list source files
+used only for building in `BUILD_ONLY`, such as the Colors generator, and
+folders of others' license texts in `NOTICES`, which its License does not name.
+QML lint uses the checkout's module declarations in `qmldir` and falls back
+to the installed shell when running a package's lint target on its own.
 
-[conformance.py](../tools/rpm/src/conformance.py) checks what every package
-keeps to: its spec is named for its folder, its Makefile installs every file
-and no test, its License names its files' licenses, and its units parse;
-its tests run it on every package here. What each image holds is not a
-folder's business: the images' compositions, metapackages in
-[images/](../images/README.md), say it, and their tests check it. That external
-packages are pinned is repositories' test.
-
-**Every package is a standard Fedora package**, which needs no tool of
-ShapeBit's to build, and could
-live in a repository of its own:
-
-- Its `Makefile` is plain GNU make: `install` into `DESTDIR` under `PREFIX`,
-  `test-unit`, `test-integration`, and, for QML, `lint`, which takes the shell
-  from `SHELL_QML` (the installed one unless set) and other module folders from
-  `QML_IMPORTS`; the root's `make lint` and the development image set both to
-  this tree's.
-- Its spec uses Fedora's own macros, with its tags written out. Source0 is the
-  package's folder as a tarball, with the texts of the licenses its License
-  names in `LICENSES/` ([rpmbuild.sh](../images/rpms.sh) makes it), and
-  `%files` lists what it installs.
-- Its tests find its files with `package_dir(__file__)` and another package's
-  with `sibling(NAME, __file__)`, which skips where the package is alone.
-
-[test_layout.py](../tools/testing/tests/test_layout.py) holds every package to it;
-[test_standalone.py](../tools/rpm/tests/test_standalone.py) builds,
-tests, and packages Colors in an empty folder, and the image build's
-standalone stage builds homes so, with rpm-build alone.
+Tests find their package with `package_dir(__file__)`. Tests that need another
+package use `sibling(NAME, __file__)`, which skips when the other package is
+absent. See [testing](../tools/testing/README.md) for discovery and levels.
+[The standalone test](../tools/rpm/tests/test_standalone.py) builds and
+packages Colors from an isolated directory.
 
 A runtime piece that several features share, such as a QML module, is a
 package of its own that they require, as Colors is. What a package adds to the
@@ -71,6 +49,8 @@ shell is part of it, with the shell required; but a package that the installer's
 medium holds, which has no shell, puts that in a subpackage, `NAME-shell`, as
 network and licenses do, which the desktop's composition requires.
 
-Software that Fedora lacks is an external package in the `external/` of the
-feature that needs it, such as `dictation/external/sherpa-onnx/`, built and published apart
-([repositories](repositories/README.md)).
+Software that Fedora lacks is packaged and published separately. Keep the
+recipe in the feature that needs it, with its spec, `sources`, and any
+patches together. Dictation keeps its recipe at
+[`recognition/sherpa-onnx/`](dictation/recognition/sherpa-onnx/). See
+[repositories](repositories/README.md) for publication.

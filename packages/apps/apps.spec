@@ -9,7 +9,7 @@ Vendor:         ShapeBit
 Source0:        apps.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# Its user interface, in the shell (src/shell, feature.qml).
+# Its user interface, in the shell (app-center, app-center/feature.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 # Installs and updates go through the one queue of downloads.
 Requires:       shapebit-downloads = %{version}-%{release}

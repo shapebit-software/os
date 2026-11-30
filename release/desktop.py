@@ -178,7 +178,7 @@ def previous_release(releases, version):
 
 def signature_tag(digest):
     """Where a sigstore signature of the image DIGEST is, beside it, as
-    use-sigstore-attachments puts it (packages/updates/system/shapebit-os.yaml)."""
+    use-sigstore-attachments puts it (packages/updates/trust/shapebit-os.yaml)."""
     return digest.replace(":", "-") + ".sig"
 
 

@@ -14,12 +14,12 @@ help: ## List the targets
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests
-	python3 -m pytest -m unit tests || test $$? = 5
+	python3 -m pytest -m unit . || test $$? = 5
 
 test-integration: ## Run the integration tests
-	python3 -m pytest -m integration tests || test $$? = 5
+	python3 -m pytest -m integration . || test $$? = 5
 
 install: ## Install into DESTDIR
-	install -Dm644 -t $(usr)/lib/bootc/kargs.d system/10-console.toml system/20-root.toml
-	install -Dm644 system/setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
-	install -Dm755 src/esp-shim $(usr)/libexec/esp-shim
+	install -Dm644 -t $(usr)/lib/bootc/kargs.d kargs/10-console.toml kargs/20-root.toml
+	install -Dm644 setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
+	install -Dm755 esp-shim $(usr)/libexec/esp-shim

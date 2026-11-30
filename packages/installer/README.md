@@ -73,7 +73,8 @@ In the development image (`make dev`, [development](../../tools/README.md)),
 from the repository's root, build and test:
 
 ```sh
-cmake -S packages/installer -B build/installer -G Ninja
+cmake -S packages/installer -B build/installer -G Ninja \
+    -DCOLORS_IMPORT_PATH="$PWD/packages/colors"
 cmake --build build/installer
 ctest --test-dir build/installer --output-on-failure
 ```
@@ -82,8 +83,8 @@ To try the UI without touching a disk, run the simulated backend, which fakes
 disks and progress on the session bus:
 
 ```sh
-build/installer/src/backend/installer-backend --simulate &
-build/installer/src/ui/installer --session
+build/installer/backend/installer-backend --simulate &
+QML_IMPORT_PATH="$PWD/packages/colors" build/installer/ui/installer --session
 ```
 
 A first owner named `fail` makes the simulated installation fail, and the
@@ -94,7 +95,7 @@ page.
 `installerctl` is a command-line client of the same D-Bus interface:
 
 ```sh
-build/installer/src/ctl/installerctl --session disks
+build/installer/ctl/installerctl --session disks
 ```
 
 To install for real, in a VM, use `make medium-vm` from the repository root.
@@ -103,13 +104,12 @@ To install for real, in a VM, use `make medium-vm` from the repository root.
 
 | Path         | Purpose                                                        |
 | ------------ | -------------------------------------------------------------- |
-| `src/interface/` | The D-Bus interface; the adaptor and proxy are generated. |
-| `src/backend/`   | `installer-backend`: validation, secrets, installation steps. |
-| `src/ui/`        | `installer`: the Qt Quick pages.                          |
-| `src/ctl/`       | `installerctl`: command-line client for tests and debugging. |
-| `system/`        | The programs' units, D-Bus policy, system user, and the preset that enables the units. |
-| `tests/`         | `unit/` and `integration/`: `tst_*` (CTest, labelled by level) and `test_*.py`; `system/`: the medium's and the installed system's tests; `e2e/`: installing through the pages, with openQA. |
-| `tools/`         | `medium.sh`, which writes the installer medium. |
+| `interface/` | The D-Bus interface; the adaptor and proxy are generated. |
+| `backend/`   | `installer-backend`: validation, secrets, installation steps. |
+| `ui/`        | `installer`: the Qt Quick pages.                          |
+| `ctl/`       | `installerctl`: command-line client for tests and debugging. |
+| `units.preset` | Enables the units. Each program keeps its unit and supporting configuration beside its code. |
+| `tests/` | CTest tests named `tst_*`, and Python tests named `test_*.py`; the openQA installation scenarios are in the root's [e2e](../../e2e/tests/installer/). |
 
 ## Not yet implemented
 
@@ -119,7 +119,7 @@ To install for real, in a VM, use `make medium-vm` from the repository root.
   where kbd ships one for it), and the time zone are written to the installed
   system.
 - Dead keys and Compose in the installer itself, with a chosen keyboard
-  layout (see `src/ui/keyboard.h`).
+  layout (see `ui/keyboard.h`).
 - The Recovery Kit: the owner's home recovery key, QR code, print, and
   encrypted export. Only the device recovery key is shown, as text.
 - Labelling external disks, and refusing ambiguous multipath devices.

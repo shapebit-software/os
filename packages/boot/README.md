@@ -13,14 +13,14 @@ UEFI Secure Boot → Fedora's shim (signed by Microsoft) → systemd-boot, signe
 
 - PCs keep their manufacturer's Secure Boot keys. Shim trusts ShapeBit's key
   only after a person enrolls it, once per computer, at the installer's first
-  boot ([guide](../../guide/Install.md)). [esp-shim](src/esp-shim) places shim on
+  boot ([guide](../../guide/Install.md)). [esp-shim](esp-shim) places shim on
   the medium and the installed disk; updates don't replace it yet.
 - The UKI bundles the kernel, initramfs, command line, and TPM policy in one
   signed file, and pins the system's composefs digest: if the system on disk
   doesn't match, the boot stops, with no fallback. No unsigned kernel is on
   the EFI System Partition, which holds no secrets.
 - The command line is machine-independent, as a UKI can't carry per-machine
-  arguments: the root is found by its GPT type ([20-root.toml](system/20-root.toml)).
+  arguments: the root is found by its GPT type ([20-root.toml](kargs/20-root.toml)).
 
 ## Unlocking the disk
 

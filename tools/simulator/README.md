@@ -19,7 +19,7 @@ own, `build/simulator/home`, which is removed to start afresh, and this
 computer's display only through its Wayland socket. `make simulate` installs
 the tree into it as `make sync` installs it into a machine, and `make watch`
 keeps it up to date; the shell reloads in place, as its unit says
-(packages/shell/system/shell.service). The compositor runs with the image's
+(packages/shell/shell.service). The compositor runs with the image's
 configuration, then the session's units, those that
 `graphical-session.target` wants.
 

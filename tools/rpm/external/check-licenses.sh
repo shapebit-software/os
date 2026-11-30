@@ -3,12 +3,14 @@
 # feature), is not on Fedora's list of licenses. ShapeBit's brand terms are
 # not, so its own packages are left out.
 # Usage: check-licenses.sh [FOLDER...]   (called by make validate)
-set -uo pipefail
-(($#)) || set -- packages/*
+set -euo pipefail
+recipes=$(python3 "$(dirname "$0")/recipes.py" "$@")
 status=0
-for sources in $(git ls-files "${@/%//external/*/sources}"); do
-  spec=$(dirname "$sources")/$(basename "$(dirname "$sources")").spec
-  license-validate "$(rpmspec -q --srpm --qf '%{LICENSE}' "$spec")" >/dev/null ||
+while IFS= read -r dir; do
+  [[ -n "$dir" ]] || continue
+  spec=$dir/$(basename "$dir").spec
+  license=$(rpmspec -q --srpm --qf '%{LICENSE}' "$spec")
+  license-validate "$license" >/dev/null ||
     { echo "error: $spec: License is not on Fedora's list" >&2; status=1; }
-done
-exit $status
+done <<< "$recipes"
+exit "$status"

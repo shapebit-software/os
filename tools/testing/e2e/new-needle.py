@@ -3,9 +3,9 @@
 JSON naming its tag and the areas that must match. Choose areas that show what
 the screen means, such as a heading, and nothing that changes, such as the time.
 
-Usage: new-needle.py FEATURE SCREENSHOT TAG X Y WIDTH HEIGHT [X Y WIDTH HEIGHT]... [--click]
-       FEATURE is the package whose tests/e2e/needles/ the needle goes in, or
-       shared, for one that several features' modules use (needles/ here).
+It goes in e2e/needles/, with every module's.
+
+Usage: new-needle.py SCREENSHOT TAG X Y WIDTH HEIGHT [X Y WIDTH HEIGHT]... [--click]
        --click makes the middle of the last area where assert_and_click clicks.
 """
 
@@ -18,13 +18,10 @@ args = sys.argv[1:]
 click = "--click" in args
 if click:
     args.remove("--click")
-if len(args) < 7 or (len(args) - 3) % 4:
+if len(args) < 6 or (len(args) - 2) % 4:
     sys.exit(__doc__)
-feature, screenshot, tag, *numbers = args
-here = pathlib.Path(__file__).resolve().parent
-needles = here / "needles" if feature == "shared" else here.parents[1] / feature / "tests" / "e2e" / "needles"
-if not needles.parents[2].is_dir():
-    sys.exit(f"error: no package {feature}")
+screenshot, tag, *numbers = args
+needles = pathlib.Path(__file__).resolve().parents[3] / "e2e" / "needles"
 needles.mkdir(parents=True, exist_ok=True)
 areas = []
 for x, y, width, height in zip(*[map(int, numbers)] * 4):

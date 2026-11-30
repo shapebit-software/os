@@ -31,8 +31,11 @@ def dependents():
     for name in names:
         spec = (PACKAGES / name / f"{name}.spec").read_text()
         required = re.findall(r"^Requires:\s*shapebit-(\S+)", spec, re.M)
-        tests = [p for p in (PACKAGES / name / "tests").rglob("*") if p.suffix in (".py", ".qml", ".cpp")]
-        read = {other for test in tests for other in re.findall(r"packages/([a-z-]+)/", test.read_text())}
+        tests = [p for p in (PACKAGES / name).rglob("*")
+                 if p.name.startswith(("test_", "tst_")) and p.suffix in (".py", ".qml", ".cpp")]
+        read = {other for test in tests
+                for match in re.findall(r"""packages/([a-z-]+)/|sibling\(["']([a-z-]+)["']""", test.read_text())
+                for other in match if other}
         for other in set(required) | read:
             if other in graph and other != name:
                 graph[other].add(name)

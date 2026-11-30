@@ -38,9 +38,9 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
 FROM base AS foundation
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,from=needs,source=/out,target=/run/needs \
-    --mount=type=bind,source=repositories/system/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
-    --mount=type=bind,source=repositories/system/third-party.repo,target=/etc/yum.repos.d/third-party.repo \
-    --mount=type=bind,source=repositories/data/third-party.asc,target=/usr/share/pki/rpm-gpg/third-party.asc <<'EOF'
+    --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
+    --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/third-party.repo \
+    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/third-party.asc <<'EOF'
 set -euo pipefail
 echo '%_netsharedpath /usr/share/wayland-sessions/hyprland.desktop:/usr/share/applications/uuctl.desktop' \
   >/etc/rpm/macros.netshared

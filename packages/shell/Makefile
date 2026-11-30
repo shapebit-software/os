@@ -18,10 +18,10 @@ help: ## List the targets
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests
-	python3 -m pytest -m unit tests || test $$? = 5
+	python3 -m pytest -m unit . || test $$? = 5
 
 test-integration: ## Run the integration tests
-	python3 -m pytest -m integration tests || test $$? = 5
+	python3 -m pytest -m integration . || test $$? = 5
 
 # The shell's folders import each other as qs.<folder>, which qmllint looks up
 # in a directory named qs. Colors is the installed module, in Qt's folder of
@@ -30,16 +30,16 @@ test-integration: ## Run the integration tests
 QML_IMPORTS ?=
 .PHONY: lint
 lint: ## Lint the shell
-	lint=$$(mktemp -d); ln -s $(CURDIR)/src $$lint/qs; \
+	lint=$$(mktemp -d); ln -s $(CURDIR)/quickshell $$lint/qs; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  $(wildcard src/*.qml src/*/*.qml); \
+	  $(wildcard quickshell/*.qml quickshell/*/*.qml); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
 	# Every file of the shell's code.
-	cd src && find . -type f -exec install -Dm644 {} $(data)/shell/{} \;
+	cd quickshell && find . -type f -exec install -Dm644 {} $(data)/shell/{} \;
 # Where features' packages put what they add (services/Features.qml).
 	install -d $(data)/shell/features
-	install -Dm644 -t $(userunit) system/shell.service
+	install -Dm644 -t $(userunit) shell.service
 	install -d $(userunit)/graphical-session.target.wants
 	ln -sf ../shell.service $(userunit)/graphical-session.target.wants/shell.service

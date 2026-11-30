@@ -5,7 +5,7 @@
 # `sources` file, in Fedora's format (`SHA512 (FILE) = HASH`); its own files,
 # such as patches, go beside them. The build itself has no network; rpmlint
 # then checks the packages, with the findings that image's rpmlint.toml accepts.
-# Usage: rpm-build.sh packages/FEATURE/external/NAME OUT (called by `make rpm`).
+# Usage: rpm-build.sh RECIPE OUT (called by `make rpm`).
 set -euo pipefail
 : "${ENGINE:?}" "${FEDORA_VERSION:?}"
 dir=$(realpath "$1")

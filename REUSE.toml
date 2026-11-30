@@ -4,7 +4,7 @@
 # match a file, the last one counts, so the default comes first.
 #
 # Each own package's License tag names the licenses of the files it installs
-# (packages/test_licenses.py).
+# (tools/rpm/src/conformance.py).
 version = 1
 SPDX-PackageName = "ShapeBit OS"
 SPDX-PackageSupplier = "Marcin Syngajewski"
@@ -33,32 +33,66 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 # filter, keys, and the assistant's built-in skills.
 [[annotations]]
 path = [
-  "packages/*/system/**",
+  "packages/apps/flatpak/app-update.*",
+  "packages/apps/flatpak/flathub.flatpakrepo",
+  "packages/apps/shapebit-mimeapps.list",
+  "packages/assistant/daemon/assistant.service",
+  "packages/assistant/daemon/assistant.socket",
+  "packages/assistant/inference/*.service",
+  "packages/assistant/inference/*.socket",
+  "packages/boot/kargs/**",
+  "packages/boot/setup-root-conf.toml",
+  "packages/dictation/recognition/*.service",
+  "packages/dictation/recognition/*.socket",
+  "packages/downloads/downloads.service",
+  "packages/extras/extras.tmpfiles",
+  "packages/homes/*.conf",
+  "packages/identity/os-release",
+  "packages/identity/issue*",
+  "packages/identity/macros.dist",
+  "packages/identity/dnf-defaults.conf",
+  "packages/installer/**/*.service",
+  "packages/installer/backend/dbus-policy.conf",
+  "packages/installer/ui/sysusers.conf",
+  "packages/installer/units.preset",
+  "packages/login/login.conf",
+  "packages/login/geoclue.tmpfiles",
+  "packages/portal/backend/portal.dbus.service",
+  "packages/portal/backend/shell.portal",
+  "packages/portal/**/*.conf",
+  "packages/repositories/*.repo",
+  "packages/repositories/*.conf",
+  "packages/shell/shell.service",
+  "packages/splash/30-splash.toml",
+  "packages/splash/sddm-splash.conf",
+  "packages/updates/updater/os-update.*",
+  "packages/updates/updater/os-update@.service",
+  "packages/updates/trust/**",
   "packages/windows/**",
-  "packages/login/src/compositor.lua",
-  "packages/*/src/shortcuts.lua",
-  "packages/splash/data/boot.plymouth",
-  "packages/apps/data/fedora.filter",
+  "packages/login/compositor.lua",
+  "packages/*/shortcuts.lua",
+  "packages/splash/plymouth/boot.plymouth",
+  "packages/apps/browsers/fedora.filter",
   "packages/**/*.asc",
   "packages/**/*.pub",
-  "packages/assistant/data/skills/**",
+  "packages/assistant/skills/**",
 ]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "MIT"
 
 # Brand artwork: the logo and wordmark, which no open license covers.
 [[annotations]]
-path = ["packages/splash/data/watermark.png", "packages/installer/src/ui/images/*.png"]
+path = ["packages/splash/plymouth/watermark.png", "packages/installer/ui/images/*.png"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LicenseRef-Brand"
 
 # Others' work.
 [[annotations]]
-path = "packages/font/data/**"
+path = ["packages/font/InstrumentSans.ttf", "packages/font/OFL.txt"]
 SPDX-FileCopyrightText = "2022 The Instrument Sans Project Authors"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "packages/licenses/data/notices/shim-x64/COPYRIGHT"
+path = "packages/licenses/notices/shim-x64/COPYRIGHT"
 SPDX-FileCopyrightText = ["2012 Red Hat, Inc", "2009-2012 Intel Corporation"]
 SPDX-License-Identifier = "BSD-2-Clause"

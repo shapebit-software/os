@@ -20,12 +20,12 @@ help: ## List the targets
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests
-	python3 -m pytest -m unit tests || test $$? = 5
+	python3 -m pytest -m unit . || test $$? = 5
 
 test-integration: ## Run the integration tests
-	python3 -m pytest -m integration tests || test $$? = 5
+	python3 -m pytest -m integration . || test $$? = 5
 
-# Its QML (src/shell, the module qs.assistant) is linted against the shell's
+# Its QML (conversation, the module qs.assistant) is linted against the shell's
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
@@ -38,23 +38,23 @@ FEATURE_QML ?=
 lint: ## Lint this feature's QML
 	lint=$$(mktemp -d); mkdir $$lint/qs; \
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
-	for p in $(FEATURE_QML); do ln -sfn $$p/src/shell $$lint/qs/$$(basename $$p); done; \
-	ln -sfn $(CURDIR)/src/shell $$lint/qs/assistant; \
+	for p in $(FEATURE_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
+	ln -sfn $(CURDIR)/conversation $$lint/qs/assistant; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  src/shell/*.qml src/feature.qml; \
+	  conversation/*.qml; \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
-	install -Dm755 -t $(libexec)/assistant src/assistant
-	install -Dm644 -t $(libexec)/assistant src/actions.py src/models.py src/skills.py src/web.py src/providers.py src/chatgpt.py
-	install -Dm644 -t $(data)/assistant data/models.json
-	install -Dm644 -t $(data)/assistant/skills data/skills/*.md
-	install -Dm644 -t $(userunit) system/assistant.socket system/assistant.service system/language-model@.socket \
-	  system/language-model@.service system/language-model-ready@.service system/llama-server@.service
+	install -Dm755 -t $(libexec)/assistant daemon/assistant
+	install -Dm644 -t $(libexec)/assistant daemon/actions.py daemon/models.py daemon/skills.py daemon/web.py daemon/providers.py daemon/chatgpt.py
+	install -Dm644 -t $(data)/assistant inference/models.json
+	install -Dm644 -t $(data)/assistant/skills skills/*.md
+	install -Dm644 -t $(userunit) daemon/assistant.socket daemon/assistant.service inference/language-model@.socket \
+	  inference/language-model@.service inference/language-model-ready@.service inference/llama-server@.service
 	install -d $(userunit)/sockets.target.wants
 	ln -sf ../assistant.socket $(userunit)/sockets.target.wants/assistant.socket
 # What it shows in the shell: its QML, the module qs.assistant, in the shell's
-# folder, and what it adds there (packages/shell/src/services/Features.qml).
-	install -Dm644 -t $(data)/shell/assistant src/shell/*.qml src/shell/assistant.js src/shell/qmldir
-	install -Dm644 src/feature.qml $(data)/shell/features/assistant.qml
-	install -Dm644 src/shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua
+# folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
+	install -Dm644 -t $(data)/shell/assistant $(filter-out conversation/feature.qml,$(wildcard conversation/*.qml)) conversation/assistant.js conversation/qmldir
+	install -Dm644 conversation/feature.qml $(data)/shell/features/assistant.qml
+	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua
