@@ -7,6 +7,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import "tray.js" as Logic
+import qs.services
 
 Singleton {
     // The icons to show, in the order their applications started.

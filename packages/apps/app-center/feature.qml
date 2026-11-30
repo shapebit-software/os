@@ -1,4 +1,4 @@
-// What the app center adds to the shell (packages/shell/quickshell/services/Feature.qml),
+// What the app center adds to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which its package installs as the shell's features/apps.qml, with its QML as
 // the module qs.apps beside it: Settings > Apps, to find, install, and remove
 // apps, and each app's details, which the Apps panel opens too; and Welcome's

@@ -16,15 +16,15 @@ Requires:       shapebit-colors = %{version}-%{release}
 # microphone's level (sound).
 Requires:       shapebit-downloads = %{version}-%{release}
 Requires:       shapebit-sound = %{version}-%{release}
-# Idle time, the lock screen, and sleep (services/Idle.qml).
+# Idle time, the lock screen, and sleep (services/devices/Idle.qml).
 Requires:       hypridle
-# The clipboard, kept after the application it came from closes (services/Clipboard.qml).
+# The clipboard, kept after the application it came from closes (services/applications/Clipboard.qml).
 Requires:       clipman
 Requires:       wl-clipboard
 # The display's brightness and the power profile.
 Requires:       brightnessctl
 Requires:       power-profiles-daemon
-# Battery state (services/Battery.qml).
+# Battery state (services/devices/Battery.qml).
 Requires:       upower
 # The shell's monospace font.
 Requires:       jetbrains-mono-fonts

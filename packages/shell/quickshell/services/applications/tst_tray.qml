@@ -1,4 +1,4 @@
-// The background apps' icons as data (packages/shell/quickshell/services/tray.js), run by
+// The background apps' icons as data (packages/shell/quickshell/services/applications/tray.js), run by
 // test_shell_logic.py with qmltestrunner.
 import QtQuick
 import QtTest

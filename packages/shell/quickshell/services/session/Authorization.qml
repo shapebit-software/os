@@ -5,6 +5,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Polkit
+import qs.services
 
 Singleton {
     id: authorization

@@ -10,6 +10,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import qs.services
 
 Singleton {
     id: displays

@@ -32,7 +32,7 @@ refuses belongs at the next one.
 
 A test of one file or program sits beside it, named for it: `test_<name>.py`
 or `tst_<name>.qml`, such as `daemon/test_assistant.py` beside the assistant's
-program, or `services/tst_bars.qml` beside `bars.js`. A test of the whole, such
+program, or `services/arrangement/tst_bars.qml` beside `bars.js`. A test of the whole, such
 as a system test of the installed package, or a check of every file, sits at
 the root of what it tests: a package, an image, or the repository; in its
 `tests/` when there are several. Native

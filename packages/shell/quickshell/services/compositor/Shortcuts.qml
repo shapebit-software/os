@@ -9,6 +9,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Services.Mpris
+import qs.services
 
 Singleton {
     id: shortcuts

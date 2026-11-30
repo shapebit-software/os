@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# The camera for Capture (shell/quickshell/services/Capture.qml): it shows it, and records
+# The camera for Capture (capture/overlay/Capture.qml): it shows it, and records
 # it. ffmpeg reads the first camera, in Motion-JPEG at its largest size up to
 # 1080p (or uncompressed, up to 480p, where it has no Motion-JPEG), and writes
 # what it sees as a small picture, PREVIEW, 25 times a second, each picture

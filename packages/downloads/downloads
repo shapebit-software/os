@@ -2,7 +2,7 @@
 # The one queue of what the desktop downloads and installs: apps and browsers
 # (apps/flatpak/app-install, apps/flatpak/app-remove) and extras (extras/extra), for Welcome,
 # Settings > Apps, Settings > Assistant, and Settings > Downloads
-# (shell/quickshell/services/Downloads.qml), and the daily app updates (apps/flatpak/app-update.timer).
+# (shell/quickshell/services/applications/Downloads.qml), and the daily app updates (apps/flatpak/app-update.timer).
 # One job runs at a time, in a systemd user
 # service of its own, so it goes on if the shell stops; what a logout or
 # restart stopped starts again with the next session (downloads.service).

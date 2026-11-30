@@ -46,7 +46,7 @@ lint: ## Lint this feature's QML
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) viewer/licenses
 # What it shows in the shell: its QML, the module qs.licenses, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
 	install -Dm644 -t $(data)/shell/licenses $(filter-out viewer/feature.qml viewer/tst_%,$(wildcard viewer/*.qml)) viewer/qmldir
 	install -Dm644 viewer/feature.qml $(data)/shell/features/licenses.qml
 # The texts that no source RPM of their package holds (notices/collect.py).

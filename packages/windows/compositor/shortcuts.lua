@@ -5,7 +5,7 @@
 -- of shortcuts shows (Super+/, shell/quickshell/dialogs/ShortcutsWindow.qml). Keys that type
 -- other characters in other keyboard layouts, such as the numbers, are bound
 -- by their place (code:). What the shell does, it learns from "shortcut
--- <name>" events (shell/quickshell/services/Shortcuts.qml), and the shortcuts themselves from
+-- <name>" events (shell/quickshell/services/compositor/Shortcuts.qml), and the shortcuts themselves from
 -- shortcuts.report. A feature's shortcuts are its own: its package installs
 -- them in shortcuts.d/FEATURE.lua beside this file, which binds them with
 -- shortcuts.bind, shortcuts.shell, and shortcuts.held or shortcuts.locked
@@ -221,8 +221,8 @@ bind("SUPER + code:61", "Keyboard shortcuts", shell("help"))
 bind("SUPER + space", "Next keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 bind("SUPER + SHIFT + space", "Previous keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all prev"))
 
--- The sound and media keys (shell/quickshell/services/Audio.qml), and the brightness keys, which
--- change the built-in display's (shell/quickshell/services/Brightness.qml), work on the lock
+-- The sound and media keys (shell/quickshell/services/devices/Audio.qml), and the brightness keys, which
+-- change the built-in display's (shell/quickshell/services/devices/Brightness.qml), work on the lock
 -- screen too; brightnessctl keeps it above fully dark.
 local held = { locked = true, repeating = true }
 local locked = { locked = true }

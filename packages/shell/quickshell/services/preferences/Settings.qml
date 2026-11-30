@@ -5,7 +5,8 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import "bars.js" as Bars
+import "../arrangement/bars.js" as Bars
+import qs.services
 
 Singleton {
     id: settings

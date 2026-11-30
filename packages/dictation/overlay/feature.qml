@@ -1,4 +1,4 @@
-// What dictation adds to the shell (packages/shell/quickshell/services/Feature.qml),
+// What dictation adds to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which its package installs as the shell's features/dictation.qml, with its
 // QML as the module qs.dictation beside it: its button on the bars and in the
 // hot corner, its pill where there is no button, Tidy up's pill, its

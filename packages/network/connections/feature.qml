@@ -1,4 +1,4 @@
-// What the network adds to the shell (packages/shell/quickshell/services/Feature.qml),
+// What the network adds to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which its package installs as the shell's features/network.qml, with its QML
 // as the module qs.network beside it: its button on the bars and its panel,
 // Settings > Network with the pages of Wi-Fi networks and Bluetooth devices,

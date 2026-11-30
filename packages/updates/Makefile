@@ -51,6 +51,6 @@ install: ## Install into DESTDIR
 	install -Dm644 trust/shapebit-os.yaml $(share)/containers/registries.d/shapebit-os.yaml
 	install -Dm644 trust/policy.json $(DESTDIR)/etc/containers/policy.json
 # What it shows in the shell: its QML, the module qs.updates, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
 	install -Dm644 -t $(data)/shell/updates $(filter-out settings/feature.qml settings/tst_%,$(wildcard settings/*.qml)) settings/qmldir
 	install -Dm644 settings/feature.qml $(data)/shell/features/updates.qml

@@ -78,7 +78,7 @@ def test_default_accent_is_the_brand_violet():
 
 
 def test_shell_defaults_to_the_default_accent():
-    assert f'property string accent: "{ACCENTS["default"]}"' in read("packages/shell/quickshell/services/Settings.qml")
+    assert f'property string accent: "{ACCENTS["default"]}"' in read("packages/shell/quickshell/services/preferences/Settings.qml")
 
 
 def test_portal_computes_colors_as_the_generator_does():

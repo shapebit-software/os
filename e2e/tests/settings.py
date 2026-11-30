@@ -1,5 +1,5 @@
 """The shell loaded every file of its own and of the features it shows
-(services/Features.qml), without an error; and Settings, which it draws:
+(services/arrangement/Features.qml), without an error; and Settings, which it draws:
 opens with its shortcut, shows its sections, and shows what the system has."""
 
 import re

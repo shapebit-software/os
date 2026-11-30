@@ -1,4 +1,4 @@
-// What updates add to the shell (packages/shell/quickshell/services/Feature.qml),
+// What updates add to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which their package installs as the shell's features/updates.qml, with their
 // QML as the module qs.updates beside it: Settings > Updates, the running
 // system and its updates, and for the system menu, whether one waits for the

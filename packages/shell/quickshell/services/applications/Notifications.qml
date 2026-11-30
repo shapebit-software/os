@@ -15,6 +15,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Services.Notifications
 import "notifications.js" as Rules
+import qs.services
 
 Singleton {
     id: notifications

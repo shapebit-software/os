@@ -18,8 +18,8 @@ Requires:       llama-server
 Requires:       shapebit-dictation = %{version}-%{release}
 Requires:       shapebit-extras = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
-# The assistant's soft sound when it takes a spoken request (the shell's
-# services/Assistant.qml). Other packages bring it now; it is named so it stays.
+# The assistant's soft sound when it takes a spoken request
+# (conversation/Assistant.qml). Other packages bring it now; it is named so it stays.
 Requires:       sound-theme-freedesktop
 
 %description

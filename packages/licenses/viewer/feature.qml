@@ -1,4 +1,4 @@
-// What licenses adds to the shell (packages/shell/quickshell/services/Feature.qml),
+// What licenses adds to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which its package installs as the shell's features/licenses.qml, with its
 // QML as the module qs.licenses beside it: Settings > Licenses, what the
 // system and its downloads are made of, and under which licenses.

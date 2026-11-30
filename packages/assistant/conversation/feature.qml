@@ -1,4 +1,4 @@
-// What the assistant adds to the shell (packages/shell/quickshell/services/Feature.qml),
+// What the assistant adds to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which its package installs as the shell's features/assistant.qml, with its
 // QML as the module qs.assistant beside it: Settings > Assistant and its pages,
 // its panel and the edge that opens it, its voice mode's pill, its button on

@@ -6,6 +6,7 @@ pragma Singleton
 import QtQml
 import Quickshell
 import Quickshell.Hyprland
+import qs.services
 
 Singleton {
     id: compositor

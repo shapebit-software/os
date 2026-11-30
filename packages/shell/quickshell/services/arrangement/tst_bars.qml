@@ -1,4 +1,4 @@
-// The bars' layout as data (packages/shell/quickshell/services/bars.js), run by
+// The bars' layout as data (packages/shell/quickshell/services/arrangement/bars.js), run by
 // test_shell_logic.py with qmltestrunner.
 import QtQuick
 import QtTest

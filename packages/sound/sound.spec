@@ -9,7 +9,7 @@ Vendor:         ShapeBit
 Source0:        sound.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# Sound (the shell's services/Audio.qml), for applications through PulseAudio and ALSA too.
+# Sound (the shell's services/devices/Audio.qml), for applications through PulseAudio and ALSA too.
 Requires:       pipewire
 Requires:       wireplumber
 Requires:       pipewire-pulseaudio

@@ -12,6 +12,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import "bars.js" as Bars
+import qs.services
 
 Singleton {
     id: shell

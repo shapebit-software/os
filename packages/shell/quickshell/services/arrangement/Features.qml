@@ -4,6 +4,7 @@ import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
 import "features.js" as Merge
+import qs.services
 
 // The features that the shell shows: each FEATURE.qml in features/ of the
 // shell's folder, a Feature, which the feature's package installs. The shell

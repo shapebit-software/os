@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import qs.services
 
 // What Welcome installs (Welcome.qml), which its steps read, the shell's own
 // and features' (Feature.welcome): what they chose, how each goes in the one

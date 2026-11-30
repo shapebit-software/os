@@ -14,7 +14,7 @@ import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import qs.controls
 import qs.services
-import "../services/tray.js" as Logic
+import "../services/applications/tray.js" as Logic
 
 Item {
     id: tray

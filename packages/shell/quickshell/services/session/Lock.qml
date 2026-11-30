@@ -7,6 +7,7 @@ import Quickshell.Io
 import Quickshell.Services.Pam
 import Quickshell.Wayland
 import qs.lock
+import qs.services
 
 Singleton {
     id: screenLock

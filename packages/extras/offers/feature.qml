@@ -1,4 +1,4 @@
-// What the extras add to the shell (packages/shell/quickshell/services/Feature.qml),
+// What the extras add to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which their package installs as the shell's features/extras.qml, with their
 // QML as the module qs.extras beside it: Welcome's step that offers them.
 // Features that offer one in Settings, such as the assistant, import qs.extras

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 // Settings kept in ~/.config/desktop/NAME.json: the shell's (Settings.qml),
 // or a feature's, in its own file. Its child, a JsonAdapter, holds them, each

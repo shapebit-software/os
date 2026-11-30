@@ -1,31 +1,31 @@
 module qs.services
-singleton Account Account.qml
-singleton Audio Audio.qml
-singleton Authorization Authorization.qml
-singleton Battery Battery.qml
-singleton Brightness Brightness.qml
-singleton Clipboard Clipboard.qml
-singleton Compositor Compositor.qml
-singleton Displays Displays.qml
-singleton Downloads Downloads.qml
-singleton Dragging Dragging.qml
-Feature Feature.qml
-singleton Features Features.qml
-singleton FileChooser FileChooser.qml
-singleton Idle Idle.qml
-singleton Keyboard Keyboard.qml
-singleton Layouts Layouts.qml
-singleton Lock Lock.qml
-singleton Notifications Notifications.qml
-singleton Pointer Pointer.qml
-singleton Portal Portal.qml
-singleton Question Question.qml
-singleton Settings Settings.qml
-SettingsFile SettingsFile.qml
-singleton Setup Setup.qml
-singleton SetupReminder SetupReminder.qml
-singleton Shell Shell.qml
-singleton Shortcuts Shortcuts.qml
-singleton Switcher Switcher.qml
-singleton Theme Theme.qml
-singleton Tray Tray.qml
+singleton Account session/Account.qml
+singleton Audio devices/Audio.qml
+singleton Authorization session/Authorization.qml
+singleton Battery devices/Battery.qml
+singleton Brightness devices/Brightness.qml
+singleton Clipboard applications/Clipboard.qml
+singleton Compositor compositor/Compositor.qml
+singleton Displays devices/Displays.qml
+singleton Downloads applications/Downloads.qml
+singleton Dragging compositor/Dragging.qml
+Feature arrangement/Feature.qml
+singleton Features arrangement/Features.qml
+singleton FileChooser portal/FileChooser.qml
+singleton Idle devices/Idle.qml
+singleton Keyboard devices/Keyboard.qml
+singleton Layouts compositor/Layouts.qml
+singleton Lock session/Lock.qml
+singleton Notifications applications/Notifications.qml
+singleton Pointer devices/Pointer.qml
+singleton Portal portal/Portal.qml
+singleton Question portal/Question.qml
+singleton Settings preferences/Settings.qml
+SettingsFile preferences/SettingsFile.qml
+singleton Setup session/Setup.qml
+singleton SetupReminder session/SetupReminder.qml
+singleton Shell arrangement/Shell.qml
+singleton Shortcuts compositor/Shortcuts.qml
+singleton Switcher compositor/Switcher.qml
+singleton Theme preferences/Theme.qml
+singleton Tray applications/Tray.qml

@@ -46,7 +46,7 @@ their larger models as extras ([extras](../extras/README.md)).
 
 Each bar can sit on any edge, and its items can move between the bars' zones
 or off the bars, hidden, all but the system menu; buttons on the dock can be
-half size, two to a slot (Settings > Shell, over `quickshell/services/bars.js`). With the pointer, windows move only on the maps: drag a window's cell onto
+half size, two to a slot (Settings > Shell, over `quickshell/services/arrangement/bars.js`). With the pointer, windows move only on the maps: drag a window's cell onto
 another cell or map; double-click it for full screen (Super+F), which covers
 the bars and ends from the button in the top right corner; right-click it to
 close it (Super+Q).
@@ -79,7 +79,9 @@ listed in its folder's `qmldir`, and a file imports the other folders it uses.
 ## Layout
 
 `quickshell/` is the Quickshell configuration: `services/` (singletons that hold
-state), `controls/`, `wallpaper/`, `bar/`, `windows/`, `settings/`, `lock/`,
+state, one module, `qs.services`, grouped in folders that its `qmldir` lists:
+`devices/`, `session/`, `preferences/`, `arrangement/`, `compositor/`,
+`portal/`, `applications/`; a file there imports `qs.services` for the others), `controls/`, `wallpaper/`, `bar/`, `windows/`, `settings/`, `lock/`,
 `notifications/`, `dialogs/`; and `features/`, empty here, where features'
 packages add theirs (below). The desktop's other parts are packages of their
 own ([packages](../README.md)): the compositor is [windows](../windows/), the
@@ -89,7 +91,7 @@ says what in its `feature.qml`, beside its module's `qmldir`. Development tools 
 
 **Features add to the shell.** A feature's package installs its QML as the
 module `qs.FEATURE` in the shell's folder, and `features/FEATURE.qml`, a
-[Feature](quickshell/services/Feature.qml): its Settings sections and pages, rows
+[Feature](quickshell/services/arrangement/Feature.qml): its Settings sections and pages, rows
 for the shell's sections and pages, its items for the bars, its panels, what
 it shows on every screen, its quick actions for the hot corner, its keyboard
 shortcuts, what it is doing now, its steps of Welcome, and what it does for
@@ -97,8 +99,8 @@ other features. What Welcome installs goes through the one queue of
 downloads, which the shell keeps (Setup.qml, Downloads.qml), as it keeps
 notifications, since apps, extras, and Welcome all use it. It keeps its settings in its
 own `~/.config/desktop/FEATURE.json`, through
-[SettingsFile](quickshell/services/SettingsFile.qml), as the shell keeps its own.
-[Features.qml](quickshell/services/Features.qml) loads them, so the shell names no
+[SettingsFile](quickshell/services/preferences/SettingsFile.qml), as the shell keeps its own.
+[Features.qml](quickshell/services/arrangement/Features.qml) loads them, so the shell names no
 feature; the assistant is the first
 ([packages/assistant](../assistant/README.md)).
 
@@ -111,7 +113,7 @@ feature needs what the first asked for.
 
 What a feature adds that would do nothing, a misspelled key, a group that is
 not there, or a name that another already takes, the shell logs as
-`Features: ` ([features.js](quickshell/services/features.js)), and openQA checks that
+`Features: ` ([features.js](quickshell/services/arrangement/features.js)), and openQA checks that
 the shell logs no QML errors and none of these.
 ## Not yet implemented
 

@@ -44,7 +44,7 @@ lint: ## Lint this feature's QML
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) flatpak/app-install flatpak/app-catalog flatpak/app-remove
 # What it shows in the shell: its QML, the module qs.apps, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
 	install -Dm644 -t $(data)/shell/apps $(filter-out app-center/feature.qml app-center/tst_%,$(wildcard app-center/*.qml)) app-center/qmldir
 	install -Dm644 app-center/feature.qml $(data)/shell/features/apps.qml
 	install -Dm644 -t $(data)/browsers fedora.filter

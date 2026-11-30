@@ -51,6 +51,6 @@ install: ## Install into DESTDIR
 	install -d $(userunit)/sockets.target.wants
 	ln -sf ../speech-model.socket $(userunit)/sockets.target.wants/speech-model.socket
 # What it shows in the shell: its QML, the module qs.dictation, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
 	install -Dm644 -t $(data)/shell/dictation $(filter-out overlay/feature.qml overlay/tst_%,$(wildcard overlay/*.qml)) overlay/qmldir
 	install -Dm644 overlay/feature.qml $(data)/shell/features/dictation.qml

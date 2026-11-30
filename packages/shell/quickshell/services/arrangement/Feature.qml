@@ -1,4 +1,5 @@
 import QtQuick
+import qs.services
 
 // What a feature adds to the shell, which its package installs in features/
 // of the shell's folder as FEATURE.qml (Features.qml), with its own QML as the

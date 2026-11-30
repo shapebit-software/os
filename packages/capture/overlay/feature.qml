@@ -1,4 +1,4 @@
-// What capture adds to the shell (packages/shell/quickshell/services/Feature.qml),
+// What capture adds to the shell (packages/shell/quickshell/services/arrangement/Feature.qml),
 // which its package installs as the shell's features/capture.qml, with its QML
 // as the module qs.capture beside it: the capture overlay, which also picks
 // what to share; its button on the bars and in the hot corner; Print; the

@@ -5,6 +5,7 @@
 pragma Singleton
 import QtQuick
 import Colors
+import qs.services
 
 QtObject {
     readonly property string font: "Instrument Sans"
