@@ -22,6 +22,8 @@ pytestmark = pytest.mark.integration
 
 HERE = package_dir(__file__)
 ASSISTANT = HERE / "daemon" / "assistant"
+# Installed, the modules are beside the program; here, in their folders.
+MODULES = [HERE / folder for folder in ("actions", "models", "skills")]
 
 # The system's commands, each logging how it was called. Brightness is 40%.
 # Workspace 1 is on the screen, with Firefox, focused, and foot; workspace 3
@@ -200,7 +202,8 @@ class Setup:
                     "XDG_DATA_HOME": str(tmp_path / "data"), "XDG_CONFIG_HOME": str(tmp_path / "config"),
                     "XDG_STATE_HOME": str(tmp_path / "state"), "EXTRAS_DIR": str(tmp_path / "extras"),
                     "ASSISTANT_SYSFS": str(tmp_path / "sys"), "ASSISTANT_MODEL_STARTUP": "10", "HOME": str(tmp_path / "home"),
-                    "XDG_DATA_DIRS": str(tmp_path / "none")}  # fmt: skip
+                    "XDG_DATA_DIRS": str(tmp_path / "none"),
+                    "PYTHONPATH": os.pathsep.join(map(str, MODULES))}  # fmt: skip
         (tmp_path / "home").mkdir()
         applications = tmp_path / "data" / "applications"
         applications.mkdir(parents=True)

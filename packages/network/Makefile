@@ -23,7 +23,7 @@ install: build ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(CARGO_TARGET_DIR)/release/connection-agent
 # What it shows in the shell: its QML, the module qs.network, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/network $(filter-out connections/feature.qml,$(wildcard connections/*.qml)) connections/qmldir
+	install -Dm644 -t $(data)/shell/network $(filter-out connections/feature.qml connections/tst_%,$(wildcard connections/*.qml)) connections/qmldir
 	install -Dm644 connections/feature.qml $(data)/shell/features/network.qml
 
 # Its QML (connections, the module qs.network) is linted against the shell's
@@ -39,7 +39,7 @@ lint: ## Lint this feature's QML
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
 	ln -sfn $(CURDIR)/connections $$lint/qs/network; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  connections/*.qml; \
+	  $(filter-out connections/tst_%,$(wildcard connections/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 lock:

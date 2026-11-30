@@ -40,14 +40,14 @@ lint: ## Lint this feature's QML
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
 	ln -sfn $(CURDIR)/viewer $$lint/qs/licenses; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  viewer/*.qml; \
+	  $(filter-out viewer/tst_%,$(wildcard viewer/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) viewer/licenses
 # What it shows in the shell: its QML, the module qs.licenses, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/licenses $(filter-out viewer/feature.qml,$(wildcard viewer/*.qml)) viewer/qmldir
+	install -Dm644 -t $(data)/shell/licenses $(filter-out viewer/feature.qml viewer/tst_%,$(wildcard viewer/*.qml)) viewer/qmldir
 	install -Dm644 viewer/feature.qml $(data)/shell/features/licenses.qml
 # The texts that no source RPM of their package holds (notices/collect.py).
 	for f in $$(cd notices && find . -mindepth 2 -type f -not -path '*/__pycache__/*'); do install -Dm644 notices/$$f $(share)/licenses/$$f; done

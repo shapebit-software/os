@@ -5,7 +5,7 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-ROOT = pathlib.Path(__file__).resolve().parents[3]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 import changed
 GRAPH = changed.dependents()
 

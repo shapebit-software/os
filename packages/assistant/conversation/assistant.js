@@ -1,5 +1,5 @@
 // The assistant's modes and keys as data, for Assistant.qml, and the unit test
-// packages/assistant/tests/tst_assistant.qml. One conversation shows in one of three
+// tst_assistant.qml, beside it. One conversation shows in one of three
 // ways: bubbles by the assistant's button, a panel over the windows at the
 // right of the screen, or that panel docked beside the windows. Each function
 // returns new values and changes none it is given.

@@ -41,20 +41,22 @@ lint: ## Lint this feature's QML
 	for p in $(FEATURE_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
 	ln -sfn $(CURDIR)/conversation $$lint/qs/assistant; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  conversation/*.qml; \
+	  $(filter-out conversation/tst_%,$(wildcard conversation/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec)/assistant daemon/assistant
-	install -Dm644 -t $(libexec)/assistant daemon/actions.py daemon/models.py daemon/skills.py daemon/web.py daemon/providers.py daemon/chatgpt.py
+# Its modules, from actions/, models/, and skills/, beside the program.
+	install -Dm644 -t $(libexec)/assistant actions/actions.py actions/web.py models/models.py models/providers.py \
+	  models/chatgpt.py skills/skills.py
 	install -Dm644 -t $(data)/assistant inference/models.json
-	install -Dm644 -t $(data)/assistant/skills skills/*.md
+	install -Dm644 -t $(data)/assistant/skills $(wildcard skills/*.md)
 	install -Dm644 -t $(userunit) daemon/assistant.socket daemon/assistant.service inference/language-model@.socket \
 	  inference/language-model@.service inference/language-model-ready@.service inference/llama-server@.service
 	install -d $(userunit)/sockets.target.wants
 	ln -sf ../assistant.socket $(userunit)/sockets.target.wants/assistant.socket
 # What it shows in the shell: its QML, the module qs.assistant, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/assistant $(filter-out conversation/feature.qml,$(wildcard conversation/*.qml)) conversation/assistant.js conversation/qmldir
+	install -Dm644 -t $(data)/shell/assistant $(filter-out conversation/feature.qml conversation/tst_%,$(wildcard conversation/*.qml)) conversation/assistant.js conversation/qmldir
 	install -Dm644 conversation/feature.qml $(data)/shell/features/assistant.qml
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua

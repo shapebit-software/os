@@ -6,7 +6,7 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-IMAGE = pathlib.Path(__file__).parents[1]
+IMAGE = pathlib.Path(__file__).parent
 
 
 def requires(*args):

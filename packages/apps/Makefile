@@ -38,14 +38,14 @@ lint: ## Lint this feature's QML
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
 	ln -sfn $(CURDIR)/app-center $$lint/qs/apps; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  app-center/*.qml; \
+	  $(filter-out app-center/tst_%,$(wildcard app-center/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) flatpak/app-install flatpak/app-catalog flatpak/app-remove
 # What it shows in the shell: its QML, the module qs.apps, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/apps $(filter-out app-center/feature.qml,$(wildcard app-center/*.qml)) app-center/qmldir
+	install -Dm644 -t $(data)/shell/apps $(filter-out app-center/feature.qml app-center/tst_%,$(wildcard app-center/*.qml)) app-center/qmldir
 	install -Dm644 app-center/feature.qml $(data)/shell/features/apps.qml
 	install -Dm644 -t $(data)/browsers browsers/fedora.filter
 	install -Dm644 -t $(userunit) flatpak/app-update.service flatpak/app-update.timer

@@ -1,5 +1,5 @@
 // The notifications' rules as data, for Notifications.qml, and the unit test
-// packages/shell/tests/tst_notifications.qml. `apps` is what the person chose for
+// tst_notifications.qml, beside it. `apps` is what the person chose for
 // each application that has sent a notification: { key: { name, mode } }.
 // Each function returns new values and changes none it is given.
 .pragma library

@@ -41,7 +41,7 @@ lint: ## Lint this feature's QML
 	for p in $(FEATURE_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
 	ln -sfn $(CURDIR)/overlay $$lint/qs/dictation; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  overlay/*.qml; \
+	  $(filter-out overlay/tst_%,$(wildcard overlay/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
@@ -52,5 +52,5 @@ install: ## Install into DESTDIR
 	ln -sf ../speech-model.socket $(userunit)/sockets.target.wants/speech-model.socket
 # What it shows in the shell: its QML, the module qs.dictation, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/dictation $(filter-out overlay/feature.qml,$(wildcard overlay/*.qml)) overlay/qmldir
+	install -Dm644 -t $(data)/shell/dictation $(filter-out overlay/feature.qml overlay/tst_%,$(wildcard overlay/*.qml)) overlay/qmldir
 	install -Dm644 overlay/feature.qml $(data)/shell/features/dictation.qml

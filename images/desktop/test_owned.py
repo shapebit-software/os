@@ -6,7 +6,7 @@ import importlib.machinery
 import importlib.util
 import pathlib
 
-loader = importlib.machinery.SourceFileLoader("owned", str(pathlib.Path(__file__).parents[1] / "owned.py"))
+loader = importlib.machinery.SourceFileLoader("owned", str(pathlib.Path(__file__).parent / "owned.py"))
 packaged = importlib.util.module_from_spec(importlib.util.spec_from_loader("owned", loader))
 loader.exec_module(packaged)
 

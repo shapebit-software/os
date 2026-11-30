@@ -22,7 +22,7 @@ on demand by `language-model@.socket`; the model itself is an
 
 ## Rules
 
-- **Typed actions only** ([actions.py](daemon/actions.py)), never a command the model
+- **Typed actions only** ([actions.py](actions/actions.py)), never a command the model
   writes. Each has a risk: **Read** runs at once; **See** (windows, pictures
   of the screen, the web) and **Change** ask on their card until the person
   allows the group; **Confirm** (power, installing or removing apps) asks
@@ -35,14 +35,14 @@ on demand by `language-model@.socket`; the model itself is an
   it asks on its card, even in an allowed group. In voice mode, "yes" can
   approve only a change: See and Confirm need a click, as a video or someone
   nearby can say "yes" too.
-- **The web** ([web.py](daemon/web.py)) reaches only public addresses, redirects
+- **The web** ([web.py](actions/web.py)) reaches only public addresses, redirects
   too, and nothing (not even a DNS lookup) happens before it is allowed. No
   page's JavaScript runs.
 - **Context sent** is only the selected text and the focused window's app and
   title, shown before sending. Pictures of the screen go to the model for
   that request only, and aren't kept.
-- **Online providers** only as their terms allow ([providers.py](daemon/providers.py)):
-  OpenAI through "Sign in with ChatGPT" ([chatgpt.py](daemon/chatgpt.py)), which
+- **Online providers** only as their terms allow ([providers.py](models/providers.py)):
+  OpenAI through "Sign in with ChatGPT" ([chatgpt.py](models/chatgpt.py)), which
   OpenAI allows for open-source and local apps, showing "Using ChatGPT plan"
   with **Manage usage** as OpenAI asks, or an API key; Claude and Gemini only
   with an API key, as Anthropic and Google forbid apps to sign in with their

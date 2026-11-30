@@ -1000,7 +1000,7 @@ Singleton {
         }
     }
 
-    // What the assistant asks of the shell (assistant/daemon/actions.py):
+    // What the assistant asks of the shell (assistant/actions/actions.py):
     // qs ipc --pid PID call assistant FUNCTION ARGS.
     IpcHandler {
         target: "assistant"

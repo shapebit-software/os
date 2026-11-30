@@ -35,7 +35,7 @@ lint: ## Lint this feature's QML
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
 	ln -sfn $(CURDIR)/settings $$lint/qs/updates; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  settings/*.qml; \
+	  $(filter-out settings/tst_%,$(wildcard settings/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 # The signature policy is the one file in /etc: containers read
@@ -52,5 +52,5 @@ install: ## Install into DESTDIR
 	install -Dm644 trust/policy.json $(DESTDIR)/etc/containers/policy.json
 # What it shows in the shell: its QML, the module qs.updates, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/updates $(filter-out settings/feature.qml,$(wildcard settings/*.qml)) settings/qmldir
+	install -Dm644 -t $(data)/shell/updates $(filter-out settings/feature.qml settings/tst_%,$(wildcard settings/*.qml)) settings/qmldir
 	install -Dm644 settings/feature.qml $(data)/shell/features/updates.qml

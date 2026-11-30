@@ -46,7 +46,7 @@ def test_runs_its_unit_tests_with_the_plugin_named(alone, tmp_path):
     library = pathlib.Path(testkit.__file__).resolve().parents[1]
     result = subprocess.run(
         [sys.executable, "-m", "pytest", "-c", tmp_path / "pytest.ini", "--rootdir", alone, "-p", "testkit.plugin",
-         "-p", "testkit.fixtures", "-p", "no:cacheprovider", "-m", "unit", "-q", "tests"],
+         "-p", "testkit.fixtures", "-p", "no:cacheprovider", "-m", "unit", "-q", "."],
         cwd=alone, env={"PATH": "/usr/bin:/bin", "PYTHONPATH": library, "PYTHONDONTWRITEBYTECODE": "1"},
         capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr

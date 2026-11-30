@@ -30,10 +30,15 @@ refuses belongs at the next one.
 
 ## Layout
 
-Pytest collects Python tests and `tst_*.qml` throughout the selected package.
-A small package can keep a test beside its implementation. A package with a
-shared suite can keep it under `tests/`. Cargo and CTest register their native
-tests. Tools and repository steps keep their tests beside the code they exercise.
+A test of one file or program sits beside it, named for it: `test_<name>.py`
+or `tst_<name>.qml`, such as `daemon/test_assistant.py` beside the assistant's
+program, or `services/tst_bars.qml` beside `bars.js`. A test of the whole, such
+as a system test of the installed package, or a check of every file, is in the
+`tests/` of what it tests: a package, an image, or the repository. Native
+suites stay where their tool looks: CTest's in the installer's `tests/`, Rust's
+inline. Pytest collects them all, and `tst_*.qml` too, wherever they are; the
+markers, not the folder, say the level. Install rules leave tests out, and
+conformance fails on an installed one ([conformance](../tools/dev/conformance.py)).
 
 ## Rules
 

@@ -12,7 +12,7 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-IMAGE_DIR = pathlib.Path(__file__).parents[1]
+IMAGE_DIR = pathlib.Path(__file__).parent
 spec = importlib.util.spec_from_file_location("archive", IMAGE_DIR / "outputs.py")
 archive = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(archive)

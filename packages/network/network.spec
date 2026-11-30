@@ -6,7 +6,7 @@
 # No debuginfo package: the image carries none; the binary is stripped as usual.
 %global debug_package %{nil}
 # The licenses of the crates the connection agent is built from, which
-# Fedora's cargo license summary prints in the build; network's test_crates.py checks
+# Fedora's cargo license summary prints in the build; network's test_cargo.py checks
 # that this is them.
 %global crates_license (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND MIT AND Unicode-3.0
 

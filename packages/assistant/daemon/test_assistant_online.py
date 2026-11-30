@@ -1,4 +1,4 @@
-"""Online models (packages/assistant/daemon/providers.py, chatgpt.py, models.py),
+"""Online models (packages/assistant/models/: providers.py, chatgpt.py, models.py),
 against made-up providers: a model is added with an API key, which stays in
 the keyring, or by signing in with ChatGPT, whose tokens stay there too; each
 API, Claude's and OpenAI's Responses, gets the conversation in its own shape
@@ -20,10 +20,11 @@ from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
-sys.path.insert(0, str(package_dir(__file__) / "daemon"))
+from test_assistant import MODULES, Setup  # noqa: E402
+
+sys.path[:0] = map(str, MODULES)
 import models  # noqa: E402
 import providers  # noqa: E402
-from test_assistant import Setup  # noqa: E402
 
 
 class Provider:
@@ -150,7 +151,7 @@ def online(tmp_path, monkeypatch):
     # Enable the retained implementation only in these test processes.
     monkeypatch.setitem(providers.PROVIDERS, "chatgpt", providers.CHATGPT)
     source = package_dir(__file__) / "daemon"
-    bootstrap = (f"import sys, runpy; sys.path.insert(0, {str(source)!r}); "
+    bootstrap = (f"import sys, runpy; sys.path[:0] = {list(map(str, MODULES))!r}; "
                  "import providers; providers.PROVIDERS['chatgpt'] = providers.CHATGPT; "
                  f"sys.argv = [{str(source / 'assistant')!r}, 'serve']; "
                  f"runpy.run_path({str(source / 'assistant')!r}, run_name='__main__')")
@@ -176,7 +177,7 @@ def files_hold(made, text):
 def test_disabled_service_starts_without_chatgpt_libraries(tmp_path):
     source = package_dir(__file__) / "daemon"
     bootstrap = ("import sys, runpy; sys.modules['jwt'] = None; sys.modules['cryptography'] = None; "
-                 f"sys.path.insert(0, {str(source)!r}); "
+                 f"sys.path[:0] = {list(map(str, MODULES))!r}; "
                  f"sys.argv = [{str(source / 'assistant')!r}, 'serve']; "
                  f"runpy.run_path({str(source / 'assistant')!r}, run_name='__main__')")
     made = Setup(tmp_path, command=[sys.executable, "-c", bootstrap])

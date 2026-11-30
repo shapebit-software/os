@@ -5,7 +5,7 @@ names only packages that exist; both at the image's version."""
 import pathlib
 import re
 
-IMAGES = pathlib.Path(__file__).resolve().parents[2]
+IMAGES = pathlib.Path(__file__).resolve().parents[1]
 PACKAGES = IMAGES.parent / "packages"
 
 

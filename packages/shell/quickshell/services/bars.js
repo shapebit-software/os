@@ -1,5 +1,5 @@
 // The bars' layout as data, for Shell.qml and Settings.qml, and the unit test
-// packages/shell/tests/tst_bars.qml. `zones` is { bar: { start, center, end } }
+// tst_bars.qml, beside it. `zones` is { bar: { start, center, end } }
 // with lists of item ids in order, `hidden` the ids on neither bar. Each
 // function returns new values and changes none it is given.
 .pragma library

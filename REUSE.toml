@@ -75,7 +75,7 @@ path = [
   "packages/apps/browsers/fedora.filter",
   "packages/**/*.asc",
   "packages/**/*.pub",
-  "packages/assistant/skills/**",
+  "packages/assistant/skills/*.md",
 ]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "MIT"

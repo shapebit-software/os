@@ -7,7 +7,7 @@ import re
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("sbom", pathlib.Path(__file__).parents[1] / "sbom" / "sbom.py")
+spec = importlib.util.spec_from_file_location("sbom", pathlib.Path(__file__).parent / "sbom.py")
 sbom = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sbom)
 

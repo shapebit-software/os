@@ -7,7 +7,7 @@ import pytest
 
 # By its path: `import release` would find the folder release/, which pytest
 # imports its tests from.
-spec = importlib.util.spec_from_file_location("release_command", pathlib.Path(__file__).parents[1] / "release.py")
+spec = importlib.util.spec_from_file_location("release_command", pathlib.Path(__file__).parent / "release.py")
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 

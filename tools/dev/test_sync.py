@@ -8,7 +8,7 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-HERE = pathlib.Path(__file__).resolve().parents[1]
+HERE = pathlib.Path(__file__).resolve().parent
 import sync
 
 

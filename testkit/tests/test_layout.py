@@ -1,4 +1,6 @@
-"""Check test names and standalone package boundaries."""
+"""Where tests are (AGENTS.md): beside the file or program they test, or, for
+a test of the whole, in its folder's tests/; and standalone package
+boundaries."""
 
 import os
 import pathlib
@@ -32,10 +34,12 @@ def test_every_file_in_tests_is_named_for_its_kind():
     assert wrong == []
 
 
-def test_tests_outside_packages_are_beside_their_tools_or_steps():
-    loose = [str(p) for p in files() if re.match(r"(test_|check_|tst_)", p.name) and "tests" not in p.parts
-             and p.parts[0] not in ("packages", "e2e")]
-    assert loose == []
+def test_a_test_beside_code_is_named_for_its_kind():
+    """A test of one file or program sits beside it (AGENTS.md); there, only
+    pytest's and Qt's names mark it as a test, never a folder."""
+    wrong = [str(p) for p in files() if "tests" not in p.parts and p.parts[0] != "e2e"
+             and re.match(r"(test|tst)[-.]", p.name)]
+    assert wrong == []
 
 
 def test_no_check_prefix_is_left():

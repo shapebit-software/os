@@ -32,12 +32,13 @@ QML_IMPORTS ?=
 lint: ## Lint the shell
 	lint=$$(mktemp -d); ln -s $(CURDIR)/quickshell $$lint/qs; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  $(wildcard quickshell/*.qml quickshell/*/*.qml); \
+	  $(filter-out %/tst_%,$(wildcard quickshell/*.qml quickshell/*/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
-	# Every file of the shell's code.
-	cd quickshell && find . -type f -exec install -Dm644 {} $(data)/shell/{} \;
+	# Every file of the shell's code, but its tests, beside the code they test.
+	cd quickshell && find . -type f ! -name 'tst_*' ! -name 'test_*' ! -path '*/__pycache__/*' \
+	  -exec install -Dm644 {} $(data)/shell/{} \;
 # Where features' packages put what they add (services/Features.qml).
 	install -d $(data)/shell/features
 	install -Dm644 -t $(userunit) shell.service

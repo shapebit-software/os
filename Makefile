@@ -198,7 +198,7 @@ $(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec tools/$p/)$(filter $p
 SCOPE := $(foreach p,$(PACKAGE),$(if $(filter $p,$(TOP)),$p,$(if $(wildcard tools/$p/),tools/$p,packages/$p)))
 scoped = $(if $(PACKAGE),$(filter $1,$(PACKAGE)),$1)
 # Pytest finds tests recursively inside each selected package, tool or step.
-TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(wildcard tools/*/tests) $(TOP) .github/tests)
+TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(patsubst %/,%,$(wildcard tools/*/)) $(TOP) .github/tests)
 TESTS := $(patsubst %/,%,$(dir $(filter %.spec,$(TESTS)))) $(filter-out %.spec,$(TESTS))
 junit = --junitxml=$(BUILD)/results/$(shell date -u +%Y%m%dT%H%M%SZ)-$1/junit.xml
 # The installer's CTest tests labelled $1.

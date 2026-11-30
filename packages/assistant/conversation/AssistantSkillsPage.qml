@@ -1,7 +1,7 @@
 // A page of Settings > Assistant: what the assistant can do. Its skills,
-// instructions it reads when a request needs them (assistant/daemon/skills.py): the
+// instructions it reads when a request needs them (assistant/skills/skills.py): the
 // system's, to read, and the person's own, to add, change, or delete. Then its
-// tools, the actions it takes (assistant/daemon/actions.py), each with whether it
+// tools, the actions it takes (assistant/actions/actions.py), each with whether it
 // runs at once or asks first.
 pragma ComponentBehavior: Bound
 import QtQuick

@@ -7,7 +7,7 @@ import tarfile
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("sources", pathlib.Path(__file__).parents[1] / "sources" / "sources.py")
+spec = importlib.util.spec_from_file_location("sources", pathlib.Path(__file__).parent / "sources.py")
 sources = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sources)
 

@@ -1,5 +1,5 @@
 // The background apps' icons as data, for Tray.qml, TrayIcons.qml, and
-// TrayMenu.qml, and the unit test packages/shell/tests/tst_tray.qml.
+// TrayMenu.qml, and the unit test tst_tray.qml, beside it.
 .pragma library
 
 // The share of an icon's place that shows of each stacked icon but the last.

@@ -24,10 +24,12 @@ source and includes the license texts. Most packages use a plain Makefile
 with `install` under `DESTDIR` and `PREFIX`. The installer uses CMake.
 
 Keep small packages readable at the root. Group files when the directory can
-name the part of the feature they belong to. Downloads puts its executable
-beside its systemd unit and test. Dictation groups its speech service and
-tests under `recognition/`. The Shell keeps the Quickshell configuration
-together under `quickshell/`.
+name the part of the feature they belong to, one part per folder: the
+assistant's `daemon/`, `actions/`, `models/`, and `skills/`; dictation's
+`recognition/`; the shell's `quickshell/`. A folder that holds two parts is
+split before it grows. Each part's tests sit beside it, and the tests of the
+whole package, such as its system tests, in its `tests/`
+([testing](../testkit/README.md#layout)).
 
 The [repository tools](../tools/README.md) check and test these packages.
 [conformance.py](../tools/dev/conformance.py) checks installation,

@@ -14,7 +14,7 @@ Vendor:         ShapeBit
 BuildArch:      noarch
 
 # Every package, at this version, but the installer, which is the medium's
-# (images/desktop/tests/test_composition.py checks that the list is complete).
+# (images/desktop/test_composition.py checks that the list is complete).
 Requires:       shapebit-apps = %{version}-%{release}
 Requires:       shapebit-assistant = %{version}-%{release}
 Requires:       shapebit-boot = %{version}-%{release}

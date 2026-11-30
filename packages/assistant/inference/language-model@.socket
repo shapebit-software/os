@@ -1,4 +1,4 @@
-# A local language model, the extra %i (assistant/daemon/models.py): the assistant
+# A local language model, the extra %i (assistant/models/models.py): the assistant
 # starts this socket, and the first request starts the model behind it.
 [Unit]
 Description=Language model %i

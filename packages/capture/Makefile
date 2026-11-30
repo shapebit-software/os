@@ -36,13 +36,13 @@ lint: ## Lint this feature's QML
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
 	ln -sfn $(CURDIR)/overlay $$lint/qs/capture; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  overlay/*.qml; \
+	  $(filter-out overlay/tst_%,$(wildcard overlay/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) camera skip-silence
 # What it shows in the shell: its QML, the module qs.capture, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/capture $(filter-out overlay/feature.qml,$(wildcard overlay/*.qml)) overlay/qmldir
+	install -Dm644 -t $(data)/shell/capture $(filter-out overlay/feature.qml overlay/tst_%,$(wildcard overlay/*.qml)) overlay/qmldir
 	install -Dm644 overlay/feature.qml $(data)/shell/features/capture.qml
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/capture.lua

@@ -1,5 +1,5 @@
 // A page of Settings > Assistant: every model the assistant can answer with,
-// the one in use, and adding online ones (assistant/daemon/providers.py). Gemma runs
+// the one in use, and adding online ones (assistant/models/providers.py). Gemma runs
 // on this computer. Online forms remain for future provider integrations;
 // no online provider is registered in the shipped system.
 pragma ComponentBehavior: Bound

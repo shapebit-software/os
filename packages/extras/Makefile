@@ -38,7 +38,7 @@ lint: ## Lint this feature's QML
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
 	ln -sfn $(CURDIR)/offers $$lint/qs/extras; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  offers/*.qml; \
+	  $(filter-out offers/tst_%,$(wildcard offers/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
@@ -46,7 +46,7 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(data) extras.json
 # What it shows in the shell: its QML, the module qs.extras, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
-	install -Dm644 -t $(data)/shell/extras $(filter-out offers/feature.qml,$(wildcard offers/*.qml)) offers/qmldir
+	install -Dm644 -t $(data)/shell/extras $(filter-out offers/feature.qml offers/tst_%,$(wildcard offers/*.qml)) offers/qmldir
 	install -Dm644 offers/feature.qml $(data)/shell/features/extras.qml
 	install -Dm644 extras.tmpfiles $(usr)/lib/tmpfiles.d/extras.conf
 	install -d $(share)/licenses && cp -r model-licenses/. $(share)/licenses/
