@@ -45,7 +45,7 @@ lint: ## Lint this feature's QML
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
-	install -Dm755 -t $(libexec) dictate recognition/hear recognition/dictate-engine
+	install -Dm755 -t $(libexec) input/dictate recognition/hear recognition/dictate-engine
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/dictation.lua
 	install -Dm644 -t $(userunit) recognition/speech-model.socket recognition/speech-model.service
 	install -d $(userunit)/sockets.target.wants

@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# Hears the microphone and writes down what is said, for dictation (dictation/dictate)
+# Hears the microphone and writes down what is said, for dictation (dictation/input/dictate)
 # and the assistant (assistant/ui/Assistant.qml). It only turns speech into words:
 # where they go is for whoever runs it. It talks over its standard input and output,
 # one JSON line at a time.

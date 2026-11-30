@@ -45,7 +45,7 @@ path = [
   "packages/dictation/recognition/*.service",
   "packages/dictation/recognition/*.socket",
   "packages/downloads/downloads.service",
-  "packages/extras/extras.tmpfiles",
+  "packages/extras/extra/extras.tmpfiles",
   "packages/homes/*.conf",
   "packages/identity/os-release",
   "packages/identity/issue*",

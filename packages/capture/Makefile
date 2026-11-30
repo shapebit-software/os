@@ -40,7 +40,7 @@ lint: ## Lint this feature's QML
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
-	install -Dm755 -t $(libexec) camera skip-silence
+	install -Dm755 -t $(libexec) camera/camera silence/skip-silence
 # What it shows in the shell: its QML, the module qs.capture, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
 	install -Dm644 -t $(data)/shell/capture $(filter-out overlay/feature.qml overlay/tst_%,$(wildcard overlay/*.qml)) overlay/qmldir

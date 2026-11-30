@@ -25,7 +25,7 @@ libstdc++\tlibstdc++\t16.2.1-3.fc45
 gpg-pubkey\tgpg-pubkey\t1-1
 """
 INSTALLED = ("python3-sherpa-onnx", "bootc", "glib2", "libstdc++")
-# Extras as the image's catalog lists them (packages/extras/extras.json).
+# Extras as the image's catalog lists them (packages/extras/extra/extras.json).
 EXTRAS = [
     {"id": "parakeet", "name": "Dictation", "credits": [
         {"work": "Parakeet TDT 0.6B v3", "by": "NVIDIA", "license": "CC-BY-4.0", "url": "https://example.com/parakeet"},

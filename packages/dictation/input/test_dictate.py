@@ -1,4 +1,4 @@
-"""packages/dictation/dictate, with a made-up compositor, window, clipboard, and
+"""packages/dictation/input/dictate, with a made-up compositor, window, clipboard, and
 dictation/recognition/hear, which packages/dictation/recognition/test_hear.py covers. Every path says where the
 text goes, and that nothing goes anywhere else."""
 
@@ -19,7 +19,7 @@ from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
-DICTATE = package_dir(__file__) / "dictate"
+DICTATE = package_dir(__file__) / "input" / "dictate"
 
 # As dictation/recognition/hear: listens until "stop", then says "said" as the words, or nothing.
 # Files in FAKES make it fail before it listens ("cannot-hear") or after the stop

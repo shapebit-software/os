@@ -9,7 +9,7 @@ Speech to text, for dictation and the assistant: the package
   [extra](../extras/README.md). It runs as its own user service,
   `speech-model.service`, so dictation and the assistant's voice share one
   loaded model.
-- [dictate](dictate) is the input method that delivers the words.
+- [dictate](input/dictate) is the input method that delivers the words.
 - What the shell shows, its button, pills, and settings, is the module
   `qs.dictation` ([overlay](overlay/)), which [feature.qml](overlay/feature.qml)
   adds to the shell, with its shortcuts in [shortcuts.lua](shortcuts.lua).

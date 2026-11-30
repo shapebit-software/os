@@ -20,6 +20,6 @@ the panel has Share in place of the switch, and Remember, which lets the
 application share it again without asking. While the screen is shared,
 banners wait, and the capture button is filled with the accent.
 
-[camera](camera) records the camera, and writes what it sees for the
-overlay to show; [skip-silence](skip-silence) cuts the silences out of
+[camera](camera/camera) records the camera, and writes what it sees for the
+overlay to show; [skip-silence](silence/skip-silence) cuts the silences out of
 voice and camera recordings.

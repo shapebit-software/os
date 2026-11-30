@@ -47,9 +47,10 @@ import struct
 import subprocess
 import sys
 
+# Installed, beside this program; in the tree, in recognition/, beside input/.
 hear = pathlib.Path(__file__).with_name("hear")
 if not hear.is_file():
-    hear = hear.parent / "recognition" / "hear"
+    hear = hear.parents[1] / "recognition" / "hear"
 HEAR = os.environ.get("DICTATION_HEAR", str(hear))
 
 # zwp_text_input_v3's purposes and hints that mean a secret.

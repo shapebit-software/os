@@ -31,7 +31,7 @@ Its license texts come in the same change:
   ([packages/repositories](../repositories/README.md)), with each bundled
   library's texts as `%license` and a `Provides: bundled(...)`.
 - **An extra** has its texts in `packages/extras/model-licenses/<id>/`, listed in
-  its `licenses` in `packages/extras/extras.json`, including `<id>/NOTICE`,
+  its `licenses` in `packages/extras/extra/extras.json`, including `<id>/NOTICE`,
   which `extra` writes from its `credits`; each credit's `license` is an SPDX
   ID.
 - **A Fedora package that lacks a notice** gets a rule in `notices.py`, which

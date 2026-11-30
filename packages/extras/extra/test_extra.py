@@ -19,7 +19,8 @@ from testkit import package_dir, sibling
 pytestmark = pytest.mark.integration
 
 HERE = package_dir(__file__)
-EXTRA = HERE / "extra"
+EXTRA = HERE / "extra" / "extra"
+CATALOG = HERE / "extra" / "extras.json"
 
 
 def tar_of(files):
@@ -261,7 +262,7 @@ def test_unknown_extra_is_refused(extras):
 
 
 def test_shipped_catalog_is_complete():
-    entries = json.loads((HERE / "extras.json").read_text())
+    entries = json.loads(CATALOG.read_text())
     assert entries
     for extra in entries:
         assert {"id", "name", "detail", "unpacked", "credits", "downloads"} <= set(extra)
@@ -279,14 +280,14 @@ def test_every_download_is_pinned_to_a_revision():
     # release asset under a tag can be replaced, as sherpa-onnx's Parakeet was
     # on 2026-11-07, and every install then failed as damaged. A Hugging Face
     # commit cannot change.
-    entries = json.loads((HERE / "extras.json").read_text())
+    entries = json.loads(CATALOG.read_text())
     for extra in entries:
         for item in extra["downloads"]:
             assert re.fullmatch(r"https://huggingface\.co/[\w.-]+/[\w.-]+/resolve/[0-9a-f]{40}/\S+", item["url"]), item["url"]
 
 
 def test_live_dictation_finds_what_its_extra_installs():
-    entries = json.loads((HERE / "extras.json").read_text())
+    entries = json.loads(CATALOG.read_text())
     parakeet = next(extra for extra in entries if extra["id"] == "parakeet")
     names = {pathlib.PurePosixPath(name).name for item in parakeet["downloads"] for name in item.get("files", [])}
     names |= {pathlib.PurePosixPath(item["url"]).name for item in parakeet["downloads"] if "files" not in item}
@@ -327,14 +328,14 @@ def test_every_extra_fits_in_the_room_the_installer_leaves():
     room = 1
     for factor in factors:
         room *= int(factor)
-    entries = json.loads((HERE / "extras.json").read_text())
+    entries = json.loads(CATALOG.read_text())
     needed = sum(extra["unpacked"] + sum(item["bytes"] for item in extra["downloads"]) for extra in entries)
     assert needed <= room
 
 
 def test_each_extra_lists_committed_license_texts():
-    extra = runpy.run_path(str(HERE / "extra"))
-    for entry in json.loads((HERE / "extras.json").read_text()):
+    extra = runpy.run_path(str(EXTRA))
+    for entry in json.loads(CATALOG.read_text()):
         assert f"{entry['id']}/NOTICE" in entry["licenses"]
         for name in entry["licenses"]:
             assert ((HERE / "model-licenses") / name).read_text().strip(), name
@@ -343,5 +344,5 @@ def test_each_extra_lists_committed_license_texts():
 
 def test_each_credit_has_an_spdx_license_id():
     # A single ID: the SBOM (release/sbom) and the notice, which links to its page on spdx.org.
-    entries = json.loads((HERE / "extras.json").read_text())
+    entries = json.loads(CATALOG.read_text())
     assert all(re.fullmatch(r"[A-Za-z0-9.+-]+", c["license"]) for e in entries for c in e["credits"])

@@ -1,8 +1,8 @@
 # Extras
 
 Large optional downloads, such as speech and language models: the package
-`shapebit-extras`. [extras.json](extras.json) lists them with their hashes,
-sizes, credits, and licenses; [extra](extra) installs and removes them.
+`shapebit-extras`. [extras.json](extra/extras.json) lists them with their hashes,
+sizes, credits, and licenses; [extra](extra/extra) installs and removes them.
 
 Rules:
 

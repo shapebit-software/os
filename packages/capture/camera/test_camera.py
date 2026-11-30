@@ -9,7 +9,7 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-CAMERA = package_dir(__file__) / "camera"
+CAMERA = package_dir(__file__) / "camera" / "camera"
 
 loader = importlib.machinery.SourceFileLoader("camera", str(CAMERA))
 spec = importlib.util.spec_from_loader("camera", loader)

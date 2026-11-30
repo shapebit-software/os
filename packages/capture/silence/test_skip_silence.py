@@ -13,7 +13,7 @@ from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
-SKIP = package_dir(__file__) / "skip-silence"
+SKIP = package_dir(__file__) / "silence" / "skip-silence"
 
 loader = importlib.machinery.SourceFileLoader("skip_silence", str(SKIP))
 spec = importlib.util.spec_from_loader("skip_silence", loader)

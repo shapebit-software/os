@@ -19,7 +19,7 @@ import re
 import subprocess
 import sys
 
-# How skip-silence (capture/skip-silence) encodes camera recordings again too.
+# How skip-silence (capture/silence/skip-silence) encodes camera recordings again too.
 VIDEO = ["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1",
          "-crf", "30", "-b:v", "2M"]
 AUDIO = ["-c:a", "libopus", "-b:a", "96k"]

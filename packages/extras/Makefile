@@ -42,11 +42,11 @@ lint: ## Lint this feature's QML
 	status=$$?; rm -r $$lint; exit $$status
 
 install: ## Install into DESTDIR
-	install -Dm755 -t $(libexec) extra
-	install -Dm644 -t $(data) extras.json
+	install -Dm755 -t $(libexec) extra/extra
+	install -Dm644 -t $(data) extra/extras.json
 # What it shows in the shell: its QML, the module qs.extras, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
 	install -Dm644 -t $(data)/shell/extras $(filter-out offers/feature.qml offers/tst_%,$(wildcard offers/*.qml)) offers/qmldir
 	install -Dm644 offers/feature.qml $(data)/shell/features/extras.qml
-	install -Dm644 extras.tmpfiles $(usr)/lib/tmpfiles.d/extras.conf
+	install -Dm644 extra/extras.tmpfiles $(usr)/lib/tmpfiles.d/extras.conf
 	install -d $(share)/licenses && cp -r model-licenses/. $(share)/licenses/
