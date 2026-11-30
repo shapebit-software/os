@@ -43,7 +43,7 @@ conformance fails on an installed one ([conformance](../tools/dev/conformance/co
 
 ## Rules
 
-The plugin ([plugin/](plugin/__init__.py)), which the root
+The plugin ([plugin.py](plugin.py)), which the root
 [pytest.ini](../pytest.ini) loads (`-p testkit.plugin` elsewhere, as
 tools/dev's test_standalone.py runs a package alone), reads a test's level from its markers and holds it to it:
 
@@ -61,11 +61,11 @@ Integration tests are Python, whatever language the program is.
 
 | File | What it is |
 | --- | --- |
-| [plugin/](plugin/__init__.py) | The levels' rules, and the QML tests' runner. |
-| [fixtures/](fixtures/__init__.py) | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `fixtures/fakes/`, which the simulator uses too. |
+| [plugin.py](plugin.py) | The levels' rules, and the QML tests' runner. |
+| [fixtures.py](fixtures.py) | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `fakes/`, which the simulator uses too. |
 | [`__init__.py`](__init__.py) | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives: the nearest folder above the test with a spec, or a folder of `tools/` or of the root, such as this one. |
-| [system/](system/__init__.py) | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
-| [machines/](machines/__init__.py) | The machines, which `dev machine` runs: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
+| [system.py](system.py) | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
+| [machines.py](machines.py) | The machines, which `dev machine` runs: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
 
 ## System tests: pytest and Testinfra
 
@@ -114,7 +114,7 @@ their needles.
 
 ## Machines
 
-`make disk` installs the way a person does ([machines](machines/__init__.py)):
+`make disk` installs the way a person does ([machines.py](machines.py)):
 it boots the medium in QEMU with an empty disk of `DISK_SIZE`, runs the
 medium's tests, and installs through `installerctl`, the command-line client
 of the installer's D-Bus interface. It tests only a medium built from the

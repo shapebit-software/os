@@ -9,7 +9,7 @@ together here, in openQA's own layout:
 | `main.pm` | The order of the modules: `FLOW=install` tests the medium and the desktop it installed; `FLOW=update` installs, updates to the candidate, then tests its desktop. |
 | `tests/` | The modules, Python through Inline::Python, each named for what a person does, such as `install.py` or `login.py`. |
 | `needles/` | The pictures that the modules match, each with its JSON. |
-| `lib/sut.py` | The state beneath the screen, over SSH, through the [machines](../testkit/machines/__init__.py). |
+| `lib/sut.py` | The state beneath the screen, over SSH, through the [machines](../testkit/machines.py). |
 | `vars.json` | The fixed variables of every run. |
 
 `make test-e2e FLOW=install|update` runs them without a server, with

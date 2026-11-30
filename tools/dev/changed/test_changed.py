@@ -28,7 +28,7 @@ def test_the_tools_touch_every_package():
 
 def test_the_testing_library_touches_everything():
     # None: every package, and the library's own tests too.
-    assert changed.touched(["testkit/fixtures/__init__.py"], GRAPH) is None
+    assert changed.touched(["testkit/fixtures.py"], GRAPH) is None
 
 
 def test_a_package_without_dependents_only_touches_itself():

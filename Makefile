@@ -1,7 +1,7 @@
 # ShapeBit OS image. Run `make help` to list targets.
 # Every variable below can be overridden, e.g. `make test OWNER_NAME=someone`.
 # They configure the build; the tests' own settings, such as the first owner and
-# the installer's locale, are in testkit/machines/__init__.py.
+# the installer's locale, are in testkit/machines.py.
 #
 # Every target runs in the development image (tools/README.md),
 # for developers and CI alike: on the host, make builds it, then runs itself in
@@ -79,7 +79,7 @@ RPMS           ?= $(BUILD)/rpms
 PACKAGE        ?=
 # The kinds of this computer's USB devices that a VM in a window borrows,
 # camera and bluetooth, found as they are plugged in; empty lends none
-# (testkit/machines/__init__.py, tools/README.md#devices).
+# (testkit/machines.py, tools/README.md#devices).
 DEVICES        ?= camera
 
 # The settings that cross into the development image when they are set in the
@@ -89,7 +89,7 @@ DEVICES        ?= camera
 # of testkit's machines.py, and those read elsewhere: test-system's IMAGE_DIGEST
 # and GUEST, and the simulator's SCENARIO.
 export DEV_ENV := $(filter-out ENGINE,$(shell sed -n 's/^\([A-Z][A-Z0-9_]*\) *?=.*/\1/p' Makefile)) \
-  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' testkit/machines/__init__.py) \
+  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' testkit/machines.py) \
   IMAGE_DIGEST GUEST SCENARIO
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 
@@ -281,7 +281,7 @@ test-integration: ## Run the integration tests: pytest's marked integration, and
 	$(if $(call scoped,installer),$(call ctest,integration))
 
 # A container of the image, with nothing installed in it, which Testinfra
-# reaches through the engine (testkit/system/__init__.py).
+# reaches through the engine (testkit/system.py).
 test-system-image: $(call need,desktop) ## Build the image and run its system tests; nothing boots
 	$(SYSTEM) -m system_image $(TESTS) --machine=container://$(DESKTOP_IMAGE) --run=image
 

@@ -56,7 +56,7 @@ Requires:       python3-pytest-testinfra
 # for the Python modules.
 Requires:       os-autoinst
 Requires:       perl-Inline-Python
-# The machines (testkit/machines/__init__.py), which the system tests and
+# The machines (testkit/machines.py), which the system tests and
 # make vm run: QEMU with Secure Boot firmware and a software TPM; for vm, in a
 # window that the host's GPU renders for, through virglrenderer, which
 # virtio-gpu-gl brings; it plays and records through the host's PipeWire and

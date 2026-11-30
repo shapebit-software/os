@@ -24,7 +24,7 @@
 - External packages live in the package that needs them.
 - Verify with unit tests.
 - A test of one file or program sits beside it, named `test_<name>` or `tst_<name>`; a test of the whole (a package as installed, an image, the repository) sits at that folder's root, or in its `tests/` when there are several. Markers say the level: none (unit), `integration`, `system_*` (testkit/README.md). End-to-end tests test the whole medium, together in `e2e/` (e2e/README.md).
-- One folder, one part: a folder's root holds its entry point and its metadata (spec, Makefile, README); each other part has a folder of its own, named for what it does, with its code, data, and tests. A folder that is a single part stays flat, and no folder holds a single file: it stays where its folder would be, but where a tool names the folder. Install rules never install a test.
+- One folder, one part: a folder's root holds its entry point and its metadata (spec, Makefile, README); each other part has a folder of its own, named for what it does, with its code, data, and tests. A folder that is a single part stays flat, and no folder holds a single file: it stays where its folder would be, but where a tool names the folder. In a Python package, a part is a module named for what it does, and `__init__.py` holds no code but the package's few shared names. Install rules never install a test.
 - A package builds from its own source archive, with its spec and native build entry point at the root. Tests use `package_dir` and `sibling` (packages/README.md).
 - Prefer built-in tools.
 - Workflows only call commands.
