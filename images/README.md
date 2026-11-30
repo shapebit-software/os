@@ -26,8 +26,8 @@ fedora-bootc
 | [desktop/](desktop/) | The desktop: every package built and installed on the foundation; `owned.py` fails the build on a file under `/usr` that no package owns, or that differs from its package. |
 | [medium/](medium/) | The installer medium: `write.sh` writes it to `build/medium.img`. |
 | [seal/](seal/) | Sealing: `seal.sh` builds a bootable image and seals it with its signed UKI, saved as an OCI archive; `keys.sh` makes the keys it signs with ([Keys](#keys)). |
-| [rpms.sh](rpms.sh), [rpmlint.toml](rpmlint.toml) | Building ShapeBit's packages from their folders, and the rpmlint findings that are accepted. |
-| [outputs.py](outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testkit](../testkit/README.md)) and [release/](../release/README.md) read build outputs through it. |
+| [rpms/](rpms/rpms.sh) ([rpmlint.toml](rpms/rpmlint.toml)) | Building ShapeBit's packages from their folders, and the rpmlint findings that are accepted. |
+| [outputs/](outputs/outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testkit](../testkit/README.md)) and [release/](../release/README.md) read build outputs through it. |
 
 CI tags the sealed OS `os/candidate:<version>`; once its tests pass,
 Release copies it, unchanged, to `os:<version>` and `os:stable`
@@ -87,7 +87,7 @@ released `os:<version>` alone, and no unsealed image is kept anywhere.
 [medium.sh](../images/medium/write.sh) writes the result to `build/medium.img`:
 an EFI System Partition and one unencrypted, compressed Btrfs filesystem,
 7 GiB in all, so that it fits a USB drive sold as 8 GB. The medium holds no
-secrets. Its record, `build/medium.img.json` ([outputs.py](outputs.py) `medium`),
+secrets. Its record, `build/medium.img.json` ([outputs.py](outputs/outputs.py) `medium`),
 names the OS it installs: its version, which is also the installer's, and its
 image digest. `make pull-medium` (`release/release.py pull-medium`) takes
 a published one instead.

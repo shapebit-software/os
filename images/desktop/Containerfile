@@ -19,7 +19,7 @@ FROM ${BASE} AS base
 # enrolls; the key is a build secret, and only the signed binary and the
 # certificate enter the boot package. shapebit-identity replaces Fedora's
 # identity packages (packages/identity). rpmlint checks every package for packaging mistakes;
-# images/rpmlint.toml says which of its findings are accepted, and why.
+# images/rpms/rpmlint.toml says which of its findings are accepted, and why.
 # shapebit-licenses is built last (the licenses stage), once everything its
 # reads is installed. A spec at the top of a feature folder is ShapeBit's own;
 # an external package (a folder with a sources file, below a feature) is in
@@ -43,10 +43,10 @@ mkdir /tmp/signed
 sbsign --key /run/secrets/signing.key --cert /run/secrets/signing.crt \
   --output /tmp/signed/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
 openssl x509 -in /run/secrets/signing.crt -outform DER -out /tmp/signed/enroll-this-key.cer
-/run/images/rpms.sh /out --define "signed_dir /tmp/signed" \
+/run/images/rpms/rpms.sh /out --define "signed_dir /tmp/signed" \
   --define "systemd_boot $(rpm -q --qf '%{VERSION}-%{RELEASE}' systemd-boot-unsigned)" \
   $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/') /run/images/desktop/desktop.spec
-rpmlint --config /run/images/rpmlint.toml /out/*.rpm
+rpmlint --config /run/images/rpms/rpmlint.toml /out/*.rpm
 EOF
 
 # A package built away from this tree, with nothing of ShapeBit's installed:
@@ -141,7 +141,7 @@ ARG IMAGE_REVISION
 ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
     --mount=type=cache,target=/var/cache/licenses,sharing=locked --mount=type=bind,from=license-texts,target=/run/licenses \
-    PACKAGES=/src LICENSES=/run/licenses /run/images/rpms.sh /out --define "cache /var/cache/licenses" \
+    PACKAGES=/src LICENSES=/run/licenses /run/images/rpms/rpms.sh /out --define "cache /var/cache/licenses" \
       --define "notices_licenses $(python3 /src/licenses/notices/collect.py --licenses)" /src/licenses/licenses.spec
 
 FROM system AS desktop

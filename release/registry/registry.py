@@ -17,10 +17,10 @@ import tempfile
 RELEASE = pathlib.Path(__file__).resolve().parents[1]
 ROOT = RELEASE.parent
 # release/'s parts, which import each other by name, each in a folder of its
-# own; and the build's own description of an image archive (images/outputs.py):
+# own; and the build's own description of an image archive (images/outputs/outputs.py):
 # the build comes before the release, so the release may read it, not the reverse.
 PARTS = ("desktop", "medium", "registry", "sources", "sbom")
-for path in (*(RELEASE / part for part in PARTS), ROOT / "images"):
+for path in (*(RELEASE / part for part in PARTS), ROOT / "images" / "outputs"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 import sources  # noqa: E402

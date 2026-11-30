@@ -19,7 +19,7 @@ How the computer works, from power-on to apps, and the packages of each part:
 
 Each package builds from its own source archive, with its spec and native
 build entry point at the root. The spec uses Fedora's macros and lists the
-installed paths in `%files`. [rpms.sh](../images/rpms.sh) packages the
+installed paths in `%files`. [rpms.sh](../images/rpms/rpms.sh) packages the
 source and includes the license texts. Most packages use a plain Makefile
 with `install` under `DESTDIR` and `PREFIX`. The installer uses CMake.
 
