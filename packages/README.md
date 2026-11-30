@@ -23,12 +23,13 @@ installed paths in `%files`. [rpms.sh](../images/rpms.sh) packages the
 source and includes the license texts. Most packages use a plain Makefile
 with `install` under `DESTDIR` and `PREFIX`. The installer uses CMake.
 
-Keep small packages readable at the root. Group files when the directory can
-name the part of the feature they belong to, one part per folder: the
-assistant's `daemon/`, `actions/`, `models/`, and `skills/`; dictation's
-`recognition/`; the shell's `quickshell/`. A folder that holds two parts is
-split before it grows. Each part's tests sit beside it, and the tests of the
-whole package, such as its system tests, in its `tests/`
+A package's root holds its metadata: its spec, its build entry point, its
+README, and what it adds to the compositor (`shortcuts.lua`). Each part of the
+feature has a folder of its own, named for what it does, with its code, data,
+and tests: the assistant's `daemon/`, `actions/`, `models/`, and `skills/`;
+capture's `camera/` and `silence/`; dictation's `input/` and `recognition/`.
+A package that is a single part, such as identity or sound, stays flat. The
+tests of the whole package, such as its system tests, are in its `tests/`
 ([testing](../testkit/README.md#layout)).
 
 The [repository tools](../tools/README.md) check and test these packages.
