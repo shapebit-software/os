@@ -22,8 +22,10 @@ def checkout(folder):
 
 
 def command(root, args):
-    """What sbd runs for ARGS in the checkout ROOT."""
-    return ["make", "-C", str(root), *(args or ["help"])]
+    """What sbd runs for ARGS in the checkout ROOT: make, quietly, as a command
+    a person reads, without the folders it enters or the commands it runs;
+    make itself keeps them, for logs and CI."""
+    return ["make", "--no-print-directory", "-s", "-C", str(root), *(args or ["help"])]
 
 
 if __name__ == "__main__":

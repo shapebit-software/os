@@ -63,5 +63,6 @@ def test_the_launcher_finds_its_checkout_from_any_folder_in_it():
 
 
 def test_the_launcher_runs_make_in_the_checkout():
-    assert launcher.command(ROOT, ["vm", "DEVICES="]) == ["make", "-C", str(ROOT), "vm", "DEVICES="]
-    assert launcher.command(ROOT, []) == ["make", "-C", str(ROOT), "help"]
+    quiet = ["make", "--no-print-directory", "-s", "-C", str(ROOT)]
+    assert launcher.command(ROOT, ["vm", "DEVICES="]) == [*quiet, "vm", "DEVICES="]
+    assert launcher.command(ROOT, []) == [*quiet, "help"]
