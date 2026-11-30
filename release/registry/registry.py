@@ -14,11 +14,13 @@ import subprocess
 import sys
 import tempfile
 
-HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parent
-# The build's own description of an image archive (images/outputs.py): the
-# build comes before the release, so the release may read it, not the reverse.
-for path in (HERE, HERE / "sources", HERE / "sbom", ROOT / "images"):
+RELEASE = pathlib.Path(__file__).resolve().parents[1]
+ROOT = RELEASE.parent
+# release/'s parts, which import each other by name, each in a folder of its
+# own; and the build's own description of an image archive (images/outputs.py):
+# the build comes before the release, so the release may read it, not the reverse.
+PARTS = ("desktop", "medium", "registry", "sources", "sbom")
+for path in (*(RELEASE / part for part in PARTS), ROOT / "images"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 import sources  # noqa: E402

@@ -15,10 +15,10 @@ the jobs that only release run it on the runner, without the development image.
 | Path | What it is |
 | --- | --- |
 | `release.py` | The command line that the workflows call; only that. |
-| `desktop.py` | The desktop, in order: a candidate pushed to `os/candidate` with its sources and SBOM, then its draft release, notes, and record; then `os:stable`, which computers update from: promote (sign, verify as computers do), undo, prune. |
-| `medium.py` | The installer medium: the desktop it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
-| `registry.py` | What they share: the GHCR packages, the trust files, commands, skopeo copies, OCI artifacts of plain files, pushed and pulled with [ORAS](https://oras.land) from its pinned image, registry digests, GitHub's releases. |
-| `keys.sh` | Makes the release image key once ([Signing](#signing)). |
+| [desktop/](desktop/desktop.py) | The desktop, in order: a candidate pushed to `os/candidate` with its sources and SBOM, then its draft release, notes, and record; then `os:stable`, which computers update from: promote (sign, verify as computers do), undo, prune. |
+| [medium/](medium/medium.py) | The installer medium: the desktop it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
+| [registry/](registry/registry.py) | What they share: the GHCR packages, the trust files, commands, skopeo copies, OCI artifacts of plain files, pushed and pulled with [ORAS](https://oras.land) from its pinned image, registry digests, GitHub's releases. |
+| [keys/](keys/keys.sh) | Makes the release image key once ([Signing](#signing)). |
 | [sources/](sources/README.md) | The source RPMs of each build, which the licenses ask for. |
 | [sbom/](sbom/README.md) | The software bill of materials of each build, for license reviews and security scanners. |
 

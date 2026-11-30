@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Generate the release image key once, in KEYS_DIR, outside build/:
 # release-image.key, the sigstore key that signs releases for updates, without a
-# passphrase (README.md#signing). Its public half goes to
+# passphrase (release/README.md#signing). Its public half goes to
 # packages/updates/trust/release-image.pub, which every build trusts, to commit.
 # An existing key is kept.
 # Usage: keys.sh (called by `make release-key`)
 set -euo pipefail
 : "${KEYS_DIR:?}"
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 # `make clean` removes build/.
 case $(realpath -m "$KEYS_DIR")/ in

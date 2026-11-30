@@ -379,7 +379,7 @@ test-e2e: ## Run the end-to-end tests of the built medium itself, with openQA (F
 
 release-key: ## Generate the missing release keys once, in KEYS_DIR outside build/; store them safely
 	images/seal/keys.sh --release
-	release/keys.sh
+	release/keys/keys.sh
 
 # The signing keys.
 $(KEYS) &:

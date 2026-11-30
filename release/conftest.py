@@ -1,6 +1,8 @@
-"""release/'s modules, which import each other by name, for its tests."""
+"""release/'s modules, each in its part's folder, which import each other by
+name, for its tests."""
 
 import pathlib
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), *(str(HERE / part) for part in ("registry", "desktop", "medium", "sources", "sbom"))]

@@ -2,7 +2,7 @@
 """How a build becomes a release (README.md): every step that the workflows
 take with GHCR and GitHub's releases, so that the workflows only call it. Each
 step lives with the image it releases, where what it decides is tested:
-desktop.py, medium.py, and what they share in registry.py. This file is only the
+desktop/desktop.py, medium/medium.py, and what they share in registry/registry.py. This file is only the
 command line.
 
 Usage, for developers and image builds:
@@ -28,11 +28,14 @@ Usage, in the workflows (.github/workflows):
                                                  the download server names them
 """
 
+import pathlib
 import sys
 
-import desktop
-import medium
-import sbom
+# Its parts, each in a folder of its own, which import each other by name.
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent / part) for part in ("registry", "desktop", "medium", "sbom")]
+import desktop  # noqa: E402
+import medium  # noqa: E402
+import sbom  # noqa: E402
 
 # Each command, with its arguments, and its optional flag.
 COMMANDS = {
