@@ -1,17 +1,20 @@
 # ShapeBit OS image. Run `make help` to list targets.
 # Every variable below can be overridden, e.g. `make test OWNER_NAME=someone`.
 # They configure the build; the tests' own settings, such as the first owner and
-# the installer's locale, are in tools/machines/src/machines.py.
+# the installer's locale, are in tools/dev/machines.py.
 #
 # Every target runs in the development image (tools/README.md),
 # for developers and CI alike: on the host, make builds it, then runs itself in
 # it. Only the host's container engine works outside it, through its socket.
 
+# dev, the program that works on ShapeBit: every goal but the builds calls it.
+DEV := python3 tools/dev
+
 # The host's container engine, which builds and runs every image: rootful
 # Podman (`sudo podman`), or Docker. To change it everywhere, set it in the
 # environment, such as `export ENGINE=docker` in the shell's profile; CI sets
 # it in each workflow. In the development image, it is the client of the
-# host's (tools/dev/dev.sh).
+# host's (tools/dev/container.py).
 ENGINE         ?= sudo podman
 FEDORA_VERSION ?= 45
 # The images (images/, a folder each; images/README.md): the foundation that the OS
@@ -72,21 +75,21 @@ RPM            ?= sherpa-onnx
 RPMS           ?= $(BUILD)/rpms
 # The packages that lint, validate, the tests, sync, unsync, and watch work
 # on: every one, or those named, as in PACKAGE="shell colors". CI names those
-# that a change touches (tools/testing/src/testing/changed.py).
+# that a change touches (tools/dev/changed.py).
 PACKAGE        ?=
 # The kinds of this computer's USB devices that a VM in a window borrows,
 # camera and bluetooth, found as they are plugged in; empty lends none
-# (tools/machines/src/machines.py, tools/README.md#devices).
+# (tools/dev/machines.py, tools/README.md#devices).
 DEVICES        ?= camera
 
 # The settings that cross into the development image when they are set in the
-# environment, as in `OWNER_NAME=someone make disk` (tools/dev/dev.sh);
+# environment, as in `OWNER_NAME=someone make disk` (tools/dev/container.py);
 # those on make's command line cross in MAKEFLAGS. They are this file's own,
-# set with ?= above (but ENGINE, which dev.sh sets there), the test settings
+# set with ?= above (but ENGINE, which dev container sets there), the test settings
 # of testing's machine.py, and those read elsewhere: test-system's IMAGE_DIGEST
 # and GUEST, and the simulator's SCENARIO.
 export DEV_ENV := $(filter-out ENGINE,$(shell sed -n 's/^\([A-Z][A-Z0-9_]*\) *?=.*/\1/p' Makefile)) \
-  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' tools/machines/src/machines.py) \
+  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' tools/dev/machines.py) \
   IMAGE_DIGEST GUEST SCENARIO
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 
@@ -167,14 +170,14 @@ $(BUILD)/dev-image.built: $(BUILD)/foundation.built $(BUILD)/dev-image.inputs $(
 	touch $@
 
 dev: dev-image ## Open a shell in the development image
-	tools/dev/dev.sh bash
+	$(DEV) container bash
 
 GOALS := $(filter-out help foundation dev-image dev clean,$(MAKECMDGOALS))
 ifneq ($(GOALS),)
 .PHONY: $(GOALS)
 $(firstword $(GOALS)): dev-image
 	$(if $(filter test-e2e,$(GOALS)),DEV_NETWORK=private) \
-	  tools/dev/dev.sh $(if $(filter vm medium-vm simulate devices,$(GOALS)),--desktop) $(MAKE) $(GOALS)
+	  $(DEV) container $(if $(filter vm medium-vm simulate devices,$(GOALS)),--desktop) $(MAKE) $(GOALS)
 $(wordlist 2,$(words $(GOALS)),$(GOALS)): $(firstword $(GOALS)) ; @:
 endif
 
@@ -187,7 +190,7 @@ export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE $(DEV_ENV)
 # RESULTS/<time>-NAME.
 PYTEST := python3 -m pytest --rootdir=.
 # PACKAGE's folders, or none for every package; and whether package $1 is in
-# scope. A name is a package, a tool (a folder of tools/), or a folder of the
+# scope. A name is a package, a tool (dev or testing, in tools/), or a folder of the
 # root with code, such as release, for lint, validate, and the tests.
 TOP := images release e2e
 $(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec tools/$p/)$(filter $p,$(TOP)),,\
@@ -205,7 +208,7 @@ ctest = cmake -S packages/installer -DCOLORS_IMPORT_PATH=$(abspath packages/colo
 # says which machine it runs on.
 SYSTEM := $(PYTEST) -p testing.system
 # The machines that the system tests run on, which make vm and the others open too.
-MACHINES := python3 tools/machines/src/machines.py
+MACHINES := $(DEV) machine
 # The prerequisites of a target, but those in SKIP; and $2, the files of
 # target $1, unless $1 is in SKIP.
 need = $(filter-out $(SKIP),$1)
@@ -248,13 +251,13 @@ colors: ## Write the QML module Colors's values from the system's colors (packag
 
 # Lint against the checkout's shell and modules.
 QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Makefile))
-SHELL_QML := $(shell python3 tools/lint/src/qml.py shell)
-QML_IMPORTS := $(shell python3 tools/lint/src/qml.py imports)
-FEATURE_QML := $(shell python3 tools/lint/src/qml.py features)
+SHELL_QML := $(shell $(DEV) lint --qml shell)
+QML_IMPORTS := $(shell $(DEV) lint --qml imports)
+FEATURE_QML := $(shell $(DEV) lint --qml features)
 lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
 	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
 	  QML_IMPORTS="$(QML_IMPORTS)" FEATURE_QML="$(FEATURE_QML)" &&)) true
-	tools/lint/src/lint.sh $(SCOPE)
+	$(DEV) lint $(SCOPE)
 
 # Every file has a license (REUSE.toml, with reuse lint).
 validate: ## Validate the compositor configuration, the specs' Requires, and the licenses (of PACKAGE)
@@ -262,7 +265,7 @@ validate: ## Validate the compositor configuration, the specs' Requires, and the
 	  SHORTCUTS="$(abspath $(filter-out packages/windows/%,$(wildcard packages/*/shortcuts.lua)))")
 	reuse lint --quiet
 	images/foundation/requires.sh --check
-	tools/rpm/external/check-licenses.sh $(SCOPE)
+	$(DEV) external licenses $(SCOPE)
 
 check: lint validate test ## Lint, validate, and test: all that needs no image (of PACKAGE)
 
@@ -303,9 +306,8 @@ $(MEDIUM): $(call unless-skipped,desktop,$(DESKTOP_ARCHIVE)) $(KEYS) $(BUILD)/me
 	images/medium/write.sh $(BUILD)/medium.tar
 	images/outputs.py medium $(DESKTOP_ARCHIVE) $(MEDIUM) $(IMAGE_REVISION)
 
-rpm: ## Build the external package RPM (a folder with a sources file), offline, into RPMS/NAME
-	recipe=$$(tools/rpm/external/recipes.py --resolve "$(RPM)") && \
-	  tools/rpm/external/rpm-build.sh "$$recipe" "$(RPMS)/$$(basename "$$recipe")"
+rpm: ## Build the external package RPM, by its recipe's name, offline, into RPMS/NAME
+	$(DEV) external build $(RPM) $(RPMS)/$(notdir $(RPM))
 
 pull-medium: ## Pull an installer medium from GHCR instead of building it: MEDIUM_REF=...
 	release/release.py pull-medium $(MEDIUM_REF) $(MEDIUM)
@@ -333,16 +335,16 @@ update-vm: $(call need,desktop) ## Update the running VM to this tree's image, a
 	$(MACHINES) update $(DESKTOP_ARCHIVE)
 
 sync: ## Lay this tree (PACKAGE) over the running VM's /usr, or this computer's with MACHINE=local, until it restarts
-	python3 tools/sync/sync.py
+	$(DEV) sync
 
 unsync: ## Take make sync's changes (to PACKAGE) away again, without restarting the machine
-	python3 tools/sync/sync.py --reset
+	$(DEV) sync --reset
 
 watch: ## Sync as make sync does, at once and after every change to packages/ (PACKAGE)
-	tools/sync/watch.sh $(SCOPE)
+	tools/dev/watch.sh $(SCOPE)
 
-simulate: ## Run the tree's desktop in a window, on fake system services (SCENARIO=; tools/simulator)
-	python3 tools/simulator/simulate.py
+simulate: ## Run the tree's desktop in a window, on fake system services (SCENARIO=; tools/dev/simulator)
+	$(DEV) simulate
 
 medium-vm: $(call need,medium) ## Boot the medium with a new disk in a window, to install by hand
 	$(MACHINES) install --window
@@ -373,7 +375,7 @@ test-system-update: $(call need,disk update-builds) ## On a disposable clone: up
 	  --next=$(NEXT_ARCHIVE) --next2=$(NEXT2_ARCHIVE)
 
 test-e2e: ## Run the end-to-end tests of the built medium itself, with openQA (FLOW=install|update)
-	python3 tools/testing/e2e/run.py $(FLOW) $(if $(filter update,$(FLOW)),$(UPDATE_ARCHIVE))
+	$(DEV) e2e $(FLOW) $(if $(filter update,$(FLOW)),$(UPDATE_ARCHIVE))
 
 release-key: ## Generate the missing release keys once, in KEYS_DIR outside build/; store them safely
 	images/seal/keys.sh --release

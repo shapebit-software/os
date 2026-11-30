@@ -1,6 +1,0 @@
-# What the packaging checks run with, in the development image (images/foundation/requires.sh):
-# rpmbuild and rpmspec, and make, for the standalone and spec tests; Python for
-# conformance.py.
-make
-rpm-build
-python3

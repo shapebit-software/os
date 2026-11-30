@@ -9,7 +9,7 @@ qt6-qtdeclarative-devel
 ffmpeg-free
 python3-jwt
 python3-cryptography
-# Testinfra, for the system tests' view of a machine (machines' requires has the
+# Testinfra, for the system tests' view of a machine (dev's requires has the
 # machines themselves).
 python3-pytest-testinfra
 # The end-to-end tests: isotovideo, openQA's test engine, with Inline::Python

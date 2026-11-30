@@ -1,0 +1,33 @@
+# What dev runs with, in the development image (images/foundation/requires.sh).
+# lint: Git lists the files; pyflakes, rustfmt, and qmllint read them; reuse
+# checks every file's license, and license-validate each spec's License.
+bash
+git-core
+python3
+python3-pyflakes
+rustfmt
+qt6-qtdeclarative-devel
+reuse
+license-validate
+# rpm and conformance: rpmbuild and rpmspec, and make, for the standalone and
+# spec tests.
+make
+rpm-build
+# machines: QEMU with Secure Boot firmware and a software TPM; for `vm`, in a
+# window that the host's GPU renders for, through virglrenderer, which
+# virtio-gpu-gl brings; it plays and records through the host's PipeWire and
+# borrows its USB devices. SSH into the machines, and skopeo for the update
+# registry.
+qemu-system-x86-core
+qemu-device-display-virtio-vga
+qemu-device-display-virtio-vga-gl
+qemu-device-display-virtio-gpu-gl
+qemu-img
+qemu-ui-gtk
+qemu-ui-opengl
+qemu-audio-pipewire
+qemu-device-usb-host
+edk2-ovmf
+swtpm
+openssh-clients
+skopeo

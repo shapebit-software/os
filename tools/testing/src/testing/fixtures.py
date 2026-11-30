@@ -10,7 +10,7 @@ import threading
 import pytest
 
 # dbusmock's templates where they lack what ShapeBit reads, which the
-# simulator uses too (tools/simulator/README.md).
+# simulator uses too (tools/dev/simulator/README.md).
 FAKES = pathlib.Path(__file__).resolve().parent / "fakes"
 
 

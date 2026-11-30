@@ -10,7 +10,7 @@ dnf's settings; the image build turns them on.
 | `hyprland.repo` | The third-party COPR that Hyprland comes from, for now ([below](#hyprland)). |
 | `third-party.repo`, `third-party.asc` | ShapeBit's own repository of external packages, and the key that signs it. |
 | `no-weak-deps.conf`, `no-countme.repo` | dnf installs no weak dependencies, and does not report the computer to Fedora's mirrors. |
-| `rpm-build.sh`, `rpm-repo.sh` | Build an external package, and write the signed repository of them all. |
+| `dev external` ([external.py](../../tools/dev/external.py)) | Build an external package, and write the signed repository of them all. |
 
 ## Hyprland
 
@@ -49,13 +49,13 @@ requires it:
   without network and the source RPM holds all the code. A patch goes beside
   the spec, as `PatchN:`.
 - `make rpm RPM=NAME` builds one into `build/rpms/NAME`, in a
-  Fedora container of `FEDORA_VERSION` (`rpm-build.sh`), and checks it with
+  Fedora container of `FEDORA_VERSION` (`dev external build`), and checks it with
   rpmlint.
 - The workflow [Third-party packages](../../.github/workflows/third-party.yml)
   checks for recipe and publishing changes on `main`. A version that has no release yet becomes
   the release `rpm-NAME-VERSION-RELEASE`, with the binary and source RPMs as
   assets; anything else changing builds nothing. It then writes the
-  repository of all those releases, signed (`rpm-repo.sh`), and deploys it to
+  repository of all those releases, signed (`dev external repository`), and deploys it to
   GitHub Pages:
   `https://os.shapebit.software/rpms/fedora-VERSION-{x86_64,source}/`, the
   custom domain of this repository's Pages site (a CNAME record to

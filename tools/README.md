@@ -2,20 +2,35 @@
 
 In the pipeline: beside it, not in it. What works on ShapeBit: what checks,
 tests, and runs this tree, for developers and CI alike. Nothing here is
-installed in an image, and no package includes it; `make` calls it. Each folder
-is named for the `make` goals it serves:
+installed in an image, and no package includes it; `make` calls it.
 
-| Tool | What it is |
-| --- | --- |
-| [dev/](dev/) | `make dev`, and every goal: `dev.sh` runs a command in the development image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. |
-| [lint/](lint/README.md) | `make lint`, and the checks of `make validate`. |
-| [testing/](testing/README.md) | `make test` and every `test-*`: the levels, the pytest plugin, the fixtures and fakes, openQA. |
-| [machines/](machines/) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too; `vm-devices.rules` lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
-| [sync/](sync/) | `make sync`, `unsync`, `watch`: `sync.py` installs this tree's features into a running ShapeBit; `sync-apply.sh` is what it runs as root there. |
-| [simulator/](simulator/README.md) | `make simulate`: the tree's desktop in a window, on fake system services. |
-| [rpm/](rpm/README.md) | What every package keeps to, and `make rpm`: building and publishing the external packages (`external/`). |
+**[dev/](dev/)** is one program, `python3 tools/dev COMMAND`, whose commands
+are its modules; `python3 tools/dev` lists them, and `dev COMMAND -h` explains
+one. It is Python, but where Bash is simpler: `watch.sh`, the simulator's
+`session.sh`, and `apply.sh`, which runs as root on the machine it syncs to,
+which has no copy of this tree.
 
-A tool with a `requires` lists what it runs with, which the development image
+| Command | Module | What it does |
+| --- | --- | --- |
+| `container` | [container.py](dev/container.py) | `make dev`, and every goal: runs a command in the development image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. It runs on the host, with Python's standard library alone. |
+| `lint` | [lint.py](dev/lint.py) | `make lint`: the shell, Python, Rust ([rustfmt.toml](dev/rustfmt.toml)), and QML's JavaScript; `--qml` prints the folders that the packages' QML lint imports from this checkout. |
+| `conformance` | [conformance.py](dev/conformance.py) | What every package keeps to ([packages](../packages/README.md)), checked on one package; its tests run it on every package. |
+| `external` | [external.py](dev/external.py) | The external packages ([repositories](../packages/repositories/README.md)): their recipes, `make rpm`, their licenses for `make validate`, and their publishing, for the Third-party packages workflow. |
+| `changed` | [changed.py](dev/changed.py) | The packages that a change touches, which CI checks. |
+| `machine` | [machines.py](dev/machines.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too; [vm-devices.rules](dev/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
+| `sync` | [sync.py](dev/sync.py) | `make sync`, `unsync`, and `watch` ([watch.sh](dev/watch.sh)): installs this tree's features into a running ShapeBit; [apply.sh](dev/apply.sh) is what it runs as root there. |
+| `simulate` | [simulator/](dev/simulator/README.md) | `make simulate`: the tree's desktop in a window, on fake system services. |
+| `e2e` | [e2e.py](dev/e2e.py) | `make test-e2e`, the end-to-end tests ([e2e](../e2e/README.md)), and `e2e needle`, which makes their needles. |
+
+Its tests are in [dev/tests/](dev/tests/): among them, that a package builds
+alone (`test_standalone.py`) and that every spec parses as rpm reads it
+(`test_specs.py`).
+
+**[testing/](testing/README.md)** is not a command but the library that the
+tests run with: `make test` and every `test-*`, the levels, the pytest plugin,
+the fixtures and fakes, and the system tests' view of a machine.
+
+Each has a `requires`, what it runs with, which the development image
 installs: [Containerfile](../images/development/Containerfile), the
 foundation with what the installer builds with and what the tools run with.
 CI uses it too.
@@ -60,7 +75,7 @@ On the host, `make` builds the foundation and the development image the first
 time and whenever they change, then runs itself there with the same goals and
 settings: settings on its command line cross as they are, and those in the
 environment, such as `OWNER_NAME`, when the Makefile sets them with `?=` or
-they are test settings of `tools/machines/src/machines.py` (`DEV_ENV`).
+they are test settings of `tools/dev/machines.py` (`DEV_ENV`).
 make's own `-o` does not cross; `SKIP=desktop` names the prerequisites that
 count as built. In the image, `make` runs targets as they are. The image, the installer
 medium, the disk, and the update test's builds are files under `build/`, made
@@ -93,7 +108,7 @@ there runs targets as they are.
 
 VS Code and JetBrains open the same image as a dev container
 (`.devcontainer/`), with Docker: `initialize.sh` builds it on the host and
-writes `.env`, from which `compose.yaml` gives it what `dev.sh` does: the
+writes `.env`, from which `compose.yaml` gives it what `dev container` does: the
 repository at its host path, the host's network, KVM, and the host's Docker,
 with their groups. Every target runs in the editor's terminal but those that
 open a window, `vm`, `medium-vm`, and `simulate`, and `test-e2e`,
@@ -170,10 +185,10 @@ make devices                          # and lend the camera again
 
 A USB device opens only for root unless a rule says otherwise, so this
 computer lets the group `kvm`, whose members run VMs, open cameras and
-Bluetooth radios, once ([vm-devices.rules](machines/vm-devices.rules)):
+Bluetooth radios, once ([vm-devices.rules](dev/vm-devices.rules)):
 
 ```sh
-sudo cp tools/machines/vm-devices.rules /etc/udev/rules.d/70-vm-devices.rules
+sudo cp tools/dev/vm-devices.rules /etc/udev/rules.d/70-vm-devices.rules
 sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=usb
 ```
 
@@ -184,7 +199,7 @@ reloads its files in place (`shell.service`), the compositor its
 configuration (a drop-in for UWSM's `wayland-wm@.service`). A service that a
 feature only extends with a drop-in, such as the login screen or
 systemd-homed, only reloads, as restarting it would end people's sessions; a
-new service starts with the next session. Nothing in `sync-apply.sh` names a
+new service starts with the next session. Nothing in `apply.sh` names a
 feature: a feature's units say how it takes a change.
 
 On this computer, `make sync` reaches the system through the engine, which is

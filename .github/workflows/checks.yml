@@ -2,7 +2,7 @@
 # secrets, in one job, so that the development image is built once. Unit tests
 # run only if lint and validate passed. Called by Verification, Candidate, and
 # Installer, before what they build. For a push or a pull request, only of the
-# packages that the change touches (tools/testing/src/testing/changed.py);
+# packages that the change touches (tools/dev/changed.py);
 # scheduled runs check every package.
 name: Static checks and unit tests
 
@@ -36,7 +36,7 @@ jobs:
         if: github.event_name == 'push' || github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: tools/testing/src/testing/changed.py "$BASE" | tee -a "$GITHUB_ENV"
+        run: python3 tools/dev changed "$BASE" | tee -a "$GITHUB_ENV"
       - uses: ./.github/actions/runner
       # In the development image (images/desktop/Containerfile), as on a developer's computer.
       - name: Development image

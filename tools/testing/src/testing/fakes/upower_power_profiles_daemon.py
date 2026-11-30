@@ -1,6 +1,6 @@
 """dbusmock's power profiles template, with ActiveProfileHolds of the type
 that power-profiles-daemon gives it, aa{sv}, which Quickshell's
-PowerProfiles reads (tools/simulator/README.md)."""
+PowerProfiles reads (tools/dev/simulator/README.md)."""
 
 import dbus
 from dbusmock.templates import upower_power_profiles_daemon as upstream

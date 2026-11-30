@@ -16,7 +16,7 @@ development image, which installs those; no image has it.
 | e2e | What a person does, through the screen, from installing on (openQA) | a module in the root's [e2e/](../../e2e/README.md), which `main.pm` loads | `make test-e2e` |
 
 `make test` runs the unit and integration tests, and `make check` lint and
-validation too ([lint](../lint/README.md)): all that needs no image, at
+validation too ([lint](../dev/lint.py)): all that needs no image, at
 every push. Every command takes `PACKAGE=`, and each run leaves
 `build/results/<time>-<name>/`, with JUnit's `junit.xml`. In a package's own
 folder, `make test-unit` and `make test-integration` run its tests alone.
@@ -35,7 +35,7 @@ tests. Tools and repository steps keep their tests beside the code they exercise
 
 The plugin ([plugin.py](src/testing/plugin.py)), which the root
 [pytest.ini](../../pytest.ini) loads (`-p testing.plugin` elsewhere, as
-tools/rpm's test_standalone.py runs a package alone), reads a test's level from its markers and holds it to it:
+tools/dev's test_standalone.py runs a package alone), reads a test's level from its markers and holds it to it:
 
 - **unit**: no network socket, no subprocess, one second a test; a test that
   needs more fails, saying to mark it `integration`. The plugin marks unit
@@ -54,10 +54,8 @@ Integration tests are Python, whatever language the program is.
 | `src/testing/plugin.py` | The levels' rules, and the QML tests' runner. |
 | `src/testing/fixtures.py` | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `src/testing/fakes/`, which the simulator uses too. |
 | `src/testing/__init__.py` | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives; a tool, such as this one, has `requires` in place of a spec. |
-| `src/testing/changed.py` | The packages that a change touches, which CI checks. |
 | `src/testing/system.py` | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
-| [machines](../machines/src/machines.py) | The machines: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
-| `e2e/` | What runs the end-to-end tests ([e2e](../../e2e/README.md)): `run.py`, which `make test-e2e` calls, and `new-needle.py`. |
+| [machines](../dev/machines.py) | The machines, in `dev`: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
 | `requires` | Every tool the tests run with, which the development image installs. |
 
 ## System tests: pytest and Testinfra
@@ -102,12 +100,12 @@ snapshot, so it stays byte for byte what `build/medium.img.json` records.
 ## End to end: openQA
 
 The end-to-end tests are in the root's [e2e/](../../e2e/README.md);
-[e2e/run.py](e2e/run.py) runs them and [e2e/new-needle.py](e2e/new-needle.py)
-makes their needles.
+`dev e2e` ([e2e.py](../dev/e2e.py)) runs them and `dev e2e needle` makes
+their needles.
 
 ## Machines
 
-`make disk` installs the way a person does ([machine.py](../machines/src/machines.py)):
+`make disk` installs the way a person does ([machines.py](../dev/machines.py)):
 it boots the medium in QEMU with an empty disk of `DISK_SIZE`, runs the
 medium's tests, and installs through `installerctl`, the command-line client
 of the installer's D-Bus interface. It tests only a medium built from the
@@ -120,10 +118,10 @@ secrets. Its EFI variables (`build/vm/efivars.qcow2`) and TPM state
 (`build/vm/tpm/`) belong to it, and the medium and the disk share them; `make
 disk` resets them. On a new machine, the firmware starts with Microsoft's
 keys, so shim's MOK manager asks to enroll the image's certificate once;
-`machine.py` answers it, as a person would.
+`machines.py` answers it, as a person would.
 
 The test settings, such as the first owner and the locale that the installer
-is given, are in `machine.py`, each overridable from the environment: `make
+is given, are in `machines.py`, each overridable from the environment: `make
 disk OWNER_NAME=someone`. The build's are in the Makefile.
 
 **Development access.** Images and disks contain no credentials. The machines
@@ -135,7 +133,7 @@ to `build/vm/recovery-key`. There is no root password. `make vm` boots the disk
 in a window; `make ssh` opens a shell in it.
 
 **Updates from a local build.** `make publish` pushes the image to a registry
-container of the host's engine (`machine.py publish`), which it starts unless
+container of the host's engine (`dev machine publish`), which it starts unless
 it runs. The machine marks it insecure, as it serves plain HTTP, and switches
 to it through `10.0.2.2`:
 
@@ -159,7 +157,7 @@ installation.
 
 | Workflow | Starts | Does |
 | --- | --- | --- |
-| Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](src/testing/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
+| Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](../dev/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
 | Candidate | Weekly (Monday, UTC), or by hand | Builds the image without a cache, signed with the release keys, with its sources and SBOM; installs `stable` with `os/installer:stable`, updates it to the candidate, runs the system tests and openQA's desktop modules (`FLOW=update`); if all pass, drafts the release |
 | Release | By hand | Copies the candidate to `os:<version>`, signs it, and moves `os:stable` to it, or undoes the last release; then prunes ([release](../../release/README.md)) |
 | Installer | Monthly (the 1st, UTC), or by hand | Builds the installer from `os:stable`, runs the system tests and openQA in full (`FLOW=install`), and after approval publishes it |

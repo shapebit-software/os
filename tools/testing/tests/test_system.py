@@ -10,8 +10,8 @@ from testing import package_dir
 pytestmark = pytest.mark.integration
 
 SOURCE = package_dir(__file__) / "src"
-# testing.system runs the machines (tools/machines).
-MACHINES = package_dir(__file__).parent / "machines/src"
+# testing.system runs the machines (tools/dev/machines.py).
+MACHINES = package_dir(__file__).parent / "dev"
 TESTS = {
     "tests/system/test_a_rollback.py": 'import pytest\npytestmark = pytest.mark.system_update(when="after")\n'
                                        "def test_rollback():\n    pass\n",

@@ -30,6 +30,7 @@
 - A bug becomes a regression test
 - Never put credentials in the image or disk.
 - Keep shell scripts small.
+- Tools are one program, `tools/dev`: a command is a module in Python; Bash only where it is trivial.
 - Languages: QML for the shell, Rust for services and complex programs, Python for scripts, integration tests, and simple programs; Bash where it is simpler than Python; C and C++ only in legacy code.
 
 ## Documentation

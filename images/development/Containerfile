@@ -11,7 +11,7 @@ ARG FOUNDATION
 # development runs on the OS's own packages, and only the tools here. make
 # builds it (dev-image) and runs every target in it, for developers and CI
 # alike; only the engine that builds the images stays on the host, which its
-# client here reaches (tools/dev/dev.sh).
+# client here reaches (tools/dev/container.py).
 
 # Only what the installer and the features with Rust programs (a Cargo.toml)
 # build with, and what the tools run with (each tool's `requires`, from the
@@ -37,7 +37,7 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     # which unpacks RPMs (cpio), OpenSSL for the signing keys, xz for the
     # media, and skopeo for the registries.
     git make python3 rpm-build cpio openssl xz skopeo \
-    # The client of a host's Docker, with BuildKit's (dev.sh); Podman, already
+    # The client of a host's Docker, with BuildKit's (dev container); Podman, already
     # here, is the client of a host's Podman.
     docker-cli docker-buildx \
     # What the installer and the Rust programs build with.
@@ -55,9 +55,9 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     dnf -y install --setopt=install_weak_deps=False $(cat /run/needs/tools)
 
 # /home is a folder here, not the bootc image's link to /var/home, so that the
-# developer's folders, which dev.sh mounts at their paths on the host, resolve
+# developer's folders, which dev container mounts at their paths on the host, resolve
 # to those paths, which the host's engine reads. The account of editors' dev
-# containers (.devcontainer), which they give the developer's user ID; dev.sh
+# containers (.devcontainer), which they give the developer's user ID; dev container
 # runs as the developer instead.
 RUN rm /home && mkdir /home && useradd --create-home dev
 

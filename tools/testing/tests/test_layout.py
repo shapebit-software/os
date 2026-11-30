@@ -63,8 +63,8 @@ def test_a_package_builds_alone_not_with_its_neighbours():
     assert wrong == []
 
 
-def test_a_tool_is_a_folder_of_tools_and_no_package():
-    assert {"rpm", "lint", "testing", "machines", "dev", "sync", "simulator"} <= TOOLS
+def test_the_tools_are_the_program_dev_and_the_library_testing_and_no_package():
+    assert TOOLS == {"dev", "testing"}
     assert [t for t in TOOLS if next((ROOT / "tools" / t).glob("*.spec"), None)] == []
 
 

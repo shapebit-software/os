@@ -2,10 +2,10 @@
 # itself: each a folder with its spec and a sources file, in the feature that
 # needs it (packages/repositories/README.md); and publishes their dnf
 # repository. A package whose version has no release yet is
-# built offline (tools/rpm/external/rpm-build.sh) and released as rpm-<name>-<version>-<release>, with
+# built offline (tools/dev/external.py) and released as rpm-<name>-<version>-<release>, with
 # its binary and source RPMs as assets; those releases are never "latest", so
 # they stay apart from the OS's. Then the repository of every rpm-* release is
-# written, signed (rpm-repo.sh), and deployed to GitHub Pages, where the image
+# written, signed (dev external repository), and deployed to GitHub Pages, where the image
 # build and release/sources/sources.py read it (packages/repositories/third-party.repo).
 # The signing key is the secret RPM_SIGNING_KEY of the environment "Signing".
 name: Third-party packages
@@ -14,8 +14,8 @@ on:
   push:
     branches: [main]
     # Where a recipe may be, or what builds one; the discover job then checks
-    # whether a recipe itself changed (tools/rpm/external/recipes.py).
-    paths: ['packages/**', tools/rpm/external/**, images/rpmlint.toml, Makefile, .github/workflows/third-party.yml]
+    # whether a recipe itself changed (tools/dev/external.py).
+    paths: ['packages/**', tools/dev/external.py, images/rpmlint.toml, Makefile, .github/workflows/third-party.yml]
   workflow_dispatch:
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          changed=$(tools/rpm/external/recipes.py --changed "${BEFORE:-0}" "$GITHUB_SHA")
+          changed=$(python3 tools/dev external changed "${BEFORE:-0}" "$GITHUB_SHA")
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
   packages:
     needs: discover
@@ -68,11 +68,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build and release versions that have no release
-        run: tools/rpm/external/publish.sh releases
+        run: python3 tools/dev external publish
       - name: Write the signed package repository
         env:
           RPM_SIGNING_KEY: ${{ secrets.RPM_SIGNING_KEY }}
-        run: tools/rpm/external/publish.sh repository
+        run: python3 tools/dev external repository
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build/rpms/pages

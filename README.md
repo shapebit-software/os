@@ -82,7 +82,7 @@ tools/  ────────────┘  what works on it: never install
 | `images/`    | How the packages become images, a folder each: `foundation`, `development`, `desktop`, `medium`, and `seal`, which signs them with the boot keys; each image's composition, a metapackage, says what it holds ([images](images/README.md)). |
 | `release/`   | How a tested build reaches people: a module per image, `desktop.py` and `medium.py`, what they share, `registry.py`, and `release.py`, the one command the workflows call; `sources/`, the source RPMs; `sbom/`, the SBOM; the release image key ([release](release/README.md)). |
 | `e2e/`       | The end-to-end tests: what a person does with the built medium, from installing on, in openQA's layout ([e2e](e2e/README.md)). |
-| `tools/`     | What works on ShapeBit, never installed: `dev`, `lint`, `testing`, `machines`, `sync`, `simulator`, `rpm`, each named for the `make` goals it serves ([tools](tools/README.md)). |
+| `tools/`     | What works on ShapeBit, never installed: `dev`, one program whose commands `make` calls, and `testing`, the library the tests run with ([tools](tools/README.md)). |
 | `guide/`     | The guide for people who use ShapeBit, published to the Wiki and the website. |
 | `LICENSES/`  | The texts of the licenses that REUSE.toml gives the files ([REUSE](https://reuse.software)). |
 | `.agents/`   | Skills for coding agents.                                             |
@@ -139,5 +139,5 @@ kind of file; [REUSE.toml](REUSE.toml) says which file is under which, and
 
 A new file of another kind gets an annotation in REUSE.toml; `make validate`
 runs `reuse lint`, and each package's `License` must name the licenses of the
-files it installs ([conformance](tools/rpm/src/conformance.py)). The software ShapeBit includes
+files it installs ([conformance](tools/dev/conformance.py)). The software ShapeBit includes
 keeps its own licenses ([guide/License.md](guide/License.md)).

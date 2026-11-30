@@ -54,7 +54,7 @@ EOF
 # Homes, copied alone with the text of its license, as a repository of its own
 # keeps it, installs with its Makefile and builds its RPM from its folder as a
 # tarball, with rpm-build alone. The os stage depends on it, so every OS build
-# proves it; tools/rpm's test_standalone.py does the same with Colors, with its
+# proves it; tools/dev's test_standalone.py does the same with Colors, with its
 # unit tests too, in make test-integration.
 FROM ${FOUNDATION} AS standalone
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \

@@ -10,7 +10,7 @@ import shlex
 import subprocess
 import time
 
-# The machines, whose sources run.py puts on PYTHONPATH: this file runs from a copy.
+# The machines, whose sources dev e2e puts on PYTHONPATH: this file runs from a copy.
 import machines
 
 OWNER = os.environ["OWNER_NAME"]

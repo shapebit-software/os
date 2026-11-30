@@ -30,7 +30,7 @@ tests under `recognition/`. The Shell keeps the Quickshell configuration
 together under `quickshell/`.
 
 The [repository tools](../tools/README.md) check and test these packages.
-[conformance.py](../tools/rpm/src/conformance.py) checks installation,
+[conformance.py](../tools/dev/conformance.py) checks installation,
 licenses, units, and package dependencies. A Makefile can list source files
 used only for building in `BUILD_ONLY`, such as the Colors generator, and
 folders of others' license texts in `NOTICES`, which its License does not name.
@@ -40,7 +40,7 @@ to the installed shell when running a package's lint target on its own.
 Tests find their package with `package_dir(__file__)`. Tests that need another
 package use `sibling(NAME, __file__)`, which skips when the other package is
 absent. See [testing](../tools/testing/README.md) for discovery and levels.
-[The standalone test](../tools/rpm/tests/test_standalone.py) builds and
+[The standalone test](../tools/dev/tests/test_standalone.py) builds and
 packages Colors from an isolated directory.
 
 A runtime piece that several features share, such as a QML module, is a
