@@ -18,7 +18,8 @@ TEST = re.compile(r"(test_.+\.py|tst_.+\.(cpp|qml|py)|conftest\.py|CMakeLists\.t
 
 def files():
     for folder, folders, names in os.walk(ROOT):
-        folders[:] = [f for f in folders if f not in SKIPPED]
+        # build/ is the root's output; images/build/ is code.
+        folders[:] = [f for f in folders if f not in SKIPPED or (f == "build" and folder != str(ROOT))]
         for name in names:
             yield pathlib.Path(folder, name).relative_to(ROOT)
 

@@ -26,7 +26,7 @@ DEV_IMAGE      ?= localhost/shapebit-dev
 DESKTOP_IMAGE  ?= localhost/shapebit-desktop:dev
 IMAGE_VERSION  ?= dev
 # The commit that the image is made from, and its time, which is every time in
-# ShapeBit's own packages (images/rpms/rpms.sh).
+# ShapeBit's own packages (images/build/rpms.sh).
 IMAGE_REVISION ?= $(shell git rev-parse HEAD)
 SOURCE_DATE_EPOCH ?= $(shell git log -1 --format=%ct)
 BUILD          ?= build
@@ -304,7 +304,7 @@ $(MEDIUM): $(call unless-skipped,desktop,$(DESKTOP_ARCHIVE)) $(KEYS) $(BUILD)/me
 	  --build-arg OS=$(DESKTOP_IMAGE) --build-arg UPDATE_REF=$(UPDATE_REF) --build-arg SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) \
 	  --build-context payload=$(BUILD)/payload
 	images/medium/write.sh $(BUILD)/medium.tar
-	images/outputs/outputs.py medium $(DESKTOP_ARCHIVE) $(MEDIUM) $(IMAGE_REVISION)
+	images/build/outputs.py medium $(DESKTOP_ARCHIVE) $(MEDIUM) $(IMAGE_REVISION)
 
 rpm: ## Build the external package RPM, by its recipe's name, offline, into RPMS/NAME
 	$(DEV) external build $(RPM) $(RPMS)/$(notdir $(RPM))

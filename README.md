@@ -80,7 +80,7 @@ tools/  ────────────┘  what works on it: never install
 | ------------ | --------------------------------------------------------------------- |
 | `packages/`  | What ShapeBit is made of: one standard Fedora package per folder, `shapebit-<folder>`, side by side, no folder grouping them ([packages](packages/README.md)). |
 | `images/`    | How the packages become images, a folder each: `foundation`, `development`, `desktop`, `medium`, and `seal`, which signs them with the boot keys; each image's composition, a metapackage, says what it holds ([images](images/README.md)). |
-| `release/`   | How a tested build reaches people: the desktop's folder, `desktop/`, the medium's module, `medium.py`, what they share, `registry/`, and `release.py`, the one command the workflows call; `sources/`, the source RPMs; `sbom/`, the SBOM; the release image key ([release](release/README.md)). |
+| `release/`   | How a tested build reaches people: the steps of each image in `images/`, what they share, `registry/`, and `release.py`, the one command the workflows call; `sources/`, the source RPMs; `sbom/`, the SBOM; the release image key ([release](release/README.md)). |
 | `e2e/`       | The end-to-end tests: what a person does with the built medium, from installing on, in openQA's layout ([e2e](e2e/README.md)). |
 | `testkit/`   | The library that every test runs with: the pytest plugin and its levels, the fixtures and fakes, the system tests' fixtures, and the machines that the OS is tested on ([testkit](testkit/README.md)). |
 | `tools/`     | What works on ShapeBit, never installed: `dev`, one program whose commands `make` calls ([tools](tools/README.md)). |

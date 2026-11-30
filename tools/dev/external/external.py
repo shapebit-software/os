@@ -63,7 +63,7 @@ def changed(base, head):
 
     owners = {p.parent for tree in trees for name in tree.decode().split("\0")
               if (p := pathlib.PurePosixPath(name)).suffix == ".spec" and len(p.parts) > 3}
-    shared = {"Makefile", "images/rpms/rpmlint.toml", ".github/workflows/third-party.yml", "tools/dev/external/external.py"}
+    shared = {"Makefile", "images/build/rpmlint.toml", ".github/workflows/third-party.yml", "tools/dev/external/external.py"}
     for name in diff.decode().split("\0"):
         path = pathlib.PurePosixPath(name)
         if name in shared or path.is_relative_to("packages/repositories"):
@@ -106,7 +106,7 @@ for buildreqs in ~/rpmbuild/SRPMS/*.buildreqs.nosrc.rpm; do dnf -y -q builddep "
 rm -rf ~/rpmbuild/SRPMS ~/rpmbuild/BUILD
 """
 # The build itself, without the network; rpmlint then checks the packages,
-# with the findings that images/rpms/rpmlint.toml accepts.
+# with the findings that images/build/rpmlint.toml accepts.
 BUILD = """
 rpmbuild -ba "/package/$1.spec"
 rpmlint --config /rpmlint.toml ~/rpmbuild/RPMS/*/*.rpm ~/rpmbuild/SRPMS/*.src.rpm
@@ -133,7 +133,7 @@ def build(recipe, out):
         run(*engine(), "rm", container, stdout=subprocess.DEVNULL)
         run(*engine(), "run", "--rm", "--name", container, "--network", "none",
             "-v", f"{recipe}:/package:ro,z", "-v", f"{out}:/out:z",
-            "-v", f"{ROOT / 'images/rpms/rpmlint.toml'}:/rpmlint.toml:ro,z",
+            "-v", f"{ROOT / 'images/build/rpmlint.toml'}:/rpmlint.toml:ro,z",
             "-e", f"OWNER={os.getuid()}:{os.getgid()}", prepared,
             "bash", "-euo", "pipefail", "-c", BUILD, "build", name)
         run(*engine(), "rmi", prepared, stdout=subprocess.DEVNULL)

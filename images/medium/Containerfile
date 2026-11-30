@@ -14,7 +14,7 @@ ARG OS
 # context `payload` is the directory with the sealed system archive, image.tar,
 # which is OS.
 # The installer's package (packages/installer/installer.spec), at the image's
-# version and commit, which the OS's os-release records (images/rpms/rpms.sh);
+# version and commit, which the OS's os-release records (images/build/rpms.sh);
 # its BuildRequires come from the spec.
 FROM ${OS} AS installer-build
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
@@ -26,8 +26,8 @@ ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
     --mount=type=bind,from=license-texts,target=/run/licenses \
     . /usr/lib/os-release && export IMAGE_VERSION IMAGE_REVISION PACKAGES=/src LICENSES=/run/licenses && \
-    /run/images/rpms/rpms.sh /out /src/installer/installer.spec /run/images/medium/medium.spec && \
-    rpmlint --config /run/images/rpms/rpmlint.toml /out/*.rpm
+    /run/images/build/rpms.sh /out /src/installer/installer.spec /run/images/medium/medium.spec && \
+    rpmlint --config /run/images/build/rpmlint.toml /out/*.rpm
 
 FROM ${OS} AS medium
 # The installer and the medium's composition (medium.spec), with their Requires. They are built in this build,
@@ -71,7 +71,7 @@ RUN --mount=type=bind,from=payload,target=/payload \
     mkdir -p /usr/share/installer && \
     skopeo copy -q --preserve-digests oci-archive:/payload/desktop.tar oci:/usr/share/installer/image
 # The medium's sources, the installer's and those of the system it carries,
-# are published beside it (release/medium.py), not with the system's.
+# are published beside it (release/images/medium.py), not with the system's.
 LABEL software.shapebit.sources="https://download.shapebit.software/shapebit-installer-sources.tar"
 ARG UPDATE_REF
 RUN test -n "$UPDATE_REF" && \

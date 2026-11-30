@@ -1,4 +1,4 @@
-"""images/outputs/outputs.py: an image archive's digest and labels, and a medium's record."""
+"""images/build/outputs.py: an image archive's digest and labels, and a medium's record."""
 
 import hashlib
 import importlib.util
