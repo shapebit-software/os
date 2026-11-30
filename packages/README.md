@@ -33,7 +33,7 @@ tests of the whole package, such as its system tests, are in its `tests/`
 ([testing](../testkit/README.md#layout)).
 
 The [repository tools](../tools/README.md) check and test these packages.
-[conformance.py](../tools/dev/conformance.py) checks installation,
+[conformance.py](../tools/dev/conformance/conformance.py) checks installation,
 licenses, units, and package dependencies. A Makefile can list source files
 used only for building in `BUILD_ONLY`, such as the Colors generator, and
 folders of others' license texts in `NOTICES`, which its License does not name.

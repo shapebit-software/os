@@ -25,7 +25,7 @@ import tarfile
 
 from testkit import machines as machine
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 # The simulator's container (simulator/simulate.py).
 SIMULATOR = "shapebit-simulator"

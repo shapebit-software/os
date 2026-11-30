@@ -2,7 +2,7 @@
 # secrets, in one job, so that the development image is built once. Unit tests
 # run only if lint and validate passed. Called by Verification, Candidate, and
 # Installer, before what they build. For a push or a pull request, only of the
-# packages that the change touches (tools/dev/changed.py);
+# packages that the change touches (tools/dev/changed/changed.py);
 # scheduled runs check every package.
 name: Static checks and unit tests
 

@@ -20,7 +20,7 @@ image has it, and it uses nothing of tools/.
 | e2e | What a person does, through the screen, from installing on (openQA) | a module in the root's [e2e/](../e2e/README.md), which `main.pm` loads | `make test-e2e` |
 
 `make test` runs the unit and integration tests, and `make check` lint and
-validation too ([lint](../tools/dev/lint.py)): all that needs no image, at
+validation too ([lint](../tools/dev/lint/lint.py)): all that needs no image, at
 every push. Every command takes `PACKAGE=`, and each run leaves
 `build/results/<time>-<name>/`, with JUnit's `junit.xml`. In a package's own
 folder, `make test-unit` and `make test-integration` run its tests alone.
@@ -38,7 +38,7 @@ as a system test of the installed package, or a check of every file, is in the
 suites stay where their tool looks: CTest's in the installer's `tests/`, Rust's
 inline. Pytest collects them all, and `tst_*.qml` too, wherever they are; the
 markers, not the folder, say the level. Install rules leave tests out, and
-conformance fails on an installed one ([conformance](../tools/dev/conformance.py)).
+conformance fails on an installed one ([conformance](../tools/dev/conformance/conformance.py)).
 
 ## Rules
 
@@ -108,7 +108,7 @@ snapshot, so it stays byte for byte what `build/medium.img.json` records.
 ## End to end: openQA
 
 The end-to-end tests are in the root's [e2e/](../e2e/README.md);
-`dev e2e` ([e2e.py](../tools/dev/e2e.py)) runs them and `dev e2e needle` makes
+`dev e2e` ([e2e.py](../tools/dev/e2e/e2e.py)) runs them and `dev e2e needle` makes
 their needles.
 
 ## Machines
@@ -165,7 +165,7 @@ installation.
 
 | Workflow | Starts | Does |
 | --- | --- | --- |
-| Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](../tools/dev/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
+| Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](../tools/dev/changed/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
 | Candidate | Weekly (Monday, UTC), or by hand | Builds the image without a cache, signed with the release keys, with its sources and SBOM; installs `stable` with `os/installer:stable`, updates it to the candidate, runs the system tests and openQA's desktop modules (`FLOW=update`); if all pass, drafts the release |
 | Release | By hand | Copies the candidate to `os:<version>`, signs it, and moves `os:stable` to it, or undoes the last release; then prunes ([release](../release/README.md)) |
 | Installer | Monthly (the 1st, UTC), or by hand | Builds the installer from `os:stable`, runs the system tests and openQA in full (`FLOW=install`), and after approval publishes it |

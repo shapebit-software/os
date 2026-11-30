@@ -4,7 +4,7 @@
 # the tests (testkit/) run with, whose code runs from the tree (tools/README.md).
 # make builds it (dev-image) and runs every target in it, for developers and CI
 # alike; only the engine that builds the images stays on the host, which its
-# client here reaches (tools/dev/container.py).
+# client here reaches (tools/dev/container/container.py).
 # Built with packages/ as the context: a folder with a spec is a package
 # (packages/README.md); images/ is the context images, mounted at /run/images.
 ARG FOUNDATION

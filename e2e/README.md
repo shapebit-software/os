@@ -14,7 +14,7 @@ together here, in openQA's own layout:
 
 `make test-e2e FLOW=install|update` runs them without a server, with
 isotovideo in the development image and a network of its own
-([e2e.py](../tools/dev/e2e.py)): each run copies this folder to its
+([e2e.py](../tools/dev/e2e/e2e.py)): each run copies this folder to its
 pool. The update flow installs with the published installer, whose screens its
 own release tested: it installs through `installerctl` and waits on state until
 the candidate runs, so only the tree's needles are used.

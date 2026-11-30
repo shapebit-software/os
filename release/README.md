@@ -81,7 +81,7 @@ A release is signed, as it is promoted, with its own key; the boot files were
 signed when the build was sealed ([images](../images/README.md#keys)).
 
 - **The release image key** (`release-image.key`, sigstore, made by
-  `make release-key` with no passphrase, [keys.sh](keys.sh)) signs each release's image as the
+  `make release-key` with no passphrase, [keys.sh](keys/keys.sh)) signs each release's image as the
   Release workflow promotes it; computers accept updates only with its
   signature ([packages/updates](../packages/updates/README.md#signed-updates)).
   It is the secret `RELEASE_IMAGE_KEY` of the environment **Release**, a file

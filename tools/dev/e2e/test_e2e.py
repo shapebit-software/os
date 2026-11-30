@@ -1,4 +1,4 @@
-"""dev e2e (tools/dev/e2e.py), on made-up runs."""
+"""dev e2e (tools/dev/e2e/e2e.py), on made-up runs."""
 
 import json
 import re

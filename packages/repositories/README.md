@@ -10,7 +10,7 @@ dnf's settings; the image build turns them on.
 | `hyprland.repo` | The third-party COPR that Hyprland comes from, for now ([below](#hyprland)). |
 | `third-party.repo`, `third-party.asc` | ShapeBit's own repository of external packages, and the key that signs it. |
 | `no-weak-deps.conf`, `no-countme.repo` | dnf installs no weak dependencies, and does not report the computer to Fedora's mirrors. |
-| `dev external` ([external.py](../../tools/dev/external.py)) | Build an external package, and write the signed repository of them all. |
+| `dev external` ([external.py](../../tools/dev/external/external.py)) | Build an external package, and write the signed repository of them all. |
 
 ## Hyprland
 

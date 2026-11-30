@@ -17,7 +17,7 @@ import shlex
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 FEDORA = "registry.fedoraproject.org/fedora"
 
 
@@ -63,7 +63,7 @@ def changed(base, head):
 
     owners = {p.parent for tree in trees for name in tree.decode().split("\0")
               if (p := pathlib.PurePosixPath(name)).suffix == ".spec" and len(p.parts) > 3}
-    shared = {"Makefile", "images/rpmlint.toml", ".github/workflows/third-party.yml", "tools/dev/external.py"}
+    shared = {"Makefile", "images/rpmlint.toml", ".github/workflows/third-party.yml", "tools/dev/external/external.py"}
     for name in diff.decode().split("\0"):
         path = pathlib.PurePosixPath(name)
         if name in shared or path.is_relative_to("packages/repositories"):

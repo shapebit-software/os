@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs a tree's features into this running ShapeBit, as root, for
-# `make sync` (tools/dev/sync.py, tools/README.md): reads from stdin a
+# `make sync` (tools/dev/sync/sync.py, tools/README.md): reads from stdin a
 # tar of one folder per feature, each holding that feature's /usr and the
 # features it requires (`requires`); makes each feature whose files differ a
 # system extension in /run/extensions, which systemd-sysext lays over /usr

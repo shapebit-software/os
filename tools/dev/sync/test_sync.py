@@ -1,4 +1,4 @@
-"""tools/dev/sync.py, without a machine."""
+"""tools/dev/sync/sync.py, without a machine."""
 
 import io
 import pathlib

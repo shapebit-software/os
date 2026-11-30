@@ -4,7 +4,7 @@
 # match a file, the last one counts, so the default comes first.
 #
 # Each own package's License tag names the licenses of the files it installs
-# (tools/dev/conformance.py).
+# (tools/dev/conformance/conformance.py).
 version = 1
 SPDX-PackageName = "ShapeBit OS"
 SPDX-PackageSupplier = "Marcin Syngajewski"

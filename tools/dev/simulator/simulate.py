@@ -3,7 +3,7 @@ computer's display, on fake system services, apart from this computer: a
 container of the development image, which has the OS's own packages, with no
 network, a home folder of its own in BUILD, and the host's display only
 through its Wayland socket. The tree goes in as `make sync` puts it into a
-machine (tools/dev/sync.py), so `make watch MACHINE=simulator` keeps it up
+machine (tools/dev/sync/sync.py), so `make watch MACHINE=simulator` keeps it up
 to date; then session.sh runs the session, as the developer, until its window
 closes.
 

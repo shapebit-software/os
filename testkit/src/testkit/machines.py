@@ -74,7 +74,7 @@ SETTINGS = {
     "MACHINE": "vm",
 }
 
-# edk2-ovmf's 4 MB build, which openQA's machine boots too (tools/dev/e2e.py):
+# edk2-ovmf's 4 MB build, which openQA's machine boots too (tools/dev/e2e/e2e.py):
 # with the 2 MB one, the installer's check that the TPM unlocks the new volume
 # fails. The variables hold Microsoft's keys with Secure Boot on, as a factory
 # PC has, so shim starts and the image's certificate must be enrolled once.

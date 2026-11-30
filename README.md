@@ -140,5 +140,5 @@ kind of file; [REUSE.toml](REUSE.toml) says which file is under which, and
 
 A new file of another kind gets an annotation in REUSE.toml; `make validate`
 runs `reuse lint`, and each package's `License` must name the licenses of the
-files it installs ([conformance](tools/dev/conformance.py)). The software ShapeBit includes
+files it installs ([conformance](tools/dev/conformance/conformance.py)). The software ShapeBit includes
 keeps its own licenses ([guide/License.md](guide/License.md)).

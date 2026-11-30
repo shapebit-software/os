@@ -1,12 +1,13 @@
 """changed.py: which packages a change touches, for CI."""
 
-import pathlib
 import pytest
+from testkit import package_dir
+
+import changed
 
 pytestmark = pytest.mark.integration
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-import changed
+ROOT = package_dir(__file__).parents[1]
 GRAPH = changed.dependents()
 
 
@@ -21,7 +22,7 @@ def test_a_package_touches_the_packages_whose_tests_read_its_files():
 
 
 def test_the_tools_touch_every_package():
-    for path in ("tools/dev/conformance.py", "tools/dev/lint.py"):
+    for path in ("tools/dev/conformance/conformance.py", "tools/dev/lint/lint.py"):
         assert changed.touched([path], GRAPH) == set(GRAPH)
 
 

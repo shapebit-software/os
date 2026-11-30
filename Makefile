@@ -14,7 +14,7 @@ DEV := python3 tools/dev
 # Podman (`sudo podman`), or Docker. To change it everywhere, set it in the
 # environment, such as `export ENGINE=docker` in the shell's profile; CI sets
 # it in each workflow. In the development image, it is the client of the
-# host's (tools/dev/container.py).
+# host's (tools/dev/container/container.py).
 ENGINE         ?= sudo podman
 FEDORA_VERSION ?= 45
 # The images (images/, a folder each; images/README.md): the foundation that the OS
@@ -75,7 +75,7 @@ RPM            ?= sherpa-onnx
 RPMS           ?= $(BUILD)/rpms
 # The packages that lint, validate, the tests, sync, unsync, and watch work
 # on: every one, or those named, as in PACKAGE="shell colors". CI names those
-# that a change touches (tools/dev/changed.py).
+# that a change touches (tools/dev/changed/changed.py).
 PACKAGE        ?=
 # The kinds of this computer's USB devices that a VM in a window borrows,
 # camera and bluetooth, found as they are plugged in; empty lends none
@@ -83,7 +83,7 @@ PACKAGE        ?=
 DEVICES        ?= camera
 
 # The settings that cross into the development image when they are set in the
-# environment, as in `OWNER_NAME=someone make disk` (tools/dev/container.py);
+# environment, as in `OWNER_NAME=someone make disk` (tools/dev/container/container.py);
 # those on make's command line cross in MAKEFLAGS. They are this file's own,
 # set with ?= above (but ENGINE, which dev container sets there), the test settings
 # of testkit's machines.py, and those read elsewhere: test-system's IMAGE_DIGEST
@@ -341,7 +341,7 @@ unsync: ## Take make sync's changes (to PACKAGE) away again, without restarting 
 	$(DEV) sync --reset
 
 watch: ## Sync as make sync does, at once and after every change to packages/ (PACKAGE)
-	tools/dev/watch.sh $(SCOPE)
+	tools/dev/sync/watch.sh $(SCOPE)
 
 simulate: ## Run the tree's desktop in a window, on fake system services (SCENARIO=; tools/dev/simulator)
 	$(DEV) simulate

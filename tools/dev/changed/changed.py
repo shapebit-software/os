@@ -19,8 +19,8 @@ import re
 import subprocess
 import sys
 
-# The repository: this runs from it (tools/dev/).
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+# The repository: this runs from it (tools/dev/changed/).
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 PACKAGES = ROOT / "packages"
 
 

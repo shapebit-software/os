@@ -1,6 +1,6 @@
 """dev: what works on ShapeBit, never installed (tools/README.md). One
-program; each command is a module beside this one, which `dev COMMAND -h`
-explains. make calls it, in the development image, but `container`, which
+program; each command is a folder beside this file, with its module, its
+data, and its tests; `dev COMMAND -h` explains it. make calls it, in the development image, but `container`, which
 enters that image from the host.
 
 Usage: python3 tools/dev COMMAND [ARGUMENT...]"""
@@ -9,8 +9,11 @@ import importlib
 import pathlib
 import sys
 
-# testkit, the tests' library, which holds the machines and the tests share.
-sys.path.insert(1, str(pathlib.Path(__file__).resolve().parents[2] / "testkit" / "src"))
+HERE = pathlib.Path(__file__).resolve().parent
+# Each command's folder, beside this file, whose module is named for it; and
+# testkit, the tests' library, which holds the machines.
+sys.path[1:1] = [*(str(p) for p in sorted(HERE.iterdir()) if p.is_dir() and p.name not in ("tests", "__pycache__")),
+                 str(HERE.parents[1] / "testkit" / "src")]
 
 # Each command, its module, and what it does.
 COMMANDS = {
@@ -21,7 +24,7 @@ COMMANDS = {
     "changed": ("changed", "the packages that a change touches, for CI"),
     "machine": ("machine", "install, boot, reach, and update the test machines"),
     "sync": ("sync", "lay this tree over a running ShapeBit's /usr, or take it away"),
-    "simulate": ("simulator.simulate", "run the tree's desktop in a window, on fake system services"),
+    "simulate": ("simulate", "run the tree's desktop in a window, on fake system services"),
     "e2e": ("e2e", "run the end-to-end tests with openQA, or make a needle"),
 }
 
