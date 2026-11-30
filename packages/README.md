@@ -39,7 +39,7 @@ to the installed shell when running a package's lint target on its own.
 
 Tests find their package with `package_dir(__file__)`. Tests that need another
 package use `sibling(NAME, __file__)`, which skips when the other package is
-absent. See [testing](../tools/testing/README.md) for discovery and levels.
+absent. See [testing](../testing/README.md) for discovery and levels.
 [The standalone test](../tools/dev/tests/test_standalone.py) builds and
 packages Colors from an isolated directory.
 

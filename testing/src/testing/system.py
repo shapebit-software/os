@@ -19,7 +19,7 @@ import testinfra
 # modules the checks import, however pytest is started.
 sys.dont_write_bytecode = True
 
-import machines  # noqa: E402
+from testing import machines  # noqa: E402
 
 
 def pytest_addoption(parser):

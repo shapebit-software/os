@@ -11,7 +11,7 @@ import subprocess
 import time
 
 # The machines, whose sources dev e2e puts on PYTHONPATH: this file runs from a copy.
-import machines
+from testing import machines
 
 OWNER = os.environ["OWNER_NAME"]
 # The machine restarts during the modules, so each command has its own connection.

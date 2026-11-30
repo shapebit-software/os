@@ -1,4 +1,4 @@
-# Verifies every push and pull request (tools/testing/README.md#in-ci): the
+# Verifies every push and pull request (testing/README.md#in-ci): the
 # static checks and the unit and integration tests, then, when the image's
 # inputs changed, the image's system tests, built with a throwaway key; it
 # publishes nothing. A new check goes in the stage it fits.

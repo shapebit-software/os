@@ -16,7 +16,7 @@ import shlex
 import subprocess
 import sys
 
-import machines as machine
+from testing import machines as machine
 import sync
 
 HERE = pathlib.Path(__file__).resolve().parent

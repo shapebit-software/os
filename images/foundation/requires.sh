@@ -7,22 +7,23 @@
 # to PACKAGES (packages/ by default), or those of the desktop: the one at the
 # top of each feature folder, but the installer's, which is only on the medium,
 # and the desktop's composition, images/desktop/desktop.spec, beside this.
-# A tool, a folder of TOOLS (tools/ by default) with a `requires` file, is
-# what only the development image has, which runs its code from the tree; its
-# `requires`, a list of packages, may be given in place of a spec. With --check, fails on a
+# The development image alone has dev (tools/dev) and the testing library
+# (testing/), which run their code from the tree; each one's `requires`, a list
+# of packages, LISTS by default, may be given in place of a spec. With --check, fails on a
 # package of any spec or list that no longer exists in FEDORA_VERSION or
 # ShapeBit's repository, before an image build would find out; the query reads
-# only metadata. --tools names the tools.
+# only metadata. --tools names those parts.
 # Usage: requires.sh [--build] [SPEC|TOOL/requires...]   (called by the images' Containerfiles)
 #        requires.sh --check                            (called by make validate)
 #        requires.sh --tools
 set -euo pipefail
-# Where there is no tools/, as in the foundation's build, there are none.
-TOOLS=${TOOLS:-$(dirname "$(realpath "$0")")/../../tools}
+# Where there are none, as in the foundation's build, the patterns match nothing.
+root=$(dirname "$(realpath "$0")")/../..
+LISTS=${LISTS:-"$root/tools/*/requires $root/testing/requires"}
 DESKTOP=$(dirname "$(realpath "$0")")/../desktop/desktop.spec
 cd "${PACKAGES:-$(dirname "$0")/../../packages}"
-tools=()
-for list in "$TOOLS"/*/requires; do [ ! -e "$list" ] || tools+=("$(basename "$(dirname "$list")")"); done
+lists=() tools=()
+for list in $LISTS; do [ ! -e "$list" ] || { lists+=("$list"); tools+=("$(basename "$(dirname "$list")")"); }; done
 
 field=Requires check=
 case ${1:-} in
@@ -31,7 +32,7 @@ case ${1:-} in
   --tools) printf '%s\n' "${tools[@]}"; exit 0 ;;
 esac
 if (($# == 0)) && [[ -n $check ]]; then
-  set -- ./*/*.spec "$DESKTOP" "$(dirname "$DESKTOP")/../medium/medium.spec" $(printf "$TOOLS/%s/requires " "${tools[@]}")
+  set -- ./*/*.spec "$DESKTOP" "$(dirname "$DESKTOP")/../medium/medium.spec" "${lists[@]}"
 elif (($# == 0)); then
   set -- $(ls ./*/*.spec | grep -v -e '^\./installer/') "$DESKTOP"
 fi

@@ -31,4 +31,4 @@ def test_leaves_out_the_tools_which_only_the_development_image_has():
     # A tool is a folder of tools/; those with a requires list what they run with.
     assert requires("--tools") == ["dev", "testing"]
     assert "python3-pytest" not in requires()
-    assert "python3-pytest" in requires(IMAGE.parents[1] / "tools/testing/requires")
+    assert "python3-pytest" in requires(IMAGE.parents[1] / "testing/requires")

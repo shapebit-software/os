@@ -6,7 +6,11 @@ enters that image from the host.
 Usage: python3 tools/dev COMMAND [ARGUMENT...]"""
 
 import importlib
+import pathlib
 import sys
+
+# The testing library, which the machines and the tests share.
+sys.path.insert(1, str(pathlib.Path(__file__).resolve().parents[2] / "testing" / "src"))
 
 # Each command, its module, and what it does.
 COMMANDS = {
@@ -15,7 +19,7 @@ COMMANDS = {
     "conformance": ("conformance", "check that a package keeps to what every package keeps to"),
     "external": ("external", "list, build, check, and publish the external packages"),
     "changed": ("changed", "the packages that a change touches, for CI"),
-    "machine": ("machines", "install, boot, reach, and update the test machines"),
+    "machine": ("machine", "install, boot, reach, and update the test machines"),
     "sync": ("sync", "lay this tree over a running ShapeBit's /usr, or take it away"),
     "simulate": ("simulator.simulate", "run the tree's desktop in a window, on fake system services"),
     "e2e": ("e2e", "run the end-to-end tests with openQA, or make a needle"),

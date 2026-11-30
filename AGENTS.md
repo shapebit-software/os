@@ -23,7 +23,7 @@
 - What an image holds is its composition, a metapackage in `images/<image>/`, never a folder grouping.
 - External packages live in the package that needs them.
 - Verify with unit tests.
-- Test files may live anywhere in their package. Markers say the level: none (unit), `integration`, `system_*` (tools/testing/README.md). End-to-end tests test the whole medium, together in `e2e/` (e2e/README.md).
+- Test files may live anywhere in their package. Markers say the level: none (unit), `integration`, `system_*` (testing/README.md). End-to-end tests test the whole medium, together in `e2e/` (e2e/README.md).
 - A package builds from its own source archive, with its spec and native build entry point at the root. Tests use `package_dir` and `sibling` (packages/README.md).
 - Prefer built-in tools.
 - Workflows only call commands.

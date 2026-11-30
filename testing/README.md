@@ -1,10 +1,13 @@
 # Testing
 
-How ShapeBit is tested, and the tests' own tools. Every test sits in the
-`tests/` of the code it tests, which its package arranges as it likes; its
-markers say its level. This tool holds what the tests share, and, in its
-[requires](requires), every tool they run with. It runs from the tree, in the
-development image, which installs those; no image has it.
+How ShapeBit is tested, and the library that every test runs with. Tests
+live with the code they test, arranged as their package likes; their markers
+say their level. This library holds what the tests share: the pytest plugin,
+the fixtures and fakes, the system tests' fixtures, and the machines that the
+OS is tested on, which `dev machine` also runs ([tools](../tools/README.md)).
+Its [requires](requires) lists every tool the tests and the machines run with.
+It runs from the tree, in the development image, which installs those; no
+image has it, and it uses nothing of tools/.
 
 ## Levels
 
@@ -13,10 +16,10 @@ development image, which installs those; no image has it.
 | unit | A function or a class, in the test's own process | no marker; Rust's inline `#[cfg(test)]`; CTest's label `unit`; a QML test (`tst_*.qml`) | `make test-unit` |
 | integration | A program whole, on this computer, against made-up services | `pytestmark = pytest.mark.integration`; CTest's label `integration` | `make test-integration` |
 | system | The built OS on a machine: the image, the medium, the installed system, an update | one of `system_installed`, `system_image`, `system_medium`, `system_update` | `make test-system`, `test-system-image`, `test-system-medium`, `test-system-update` |
-| e2e | What a person does, through the screen, from installing on (openQA) | a module in the root's [e2e/](../../e2e/README.md), which `main.pm` loads | `make test-e2e` |
+| e2e | What a person does, through the screen, from installing on (openQA) | a module in the root's [e2e/](../e2e/README.md), which `main.pm` loads | `make test-e2e` |
 
 `make test` runs the unit and integration tests, and `make check` lint and
-validation too ([lint](../dev/lint.py)): all that needs no image, at
+validation too ([lint](../tools/dev/lint.py)): all that needs no image, at
 every push. Every command takes `PACKAGE=`, and each run leaves
 `build/results/<time>-<name>/`, with JUnit's `junit.xml`. In a package's own
 folder, `make test-unit` and `make test-integration` run its tests alone.
@@ -34,7 +37,7 @@ tests. Tools and repository steps keep their tests beside the code they exercise
 ## Rules
 
 The plugin ([plugin.py](src/testing/plugin.py)), which the root
-[pytest.ini](../../pytest.ini) loads (`-p testing.plugin` elsewhere, as
+[pytest.ini](../pytest.ini) loads (`-p testing.plugin` elsewhere, as
 tools/dev's test_standalone.py runs a package alone), reads a test's level from its markers and holds it to it:
 
 - **unit**: no network socket, no subprocess, one second a test; a test that
@@ -55,14 +58,14 @@ Integration tests are Python, whatever language the program is.
 | `src/testing/fixtures.py` | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `src/testing/fakes/`, which the simulator uses too. |
 | `src/testing/__init__.py` | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives; a tool, such as this one, has `requires` in place of a spec. |
 | `src/testing/system.py` | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
-| [machines](../dev/machines.py) | The machines, in `dev`: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
+| `src/testing/machines.py` | The machines, which `dev machine` runs: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
 | `requires` | Every tool the tests run with, which the development image installs. |
 
 ## System tests: pytest and Testinfra
 
 A system test reads the machine only through `host`, never the files where
 pytest runs. pytest runs in the development image
-([development](../../tools/README.md)), with KVM; Testinfra reaches the
+([development](../tools/README.md)), with KVM; Testinfra reaches the
 machine over SSH, so nothing is copied to or installed in the system under
 test. The engine, which runs the update registry, is the host's.
 
@@ -75,19 +78,19 @@ test. The engine, which runs the update registry, is the host's.
 - **Reboots.** A test that reboots calls `machine.reboot()`, which waits for a
   new boot; the tests after it see the machine as it came back.
 - **Updates.** `make test-system-update` moves a clone to `NEXT_ARCHIVE`'s
-  build ([test_to_next.py](../../packages/updates/tests/test_to_next.py), marked
+  build ([test_to_next.py](../packages/updates/tests/test_to_next.py), marked
   `system_update(when="before")`), runs the installed system's tests on it,
   then moves it to `NEXT2_ARCHIVE`'s and rolls back
-  ([test_rollback.py](../../packages/updates/tests/test_rollback.py),
+  ([test_rollback.py](../packages/updates/tests/test_rollback.py),
   `when="after"`). A test marked `system_installed(update=False)` stays out,
   such as the reboots that the update test does enough of. Both builds are the
   image under test as other versions
-  ([update.Containerfile](../../tools/testing/updates/Containerfile)), sealed again,
+  ([update.Containerfile](updates/Containerfile)), sealed again,
   which `make update-builds` makes in minutes.
 - **The medium.** `make disk` runs the `system_medium` tests on the booted
   medium before it installs, and `make test-system-medium` runs only them.
 - **The recovery key** stays on the host, and reaches the machine over
-  standard input ([test_recovery_key.py](../../packages/boot/tests/test_recovery_key.py)).
+  standard input ([test_recovery_key.py](../packages/boot/tests/test_recovery_key.py)).
 - **After each run**, the journal, the failed units, `bootc status`, and the
   serial console are kept with the results.
 
@@ -99,13 +102,13 @@ snapshot, so it stays byte for byte what `build/medium.img.json` records.
 
 ## End to end: openQA
 
-The end-to-end tests are in the root's [e2e/](../../e2e/README.md);
-`dev e2e` ([e2e.py](../dev/e2e.py)) runs them and `dev e2e needle` makes
+The end-to-end tests are in the root's [e2e/](../e2e/README.md);
+`dev e2e` ([e2e.py](../tools/dev/e2e.py)) runs them and `dev e2e needle` makes
 their needles.
 
 ## Machines
 
-`make disk` installs the way a person does ([machines.py](../dev/machines.py)):
+`make disk` installs the way a person does ([machines.py](src/testing/machines.py)):
 it boots the medium in QEMU with an empty disk of `DISK_SIZE`, runs the
 medium's tests, and installs through `installerctl`, the command-line client
 of the installer's D-Bus interface. It tests only a medium built from the
@@ -146,7 +149,7 @@ bootc switch 10.0.2.2:5000/shapebit-desktop:dev
 **Real hardware.** A medium built locally is signed with the development
 keys; later updates from `stable` would need the release keys enrolled too.
 Write `build/medium.img` to a USB drive of at least 8 GB with `dd`, and
-install as the [guide](../../guide/Install.md) says. To run the system
+install as the [guide](../guide/Install.md) says. To run the system
 tests on it, log in on a console (Ctrl+Alt+F3), connect to the network, allow
 root to log in with `build/vm/ssh/id_ed25519.pub`, and run
 `make test-system GUEST=ADDRESS IMAGE_DIGEST=sha256:... OWNER_NAME=... LOCALE=... KEYBOARD_LAYOUT=... TIME_ZONE=...`.
@@ -157,9 +160,9 @@ installation.
 
 | Workflow | Starts | Does |
 | --- | --- | --- |
-| Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](../dev/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
+| Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](../tools/dev/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
 | Candidate | Weekly (Monday, UTC), or by hand | Builds the image without a cache, signed with the release keys, with its sources and SBOM; installs `stable` with `os/installer:stable`, updates it to the candidate, runs the system tests and openQA's desktop modules (`FLOW=update`); if all pass, drafts the release |
-| Release | By hand | Copies the candidate to `os:<version>`, signs it, and moves `os:stable` to it, or undoes the last release; then prunes ([release](../../release/README.md)) |
+| Release | By hand | Copies the candidate to `os:<version>`, signs it, and moves `os:stable` to it, or undoes the last release; then prunes ([release](../release/README.md)) |
 | Installer | Monthly (the 1st, UTC), or by hand | Builds the installer from `os:stable`, runs the system tests and openQA in full (`FLOW=install`), and after approval publishes it |
 
 A change touches the packages with changed files, and those that depend on

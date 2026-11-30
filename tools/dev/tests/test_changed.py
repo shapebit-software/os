@@ -21,9 +21,13 @@ def test_a_package_touches_the_packages_whose_tests_read_its_files():
 
 
 def test_the_tools_touch_every_package():
-    for path in ("tools/testing/src/testing/fixtures.py", "tools/dev/conformance.py",
-                 "tools/dev/lint.py"):
+    for path in ("tools/dev/conformance.py", "tools/dev/lint.py"):
         assert changed.touched([path], GRAPH) == set(GRAPH)
+
+
+def test_the_testing_library_touches_everything():
+    # None: every package, and the library's own tests too.
+    assert changed.touched(["testing/src/testing/fixtures.py"], GRAPH) is None
 
 
 def test_a_package_without_dependents_only_touches_itself():

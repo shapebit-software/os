@@ -1,7 +1,7 @@
 # ShapeBit OS image. Run `make help` to list targets.
 # Every variable below can be overridden, e.g. `make test OWNER_NAME=someone`.
 # They configure the build; the tests' own settings, such as the first owner and
-# the installer's locale, are in tools/dev/machines.py.
+# the installer's locale, are in testing/src/testing/machines.py.
 #
 # Every target runs in the development image (tools/README.md),
 # for developers and CI alike: on the host, make builds it, then runs itself in
@@ -79,7 +79,7 @@ RPMS           ?= $(BUILD)/rpms
 PACKAGE        ?=
 # The kinds of this computer's USB devices that a VM in a window borrows,
 # camera and bluetooth, found as they are plugged in; empty lends none
-# (tools/dev/machines.py, tools/README.md#devices).
+# (testing/src/testing/machines.py, tools/README.md#devices).
 DEVICES        ?= camera
 
 # The settings that cross into the development image when they are set in the
@@ -89,7 +89,7 @@ DEVICES        ?= camera
 # of testing's machine.py, and those read elsewhere: test-system's IMAGE_DIGEST
 # and GUEST, and the simulator's SCENARIO.
 export DEV_ENV := $(filter-out ENGINE,$(shell sed -n 's/^\([A-Z][A-Z0-9_]*\) *?=.*/\1/p' Makefile)) \
-  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' tools/dev/machines.py) \
+  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' testing/src/testing/machines.py) \
   IMAGE_DIGEST GUEST SCENARIO
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 
@@ -157,7 +157,7 @@ dev-image: $(BUILD)/dev-image.built ## Build the development image (images/devel
 # what the installer builds with, and what the tools run with.
 DEV_INPUTS := images/development/Containerfile images/foundation/requires.sh packages/installer/installer.spec \
   $(foreach f,$(patsubst packages/%/Cargo.toml,%,$(wildcard packages/*/Cargo.toml)),packages/$f/$f.spec) \
-  $(wildcard tools/*/requires)
+  $(wildcard tools/*/requires) testing/requires
 $(BUILD)/dev-image.inputs: FORCE
 	$(call record,DEV_IMAGE=$(DEV_IMAGE) $(DEV_INPUTS))
 $(BUILD)/dev-image.id: FORCE
@@ -165,7 +165,7 @@ $(BUILD)/dev-image.id: FORCE
 # Without Docker's provenance attestation, as the foundation (images/foundation/build.sh).
 $(BUILD)/dev-image.built: $(BUILD)/foundation.built $(BUILD)/dev-image.inputs $(BUILD)/dev-image.id $(DEV_INPUTS)
 	BUILDX_NO_DEFAULT_ATTESTATIONS=1 $(ENGINE) build -t $(DEV_IMAGE) --build-arg FOUNDATION=$(FOUNDATION) \
-	  -f images/development/Containerfile --build-context images=images --build-context tools=tools packages
+	  -f images/development/Containerfile --build-context images=images --build-context tools=tools --build-context testing=testing packages
 	@$(call engine-id,$(DEV_IMAGE),$(BUILD)/dev-image.id)
 	touch $@
 
@@ -184,15 +184,15 @@ endif
 else
 # In the development image.
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE $(DEV_ENV)
-# The tests (tools/testing/README.md): in the tests/ of the code they test,
+# The tests (testing/README.md): in the tests/ of the code they test,
 # of PACKAGE or every one; each level by its markers: none, a unit test
 # (-m unit), integration, or a system_* one. Each run's results go in
 # RESULTS/<time>-NAME.
 PYTEST := python3 -m pytest --rootdir=.
 # PACKAGE's folders, or none for every package; and whether package $1 is in
-# scope. A name is a package, a tool (dev or testing, in tools/), or a folder of the
-# root with code, such as release, for lint, validate, and the tests.
-TOP := images release e2e
+# scope. A name is a package, dev (tools/dev), or a folder of the
+# root with code, such as release or testing, for lint, validate, and the tests.
+TOP := images release e2e testing
 $(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec tools/$p/)$(filter $p,$(TOP)),,\
   $(error PACKAGE=$p: no packages/$p/$p.spec, no tools/$p/, nor one of $(TOP))))
 SCOPE := $(foreach p,$(PACKAGE),$(if $(filter $p,$(TOP)),$p,$(if $(wildcard tools/$p/),tools/$p,packages/$p)))
@@ -281,7 +281,7 @@ test-integration: ## Run the integration tests: pytest's marked integration, and
 	$(if $(call scoped,installer),$(call ctest,integration))
 
 # A container of the image, with nothing installed in it, which Testinfra
-# reaches through the engine (tools/testing/src/testing/system.py).
+# reaches through the engine (testing/src/testing/system.py).
 test-system-image: $(call need,desktop) ## Build the image and run its system tests; nothing boots
 	$(SYSTEM) -m system_image $(TESTS) --machine=container://$(DESKTOP_IMAGE) --run=image
 
@@ -353,7 +353,7 @@ ssh: ## Open a root shell in the running machine
 	$(MACHINES) ssh
 
 # On a disposable clone of the installed disk; or with GUEST=ADDRESS, on a
-# system that runs already, such as another computer (tools/testing/README.md).
+# system that runs already, such as another computer (testing/README.md).
 test-system: $(if $(GUEST),,$(call need,test-system-image disk)) ## Install, then run the installed system's tests on a clone of it, or on GUEST=address
 	$(SYSTEM) -m system_installed $(TESTS) $(if $(GUEST),--machine=ssh://$(GUEST) --run=$(GUEST),--machine=clone --run=installed)
 
@@ -362,10 +362,10 @@ test-system-medium: $(call need,medium) ## Boot the medium with a new disk and r
 
 update-builds: $(UPDATE_TAGS:%=$(BUILD)/desktop-%.tar) ## Make the newer builds that the update test moves through (UPDATE_TAGS)
 
-# The image under test as DESKTOP_IMAGE's tag TAG, and version IMAGE_VERSION.TAG (tools/testing/updates/Containerfile).
+# The image under test as DESKTOP_IMAGE's tag TAG, and version IMAGE_VERSION.TAG (testing/updates/Containerfile).
 $(UPDATE_TAGS:%=$(BUILD)/desktop-%.tar): $(BUILD)/desktop-%.tar: $(call unless-skipped,desktop,$(DESKTOP_ARCHIVE)) \
-  tools/testing/updates/Containerfile images/seal/seal.sh $(KEYS)
-	images/seal/seal.sh tools/testing/updates/Containerfile "$${DESKTOP_IMAGE%:*}:$*" $@ \
+  testing/updates/Containerfile images/seal/seal.sh $(KEYS)
+	images/seal/seal.sh testing/updates/Containerfile "$${DESKTOP_IMAGE%:*}:$*" $@ \
 	  --build-arg OS=$(DESKTOP_IMAGE) --build-arg IMAGE_VERSION=$(IMAGE_VERSION).$*
 
 # On the next build, the installed system's tests run too, between the

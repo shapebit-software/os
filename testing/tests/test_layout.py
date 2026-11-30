@@ -6,7 +6,7 @@ import re
 
 from testing import package_dir
 
-ROOT = package_dir(__file__).parents[1]
+ROOT = package_dir(__file__).parent
 SKIPPED = {".git", "build", "__pycache__", "node_modules"}
 # What tests/ holds, in any folders: pytest's tests, Qt's (CTest's, and the QML
 # tests that the plugin runs), fixtures, and CTest's list; anything in a data/
@@ -63,8 +63,8 @@ def test_a_package_builds_alone_not_with_its_neighbours():
     assert wrong == []
 
 
-def test_the_tools_are_the_program_dev_and_the_library_testing_and_no_package():
-    assert TOOLS == {"dev", "testing"}
+def test_the_tools_are_the_program_dev_and_no_package():
+    assert TOOLS == {"dev"}
     assert [t for t in TOOLS if next((ROOT / "tools" / t).glob("*.spec"), None)] == []
 
 

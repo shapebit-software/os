@@ -1,9 +1,9 @@
-"""The machines that the OS is tested on (tools/README.md): QEMU with Secure Boot
+"""The machines that the OS is tested on (testing/README.md): QEMU with Secure Boot
 firmware and a software TPM, as a PC has, reached over SSH with the
 development key, which QEMU passes as the systemd credential
 ssh.authorized_keys.root; nothing is baked into a disk. The checks' fixtures
 (system.py), openQA's (e2e/lib/sut.py), `make disk`, `make vm`,
-`make ssh`, `make publish` and `make sync` (sync.py) all use this.
+`make ssh`, `make publish` and `make sync` (tools/dev) all use this.
 
 The test settings are here, in SETTINGS, each overridable from the
 environment; the build's, such as BUILD and MEDIUM, come from the Makefile.
@@ -41,8 +41,8 @@ import sys
 import tempfile
 import time
 
-# The repository the machines are run from: this file's, in tools/dev/.
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+# The repository the machines are run from: this file's, in testing/src/testing/.
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 # The test settings, and their defaults; "{NAME}" is setting NAME, such as
 # the Makefile's BUILD. VM holds what `make disk` installed and `make vm`
@@ -74,7 +74,7 @@ SETTINGS = {
     "MACHINE": "vm",
 }
 
-# edk2-ovmf's 4 MB build, which openQA's machine boots too (e2e.py):
+# edk2-ovmf's 4 MB build, which openQA's machine boots too (tools/dev/e2e.py):
 # with the 2 MB one, the installer's check that the TPM unlocks the new volume
 # fails. The variables hold Microsoft's keys with Secure Boot on, as a factory
 # PC has, so shim starts and the image's certificate must be enrolled once.

@@ -2,17 +2,16 @@
 
 import json
 import os
-import pathlib
 import re
 import subprocess
 
 import pytest
-import machines
+from testing import machines, package_dir
 
 pytestmark = pytest.mark.integration
 
 
-ROOT = pathlib.Path(__file__).resolve().parents[3]
+ROOT = package_dir(__file__).parent
 
 
 @pytest.fixture

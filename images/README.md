@@ -27,12 +27,12 @@ fedora-bootc
 | [medium/](medium/) | The installer medium: `write.sh` writes it to `build/medium.img`. |
 | [seal/](seal/) | Sealing: `seal.sh` builds a bootable image and seals it with its signed UKI, saved as an OCI archive; `keys.sh` makes the keys it signs with ([Keys](#keys)). |
 | [rpms.sh](rpms.sh), [rpmlint.toml](rpmlint.toml) | Building ShapeBit's packages from their folders, and the rpmlint findings that are accepted. |
-| [outputs.py](outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testing](../tools/testing/README.md)) and [release/](../release/README.md) read build outputs through it. |
+| [outputs.py](outputs.py) | What an image archive is (its digest, its labels) and the record of a medium made from one; the tests ([testing](../testing/README.md)) and [release/](../release/README.md) read build outputs through it. |
 
 CI tags the sealed OS `os/candidate:<version>`; once its tests pass,
 Release copies it, unchanged, to `os:<version>` and `os:stable`
 ([release](../release/README.md)). How the built OS is tested is in
-[`tools/testing/`](../tools/testing/README.md); the development image's own scripts are
+[`testing/`](../testing/README.md); the development image's own scripts are
 in [`tools/`](../tools/README.md). The commands are in the
 [README](../README.md#usage) at the root.
 

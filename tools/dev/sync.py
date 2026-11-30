@@ -23,7 +23,7 @@ import subprocess
 import sys
 import tarfile
 
-import machines as machine
+from testing import machines as machine
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
