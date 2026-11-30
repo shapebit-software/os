@@ -1,0 +1,66 @@
+"""dev setup's decisions and the dev launcher, without touching this computer."""
+
+import importlib.machinery
+import importlib.util
+import pathlib
+import sys
+
+from testkit import package_dir
+
+import setup
+
+loader = importlib.machinery.SourceFileLoader("launcher", str(pathlib.Path(__file__).with_name("dev")))
+spec = importlib.util.spec_from_loader("launcher", loader)
+launcher = importlib.util.module_from_spec(spec)
+loader.exec_module(launcher)
+
+ROOT = package_dir(__file__).parents[1]
+
+
+def tools(*present):
+    return lambda name: f"/usr/bin/{name}" if name in present else None
+
+
+def test_engine_in_the_environment_wins():
+    assert setup.engine({"ENGINE": "podman"}, tools("docker"), lambda _: True)[0] == "podman"
+
+
+def test_docker_when_this_user_may_use_its_socket():
+    assert setup.engine({}, tools("docker", "podman"), lambda _: True)[0] == "docker"
+
+
+def test_rootful_podman_when_docker_is_out_of_reach():
+    assert setup.engine({}, tools("docker", "podman"), lambda _: False)[0] == "sudo podman"
+
+
+def test_docker_out_of_reach_alone_says_how_to_reach_it():
+    chosen, why = setup.engine({}, tools("docker"), lambda _: False)
+    assert chosen is None and "group docker" in why
+
+
+def test_no_engine_says_what_to_install():
+    assert setup.engine({}, tools(), lambda _: False) == (None, "install Docker or Podman (README.md#requirements)")
+
+
+def test_what_the_host_lacks():
+    assert setup.missing(tools("git", "make"), lambda _: True) == []
+    lacks = setup.missing(tools("git"), lambda _: False)
+    assert lacks[0].startswith("make:") and lacks[1].startswith("/dev/kvm:")
+
+
+def test_local_settings_replace_only_the_engine():
+    once = setup.local_settings("", "docker")
+    assert once == f"{setup.HEADER}\nENGINE ?= docker\n"
+    again = setup.local_settings(once + "DEVICES ?= camera\n", "sudo podman")
+    assert again == f"{setup.HEADER}\nDEVICES ?= camera\nENGINE ?= sudo podman\n"
+
+
+def test_the_launcher_finds_its_checkout_from_any_folder_in_it():
+    assert launcher.checkout(ROOT / "packages" / "shell" / "quickshell") == ROOT
+    assert launcher.checkout(pathlib.Path("/")) is None
+
+
+def test_the_launcher_runs_make_in_the_checkout_and_setup_on_the_host():
+    assert launcher.command(ROOT, ["vm", "DEVICES="]) == ["make", "-C", str(ROOT), "vm", "DEVICES="]
+    assert launcher.command(ROOT, []) == ["make", "-C", str(ROOT), "help"]
+    assert launcher.command(ROOT, ["setup"]) == [sys.executable, str(ROOT / "tools/dev/dev.py"), "setup"]

@@ -15,6 +15,9 @@ DEV := python3 tools/dev/dev.py
 # environment, such as `export ENGINE=docker` in the shell's profile; CI sets
 # it in each workflow. In the development image, it is the client of the
 # host's (tools/dev/container.py).
+# This computer's own settings, such as ENGINE, which `dev setup` writes
+# (tools/dev/setup/setup.py); Git ignores the file.
+-include local.mk
 ENGINE         ?= sudo podman
 FEDORA_VERSION ?= 45
 # The images (images/, a folder each; images/README.md): the foundation that the OS

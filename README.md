@@ -10,7 +10,14 @@ to a login screen, which opens the [desktop](packages/shell/).
 
 ```bash
 git clone https://github.com/shapebit-software/os.git
+python3 os/tools/dev/dev.py setup
 ```
+
+`dev setup` checks what the computer needs, chooses the container engine,
+and, asking first, installs the VM devices' rule, the `dev` launcher, and the
+development image. Then `dev GOAL` is `make GOAL` from anywhere in the
+checkout, such as `dev check` or `dev vm`
+([tools](tools/README.md#getting-started)).
 
 ## Development
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""dev: what works on ShapeBit, never installed (tools/README.md). One
-program; each command is a folder beside this file, with its module, its
-data, and its tests; `dev COMMAND -h` explains it. make calls it, in the development image, but `container`, which
-enters that image from the host.
+"""dev: what works on ShapeBit, never installed in an image (tools/README.md).
+One program; each command is a folder beside this file, with its module, its
+data, and its tests, and `dev.py COMMAND -h` explains it. make calls it in the
+development image; `container`, which enters that image, and `setup`, which
+prepares this computer, run on the host. `dev setup` also installs the dev
+launcher, which runs make from anywhere in a checkout (setup/dev).
 
 Usage: python3 tools/dev/dev.py COMMAND [ARGUMENT...]"""
 
@@ -27,6 +29,7 @@ COMMANDS = {
     "sync": ("sync", "lay this tree over a running ShapeBit's /usr, or take it away"),
     "simulate": ("simulate", "run the tree's desktop in a window, on fake system services"),
     "e2e": ("e2e", "run the end-to-end tests with openQA, or make a needle"),
+    "setup": ("setup", "prepare this computer for developing ShapeBit, with the dev launcher"),
 }
 
 
