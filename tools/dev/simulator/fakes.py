@@ -19,7 +19,7 @@ import tomllib
 import dbusmock
 
 # The fakes that the simulator and the integration tests share.
-TEMPLATES = pathlib.Path(__file__).resolve().parents[3] / "testkit/src/testkit/fakes"
+TEMPLATES = pathlib.Path(__file__).resolve().parents[3] / "testkit/fixtures/fakes"
 
 
 def load(path):

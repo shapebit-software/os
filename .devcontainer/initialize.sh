@@ -2,7 +2,7 @@
 # Runs on the host before an editor opens the dev container (devcontainer.json):
 # builds the development image, then writes .env for compose.yaml: this
 # repository's path, KVM, and the groups of Docker's socket and of KVM, which
-# the container's user joins, as tools/dev/container/container.py does.
+# the container's user joins, as tools/dev/container.py does.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 make dev-image ENGINE=docker

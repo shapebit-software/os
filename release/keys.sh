@@ -7,7 +7,7 @@
 # Usage: keys.sh (called by `make release-key`)
 set -euo pipefail
 : "${KEYS_DIR:?}"
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 
 # `make clean` removes build/.
 case $(realpath -m "$KEYS_DIR")/ in

@@ -28,8 +28,9 @@ README, and what it adds to the compositor (`shortcuts.lua`). Each part of the
 feature has a folder of its own, named for what it does, with its code, data,
 and tests: the assistant's `daemon/`, `actions/`, `models/`, and `skills/`;
 capture's `camera/` and `silence/`; dictation's `input/` and `recognition/`.
-A package that is a single part, such as identity or sound, stays flat. The
-tests of the whole package, such as its system tests, are in its `tests/`
+A package that is a single part, such as identity or sound, stays flat, and no
+folder holds a single file. The tests of the whole package, such as its system
+tests, sit at its root, or in its `tests/` when there are several
 ([testing](../testkit/README.md#layout)).
 
 The [repository tools](../tools/README.md) check and test these packages.

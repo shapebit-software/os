@@ -7,7 +7,7 @@
 # the TPM2 key slot is bound to, so that each key can be replaced on its own
 # (../README.md#keys). Existing keys are kept: a new one would need enrolling
 # again. RSA-2048 is what shim and every TPM2 accept. The key that signs
-# releases for updates is the release's (release/keys/keys.sh).
+# releases for updates is the release's (release/keys.sh).
 # Usage: keys.sh           (called by `make`)
 #        keys.sh --release (called by `make release-key`)
 set -euo pipefail

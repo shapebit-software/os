@@ -9,10 +9,10 @@ import re
 from testkit import package_dir
 
 ROOT = package_dir(__file__).parent
-SKIPPED = {".git", "build", "__pycache__", "node_modules"}
-# What tests/ holds, in any folders: pytest's tests, Qt's (CTest's, and the QML
-# tests that the plugin runs), fixtures, and CTest's list; anything in a data/
-# folder. The root's e2e/ is openQA's, whose tests/ holds its modules.
+SKIPPED = {".git", "build", "__pycache__", "node_modules", "target", ".vscode", ".idea"}
+# What tests/ holds: pytest's tests, Qt's (CTest's, and the QML tests that the
+# plugin runs), fixtures, and CTest's list; and their data, but no other code.
+# The root's e2e/ is openQA's, whose tests/ holds its modules.
 TEST = re.compile(r"(test_.+\.py|tst_.+\.(cpp|qml|py)|conftest\.py|CMakeLists\.txt)$")
 
 
@@ -29,8 +29,8 @@ def test_every_file_in_tests_is_named_for_its_kind():
         if "tests" not in path.parts or path.parts[0] == "e2e":
             continue
         inside = path.parts[len(path.parts) - path.parts[::-1].index("tests"):]
-        if "data" not in inside[:-1] and not TEST.match(inside[-1]):
-            wrong.append(f"{path}: tests/ holds test_*.py, tst_*, conftest.py, CMakeLists.txt, and data/")
+        if path.suffix in (".py", ".cpp") and not TEST.match(inside[-1]):
+            wrong.append(f"{path}: tests/ holds test_*.py, tst_*, conftest.py, CMakeLists.txt, and their data")
     assert wrong == []
 
 
@@ -120,3 +120,20 @@ def test_the_maps_name_every_folder():
     assert [f for f in sorted(root) if f"| `{f}/`" not in readme] == []
     tools = (ROOT / "tools/README.md").read_text()
     assert [t for t in sorted(TOOLS) if f"[{t}/](" not in tools] == []
+
+
+# Folders whose single file a tool names: Claude Code's, GitHub's actions, the agents' skills,
+# Cargo's settings, a package's license notices, and systemd's drop-ins.
+ONE_FILE = re.compile(r"^(\.claude|\.github/actions/[^/]+|\.agents/skills/[^/]+|packages/[^/]+/\.cargo"
+                      r"|packages/licenses/notices/[^/]+|.*\.d)$")
+
+
+def test_no_folder_holds_a_single_file():
+    """A single file stays where its folder would be (AGENTS.md)."""
+    by_folder, folders = {}, set()
+    for path in files():
+        by_folder.setdefault(path.parent.as_posix(), []).append(path)
+        folders.update(parent.as_posix() for parent in path.parents[1:])
+    alone = [folder for folder, names in by_folder.items()
+             if folder != "." and len(names) == 1 and folder not in folders and not ONE_FILE.match(folder)]
+    assert sorted(alone) == []

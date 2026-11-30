@@ -16,9 +16,9 @@ the jobs that only release run it on the runner, without the development image.
 | --- | --- |
 | `release.py` | The command line that the workflows call; only that. |
 | [desktop/](desktop/desktop.py) | The desktop, in order: a candidate pushed to `os/candidate` with its sources and SBOM, then its draft release, notes, and record; then `os:stable`, which computers update from: promote (sign, verify as computers do), undo, prune. |
-| [medium/](medium/medium.py) | The installer medium: the desktop it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
+| [medium.py](medium.py) | The installer medium: the desktop it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
 | [registry/](registry/registry.py) | What they share: the GHCR packages, the trust files, commands, skopeo copies, OCI artifacts of plain files, pushed and pulled with [ORAS](https://oras.land) from its pinned image, registry digests, GitHub's releases. |
-| [keys/](keys/keys.sh) | Makes the release image key once ([Signing](#signing)). |
+| [keys.sh](keys.sh) | Makes the release image key once ([Signing](#signing)). |
 | [sources/](sources/README.md) | The source RPMs of each build, which the licenses ask for. |
 | [sbom/](sbom/README.md) | The software bill of materials of each build, for license reviews and security scanners. |
 
@@ -81,12 +81,12 @@ A release is signed, as it is promoted, with its own key; the boot files were
 signed when the build was sealed ([images](../images/README.md#keys)).
 
 - **The release image key** (`release-image.key`, sigstore, made by
-  `make release-key` with no passphrase, [keys.sh](keys/keys.sh)) signs each release's image as the
+  `make release-key` with no passphrase, [keys.sh](keys.sh)) signs each release's image as the
   Release workflow promotes it; computers accept updates only with its
   signature ([packages/updates](../packages/updates/README.md#signed-updates)).
   It is the secret `RELEASE_IMAGE_KEY` of the environment **Release**, a file
   on the runner only while `release.py promote` runs
-  ([test_workflows.py](../.github/tests/test_workflows.py)); its public half,
+  ([test_workflows.py](../.github/test_workflows.py)); its public half,
   `packages/updates/trust/release-image.pub`, is committed, and every build trusts it.
   If it leaks, its holder can offer updates that computers accept, but only
   from `ghcr.io/shapebit-software/os`, and they boot only if Secure Boot's key

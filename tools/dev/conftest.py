@@ -5,4 +5,4 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(p) for p in sorted(HERE.iterdir()) if p.is_dir() and p.name not in ("tests", "__pycache__")]
+sys.path[:0] = [str(HERE), *(str(p) for p in sorted(HERE.iterdir()) if p.is_dir() and p.name not in ("tests", "__pycache__"))]

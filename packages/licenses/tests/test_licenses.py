@@ -84,7 +84,7 @@ def test_settings_component_displays_the_local_license(host):
     # file it runs.
     result = host.run(
         'root=$(mktemp -d) && ln -s /usr/share/desktop/shell/*/ "$root/" && '
-        'cp /packages/licenses/tests/data/viewer.qml "$root/viewer.qml" && '
+        'cp /packages/licenses/tests/viewer.qml "$root/viewer.qml" && '
         'env QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QML_IMPORT_PATH="$root" '
         'XDG_RUNTIME_DIR="$root/runtime" XDG_CONFIG_HOME="$root/config" XDG_CACHE_HOME="$root/cache" '
         'timeout 25 qs -p "$root/viewer.qml"')

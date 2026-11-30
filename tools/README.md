@@ -12,12 +12,12 @@ which has no copy of this tree.
 
 | Command | Module | What it does |
 | --- | --- | --- |
-| `container` | [container.py](dev/container/container.py) | `make dev`, and every goal: runs a command in the development image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. It runs on the host, with Python's standard library alone. |
+| `container` | [container.py](dev/container.py) | `make dev`, and every goal: runs a command in the development image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. It runs on the host, with Python's standard library alone. |
 | `lint` | [lint.py](dev/lint/lint.py) | `make lint`: the shell, Python, Rust ([rustfmt.toml](dev/lint/rustfmt.toml)), and QML's JavaScript; `--qml` prints the folders that the packages' QML lint imports from this checkout. |
 | `conformance` | [conformance.py](dev/conformance/conformance.py) | What every package keeps to ([packages](../packages/README.md)), checked on one package; its tests run it on every package. |
 | `external` | [external.py](dev/external/external.py) | The external packages ([repositories](../packages/repositories/README.md)): their recipes, `make rpm`, their licenses for `make validate`, and their publishing, for the Third-party packages workflow. |
 | `changed` | [changed.py](dev/changed/changed.py) | The packages that a change touches, which CI checks. |
-| `machine` | [machine.py](dev/machine/machine.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too, from testkit ([machines.py](../testkit/src/testkit/machines.py)); [vm-devices.rules](../testkit/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
+| `machine` | [machine.py](dev/machine.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too, from testkit ([machines.py](../testkit/machines/__init__.py)); [vm-devices.rules](../testkit/machines/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
 | `sync` | [sync.py](dev/sync/sync.py) | `make sync`, `unsync`, and `watch` ([watch.sh](dev/sync/watch.sh)): installs this tree's features into a running ShapeBit; [apply.sh](dev/sync/apply.sh) is what it runs as root there. |
 | `simulate` | [simulator/](dev/simulator/README.md) | `make simulate`: the tree's desktop in a window, on fake system services. |
 | `e2e` | [e2e.py](dev/e2e/e2e.py) | `make test-e2e`, the end-to-end tests ([e2e](../e2e/README.md)), and `e2e needle`, which makes their needles. |
@@ -75,7 +75,7 @@ On the host, `make` builds the foundation and the development image the first
 time and whenever they change, then runs itself there with the same goals and
 settings: settings on its command line cross as they are, and those in the
 environment, such as `OWNER_NAME`, when the Makefile sets them with `?=` or
-they are test settings of `testkit/src/testkit/machines.py` (`DEV_ENV`).
+they are test settings of `testkit/machines/__init__.py` (`DEV_ENV`).
 make's own `-o` does not cross; `SKIP=desktop` names the prerequisites that
 count as built. In the image, `make` runs targets as they are. The image, the installer
 medium, the disk, and the update test's builds are files under `build/`, made
@@ -185,10 +185,10 @@ make devices                          # and lend the camera again
 
 A USB device opens only for root unless a rule says otherwise, so this
 computer lets the group `kvm`, whose members run VMs, open cameras and
-Bluetooth radios, once ([vm-devices.rules](../testkit/vm-devices.rules)):
+Bluetooth radios, once ([vm-devices.rules](../testkit/machines/vm-devices.rules)):
 
 ```sh
-sudo cp testkit/vm-devices.rules /etc/udev/rules.d/70-vm-devices.rules
+sudo cp testkit/machines/vm-devices.rules /etc/udev/rules.d/70-vm-devices.rules
 sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=usb
 ```
 

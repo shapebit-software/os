@@ -36,7 +36,7 @@ def test_vars_name_the_runs_paths(tmp_path):
 def test_the_case_holds_the_tests_and_their_needles(tmp_path):
     run.assemble(tmp_path)
     assert (tmp_path / "main.pm").exists() and (tmp_path / "lib" / "sut.py").exists()
-    assert (tmp_path / "tests" / "installer" / "install.py").exists()
+    assert (tmp_path / "tests" / "install.py").exists()
     assert (tmp_path / "needles" / "desktop.png").exists()
     # Their own tests stay behind.
     assert not list(tmp_path.rglob("test_*.py"))
@@ -44,9 +44,11 @@ def test_the_case_holds_the_tests_and_their_needles(tmp_path):
 
 def test_every_module_that_main_pm_loads_is_in_the_case(tmp_path):
     run.assemble(tmp_path)
-    lists = re.findall(r"qw\(([^)]*)\)|'(\w+/\w+)'", (tmp_path / "main.pm").read_text())
-    modules = [name for words, single in lists for name in (words.split() or [single])]
-    assert "shell/settings" in modules and "updates/update" in modules
+    text = (tmp_path / "main.pm").read_text()
+    # The qw() lists, and the IDs quoted inside a flow's brackets.
+    modules = [name for words in re.findall(r"qw\(([^)]*)\)", text) for name in words.split()]
+    modules += [name for inside in re.findall(r"\[([^\]]*)\]", text) for name in re.findall(r"'(\w+)'", inside)]
+    assert "settings" in modules and "update" in modules
     assert [m for m in modules if not (tmp_path / "tests" / f"{m}.py").exists()] == []
 
 

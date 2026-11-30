@@ -9,7 +9,8 @@ from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
-SOURCE = package_dir(__file__) / "src"
+# The repository's root, where the package testkit is.
+SOURCE = package_dir(__file__).parent
 # testkit.system runs the machines (machines.py, beside it).
 TESTS = {
     "tests/system/test_a_rollback.py": 'import pytest\npytestmark = pytest.mark.system_update(when="after")\n'

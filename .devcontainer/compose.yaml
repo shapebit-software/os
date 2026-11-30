@@ -1,5 +1,5 @@
 # The dev container (devcontainer.json): the development image as make runs
-# it (tools/dev/container/container.py), with this repository at its path on the host, the
+# it (tools/dev/container.py), with this repository at its path on the host, the
 # host's network, KVM, and the host's Docker. initialize.sh writes .env.
 services:
   development:

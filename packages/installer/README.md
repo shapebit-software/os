@@ -109,7 +109,7 @@ To install for real, in a VM, use `make medium-vm` from the repository root.
 | `ui/`        | `installer`: the Qt Quick pages.                          |
 | `ctl/`       | `installerctl`: command-line client for tests and debugging. |
 | `units.preset` | Enables the units. Each program keeps its unit and supporting configuration beside its code. |
-| `tests/` | CTest tests named `tst_*`, and Python tests named `test_*.py`; the openQA installation scenarios are in the root's [e2e](../../e2e/tests/installer/). |
+| `tests/` | CTest tests named `tst_*`, and Python tests named `test_*.py`; the openQA installation scenarios are in the root's [e2e](../../e2e/tests/). |
 
 ## Not yet implemented
 

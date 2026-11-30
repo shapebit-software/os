@@ -33,8 +33,9 @@ refuses belongs at the next one.
 A test of one file or program sits beside it, named for it: `test_<name>.py`
 or `tst_<name>.qml`, such as `daemon/test_assistant.py` beside the assistant's
 program, or `services/tst_bars.qml` beside `bars.js`. A test of the whole, such
-as a system test of the installed package, or a check of every file, is in the
-`tests/` of what it tests: a package, an image, or the repository. Native
+as a system test of the installed package, or a check of every file, sits at
+the root of what it tests: a package, an image, or the repository; in its
+`tests/` when there are several. Native
 suites stay where their tool looks: CTest's in the installer's `tests/`, Rust's
 inline. Pytest collects them all, and `tst_*.qml` too, wherever they are; the
 markers, not the folder, say the level. Install rules leave tests out, and
@@ -42,7 +43,7 @@ conformance fails on an installed one ([conformance](../tools/dev/conformance/co
 
 ## Rules
 
-The plugin ([plugin.py](src/testkit/plugin.py)), which the root
+The plugin ([plugin/](plugin/__init__.py)), which the root
 [pytest.ini](../pytest.ini) loads (`-p testkit.plugin` elsewhere, as
 tools/dev's test_standalone.py runs a package alone), reads a test's level from its markers and holds it to it:
 
@@ -60,11 +61,11 @@ Integration tests are Python, whatever language the program is.
 
 | File | What it is |
 | --- | --- |
-| `src/testkit/plugin.py` | The levels' rules, and the QML tests' runner. |
-| `src/testkit/fixtures.py` | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `src/testkit/fakes/`, which the simulator uses too. |
-| `src/testkit/__init__.py` | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives: the nearest folder above the test with a spec, or a folder of `tools/` or of the root, such as this one. |
-| `src/testkit/system.py` | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
-| `src/testkit/machines.py` | The machines, which `dev machine` runs: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
+| [plugin/](plugin/__init__.py) | The levels' rules, and the QML tests' runner. |
+| [fixtures/](fixtures/__init__.py) | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `fixtures/fakes/`, which the simulator uses too. |
+| [`__init__.py`](__init__.py) | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives: the nearest folder above the test with a spec, or a folder of `tools/` or of the root, such as this one. |
+| [system/](system/__init__.py) | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
+| [machines/](machines/__init__.py) | The machines, which `dev machine` runs: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
 
 ## System tests: pytest and Testinfra
 
@@ -90,7 +91,7 @@ test. The engine, which runs the update registry, is the host's.
   `when="after"`). A test marked `system_installed(update=False)` stays out,
   such as the reboots that the update test does enough of. Both builds are the
   image under test as other versions
-  ([update.Containerfile](updates/Containerfile)), sealed again,
+  ([update.Containerfile](updates.Containerfile)), sealed again,
   which `make update-builds` makes in minutes.
 - **The medium.** `make disk` runs the `system_medium` tests on the booted
   medium before it installs, and `make test-system-medium` runs only them.
@@ -113,7 +114,7 @@ their needles.
 
 ## Machines
 
-`make disk` installs the way a person does ([machines.py](src/testkit/machines.py)):
+`make disk` installs the way a person does ([machines](machines/__init__.py)):
 it boots the medium in QEMU with an empty disk of `DISK_SIZE`, runs the
 medium's tests, and installs through `installerctl`, the command-line client
 of the installer's D-Bus interface. It tests only a medium built from the

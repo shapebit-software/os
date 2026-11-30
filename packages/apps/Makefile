@@ -47,7 +47,7 @@ install: ## Install into DESTDIR
 # folder, and what it adds there (packages/shell/quickshell/services/Features.qml).
 	install -Dm644 -t $(data)/shell/apps $(filter-out app-center/feature.qml app-center/tst_%,$(wildcard app-center/*.qml)) app-center/qmldir
 	install -Dm644 app-center/feature.qml $(data)/shell/features/apps.qml
-	install -Dm644 -t $(data)/browsers browsers/fedora.filter
+	install -Dm644 -t $(data)/browsers fedora.filter
 	install -Dm644 -t $(userunit) flatpak/app-update.service flatpak/app-update.timer
 	install -d $(userunit)/timers.target.wants
 	ln -sf ../app-update.timer $(userunit)/timers.target.wants/app-update.timer

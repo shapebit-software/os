@@ -7,9 +7,9 @@ together here, in openQA's own layout:
 | Path | What it is |
 | --- | --- |
 | `main.pm` | The order of the modules: `FLOW=install` tests the medium and the desktop it installed; `FLOW=update` installs, updates to the candidate, then tests its desktop. |
-| `tests/AREA/` | The modules, Python through Inline::Python, by the part of the OS they go through, such as `installer/` or `login/`. |
+| `tests/` | The modules, Python through Inline::Python, each named for what a person does, such as `install.py` or `login.py`. |
 | `needles/` | The pictures that the modules match, each with its JSON. |
-| `lib/sut.py` | The state beneath the screen, over SSH, through the [machines](../testkit/src/testkit/machines.py). |
+| `lib/sut.py` | The state beneath the screen, over SSH, through the [machines](../testkit/machines/__init__.py). |
 | `vars.json` | The fixed variables of every run. |
 
 `make test-e2e FLOW=install|update` runs them without a server, with
@@ -28,6 +28,6 @@ the candidate runs, so only the tree's needles are used.
   state, such as `Installer page: <name>` in the journal.
 - When the UI changes on purpose, change its needle in the same commit:
   `python3 tools/dev e2e needle SCREENSHOT TAG X Y WIDTH HEIGHT ...`.
-- A new module goes in `tests/AREA/` and in `main.pm`'s order.
+- A new module goes in `tests/` and in `main.pm`'s order.
 - After a failure, the run's `pool/testresults/` keeps each step's screenshot,
   and `pool/` the log and `video.webm`.

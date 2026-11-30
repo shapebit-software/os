@@ -41,8 +41,8 @@ import sys
 import tempfile
 import time
 
-# The repository the machines are run from: this file's, in testkit/src/testkit/.
-ROOT = pathlib.Path(__file__).resolve().parents[3]
+# The repository the machines are run from: this file's, in testkit/machines/.
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 # The test settings, and their defaults; "{NAME}" is setting NAME, such as
 # the Makefile's BUILD. VM holds what `make disk` installed and `make vm`

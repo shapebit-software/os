@@ -8,7 +8,8 @@ from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
-SOURCE = package_dir(__file__) / "src"
+# The repository's root, where the package testkit is.
+SOURCE = package_dir(__file__).parent
 
 
 @pytest.fixture

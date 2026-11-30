@@ -20,7 +20,7 @@ queue, and `app-update.timer` updates the apps daily.
   recommended apps ([guide](../../guide/Apps.md)) are on by default.
 - **Searches run locally**, on the catalogue Flatpak downloads.
 - **Browsers** come from Flathub, but Chromium from Fedora's Flatpak
-  ([fedora.filter](browsers/fedora.filter)). Chrome is Flathub's package, which
+  ([fedora.filter](fedora.filter)). Chrome is Flathub's package, which
   downloads Google's build and checks it.
 - **ShapeBit never redistributes a third party's binaries**: they come from
   Flathub or the vendor. Other remotes may come as an advanced, per-person

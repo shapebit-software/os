@@ -1,7 +1,7 @@
 # ShapeBit OS image. Run `make help` to list targets.
 # Every variable below can be overridden, e.g. `make test OWNER_NAME=someone`.
 # They configure the build; the tests' own settings, such as the first owner and
-# the installer's locale, are in testkit/src/testkit/machines.py.
+# the installer's locale, are in testkit/machines/__init__.py.
 #
 # Every target runs in the development image (tools/README.md),
 # for developers and CI alike: on the host, make builds it, then runs itself in
@@ -14,7 +14,7 @@ DEV := python3 tools/dev
 # Podman (`sudo podman`), or Docker. To change it everywhere, set it in the
 # environment, such as `export ENGINE=docker` in the shell's profile; CI sets
 # it in each workflow. In the development image, it is the client of the
-# host's (tools/dev/container/container.py).
+# host's (tools/dev/container.py).
 ENGINE         ?= sudo podman
 FEDORA_VERSION ?= 45
 # The images (images/, a folder each; images/README.md): the foundation that the OS
@@ -79,17 +79,17 @@ RPMS           ?= $(BUILD)/rpms
 PACKAGE        ?=
 # The kinds of this computer's USB devices that a VM in a window borrows,
 # camera and bluetooth, found as they are plugged in; empty lends none
-# (testkit/src/testkit/machines.py, tools/README.md#devices).
+# (testkit/machines/__init__.py, tools/README.md#devices).
 DEVICES        ?= camera
 
 # The settings that cross into the development image when they are set in the
-# environment, as in `OWNER_NAME=someone make disk` (tools/dev/container/container.py);
+# environment, as in `OWNER_NAME=someone make disk` (tools/dev/container.py);
 # those on make's command line cross in MAKEFLAGS. They are this file's own,
 # set with ?= above (but ENGINE, which dev container sets there), the test settings
 # of testkit's machines.py, and those read elsewhere: test-system's IMAGE_DIGEST
 # and GUEST, and the simulator's SCENARIO.
 export DEV_ENV := $(filter-out ENGINE,$(shell sed -n 's/^\([A-Z][A-Z0-9_]*\) *?=.*/\1/p' Makefile)) \
-  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' testkit/src/testkit/machines.py) \
+  $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' testkit/machines/__init__.py) \
   IMAGE_DIGEST GUEST SCENARIO
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 
@@ -198,7 +198,7 @@ $(foreach p,$(PACKAGE),$(if $(wildcard packages/$p/$p.spec tools/$p/)$(filter $p
 SCOPE := $(foreach p,$(PACKAGE),$(if $(filter $p,$(TOP)),$p,$(if $(wildcard tools/$p/),tools/$p,packages/$p)))
 scoped = $(if $(PACKAGE),$(filter $1,$(PACKAGE)),$1)
 # Pytest finds tests recursively inside each selected package, tool or step.
-TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(patsubst %/,%,$(wildcard tools/*/)) $(TOP) .github/tests)
+TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(patsubst %/,%,$(wildcard tools/*/)) $(TOP) .github/test_workflows.py)
 TESTS := $(patsubst %/,%,$(dir $(filter %.spec,$(TESTS)))) $(filter-out %.spec,$(TESTS))
 junit = --junitxml=$(BUILD)/results/$(shell date -u +%Y%m%dT%H%M%SZ)-$1/junit.xml
 # The installer's CTest tests labelled $1.
@@ -281,7 +281,7 @@ test-integration: ## Run the integration tests: pytest's marked integration, and
 	$(if $(call scoped,installer),$(call ctest,integration))
 
 # A container of the image, with nothing installed in it, which Testinfra
-# reaches through the engine (testkit/src/testkit/system.py).
+# reaches through the engine (testkit/system/__init__.py).
 test-system-image: $(call need,desktop) ## Build the image and run its system tests; nothing boots
 	$(SYSTEM) -m system_image $(TESTS) --machine=container://$(DESKTOP_IMAGE) --run=image
 
@@ -362,10 +362,10 @@ test-system-medium: $(call need,medium) ## Boot the medium with a new disk and r
 
 update-builds: $(UPDATE_TAGS:%=$(BUILD)/desktop-%.tar) ## Make the newer builds that the update test moves through (UPDATE_TAGS)
 
-# The image under test as DESKTOP_IMAGE's tag TAG, and version IMAGE_VERSION.TAG (testkit/updates/Containerfile).
+# The image under test as DESKTOP_IMAGE's tag TAG, and version IMAGE_VERSION.TAG (testkit/updates.Containerfile).
 $(UPDATE_TAGS:%=$(BUILD)/desktop-%.tar): $(BUILD)/desktop-%.tar: $(call unless-skipped,desktop,$(DESKTOP_ARCHIVE)) \
-  testkit/updates/Containerfile images/seal/seal.sh $(KEYS)
-	images/seal/seal.sh testkit/updates/Containerfile "$${DESKTOP_IMAGE%:*}:$*" $@ \
+  testkit/updates.Containerfile images/seal/seal.sh $(KEYS)
+	images/seal/seal.sh testkit/updates.Containerfile "$${DESKTOP_IMAGE%:*}:$*" $@ \
 	  --build-arg OS=$(DESKTOP_IMAGE) --build-arg IMAGE_VERSION=$(IMAGE_VERSION).$*
 
 # On the next build, the installed system's tests run too, between the
@@ -379,7 +379,7 @@ test-e2e: ## Run the end-to-end tests of the built medium itself, with openQA (F
 
 release-key: ## Generate the missing release keys once, in KEYS_DIR outside build/; store them safely
 	images/seal/keys.sh --release
-	release/keys/keys.sh
+	release/keys.sh
 
 # The signing keys.
 $(KEYS) &:

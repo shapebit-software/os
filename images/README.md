@@ -123,7 +123,7 @@ replaced on its own:
   do. They are the secrets `RELEASE_SECUREBOOT_KEY` and `RELEASE_PCR_KEY` of
   the GitHub environment **Signing**, used only by the build jobs of the
   Candidate and Installer workflows on `main`, and removed from the runner
-  before tests run ([test_workflows.py](../.github/tests/test_workflows.py)).
+  before tests run ([test_workflows.py](../.github/test_workflows.py)).
   Inside a build, only the steps that sign see them, as build secrets.
 - Both are RSA-2048, which shim and every TPM accept. Firmware and shim don't
   check certificate dates; replacing a key retires it.

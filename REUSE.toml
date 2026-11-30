@@ -72,7 +72,7 @@ path = [
   "packages/login/compositor.lua",
   "packages/*/shortcuts.lua",
   "packages/splash/plymouth/boot.plymouth",
-  "packages/apps/browsers/fedora.filter",
+  "packages/apps/fedora.filter",
   "packages/**/*.asc",
   "packages/**/*.pub",
   "packages/assistant/skills/*.md",

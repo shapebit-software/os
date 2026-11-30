@@ -131,7 +131,7 @@ def test_other_users_cannot_reach_the_backend(succeeds):
 # What the medium holds of ShapeBit's: its composition, the packages it needs
 # (medium.spec), each of which needs nothing of ShapeBit's that the medium lacks.
 COMPOSITION = {"shapebit-medium"} | set(re.findall(r"^Requires:\s*(shapebit-\S+) = ",
-                                                  (pathlib.Path(__file__).parents[1] / "medium.spec").read_text(), re.M))
+                                                  (pathlib.Path(__file__).parent / "medium.spec").read_text(), re.M))
 
 
 def test_the_medium_holds_its_composition_each_at_the_images_version(sh):

@@ -5,7 +5,7 @@ and the image key only while a release is promoted (images/README.md#keys, relea
 import pathlib
 import re
 
-GITHUB = pathlib.Path(__file__).parents[1]
+GITHUB = pathlib.Path(__file__).parent
 USES = re.compile(r"^\s*(?:-\s*)?uses:\s*(\S+)(.*)$")
 PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
 

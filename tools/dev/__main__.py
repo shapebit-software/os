@@ -11,9 +11,9 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 # Each command's folder, beside this file, whose module is named for it; and
-# testkit, the tests' library, which holds the machines.
+# the repository's root, for testkit, the tests' library, which holds the machines.
 sys.path[1:1] = [*(str(p) for p in sorted(HERE.iterdir()) if p.is_dir() and p.name not in ("tests", "__pycache__")),
-                 str(HERE.parents[1] / "testkit" / "src")]
+                 str(HERE.parents[1])]
 
 # Each command, its module, and what it does.
 COMMANDS = {

@@ -45,7 +45,7 @@ def test_a_build_setting_comes_only_from_make(build, monkeypatch):
 
 
 def test_make_passes_every_setting_into_the_development_image():
-    # tools/dev/container/container.py passes only the variables that DEV_ENV names;
+    # tools/dev/container.py passes only the variables that DEV_ENV names;
     # ENGINE becomes the client of the host's engine there.
     makefile = (ROOT / "Makefile").read_text()
     names = set(subprocess.run(["make", "-s", "--no-print-directory", "--eval", "dev-env: ; @echo $(DEV_ENV)", "dev-env"],
