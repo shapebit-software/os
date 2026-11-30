@@ -4,8 +4,8 @@ In the pipeline: beside it, not in it. What works on ShapeBit: what checks,
 tests, and runs this tree, for developers and CI alike. Nothing here is
 installed in an image, and no package includes it; `make` calls it.
 
-**[dev/](dev/)** is one program, `python3 tools/dev COMMAND`, whose commands
-are its modules; `python3 tools/dev` lists them, and `dev COMMAND -h` explains
+**[dev/](dev/)** is one program, `python3 tools/dev/dev.py COMMAND`, whose commands
+are its modules; `python3 tools/dev/dev.py` lists them, and `dev COMMAND -h` explains
 one. It is Python, but where Bash is simpler: `watch.sh`, the simulator's
 `session.sh`, and `apply.sh`, which runs as root on the machine it syncs to,
 which has no copy of this tree.

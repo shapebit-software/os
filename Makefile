@@ -8,7 +8,7 @@
 # it. Only the host's container engine works outside it, through its socket.
 
 # dev, the program that works on ShapeBit: every goal but the builds calls it.
-DEV := python3 tools/dev
+DEV := python3 tools/dev/dev.py
 
 # The host's container engine, which builds and runs every image: rootful
 # Podman (`sudo podman`), or Docker. To change it everywhere, set it in the

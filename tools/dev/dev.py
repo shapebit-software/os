@@ -1,9 +1,10 @@
+#!/usr/bin/env python3
 """dev: what works on ShapeBit, never installed (tools/README.md). One
 program; each command is a folder beside this file, with its module, its
 data, and its tests; `dev COMMAND -h` explains it. make calls it, in the development image, but `container`, which
 enters that image from the host.
 
-Usage: python3 tools/dev COMMAND [ARGUMENT...]"""
+Usage: python3 tools/dev/dev.py COMMAND [ARGUMENT...]"""
 
 import importlib
 import pathlib

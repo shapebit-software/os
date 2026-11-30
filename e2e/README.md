@@ -27,7 +27,7 @@ the candidate runs, so only the tree's needles are used.
 - Use a needle only where the picture is what is tested. Elsewhere, wait on
   state, such as `Installer page: <name>` in the journal.
 - When the UI changes on purpose, change its needle in the same commit:
-  `python3 tools/dev e2e needle SCREENSHOT TAG X Y WIDTH HEIGHT ...`.
+  `python3 tools/dev/dev.py e2e needle SCREENSHOT TAG X Y WIDTH HEIGHT ...`.
 - A new module goes in `tests/` and in `main.pm`'s order.
 - After a failure, the run's `pool/testresults/` keeps each step's screenshot,
   and `pool/` the log and `video.webm`.

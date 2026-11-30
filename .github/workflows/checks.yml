@@ -36,7 +36,7 @@ jobs:
         if: github.event_name == 'push' || github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python3 tools/dev changed "$BASE" | tee -a "$GITHUB_ENV"
+        run: python3 tools/dev/dev.py changed "$BASE" | tee -a "$GITHUB_ENV"
       - uses: ./.github/actions/runner
       # In the development image (images/desktop/Containerfile), as on a developer's computer.
       - name: Development image

@@ -1,5 +1,5 @@
 """dev's commands, each in its folder with its module, for their tests, which
-import them by name, as dev's __main__.py does."""
+import them by name, as dev.py does."""
 
 import pathlib
 import sys
