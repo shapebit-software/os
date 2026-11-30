@@ -149,6 +149,10 @@ $(BUILD)/foundation.built: $(BUILD)/foundation.inputs $(BUILD)/foundation.id $(F
 clean: ## Remove build outputs, or only those of STAGE, a folder of build/ (STAGE=vm: the installed machine)
 	rm -rf $(BUILD)$(if $(STAGE),/$(STAGE))
 
+# The goals with a window on the host's display or the host's USB devices:
+# only the host's make gives the development image those (dev container --desktop).
+DESKTOP_GOALS := vm medium-vm simulate devices
+
 ifndef IN_DEV_IMAGE
 # On the host: the development image, then every other goal in it, all in one
 # run of make there; the VMs' windows on the host session's display, and
@@ -183,12 +187,15 @@ ifneq ($(GOALS),)
 .PHONY: $(GOALS)
 $(firstword $(GOALS)): development
 	$(if $(filter test-e2e,$(GOALS)),DEV_NETWORK=private) \
-	  $(DEV) container $(if $(filter vm medium-vm simulate devices,$(GOALS)),--desktop) $(MAKE) $(GOALS)
+	  $(DEV) container $(if $(filter $(DESKTOP_GOALS),$(GOALS)),--desktop) $(MAKE) $(GOALS)
 $(wordlist 2,$(words $(GOALS)),$(GOALS)): $(firstword $(GOALS)) ; @:
 endif
 
 else
 # In the development image.
+ifneq ($(and $(filter $(DESKTOP_GOALS),$(MAKECMDGOALS)),$(if $(WAYLAND_DISPLAY),,no display)),)
+$(error $(filter $(DESKTOP_GOALS),$(MAKECMDGOALS)) needs the host's display and devices: run it on the host, not in make enter)
+endif
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE $(DEV_ENV)
 # The tests (testkit/README.md): in the tests/ of the code they test,
 # of PACKAGE or every one; each level by its markers: none, a unit test
