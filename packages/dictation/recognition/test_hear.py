@@ -15,7 +15,7 @@ import threading
 import time
 
 import pytest
-from testing import package_dir
+from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 

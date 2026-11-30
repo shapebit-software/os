@@ -4,7 +4,7 @@ repository, and on a made-up one."""
 import textwrap
 
 import pytest
-from testing import package_dir
+from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 

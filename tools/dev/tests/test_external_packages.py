@@ -6,7 +6,7 @@ gets exactly what was reviewed; and the feature requires the package it holds.""
 import re
 
 import pytest
-from testing import package_dir
+from testkit import package_dir
 
 import external as discovery
 

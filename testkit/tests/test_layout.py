@@ -4,7 +4,7 @@ import os
 import pathlib
 import re
 
-from testing import package_dir
+from testkit import package_dir
 
 ROOT = package_dir(__file__).parent
 SKIPPED = {".git", "build", "__pycache__", "node_modules"}

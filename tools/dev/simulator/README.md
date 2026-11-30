@@ -51,7 +51,7 @@ calls = [
 
 A new scenario is a new file; a new service is a new table, by its template's
 name. Where dbusmock's template lacks what the shell reads, such as a method
-or a property of a newer version, `fakes/NAME.py` of [testing](../../../testing/README.md) takes its place: it
+or a property of a newer version, `fakes/NAME.py` of [testkit](../../../testkit/README.md) takes its place: it
 imports dbusmock's and adds only that, and says why. Integration tests share
 them (the `fake` fixture).
 

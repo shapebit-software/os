@@ -31,7 +31,7 @@ import string
 import subprocess
 import sys
 
-from testing import machines
+from testkit import machines
 
 HERE = pathlib.Path(__file__).resolve().parent
 
@@ -142,7 +142,7 @@ def main(argv):
 
     # isotovideo works in its pool; its output also goes to the results.
     env = os.environ | {"LC_ALL": "C.UTF-8", "SSH_KEY": str(key), "SSH_PORT": SSH_PORT, "OWNER_NAME": owner,
-                        "PYTHONPATH": str(machines.ROOT / "testing" / "src")}
+                        "PYTHONPATH": str(machines.ROOT / "testkit" / "src")}
     with open(run / "isotovideo.log", "w") as log, \
             subprocess.Popen(["isotovideo", "-d"], cwd=pool, env=env, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, text=True, errors="replace") as engine:

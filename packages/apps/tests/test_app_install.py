@@ -8,7 +8,7 @@ import pathlib
 import signal
 import subprocess
 import time
-from testing import package_dir
+from testkit import package_dir
 import pytest
 
 pytestmark = pytest.mark.integration

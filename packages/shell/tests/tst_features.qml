@@ -1,6 +1,6 @@
 // What features add to the shell, merged into its own
 // (packages/shell/quickshell/services/features.js), run with qmltestrunner by the
-// testing plugin.
+// testkit's plugin.
 import QtQuick
 import QtTest
 import "features.js" as Merge

@@ -7,7 +7,7 @@ import pathlib
 import tarfile
 
 import pytest
-from testing import package_dir
+from testkit import package_dir
 
 HERE = package_dir(__file__)
 

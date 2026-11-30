@@ -5,7 +5,7 @@ feature.qml's shortcuts)."""
 
 import re
 
-from testing import package_dir, sibling
+from testkit import package_dir, sibling
 
 # What a binding sends: shell("NAME"), shortcuts.shell("NAME"), switch("NAME").
 SENT = re.compile(r'\b(?:shell|switch)\("([a-z-]+)"\)')

@@ -1,5 +1,5 @@
 """What the system tests share (../../README.md), a pytest plugin that the
-make targets of the system tests load (-p testing.system). `host` is
+make targets of the system tests load (-p testkit.system). `host` is
 Testinfra's view of the machine under test, which --machine chooses:
 container://IMAGE, a container of the image, which Testinfra reaches through
 the engine (make test-system-image); clone, a disposable clone of the
@@ -19,7 +19,7 @@ import testinfra
 # modules the checks import, however pytest is started.
 sys.dont_write_bytecode = True
 
-from testing import machines  # noqa: E402
+from testkit import machines  # noqa: E402
 
 
 def pytest_addoption(parser):

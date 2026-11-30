@@ -27,8 +27,7 @@ def test_leaves_out_the_installer_which_is_only_on_the_medium():
     assert "cmake" in requires("--build", "installer/installer.spec")
 
 
-def test_leaves_out_the_tools_which_only_the_development_image_has():
-    # A tool is a folder of tools/; those with a requires list what they run with.
-    assert requires("--tools") == ["dev", "testing"]
+def test_leaves_out_what_only_the_development_image_has():
+    # Its composition lists what dev and the tests run with.
     assert "python3-pytest" not in requires()
-    assert "python3-pytest" in requires(IMAGE.parents[1] / "testing/requires")
+    assert "python3-pytest" in requires(IMAGE.parent / "development/development.spec")

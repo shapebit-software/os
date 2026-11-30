@@ -1,6 +1,6 @@
 """The system under test, as commands see it: pairs what the screen shows with
 the state underneath. Access is the development SSH key that QEMU passes as a
-systemd credential, as for every machine (testing's machine.py); nothing is baked
+systemd credential, as for every machine (testkit's machines.py); nothing is baked
 into the medium."""
 
 import json
@@ -11,7 +11,7 @@ import subprocess
 import time
 
 # The machines, whose sources dev e2e puts on PYTHONPATH: this file runs from a copy.
-from testing import machines
+from testkit import machines
 
 OWNER = os.environ["OWNER_NAME"]
 # The machine restarts during the modules, so each command has its own connection.

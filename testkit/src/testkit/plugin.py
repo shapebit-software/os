@@ -23,7 +23,7 @@ import tempfile
 
 import pytest
 
-from testing import package_dir
+from testkit import package_dir
 
 SYSTEM = ("system_installed", "system_image", "system_medium", "system_update")
 
@@ -44,7 +44,7 @@ def pytest_addoption(parser):
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "unit: a unit test, which the testing plugin marks: one with no level's marker")
+    config.addinivalue_line("markers", "unit: a unit test, which testkit's plugin marks: one with no level's marker")
 
 
 def pytest_ignore_collect(collection_path, config):

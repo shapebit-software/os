@@ -15,8 +15,8 @@ import threading
 import time
 
 import pytest
-from testing.fixtures import serve
-from testing import package_dir
+from testkit.fixtures import serve
+from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 

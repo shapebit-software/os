@@ -4,7 +4,7 @@ import textwrap
 
 import pytest
 
-from testing import package_dir
+from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
@@ -20,7 +20,7 @@ def run(pytester, monkeypatch):
     def start(files, *args):
         pytester.makeini(textwrap.dedent("""\
             [pytest]
-            addopts = --import-mode=importlib -p testing.plugin -p no:cacheprovider
+            addopts = --import-mode=importlib -p testkit.plugin -p no:cacheprovider
             testing_unit_timeout = 0.5
             testing_integration_timeout = 2
             markers =

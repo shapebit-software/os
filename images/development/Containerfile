@@ -1,59 +1,45 @@
 # check=skip=InvalidDefaultArgInFrom
-# The development image: the foundation, FOUNDATION, with every tool that
-# works on ShapeBit (tools/README.md). make builds it (dev-image) and runs every
-# target in it, for developers and CI alike.
+# The development image: the foundation, FOUNDATION, with what works on
+# ShapeBit: its composition, development.spec, lists what dev (tools/dev) and
+# the tests (testkit/) run with, whose code runs from the tree (tools/README.md).
+# make builds it (dev-image) and runs every target in it, for developers and CI
+# alike; only the engine that builds the images stays on the host, which its
+# client here reaches (tools/dev/container.py).
 # Built with packages/ as the context: a folder with a spec is a package
 # (packages/README.md); images/ is the context images, mounted at /run/images.
-# The tools' lists of what they run with are the context tools.
 ARG FOUNDATION
 
 # The foundation, which the OS also starts from, so the desktop under
-# development runs on the OS's own packages, and only the tools here. make
-# builds it (dev-image) and runs every target in it, for developers and CI
-# alike; only the engine that builds the images stays on the host, which its
-# client here reaches (tools/dev/container.py).
+# development runs on the OS's own packages, and only the tools here.
 
 # Only what the installer and the features with Rust programs (a Cargo.toml)
-# build with, and what the tools and the tests run with (the `requires` of
-# tools/dev and testing, from the build contexts tools and testing), so that the installs below run again only when that
-# changes, not with every change to a package: make builds this image again
-# whenever a spec or a tool's list changes.
+# build with, and the composition's Requires, so that the installs below run
+# again only when those change, not with every change to a package: make
+# builds this image again whenever a spec changes.
 FROM ${FOUNDATION} AS development-needs
-RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
-    --mount=type=bind,from=tools,target=/run/tools --mount=type=bind,from=testing,target=/run/testing <<'EOF'
+RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images <<'EOF'
 set -euo pipefail
 export PACKAGES=/src
 mkdir /out
 /run/images/foundation/requires.sh --build installer/installer.spec \
   $(cd /src && ls */Cargo.toml | sed 's|\(.*\)/Cargo.toml|\1/\1.spec|') >/out/build
-LISTS='/run/tools/*/requires /run/testing/requires' /run/images/foundation/requires.sh \
-  /run/tools/*/requires /run/testing/requires >/out/tools
+/run/images/foundation/requires.sh /run/images/development/development.spec >/out/composition
 EOF
 
 FROM ${FOUNDATION} AS development
+# What the installer and the Rust programs build with.
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,from=development-needs,source=/out,target=/run/needs \
-    dnf -y install \
-    # Building and packaging: rpmspec and rpmbuild, the license notices' tool,
-    # which unpacks RPMs (cpio), OpenSSL for the signing keys, xz for the
-    # media, and skopeo for the registries.
-    git make python3 rpm-build cpio openssl xz skopeo \
-    # The client of a host's Docker, with BuildKit's (dev container); Podman, already
-    # here, is the client of a host's Podman.
-    docker-cli docker-buildx \
-    # What the installer and the Rust programs build with.
-    $(cat /run/needs/build) \
-    # make watch's file events.
-    inotify-tools
+    dnf -y install $(cat /run/needs/build)
 
-# What the tools run with, each tool's `requires` (tools/): building packages, lint and validate, the unit
-# and integration tests (with the fake system services that the simulator uses
-# too), the machines of the system tests and make vm, and openQA's engine. Their
-# code runs from the tree. Weak dependencies are off: os-autoinst's bring QEMU
-# for every architecture.
+# The composition (development.spec): building and packaging, lint and
+# validate, the unit and integration tests (with the fake system services that
+# the simulator uses too), the machines of the system tests and make vm, and
+# openQA's engine. Weak dependencies are off: os-autoinst's bring QEMU for
+# every architecture.
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,from=development-needs,source=/out,target=/run/needs \
-    dnf -y install --setopt=install_weak_deps=False $(cat /run/needs/tools)
+    dnf -y install --setopt=install_weak_deps=False $(cat /run/needs/composition)
 
 # /home is a folder here, not the bootc image's link to /var/home, so that the
 # developer's folders, which dev container mounts at their paths on the host, resolve

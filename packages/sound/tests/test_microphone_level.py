@@ -5,7 +5,7 @@ counts as no one recording."""
 import os
 import struct
 import subprocess
-from testing import package_dir
+from testkit import package_dir
 import pytest
 
 pytestmark = pytest.mark.integration

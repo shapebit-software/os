@@ -3,7 +3,7 @@ license it gives a file has a text, which a package's tarball carries: the repos
 
 import tomllib
 
-from testing import package_dir
+from testkit import package_dir
 
 HERE = package_dir(__file__)
 ROOT = HERE.parents[1]

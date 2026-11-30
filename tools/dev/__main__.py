@@ -9,8 +9,8 @@ import importlib
 import pathlib
 import sys
 
-# The testing library, which the machines and the tests share.
-sys.path.insert(1, str(pathlib.Path(__file__).resolve().parents[2] / "testing" / "src"))
+# testkit, the tests' library, which holds the machines and the tests share.
+sys.path.insert(1, str(pathlib.Path(__file__).resolve().parents[2] / "testkit" / "src"))
 
 # Each command, its module, and what it does.
 COMMANDS = {

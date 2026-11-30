@@ -1,10 +1,10 @@
 """The packages that a change touches, so that CI checks only those
-(testing/README.md): the packages with changed files, and those that depend on
+(testkit/README.md): the packages with changed files, and those that depend on
 them, again and again: whose specs require them, or whose tests read their
 files (packages/NAME/ in a test); every package is built, linted, and tested
 with the tools (tools/), so a change to one touches every package.
 A change anywhere else, such as
-to the Makefile or to what all packages share, such as testing/, touches everything; one only to
+to the Makefile or to what all packages share, such as testkit/, touches everything; one only to
 documentation touches none of them, but is checked as everything is.
 
 Prints PACKAGE=, with the packages, or empty for every package, for

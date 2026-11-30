@@ -1,4 +1,4 @@
-"""The machines that the OS is tested on (testing/README.md): QEMU with Secure Boot
+"""The machines that the OS is tested on (testkit/README.md): QEMU with Secure Boot
 firmware and a software TPM, as a PC has, reached over SSH with the
 development key, which QEMU passes as the systemd credential
 ssh.authorized_keys.root; nothing is baked into a disk. The checks' fixtures
@@ -41,7 +41,7 @@ import sys
 import tempfile
 import time
 
-# The repository the machines are run from: this file's, in testing/src/testing/.
+# The repository the machines are run from: this file's, in testkit/src/testkit/.
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 # The test settings, and their defaults; "{NAME}" is setting NAME, such as
@@ -531,7 +531,7 @@ def installed():
 def test_installer(machine, medium):
     """Runs the system_medium tests on machine, which booted medium; whether
     they passed."""
-    return subprocess.run([sys.executable, "-m", "pytest", "-c", ROOT / "pytest.ini", "-p", "testing.system",
+    return subprocess.run([sys.executable, "-m", "pytest", "-c", ROOT / "pytest.ini", "-p", "testkit.system",
                            f"--rootdir={ROOT}", "-m", "system_medium", ROOT / "packages", ROOT / "images",
                            f"--machine=ssh://127.0.0.1:{machine.port}", "--run=medium"],
                           env=os.environ | {"IMAGE_DIGEST": recorded(medium, "image_digest")}).returncode == 0

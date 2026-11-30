@@ -1,4 +1,4 @@
-"""The testing library (testing/README.md): the pytest plugin that holds every
+"""testkit, the library that the tests run with (testkit/README.md): the pytest plugin that holds every
 test to its level, the fixtures that tests share, and the machines that the
 system tests run on; and how a test finds its package's files, wherever the
 package lives: in this repository, or in one of its own."""
@@ -7,18 +7,21 @@ import pathlib
 
 
 def is_package(folder):
-    """A package, with its spec; or a part that only the development image
-    has, such as tools/dev or testing, with its `requires` list instead."""
-    return (folder / f"{folder.name}.spec").exists() or (folder / "requires").is_file()
+    """A package, with its spec; or what only the development image runs from
+    the tree: a folder of tools/, such as tools/dev, or a folder of the root
+    beside packages/, such as testkit or release."""
+    return folder.is_dir() and ((folder / f"{folder.name}.spec").exists() or folder.parent.name == "tools"
+                                or (folder.name != "packages" and (folder.parent / "packages").is_dir()))
 
 
 def package_dir(test_file):
-    """The folder of the package, or of tools/dev or testing, that the test
-    file test_file belongs to: the nearest above it with a spec or a `requires`."""
+    """The folder of the package, or of tools/dev, testkit, or another folder of
+    the root, that the test file test_file belongs to: the nearest above it
+    that is_package."""
     for folder in pathlib.Path(test_file).resolve().parents:
         if is_package(folder):
             return folder
-    raise LookupError(f"{test_file}: no package folder, with a spec or a requires, above it")
+    raise LookupError(f"{test_file}: no package folder above it")
 
 
 def sibling(name, test_file):

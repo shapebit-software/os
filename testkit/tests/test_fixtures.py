@@ -4,7 +4,7 @@ import http.server
 import subprocess
 import urllib.request
 
-from testing.fixtures import serve
+from testkit.fixtures import serve
 import pytest
 
 pytestmark = pytest.mark.integration
@@ -50,7 +50,7 @@ def test_the_system_bus_is_the_tests_own(system_bus):
 def test_a_fake_is_a_made_up_service_on_the_tests_bus(fake, system_bus):
     fake("upower")
     assert "org.freedesktop.UPower" in system_bus.list_names()
-    # One of testing's own, which adds what dbusmock's lacks.
+    # One of testkit's own, which adds what dbusmock's lacks.
     fake("networkmanager")
     manager = system_bus.get_object("org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager")
     assert manager.GetAllDevices(dbus_interface="org.freedesktop.NetworkManager") == []

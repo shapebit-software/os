@@ -13,8 +13,8 @@ import subprocess
 import tarfile
 
 import pytest
-from testing.fixtures import serve
-from testing import package_dir, sibling
+from testkit.fixtures import serve
+from testkit import package_dir, sibling
 
 pytestmark = pytest.mark.integration
 

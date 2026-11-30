@@ -4,7 +4,7 @@ ffmpeg command for the preview alone or with a recording."""
 import importlib.machinery
 import importlib.util
 import subprocess
-from testing import package_dir
+from testkit import package_dir
 import pytest
 
 pytestmark = pytest.mark.integration

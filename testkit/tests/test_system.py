@@ -5,12 +5,12 @@ import textwrap
 
 import pytest
 
-from testing import package_dir
+from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
 SOURCE = package_dir(__file__) / "src"
-# testing.system runs the machines (machines.py, beside it).
+# testkit.system runs the machines (machines.py, beside it).
 TESTS = {
     "tests/system/test_a_rollback.py": 'import pytest\npytestmark = pytest.mark.system_update(when="after")\n'
                                        "def test_rollback():\n    pass\n",
@@ -27,7 +27,7 @@ def collected(pytester, monkeypatch, *args):
     monkeypatch.setenv("PYTHONPATH", str(SOURCE))
     pytester.makeini(textwrap.dedent("""\
         [pytest]
-        addopts = --import-mode=importlib -p testing.plugin -p testing.system -p no:pytest11.testinfra
+        addopts = --import-mode=importlib -p testkit.plugin -p testkit.system -p no:pytest11.testinfra
           -p no:cacheprovider
         markers =
             system_installed: x

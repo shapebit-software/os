@@ -17,7 +17,7 @@ which has no copy of this tree.
 | `conformance` | [conformance.py](dev/conformance.py) | What every package keeps to ([packages](../packages/README.md)), checked on one package; its tests run it on every package. |
 | `external` | [external.py](dev/external.py) | The external packages ([repositories](../packages/repositories/README.md)): their recipes, `make rpm`, their licenses for `make validate`, and their publishing, for the Third-party packages workflow. |
 | `changed` | [changed.py](dev/changed.py) | The packages that a change touches, which CI checks. |
-| `machine` | [machine.py](dev/machine.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too, from the testing library ([machines.py](../testing/src/testing/machines.py)); [vm-devices.rules](../testing/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
+| `machine` | [machine.py](dev/machine.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too, from testkit ([machines.py](../testkit/src/testkit/machines.py)); [vm-devices.rules](../testkit/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
 | `sync` | [sync.py](dev/sync.py) | `make sync`, `unsync`, and `watch` ([watch.sh](dev/watch.sh)): installs this tree's features into a running ShapeBit; [apply.sh](dev/apply.sh) is what it runs as root there. |
 | `simulate` | [simulator/](dev/simulator/README.md) | `make simulate`: the tree's desktop in a window, on fake system services. |
 | `e2e` | [e2e.py](dev/e2e.py) | `make test-e2e`, the end-to-end tests ([e2e](../e2e/README.md)), and `e2e needle`, which makes their needles. |
@@ -26,11 +26,12 @@ Its tests are in [dev/tests/](dev/tests/): among them, that a package builds
 alone (`test_standalone.py`) and that every spec parses as rpm reads it
 (`test_specs.py`).
 
-dev uses the root's [testing/](../testing/README.md), the library that the
+dev uses the root's [testkit/](../testkit/README.md), the library that the
 tests run with, for the machines; nothing uses dev.
 
-Its [requires](dev/requires) lists what it runs with, which the development
-image installs: [Containerfile](../images/development/Containerfile), the
+What it runs with is the development image's composition,
+[development.spec](../images/development/development.spec), which the image
+installs: [Containerfile](../images/development/Containerfile), the
 foundation with what the installer builds with and what dev and the tests run
 with. CI uses it too.
 
@@ -74,7 +75,7 @@ On the host, `make` builds the foundation and the development image the first
 time and whenever they change, then runs itself there with the same goals and
 settings: settings on its command line cross as they are, and those in the
 environment, such as `OWNER_NAME`, when the Makefile sets them with `?=` or
-they are test settings of `testing/src/testing/machines.py` (`DEV_ENV`).
+they are test settings of `testkit/src/testkit/machines.py` (`DEV_ENV`).
 make's own `-o` does not cross; `SKIP=desktop` names the prerequisites that
 count as built. In the image, `make` runs targets as they are. The image, the installer
 medium, the disk, and the update test's builds are files under `build/`, made
@@ -184,10 +185,10 @@ make devices                          # and lend the camera again
 
 A USB device opens only for root unless a rule says otherwise, so this
 computer lets the group `kvm`, whose members run VMs, open cameras and
-Bluetooth radios, once ([vm-devices.rules](../testing/vm-devices.rules)):
+Bluetooth radios, once ([vm-devices.rules](../testkit/vm-devices.rules)):
 
 ```sh
-sudo cp testing/vm-devices.rules /etc/udev/rules.d/70-vm-devices.rules
+sudo cp testkit/vm-devices.rules /etc/udev/rules.d/70-vm-devices.rules
 sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=usb
 ```
 

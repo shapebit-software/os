@@ -6,7 +6,7 @@ import re
 import subprocess
 
 import pytest
-from testing import machines, package_dir
+from testkit import machines, package_dir
 
 pytestmark = pytest.mark.integration
 

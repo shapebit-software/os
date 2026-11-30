@@ -1,11 +1,12 @@
-# Testing
+# Testkit
 
 How ShapeBit is tested, and the library that every test runs with. Tests
 live with the code they test, arranged as their package likes; their markers
 say their level. This library holds what the tests share: the pytest plugin,
 the fixtures and fakes, the system tests' fixtures, and the machines that the
 OS is tested on, which `dev machine` also runs ([tools](../tools/README.md)).
-Its [requires](requires) lists every tool the tests and the machines run with.
+What the tests and the machines run with is in the development image's
+composition ([development.spec](../images/development/development.spec)).
 It runs from the tree, in the development image, which installs those; no
 image has it, and it uses nothing of tools/.
 
@@ -36,8 +37,8 @@ tests. Tools and repository steps keep their tests beside the code they exercise
 
 ## Rules
 
-The plugin ([plugin.py](src/testing/plugin.py)), which the root
-[pytest.ini](../pytest.ini) loads (`-p testing.plugin` elsewhere, as
+The plugin ([plugin.py](src/testkit/plugin.py)), which the root
+[pytest.ini](../pytest.ini) loads (`-p testkit.plugin` elsewhere, as
 tools/dev's test_standalone.py runs a package alone), reads a test's level from its markers and holds it to it:
 
 - **unit**: no network socket, no subprocess, one second a test; a test that
@@ -54,12 +55,11 @@ Integration tests are Python, whatever language the program is.
 
 | File | What it is |
 | --- | --- |
-| `src/testing/plugin.py` | The levels' rules, and the QML tests' runner. |
-| `src/testing/fixtures.py` | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `src/testing/fakes/`, which the simulator uses too. |
-| `src/testing/__init__.py` | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives; a tool, such as this one, has `requires` in place of a spec. |
-| `src/testing/system.py` | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
-| `src/testing/machines.py` | The machines, which `dev machine` runs: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
-| `requires` | Every tool the tests run with, which the development image installs. |
+| `src/testkit/plugin.py` | The levels' rules, and the QML tests' runner. |
+| `src/testkit/fixtures.py` | What integration tests share: `serve` and `http_server`, an HTTP server on this computer; `system_bus` and `session_bus`, buses of their own for dbusmock's made-up services. `fake`, a made-up system service from `src/testkit/fakes/`, which the simulator uses too. |
+| `src/testkit/__init__.py` | `package_dir(__file__)` and `sibling(NAME, __file__)`: how a test finds its package's files, and another's, wherever the package lives: the nearest folder above the test with a spec, or a folder of `tools/` or of the root, such as this one. |
+| `src/testkit/system.py` | What system tests share: `host`, Testinfra's view of the machine; `sh`, `succeeds`, `wait_until`, `setting`, `recovery_key`. |
+| `src/testkit/machines.py` | The machines, which `dev machine` runs: `make disk`, `vm`, `ssh`, `devices`, `publish`, `update-vm`, and `make sync`; the tests' own settings, such as the first owner. |
 
 ## System tests: pytest and Testinfra
 
@@ -108,7 +108,7 @@ their needles.
 
 ## Machines
 
-`make disk` installs the way a person does ([machines.py](src/testing/machines.py)):
+`make disk` installs the way a person does ([machines.py](src/testkit/machines.py)):
 it boots the medium in QEMU with an empty disk of `DISK_SIZE`, runs the
 medium's tests, and installs through `installerctl`, the command-line client
 of the installer's D-Bus interface. It tests only a medium built from the

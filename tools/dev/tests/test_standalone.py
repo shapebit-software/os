@@ -1,6 +1,6 @@
 """A standard package builds, tests, and packages alone: Colors, copied into an
 empty folder with the texts of its licenses, as a repository of its own would
-keep them, installs with its Makefile, runs its unit tests with the testing
+keep them, installs with its Makefile, runs its unit tests with testkit's
 plugin named on the command line, and builds its RPM from its folder as a
 tarball, with nothing of this tree."""
 
@@ -11,8 +11,8 @@ import sys
 import tarfile
 
 import pytest
-import testing as testing_library
-from testing import package_dir, sibling
+import testkit
+from testkit import package_dir, sibling
 
 pytestmark = pytest.mark.integration
 
@@ -42,12 +42,12 @@ def test_installs_with_its_makefile(alone, tmp_path):
 def test_runs_its_unit_tests_with_the_plugin_named(alone, tmp_path):
     # An empty configuration, so that pytest finds none of this tree's.
     (tmp_path / "pytest.ini").write_text("[pytest]\n")
-    # The testing library, from this tree, as a standalone package installs it.
-    testing = pathlib.Path(testing_library.__file__).resolve().parents[1]
+    # testkit, from this tree, as a standalone package installs it.
+    library = pathlib.Path(testkit.__file__).resolve().parents[1]
     result = subprocess.run(
-        [sys.executable, "-m", "pytest", "-c", tmp_path / "pytest.ini", "--rootdir", alone, "-p", "testing.plugin",
-         "-p", "testing.fixtures", "-p", "no:cacheprovider", "-m", "unit", "-q", "tests"],
-        cwd=alone, env={"PATH": "/usr/bin:/bin", "PYTHONPATH": testing, "PYTHONDONTWRITEBYTECODE": "1"},
+        [sys.executable, "-m", "pytest", "-c", tmp_path / "pytest.ini", "--rootdir", alone, "-p", "testkit.plugin",
+         "-p", "testkit.fixtures", "-p", "no:cacheprovider", "-m", "unit", "-q", "tests"],
+        cwd=alone, env={"PATH": "/usr/bin:/bin", "PYTHONPATH": library, "PYTHONDONTWRITEBYTECODE": "1"},
         capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     assert " passed" in result.stdout

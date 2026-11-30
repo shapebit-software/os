@@ -6,7 +6,7 @@ added, changed, and deleted."""
 import sys
 
 import pytest
-from testing import package_dir
+from testkit import package_dir
 
 sys.path.insert(0, str(package_dir(__file__) / "daemon"))
 import actions  # noqa: E402

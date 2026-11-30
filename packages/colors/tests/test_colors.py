@@ -10,7 +10,7 @@ import math
 import re
 
 import pytest
-from testing import package_dir, sibling
+from testkit import package_dir, sibling
 
 HERE = package_dir(__file__)
 

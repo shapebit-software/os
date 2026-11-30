@@ -1,6 +1,6 @@
 """packages/installer/ui/installer.service, read as a file."""
 
-from testing import package_dir
+from testkit import package_dir
 
 UNIT = package_dir(__file__) / "ui" / "installer.service"
 

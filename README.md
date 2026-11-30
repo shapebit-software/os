@@ -82,7 +82,7 @@ tools/  ────────────┘  what works on it: never install
 | `images/`    | How the packages become images, a folder each: `foundation`, `development`, `desktop`, `medium`, and `seal`, which signs them with the boot keys; each image's composition, a metapackage, says what it holds ([images](images/README.md)). |
 | `release/`   | How a tested build reaches people: a module per image, `desktop.py` and `medium.py`, what they share, `registry.py`, and `release.py`, the one command the workflows call; `sources/`, the source RPMs; `sbom/`, the SBOM; the release image key ([release](release/README.md)). |
 | `e2e/`       | The end-to-end tests: what a person does with the built medium, from installing on, in openQA's layout ([e2e](e2e/README.md)). |
-| `testing/`   | The library that every test runs with: the pytest plugin and its levels, the fixtures and fakes, the system tests' fixtures, and the machines that the OS is tested on ([testing](testing/README.md)). |
+| `testkit/`   | The library that every test runs with: the pytest plugin and its levels, the fixtures and fakes, the system tests' fixtures, and the machines that the OS is tested on ([testkit](testkit/README.md)). |
 | `tools/`     | What works on ShapeBit, never installed: `dev`, one program whose commands `make` calls ([tools](tools/README.md)). |
 | `guide/`     | The guide for people who use ShapeBit, published to the Wiki and the website. |
 | `LICENSES/`  | The texts of the licenses that REUSE.toml gives the files ([REUSE](https://reuse.software)). |
@@ -100,15 +100,15 @@ package that needs it, such as `packages/dictation/recognition/sherpa-onnx/` (a
 folder with a `sources` file), built and published in ShapeBit's own repository
 ([packages/repositories](packages/repositories/README.md)). Tests live with the
 code they exercise, and their markers say their level
-([testing](testing/README.md)); the end-to-end tests, which test the
+([testkit](testkit/README.md)); the end-to-end tests, which test the
 whole medium, are together in `e2e/`. `PACKAGE=` names a package, a tool, or
-`images`, `release`, `e2e`, or `testing`, as in `make check PACKAGE=release`.
+`images`, `release`, `e2e`, or `testkit`, as in `make check PACKAGE=release`.
 
 ## Documentation
 
 - [Guide](guide/Home.md), for people who use ShapeBit.
 - [Images](images/README.md): how the images are built, sealed, and signed;
-  [testing](testing/README.md): the tests, their levels, and the machines;
+  [testkit](testkit/README.md): the tests, their levels, and the machines;
   [release](release/README.md): releases, sources, and the SBOM.
 - [Tools](tools/README.md): how to work on ShapeBit.
 - Each package's README in [`packages/`](packages/), where its code doesn't

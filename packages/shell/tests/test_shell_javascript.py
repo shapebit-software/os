@@ -5,7 +5,7 @@ leaving empty what it fills, as all of Settings once was."""
 import re
 
 import pytest
-from testing import package_dir
+from testkit import package_dir
 
 SHELL = package_dir(__file__)
 
