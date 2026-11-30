@@ -1,15 +1,14 @@
-"""dev setup's decisions and the dev launcher, without touching this computer."""
+"""make setup's decisions and the sbd launcher, without touching this computer."""
 
 import importlib.machinery
 import importlib.util
 import pathlib
-import sys
 
 from testkit import package_dir
 
 import setup
 
-loader = importlib.machinery.SourceFileLoader("launcher", str(pathlib.Path(__file__).with_name("dev")))
+loader = importlib.machinery.SourceFileLoader("launcher", str(pathlib.Path(__file__).with_name("sbd")))
 spec = importlib.util.spec_from_loader("launcher", loader)
 launcher = importlib.util.module_from_spec(spec)
 loader.exec_module(launcher)
@@ -53,6 +52,9 @@ def test_local_settings_replace_only_the_engine():
     assert once == f"{setup.HEADER}\nENGINE ?= docker\n"
     again = setup.local_settings(once + "DEVICES ?= camera\n", "sudo podman")
     assert again == f"{setup.HEADER}\nDEVICES ?= camera\nENGINE ?= sudo podman\n"
+    # A header that an older setup wrote goes too.
+    older = "# This computer's settings, which an older setup wrote.\nENGINE ?= docker\n"
+    assert setup.local_settings(older, "docker") == f"{setup.HEADER}\nENGINE ?= docker\n"
 
 
 def test_the_launcher_finds_its_checkout_from_any_folder_in_it():
@@ -60,7 +62,6 @@ def test_the_launcher_finds_its_checkout_from_any_folder_in_it():
     assert launcher.checkout(pathlib.Path("/")) is None
 
 
-def test_the_launcher_runs_make_in_the_checkout_and_setup_on_the_host():
+def test_the_launcher_runs_make_in_the_checkout():
     assert launcher.command(ROOT, ["vm", "DEVICES="]) == ["make", "-C", str(ROOT), "vm", "DEVICES="]
     assert launcher.command(ROOT, []) == ["make", "-C", str(ROOT), "help"]
-    assert launcher.command(ROOT, ["setup"]) == [sys.executable, str(ROOT / "tools/dev/dev.py"), "setup"]

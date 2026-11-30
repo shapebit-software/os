@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""sbd, ShapeBit's development command, as `make setup` installs it in
+~/.local/bin: make, from anywhere in a ShapeBit checkout, with that checkout's
+own Makefile and tools, so it always works with the code of the tree it is in.
+`sbd vm` is that tree's `make vm`, `sbd check PACKAGE=shell` its
+`make check PACKAGE=shell`, and `sbd` alone lists the goals. Python's standard
+library alone: it runs on the host.
+
+Usage: sbd [GOAL...] [NAME=VALUE...]"""
+
+import os
+import pathlib
+import sys
+
+
+def checkout(folder):
+    """The ShapeBit checkout that holds FOLDER, or None."""
+    for candidate in (folder, *folder.parents):
+        if (candidate / "tools" / "dev" / "dev.py").is_file() and (candidate / "packages").is_dir():
+            return candidate
+    return None
+
+
+def command(root, args):
+    """What sbd runs for ARGS in the checkout ROOT."""
+    return ["make", "-C", str(root), *(args or ["help"])]
+
+
+if __name__ == "__main__":
+    root = checkout(pathlib.Path.cwd())
+    if root is None:
+        sys.exit("sbd: not in a ShapeBit checkout; clone it, then run sbd in it "
+                 "(git clone https://github.com/shapebit-software/os.git)")
+    argv = command(root, sys.argv[1:])
+    os.execvp(argv[0], argv)

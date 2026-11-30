@@ -2,7 +2,7 @@
 
 In the pipeline: from `packages/`, it makes the foundation, the development
 image, the sealed desktop, and the installer medium, in `build/`; `make
-foundation`, `make dev-image`, `make desktop`, and `make medium` call it,
+foundation`, `make development`, `make desktop`, and `make medium` call it,
 locally and in CI.
 
 How the images are built from the packages of [`packages/`](../packages/README.md):

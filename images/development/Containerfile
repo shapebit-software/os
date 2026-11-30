@@ -2,7 +2,7 @@
 # The development image: the foundation, FOUNDATION, with what works on
 # ShapeBit: its composition, development.spec, lists what dev (tools/dev) and
 # the tests (testkit/) run with, whose code runs from the tree (tools/README.md).
-# make builds it (dev-image) and runs every target in it, for developers and CI
+# make builds it (development) and runs every target in it, for developers and CI
 # alike; only the engine that builds the images stays on the host, which its
 # client here reaches (tools/dev/container.py).
 # Built with packages/ as the context: a folder with a spec is a package

@@ -15,7 +15,7 @@ DEV := python3 tools/dev/dev.py
 # environment, such as `export ENGINE=docker` in the shell's profile; CI sets
 # it in each workflow. In the development image, it is the client of the
 # host's (tools/dev/container.py).
-# This computer's own settings, such as ENGINE, which `dev setup` writes
+# This computer's own settings, such as ENGINE, which `make setup` writes
 # (tools/dev/setup/setup.py); Git ignores the file.
 -include local.mk
 ENGINE         ?= sudo podman
@@ -100,7 +100,7 @@ export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 export PYTHONDONTWRITEBYTECODE := 1
 
 .DEFAULT_GOAL := help
-.PHONY: help foundation dev-image dev clean FORCE
+.PHONY: help foundation development enter setup clean FORCE
 
 # A file that targets are made again after when it changes, made with FORCE
 # every time: $1 takes the new content, $1.new, only when it differs.
@@ -154,7 +154,7 @@ ifndef IN_DEV_IMAGE
 # run of make there; the VMs' windows on the host session's display, and
 # openQA with a network of its own, as isotovideo's VNC server listens on every
 # address.
-dev-image: $(BUILD)/dev-image.built ## Build the development image (images/development)
+development: $(BUILD)/dev-image.built ## Build the development image (images/development)
 
 # What the development image is made from: the foundation, the Containerfile,
 # what the installer builds with, and what the tools run with.
@@ -172,13 +172,16 @@ $(BUILD)/dev-image.built: $(BUILD)/foundation.built $(BUILD)/dev-image.inputs $(
 	@$(call engine-id,$(DEV_IMAGE),$(BUILD)/dev-image.id)
 	touch $@
 
-dev: dev-image ## Open a shell in the development image
+enter: development ## Open a shell in the development image
 	$(DEV) container bash
 
-GOALS := $(filter-out help foundation dev-image dev clean,$(MAKECMDGOALS))
+setup: ## Prepare this computer: the engine, the VM devices' rule, the sbd launcher, the development image
+	$(if $(filter environment command,$(firstword $(origin ENGINE))),,env -u ENGINE) $(DEV) setup $(if $(YES),--yes)
+
+GOALS := $(filter-out help foundation development enter setup clean,$(MAKECMDGOALS))
 ifneq ($(GOALS),)
 .PHONY: $(GOALS)
-$(firstword $(GOALS)): dev-image
+$(firstword $(GOALS)): development
 	$(if $(filter test-e2e,$(GOALS)),DEV_NETWORK=private) \
 	  $(DEV) container $(if $(filter vm medium-vm simulate devices,$(GOALS)),--desktop) $(MAKE) $(GOALS)
 $(wordlist 2,$(words $(GOALS)),$(GOALS)): $(firstword $(GOALS)) ; @:

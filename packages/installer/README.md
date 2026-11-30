@@ -69,7 +69,7 @@ package, and the OS as its payload, on a disk that fits a USB drive sold as
 
 ## Development
 
-In the development image (`make dev`, [development](../../tools/README.md)),
+In the development image (`make enter`, [development](../../tools/README.md)),
 from the repository's root, build and test:
 
 ```sh

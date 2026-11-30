@@ -5,7 +5,7 @@
 # the container's user joins, as tools/dev/container.py does.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-make dev-image ENGINE=docker
+make development ENGINE=docker
 kvm=/dev/kvm
 [ -e $kvm ] || kvm=/dev/null
 docker_gid=$(stat -c %g /var/run/docker.sock)

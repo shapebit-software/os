@@ -12,7 +12,7 @@ which has no copy of this tree.
 
 | Command | Module | What it does |
 | --- | --- | --- |
-| `container` | [container.py](dev/container.py) | `make dev`, and every goal: runs a command in the development image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. It runs on the host, with Python's standard library alone. |
+| `container` | [container.py](dev/container.py) | `make enter`, and every goal: runs a command in the development image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. It runs on the host, with Python's standard library alone. |
 | `lint` | [lint.py](dev/lint/lint.py) | `make lint`: the shell, Python, Rust ([rustfmt.toml](dev/lint/rustfmt.toml)), and QML's JavaScript; `--qml` prints the folders that the packages' QML lint imports from this checkout. |
 | `conformance` | [conformance.py](dev/conformance/conformance.py) | What every package keeps to ([packages](../packages/README.md)), checked on one package; its tests run it on every package. |
 | `external` | [external.py](dev/external/external.py) | The external packages ([repositories](../packages/repositories/README.md)): their recipes, `make rpm`, their licenses for `make validate`, and their publishing, for the Third-party packages workflow. |
@@ -20,7 +20,7 @@ which has no copy of this tree.
 | `machine` | [machine.py](dev/machine.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too, from testkit ([machines.py](../testkit/machines.py)); [vm-devices.rules](../testkit/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
 | `sync` | [sync.py](dev/sync/sync.py) | `make sync`, `unsync`, and `watch` ([watch.sh](dev/sync/watch.sh)): installs this tree's features into a running ShapeBit; [apply.sh](dev/sync/apply.sh) is what it runs as root there. |
 | `simulate` | [simulator/](dev/simulator/README.md) | `make simulate`: the tree's desktop in a window, on fake system services. |
-| `setup` | [setup/](dev/setup/setup.py) | Prepares this computer: checks the host, chooses the engine (kept in the untracked `local.mk`), and, asking first, installs the VM devices' rule, the development image, and the [dev launcher](dev/setup/dev), which runs `make` from anywhere in a checkout. It runs on the host. |
+| `setup` | [setup/](dev/setup/setup.py) | Prepares this computer: checks the host, chooses the engine (kept in the untracked `local.mk`), and, asking first, installs the VM devices' rule, the development image, and the [sbd launcher](dev/setup/sbd), which runs `make` from anywhere in a checkout. `make setup` runs it on the host. |
 | `e2e` | [e2e.py](dev/e2e/e2e.py) | `make test-e2e`, the end-to-end tests ([e2e](../e2e/README.md)), and `e2e needle`, which makes their needles. |
 
 Its tests are in [dev/tests/](dev/tests/): among them, that a package builds
@@ -64,18 +64,18 @@ what requires it, such as the shell.
 
 A computer needs KVM, Git, Make, OpenSSL, and Docker or Podman; nothing else
 is installed on it. One engine, `ENGINE`, builds and runs every image: Docker
-when this user may use it, else rootful Podman (`sudo podman`). `dev setup`
+when this user may use it, else rootful Podman (`sudo podman`). `make setup`
 chooses it and keeps it in `local.mk`, which Git ignores; `ENGINE` in the
 environment wins. It also installs, asking first, the VM devices' rule
-([Devices](#devices)), the `dev` launcher in `~/.local/bin`, and the
+([Devices](#devices)), the `sbd` launcher in `~/.local/bin`, and the
 development image:
 
 ```sh
-python3 tools/dev/dev.py setup   # once per computer; again after a change to it
-dev check                        # make check, from anywhere in the checkout
+make setup    # once per computer; again after a change to it; YES=1 answers yes
+sbd check     # make check, from anywhere in the checkout
 ```
 
-The launcher is a copy of [setup/dev](dev/setup/dev), not of the tools: it
+The launcher is a copy of [setup/sbd](dev/setup/sbd), not of the tools: it
 runs the `make` of the checkout it is in, so every goal works with that tree's
 own code.
 
@@ -107,7 +107,7 @@ falls behind the image.
 
 ### A shell in the image
 
-`make dev` opens a shell in the development image, rebuilt first if it
+`make enter` opens a shell in the development image, rebuilt first if it
 changed, for commands that have no target, such as the installer's own
 ([packages/installer](../packages/installer/README.md#development)). `make`
 there runs targets as they are.
@@ -194,7 +194,7 @@ make devices                          # and lend the camera again
 A USB device opens only for root unless a rule says otherwise, so this
 computer lets the group `kvm`, whose members run VMs, open cameras and
 Bluetooth radios, once ([vm-devices.rules](../testkit/vm-devices.rules));
-`dev setup` installs it, or by hand:
+`make setup` installs it, or by hand:
 
 ```sh
 sudo cp testkit/vm-devices.rules /etc/udev/rules.d/70-vm-devices.rules

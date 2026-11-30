@@ -40,7 +40,7 @@ jobs:
       - uses: ./.github/actions/runner
       # In the development image (images/desktop/Containerfile), as on a developer's computer.
       - name: Development image
-        run: make dev-image
+        run: make development
       - name: Lint
         run: make lint
       - name: Validate

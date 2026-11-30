@@ -10,13 +10,14 @@ to a login screen, which opens the [desktop](packages/shell/).
 
 ```bash
 git clone https://github.com/shapebit-software/os.git
-python3 os/tools/dev/dev.py setup
+cd os
+make setup
 ```
 
-`dev setup` checks what the computer needs, chooses the container engine,
-and, asking first, installs the VM devices' rule, the `dev` launcher, and the
-development image. Then `dev GOAL` is `make GOAL` from anywhere in the
-checkout, such as `dev check` or `dev vm`
+`make setup` checks what the computer needs, chooses the container engine,
+and, asking first, installs the VM devices' rule, the `sbd` launcher, and the
+development image. Then `sbd GOAL` is `make GOAL` from anywhere in the
+checkout, such as `sbd check` or `sbd vm`
 ([tools](tools/README.md#getting-started)).
 
 ## Development
@@ -30,7 +31,7 @@ on the host, reached through its socket.
 ```sh
 make check       # lint, validate, and the tests that need no image
 make sync        # put a change into the running VM, or this computer on ShapeBit
-make dev         # a shell in the development image
+make enter       # a shell in the development image
 ```
 
 The website lives in its own repository,
