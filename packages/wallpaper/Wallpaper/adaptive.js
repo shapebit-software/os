@@ -235,18 +235,29 @@ function pick(states, now) {
     return best;
 }
 
-// What a choice shows now, as a file in the index's folder: a picture's, by
-// its name, such as "pebbles"; an adaptive wallpaper's state that fits now,
-// such as of "four-seasons"; or one of its states kept, such as
-// "four-seasons/europe-winter-night"; or "" for none there is.
+// The system's index (backgrounds.json) with the person's own (mine.json,
+// importing/wallpaper-import), whose names begin with "mine/".
+function merged(index, mine) {
+    const found = { pictures: Object.assign({}, index?.pictures), adaptive: Object.assign({}, index?.adaptive) };
+    for (const kind of ["pictures", "adaptive"]) {
+        for (const name in mine?.[kind] ?? {})
+            found[kind]["mine/" + name] = Object.assign({ mine: true }, mine[kind][name]);
+    }
+    return found;
+}
+
+// What a choice shows now, as a file of the index: a picture's, by its
+// name, such as "pebbles" or "mine/beach"; an adaptive wallpaper's state that
+// fits now, such as of "four-seasons"; or one of its states kept, such as
+// "four-seasons/europe-winter-night" or "mine/meadow/day"; or "" for none
+// there is.
 function resolve(choice, index, place, date) {
     if (index?.pictures?.[choice])
         return index.pictures[choice].file;
-    const parts = choice.split("/");
-    const wallpaper = index?.adaptive?.[parts[0]];
-    if (!wallpaper)
-        return "";
-    if (parts.length === 2)
-        return wallpaper.states.find(state => state.id === parts[1])?.file ?? "";
-    return pick(wallpaper.states, conditions(date, place))?.file ?? "";
+    const wallpaper = index?.adaptive?.[choice];
+    if (wallpaper)
+        return pick(wallpaper.states, conditions(date, place))?.file ?? "";
+    const cut = choice.lastIndexOf("/");
+    const kept = cut > 0 ? index?.adaptive?.[choice.slice(0, cut)] : null;
+    return kept?.states.find(state => state.id === choice.slice(cut + 1))?.file ?? "";
 }

@@ -1,42 +1,12 @@
-// How light a wallpaper is along each edge, for the text and icons drawn on
-// it (Tone.qml): the mean luminance of a band along each edge of a picture's
-// pixels, and whether dark marks read better there than light ones.
+// Whether dark text and icons read better than light ones along a
+// wallpaper's edges, by each edge's luminance, which the build and the
+// importing measure (manifest/manifest.py).
 .pragma library
-
-// How deep the band along an edge is, as a share of the picture.
-const band = 0.15;
 
 // Relative luminance (WCAG) of sRGB channels from 0 to 1.
 function luminance(r, g, b) {
     const linear = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
-}
-
-// The mean luminance of each edge's band of RGBA pixels, row by row.
-function edges(data, width, height) {
-    const rows = Math.max(1, Math.round(height * band));
-    const columns = Math.max(1, Math.round(width * band));
-    const sums = { Top: 0, Bottom: 0, Left: 0, Right: 0 };
-    for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-            const i = (y * width + x) * 4;
-            const l = luminance(data[i] / 255, data[i + 1] / 255, data[i + 2] / 255);
-            if (y < rows)
-                sums.Top += l;
-            if (y >= height - rows)
-                sums.Bottom += l;
-            if (x < columns)
-                sums.Left += l;
-            if (x >= width - columns)
-                sums.Right += l;
-        }
-    }
-    return {
-        Top: sums.Top / (rows * width),
-        Bottom: sums.Bottom / (rows * width),
-        Left: sums.Left / (columns * height),
-        Right: sums.Right / (columns * height),
-    };
 }
 
 function contrast(a, b) {

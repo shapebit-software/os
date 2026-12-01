@@ -1,7 +1,9 @@
 // The person's wallpaper, kept where the login screen reads it too:
 // /var/lib/wallpaper/USER/wallpaper.json (SettingsFile.qml), in the folder
-// that their sign-in makes theirs (choices/). A picture of their own is
-// copied there, since their home is locked while they are signed out.
+// that their sign-in makes theirs (choices/). Their own wallpapers are kept
+// there as well, pictures and adaptive ones, with their index, mine.json,
+// since their home is locked while they are signed out: added and removed
+// by importing/wallpaper-import.
 //
 // An adaptive wallpaper shows the state that fits the season, the time of
 // day, and the place where the computer is (adaptive.js): by its time zone,
@@ -9,9 +11,8 @@
 // and the next state fades in slowly.
 //
 // It also sets which text and icons the bars draw over it (Theme.lightEdges)
-// from how light the shown file is along each edge: the index's, as measured
-// when the package was built (backgrounds.json), and a picture of one's own
-// as measured once, when chosen, and kept here. They change as the screens
+// from how light the shown file is along each edge, as the index has it,
+// measured when the wallpaper was built or added. They change as the screens
 // show the next one, not before.
 pragma Singleton
 import QtQuick
@@ -23,64 +24,75 @@ import Wallpaper as Backgrounds
 Singleton {
     id: settings
 
-    // The wallpapers there are (Presets.qml), the one by default first, the
-    // adaptive ones, then the pictures.
-    readonly property list<string> presets: {
-        const standard = Backgrounds.Presets.standard;
-        const all = [...Object.keys(index.adaptive ?? {}).sort(), ...Object.keys(index.pictures ?? {}).sort()];
-        return all.includes(standard) ? [standard, ...all.filter(name => name !== standard)] : all;
-    }
     readonly property string folder: Backgrounds.Presets.choices + "/" + Quickshell.env("USER")
-    // The choice: a wallpaper's name, such as "four-seasons" or "pebbles", one
-    // of an adaptive wallpaper's states kept, such as
-    // "four-seasons/europe-winter-night", or "Image", a picture of one's own.
+    // The choice: a wallpaper's name, such as "four-seasons", "pebbles", or
+    // one's own, "mine/beach"; or one of an adaptive wallpaper's states kept,
+    // such as "four-seasons/europe-winter-night".
     property alias wallpaper: adapter.wallpaper
-    // The picture of one's own, for "Image": its file in the folder, and its
-    // path from /.
-    property alias image: adapter.image
-    readonly property string own: image ? folder + "/" + image : ""
     // What the screens are to show (Backdrop.file): the chosen wallpaper's
     // file, or of an adaptive one, its state now; how slowly it fades in; and
     // what of it stays in view.
     property string current: fileOf(wallpaper)
     property int fade: 400
-    readonly property var focusPoint: index.adaptive?.[wallpaper.split("/")[0]]?.focus ?? [0.5, 0.5]
+    readonly property var focusPoint: index.adaptive?.[adaptiveOf(wallpaper)]?.focus ?? [0.5, 0.5]
     // Where the computer is, by its time zone: { latitude, longitude,
-    // continent }, or null.
+    // continent, area }, or null.
     property alias place: adapter.place
     // The file the screens show now (Backdrop.shown), or "" while the next
     // one loads.
     property string shown
-    // A picture of one's own not measured yet (Tone.qml, in Wallpaper.qml).
-    readonly property bool unmeasured: wallpaper === "Image" && image !== "" && !luminancesOf(own)
 
-    // What a choice shows now, as a file (Backdrop.file): a picture of one's
-    // own by its path, or the index's; the fallback for one there is not.
+    // The wallpapers there are, the system's and one's own (mine/…): the
+    // adaptive ones, the one by default first, and the pictures.
+    readonly property list<string> adaptiveNames: {
+        const names = Object.keys(index.adaptive ?? {}).sort((a, b) => order(a) - order(b) || a.localeCompare(b));
+        return names;
+    }
+    readonly property list<string> pictureNames: Object.keys(index.pictures ?? {})
+        .sort((a, b) => order(a) - order(b) || a.localeCompare(b))
+
+    // The system's first, the one by default before all, then one's own.
+    function order(name: string): int {
+        return name === Backgrounds.Presets.standard ? 0 : name.startsWith("mine/") ? 2 : 1;
+    }
+
+    // The adaptive wallpaper a choice is, or one of its states kept is; or "".
+    function adaptiveOf(choice: string): string {
+        if (index.adaptive?.[choice])
+            return choice;
+        const cut = choice.lastIndexOf("/");
+        return cut > 0 && index.adaptive?.[choice.slice(0, cut)] ? choice.slice(0, cut) : "";
+    }
+
+    // What a choice shows now, as a file (Backdrop.file); the fallback for
+    // one there is not.
     function fileOf(choice: string): string {
-        if (choice === "Image")
-            return own || Backgrounds.Presets.fallback;
         return Backgrounds.Presets.resolve(choice, index, place, new Date()) || Backgrounds.Presets.fallback;
     }
 
-    // A file's preview, small, for Settings' tiles: the index's, or a picture
-    // of one's own as it is.
+    // A file's preview, small, for Settings' tiles.
     function previewOf(file: string): string {
-        return file.startsWith("/") ? file : "previews/" + file;
+        return previews[file] ?? file;
     }
 
-    // What a wallpaper is called: the index's title, or by its name.
+    // What a wallpaper is called; a state, by its name's words.
     function titleOf(name: string): string {
-        if (name === "Image")
-            return qsTr("Your own picture");
-        const parts = name.split("/");
-        const wallpaper = index.adaptive?.[parts[0]];
-        if (wallpaper && parts.length === 1)
-            return wallpaper.title;
-        return index.pictures?.[name]?.title ?? Backgrounds.Presets.title(name);
+        const found = index.pictures?.[name] ?? index.adaptive?.[name];
+        if (found)
+            return found.title;
+        return Backgrounds.Presets.title(name);
     }
 
-    // An adaptive wallpaper's states, each { id, when, file, preview }, or
-    // none for another.
+    // Who made a wallpaper, and its license: one's own as its manifest says,
+    // the system's, ours.
+    function creditOf(name: string): string {
+        const found = index.pictures?.[name] ?? index.adaptive?.[name];
+        if (!found?.mine)
+            return [found?.authors?.join(", "), Backgrounds.Presets.credit].filter(text => text).join(" · ");
+        return [found.authors?.join(", "), found.license].filter(text => text).join(" · ");
+    }
+
+    // An adaptive wallpaper's states, each { id, when, file, preview }.
     function statesOf(name: string): var {
         return index.adaptive?.[name]?.states ?? [];
     }
@@ -90,7 +102,8 @@ Singleton {
     function update(natural: bool) {
         const next = fileOf(wallpaper);
         if (next !== current) {
-            fade = natural ? 60000 : 400;
+            fade = natural ? (index.adaptive?.[adaptiveOf(wallpaper)]?.transitions?.default?.seconds ?? 60) * 1000
+                : (index.adaptive?.[adaptiveOf(wallpaper)]?.transitions?.chosen?.seconds ?? 0.4) * 1000;
             current = next;
         }
     }
@@ -143,53 +156,62 @@ Singleton {
         printErrors: false
     }
 
-    // How light a file is along each edge, or null if not known: the
-    // index's, measured when it was built, or a picture of one's own, as
-    // measured once.
+    // How light a file is along each edge, or null if not known.
     function luminancesOf(file: string): var {
-        if (file && file === own)
-            return adapter.imageTone?.image === image ? adapter.imageTone.edges : null;
         return edges[file] ?? null;
     }
 
-    // Keeps what a picture of one's own measures, if it is still the one.
-    function keepTone(source: string, luminances: var) {
-        if (source === Backgrounds.Presets.url(own).toString())
-            adapter.imageTone = { image: image, edges: luminances };
-    }
+    // Every wallpaper there is: the system's (backgrounds.json) and one's own
+    // (mine.json), each read again when it changes; and each of their files'
+    // edges and previews.
+    property var system: ({})
+    property var mine: ({})
+    readonly property var index: Backgrounds.Presets.merged(system, mine)
+    readonly property var edges: files("edges")
+    readonly property var previews: files("preview")
 
-    // Every wallpaper there is (backgrounds.json), read again when an update
-    // changes it; and each of its files' edges.
-    property var index: ({})
-    readonly property var edges: {
+    // { file: its key }, of every picture and state.
+    function files(key: string): var {
         const found = {};
         for (const name in index.pictures ?? {})
-            found[index.pictures[name].file] = index.pictures[name].edges;
+            found[index.pictures[name].file] = index.pictures[name][key];
         for (const name in index.adaptive ?? {}) {
             for (const state of index.adaptive[name].states)
-                found[state.file] = state.edges;
+                found[state.file] = state[key];
         }
         return found;
     }
-    FileView {
+
+    component Index: FileView {
         id: indexFile
+
+        property var parsed: ({})
 
         function read() {
             try {
-                settings.index = JSON.parse(text());
+                parsed = JSON.parse(text());
             } catch (e) {
-                settings.index = {};
+                parsed = {};
             }
         }
 
-        path: Backgrounds.Presets.index
         blockLoading: true
         printErrors: false
         watchChanges: true
         onFileChanged: reload()
         onLoaded: read()
+        onLoadFailed: parsed = {}
         Component.onCompleted: read()
     }
+    Index {
+        path: Backgrounds.Presets.index
+        onParsedChanged: settings.system = parsed
+    }
+    Index {
+        path: settings.folder + "/mine.json"
+        onParsedChanged: settings.mine = parsed
+    }
+
     // Before a screen shows one, the one chosen.
     Binding {
         target: Theme
@@ -200,38 +222,74 @@ Singleton {
         restoreMode: Binding.RestoreNone
     }
 
-    // A copy of a picture of the person's own becomes the wallpaper, in place
-    // of the one before.
-    function useImage(path: string) {
-        const name = "picture-" + Date.now();
-        copy.command = ["sh", "-c", 'cp -- "$2" "$1/$3.part" && mv -- "$1/$3.part" "$1/$3" '
-            + '&& find "$1" -maxdepth 1 -name "picture-*" ! -name "$3" -delete && echo "$3"', "sh", folder, path, name];
-        copy.running = true;
+    // One's own: a picture, or a folder or .zip of an adaptive wallpaper,
+    // added; and removed. Each says what came of it, by its name or what is
+    // wrong: added(name), removed(name), refused(why).
+    signal added(string name)
+    signal removed(string name)
+    signal refused(string why)
+    readonly property bool busy: importer.running
+
+    function add(path: string) {
+        importer.run(["add", path]);
     }
 
-    // It prints the copy's name once it is kept.
+    function remove(name: string) {
+        importer.run(["remove", name.replace(/^mine\//, "")]);
+    }
+
+    // A picture of one's own, such as an application sets (the portal),
+    // added and chosen.
+    function useImage(path: string) {
+        chooseAdded = true;
+        add(path);
+    }
+    property bool chooseAdded
+
     Process {
-        id: copy
+        id: importer
+
+        property string action
+
+        function run(args: var) {
+            action = args[0];
+            command = ["/usr/libexec/desktop/wallpaper-import", settings.folder, ...args];
+            running = true;
+        }
 
         stdout: StdioCollector {
             onStreamFinished: {
-                const name = text.trim();
-                if (!name.startsWith("picture-")) {
-                    console.warn(`Wallpaper: could not keep the picture in ${settings.folder}`);
-                    return;
+                let result = {};
+                try {
+                    result = JSON.parse(text);
+                } catch (e) {
+                    result = { error: qsTr("Could not add it") };
                 }
-                settings.image = name;
-                settings.wallpaper = "Image";
+                if (result.error) {
+                    settings.chooseAdded = false;
+                    settings.refused(result.error);
+                } else if (importer.action === "add") {
+                    if (settings.chooseAdded)
+                        settings.wallpaper = "mine/" + result.name;
+                    settings.chooseAdded = false;
+                    settings.added("mine/" + result.name);
+                } else {
+                    // One removed that was chosen gives way to the default.
+                    const name = "mine/" + result.name;
+                    if (settings.wallpaper === name || settings.wallpaper.startsWith(name + "/"))
+                        settings.wallpaper = Backgrounds.Presets.standard;
+                    settings.removed(name);
+                }
             }
         }
     }
-
 
     SettingsFile {
         name: "wallpaper"
         directory: settings.folder
         // Earlier choices: a picture by its file, such as "pebbles.jpg", now
-        // by its name, and a gradient, since removed, the default.
+        // by its name; a gradient, since removed, the default; and a picture
+        // of one's own, "Image", now one of one's own wallpapers (below).
         migrate: changes => {
             if (/\.(png|jpg)$/.test(changes.wallpaper ?? ""))
                 changes.wallpaper = changes.wallpaper.replace(/\.(png|jpg)$/, "");
@@ -247,18 +305,25 @@ Singleton {
             id: adapter
 
             property string wallpaper
-            property string image
-            // What a picture of one's own measures: { image, edges }.
-            property var imageTone
             // Where the computer is, for the login screen: { latitude,
-            // longitude, continent }, or null.
+            // longitude, continent, area }, or null.
             property var place
+            // A picture of one's own as earlier shells kept it, which becomes
+            // one of one's own wallpapers, once.
+            property string image
         }
 
-        // The settings of earlier shells, in ~/.config/desktop/wallpaper.json,
-        // move here once: Dusk, since removed, as the default, and a picture of
-        // one's own as its copy.
         onLoaded: {
+            if (adapter.image) {
+                settings.chooseAdded = settings.wallpaper === "Image";
+                settings.add(settings.folder + "/" + adapter.image);
+                adapter.image = "";
+            } else if (settings.wallpaper === "Image") {
+                settings.wallpaper = Backgrounds.Presets.standard;
+            }
+            // The settings of earlier shells, in ~/.config/desktop/wallpaper.json,
+            // move here once: Dusk, since removed, as the default, and a picture
+            // of one's own as one of one's own wallpapers.
             const earlier = (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/desktop/wallpaper.json";
             mover.command = ["sh", "-c", 'cat -- "$1" && rm -f -- "$1"', "sh", earlier];
             mover.running = true;

@@ -21,8 +21,12 @@ QtObject {
     readonly property string installer: "pebbles.jpg"
     readonly property string backgrounds: "/usr/share/desktop/backgrounds"
     readonly property string index: backgrounds + "/backgrounds.json"
-    // The folders of the people's choices, each the person's own.
+    // The folders of the people's choices, each the person's own, with their
+    // own wallpapers and their index, mine.json (importing/wallpaper-import).
     readonly property string choices: "/var/lib/wallpaper"
+    // Ours, for the attribution of the index's: the repository wallpapers'
+    // one license.
+    readonly property string credit: "ShapeBit wallpapers · CC BY-SA 4.0"
 
     // A file of the index, such as "four-seasons/europe-winter-day.jpg", or
     // a person's own picture, by its path from /, as a URL; only a file in
@@ -47,6 +51,11 @@ QtObject {
     // "four-seasons/europe-winter-night"; or "" for none there is.
     function resolve(choice: string, index: var, place: var, date: date): string {
         return Adaptive.resolve(choice, index, place, date);
+    }
+
+    // The system's index with a person's own (mine.json), named "mine/…".
+    function merged(index: var, mine: var): var {
+        return Adaptive.merged(index, mine);
     }
 
     // Where a time zone, such as "Europe/Warsaw", is, by the system's tables
