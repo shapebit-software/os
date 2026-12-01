@@ -288,4 +288,21 @@ TestCase {
         compare(Adaptive.resolve("mine/meadow/day", index, warsaw, now), "/var/lib/wallpaper/mjs/packages/meadow/day.png");
         compare(Adaptive.merged({}, null), { pictures: {}, adaptive: {} });
     }
+
+    function test_a_transition_for_each_change() {
+        const wallpaper = { transitions: {
+            default: { style: "dissolve", seconds: 30 },
+            chosen: { style: "crossfade", seconds: 0.5 },
+            between: [{ from: { time: "day" }, to: { time: "night" }, video: "meadow/sunset.webm" }],
+        } };
+        const day = { when: { season: "summer", time: "day" } }, night = { when: { season: "summer", time: "night" } };
+        compare(Adaptive.transition(wallpaper, day, night, true), { style: "dissolve", seconds: 30, video: "meadow/sunset.webm" });
+        // Not the other way round: the default.
+        compare(Adaptive.transition(wallpaper, night, day, true), { style: "dissolve", seconds: 30, video: "" });
+        // Chosen, at once, whatever the states.
+        compare(Adaptive.transition(wallpaper, day, night, false), { style: "crossfade", seconds: 0.5, video: "" });
+        // Without any, a minute's crossfade, and chosen, under half a second.
+        compare(Adaptive.transition({}, day, night, true), { style: "crossfade", seconds: 60, video: "" });
+        compare(Adaptive.transition(null, null, null, false), { style: "crossfade", seconds: 0.4, video: "" });
+    }
 }

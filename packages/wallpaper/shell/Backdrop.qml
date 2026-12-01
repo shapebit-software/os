@@ -6,6 +6,6 @@ import Wallpaper as Backgrounds
 
 Backgrounds.Backdrop {
     file: WallpaperSettings.current
-    fade: WallpaperSettings.fade
+    transition: WallpaperSettings.transition
     focusPoint: WallpaperSettings.focusPoint
 }

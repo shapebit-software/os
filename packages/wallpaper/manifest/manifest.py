@@ -14,8 +14,11 @@ import re
 HERE = pathlib.Path(__file__).resolve().parent
 SCHEMA = json.loads((HERE / "wallpaper-1.schema.json").read_text())
 
-# The pictures: PNGs, or JPEGs.
+# The pictures: PNGs, or JPEGs; and the clips of transitions: WebM, whose
+# files begin with EBML's mark.
 KINDS = {".png", ".jpg", ".jpeg"}
+CLIPS = {".webm"}
+EBML = b"\x1a\x45\xdf\xa3"
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 # What a wallpaper may have beside its pictures, and is left out.
 NOTES = re.compile(r"(README|LICENSE|COPYING)(\..+)?", re.I)
@@ -133,12 +136,23 @@ def read(folder):
         jsonschema.validate(manifest, SCHEMA)
     except (json.JSONDecodeError, jsonschema.ValidationError) as error:
         raise Mistake(f"{folder.name}/wallpaper.json: {getattr(error, 'message', error)}") from None
-    files = sorted(p.name for p in folder.iterdir()
+    names = sorted(p.name for p in folder.iterdir()
                    if p.name != "wallpaper.json" and not p.name.startswith(".") and not NOTES.fullmatch(p.name))
-    for name in files:
+    for name in names:
         path = pathlib.PurePath(name)
-        if path.suffix not in KINDS or not NAME.fullmatch(path.stem):
-            raise Mistake(f"{folder.name}/{name}: a picture, named in lowercase words joined by hyphens, or nothing")
+        if path.suffix not in KINDS | CLIPS or not NAME.fullmatch(path.stem):
+            raise Mistake(f"{folder.name}/{name}: a picture or a clip, named in lowercase words joined by hyphens, or nothing")
+    files = [name for name in names if pathlib.PurePath(name).suffix in KINDS]
+    clips = {name for name in names if pathlib.PurePath(name).suffix in CLIPS}
+    named = {rule["video"] for rule in manifest.get("transitions", {}).get("between", []) if "video" in rule}
+    for name in sorted(clips - named):
+        raise Mistake(f"{folder.name}/{name} is in no transition")
+    for name in sorted(named - clips):
+        raise Mistake(f"{folder.name}: no {name}")
+    for name in sorted(named):
+        with open(folder / name, "rb") as clip:
+            if clip.read(4) != EBML:
+                raise Mistake(f"{folder.name}/{name} is not a WebM clip")
     states = manifest["states"]
     if isinstance(states, dict):
         found, keys = expand(states["pattern"], files)

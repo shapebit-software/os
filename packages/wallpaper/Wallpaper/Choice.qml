@@ -15,9 +15,9 @@ Item {
     property string user
     readonly property string folder: user ? Presets.choices + "/" + user : ""
     // What to show, how slowly it fades in, and what of it stays in view
-    // (Backdrop's file, fade, and focusPoint).
+    // (Backdrop's file, transition, and focusPoint).
     property string file: Presets.fallback
-    property int fade: 400
+    property var transition: ({ style: "crossfade", seconds: 0.4, video: "" })
     readonly property var focusPoint: index.adaptive?.[chosen.split("/")[0]]?.focus ?? [0.5, 0.5]
 
     // What the person chose, where they are, and the pictures there are.
@@ -31,7 +31,7 @@ Item {
     function update(natural: bool) {
         const next = Presets.resolve(chosen, index, place, new Date()) || Presets.fallback;
         if (next !== file) {
-            fade = natural ? 60000 : 400;
+            transition = Presets.transition(index, chosen, file, next, natural);
             file = next;
         }
     }

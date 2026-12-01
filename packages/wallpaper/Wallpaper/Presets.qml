@@ -58,6 +58,13 @@ QtObject {
         return Adaptive.conditions(new Date(), place);
     }
 
+    // How a choice's picture changes from one file to the next (Backdrop's
+    // transition): { style, seconds, video }, as its wallpaper says; when
+    // `natural`, by the light and the seasons, else as it is chosen.
+    function transition(index: var, choice: string, from: string, to: string, natural: bool): var {
+        return Adaptive.change(index, choice, from, to, natural);
+    }
+
     // The system's index with a person's own (mine.json), named "mine/…".
     function merged(index: var, mine: var): var {
         return Adaptive.merged(index, mine);

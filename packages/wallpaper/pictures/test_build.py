@@ -47,6 +47,21 @@ def test_a_picture_and_an_adaptive_wallpaper_are_installed(tmp_path):
     assert states[1]["edges"]["Top"] == pytest.approx(0, abs=0.01)
 
 
+def test_a_clip_is_installed_as_it_is(tmp_path):
+    source, out = tmp_path / "in", tmp_path / "out"
+    (source / "meadow").mkdir(parents=True)
+    (source / "meadow/wallpaper.json").write_text(json.dumps({"version": 1, "title": "Meadow",
+        "states": {"pattern": "{time}.png"},
+        "transitions": {"between": [{"from": {"time": "day"}, "to": {"time": "night"}, "video": "sunset.webm"}]}}))
+    picture(source / "meadow/day.png")
+    picture(source / "meadow/night.png")
+    (source / "meadow/sunset.webm").write_bytes(b"\x1a\x45\xdf\xa3" + bytes(16))
+    build.main([str(source), str(out)])
+    assert (out / "meadow/sunset.webm").read_bytes() == (source / "meadow/sunset.webm").read_bytes()
+    index = json.loads((out / "backgrounds.json").read_text())
+    assert index["adaptive"]["meadow"]["transitions"]["between"][0]["video"] == "meadow/sunset.webm"
+
+
 @pytest.mark.parametrize("name", ["notes.txt", "Big Sky.png"])
 def test_a_stray_file_stops_the_build(tmp_path, name):
     picture(tmp_path / "pebbles.png")

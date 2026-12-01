@@ -79,7 +79,8 @@ Item {
     Backdrop {
         anchors.fill: parent
         file: wallpaper.file
-        fade: wallpaper.fade
+        transition: wallpaper.transition
+        playsClips: true
         focusPoint: wallpaper.focusPoint
     }
 

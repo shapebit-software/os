@@ -4,78 +4,180 @@
   "title": "ShapeBit adaptive wallpaper",
   "description": "wallpaper.json: an adaptive wallpaper, a folder of pictures that show by the season, the time of day, and the place. The OS shows the state that fits best (packages/wallpaper/Wallpaper/adaptive.js).",
   "type": "object",
-  "required": ["version", "title", "states"],
+  "required": [
+    "version",
+    "title",
+    "states"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "const": 1 },
-    "title": { "type": "string", "minLength": 1, "maxLength": 60 },
-    "authors": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "license": {
       "description": "An SPDX identifier. Ours leave it out: the wallpapers repository has one license for everything.",
       "type": "string"
     },
     "states": {
       "oneOf": [
-        { "$ref": "#/$defs/pattern" },
-        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/state" } }
+        {
+          "$ref": "#/$defs/pattern"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/state"
+          }
+        }
       ]
     },
     "transitions": {
+      "description": "How the next state comes in: default, as the light and the seasons change; chosen, when the person chooses the wallpaper; and between, for a change from states to states, the first whose conditions fit, such as a clip from day to night.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "default": { "$ref": "#/$defs/transition" },
-        "chosen": { "$ref": "#/$defs/transition" }
+        "default": {
+          "$ref": "#/$defs/transition"
+        },
+        "chosen": {
+          "$ref": "#/$defs/transition"
+        },
+        "between": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/between"
+          }
+        }
       }
     },
     "focus": {
       "description": "The point kept in view when the pictures are cropped to the screen: [x, y], 0 to 1 from the top left.",
       "type": "array",
-      "prefixItems": [{ "type": "number", "minimum": 0, "maximum": 1 }, { "type": "number", "minimum": 0, "maximum": 1 }],
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      ],
       "minItems": 2,
       "maxItems": 2
     }
   },
   "$defs": {
-    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "file": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(png|jpg|jpeg)$" },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "file": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(png|jpg|jpeg)$"
+    },
     "pattern": {
       "description": "Pictures named by their conditions: placeholders {season}, {time}, {continent}, {area}, and {place}, a continent or an area. With complete, every combination must exist, but Antarctica.",
       "type": "object",
-      "required": ["pattern"],
+      "required": [
+        "pattern"
+      ],
       "additionalProperties": false,
       "properties": {
-        "pattern": { "type": "string", "pattern": "^([a-z0-9]+|\\{(season|time|continent|area|place)\\})(-([a-z0-9]+|\\{(season|time|continent|area|place)\\}))*\\.(png|jpg|jpeg)$" },
-        "complete": { "type": "boolean" }
+        "pattern": {
+          "type": "string",
+          "pattern": "^([a-z0-9]+|\\{(season|time|continent|area|place)\\})(-([a-z0-9]+|\\{(season|time|continent|area|place)\\}))*\\.(png|jpg|jpeg)$"
+        },
+        "complete": {
+          "type": "boolean"
+        }
       }
     },
     "state": {
       "type": "object",
-      "required": ["image"],
+      "required": [
+        "image"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/name" },
-        "image": { "$ref": "#/$defs/file" },
-        "when": { "$ref": "#/$defs/when" }
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "image": {
+          "$ref": "#/$defs/file"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        }
       }
     },
     "when": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "season": { "enum": ["spring", "summer", "autumn", "winter"] },
-        "time": { "enum": ["day", "night"] },
-        "continent": { "enum": ["africa", "antarctica", "asia", "australia", "europe", "north-america", "south-america"] },
-        "area": { "enum": ["north", "desert", "tropics"] },
+        "season": {
+          "enum": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ]
+        },
+        "time": {
+          "enum": [
+            "day",
+            "night"
+          ]
+        },
+        "continent": {
+          "enum": [
+            "africa",
+            "antarctica",
+            "asia",
+            "australia",
+            "europe",
+            "north-america",
+            "south-america"
+          ]
+        },
+        "area": {
+          "enum": [
+            "north",
+            "desert",
+            "tropics"
+          ]
+        },
         "sun": {
           "description": "The sun's height above the horizon, in degrees: of the states with one, the nearest to the real sun's shows.",
-          "type": "number", "minimum": -90, "maximum": 90
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
         },
         "clock": {
           "description": "From and to, by the local clock, such as [\"06:00\", \"09:00\"]; past midnight when the end is earlier.",
           "type": "array",
-          "items": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+          "items": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
           "minItems": 2,
           "maxItems": 2
         }
@@ -83,11 +185,56 @@
     },
     "transition": {
       "type": "object",
-      "required": ["style"],
       "additionalProperties": false,
       "properties": {
-        "style": { "enum": ["crossfade"] },
-        "seconds": { "type": "number", "minimum": 0, "maximum": 600 }
+        "style": {
+          "enum": [
+            "crossfade",
+            "dissolve",
+            "wipe",
+            "blur"
+          ],
+          "description": "crossfade fades it in; dissolve, in grains; wipe, from the bottom up; blur, the one before blurring away."
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        }
+      }
+    },
+    "between": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/when"
+        },
+        "to": {
+          "$ref": "#/$defs/when"
+        },
+        "style": {
+          "enum": [
+            "crossfade",
+            "dissolve",
+            "wipe",
+            "blur"
+          ]
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "video": {
+          "description": "A clip, WebM (VP9 or AV1), played once instead, which ends as the next state begins.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.webm$"
+        }
       }
     }
   }
