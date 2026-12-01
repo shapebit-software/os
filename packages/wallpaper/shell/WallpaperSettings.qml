@@ -18,6 +18,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.UPower
 import qs.services
 import Wallpaper as Backgrounds
 
@@ -37,6 +38,14 @@ Singleton {
     readonly property var focusPoint: index.adaptive?.[adaptiveOf(wallpaper)]?.focus ?? [0.5, 0.5]
     // An adaptive wallpaper's layers, while it changes; not one state kept.
     readonly property var layers: index.adaptive?.[wallpaper]?.layers ?? []
+    // What moves, by its poster's file (Backdrop's motions); and whether it
+    // may now: not with motion reduced (Settings.reduceMotion), not while
+    // locked, and not on a battery under 30%. A screen with a window in full
+    // screen keeps its own still too (Wallpaper.qml).
+    readonly property var motions: files("motion")
+    readonly property bool reduced: Settings.reduceMotion
+    readonly property bool motionAllowed: !reduced && !(Extensions.provided("lock")?.locked ?? false)
+        && !(UPower.onBattery && (UPower.displayDevice?.percentage ?? 1) < 0.3)
     // Where the computer is, by its time zone: { latitude, longitude,
     // continent, area }, or null.
     property alias place: adapter.place

@@ -10,4 +10,6 @@ Backgrounds.Backdrop {
     focusPoint: WallpaperSettings.focusPoint
     layers: WallpaperSettings.layers
     place: WallpaperSettings.place
+    motions: WallpaperSettings.motions
+    reduced: WallpaperSettings.reduced
 }

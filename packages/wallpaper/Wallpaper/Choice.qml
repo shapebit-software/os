@@ -19,8 +19,19 @@ Item {
     property string file: Presets.fallback
     property var transition: ({ style: "crossfade", seconds: 0.4, video: "" })
     readonly property var focusPoint: index.adaptive?.[chosen.split("/")[0]]?.focus ?? [0.5, 0.5]
-    // An adaptive wallpaper's layers, while it changes (Backdrop's layers).
+    // An adaptive wallpaper's layers, while it changes (Backdrop's layers),
+    // and what moves, by its poster's file (Backdrop's motions).
     readonly property var layers: index.adaptive?.[chosen]?.layers ?? []
+    readonly property var motions: {
+        const found = {};
+        for (const name in index.adaptive ?? {}) {
+            for (const state of index.adaptive[name].states) {
+                if (state.motion)
+                    found[state.file] = state.motion;
+            }
+        }
+        return found;
+    }
 
     // What the person chose, where they are, and the pictures there are.
     property string chosen: Presets.standard

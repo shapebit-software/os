@@ -14,6 +14,7 @@ import json
 import pathlib
 import shutil
 import sys
+import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "manifest"))
 import manifest  # noqa: E402
@@ -54,8 +55,18 @@ def write(source, folder=None):
                 raise manifest.Mistake(f"{path.name}/: a folder is named in lowercase words joined by hyphens")
             wallpaper = manifest.read(path)
             for state in wallpaper["states"]:
-                image = state.pop("image")
-                state.update(install(path / image, f"{path.name}/{pathlib.PurePath(image).stem}.jpg", out))
+                motion = {kind: state.pop(kind) for kind in ("animation", "video") if kind in state}
+                with tempfile.TemporaryDirectory() as scratch:
+                    picture = (manifest.still(path, {**state, **motion}, pathlib.Path(scratch) / "poster.png") if motion and out
+                               else path / state.get("image", state.get("poster", "")))
+                    state.pop("poster", None)
+                    image = state.pop("image", None) or state["id"] + ".png"
+                    state.update(install(picture, f"{path.name}/{pathlib.PurePath(image).stem}.jpg", out))
+                # Its motion, as it is, over its still.
+                for kind, name in motion.items():
+                    if out:
+                        shutil.copyfile(path / name, out / path.name / name)
+                    state["motion"] = {"kind": kind, "file": f"{path.name}/{name}"}
             # Its layers' pictures and its clips, as they are.
             for layer in wallpaper.get("layers", []):
                 if out:

@@ -83,6 +83,8 @@ Item {
         live: true
         layers: wallpaper.layers
         place: wallpaper.place
+        motions: wallpaper.motions
+        moving: true
         focusPoint: wallpaper.focusPoint
     }
 

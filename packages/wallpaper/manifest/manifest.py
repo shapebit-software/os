@@ -14,9 +14,11 @@ import re
 HERE = pathlib.Path(__file__).resolve().parent
 SCHEMA = json.loads((HERE / "wallpaper-1.schema.json").read_text())
 
-# The pictures: PNGs, or JPEGs; and the clips of transitions: WebM, whose
-# files begin with EBML's mark.
+# The pictures: PNGs, or JPEGs; animations: WebP, whose files begin with
+# RIFF's mark and say WEBP; and videos and clips: WebM, whose files begin
+# with EBML's mark.
 KINDS = {".png", ".jpg", ".jpeg"}
+ANIMATIONS = {".webp"}
 CLIPS = {".webm"}
 EBML = b"\x1a\x45\xdf\xa3"
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -124,9 +126,53 @@ def missing(pattern, keys, files):
     return absent
 
 
+def still(folder, state, target):
+    """A state's still, a picture at target: its image or its poster; or, for
+    an animation, its first frame; for a video, its first frame by FFmpeg,
+    where there is one, else a mistake. None for a picture, which is its
+    own still."""
+    import shutil
+    import subprocess
+    if "image" in state:
+        return None
+    if "poster" in state:
+        return folder / state["poster"]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if "animation" in state:
+        from PIL import Image
+        with Image.open(folder / state["animation"]) as animation:
+            animation.seek(0)
+            animation.convert("RGB").save(target)
+        return target
+    if not shutil.which("ffmpeg"):
+        raise Mistake(f"{folder.name}/{state['video']} has no poster, which a video needs here")
+    done = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(folder / state["video"]),
+                           "-frames:v", "1", str(target)], capture_output=True, text=True)
+    if done.returncode or not target.is_file():
+        raise Mistake(f"{folder.name}/{state['video']} has no first frame: {done.stderr.strip()}")
+    return target
+
+
+def media(state):
+    """A state's file that shows: its image, animation, or video."""
+    return state.get("image") or state.get("animation") or state.get("video")
+
+
+def kind_of(folder, name):
+    """A file's kind, checked by what it begins with, not by its name only."""
+    suffix = pathlib.PurePath(name).suffix
+    head = (folder / name).read_bytes()[:12]
+    if suffix in CLIPS and head[:4] != EBML:
+        raise Mistake(f"{folder.name}/{name} is not a WebM clip")
+    if suffix in ANIMATIONS and (head[:4] != b"RIFF" or head[8:12] != b"WEBP"):
+        raise Mistake(f"{folder.name}/{name} is not a WebP picture")
+    return suffix
+
+
 def read(folder):
     """An adaptive wallpaper, checked: its manifest's fields, and its states,
-    each { id, when, image }, image its file in the folder."""
+    each { id, when, image, animation, video, poster }, as files of the
+    folder; every file there is one of them, a layer, or a clip."""
     import jsonschema
     manifest_path = folder / "wallpaper.json"
     if not manifest_path.is_file():
@@ -140,46 +186,37 @@ def read(folder):
                    if p.name != "wallpaper.json" and not p.name.startswith(".") and not NOTES.fullmatch(p.name))
     for name in names:
         path = pathlib.PurePath(name)
-        if path.suffix not in KINDS | CLIPS or not NAME.fullmatch(path.stem):
-            raise Mistake(f"{folder.name}/{name}: a picture or a clip, named in lowercase words joined by hyphens, or nothing")
-    # The layers' pictures, PNGs for their transparency, apart from the states'.
-    layered = [layer["image"] for layer in manifest.get("layers", [])]
-    for name in layered:
-        if name not in names:
-            raise Mistake(f"{folder.name}: no {name}")
-    files = [name for name in names if pathlib.PurePath(name).suffix in KINDS and name not in layered]
-    clips = {name for name in names if pathlib.PurePath(name).suffix in CLIPS}
-    named = {rule["video"] for rule in manifest.get("transitions", {}).get("between", []) if "video" in rule}
-    for name in sorted(clips - named):
-        raise Mistake(f"{folder.name}/{name} is in no transition")
-    for name in sorted(named - clips):
-        raise Mistake(f"{folder.name}: no {name}")
-    for name in sorted(named):
-        with open(folder / name, "rb") as clip:
-            if clip.read(4) != EBML:
-                raise Mistake(f"{folder.name}/{name} is not a WebM clip")
+        if path.suffix not in KINDS | ANIMATIONS | CLIPS or not NAME.fullmatch(path.stem):
+            raise Mistake(f"{folder.name}/{name}: a picture, an animation, or a clip, named in lowercase words "
+                          "joined by hyphens, or nothing")
+    layered = {layer["image"] for layer in manifest.get("layers", [])}
+    clips = {rule["video"] for rule in manifest.get("transitions", {}).get("between", []) if "video" in rule}
     states = manifest["states"]
     if isinstance(states, dict):
-        found, keys = expand(states["pattern"], files)
+        pictures = [n for n in names if pathlib.PurePath(n).suffix in KINDS and n not in layered]
+        found, keys = expand(states["pattern"], pictures)
         if states.get("complete"):
-            absent = missing(states["pattern"], keys, files)
+            absent = missing(states["pattern"], keys, pictures)
             if absent:
                 raise Mistake(f"{folder.name}: missing {', '.join(absent)}")
         listed = [{"image": name, "when": when} for name, when in found.items()]
     else:
         listed = states
-        named = {state["image"] for state in listed}
-        for name in sorted(set(files) - named):
-            raise Mistake(f"{folder.name}/{name} is in no state")
-        for name in sorted(named - set(files)):
-            raise Mistake(f"{folder.name}: no {name}")
+    used = layered | clips | {media(s) for s in listed} | {s["poster"] for s in listed if "poster" in s}
+    for name in sorted(set(names) - used):
+        raise Mistake(f"{folder.name}/{name} is in no state, layer, or transition")
+    for name in sorted(used - set(names)):
+        raise Mistake(f"{folder.name}: no {name}")
+    for name in sorted(used):
+        kind_of(folder, name)
     resolved, ids = [], set()
     for state in listed:
-        state_id = state.get("id", pathlib.PurePath(state["image"]).stem)
+        state_id = state.get("id", pathlib.PurePath(media(state)).stem)
         if state_id in ids:
             raise Mistake(f"{folder.name}: two states are {state_id}")
         ids.add(state_id)
-        resolved.append({"id": state_id, "when": state.get("when", {}), "image": state["image"]})
+        resolved.append({"id": state_id, "when": state.get("when", {}),
+                         **{key: state[key] for key in ("image", "animation", "video", "poster") if key in state}})
     found = {"title": manifest["title"], "authors": manifest.get("authors", []), "states": resolved}
     for key in ("license", "transitions", "focus", "layers"):
         if key in manifest:

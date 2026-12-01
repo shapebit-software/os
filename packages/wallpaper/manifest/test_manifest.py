@@ -112,6 +112,42 @@ def test_a_transitions_clip_is_one_of_its_files(tmp_path):
     assert [s["id"] for s in found["states"]] == ["day", "night"]
 
 
+def animation(path, frames=3):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    images = [PIL.new("RGB", (160, 90), (40 * i, 80, 120)) for i in range(frames)]
+    images[0].save(path, save_all=True, append_images=images[1:], duration=100, loop=0)
+
+
+def test_an_animation_has_a_still_of_its_first_frame(tmp_path):
+    wallpaper(tmp_path / "meadow", states=[{"id": "waves", "animation": "waves.webp"}, {"image": "night.png"}])
+    animation(tmp_path / "meadow/waves.webp")
+    picture(tmp_path / "meadow/night.png")
+    found = manifest.read(tmp_path / "meadow")
+    assert found["states"][0] == {"id": "waves", "when": {}, "animation": "waves.webp"}
+    still = manifest.still(tmp_path / "meadow", found["states"][0], tmp_path / "out/waves.png")
+    with PIL.open(still) as first:
+        # The first frame, as near as WebP keeps it.
+        r, g, b = first.getpixel((80, 45))
+        assert first.size == (160, 90) and r < 10 and abs(g - 80) < 10 and abs(b - 120) < 10
+
+
+@pytest.mark.integration
+def test_a_video_has_its_poster_or_a_first_frame(tmp_path):
+    import shutil
+    import subprocess
+    if not shutil.which("ffmpeg"):
+        pytest.skip("needs FFmpeg")
+    (tmp_path / "meadow").mkdir()
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=red:size=160x90:duration=1",
+                    "-c:v", "libvpx-vp9", str(tmp_path / "meadow/sea.webm")], check=True)
+    wallpaper(tmp_path / "meadow", states=[{"video": "sea.webm"}])
+    found = manifest.read(tmp_path / "meadow")
+    still = manifest.still(tmp_path / "meadow", found["states"][0], tmp_path / "out/sea.png")
+    with PIL.open(still) as first:
+        r, g, b = first.convert("RGB").getpixel((80, 45))
+        assert r > 200 and g < 60
+
+
 def test_layers_are_apart_from_the_states(tmp_path):
     wallpaper(tmp_path / "meadow", states={"pattern": "{time}.png"}, layers=[
         {"image": "sun.png", "when": {"time": "day"}, "move": {"by": "sun", "path": [[0.1, 0.8], [0.9, 0.8]]}, "size": 0.1},
@@ -125,12 +161,15 @@ def test_layers_are_apart_from_the_states(tmp_path):
 
 
 @pytest.mark.parametrize("make, message", [
+    (lambda root: (wallpaper(root / "meadow", states=[{"animation": "waves.webp"}]),
+                   PIL.new("RGB", (16, 9)).save(root / "meadow/waves.webp", format="PNG")),
+     "waves.webp is not a WebP picture"),
     (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], layers=[{"image": "sun.png"}]),
                    picture(root / "meadow/day.png")), "meadow: no sun.png"),
     (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], layers=[{"image": "sun.jpg"}]),
                    picture(root / "meadow/day.png")), "meadow/wallpaper.json"),
     (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}]), picture(root / "meadow/day.png"),
-                   clip(root / "meadow/extra.webm")), "meadow/extra.webm is in no transition"),
+                   clip(root / "meadow/extra.webm")), "meadow/extra.webm is in no state"),
     (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], transitions={"between": [
                        {"from": {}, "to": {}, "video": "sunset.webm"}]}), picture(root / "meadow/day.png")),
      "meadow: no sunset.webm"),

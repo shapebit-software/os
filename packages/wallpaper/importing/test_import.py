@@ -5,6 +5,7 @@ removed; what is not one, too large, or unsafe, refused, saying why."""
 import importlib.machinery
 import importlib.util
 import json
+import pathlib
 import zipfile
 
 import pytest
@@ -87,6 +88,21 @@ def test_a_clip_comes_with_its_wallpaper(tmp_path):
     between = mine(folder)["adaptive"]["meadow"]["transitions"]["between"]
     assert between[0]["video"] == str(folder / "packages/meadow/sunset.webm")
     assert (folder / "packages/meadow/sunset.webm").is_file()
+
+
+def test_an_animation_gets_a_poster_of_its_first_frame(tmp_path):
+    folder = tmp_path / "mjs"
+    folder.mkdir()
+    (tmp_path / "sea").mkdir()
+    (tmp_path / "sea/wallpaper.json").write_text(json.dumps(
+        {"version": 1, "title": "Sea", "states": [{"id": "waves", "animation": "waves.webp"}]}))
+    frames = [PIL.new("RGB", (160, 90), (0, 0, 40 * i)) for i in range(3)]
+    frames[0].save(tmp_path / "sea/waves.webp", save_all=True, append_images=frames[1:], duration=100, loop=0)
+    importer.add(folder, tmp_path / "sea")
+    state = mine(folder)["adaptive"]["sea"]["states"][0]
+    assert state["file"] == str(folder / "previews/packages/sea/waves-poster.png")
+    assert state["motion"] == {"kind": "animation", "file": str(folder / "packages/sea/waves.webp")}
+    assert pathlib.Path(state["file"]).is_file()
 
 
 def test_one_is_removed_with_its_files(tmp_path):

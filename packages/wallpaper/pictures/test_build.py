@@ -62,6 +62,21 @@ def test_a_clip_is_installed_as_it_is(tmp_path):
     assert index["adaptive"]["meadow"]["transitions"]["between"][0]["video"] == "meadow/sunset.webm"
 
 
+def test_a_moving_state_is_installed_with_its_poster(tmp_path):
+    source, out = tmp_path / "in", tmp_path / "out"
+    (source / "sea").mkdir(parents=True)
+    (source / "sea/wallpaper.json").write_text(json.dumps({"version": 1, "title": "Sea",
+        "states": [{"id": "waves", "animation": "waves.webp"}]}))
+    frames = [PIL.new("RGB", (160, 90), (0, 0, 40 * i)) for i in range(3)]
+    frames[0].save(source / "sea/waves.webp", save_all=True, append_images=frames[1:], duration=100, loop=0)
+    build.main([str(source), str(out)])
+    state = json.loads((out / "backgrounds.json").read_text())["adaptive"]["sea"]["states"][0]
+    assert state["file"] == "sea/waves.jpg" and (out / "sea/waves.jpg").is_file()
+    assert state["motion"] == {"kind": "animation", "file": "sea/waves.webp"}
+    assert (out / "sea/waves.webp").read_bytes() == (source / "sea/waves.webp").read_bytes()
+    assert (out / "previews/sea/waves.jpg").is_file()
+
+
 @pytest.mark.parametrize("name", ["notes.txt", "Big Sky.png"])
 def test_a_stray_file_stops_the_build(tmp_path, name):
     picture(tmp_path / "pebbles.png")

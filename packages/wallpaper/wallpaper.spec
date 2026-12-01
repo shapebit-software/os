@@ -14,6 +14,8 @@ BuildRequires:  make
 # (pictures/build.py).
 BuildRequires:  python3-pillow
 BuildRequires:  python3-jsonschema
+# The posters of videos, their first frames.
+BuildRequires:  ffmpeg-free
 # The gradients' colors (the QML module Colors).
 Requires:       shapebit-colors = %{version}-%{release}
 
@@ -33,8 +35,10 @@ Requires:       shapebit-shell = %{version}-%{release}
 Requires:       python3
 Requires:       python3-jsonschema
 Requires:       python3-pillow
-# The clips of transitions (Wallpaper/Clip.qml), WebM.
+# The clips of transitions and the videos of states (Wallpaper/Clip.qml,
+# Loop.qml), WebM; and animations, WebP.
 Requires:       qt6-qtmultimedia
+Requires:       qt6-qtimageformats
 Provides:       shell-extension(wallpaper)
 
 %description shell

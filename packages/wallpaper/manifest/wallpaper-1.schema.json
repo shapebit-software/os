@@ -119,16 +119,42 @@
       }
     },
     "state": {
+      "description": "A picture; an animation, an animated WebP; or a video, a WebM looping without sound. An animation or a video has a poster, a still of it, which shows where it does not move; the build makes one from its first frame, and one's own video needs one.",
       "type": "object",
-      "required": [
-        "image"
-      ],
       "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "image"
+          ]
+        },
+        {
+          "required": [
+            "animation"
+          ]
+        },
+        {
+          "required": [
+            "video"
+          ]
+        }
+      ],
       "properties": {
         "id": {
           "$ref": "#/$defs/name"
         },
         "image": {
+          "$ref": "#/$defs/file"
+        },
+        "animation": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.webp$"
+        },
+        "video": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.webm$"
+        },
+        "poster": {
           "$ref": "#/$defs/file"
         },
         "when": {
@@ -252,8 +278,9 @@
       "additionalProperties": false,
       "properties": {
         "image": {
+          "description": "A PNG, or an animated WebP, such as clouds drifting.",
           "type": "string",
-          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.png$"
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(png|webp)$"
         },
         "when": {
           "$ref": "#/$defs/when"

@@ -27,6 +27,8 @@ PanelWindow {
     readonly property var ownSections: [
         { id: "desktop", name: "Desktop", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
             kept(["accent", "accentHue"], { label: "Accent color", detail: "Focus, selection and toggles", kind: "swatches" }),
+            kept(["reduceMotion"], { label: "Reduce motion", detail: "The wallpaper keeps still", kind: "toggle",
+              on: Settings.reduceMotion, toggle: () => Settings.reduceMotion = !Settings.reduceMotion }),
             kept(["wallpaperInk"], { label: "Text on the wallpaper", detail: "The bars' and the dock's text and icons: by how light the wallpaper is, or always dark or light", kind: "choice",
               options: ["Automatic", "Dark", "Light"], selected: Settings.wallpaperInk,
               select: o => Settings.wallpaperInk = o }),

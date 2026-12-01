@@ -131,8 +131,9 @@ def add_package(folder, index, path):
         except manifest.Mistake as mistake:
             raise Refused(str(mistake)) from None
         for state in wallpaper["states"]:
-            if not readable(root / state["image"]):
-                raise Refused(f"{state['image']} is not a picture that can be shown")
+            for key in ("image", "poster", "animation"):
+                if key in state and not readable(root / state[key]):
+                    raise Refused(f"{state[key]} is not a picture that can be shown")
         name = name_of(stem, set(index["pictures"]) | set(index["adaptive"]))
         target = folder / "packages" / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -143,10 +144,21 @@ def add_package(folder, index, path):
         if "video" in rule:
             rule["video"] = str(target / rule["video"])
     for state in wallpaper["states"]:
-        image = target / state.pop("image")
-        preview = folder / "previews" / "packages" / name / f"{state['id']}.jpg"
+        motion = {kind: state.pop(kind) for kind in ("animation", "video") if kind in state}
+        previews = folder / "previews" / "packages" / name
+        # A still: its picture, its poster, or one made from its first frame.
+        try:
+            made = manifest.still(target, {**state, **motion}, previews / f"{state['id']}-poster.png")
+        except manifest.Mistake as mistake:
+            shutil.rmtree(target, ignore_errors=True)
+            raise Refused(str(mistake)) from None
+        image = made or target / state.pop("image")
+        state.pop("poster", None)
+        preview = previews / f"{state['id']}.jpg"
         manifest.preview(image, preview)
         state.update({"file": str(image), "preview": str(preview), "edges": manifest.edges(image)})
+        for kind, file in motion.items():
+            state["motion"] = {"kind": kind, "file": str(target / file)}
     index["adaptive"][name] = wallpaper
     return name
 
