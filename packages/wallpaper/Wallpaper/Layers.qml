@@ -1,0 +1,68 @@
+// An adaptive wallpaper's layers (wallpaper.json), over the state it shows,
+// in order: pictures with transparency, one moving along its path by the
+// sun, from sunrise to sunset, one fading by the sun's height, one filling
+// the screen, each shown while its conditions fit (adaptive.js). They move
+// in steps, each `every` minutes, gliding over `glide` seconds between, so
+// that nothing is drawn again in between. Backdrop.qml shows them on the
+// wallpaper itself.
+pragma ComponentBehavior: Bound
+import QtQuick
+import "adaptive.js" as Adaptive
+
+Item {
+    id: layers
+
+    // The layers, as the index has them: { image, when, move, fade, size,
+    // every, glide }, image a file (Presets.url).
+    property var list: []
+    // Where the computer is (Presets.placeOf), or null.
+    property var place: null
+
+    Repeater {
+        model: layers.list
+
+        Image {
+            id: layer
+
+            required property var modelData
+            readonly property bool moves: modelData.move !== undefined
+            // The conditions, as of the last step.
+            property var now: Adaptive.conditions(new Date(), layers.place)
+            property real day: Adaptive.daylight(new Date(), layers.place) ?? -1
+            readonly property var point: moves && day >= 0 ? Adaptive.along(modelData.move.path, day) : [0.5, 0.5]
+
+            function step() {
+                now = Adaptive.conditions(new Date(), layers.place);
+                day = Adaptive.daylight(new Date(), layers.place) ?? -1;
+            }
+
+            source: Presets.url(modelData.image)
+            asynchronous: true
+            visible: Adaptive.fitsAll(modelData.when, now) && (!moves || day >= 0)
+            opacity: modelData.fade ? Adaptive.fade(modelData.fade.sun, now.sun, now.time) : 1
+            fillMode: moves ? Image.PreserveAspectFit : Image.PreserveAspectCrop
+            width: moves ? layers.width * (modelData.size ?? 0.1) : layers.width
+            height: moves ? width * (implicitHeight / Math.max(1, implicitWidth)) : layers.height
+            x: moves ? point[0] * layers.width - width / 2 : 0
+            y: moves ? point[1] * layers.height - height / 2 : 0
+            sourceSize.width: moves ? width : layers.width
+
+            Behavior on x {
+                NumberAnimation { duration: (layer.modelData.glide ?? 4) * 1000; easing.type: Easing.InOutSine }
+            }
+            Behavior on y {
+                NumberAnimation { duration: (layer.modelData.glide ?? 4) * 1000; easing.type: Easing.InOutSine }
+            }
+            Behavior on opacity {
+                NumberAnimation { duration: (layer.modelData.glide ?? 4) * 1000 }
+            }
+
+            Timer {
+                interval: (layer.modelData.every ?? 15) * 60000
+                running: true
+                repeat: true
+                onTriggered: layer.step()
+            }
+        }
+    }
+}

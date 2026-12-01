@@ -235,6 +235,69 @@ function pick(states, now) {
     return best;
 }
 
+// How far the day has come at a moment, from sunrise, 0, to sunset, 1; or
+// null by night. The sun's rise and set are found from its height each
+// ten minutes of the day; where it does not set, the day is the clock's.
+// Without a place, from 6 to 18 by the clock.
+function daylight(date, place) {
+    const minutes = date.getHours() * 60 + date.getMinutes();
+    if (!place)
+        return minutes >= 360 && minutes < 1080 ? (minutes - 360) / 720 : null;
+    const midnight = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const up = m => sunElevation(new Date(midnight.getTime() + m * 60000), place.latitude, place.longitude) > -0.833;
+    let rise = null, set = null;
+    for (let m = 0; m < 1440; m += 10) {
+        if (!up(m) && up(m + 10) && rise === null)
+            rise = m + 10;
+        if (up(m) && !up(m + 10))
+            set = m + 10;
+    }
+    if (rise === null && set === null)
+        return up(minutes) ? minutes / 1440 : null;
+    const from = rise ?? 0, to = set !== null && set > from ? set : 1440;
+    return minutes >= from && minutes < to ? (minutes - from) / (to - from) : null;
+}
+
+// A point along a path of [x, y] points, at t from 0 to 1, by length.
+function along(path, t) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 1; i < path.length; i++) {
+        const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+        lengths.push(l);
+        total += l;
+    }
+    let left = Math.min(1, Math.max(0, t)) * total;
+    for (let i = 0; i < lengths.length; i++) {
+        if (left <= lengths[i] || i === lengths.length - 1) {
+            const f = lengths[i] ? Math.min(1, left / lengths[i]) : 0;
+            return [path[i][0] + f * (path[i + 1][0] - path[i][0]), path[i][1] + f * (path[i + 1][1] - path[i][1])];
+        }
+        left -= lengths[i];
+    }
+    return path[0];
+}
+
+// How much a layer shows as the sun's height goes from one to the other
+// of a range: none at the first, all at the second. Without the sun's
+// height, by the time of day: all where the range goes down by night, as
+// stars do, or up by day.
+function fade(range, sun, time) {
+    if (sun === null || sun === undefined)
+        return (range[1] < range[0]) === (time === "night") ? 1 : 0;
+    return Math.min(1, Math.max(0, (sun - range[0]) / (range[1] - range[0])));
+}
+
+// Whether each of a layer's conditions fits now: its season, time of day,
+// continent, area, or clock.
+function fitsAll(when, now) {
+    for (const key in when ?? {}) {
+        if (key === "clock" ? !onClock(when.clock, now.minutes) : key !== "sun" && when[key] !== now[key])
+            return false;
+    }
+    return true;
+}
+
 // How the next state comes in (wallpaper.json's transitions): when the
 // person chooses it, as `chosen` says; else, the first of `between` whose
 // conditions both states have, such as a clip from day to night, then

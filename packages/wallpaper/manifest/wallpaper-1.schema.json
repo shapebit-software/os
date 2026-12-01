@@ -83,6 +83,13 @@
       ],
       "minItems": 2,
       "maxItems": 2
+    },
+    "layers": {
+      "description": "Pictures with transparency drawn over the state shown, in order: one that moves along a path by the sun, from sunrise to sunset; one that fades by the sun's height; one that fills the screen, such as land in front of the sun.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
     }
   },
   "$defs": {
@@ -234,6 +241,91 @@
           "description": "A clip, WebM (VP9 or AV1), played once instead, which ends as the next state begins.",
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.webm$"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "image"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.png$"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "move": {
+          "description": "Along a path of [x, y] points, 0 to 1 from the top left: its start at sunrise, its end at sunset.",
+          "type": "object",
+          "required": [
+            "by",
+            "path"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "const": "sun"
+            },
+            "path": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        "fade": {
+          "description": "None at the first of the sun's heights, all at the second, such as stars, [-2, -12].",
+          "type": "object",
+          "required": [
+            "sun"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sun": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "size": {
+          "description": "A moving layer's width, as a share of the screen's.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "every": {
+          "description": "Minutes between its moves.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "glide": {
+          "description": "Seconds each move takes.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
         }
       }
     }
