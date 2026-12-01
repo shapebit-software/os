@@ -65,7 +65,7 @@ ApplicationWindow {
     // Its own wallpaper, always, Pebbles (Presets.installer).
     Backdrop {
         anchors.fill: parent
-        name: Presets.installer
+        file: Presets.installer
     }
 
     Item {

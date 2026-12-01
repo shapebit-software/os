@@ -78,9 +78,9 @@ Item {
     }
     Backdrop {
         anchors.fill: parent
-        name: wallpaper.name
-        picture: wallpaper.picture
+        file: wallpaper.file
         fade: wallpaper.fade
+        focusPoint: wallpaper.focusPoint
     }
 
     // The click that closes an open menu.

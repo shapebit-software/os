@@ -10,8 +10,10 @@ Vendor:         ShapeBit
 Source0:        wallpaper.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# Makes the pictures JPEGs and measures them (pictures/build.py).
+# Checks the wallpapers, makes the pictures JPEGs, and measures them
+# (pictures/build.py).
 BuildRequires:  python3-pillow
+BuildRequires:  python3-jsonschema
 # The gradients' colors (the QML module Colors).
 Requires:       shapebit-colors = %{version}-%{release}
 

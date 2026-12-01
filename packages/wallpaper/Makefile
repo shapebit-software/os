@@ -11,10 +11,10 @@ data     := $(share)/desktop
 qmldir   := $(usr)/lib64/qt6/qml
 libexec  := $(usr)/libexec/desktop
 
-BUILD_ONLY := pictures/build.py backgrounds/REUSE.toml
+BUILD_ONLY := pictures/build.py pictures/wallpaper-1.schema.json backgrounds/LICENSE
 # The pictures, the originals, which the system has as JPEGs: one wallpaper
 # each, or in a folder, an adaptive wallpaper's.
-CONVERTED := backgrounds/*.png backgrounds/*.jpg backgrounds/*.jpeg backgrounds/*/*.png backgrounds/*/*.jpg backgrounds/*/*.jpeg
+CONVERTED := backgrounds/*.png backgrounds/*.jpg backgrounds/*.jpeg backgrounds/*/*.png backgrounds/*/*.jpg backgrounds/*/*.jpeg backgrounds/*/wallpaper.json
 
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help

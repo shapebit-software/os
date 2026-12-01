@@ -35,19 +35,6 @@ TestCase {
         verify(!found.Bottom);
     }
 
-    function test_a_gradient_from_light_to_dark() {
-        const found = Tone.gradientEdges([180, [[0, 0.9, 0, 0], [1, 0.2, 0, 0]]]);
-        fuzzyCompare(found.Top, Math.pow(0.9, 3), 1e-9);
-        fuzzyCompare(found.Bottom, Math.pow(0.2, 3), 1e-9);
-        fuzzyCompare(found.Left, Math.pow(0.55, 3), 1e-9);
-    }
-
-    function test_a_turned_gradient_reaches_the_sides() {
-        const found = Tone.gradientEdges([90, [[0, 0.2, 0, 0], [1, 0.9, 0, 0]]]);
-        fuzzyCompare(found.Left, Math.pow(0.2, 3), 1e-9);
-        fuzzyCompare(found.Right, Math.pow(0.9, 3), 1e-9);
-    }
-
     function test_middle_grey_takes_the_marks_that_read_better() {
         // Between ink (0.02) and light grey (0.8), dark reads better from
         // about 0.19 up.

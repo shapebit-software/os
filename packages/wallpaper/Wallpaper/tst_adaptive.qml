@@ -38,6 +38,37 @@ TestCase {
         "DE\t+5230+01322\tEurope/Berlin",
     ].join("\n")
 
+    // States as a pattern's file names make them, such as
+    // "europe-winter-day.jpg", in the order of their names.
+    function state(name: string): var {
+        const words = {
+            continent: ["africa", "antarctica", "asia", "australia", "europe", "north-america", "south-america"],
+            area: ["north", "desert", "tropics"],
+            season: ["spring", "summer", "autumn", "winter"],
+            time: ["day", "night"],
+        };
+        const all = [];
+        for (const key in words)
+            all.push(...words[key].map(word => [key, word]));
+        all.sort((a, b) => b[1].length - a[1].length);
+        let rest = "-" + name.replace(/\.[^.]*$/, "") + "-";
+        const when = {};
+        for (const [key, word] of all) {
+            if (rest.includes("-" + word + "-")) {
+                when[key] = when[key] ?? word;
+                rest = rest.replace("-" + word + "-", "-");
+            }
+        }
+        return { id: name, when };
+    }
+    // The conditions that are words.
+    function words(now: var): var {
+        return { continent: now.continent, area: now.area, season: now.season, time: now.time };
+    }
+    function pick(names: var, now: var): string {
+        return Adaptive.pick(names.slice().sort().map(state), now)?.id ?? "";
+    }
+
     function test_a_zone_is_where_the_table_says() {
         compare(Adaptive.locate(tables, "Europe/Warsaw"), warsaw);
         const york = Adaptive.locate(tables, "America/New_York");
@@ -91,36 +122,38 @@ TestCase {
     }
 
     function test_day_and_night_by_the_sun() {
-        compare(Adaptive.conditions(new Date(Date.UTC(2026, 11, 21, 11, 0)), warsaw), { continent: "europe", area: "none", season: "winter", time: "day" });
+        compare(words(Adaptive.conditions(new Date(Date.UTC(2026, 11, 21, 11, 0)), warsaw)), { continent: "europe", area: "none", season: "winter", time: "day" });
         // Dark before five in Warsaw's December.
         compare(Adaptive.conditions(new Date(Date.UTC(2026, 11, 21, 16, 0)), warsaw).time, "night");
         // The same moment is a summer morning in Sydney.
-        compare(Adaptive.conditions(new Date(Date.UTC(2026, 11, 21, 20, 0)), sydney), { continent: "australia", area: "none", season: "summer", time: "day" });
+        compare(words(Adaptive.conditions(new Date(Date.UTC(2026, 11, 21, 20, 0)), sydney)), { continent: "australia", area: "none", season: "summer", time: "day" });
     }
 
     function test_without_a_place_the_clock_decides() {
-        compare(Adaptive.conditions(new Date(2026, 6, 1, 12, 0), null), { continent: null, area: null, season: "summer", time: "day" });
+        const now = Adaptive.conditions(new Date(2026, 6, 1, 12, 0), null);
+        compare(words(now), { continent: null, area: null, season: "summer", time: "day" });
+        compare(now.minutes, 720);
         compare(Adaptive.conditions(new Date(2026, 6, 1, 23, 0), null).time, "night");
     }
 
     function test_the_picture_that_matches_most() {
         const all = ["spring-day.jpg", "spring-night.jpg", "winter-day.jpg", "winter-night.jpg"];
-        compare(Adaptive.pick(all, { season: "winter", time: "night" }), "winter-night.jpg");
-        compare(Adaptive.pick(all, { season: "spring", time: "day" }), "spring-day.jpg");
+        compare(pick(all, { season: "winter", time: "night" }), "winter-night.jpg");
+        compare(pick(all, { season: "spring", time: "day" }), "spring-day.jpg");
     }
 
     function test_a_missing_picture_gives_way_to_the_right_season() {
         // No summer night: a summer day, not a winter night.
         const some = ["summer-day.jpg", "winter-day.jpg", "winter-night.jpg"];
-        compare(Adaptive.pick(some, { season: "summer", time: "night" }), "summer-day.jpg");
+        compare(pick(some, { season: "summer", time: "night" }), "summer-day.jpg");
         // A winter's night with only a winter's day: that, not autumn.
         const four = ["europe-autumn.jpg", "europe-spring.jpg", "europe-summer.jpg", "europe-winter-day.jpg"];
-        compare(Adaptive.pick(four, { continent: "europe", season: "winter", time: "night" }), "europe-winter-day.jpg");
+        compare(pick(four, { continent: "europe", season: "winter", time: "night" }), "europe-winter-day.jpg");
     }
 
     function test_a_wallpaper_uses_only_its_words() {
-        compare(Adaptive.pick(["day.jpg", "night.jpg"], { season: "autumn", time: "night" }), "night.jpg");
-        compare(Adaptive.pick(["autumn.jpg", "spring.jpg"], { season: "autumn", time: "night" }), "autumn.jpg");
+        compare(pick(["day.jpg", "night.jpg"], { season: "autumn", time: "night" }), "night.jpg");
+        compare(pick(["autumn.jpg", "spring.jpg"], { season: "autumn", time: "night" }), "autumn.jpg");
     }
 
     function test_a_zone_is_in_its_area() {
@@ -141,33 +174,33 @@ TestCase {
     function test_an_area_comes_before_its_continent() {
         const pictures = ["europe-winter.jpg", "north-america-winter.jpg", "north-winter.jpg"];
         // Norway: the north's, not Europe's or North America's.
-        compare(Adaptive.pick(pictures, { continent: "europe", area: "north", season: "winter", time: "day" }), "north-winter.jpg");
+        compare(pick(pictures, { continent: "europe", area: "north", season: "winter", time: "day" }), "north-winter.jpg");
         // Germany, in no area: Europe's.
-        compare(Adaptive.pick(pictures, { continent: "europe", area: "none", season: "winter", time: "day" }), "europe-winter.jpg");
+        compare(pick(pictures, { continent: "europe", area: "none", season: "winter", time: "day" }), "europe-winter.jpg");
         // Canada, without a picture of the north: North America's.
-        compare(Adaptive.pick(["europe-winter.jpg", "north-america-winter.jpg"], { continent: "north-america", area: "north", season: "winter", time: "day" }),
+        compare(pick(["europe-winter.jpg", "north-america-winter.jpg"], { continent: "north-america", area: "north", season: "winter", time: "day" }),
                 "north-america-winter.jpg");
         // But the season first: the north in summer, Europe's summer.
-        compare(Adaptive.pick(["europe-summer.jpg", "north-winter.jpg"], { continent: "europe", area: "north", season: "summer", time: "day" }),
+        compare(pick(["europe-summer.jpg", "north-winter.jpg"], { continent: "europe", area: "north", season: "summer", time: "day" }),
                 "europe-summer.jpg");
     }
 
     function test_without_night_pictures_a_day_one_is_as_good_by_night() {
         // Norway on a summer's night: the north's day, not Europe's.
         const pictures = ["europe-summer.jpg", "north-summer-day.jpg"];
-        compare(Adaptive.pick(pictures, { continent: "europe", area: "north", season: "summer", time: "night" }), "north-summer-day.jpg");
+        compare(pick(pictures, { continent: "europe", area: "north", season: "summer", time: "night" }), "north-summer-day.jpg");
         // With a night picture of the north, that.
         const night = pictures.concat(["north-summer-night.jpg"]);
-        compare(Adaptive.pick(night, { continent: "europe", area: "north", season: "summer", time: "night" }), "north-summer-night.jpg");
+        compare(pick(night, { continent: "europe", area: "north", season: "summer", time: "night" }), "north-summer-night.jpg");
     }
 
     function test_an_area_picture_by_day_does_not_show_outside_its_area() {
         // Buenos Aires at noon, in no area: South America's, though it has no
         // "day" and the desert's has.
         const pictures = ["desert-summer-day.jpg", "south-america-summer.jpg", "tropics-summer-day.jpg"];
-        compare(Adaptive.pick(pictures, { continent: "south-america", area: "none", season: "summer", time: "day" }), "south-america-summer.jpg");
+        compare(pick(pictures, { continent: "south-america", area: "none", season: "summer", time: "day" }), "south-america-summer.jpg");
         // São Paulo, in the tropics: the tropics'.
-        compare(Adaptive.pick(pictures, { continent: "south-america", area: "tropics", season: "summer", time: "day" }), "tropics-summer-day.jpg");
+        compare(pick(pictures, { continent: "south-america", area: "tropics", season: "summer", time: "day" }), "tropics-summer-day.jpg");
     }
 
     function test_universal_time_is_greenwich() {
@@ -177,9 +210,9 @@ TestCase {
 
     function test_antarctica_without_a_picture_of_its_own_is_south_america() {
         const some = ["europe-winter.jpg", "south-america-winter.jpg"];
-        compare(Adaptive.pick(some, { continent: "antarctica", season: "winter", time: "day" }), "south-america-winter.jpg");
+        compare(pick(some, { continent: "antarctica", season: "winter", time: "day" }), "south-america-winter.jpg");
         const own = some.concat(["antarctica-winter.jpg"]);
-        compare(Adaptive.pick(own, { continent: "antarctica", season: "winter", time: "day" }), "antarctica-winter.jpg");
+        compare(pick(own, { continent: "antarctica", season: "winter", time: "day" }), "antarctica-winter.jpg");
     }
 
     function test_the_continent_and_the_season_of_four_seasons() {
@@ -188,22 +221,57 @@ TestCase {
             for (const continent of ["africa", "asia", "australia", "europe", "north-america", "south-america"])
                 four.push(season + "-" + continent + ".jpg");
         }
-        compare(Adaptive.pick(four, { continent: "north-america", season: "autumn", time: "day" }), "autumn-north-america.jpg");
-        compare(Adaptive.pick(four, { continent: "south-america", season: "winter", time: "night" }), "winter-south-america.jpg");
-        compare(Adaptive.pick(four, { continent: "europe", season: "summer", time: "day" }), "summer-europe.jpg");
+        compare(pick(four, { continent: "north-america", season: "autumn", time: "day" }), "autumn-north-america.jpg");
+        compare(pick(four, { continent: "south-america", season: "winter", time: "night" }), "winter-south-america.jpg");
+        compare(pick(four, { continent: "europe", season: "summer", time: "day" }), "summer-europe.jpg");
     }
 
     function test_a_missing_continent_gives_way_to_the_right_season() {
         const some = ["summer-asia.jpg", "summer-europe.jpg", "winter-europe.jpg"];
-        compare(Adaptive.pick(some, { continent: "asia", season: "winter", time: "day" }), "winter-europe.jpg");
+        compare(pick(some, { continent: "asia", season: "winter", time: "day" }), "winter-europe.jpg");
         // Without a continent, the season decides, then the name.
-        compare(Adaptive.pick(some, { continent: null, season: "summer", time: "day" }), "summer-asia.jpg");
+        compare(pick(some, { continent: null, season: "summer", time: "day" }), "summer-asia.jpg");
     }
 
-    function test_an_adaptive_wallpaper_is_a_folder_of_the_index() {
-        const index = { "pebbles.jpg": {}, "meadow/day.jpg": {}, "meadow/night.jpg": {} };
-        compare(Adaptive.sets(index), { meadow: ["day.jpg", "night.jpg"] });
-        compare(Adaptive.resolve("meadow", index, warsaw, new Date(Date.UTC(2026, 5, 21, 10, 0))), "meadow/day.jpg");
-        compare(Adaptive.resolve("pebbles.jpg", index, warsaw, new Date()), "pebbles.jpg");
+    function test_the_sun_nearest_to_the_suns_height() {
+        const states = [
+            { id: "morning", when: { sun: 10 } },
+            { id: "noon", when: { sun: 50 } },
+            { id: "night", when: { time: "night" } },
+        ];
+        compare(Adaptive.pick(states, { sun: 45, time: "day", minutes: 720 }).id, "noon");
+        compare(Adaptive.pick(states, { sun: 15, time: "day", minutes: 480 }).id, "morning");
+        // By night, the night's, though its sun is nearer the morning's.
+        compare(Adaptive.pick(states, { sun: -20, time: "night", minutes: 0 }).id, "night");
+    }
+
+    function test_by_the_clock_past_midnight_too() {
+        const states = [
+            { id: "breakfast", when: { clock: ["06:00", "09:00"] } },
+            { id: "late", when: { clock: ["22:00", "02:00"] } },
+            { id: "rest", when: {} },
+        ];
+        compare(Adaptive.pick(states, { minutes: 7 * 60 }).id, "breakfast");
+        compare(Adaptive.pick(states, { minutes: 60 }).id, "late");
+        compare(Adaptive.pick(states, { minutes: 23 * 60 }).id, "late");
+        compare(Adaptive.pick(states, { minutes: 12 * 60 }).id, "rest");
+    }
+
+    function test_a_choice_shows_its_file_from_the_index() {
+        const index = {
+            pictures: { pebbles: { file: "pebbles.jpg" } },
+            adaptive: { meadow: { states: [
+                { id: "day", when: { time: "day" }, file: "meadow/day.jpg" },
+                { id: "night", when: { time: "night" }, file: "meadow/night.jpg" },
+            ] } },
+        };
+        const noon = new Date(Date.UTC(2026, 5, 21, 10, 0)), midnight = new Date(Date.UTC(2026, 5, 21, 22, 0));
+        compare(Adaptive.resolve("meadow", index, warsaw, noon), "meadow/day.jpg");
+        compare(Adaptive.resolve("meadow", index, warsaw, midnight), "meadow/night.jpg");
+        // One state kept, whatever the time.
+        compare(Adaptive.resolve("meadow/night", index, warsaw, noon), "meadow/night.jpg");
+        compare(Adaptive.resolve("pebbles", index, warsaw, noon), "pebbles.jpg");
+        compare(Adaptive.resolve("dusk", index, warsaw, noon), "");
+        compare(Adaptive.resolve("meadow/dusk", index, warsaw, noon), "");
     }
 }

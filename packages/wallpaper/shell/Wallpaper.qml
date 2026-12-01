@@ -17,7 +17,7 @@ PanelWindow {
     // A picture of one's own, measured once, below the wallpaper, which
     // covers it.
     Backgrounds.Tone {
-        source: WallpaperSettings.unmeasured ? WallpaperSettings.picture.toString() : ""
+        source: WallpaperSettings.unmeasured ? Backgrounds.Presets.url(WallpaperSettings.own).toString() : ""
         onMeasured: (source, luminances) => WallpaperSettings.keepTone(source, luminances)
     }
     Backdrop {

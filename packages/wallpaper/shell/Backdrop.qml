@@ -5,7 +5,7 @@ import qs.wallpaper
 import Wallpaper as Backgrounds
 
 Backgrounds.Backdrop {
-    name: WallpaperSettings.current
-    picture: WallpaperSettings.picture
+    file: WallpaperSettings.current
     fade: WallpaperSettings.fade
+    focusPoint: WallpaperSettings.focusPoint
 }
