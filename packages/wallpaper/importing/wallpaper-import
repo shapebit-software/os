@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 """The person's own wallpapers, in their folder, /var/lib/wallpaper/USER,
 where the login screen reads them too: a picture, PNG or JPEG, in pictures/,
-and an adaptive wallpaper, a folder with a wallpaper.json or a .zip of one,
-in packages/, each checked as the system's are (manifest.py), with previews
+and an adaptive wallpaper, a folder with a wallpaper.json, that file itself,
+or a .zip of one, in packages/, each checked as the system's are (manifest.py), with previews
 of its pictures in previews/ and the index of them all, mine.json, in the
 format of the system's (backgrounds.json), its files by their paths from /.
 Settings > Desktop > Wallpapers runs it, as the person. It prints one line
@@ -148,6 +148,9 @@ def add_package(folder, index, path):
 
 def add(folder, path):
     folder, path = pathlib.Path(folder), pathlib.Path(path)
+    # A file chooser picks files: an adaptive wallpaper by its manifest.
+    if path.name == "wallpaper.json":
+        path = path.parent
     if not path.exists():
         raise Refused(f"there is no {path}")
     index = load(folder)

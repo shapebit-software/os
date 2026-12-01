@@ -14,8 +14,7 @@ Extension {
     api: 2
     surfaces: [wallpaper]
     rows: ({ desktop: [
-        { label: "Wallpaper", detail: "A picture, or an adaptive wallpaper that changes with the season and the time of day",
-          kind: "wide", control: row, open: () => Extensions.openPage("wallpapers") },
+        { label: "Wallpaper", detail: "", kind: "wide", control: row, open: () => Extensions.openPage("wallpapers") },
     ] })
     pages: ({
         "wallpapers": { title: "Wallpapers", section: "desktop", component: page },

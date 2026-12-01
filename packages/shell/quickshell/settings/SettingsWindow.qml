@@ -216,13 +216,6 @@ PanelWindow {
         }
     }
 
-    // The desktop around Settings, slightly dimmed; not the bars, which stay
-    // as they are over the wallpaper (Theme.over).
-    Rectangle {
-        anchors.fill: workArea
-        color: Theme.scrim(0.2)
-    }
-
     // A click beside the card closes Settings, as outside a panel.
     MouseArea {
         anchors.fill: workArea
