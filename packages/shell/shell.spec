@@ -1,8 +1,8 @@
-# The shell: bars, dock, panels, Settings, notifications, and the lock screen.
+# The shell: the frame that extensions add to, with its bars and Settings.
 Name:           shapebit-shell
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
-Summary:        The shell: bars, dock, panels, Settings, notifications, and the lock screen
+Summary:        The shell: the frame that extensions add to, with its bars and Settings
 License:        GPL-3.0-or-later AND MIT
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
@@ -12,27 +12,13 @@ BuildRequires:  make
 # The shell, and its colors (the QML module Colors).
 Requires:       quickshell
 Requires:       shapebit-colors = %{version}-%{release}
-# The programs it runs: the one queue of downloads, which it keeps; and the
-# microphone's level (sound).
-Requires:       shapebit-downloads = %{version}-%{release}
-Requires:       shapebit-sound = %{version}-%{release}
-# Idle time, the lock screen, and sleep (services/devices/Idle.qml).
-Requires:       hypridle
-# The clipboard, kept after the application it came from closes (services/applications/Clipboard.qml).
-Requires:       clipman
-Requires:       wl-clipboard
-# The display's brightness and the power profile.
-Requires:       brightnessctl
-Requires:       power-profiles-daemon
-# Battery state (services/devices/Battery.qml).
-Requires:       upower
 # The shell's monospace font.
 Requires:       jetbrains-mono-fonts
 
 %description
-The Quickshell shell: the system bar and the dock with their panels,
-Settings, notifications, the window switcher, the capture overlay, and the
-lock screen. See README.md.
+The Quickshell shell, the frame that extensions add to: the bars with
+their items and panels, the hot corner, Settings, the list of keyboard
+shortcuts, and the settings' store. See README.md.
 
 %prep
 %autosetup -n shell
@@ -44,5 +30,7 @@ lock screen. See README.md.
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %{_userunitdir}/graphical-session.target.wants/
+%{_bindir}/desktop-extensions
 %{_userunitdir}/shell.service
+%{_userunitdir}/shell-safe.service
 %{_datadir}/desktop/

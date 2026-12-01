@@ -1,0 +1,4 @@
+module qs.tray
+singleton Tray Tray.qml
+TrayIcons TrayIcons.qml
+TrayMenu TrayMenu.qml

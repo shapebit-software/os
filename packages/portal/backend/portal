@@ -37,7 +37,9 @@ RUNTIME = os.path.join(os.environ["XDG_RUNTIME_DIR"], "desktop")
 SOCKET = os.path.join(RUNTIME, f"portal-{os.environ['WAYLAND_DISPLAY']}.sock")
 MIME_GLOBS = "/usr/share/mime/globs2"
 # The shell's settings (shell/quickshell/services/preferences/Settings.qml), for the accent.
-SHELL_SETTINGS = os.path.join(GLib.get_user_config_dir(), "desktop", "settings.json")
+# The shell's settings: the person's changes over its defaults, which the
+# shell keeps (services/preferences/SettingsFile.qml).
+SHELL_SETTINGS = os.path.join(GLib.get_user_config_dir(), "desktop", "shell.json")
 # Pictures applications set as the wallpaper, kept while they are.
 WALLPAPERS = os.path.join(GLib.get_user_data_dir(), "desktop", "wallpapers")
 # The shell's notification server.
@@ -805,13 +807,26 @@ def system_colors():
     raise FileNotFoundError("colors/colors.toml is in no data folder")
 
 
+def shell_settings():
+    """The shell's settings: desktop/shell/defaults.json in the first data
+    folder that has it, /usr/share in the image, with the person's changes
+    over it."""
+    chosen = {}
+    defaults = (os.path.join(folder, "desktop", "shell", "defaults.json") for folder in GLib.get_system_data_dirs())
+    for path in [next((path for path in defaults if os.path.isfile(path)), None), SHELL_SETTINGS]:
+        try:
+            with open(path) as file:
+                values = json.load(file)
+        except (OSError, TypeError, ValueError):
+            continue
+        if isinstance(values, dict):
+            chosen.update(values)
+    return chosen
+
+
 def accent_color():
     """The shell's accent (Settings.accent), as Colors.accent makes it."""
-    try:
-        with open(SHELL_SETTINGS) as file:
-            chosen = json.load(file)
-    except (OSError, ValueError):
-        chosen = {}
+    chosen = shell_settings()
     accents = system_colors()["accents"]
     accent = chosen.get("accent", accents["default"])
     if accent == "Custom":

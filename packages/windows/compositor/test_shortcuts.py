@@ -1,7 +1,7 @@
 """Every shortcut that the compositor sends the shell, its own (compositor/shortcuts.lua)
-and features' (FEATURE/shortcuts.lua, in shortcuts.d), is one that the
-shell answers (shell/quickshell/services/compositor/Shortcuts.qml) or a feature does (its
-feature.qml's shortcuts)."""
+and extensions' (NAME/shortcuts.lua, in shortcuts.d), is one that the
+shell answers (shell/quickshell/services/compositor/Shortcuts.qml) or an extension does (its
+extension.qml's shortcuts)."""
 
 import re
 
@@ -13,8 +13,8 @@ SENT = re.compile(r'\b(?:shell|switch)\("([a-z-]+)"\)')
 EVENT = re.compile(r'hl\.dispatch\(shell\("([a-z-]+)"\)\)')
 # What the shell answers: a case of Shortcuts.qml's run.
 CASE = re.compile(r'case "([a-z-]+)":')
-# What a feature answers: the keys of its feature.qml's shortcuts.
-FEATURE_SHORTCUTS = re.compile(r"shortcuts: \(\{(.*?)\}\)", re.S)
+# What an extension answers: the keys of its extension.qml's shortcuts.
+EXTENSION_SHORTCUTS = re.compile(r"shortcuts: \(\{(.*?)\}\)", re.S)
 KEY = re.compile(r'"([a-z-]+)":')
 
 
@@ -30,8 +30,8 @@ def test_every_shortcut_is_answered():
     for dropin in packages.glob("*/shortcuts.lua"):
         names |= sent(dropin.read_text())
     answered = set(CASE.findall((shell / "quickshell" / "services" / "compositor" / "Shortcuts.qml").read_text()))
-    for feature in packages.glob("*/**/feature.qml"):
-        for block in FEATURE_SHORTCUTS.findall(feature.read_text()):
+    for extension in packages.glob("*/**/extension.qml"):
+        for block in EXTENSION_SHORTCUTS.findall(extension.read_text()):
             answered |= set(KEY.findall(block))
     assert names, "no shortcuts found"
     assert names <= answered, f"shortcuts no one answers: {sorted(names - answered)}"

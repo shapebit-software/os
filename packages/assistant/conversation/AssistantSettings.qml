@@ -21,15 +21,17 @@ Singleton {
     SettingsFile {
         name: "assistant"
 
-        // Quickshell does not declare the adapter's type to tooling.
+        // Each setting's type; its value by default is in the package's
+        // defaults (defaults.json). Quickshell does not declare the
+        // adapter's type to tooling.
         JsonAdapter { // qmllint disable unresolved-type
             id: adapter
 
-            property string last: "bubbles"
-            property bool docked: false
-            property int width: 340
-            property bool edge: true
-            property bool sounds: true
+            property string last
+            property bool docked
+            property int width
+            property bool edge
+            property bool sounds
         }
     }
 }

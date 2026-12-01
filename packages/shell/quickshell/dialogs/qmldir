@@ -1,5 +1,3 @@
 module qs.dialogs
-FileChooserDialog FileChooserDialog.qml
-QuestionDialog QuestionDialog.qml
+SafeModeNotice SafeModeNotice.qml
 ShortcutsWindow ShortcutsWindow.qml
-Welcome Welcome.qml

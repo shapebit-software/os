@@ -1,10 +1,11 @@
-// Welcome's step with the extras (feature.qml, Offered.qml), each with a
+// Welcome's step with the extras (extension.qml, Offered.qml), each with a
 // switch, on at first if the computer has memory enough; locked while what
 // was chosen installs.
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.controls
 import qs.services
+import qs.welcome
 
 Column {
     spacing: 8

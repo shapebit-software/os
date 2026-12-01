@@ -1,9 +1,10 @@
-// Welcome's step with the recommended apps (feature.qml, Recommended.qml), each
+// Welcome's step with the recommended apps (extension.qml, Recommended.qml), each
 // with a switch, all on at first; locked while what was chosen installs.
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.controls
 import qs.services
+import qs.welcome
 
 Column {
     spacing: 2

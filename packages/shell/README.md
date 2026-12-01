@@ -1,69 +1,108 @@
-# ShapeBit Desktop
+# Shell
 
-The desktop of ShapeBit OS: [Hyprland](https://hypr.land) as the compositor
-and [Quickshell](https://quickshell.org) as the shell, following the
-[demo](https://shapebit.software/demo/), which decides where this README
-and the demo disagree. What a person sees is in the
-[guide](../../guide/Desktop.md).
+The frame of ShapeBit's desktop, in [Quickshell](https://quickshell.org): the
+package `shapebit-shell`. It follows the [demo](https://shapebit.software/demo/),
+which decides where this README and the demo disagree; what a person sees is
+in the [guide](../../guide/Desktop.md).
+
+The shell holds only places, where extensions put what they add, and what
+every place needs: the bars and the panel host, the hot corner, the frames of
+Settings and of the list of keyboard shortcuts, the settings' store, the
+theme, the shared controls, and the compositor's IPC. Everything a person
+sees in it is an extension, from a package of its own: the clock, the sound,
+the system menu, the lock screen, the wallpaper, and so on
+([packages](../README.md)). The desktop's composition
+([images/desktop](../../images/desktop/desktop.spec)) installs them all.
 
 The session starts Hyprland through [UWSM](https://github.com/Vladimir-csp/uwsm),
-which runs the session's systemd units (`graphical-session.target` and the
-applications that start with every session, XDG autostart), with the
-compositor's configuration from [windows](../windows/); the shell is one of
-those units, `shell.service`.
+with the compositor's configuration from [windows](../windows/); the shell is
+one of the session's units, `shell.service`.
 
-The shell draws the wallpaper, the system bar and the dock (Apps, the
-workspace maps, and the quick actions) with their panels, the tabs of the Tabs
-and Accordion layouts, the handles that resize tiles, the way out of full
-screen, Settings, and the lock screen. Beyond the demo, the system bar has
-notifications (banners, and a panel with them by app, the downloads, and Do
-Not Disturb), the display's brightness, and the battery with the power
-profile, these two only where the computer has them, and the icons of the
-applications running in the background, in the middle of the bar unless
-moved: side by side, or stacked until the pointer is on them (Settings >
-Shell); a click on one does what its application does for it, and a right
-click opens its menu. The shell is also the session's polkit agent, which asks
-for an administrator's password, its notification server, and, through the
-portals, what applications ask: the file chooser, screenshots and what to
-share, which capture's overlay shows (Features), and questions such as permissions, which
-application opens a file, the person's details, running in the background,
-launchers, and the wallpaper (the backends in `portal/backend/portal` and
-`portal/screen-sharing/share-picker` hand it their questions). The portal backend also
-passes applications' notifications to the shell, keeps the computer awake
-through logind, and gives applications their settings. It runs
-hypridle, which locks the screen and turns it off after the idle times in
-Settings and locks it before the computer sleeps, and clipman, which keeps
-copied text after the application it came from closes. Settings are kept in
-`~/.config/desktop/settings.json`; the shell applies them to itself and to the
-compositor. The displays' settings, their arrangement, mirroring, the primary
-display, and each one's mode and scale, are also kept as monitor rules in
-`~/.config/desktop/displays.lua`, which the compositor runs as it starts.
+## Extensions
 
-Dictation ([dictation](../dictation/README.md), Super+D) writes speech into
-the application in use, and the assistant ([assistant](../assistant/README.md),
-Super) answers and acts through typed actions; both run on the computer, with
-their larger models as extras ([extras](../extras/README.md)).
+A package adds to the shell with its QML, the module `qs.NAME` in the
+shell's folder, and `extensions/NAME.qml`, an
+[Extension](quickshell/services/arrangement/Extension.qml), which documents
+every hook; [Extensions](quickshell/services/arrangement/Extensions.qml)
+loads them all, so the shell names no extension. An extension says the
+version of the API it is written for (`api`), and the shell leaves out one
+that does not match.
 
-Each bar can sit on any edge, and its items can move between the bars' zones
-or off the bars, hidden, all but the system menu; buttons on the dock can be
-half size, two to a slot (Settings > Shell, over `quickshell/services/arrangement/bars.js`). With the pointer, windows move only on the maps: drag a window's cell onto
-another cell or map; double-click it for full screen (Super+F), which covers
-the bars and ends from the button in the top right corner; right-click it to
-close it (Super+Q).
+| Place | What goes there | Hook | Shown by |
+| --- | --- | --- | --- |
+| Bar | items: buttons and widgets | `items` | the shell |
+| Hot corner | items that do something with a tap | `items[id].tap` | the shell |
+| Panel | opened by its item, or by its name | `items[id].panel`, `panels` | the shell |
+| Screen | windows on every screen | `surfaces` | the shell |
+| Settings | sections in groups, pages, rows | `sections`, `pages`, `rows` | the shell |
+| Compositor | keyboard shortcuts | `shortcuts`, with `shortcuts.lua` | the shell |
+| Activity | what an extension is doing now | `activity` | the hot corner, others |
+| Welcome | steps | `welcome` | [welcome](../welcome/README.md) |
+| Portal | what applications ask | `portals` | [portal](../portal/) |
+| Banners | held back, as while sharing the screen | `quiet` | [notifications](../notifications/README.md) |
+| Other extensions | services | `provides` | anyone |
 
-The keyboard shortcuts are in [windows](../windows/compositor/shortcuts.lua), and a
-feature's in its own `shortcuts.lua`, which the compositor loads from
-`shortcuts.d`, each with a description; Super+/ shows them on a keyboard. Super moves the focus and,
-with Shift, the window: the arrows to the tile or screen beside, Alt with
-the arrows to the workspace before or after, and the numbers to a workspace
-by its place. Alt+Tab opens the window switcher, Super+W the window menu,
-Super+A Apps, and Super alone the assistant: a tap opens it, and held, it
-listens.
+Rules:
 
-Unlike the demo, the desktop has no Overview: workspaces come and go with
-their windows. The session starts with one; dropping a window or an
-application on the "+" that the strip shows while dragging makes another, up
-to eight; a workspace goes away once it has no windows.
+- **The shell imports no extension.** An extension imports the shell's
+  modules and those of the packages it Requires, which conformance checks.
+- **One that needs another** imports its module, `qs.OTHER`, and Requires its
+  package; **one that works without it** asks `Extensions.provided(name)` and
+  does without when it is null, as the shell asks for the backdrop.
+- **The shell needs** `lock`, which the [lock](../lock/README.md) provides,
+  for shortcuts on the lock screen, and `settings-entry`, the
+  [account](../account/README.md)'s system menu, the way into Settings.
+- **A new hook** goes into `Extension.qml` only when a second extension needs
+  what the first asked for.
+- What an extension adds that would do nothing, a misspelled key, a group or
+  bar that is not there, a name that another takes, or what the shell needs
+  and nothing provides, the shell logs as `Extensions: `
+  ([extensions.js](quickshell/services/arrangement/extensions.js)), which
+  openQA fails on.
+
+**Extensions keep the shell up.** Every call into an extension's code, a
+tap, a shortcut, what it provides, is guarded, and what it throws goes to the
+journal. The shell says it is alive to systemd's watchdog every few seconds,
+from the thread that draws it, so one that stops answering starts again; one
+that fails again and again gives way to safe mode (`shell-safe.service`),
+with only the extensions it needs (its defaults' `essential`). Each extension
+is on unless the person turned it off, in Settings > Extensions or with
+`desktop-extensions` ([command](command/desktop-extensions)), which lists
+them, turns them on and off, and shows what went wrong in one; Settings says
+nothing of errors. Each one's package says so with `Provides:
+shell-extension(NAME)`, and one with a part that works without the shell puts
+its extension in a subpackage, `NAME-shell` ([packages](../README.md)). The
+person's own extensions run apart from the shell
+([user-extensions](../user-extensions/README.md)).
+
+## Bars and items
+
+Bars are data: each one of the shell's settings' `bars`, with its edge, its
+style (a `band` across the screen, or `floating` a gap off it), its fill, its
+size, and its screens. An item goes where its extension places it (`place`),
+then where the shell's defaults put it, then where the person moved it; each
+has a record ([bars.js](quickshell/services/arrangement/bars.js)): its bar,
+where it aligns there (start, center, or end), its order, whether it is
+hidden, its size, whether it always shows, and its screens. Settings > Shell
+changes them, and an item's own options, which its extension adds.
+
+## Settings
+
+Each extension's settings by default are its `defaults.json`, installed
+beside its QML as `/usr/share/desktop/shell/NAME/defaults.json`, and the
+shell's as `shell/defaults.json`; one name is one file's, so none can
+overwrite another's. The person's file,
+`~/.config/desktop/NAME.json`, holds only what differs from them, made with
+the first change and gone when nothing differs, so a changed default reaches
+everyone who has not changed it
+([SettingsFile](quickshell/services/preferences/SettingsFile.qml),
+[store.js](quickshell/services/preferences/store.js)). The shell's own,
+`shell.json`, are the bars, the items' records, the accent, the windows'
+corners, edges, and gaps, and the quick actions; Settings > Shell > Reset
+shell settings takes them back to their defaults, and leaves the
+extensions' alone. A row that differs from its default has a Reset of its
+own. A file of an earlier shape is brought up to date once (`legacy`,
+`migrate`).
 
 ## Development
 
@@ -71,61 +110,36 @@ to eight; a workspace goes away once it has no windows.
 `make simulate` shows the shell in a window, on fake system services, and
 `make sync` puts a change into a running ShapeBit, the VM or this computer;
 `make watch` does either at every save, and the shell reloads in place
-([development](../../tools/README.md)).
-
-Each folder of `quickshell/` is a QML module, `qs.<folder>`. Every QML file must be
-listed in its folder's `qmldir`, and a file imports the other folders it uses.
+([development](../../tools/README.md)). The shell lints alone, without any
+extension; an extension's lint has the shell's modules and the others'.
 
 ## Layout
 
-`quickshell/` is the Quickshell configuration: `services/` (singletons that hold
-state, one module, `qs.services`, grouped in folders that its `qmldir` lists:
-`devices/`, `session/`, `preferences/`, `arrangement/`, `compositor/`,
-`portal/`, `applications/`; a file there imports `qs.services` for the others), `controls/`, `wallpaper/`, `bar/`, `windows/`, `settings/`, `lock/`,
-`notifications/`, `dialogs/`; and `features/`, empty here, where features'
-packages add theirs (below). The desktop's other parts are packages of their
-own ([packages](../README.md)): the compositor is [windows](../windows/), the
-portals' backend [portal](../portal/), and each feature that adds to the shell
-says what in its `feature.qml`, beside its module's `qmldir`. Development tools are in
-[tools](../../tools/README.md).
+`quickshell/` is the Quickshell configuration, each folder a QML module,
+`qs.<folder>`, whose `qmldir` lists every file: `services/` (singletons, the
+one module `qs.services`, in folders that its `qmldir` lists:
+`arrangement/`, the extensions and the bars; `preferences/`, the settings
+and the theme; `compositor/`, Hyprland's IPC and the shortcuts),
+`controls/`, `bar/`, `settings/`, and `dialogs/`; and `extensions/`, empty
+here, where packages add theirs. [command](command/) is `desktop-extensions`;
+`shell.service` and `shell-safe.service` run it with the session, and
+`defaults.json` is its settings by default.
 
-**Features add to the shell.** A feature's package installs its QML as the
-module `qs.FEATURE` in the shell's folder, and `features/FEATURE.qml`, a
-[Feature](quickshell/services/arrangement/Feature.qml): its Settings sections and pages, rows
-for the shell's sections and pages, its items for the bars, its panels, what
-it shows on every screen, its quick actions for the hot corner, its keyboard
-shortcuts, what it is doing now, its steps of Welcome, and what it does for
-other features. What Welcome installs goes through the one queue of
-downloads, which the shell keeps (Setup.qml, Downloads.qml), as it keeps
-notifications, since apps, extras, and Welcome all use it. It keeps its settings in its
-own `~/.config/desktop/FEATURE.json`, through
-[SettingsFile](quickshell/services/preferences/SettingsFile.qml), as the shell keeps its own.
-[Features.qml](quickshell/services/arrangement/Features.qml) loads them, so the shell names no
-feature; the assistant is the first
-([packages/assistant](../assistant/README.md)).
-
-A feature that needs another imports its module, `qs.OTHER`, and its spec
-Requires that package; one that works without the other asks
-`Features.provided(name)` and does without when it is null. A service with no
-user interface of its own, such as the extras, is a module with no
-`features/FEATURE.qml`. A new hook goes into `Feature.qml` only when a second
-feature needs what the first asked for.
-
-What a feature adds that would do nothing, a misspelled key, a group that is
-not there, or a name that another already takes, the shell logs as
-`Features: ` ([features.js](quickshell/services/arrangement/features.js)), and openQA checks that
-the shell logs no QML errors and none of these.
 ## Not yet implemented
 
-- The assistant reads no files' contents and no clipboard. Dictation needs
-  Parakeet, an extra, downloaded from Welcome or Settings > Assistant
-  (`extras/`); the OS image has sherpa-onnx.
 - Settings has only what works: no first day of the week.
-- Tabs cannot be dragged.
-- Tile sizes last while the workspace keeps its layout, not across sessions.
+- People cannot add or remove bars in Settings, only change those there are.
 
 ## Planned
 
+- **User extensions grow**, without a new design, when a real extension
+  needs it ([user-extensions](../user-extensions/README.md)): more kinds of
+  rows, such as a graph or a grid; their actions, which the person binds to
+  keys in Settings; distribution, as a signed archive or a Flatpak, whose
+  sandbox, permissions, and updates take the host's place; developer mode,
+  trusted QML inside the shell, off by default, for full power; and built-in
+  extensions that need no QML of their own using the same lines, so that
+  there is one API.
 - **Radial context menus** for the shell and ShapeBit's own apps; others keep
   theirs. They open on the secondary button, the Menu key, or a long press;
   press, move into a wedge, and release runs it, and releasing in the center

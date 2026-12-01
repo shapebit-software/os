@@ -4,6 +4,7 @@ import QtQml
 import QtQuick
 import SddmComponents as Sddm
 import Colors
+import Wallpaper
 
 Item {
     id: root
@@ -70,7 +71,17 @@ Item {
         }
     }
 
-    Backdrop { anchors.fill: parent }
+    // The selected person's wallpaper, or Winter while a name is typed.
+    Choice {
+        id: wallpaper
+        user: root.user ? root.user.name : ""
+    }
+    Backdrop {
+        anchors.fill: parent
+        name: wallpaper.name
+        picture: wallpaper.picture
+        fade: wallpaper.fade
+    }
 
     // The click that closes an open menu.
     MouseArea {

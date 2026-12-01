@@ -1,11 +1,11 @@
 // The quick actions in the screen's bottom right corner, when they open from
 // a hot corner (Settings.quickActions "Hot corner"): the pointer in the
-// corner fans out the buttons of the quick actions on a quarter circle, by
-// their order: the features' (Features.qml), such as the assistant's,
-// capture's, and dictation's, as in the demo. While a feature records, a red
+// corner fans out, on a quarter circle, the items that do something with a
+// tap (Shell.corner), such as the assistant's, capture's, and dictation's, as
+// in the demo. While an extension records, a red
 // pill there shows the time; a click on it stops the recording
-// (Features.activity). While a feature listens or writes down what was
-// said, a pill there shows it (Features.activity), as its button on a bar would.
+// (Extensions.activity). While an extension listens or writes down what was
+// said, a pill there shows it (Extensions.activity), as its button on a bar would.
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
@@ -20,8 +20,8 @@ PanelWindow {
 
     property bool fanned
 
-    // The quick actions, by their order (Features.actions).
-    readonly property var actions: Features.actions
+    // The quick actions, the first nearest the corner (Shell.corner).
+    readonly property var actions: Shell.corner
     // Their places, from the corner, on the quarter circle, then up the edge.
     function place(i: int): var {
         return [{ right: 13, bottom: 96 }, { right: 65, bottom: 65 }, { right: 96, bottom: 13 }][i]
@@ -53,7 +53,7 @@ PanelWindow {
         width: corner.fanned ? corner.width : 14
         height: corner.fanned ? corner.height : 14
 
-        Region { item: Features.recording ? pill : null }
+        Region { item: Extensions.doing("recording") ? pill : null }
     }
 
     // The corner's mark.
@@ -122,9 +122,9 @@ PanelWindow {
         }
     }
 
-    // A feature listens: what the microphone hears.
+    // An extension listens: what the microphone hears.
     Rectangle {
-        visible: Features.voice !== null && !corner.fanned
+        visible: Extensions.doing("voice") !== null && !corner.fanned
         x: corner.width - Theme.gap - width
         y: corner.height - Theme.gap - 14 - height - (pill.visible ? pill.height + 6 : 0)
         width: 46
@@ -134,9 +134,9 @@ PanelWindow {
 
         SoundBars {
             anchors.centerIn: parent
-            listening: Features.voice?.listening ?? false
-            writing: Features.voice?.writing ?? false
-            level: Features.voice?.level ?? 0
+            listening: Extensions.doing("voice")?.listening ?? false
+            writing: Extensions.doing("voice")?.writing ?? false
+            level: Extensions.doing("voice")?.level ?? 0
         }
     }
 
@@ -144,7 +144,7 @@ PanelWindow {
     Rectangle {
         id: pill
 
-        visible: Features.recording !== null && !corner.fanned
+        visible: Extensions.doing("recording") !== null && !corner.fanned
         x: corner.width - Theme.gap - width
         y: corner.height - Theme.gap - 14 - height
         width: time.width + 34
@@ -164,12 +164,12 @@ PanelWindow {
             id: time
             x: 26
             anchors.verticalCenter: parent.verticalCenter
-            text: Features.recording?.elapsed ?? ""
+            text: Extensions.doing("recording")?.elapsed ?? ""
             color: Theme.textOnAccent
             font { family: Theme.mono; pixelSize: 11; weight: Font.DemiBold }
         }
         TapHandler {
-            onTapped: Features.recording?.stop()
+            onTapped: Extensions.doing("recording")?.stop()
         }
         HoverHandler {
             cursorShape: Qt.PointingHandCursor

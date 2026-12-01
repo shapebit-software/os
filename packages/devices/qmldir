@@ -1,0 +1,11 @@
+module qs.devices
+singleton Battery Battery.qml
+BatteryButton BatteryButton.qml
+BatteryPanel BatteryPanel.qml
+singleton Brightness Brightness.qml
+BrightnessButton BrightnessButton.qml
+BrightnessPanel BrightnessPanel.qml
+singleton DevicesSettings DevicesSettings.qml
+DisplayArrangement DisplayArrangement.qml
+singleton Displays Displays.qml
+singleton Pointer Pointer.qml

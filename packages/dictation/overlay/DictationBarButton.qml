@@ -1,5 +1,5 @@
 // Dictation's button on a bar, which the shell places by its name, "dictation"
-// (feature.qml, Features.qml), with Settings.quickActions "Buttons"; on the
+// (extension.qml, Extensions.qml), with Settings.quickActions "Buttons"; on the
 // dock it can be half size, two to a slot.
 //
 // While dictating (Dictation.qml), the
@@ -17,17 +17,10 @@ import qs.services
 BarButton {
     id: button
 
-    // The ShellBar, its half size, and its size, which the shell gives a
-    // feature's item once made (ShellItem.qml).
-    property var bar: null
-    property bool half
-
-    readonly property string screenName: bar?.modelData?.name ?? ""
     readonly property bool dictating: Dictation.active || Dictation.result !== null
     readonly property bool hearing: Dictation.listening && !Dictation.quiet
     readonly property bool wrong: Dictation.state === "failed" || Dictation.notice.startsWith("No m") || Dictation.notice.startsWith("Mic")
 
-    tile: bar?.dock ?? false
     fill: wrong ? Theme.dangerFill : dictating ? Theme.accent : "transparent"
     onClicked: Dictation.toggle(false)
     onRightClicked: Dictation.secondary()
@@ -62,7 +55,8 @@ BarButton {
         id: arc
         visible: Dictation.writing
         height: button.half ? 14 : 18
-        color: Theme.textOnAccent
+        // On the button's fill, if any; else on the wallpaper.
+        color: button.wrong || button.dictating ? Theme.textOnAccent : button.wallpaperRoles.textStrong
         strokeWidth: 1.8
         strokes: "M8 2.5a5.5 5.5 0 1 1-5.5 5.5"
 
@@ -79,7 +73,7 @@ BarButton {
 
         visible: !button.hearing && !Dictation.writing
         height: button.half ? 14 : 18
-        color: Theme.textBright
+        color: button.wallpaperRoles.textStrong
         strokeWidth: 1.5
         strokes: Dictation.icon
     }

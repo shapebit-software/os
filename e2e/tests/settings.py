@@ -1,5 +1,5 @@
-"""The shell loaded every file of its own and of the features it shows
-(services/arrangement/Features.qml), without an error; and Settings, which it draws:
+"""The shell loaded every file of its own and of the extensions it shows
+(services/arrangement/Extensions.qml), without an error; and Settings, which it draws:
 opens with its shortcut, shows its sections, and shows what the system has."""
 
 import re
@@ -13,9 +13,9 @@ import sut
 post_fail_hook = sut.journal_on_failure("settings")
 
 # What Quickshell logs for QML that does not work: a name that is not there, a
-# type or module that is not, a value of the wrong type; and a feature that
+# type or module that is not, a value of the wrong type; and an extension that
 # did not load.
-QML_ERROR = re.compile(r"ReferenceError|TypeError|is not a type|is not installed|Cannot assign|Features: ")
+QML_ERROR = re.compile(r"ReferenceError|TypeError|is not a type|is not installed|Cannot assign|Extensions: ")
 
 
 def shell_loaded_without_errors():

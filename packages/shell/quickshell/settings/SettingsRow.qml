@@ -1,6 +1,6 @@
 // One setting in Settings: its label and detail, and its control, at the
-// right or, for pictures, the shell's layout, and the displays' arrangement,
-// below them.
+// right or, for the accent colors, the shell's layout, and an extension's
+// wide control, below them.
 //
 // A row is { label, detail, kind } and what its kind needs:
 //   value       { value, open() if it leads to a page }
@@ -8,27 +8,29 @@
 //   select      { options, selected, select(value) }; options as [label, value]
 //   toggle      { on, toggle() }
 //   slider      { value, move(value) }, the value from 0 to 1
-//   picture     { open() }: the account's picture
 //   swatches    the accent colors
-//   wallpapers  { open() for a picture of one's own }
 //   gaps        the space between windows
 //   shell       the bars' layout (ShellEditor)
-//   displays    { selected, select(name) }: the displays' arrangement
-//   extra       { extra }: downloading or removing one of Extras
+//   control     { control }: an extension's control at the right, a
+//               Component that takes the row as `row`
+//   wide        { control }: the same, below the labels, as wide as the row
 //   info        nothing beside the text
+//   button      { action, run() }: a button that does it
+//
+// A row of a setting that can be set back to its default also has
+// { changed, reset() }: while it differs, a Reset link beside its label.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import qs.controls
 import qs.services
-import qs.wallpaper
 
 Item {
     id: row
 
     required property var modelData
     readonly property string kind: modelData.kind ?? "value"
-    readonly property bool wide: ["swatches", "wallpapers", "shell", "displays"].includes(kind)
+    readonly property bool wide: ["swatches", "shell", "wide"].includes(kind)
 
     implicitHeight: Math.max(56, (wide ? labels.height + below.height + 12 : Math.max(labels.height, control.height)) + 24)
 
@@ -40,11 +42,34 @@ Item {
         width: row.width - 32 - (row.wide ? 0 : control.width + 16)
         spacing: 3
 
-        Text {
+        Row {
             width: parent.width
-            text: row.modelData.label ?? ""
-            color: Theme.textStrong
-            font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+            spacing: 8
+
+            Text {
+                width: Math.min(implicitWidth, parent.width - (reset.visible ? reset.width + parent.spacing : 0))
+                elide: Text.ElideRight
+                text: row.modelData.label ?? ""
+                color: Theme.textStrong
+                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+            }
+            // Back to the default, while the setting differs from it.
+            Text {
+                id: reset
+
+                visible: (row.modelData.changed ?? false) && row.modelData.reset !== undefined
+                text: "Reset"
+                color: resetHover.hovered ? Theme.textStrong : Theme.accentInk
+                font { family: Theme.font; pixelSize: 12 }
+
+                TapHandler {
+                    onTapped: row.modelData.reset()
+                }
+                HoverHandler {
+                    id: resetHover
+                    cursorShape: Qt.PointingHandCursor
+                }
+            }
         }
         Text {
             width: parent.width
@@ -69,19 +94,14 @@ Item {
 
         // A value, with a chevron when it opens a page.
         Row {
-            visible: row.kind === "value" || row.kind === "picture"
+            visible: row.kind === "value"
             spacing: 10
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: row.kind === "picture" ? "Change" : row.modelData.value ?? ""
+                text: row.modelData.value ?? ""
                 color: Theme.textBody
                 font { family: Theme.font; pixelSize: 12 }
-            }
-            Avatar {
-                visible: row.kind === "picture"
-                width: 44
-                height: 44
             }
             Icon {
                 visible: row.kind === "value" && row.modelData.open !== undefined
@@ -183,13 +203,19 @@ Item {
             onMoved: value => row.modelData.move(value)
         }
 
-        // A feature's control: its component, which takes the row as `row`.
+        // An extension's control: its component, which takes the row as `row`.
         Loader {
             active: row.kind === "control"
             visible: active
             anchors.verticalCenter: parent.verticalCenter
             sourceComponent: row.modelData.control ?? null
             onLoaded: item.row = Qt.binding(() => row.modelData)
+        }
+
+        DialogButton {
+            visible: row.kind === "button"
+            text: row.modelData.action ?? ""
+            onActivated: row.modelData.run()
         }
 
         Switch {
@@ -209,9 +235,8 @@ Item {
         visible: row.wide
         width: row.width - 32
         height: row.kind === "swatches" ? swatches.height
-            : row.kind === "wallpapers" ? wallpapers.height
             : row.kind === "shell" ? shellEditor.height
-            : row.kind === "displays" ? arrangement.height : 0
+            : row.kind === "wide" ? wide.height : 0
 
         // The accent colors, and a custom one with its hue.
         Row {
@@ -327,82 +352,21 @@ Item {
             }
         }
 
-        // The wallpapers, and a picture of one's own.
-        Grid {
-            id: wallpapers
-
-            readonly property real tileWidth: (width - 2 * spacing) / 3
-
-            visible: row.kind === "wallpapers"
-            width: parent.width
-            columns: 3
-            spacing: 10
-
-            Repeater {
-                model: ["Dusk", "Slate", "Dune", "Fjord", "Moss", "Image"]
-
-                Item {
-                    id: tile
-
-                    required property string modelData
-                    readonly property bool current: Settings.wallpaper === modelData
-                    readonly property bool own: modelData === "Image"
-
-                    width: wallpapers.tileWidth
-                    height: Math.round(width * 0.62)
-
-                    Rectangle {
-                        visible: tile.current
-                        anchors.fill: parent
-                        anchors.margins: -4
-                        color: Theme.surface
-                        border.width: 2
-                        border.color: Theme.accent
-                    }
-                    Rectangle {
-                        anchors.fill: parent
-                        color: Theme.surface
-                        border.color: Theme.lineStrong
-                        visible: tile.own && !Settings.wallpaperImage
-                    }
-                    Backdrop {
-                        anchors.fill: parent
-                        visible: !tile.own || Settings.wallpaperImage !== ""
-                        preset: tile.modelData
-                    }
-                    Icon {
-                        anchors.centerIn: parent
-                        visible: tile.own && !Settings.wallpaperImage
-                        height: 12
-                        gridWidth: 12
-                        gridHeight: 12
-                        strokeWidth: 1.4
-                        color: Theme.textMuted
-                        strokes: "M6 1.5v9M1.5 6h9"
-                    }
-
-                    TapHandler {
-                        onTapped: tile.own ? row.modelData.open() : Settings.wallpaper = tile.modelData
-                    }
-                    HoverHandler {
-                        cursorShape: Qt.PointingHandCursor
-                    }
-                }
-            }
-        }
-
         ShellEditor {
             id: shellEditor
             visible: row.kind === "shell"
             width: parent.width
         }
 
-        DisplayArrangement {
-            id: arrangement
-            visible: row.kind === "displays"
+        // An extension's wide control, which takes the row as `row`.
+        Loader {
+            id: wide
+
+            active: row.kind === "wide"
+            visible: active
             width: parent.width
-            selected: row.modelData.selected ?? ""
-            onPicked: name => row.modelData.select(name)
+            sourceComponent: row.modelData.control ?? null
+            onLoaded: item.row = Qt.binding(() => row.modelData)
         }
     }
 }

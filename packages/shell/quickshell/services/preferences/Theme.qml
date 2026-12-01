@@ -48,15 +48,50 @@ QtObject {
     // The lock screen's glass over the backdrop, as on the login screen.
     readonly property Roles dark: Colors.dark
 
-    // Text on the bars and on what is dark behind them, and the brightest
-    // marks there, such as icons.
+    // What is drawn straight on the wallpaper, such as the bars' items with
+    // no fill and the dock's glass: light marks over a dark wallpaper and dark
+    // ones over a light one (Colors.overDark, overLight). Settings.wallpaperInk
+    // picks them, or "Automatic", by how light the wallpaper is along each
+    // edge, which the wallpaper extension measures into lightEdges: { Top,
+    // Bottom, Left, Right }, each true where it is light. Without it, the
+    // night behind is dark.
+    readonly property Roles overDark: Colors.overDark
+    readonly property Roles overLight: Colors.overLight
+    property var lightEdges: ({})
+    // The roles along an edge, under a bar's fill ("None", "Glass", "Solid"):
+    // a fill of its own is dark.
+    function over(edge: string, fill: string): Roles {
+        if (fill === "Solid" || fill === "Glass")
+            return overDark;
+        const ink = Settings.wallpaperInk;
+        return ink === "Dark" || (ink !== "Light" && lightEdges[edge] === true) ? overLight : overDark;
+    }
+    // The roles of what an item is drawn on: those of the bar it is on
+    // (BarItem.wallpaperRoles), or over a dark wallpaper.
+    // Any item may be on one, so it is untyped.
+    function onWallpaper(item: var): Roles {
+        for (let at = item; at; at = at.parent) {
+            if (at.wallpaperRoles)
+                return at.wallpaperRoles;
+        }
+        return overDark;
+    }
+    // A role's color at an opacity, times its own, such as a shade that is
+    // lighter over a light wallpaper.
+    function tint(base: color, alpha: real): color {
+        return Qt.alpha(base, base.a * alpha);
+    }
+
+    // Text on what is dark, such as the dark glass of dialogs and the lock
+    // screen, and the brightest marks there, such as icons.
     readonly property color text: Colors.grey150
     readonly property color textBright: Colors.grey50
     readonly property color textOnDark: Colors.grey0
-    // The bars' fill (Settings.barBackground): glass, which the compositor
-    // blurs what shows through, a solid color, or nothing.
-    readonly property color barFill: Settings.barBackground === "Solid" ? Colors.nightBar
-        : Settings.barBackground === "Glass" ? Qt.alpha(Colors.nightBarGlass, 0.5) : "transparent"
+    // A band's fill, as its bar's record says (Settings.bars): "Glass", which
+    // the compositor blurs what shows through, "Solid", or "None".
+    function barFill(fill: string): color {
+        return fill === "Solid" ? Colors.nightBar : fill === "Glass" ? Qt.alpha(Colors.nightBarGlass, 0.5) : "transparent";
+    }
     // The background behind the wallpaper, the same as the boot splash's.
     readonly property color night: Colors.night
     // What covers the screen the moment it locks, before the lock screen.

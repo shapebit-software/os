@@ -12,7 +12,8 @@ the screen: the date and time, the accessibility and power menus, and the
 person who signs in with their password. It lists systemd-homed users, uses
 the Instrument Sans font (SIL Open Font License, in
 [font](../font/),
-since Fedora has no package of it), and draws its backdrop itself.
+since Fedora has no package of it), and shows the selected person's
+wallpaper ([wallpaper](../wallpaper/README.md)).
 
 Signing in starts the desktop session: Hyprland with the ShapeBit shell, run
 by UWSM. The login screen offers no other session, since Hyprland's own

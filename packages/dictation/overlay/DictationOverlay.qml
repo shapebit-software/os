@@ -1,4 +1,4 @@
-// Dictation's pill (feature.qml's surfaces), in the bottom right corner of the focused screen, only with
+// Dictation's pill (extension.qml's surfaces), in the bottom right corner of the focused screen, only with
 // no button to show the state (Settings > Shell, or the hot corner), so that an
 // open microphone is never out of sight. It never takes the keyboard, so the
 // application keeps its text field.
@@ -17,12 +17,12 @@ PanelWindow {
     required property ShellScreen modelData
 
     readonly property bool noButton: Settings.quickActions === "Hot corner"
-        || Settings.hiddenItems.includes("dictation")
+        || Shell.hidden.includes("dictation")
     readonly property bool pill: noButton && (Dictation.active || Dictation.notice !== "" || Dictation.state === "failed"
         || Dictation.result !== null)
     // Clear of the dock, and of the hot corner's recording pill.
-    readonly property int fromRight: Theme.gap + (Features.recording !== null && Settings.quickActions === "Hot corner" ? 110 : 0)
-    readonly property int fromBottom: Theme.gap + 14 + (Settings.dock === "Bottom" ? Theme.stripHeight + Theme.gap : 0)
+    readonly property int fromRight: Theme.gap + (Extensions.doing("recording") !== null && Settings.quickActions === "Hot corner" ? 110 : 0)
+    readonly property int fromBottom: Theme.gap + 14 + Shell.depthAt("Bottom")
 
     screen: modelData
     visible: pill && Hyprland.focusedMonitor?.name === modelData.name

@@ -1,0 +1,3 @@
+module qs.downloads
+singleton Downloads Downloads.qml
+DownloadsPage DownloadsPage.qml

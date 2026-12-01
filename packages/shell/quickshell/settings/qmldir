@@ -1,9 +1,4 @@
 module qs.settings
-DownloadsPage DownloadsPage.qml
-DisplayArrangement DisplayArrangement.qml
-ImagePicker ImagePicker.qml
-KeyboardsPage KeyboardsPage.qml
-PasswordPage PasswordPage.qml
 SettingsRow SettingsRow.qml
 SettingsWindow SettingsWindow.qml
 ShellEditor ShellEditor.qml

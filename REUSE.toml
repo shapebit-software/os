@@ -16,9 +16,10 @@ path = "**"
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# Code that other programs embed: the QML module Colors.
+# Code that other programs embed: the QML module Colors, and the helper for
+# writing a user extension.
 [[annotations]]
-path = "packages/colors/**"
+path = ["packages/colors/**", "packages/user-extensions/sdk/**"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LGPL-3.0-or-later"
 
@@ -28,9 +29,10 @@ path = ["**/*.md", "guide/**"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
-# Configuration and snippets that people copy: each feature's system settings,
-# the compositor's configuration, the boot splash's theme, the Fedora remote's
-# filter, keys, and the assistant's built-in skills.
+# Configuration and snippets that people copy: each package's system settings
+# and its settings by default (defaults.json), the compositor's configuration,
+# the boot splash's theme, the Fedora remote's filter, keys, and the
+# assistant's built-in skills.
 [[annotations]]
 path = [
   "packages/apps/flatpak/app-update.*",
@@ -44,7 +46,10 @@ path = [
   "packages/boot/setup-root-conf.toml",
   "packages/dictation/recognition/*.service",
   "packages/dictation/recognition/*.socket",
+  "packages/clipboard/clipboard.service",
   "packages/downloads/downloads.service",
+  "packages/user-extensions/extension-host.service",
+  "packages/user-extensions/example/**",
   "packages/extras/extra/extras.tmpfiles",
   "packages/homes/*.conf",
   "packages/identity/os-release",
@@ -63,14 +68,21 @@ path = [
   "packages/repositories/*.repo",
   "packages/repositories/*.conf",
   "packages/shell/shell.service",
+  "packages/shell/shell-safe.service",
   "packages/splash/30-splash.toml",
   "packages/splash/sddm-splash.conf",
   "packages/updates/updater/os-update.*",
   "packages/updates/updater/os-update@.service",
   "packages/updates/trust/**",
-  "packages/windows/**",
+  "packages/wallpaper/choices/*.conf",
+  "packages/wallpaper/choices/*.tmpfiles",
+  "packages/windows/compositor/**",
+  "packages/windows/session/**",
+  "packages/windows/Makefile",
+  "packages/windows/windows.spec",
   "packages/login/compositor.lua",
   "packages/*/shortcuts.lua",
+  "packages/*/defaults.json",
   "packages/splash/plymouth/boot.plymouth",
   "packages/apps/fedora.filter",
   "packages/**/*.asc",
@@ -85,6 +97,12 @@ SPDX-License-Identifier = "MIT"
 path = ["packages/splash/plymouth/watermark.png", "packages/installer/ui/images/*.png"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LicenseRef-Brand"
+
+# Artwork: the wallpapers.
+[[annotations]]
+path = ["packages/wallpaper/backgrounds/*.png", "packages/wallpaper/backgrounds/*.jpg", "packages/wallpaper/backgrounds/*.jpeg"]
+SPDX-FileCopyrightText = "Marcin Syngajewski"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # Others' work.
 [[annotations]]

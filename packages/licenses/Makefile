@@ -31,13 +31,16 @@ test-integration: ## Run the integration tests
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
-# Colors's in this tree.
+# Colors's in this tree; EXTENSION_QML, the packages of the extensions it
+# imports.
 SHELL_QML   ?= /usr/share/desktop/shell
 QML_IMPORTS ?=
+EXTENSION_QML ?=
 .PHONY: lint
-lint: ## Lint this feature's QML
+lint: ## Lint this package's QML
 	lint=$$(mktemp -d); mkdir $$lint/qs; \
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	for p in $(EXTENSION_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
 	ln -sfn $(CURDIR)/viewer $$lint/qs/licenses; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
 	  $(filter-out viewer/tst_%,$(wildcard viewer/*.qml)); \
@@ -46,8 +49,8 @@ lint: ## Lint this feature's QML
 install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) viewer/licenses
 # What it shows in the shell: its QML, the module qs.licenses, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
-	install -Dm644 -t $(data)/shell/licenses $(filter-out viewer/feature.qml viewer/tst_%,$(wildcard viewer/*.qml)) viewer/qmldir
-	install -Dm644 viewer/feature.qml $(data)/shell/features/licenses.qml
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
+	install -Dm644 -t $(data)/shell/licenses $(filter-out viewer/extension.qml viewer/tst_%,$(wildcard viewer/*.qml)) viewer/qmldir
+	install -Dm644 viewer/extension.qml $(data)/shell/extensions/licenses.qml
 # The texts that no source RPM of their package holds (notices/collect.py).
 	for f in $$(cd notices && find . -mindepth 2 -type f -not -path '*/__pycache__/*'); do install -Dm644 notices/$$f $(share)/licenses/$$f; done

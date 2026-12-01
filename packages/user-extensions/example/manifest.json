@@ -1,0 +1,8 @@
+{
+  "id": "example.counter",
+  "name": "Counter",
+  "version": "1",
+  "api": 1,
+  "exec": "counter.py",
+  "permissions": {}
+}

@@ -1,14 +1,13 @@
 // What the keyboard shortcuts ask of the shell (compositor/shortcuts.lua), on
-// the focused screen: Apps, the notifications, Settings, the system menu,
-// the window menu, the lock screen, dictation, the sound and the media, the
-// window switcher, the list of shortcuts (ShortcutsWindow.qml), and those
-// features answer (Features.qml), such as capture's and the assistant's.
-// On the lock screen, only the sound and media keys work.
+// the focused screen: Settings, the list of shortcuts (ShortcutsWindow.qml),
+// and those extensions answer (Extensions.qml), such as the sound's and the
+// window switcher's. While the screen is locked (what the extension that
+// provides "lock" says), only those an extension marks whileLocked work,
+// such as the sound and media keys.
 pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Services.Mpris
 import qs.services
 
 Singleton {
@@ -22,94 +21,30 @@ Singleton {
 
     readonly property string focused: Hyprland.focusedMonitor?.name ?? ""
     readonly property ShellScreen screen: Quickshell.screens.find(s => s.name === focused) ?? null
-    // The player the media keys control: the one playing, or the first.
-    readonly property MprisPlayer player: Mpris.players.values.find(p => p.isPlaying) ?? Mpris.players.values[0] ?? null
 
     function run(name: string) {
-        const node = name === "mute-microphone" ? Audio.input : Audio.output;
-        switch (name) {
-        case "volume-up":
-        case "volume-down":
-            if (node?.audio) {
-                node.audio.muted = false;
-                node.audio.volume = Math.max(0, Math.min(1, node.audio.volume + (name === "volume-up" ? 0.05 : -0.05)));
-            }
-            return;
-        case "mute":
-        case "mute-microphone":
-            if (node?.audio)
-                node.audio.muted = !node.audio.muted;
-            return;
-        case "play":
-            if (player?.canTogglePlaying)
-                player.togglePlaying();
-            return;
-        case "next-track":
-            if (player?.canGoNext)
-                player.next();
-            return;
-        case "previous-track":
-            if (player?.canGoPrevious)
-                player.previous();
+        // An extension's, { run, whileLocked }, guarded (extensions.js).
+        const answer = Extensions.shortcuts[name];
+        const locked = Extensions.provided("lock")?.locked ?? false;
+        if (answer && (answer.whileLocked || !locked && screen)) {
+            answer.run(focused);
             return;
         }
-        if (Lock.locked || !screen)
+        if (locked || !screen)
             return;
-        // A shortcut that a feature answers (Features.qml), on the focused screen.
-        const feature = Features.shortcuts[name];
-        if (feature) {
-            feature(focused);
-            return;
-        }
         switch (name) {
-        case "apps":
-            Shell.request("apps", focused);
-            break;
-        case "notifications":
-            Shell.request("notifications", focused);
-            break;
-        case "system":
-            Shell.request("account", focused);
-            break;
         case "settings":
             if (Settings.openOn === focused)
                 Settings.openOn = "";
             else
                 Settings.open(focused, Settings.section);
             break;
-        case "lock":
-            Lock.lock();
-            break;
-        case "window-menu":
-            openWindowMenu();
-            break;
         case "help":
             listOn = listOn === focused ? "" : focused;
             if (listOn)
                 Compositor.dispatch("function() shortcuts.report() end");
             break;
-        case "switch-next":
-        case "switch-previous":
-        case "switch-app-next":
-        case "switch-app-previous":
-            Switcher.step(name.endsWith("next") ? 1 : -1, name.includes("app"));
-            break;
-        case "switch-done":
-            Switcher.done();
-            break;
         }
-    }
-
-    // The window menu opens over the middle of the focused window.
-    function openWindowMenu() {
-        const window = Hyprland.activeToplevel;
-        const ipc = window?.lastIpcObject;
-        if (!ipc?.at || window.monitor?.name !== focused) {
-            Shell.close();
-            return;
-        }
-        Shell.toggle("window", focused, Qt.rect(ipc.at[0] - screen.x, ipc.at[1] - screen.y, ipc.size[0], ipc.size[1]),
-            Settings.systemBar, 0);
     }
 
     Connections {

@@ -6,6 +6,7 @@ beside this one (sibling), so those tests skip where colors is alone."""
 
 import ast
 import importlib.util
+import json
 import math
 import re
 
@@ -78,7 +79,7 @@ def test_default_accent_is_the_brand_violet():
 
 
 def test_shell_defaults_to_the_default_accent():
-    assert f'property string accent: "{ACCENTS["default"]}"' in read("packages/shell/quickshell/services/preferences/Settings.qml")
+    assert json.loads(read("packages/shell/defaults.json"))["accent"] == ACCENTS["default"]
 
 
 def test_portal_computes_colors_as_the_generator_does():
@@ -113,6 +114,23 @@ def test_compositor_has_the_colors():
     assert f'background_color         = "rgb({NAMED["night"][1:]})"' in compositor
     edge = f'"rgba({NAMED["windowEdge"][1:]}7a)"'
     assert f"active_border = {edge}, inactive_border = {edge}" in compositor
+
+
+def test_marks_on_the_wallpaper_read_on_its_lightest_and_darkest():
+    light, dark = colors.roles(TABLE, "overLight"), colors.roles(TABLE, "overDark")
+    for role in ("textStrong", "textBody"):
+        assert contrast(light[role], NAMED["grey0"]) >= 4.5, role
+        assert contrast(dark[role], NAMED["black"]) >= 4.5, role
+
+
+def test_marks_on_the_wallpaper_read_where_they_change():
+    # Where dark marks start to read better than light ones (Wallpaper's
+    # tone.js), both still read as icons and large text do: 3 to 1.
+    def grey(level):
+        return "#" + f"{level:02x}" * 3
+    light, dark = colors.roles(TABLE, "overLight")["textBody"], colors.roles(TABLE, "overDark")["textBody"]
+    change = next(grey(v) for v in range(256) if contrast(light, grey(v)) > contrast(dark, grey(v)))
+    assert contrast(light, change) >= 3 and contrast(dark, change) >= 3
 
 
 @pytest.mark.parametrize("name", PRESETS)

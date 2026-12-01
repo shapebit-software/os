@@ -29,10 +29,12 @@ packages lack, from their exact source RPMs. It shares each folder in
 /usr/share/licenses with the package the notices are for.
 
 %package shell
-Summary:        Settings > Licenses, the shell feature qs.licenses
+Summary:        Settings > Licenses, the shell extension qs.licenses
 License:        GPL-3.0-or-later
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(licenses)
+Requires:       shapebit-account = %{version}-%{release}
 
 %description shell
 Settings > Licenses, which reads every component's license texts: apart, so
@@ -65,4 +67,4 @@ python3 notices/collect.py %{buildroot} %{cache}
 %files shell
 %license own/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/licenses/
-%{_datadir}/desktop/shell/features/licenses.qml
+%{_datadir}/desktop/shell/extensions/licenses.qml

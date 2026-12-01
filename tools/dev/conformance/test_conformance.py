@@ -40,6 +40,11 @@ def test_every_package_requires_the_qml_modules_it_imports(feature):
 
 
 @pytest.mark.parametrize("feature", FEATURES, ids=name)
+def test_every_shell_extension_is_provided_as_one(feature):
+    assert conformance.extension_problems(feature) == []
+
+
+@pytest.mark.parametrize("feature", FEATURES, ids=name)
 def test_every_package_requires_the_programs_it_runs(feature):
     assert conformance.helper_problems(feature) == []
 
@@ -65,6 +70,21 @@ def test_a_file_that_nothing_installs_and_a_wrong_name_are_found(tmp_path):
     assert "demo: not installed by its Makefile: runtime/forgotten" in found
     assert "demo.spec: License names GPL-3.0-or-later; its files are MIT" in found
     assert len(found) == 3
+
+
+def test_a_converted_file_counts_for_licenses_not_for_installing(tmp_path):
+    feature = tmp_path / "demo"
+    (feature / "pictures").mkdir(parents=True)
+    (feature / "pictures" / "sky.png").write_text("png")
+    (feature / "demo.spec").write_text("Name: shapebit-demo\nLicense: MIT\n")
+    (feature / "Makefile").write_text(textwrap.dedent("""\
+        CONVERTED := pictures/*.png
+        install:
+        \tmkdir -p $(DESTDIR)/usr/share/demo && echo jpg > $(DESTDIR)/usr/share/demo/sky.jpg
+        """))
+    (tmp_path / "REUSE.toml").write_text('version = 1\n[[annotations]]\npath = "**"\nSPDX-License-Identifier = "CC-BY-SA-4.0"\n'
+                                         '[[annotations]]\npath = "demo/Makefile"\nSPDX-License-Identifier = "MIT"\n')
+    assert conformance.problems(feature) == ["demo.spec: License names MIT; its files are CC-BY-SA-4.0"]
 
 
 def test_an_imported_qml_module_not_required_is_found(tmp_path):

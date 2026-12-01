@@ -8,6 +8,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.services
+import qs.lock
 
 PanelWindow {
     id: edge
@@ -16,7 +17,7 @@ PanelWindow {
 
     screen: modelData
     visible: AssistantSettings.edge && Assistant.panelOn === "" && !Lock.locked
-        && Settings.systemBar !== "Right" && Settings.dock !== "Right"
+        && Shell.barAt("Right") === ""
     color: "transparent"
     // The middle third of the edge: anchored at the right only, it is
     // centered along it.

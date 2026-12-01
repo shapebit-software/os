@@ -1,12 +1,12 @@
-# Sound: PipeWire, and the bar's microphone level.
+# Sound: PipeWire, and the microphone's level for the shell.
 # A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
 # package's own tests.
 
 PREFIX   ?= /usr
 DESTDIR  ?=
 usr      := $(DESTDIR)$(PREFIX)
-# The desktop's programs and data, apart from the system's.
-libexec  := $(usr)/libexec/desktop
+share    := $(usr)/share
+data     := $(share)/desktop
 
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
@@ -21,5 +21,28 @@ test-unit: ## Run the unit tests
 test-integration: ## Run the integration tests
 	python3 -m pytest -m integration . || test $$? = 5
 
+# Its QML (volume, the module qs.sound) is linted against the shell's
+# modules, which qmllint looks up in a folder named qs, as Quickshell does:
+# SHELL_QML, the installed shell's, or this tree's, which the root's make lint
+# and the development image pass; QML_IMPORTS adds module folders, such as
+# Colors's in this tree; EXTENSION_QML, the packages of the extensions it
+# imports.
+SHELL_QML     ?= /usr/share/desktop/shell
+QML_IMPORTS   ?=
+EXTENSION_QML ?=
+.PHONY: lint
+lint: ## Lint this package's QML
+	lint=$$(mktemp -d); mkdir $$lint/qs; \
+	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	for p in $(EXTENSION_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
+	ln -sfn $(CURDIR)/volume $$lint/qs/sound; \
+	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
+	  $(filter-out volume/tst_%,$(wildcard volume/*.qml)); \
+	status=$$?; rm -r $$lint; exit $$status
+
 install: ## Install into DESTDIR
-	install -Dm755 -t $(libexec) microphone-level
+# What it shows in the shell: its QML, the module qs.sound, in the shell's
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
+	install -Dm644 -t $(data)/shell/sound $(filter-out volume/extension.qml volume/tst_%,$(wildcard volume/*.qml volume/*.js)) volume/qmldir
+	install -Dm644 volume/extension.qml $(data)/shell/extensions/sound.qml
+	install -Dm755 -t $(usr)/libexec/desktop microphone-level

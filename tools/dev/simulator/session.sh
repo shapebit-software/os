@@ -12,6 +12,9 @@ here=$(dirname "$(realpath "$0")")
 DBUS_SESSION_BUS_ADDRESS=$(dbus-daemon --session --fork --print-address)
 DBUS_SYSTEM_BUS_ADDRESS=$(dbus-daemon --config-file="$here/system-bus.conf" --fork --print-address)
 export DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS
+# Who signs in, as a sign-in sets it: the wallpaper's folder is by name.
+USER=$(id -un)
+export USER
 python3 "$here/fakes.py" "$1"
 
 # The compositor, as the session starts it (packages/windows/session/desktop.desktop);

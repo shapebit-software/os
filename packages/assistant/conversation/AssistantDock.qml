@@ -24,6 +24,8 @@ import Quickshell.Wayland
 import qs.controls
 import qs.services
 import "assistant.js" as Logic
+import qs.clock
+import qs.lock
 
 PanelWindow {
     id: dock
@@ -51,7 +53,7 @@ PanelWindow {
         const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
         const days = Math.round((midnight(new Date()) - midnight(date)) / 86400000);
         if (days === 0)
-            return Qt.formatTime(date, Settings.timeFormat === "12-hour" ? "h:mm AP" : "HH:mm");
+            return Qt.formatTime(date, Time.timeFormat === "12-hour" ? "h:mm AP" : "HH:mm");
         if (days === 1)
             return "Yesterday";
         if (days < 7)

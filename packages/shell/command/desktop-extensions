@@ -1,0 +1,180 @@
+#!/usr/bin/python3
+"""The shell's extensions from a terminal: the shell's own and the person's
+own (an id with a dot, in ~/.local/share/desktop/extensions/), which there
+are and whether each is on, turning one on or off, and what went wrong in
+one, from the journal. It changes ~/.config/desktop/extensions.json, which
+the shell and extension-host watch (services/arrangement/Extensions.qml), so
+a change applies at once. Turning on one of the person's own gives it what
+it asks for, once they agree, or with --yes.
+
+Usage: desktop-extensions list
+       desktop-extensions enable NAME [--yes]
+       desktop-extensions disable NAME
+       desktop-extensions log NAME
+       desktop-extensions dev FOLDER [--yes]   one's own from a folder: linked, on, and its log"""
+
+import json
+import os
+import pathlib
+import subprocess
+import sys
+
+SHELL = pathlib.Path(os.environ.get("DESKTOP_SHELL", "/usr/share/desktop/shell"))
+CONFIG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or pathlib.Path.home() / ".config") / "desktop"
+DATA = pathlib.Path(os.environ.get("XDG_DATA_HOME") or pathlib.Path.home() / ".local" / "share") / "desktop"
+FOLDERS = {"Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos"}
+
+
+def available():
+    """Every extension of the shell's, by name: its extensions/ folder."""
+    return sorted(path.stem for path in (SHELL / "extensions").glob("*.qml"))
+
+
+def essential():
+    """Those the shell needs, which stay on: its defaults' `essential`."""
+    try:
+        return json.loads((SHELL / "defaults.json").read_text()).get("essential", [])
+    except (OSError, ValueError):
+        return []
+
+
+def manifest(folder):
+    """An extension's manifest.json, or None."""
+    try:
+        value = json.loads((folder / "manifest.json").read_text())
+    except (OSError, ValueError):
+        return None
+    return value if isinstance(value, dict) and isinstance(value.get("id"), str) else None
+
+
+def permissions(found):
+    """What it asks for, by name, as extension-host names it (manifest.rs)."""
+    asked = found.get("permissions") or {}
+    names = [key for key in ("network", "window") if asked.get(key) is True]
+    for entry in asked.get("files") or []:
+        folder, _, mode = str(entry).partition(":")
+        if folder in FOLDERS:
+            names.append(f"files:{folder}" + (":rw" if mode == "rw" else ""))
+    return sorted(set(names))
+
+
+def own():
+    """The person's own extensions, by id: their manifests."""
+    found = {}
+    for folder in sorted((DATA / "extensions").glob("*")):
+        value = manifest(folder)
+        if value and value["id"] == folder.name:
+            found[folder.name] = value
+    return found
+
+
+def read():
+    try:
+        settings = json.loads((CONFIG / "extensions.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    return settings if isinstance(settings, dict) else {}
+
+
+def write(settings):
+    """Keeps only what differs from nothing turned on or off, as the shell
+    does."""
+    path = CONFIG / "extensions.json"
+    kept = {key: value for key, value in settings.items() if value}
+    if not kept:
+        path.unlink(missing_ok=True)
+        return
+    CONFIG.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(kept, indent=2) + "\n")
+
+
+def listing():
+    settings = read()
+    off, on, granted = settings.get("off", []), settings.get("on", []), settings.get("granted", {})
+    needed = essential()
+    lines = [f"{name}\t{'on, needed' if name in needed else 'off' if name in off else 'on'}" for name in available()]
+    for id, found in own().items():
+        asked = permissions(found)
+        state = "off" if id not in on else "asks" if not set(asked) <= set(granted.get(id, [])) else "on"
+        lines.append(f"{id}\t{state}" + (f"\tasks for {', '.join(asked)}" if asked else ""))
+    return lines
+
+
+def agree(id, asked, yes):
+    if not asked or yes:
+        return True
+    answer = input(f"{id} asks for {', '.join(asked)}. Give it that? [y/N] ")
+    return answer.strip().lower() in ("y", "yes")
+
+
+def turn(name, on, yes=False):
+    """None, or why it cannot."""
+    settings = read()
+    if name in own():
+        if on:
+            asked = permissions(own()[name])
+            if not agree(name, asked, yes):
+                return f"{name} stays off"
+            settings["granted"] = dict(settings.get("granted", {}), **{name: asked})
+        settings["on"] = [i for i in settings.get("on", []) if i != name] + ([name] if on else [])
+        write(settings)
+        return None
+    if name not in available():
+        return f"no extension {name}"
+    if name in essential() and not on:
+        return f"{name} is needed by the shell"
+    settings["off"] = [n for n in settings.get("off", []) if n != name] + ([] if on else [name])
+    write(settings)
+    return None
+
+
+def log(name, follow=False):
+    if "." in name:
+        command = ["journalctl", "--user", "-u", "extension-host", "--no-pager", "-o", "short-iso", "-g", f"^{name}: "]
+    else:
+        command = ["journalctl", "--user", "-u", "shell", "-u", "shell-safe", "--no-pager", "-o", "short-iso",
+                   "-g", f"Extensions: {name}:"]
+    return subprocess.run(command + (["-f"] if follow else [])).returncode
+
+
+def dev(folder, yes):
+    """Links one's own extension from a folder in place, turns it on, and
+    follows its log."""
+    folder = pathlib.Path(folder).resolve()
+    found = manifest(folder)
+    if not found:
+        return f"no manifest.json in {folder}"
+    link = DATA / "extensions" / found["id"]
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if link.is_symlink():
+        link.unlink()
+    elif link.exists():
+        return f"{link} is there already, not a link"
+    link.symlink_to(folder)
+    why = turn(found["id"], True, yes)
+    if why:
+        return why
+    log(found["id"], follow=True)
+    return None
+
+
+def main(argv):
+    yes = "--yes" in argv
+    argv = [arg for arg in argv if arg != "--yes"]
+    if argv == ["list"]:
+        print("\n".join(listing()))
+        return 0
+    if len(argv) == 2 and argv[0] in ("enable", "disable", "dev"):
+        why = dev(argv[1], yes) if argv[0] == "dev" else turn(argv[1], argv[0] == "enable", yes)
+        if why:
+            print(f"desktop-extensions: {why}", file=sys.stderr)
+            return 1
+        return 0
+    if len(argv) == 2 and argv[0] == "log":
+        return log(argv[1])
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -72,7 +72,7 @@ def arguments(command, desktop=False):
             "-v", f"{home}:{home}", "-v", f"{cwd}:{cwd}", "-w", cwd]
     args += passed("HOME", "USER", "MAKEFLAGS", "TERM", *os.environ["DEV_ENV"].split())
     # A package's lint resolves the shell and the modules from the checkout.
-    roots = {"SHELL_QML": "shell", "QML_IMPORTS": "imports", "FEATURE_QML": "features"}
+    roots = {"SHELL_QML": "shell", "QML_IMPORTS": "imports", "EXTENSION_QML": "extensions"}
     for name, kind in roots.items():
         value = os.environ.get(name) or " ".join(map(str, lint.qml_roots(kind)))
         args += ["-e", f"{name}={value}"]

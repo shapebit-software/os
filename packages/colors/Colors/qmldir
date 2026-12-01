@@ -2,4 +2,3 @@ module Colors
 singleton Colors 1.0 Colors.qml
 internal ColorValues ColorValues.qml
 Roles 1.0 Roles.qml
-Backdrop 1.0 Backdrop.qml

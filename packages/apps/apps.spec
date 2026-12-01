@@ -9,10 +9,15 @@ Vendor:         ShapeBit
 Source0:        apps.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# Its user interface, in the shell (app-center, app-center/feature.qml).
+# Its user interface, in the shell (app-center, app-center/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(apps)
+Requires:       shapebit-notifications = %{version}-%{release}
+Requires:       shapebit-welcome = %{version}-%{release}
+Requires:       shapebit-windows-shell = %{version}-%{release}
 # Installs and updates go through the one queue of downloads.
 Requires:       shapebit-downloads = %{version}-%{release}
+Requires:       shapebit-downloads-shell = %{version}-%{release}
 # Applications come from Flatpak, with Flathub's remote (flathub.flatpakrepo,
 # as Flathub publishes it), which Flatpak adds by itself the first time it runs;
 # its environment generators put the applications in the session's Apps.

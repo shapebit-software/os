@@ -4,17 +4,23 @@ package, wherever it lives: in this repository or in one of its own.
 - Its spec's Name is shapebit-FOLDER.
 - Its Makefile installs every file but its tests, its build files, and those
   it lists in BUILD_ONLY: a file that is added but not installed would
-  otherwise ship nothing, without a word.
-- Its spec's License names exactly the licenses that REUSE.toml gives the files
-  it installs, but others' license texts, the folders it lists in NOTICES.
+  otherwise ship nothing, without a word. Those it lists in CONVERTED, such
+  as pictures it installs in another format, are installed as something
+  else: their licenses still count.
+- Its spec's License tags, its subpackages' too, name exactly the licenses that
+  REUSE.toml gives the files it installs, but others' license texts, the folders it lists in NOTICES.
 - Its systemd units parse.
 - Its spec requires each package whose QML module it imports (that module's
-  qmldir, in a package beside it), and each whose program it runs by its
-  path, /usr/libexec/desktop/NAME (a script or a Rust [[bin]] of a package
-  beside it).
+  qmldir, in a package beside it; NAME-shell when that package has a shell
+  subpackage and the module is the extension's, qs.NAME), and each whose program it runs by its path,
+  /usr/libexec/desktop/NAME (a script or a Rust [[bin]] of a package beside
+  it).
+- What adds to the shell, extensions/NAME.qml in the shell's folder, comes
+  with `Provides: shell-extension(NAME)`, and nothing else provides one.
 
 Usage: dev conformance [PACKAGE_FOLDER]   (default: this folder)"""
 
+import fnmatch
 import os
 import pathlib
 import re
@@ -93,7 +99,10 @@ def install_problems(feature):
         installed = install(feature, destination)
         data = {p.read_bytes() for p in installed}
         missing = []
+        converted = declared_paths(feature, "CONVERTED")
         for path in sources(feature):
+            if any(fnmatch.fnmatch(path.relative_to(feature).as_posix(), pattern) for pattern in converted):
+                continue
             content = path.read_bytes()
             # os-release gets the image's version and commit appended.
             if content not in data and not any(item.startswith(content) for item in data):
@@ -125,12 +134,15 @@ def license_of(path, root):
 
 
 def declared(spec):
-    """The licenses that spec's License names; a part named by a macro, such as
+    """The licenses that spec's License tags name, those of its subpackages
+    too, as its files are theirs together; a part named by a macro, such as
     the crates' of a Rust program, or computed, %(...), is left out."""
-    line = re.search(r"^License:\s+(.+)$", spec.read_text(), re.M)[1]
-    line = re.sub(r"%\(.*\)", "", line)
-    line = re.sub(r"%\{\w+\}", "", line)
-    return {term for term in line.split(" AND ") if term.strip()}
+    terms = set()
+    for line in re.findall(r"^License:\s+(.+)$", spec.read_text(), re.M):
+        line = re.sub(r"%\(.*\)", "", line)
+        line = re.sub(r"%\{\w+\}", "", line)
+        terms |= {term.strip() for term in line.split(" AND ") if term.strip()}
+    return terms
 
 
 def is_notice(feature, path, notices):
@@ -172,14 +184,18 @@ def unit_problems(unit):
 
 def providers(feature):
     """The QML modules that the packages beside feature provide, by name:
-    each qmldir's `module NAME`. Alone, in a repository of its own, a package
-    has none beside it, and this checks nothing."""
+    each qmldir's `module NAME`, and the package that installs it: a shell
+    extension's (qs.NAME) its -shell subpackage, if it has one, and a plain
+    module, such as Wallpaper, the package itself. Alone, in a repository of
+    its own, a package has none beside it, and this checks nothing."""
     found = {}
     for qmldir in feature.parent.glob("*/**/qmldir"):
         owner = qmldir.relative_to(feature.parent).parts[0]
         match = re.search(r"^module\s+(\S+)", qmldir.read_text(), re.M)
         if match and owner != feature.name:
-            found[match[1]] = owner
+            spec = feature.parent / owner / f"{owner}.spec"
+            shell = spec.exists() and re.search(r"^%package\s+shell$", spec.read_text(), re.M)
+            found[match[1]] = f"{owner}-shell" if shell and match[1].startswith("qs.") else owner
     return found
 
 
@@ -223,10 +239,26 @@ def helper_problems(feature):
             for name, owner in sorted(helpers(feature).items()) if name in run and owner not in required]
 
 
+def extension_problems(feature):
+    """What it adds to the shell, extensions/NAME.qml, without `Provides:
+    shell-extension(NAME)` in its spec, and what it provides so without
+    adding it."""
+    if not (feature / "Makefile").exists():
+        return []
+    with tempfile.TemporaryDirectory() as destination:
+        installed = {p.stem for p in install(feature, destination)
+                     if p.suffix == ".qml" and p.parent.name == "extensions" and p.parent.parent.name == "shell"}
+    provided = set(re.findall(r"^Provides:\s*shell-extension\((\S+)\)", spec_of(feature).read_text(), re.M))
+    return ([f"{feature.name}.spec: adds the shell extension {name} but does not provide shell-extension({name})"
+             for name in sorted(installed - provided)]
+            + [f"{feature.name}.spec: provides shell-extension({name}) but adds no such extension"
+               for name in sorted(provided - installed)])
+
+
 def problems(feature):
     feature = pathlib.Path(feature).resolve()
     found = (name_problems(feature) + install_problems(feature) + license_problems(feature)
-             + qml_problems(feature) + helper_problems(feature))
+             + qml_problems(feature) + helper_problems(feature) + extension_problems(feature))
     for unit in units(feature):
         found += unit_problems(unit)
     return found

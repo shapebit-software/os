@@ -13,18 +13,38 @@ BuildRequires:  make
 # llama.cpp (llama-server/ here, published in ShapeBit's repository); Fedora's
 # llama-cpp is too old for Gemma 4. The model it serves is downloaded (extras).
 Requires:       llama-server
-# Its panel, bubbles, button, and Settings > Assistant are in the shell
-# (conversation, conversation/feature.qml), which shows them.
-Requires:       shapebit-dictation = %{version}-%{release}
+# Its models are extras; it hears through dictation (hear).
 Requires:       shapebit-extras = %{version}-%{release}
-Requires:       shapebit-shell = %{version}-%{release}
-# The assistant's soft sound when it takes a spoken request
-# (conversation/Assistant.qml). Other packages bring it now; it is named so it stays.
-Requires:       sound-theme-freedesktop
+Requires:       shapebit-dictation = %{version}-%{release}
 
 %description
 The assistant answers and acts through typed actions, with a language model
 on the computer (llama-server) or an online one; its model is an extra.
+
+%package shell
+Summary:        The assistant in the shell: its panel, bubbles, button, and settings
+License:        GPL-3.0-or-later AND MIT
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(assistant)
+# What it shows and hears with: dictation (qs.dictation), the person
+# (qs.account), dates (qs.clock), the input language (qs.language), the lock
+# (qs.lock), notifications (qs.notifications), and the microphone (qs.sound).
+Requires:       shapebit-dictation-shell = %{version}-%{release}
+Requires:       shapebit-account = %{version}-%{release}
+Requires:       shapebit-clock = %{version}-%{release}
+Requires:       shapebit-language = %{version}-%{release}
+Requires:       shapebit-lock = %{version}-%{release}
+Requires:       shapebit-notifications = %{version}-%{release}
+Requires:       shapebit-sound-shell = %{version}-%{release}
+# The assistant's soft sound when it takes a spoken request
+# (conversation/Assistant.qml). Other packages bring it now; it is named so it stays.
+Requires:       sound-theme-freedesktop
+
+%description shell
+The assistant's panel, bubbles, button, and Settings > Assistant, and
+Super, which opens it, the shell extension qs.assistant.
 
 %prep
 %autosetup -n assistant
@@ -43,4 +63,11 @@ on the computer (llama-server) or an online one; its model is an extra.
 %{_userunitdir}/llama-server@.service
 %{_userunitdir}/sockets.target.wants/assistant.socket
 %{_libexecdir}/desktop/
-%{_datadir}/desktop/
+%{_datadir}/desktop/assistant/
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
+%{_datadir}/desktop/compositor/shortcuts.d/assistant.lua
+%{_datadir}/desktop/shell/assistant/
+%{_datadir}/desktop/shell/extensions/assistant.qml

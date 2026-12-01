@@ -1,4 +1,4 @@
-// Welcome's step that joins a network (feature.qml), when the computer was
+// Welcome's step that joins a network (extension.qml), when the computer was
 // offline as Welcome opened: the network panel's Wi-Fi list (WifiList.qml),
 // which looks for networks while it shows, or, with no Wi-Fi, a word about
 // the cable.

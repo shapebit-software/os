@@ -5,12 +5,12 @@ executable. openQA's modules are left out: their API comes from
 files must be as rustfmt formats them (rustfmt.toml). QML's JavaScript is
 checked for what its engine lacks.
 
-With --qml shell|imports|features, print the folders that a package's QML lint
+With --qml shell|imports|extensions, print the folders that a package's QML lint
 imports from this checkout: the shell's Quickshell configuration, the folders
-of plain QML modules, such as Colors, and the features' qs.FEATURE modules.
+of plain QML modules, such as Colors, and the extensions' qs.NAME modules.
 
 Usage: dev lint [FOLDER...]                   (make lint, with PACKAGE)
-       dev lint --qml shell|imports|features"""
+       dev lint --qml shell|imports|extensions"""
 
 import pathlib
 import subprocess
@@ -33,7 +33,7 @@ def qml_roots(kind, packages=ROOT / "packages"):
         module = fields[1]
         if kind == "imports" and qmldir.parent.name == module and "." not in module:
             found.add(qmldir.parent.parent)
-        if kind == "features" and module.startswith("qs.") and (qmldir.parent / "feature.qml").is_file():
+        if kind == "extensions" and module.startswith("qs.") and (qmldir.parent / "extension.qml").is_file():
             found.add(qmldir.parent)
     return sorted(found)
 
@@ -90,7 +90,7 @@ def lint(folders):
 
 def main(argv):
     if argv[:1] == ["--qml"]:
-        if len(argv) != 2 or argv[1] not in ("shell", "imports", "features"):
+        if len(argv) != 2 or argv[1] not in ("shell", "imports", "extensions"):
             sys.exit(__doc__)
         print(*qml_roots(argv[1]))
         return

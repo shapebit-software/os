@@ -56,6 +56,9 @@ jobs:
       version: ${{ steps.system.outputs.VERSION }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The wallpapers' pictures (packages/wallpaper/backgrounds).
+          submodules: true
       - uses: ./.github/actions/runner
 
       # The payload, and its sources; the build starts from the same image, DESKTOP_IMAGE.
@@ -112,6 +115,9 @@ jobs:
       SERVER: installer-bot@download.shapebit.software
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The wallpapers' pictures (packages/wallpaper/backgrounds).
+          submodules: true
       - uses: ./.github/actions/runner
 
       - name: Pull the installer and its sources

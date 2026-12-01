@@ -1,0 +1,56 @@
+# The wallpaper: the pictures and gradients, and each person's choice, which
+# the shell, the login screen, and the installer show.
+Name:           shapebit-wallpaper
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
+Summary:        The wallpaper: its pictures and gradients, and each person's choice
+License:        GPL-3.0-or-later AND MIT AND CC-BY-SA-4.0
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        wallpaper.tar.gz
+BuildArch:      noarch
+BuildRequires:  make
+# Makes the pictures JPEGs and measures them (pictures/build.py).
+BuildRequires:  python3-pillow
+# The gradients' colors (the QML module Colors).
+Requires:       shapebit-colors = %{version}-%{release}
+
+%description
+The wallpapers to choose from, pictures and gradients, with Winter by
+default; Wallpaper, the QML module that draws them; and the folder of each
+person's choice, /var/lib/wallpaper/USER, which the login screen reads, made
+theirs at their sign-in.
+
+%package shell
+Summary:        The wallpaper in the shell: below every window, and its choice in Settings > Desktop
+License:        GPL-3.0-or-later AND MIT
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(wallpaper)
+
+%description shell
+The wallpaper below every window, and its choice in Settings > Desktop, the
+shell extension qs.wallpaper: apart, so that the login screen and the
+installer's medium have the wallpapers without the shell.
+
+%prep
+%autosetup -n wallpaper
+
+%install
+%make_install
+
+%files
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
+%license LICENSES/CC-BY-SA-4.0.txt
+%{_datadir}/desktop/backgrounds/
+%{_prefix}/lib64/qt6/qml/Wallpaper/
+%{_libexecdir}/desktop/wallpaper-folder
+%{_prefix}/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf
+%{_prefix}/lib/tmpfiles.d/wallpaper.conf
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
+%{_datadir}/desktop/shell/wallpaper/
+%{_datadir}/desktop/shell/extensions/wallpaper.qml

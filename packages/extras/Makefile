@@ -29,13 +29,16 @@ test-integration: ## Run the integration tests
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
-# Colors's in this tree.
+# Colors's in this tree; EXTENSION_QML, the packages of the extensions it
+# imports.
 SHELL_QML   ?= /usr/share/desktop/shell
 QML_IMPORTS ?=
+EXTENSION_QML ?=
 .PHONY: lint
-lint: ## Lint this feature's QML
+lint: ## Lint this package's QML
 	lint=$$(mktemp -d); mkdir $$lint/qs; \
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	for p in $(EXTENSION_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
 	ln -sfn $(CURDIR)/offers $$lint/qs/extras; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
 	  $(filter-out offers/tst_%,$(wildcard offers/*.qml)); \
@@ -45,8 +48,8 @@ install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) extra/extra
 	install -Dm644 -t $(data) extra/extras.json
 # What it shows in the shell: its QML, the module qs.extras, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
-	install -Dm644 -t $(data)/shell/extras $(filter-out offers/feature.qml offers/tst_%,$(wildcard offers/*.qml)) offers/qmldir
-	install -Dm644 offers/feature.qml $(data)/shell/features/extras.qml
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
+	install -Dm644 -t $(data)/shell/extras $(filter-out offers/extension.qml offers/tst_%,$(wildcard offers/*.qml)) offers/qmldir
+	install -Dm644 offers/extension.qml $(data)/shell/extensions/extras.qml
 	install -Dm644 extra/extras.tmpfiles $(usr)/lib/tmpfiles.d/extras.conf
 	install -d $(share)/licenses && cp -r model-licenses/. $(share)/licenses/

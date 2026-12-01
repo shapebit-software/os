@@ -1,0 +1,10 @@
+# Clock
+
+The clock on the shell's bars, how times and dates read across the desktop,
+and Settings > Time: the package `shapebit-clock`, a shell extension
+([extension.qml](extension.qml)).
+
+[Time](Time.qml) keeps the time format and the region's date format, in
+`~/.config/desktop/clock.json`, and gives the patterns that other
+extensions format with, such as the lock screen's; it changes the system's
+time zone and network time through timedatectl.

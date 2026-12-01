@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Widgets
 import qs.controls
 import qs.services
+import qs.notifications
 
 Column {
     id: page
@@ -22,7 +23,7 @@ Column {
     spacing: 18
 
     // It may open asking, from a Remove elsewhere; Settings makes it as it
-    // shows it (feature.qml).
+    // shows it (extension.qml).
     function opened() {
         confirming = visible && app.confirming === true;
         deleteData = false;

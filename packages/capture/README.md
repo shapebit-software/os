@@ -6,8 +6,8 @@ package `shapebit-capture`.
 Its user interface is its own QML, the module `qs.capture`
 ([overlay/](overlay/)): the capture overlay, its button on the bars and in
 the hot corner, and Print. The package installs it in the shell's folder, with
-[feature.qml](overlay/feature.qml), which says what it adds to the shell
-([Features](../shell/quickshell/services/arrangement/Feature.qml)). Its settings are kept in
+[extension.qml](overlay/extension.qml), which says what it adds to the shell
+([Extension](../shell/quickshell/services/arrangement/Extension.qml)). Its settings are kept in
 `~/.config/desktop/capture.json`. `make lint` checks its QML against the
 shell's modules.
 

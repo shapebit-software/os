@@ -12,6 +12,7 @@ import Quickshell.Bluetooth
 import Quickshell.Io
 import Quickshell.Networking
 import qs.services
+import qs.portal
 
 Singleton {
     id: connectivity

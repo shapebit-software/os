@@ -1,3 +1,0 @@
-module qs.notifications
-NotificationBanners NotificationBanners.qml
-NotificationCard NotificationCard.qml

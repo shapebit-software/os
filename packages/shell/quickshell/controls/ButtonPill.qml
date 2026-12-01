@@ -41,7 +41,7 @@ PanelWindow {
         readonly property string edge: placed ? pill.at.edge : ""
         readonly property real depth: placed ? pill.at.depth : 0
         // Clear of the dock in the corner.
-        readonly property real fromBottom: 14 + (Settings.dock === "Bottom" ? Theme.stripHeight + Theme.gap : 0)
+        readonly property real fromBottom: 14 + Shell.depthAt("Bottom")
 
         function clamp(at: real, size: real, length: real): real {
             return Math.max(pill.margin, Math.min(length - pill.margin - size, at - size / 2));

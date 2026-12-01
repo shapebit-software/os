@@ -74,7 +74,7 @@ from the repository's root, build and test:
 
 ```sh
 cmake -S packages/installer -B build/installer -G Ninja \
-    -DCOLORS_IMPORT_PATH="$PWD/packages/colors"
+    -DQML_MODULE_PATHS="$PWD/packages/colors;$PWD/packages/wallpaper"
 cmake --build build/installer
 ctest --test-dir build/installer --output-on-failure
 ```

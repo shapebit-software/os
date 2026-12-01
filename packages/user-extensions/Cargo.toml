@@ -1,0 +1,22 @@
+# The host of the person's own extensions (src/main.rs), built offline with
+# Fedora's crates (.cargo/config.toml).
+[package]
+name = "user-extensions"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "extension-host"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

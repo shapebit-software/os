@@ -1,5 +1,5 @@
 // The network's button on a bar, which the shell places by its name,
-// "network" (feature.qml, Features.qml): it opens the network panel
+// "network" (extension.qml, Extensions.qml): it opens the network panel
 // (NetworkPanel.qml).
 import QtQuick
 import QtQuick.Shapes
@@ -9,14 +9,8 @@ import qs.services
 BarButton {
     id: button
 
-    // The ShellBar, its half size, and its size, which the shell gives a
-    // feature's item once made (ShellItem.qml).
-    property var bar: null
-    property bool half
-
-    tile: bar?.dock ?? false
-    open: Shell.isOpen("network", bar?.modelData?.name ?? "")
-    onClicked: bar?.open("network", button)
+    open: isOpen("network")
+    onClicked: toggle("network")
 
     Icon {
         strokes: "M2.4 6.2a8 8 0 0 1 11.2 0M4.7 8.7a4.9 4.9 0 0 1 6.6 0"

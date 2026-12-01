@@ -27,6 +27,11 @@ import "assistant.js" as Logic
 import qs.dictation
 import qs.extras
 import qs.services
+import qs.account
+import qs.language
+import qs.lock
+import qs.notifications
+import qs.sound
 
 Singleton {
     id: assistant
@@ -1042,7 +1047,7 @@ Singleton {
         }
 
         function doNotDisturb(): bool {
-            return Settings.doNotDisturb;
+            return NotificationsSettings.doNotDisturb;
         }
 
         function setDoNotDisturb(on: bool): void {
@@ -1080,10 +1085,10 @@ Singleton {
         }
 
         // "area", "window", or "screen": the capture overlay, as Print opens
-        // it (capture's shortcuts, Features.qml), on the focused screen.
+        // it (capture's shortcuts, Extensions.qml), on the focused screen.
         function capture(target: string): void {
             const name = target === "window" ? "capture-window" : target === "screen" ? "capture-screen" : "capture";
-            const shortcut = Features.shortcuts[name];
+            const shortcut = Extensions.shortcuts[name];
             if (shortcut)
                 shortcut(Shortcuts.focused);
         }

@@ -39,8 +39,11 @@ install: ## Install into DESTDIR
 	# Every file of the shell's code, but its tests, beside the code they test.
 	cd quickshell && find . -type f ! -name 'tst_*' ! -name 'test_*' ! -path '*/__pycache__/*' \
 	  -exec install -Dm644 {} $(data)/shell/{} \;
-# Where features' packages put what they add (services/arrangement/Features.qml).
-	install -d $(data)/shell/features
-	install -Dm644 -t $(userunit) shell.service
+	# The shell's settings by default (services/preferences/SettingsFile.qml).
+	install -Dm644 defaults.json $(data)/shell/defaults.json
+# Where extensions' packages put what they add (services/arrangement/Extensions.qml).
+	install -d $(data)/shell/extensions
+	install -Dm755 -t $(usr)/bin command/desktop-extensions
+	install -Dm644 -t $(userunit) shell.service shell-safe.service
 	install -d $(userunit)/graphical-session.target.wants
 	ln -sf ../shell.service $(userunit)/graphical-session.target.wants/shell.service

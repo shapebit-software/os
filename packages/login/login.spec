@@ -21,8 +21,10 @@ Requires:       mesa-dri-drivers
 Requires:       oo7-daemon
 Requires:       oo7-portal
 Requires:       pam_oo7
-# The greeter's colors, the QML module Colors.
+# The greeter's colors, the QML module Colors, and its backdrop, the selected
+# person's wallpaper (the QML module Wallpaper).
 Requires:       shapebit-colors = %{version}-%{release}
+Requires:       shapebit-wallpaper = %{version}-%{release}
 
 %description
 The login screen: SDDM's settings, the compositor its greeter runs in, and

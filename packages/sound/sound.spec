@@ -1,15 +1,15 @@
-# Sound: PipeWire, and the bar's microphone level.
+# Sound: PipeWire, and the microphone's level for the shell.
 Name:           shapebit-sound
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
-Summary:        Sound: PipeWire, and the bar's microphone level
+Summary:        Sound: PipeWire, and the microphone's level for the shell
 License:        GPL-3.0-or-later
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        sound.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# Sound (the shell's services/devices/Audio.qml), for applications through PulseAudio and ALSA too.
+# Sound (volume/Audio.qml), for applications through PulseAudio and ALSA too.
 Requires:       pipewire
 Requires:       wireplumber
 Requires:       pipewire-pulseaudio
@@ -18,7 +18,20 @@ Requires:       rtkit
 
 %description
 Sound for applications through PipeWire, PulseAudio, and ALSA, and the
-microphone's level for the bar's microphone.
+microphone's level while an application records, which the shell shows.
+
+%package shell
+Summary:        Sound in the shell: the microphone and sound on the bars, and their keys
+License:        GPL-3.0-or-later
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(sound)
+
+%description shell
+The microphone and the sound on the shell's bars, with their panels,
+Settings > Sound, and the sound and media keys, the shell extension
+qs.sound.
 
 %prep
 %autosetup -n sound
@@ -29,3 +42,8 @@ microphone's level for the bar's microphone.
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %{_libexecdir}/desktop/
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
+%{_datadir}/desktop/shell/sound/
+%{_datadir}/desktop/shell/extensions/sound.qml

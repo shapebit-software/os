@@ -52,6 +52,8 @@ Requires:       python3-jwt
 Requires:       python3-cryptography
 # Testinfra, for the system tests' view of a machine.
 Requires:       python3-pytest-testinfra
+# The wallpaper's JPEGs and their measuring, and its test.
+Requires:       python3-pillow
 # The end-to-end tests: isotovideo, openQA's test engine, with Inline::Python
 # for the Python modules.
 Requires:       os-autoinst

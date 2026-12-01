@@ -1,0 +1,66 @@
+# The wallpaper: the pictures and gradients, the QML module that draws them,
+# each person's choice where the login screen reads it, and the shell's
+# extension that chooses it. A plain GNU Makefile: install into DESTDIR under
+# PREFIX, and run this package's own tests.
+
+PREFIX   ?= /usr
+DESTDIR  ?=
+usr      := $(DESTDIR)$(PREFIX)
+share    := $(usr)/share
+data     := $(share)/desktop
+qmldir   := $(usr)/lib64/qt6/qml
+libexec  := $(usr)/libexec/desktop
+
+BUILD_ONLY := pictures/build.py backgrounds/REUSE.toml
+# The pictures, the originals, which the system has as JPEGs: one wallpaper
+# each, or in a folder, an adaptive wallpaper's.
+CONVERTED := backgrounds/*.png backgrounds/*.jpg backgrounds/*.jpeg backgrounds/*/*.png backgrounds/*/*.jpg backgrounds/*/*.jpeg
+
+.PHONY: help install test-unit test-integration
+.DEFAULT_GOAL := help
+
+help: ## List the targets
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
+
+# A level with no tests passes (pytest's exit status 5).
+test-unit: ## Run the unit tests
+	python3 -m pytest -m unit . || test $$? = 5
+
+test-integration: ## Run the integration tests
+	python3 -m pytest -m integration . || test $$? = 5
+
+# Its QML is linted: the module Wallpaper, and the extension's (shell, the
+# module qs.wallpaper) against the shell's modules, which qmllint looks up in
+# a folder named qs, as Quickshell does: SHELL_QML, the installed shell's, or
+# this tree's, which the root's make lint and the development image pass;
+# QML_IMPORTS adds module folders, such as Colors's in this tree;
+# EXTENSION_QML, the packages of the extensions it imports.
+SHELL_QML     ?= /usr/share/desktop/shell
+QML_IMPORTS   ?=
+EXTENSION_QML ?=
+.PHONY: lint
+lint: ## Lint this package's QML
+	lint=$$(mktemp -d); mkdir $$lint/qs; \
+	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	for p in $(EXTENSION_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
+	ln -sfn $(CURDIR)/shell $$lint/qs/wallpaper; \
+	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint -I $(CURDIR) $(addprefix -I ,$(QML_IMPORTS)) \
+	  $(filter-out Wallpaper/tst_% shell/tst_%,$(wildcard Wallpaper/*.qml shell/*.qml)); \
+	status=$$?; rm -r $$lint; exit $$status
+
+install: ## Install into DESTDIR
+# The pictures as JPEGs, from the originals here, and how light each is along
+# its edges, measured once, here (pictures/build.py); and the module that
+# draws them, in Qt's own folder, for the shell, the login screen, and the
+# installer.
+	python3 pictures/build.py backgrounds $(data)/backgrounds
+	install -Dm644 -t $(qmldir)/Wallpaper $(filter-out Wallpaper/tst_%,$(wildcard Wallpaper/*.qml Wallpaper/*.js)) Wallpaper/qmldir
+# Each person's folder, made theirs at their sign-in.
+	install -Dm755 choices/wallpaper-folder $(libexec)/wallpaper-folder
+	install -Dm644 choices/user-runtime-dir.conf $(usr)/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf
+	install -Dm644 choices/wallpaper.tmpfiles $(usr)/lib/tmpfiles.d/wallpaper.conf
+# What it shows in the shell: its QML, the module qs.wallpaper, in the shell's
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
+	install -Dm644 -t $(data)/shell/wallpaper $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/wallpaper.qml
+	install -Dm644 defaults.json $(data)/shell/wallpaper/defaults.json

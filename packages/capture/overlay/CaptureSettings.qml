@@ -22,16 +22,18 @@ Singleton {
     SettingsFile {
         name: "capture"
 
-        // Quickshell does not declare the adapter's type to tooling.
+        // Each setting's type; its value by default is in the package's
+        // defaults (defaults.json). Quickshell does not declare the
+        // adapter's type to tooling.
         JsonAdapter { // qmllint disable unresolved-type
             id: adapter
 
-            property bool markup: false
-            property bool microphone: false
-            property bool bubble: false
-            property bool cameraMicrophone: true
-            property bool skipSilence: false
-            property bool shareRemember: false
+            property bool markup
+            property bool microphone
+            property bool bubble
+            property bool cameraMicrophone
+            property bool skipSilence
+            property bool shareRemember
         }
     }
 }

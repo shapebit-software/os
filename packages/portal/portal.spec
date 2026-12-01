@@ -22,6 +22,21 @@ and saving files, settings, questions, and sharing the screen, where
 Hyprland's portal shares it and the share picker asks the person, in the
 shell's capture overlay, what to share.
 
+%package shell
+Summary:        The portal in the shell: the file chooser and the questions
+License:        GPL-3.0-or-later
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(portal)
+# The person's details (qs.account) and the wallpaper that applications set (qs.wallpaper).
+Requires:       shapebit-account = %{version}-%{release}
+Requires:       shapebit-wallpaper-shell = %{version}-%{release}
+
+%description shell
+The shell's end of the portal backend: the file chooser and the
+questions that applications ask, the shell extension qs.portal.
+
 %prep
 %autosetup -n portal
 
@@ -35,6 +50,11 @@ shell's capture overlay, what to share.
 %{_userunitdir}/xdg-desktop-portal-hyprland.service.d/
 %{_libexecdir}/desktop/
 %{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.shell.service
-%{_datadir}/desktop/
+%{_datadir}/desktop/portal/
 %{_datadir}/xdg-desktop-portal/portals/shell.portal
 %{_datadir}/xdg-desktop-portal/shapebit-portals.conf
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
+%{_datadir}/desktop/shell/portal/
+%{_datadir}/desktop/shell/extensions/portal.qml

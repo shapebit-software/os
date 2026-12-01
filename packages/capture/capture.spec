@@ -9,8 +9,10 @@ Vendor:         ShapeBit
 Source0:        capture.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# Its user interface, in the shell (overlay, overlay/feature.qml).
+# Its user interface, in the shell (overlay, overlay/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
+Requires:       shapebit-portal-shell = %{version}-%{release}
+Provides:       shell-extension(capture)
 # Screenshots and recordings (overlay/Capture.qml), to the person's
 # Pictures and Videos.
 Requires:       grim

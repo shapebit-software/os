@@ -1,16 +1,5 @@
 module qs.bar
-AccountPanel AccountPanel.qml
-AppsButton AppsButton.qml
-AppsPanel AppsPanel.qml
-BarPanel BarPanel.qml
-BatteryPanel BatteryPanel.qml
-BrightnessPanel BrightnessPanel.qml
 HotCorner HotCorner.qml
-LanguagePanel LanguagePanel.qml
-NotificationsPanel NotificationsPanel.qml
 Panels Panels.qml
 ShellBar ShellBar.qml
 ShellItem ShellItem.qml
-TrayIcons TrayIcons.qml
-TrayMenu TrayMenu.qml
-VolumePanel VolumePanel.qml

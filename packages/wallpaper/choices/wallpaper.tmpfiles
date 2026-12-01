@@ -1,0 +1,3 @@
+# The folders of the people's wallpapers, each the person's own
+# (/usr/libexec/desktop/wallpaper-folder), which the login screen reads.
+d /var/lib/wallpaper 0755 root root -

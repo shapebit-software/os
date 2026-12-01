@@ -1,4 +1,4 @@
-// Sound bars, as in the demo, that show a feature listening, such as
+// Sound bars, as in the demo, that show an extension listening, such as
 // dictation or the assistant: they follow what the microphone hears, and are
 // still while what was heard is written down.
 pragma ComponentBehavior: Bound

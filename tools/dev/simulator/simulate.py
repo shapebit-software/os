@@ -69,6 +69,10 @@ def main(argv):
     try:
         os.environ["MACHINE"] = "simulator"
         sync.main([])
+        # What a sign-in makes, as systemd does there (user-runtime-dir@):
+        # the person's wallpaper folder (packages/wallpaper/choices).
+        engine("exec", sync.SIMULATOR, "sh", "-c", 'install -d /var/lib/wallpaper && /usr/libexec/desktop/wallpaper-folder "$1"',
+               "sh", str(os.getuid()), check=True)
         terminal = ["-t"] if sys.stdin.isatty() else []
         engine("exec", "-i", *terminal, "--user", f"{os.getuid()}:{os.getgid()}", "-w", str(sync.ROOT),
                "-e", f"HOME={home}", "-e", f"XDG_RUNTIME_DIR={RUNTIME}", "-e", "WAYLAND_DISPLAY=/run/host-wayland",

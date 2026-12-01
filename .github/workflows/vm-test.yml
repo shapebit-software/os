@@ -42,6 +42,9 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The wallpapers' pictures (packages/wallpaper/backgrounds).
+          submodules: true
       - uses: ./.github/actions/runner
         with:
           kvm: true

@@ -25,7 +25,11 @@ system bar: a click does what the app does for it, a right click opens its
 menu.
 
 In **Settings > Shell**, drag any item to another place, hide it, or make a
-dock button half size, so that two share a place.
+dock button half size, so that two share a place. Click an item for its
+options, such as showing only on the main screen. Each bar can move to any
+edge and change its size. **Reset shell settings** brings back the bars and
+items as they first were, and a setting you changed shows **Reset** beside
+it.
 
 ## Workspaces and windows
 

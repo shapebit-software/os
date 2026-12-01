@@ -1,0 +1,36 @@
+// The root of every item on a bar (ShellItem.qml; Extension.qml's items):
+// the shell gives it the bar it is on, whether it is half size, and its size
+// across the bar. A button is a BarButton, which is one of these.
+import QtQuick
+import Colors
+import qs.services
+
+Item {
+    id: item
+
+    // The ShellBar it is on: its edge, whether it is vertical or floats
+    // (dock), its screen (modelData), and where an item of it is (place).
+    property var bar: null
+    // Its id among the items (Shell.records), for one component that draws
+    // several, such as those of the person's own extensions.
+    property string itemId
+    property bool half
+    property int size: 30
+    // On glass of its own, as on a bar that floats.
+    property bool tile: bar?.dock ?? false
+    readonly property bool vertical: bar?.vertical ?? false
+    // The roles of its text and icons, over the wallpaper or its bar's fill
+    // (ShellBar.wallpaperRoles), which its Icons take (Theme.onWallpaper).
+    readonly property Roles wallpaperRoles: bar?.wallpaperRoles ?? Theme.overDark
+    readonly property string screenName: bar?.modelData?.name ?? ""
+
+    // Whether a panel is open on this item's screen.
+    function isOpen(panel: string): bool {
+        return Shell.isOpen(panel, screenName);
+    }
+
+    // Opens a panel beside this item, or closes it.
+    function toggle(panel: string) {
+        bar?.open(panel, item);
+    }
+}

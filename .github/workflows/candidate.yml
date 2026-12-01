@@ -55,6 +55,9 @@ jobs:
       FOUNDATIONS: ghcr.io/shapebit-software/os/foundation
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The wallpapers' pictures (packages/wallpaper/backgrounds).
+          submodules: true
       - uses: ./.github/actions/runner
       - name: Build the foundation without a cache, and push it
         run: |
@@ -83,6 +86,9 @@ jobs:
       digest: ${{ steps.push.outputs.digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The wallpapers' pictures (packages/wallpaper/backgrounds).
+          submodules: true
       - uses: ./.github/actions/runner
 
       - name: Check that bootstrapping is needed
@@ -168,6 +174,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The wallpapers' pictures (packages/wallpaper/backgrounds).
+          submodules: true
           fetch-depth: 0
       - uses: ./.github/actions/runner
       - name: Write the draft release, with the candidate's record

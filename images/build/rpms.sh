@@ -41,7 +41,7 @@ tarball() {
     if [ -f "$licenses/$id.txt" ]; then cp "$licenses/$id.txt" "$stage/$name/LICENSES/"; fi
   done
   tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
-    --exclude=__pycache__ --exclude-vcs-ignores \
+    --exclude=__pycache__ --exclude=.git --exclude-vcs-ignores \
     -C "$(dirname "$folder")" -cf - "$name" -C "$stage" "$name/LICENSES" | gzip -n >"/tmp/rpm/SOURCES/$name.tar.gz"
 }
 

@@ -7,11 +7,13 @@ engine. It runs on the host, with Python's standard library alone.
 1. The container engine: Docker, if this user may use it, else rootful Podman
    (`sudo podman`), kept in local.mk, which the Makefile includes and Git
    ignores. ENGINE in the environment wins.
-2. The VM devices' rule (testkit/vm-devices.rules), so that a VM may borrow
+2. The repository's submodules, such as the wallpapers' pictures
+   (packages/wallpaper/backgrounds), as the checkout pins them.
+3. The VM devices' rule (testkit/vm-devices.rules), so that a VM may borrow
    this computer's cameras and Bluetooth radios.
-3. The sbd launcher (setup/sbd) in ~/.local/bin: `sbd GOAL` is make in the
+4. The sbd launcher (setup/sbd) in ~/.local/bin: `sbd GOAL` is make in the
    checkout it is run in.
-4. The development image (make development), which every goal runs in.
+5. The development image (make development), which every goal runs in.
 
 Usage: make setup [YES=1]   (YES=1 answers yes to every question)"""
 
@@ -99,6 +101,8 @@ def setup(yes=False):
     if f"ENGINE ?= {chosen}" not in current and not os.environ.get("ENGINE"):
         LOCAL.write_text(local_settings(current, chosen))
         print(f"wrote {LOCAL.relative_to(ROOT)}: ENGINE ?= {chosen}")
+
+    ok &= run("git", "-C", str(ROOT), "submodule", "update", "--init")
 
     if INSTALLED_RULE.exists() and INSTALLED_RULE.read_bytes() == RULE.read_bytes():
         print(f"devices: {INSTALLED_RULE} is up to date")

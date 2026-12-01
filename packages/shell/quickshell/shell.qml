@@ -1,70 +1,48 @@
-// The shell of ShapeBit Desktop: every surface that is not an application
-// window: the wallpaper, the tabs of Tabs and Accordion, the handles that
-// resize tiles, the system bar and the dock (Shell.qml) with their panels,
-// the hot corner, what dictation shows, the way out of
-// full screen, Settings, the lock screen, and
-// the question for an administrator's password, the file chooser and the
-// questions, which the portals show, the window switcher and the list of
-// keyboard shortcuts, Welcome, and what features show (Features.qml).
+// The shell of ShapeBit Desktop, the frame that extensions add to
+// (Extensions.qml): the bars (Shell.qml) with their items and panels, the hot
+// corner, Settings, the list of keyboard shortcuts, and what each extension
+// shows on every screen, such as the wallpaper and the lock screen; in safe
+// mode, only what it needs (Extensions.qml).
+pragma ComponentBehavior: Bound
 import QtQml
 import Quickshell
 import Quickshell.Io
 import qs.bar
 import qs.dialogs
-import qs.lock
-import qs.notifications
 import qs.services
 import qs.settings
-import qs.wallpaper
-import qs.windows
 
 ShellRoot {
-    // hypridle runs from the start (Idle.qml) and locks through the lock
-    // screen, so both start with the shell rather than when first used.
-    readonly property string idle: Idle.config
-    readonly property bool locked: Lock.locked
-    // Copied text is kept from the start.
-    readonly property string clipboard: Clipboard.path
-    // The notification server starts with the shell, before anything sends.
-    readonly property int notifications: Notifications.all.length
-    // The polkit agent registers with the shell, before anything asks.
-    readonly property bool authorizing: Authorization.asking
-    // The portals listen from the start, for applications to ask.
-    readonly property string portal: Portal.path
-    // The mice and touchpads take their settings from the start.
-    readonly property string pointer: Pointer.config
-    // Welcome's reminder waits for the network from the start.
-    readonly property bool setupReminder: SetupReminder.waiting
     // Keyboard shortcuts reach the shell from the start.
     readonly property string shortcuts: Shortcuts.listOn
 
-    Variants {
-        model: Quickshell.screens
+    // What extensions show on every screen (Extensions.qml): each surface,
+    // made for each screen.
+    Instantiator {
+        model: Extensions.surfaces
 
-        Wallpaper {}
-    }
-    Variants {
-        model: Quickshell.screens
+        delegate: Variants {
+            required property Component modelData
 
-        WindowTabs {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        Resizer {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        ShellBar {
-            kind: "system"
+            model: Quickshell.screens
+            delegate: modelData
         }
     }
-    Variants {
-        model: Quickshell.screens
+    // Each bar of Settings.bars, on every screen.
+    Instantiator {
+        model: Shell.barNames
 
-        ShellBar {
-            kind: "dock"
+        delegate: Variants {
+            id: bar
+
+            required property string modelData
+
+            // The screens it is on, by its record's `screens`.
+            model: Quickshell.screens.filter(s => Shell.onScreen(Shell.bar(bar.modelData), s.name))
+
+            ShellBar {
+                name: bar.modelData
+            }
         }
     }
     Variants {
@@ -80,37 +58,7 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        FullscreenExit {}
-    }
-    Variants {
-        model: Quickshell.screens
-
         SettingsWindow {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        AuthorizationPrompt {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        FileChooserDialog {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        QuestionDialog {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        NotificationBanners {}
-    }
-    Variants {
-        model: Quickshell.screens
-
-        WindowSwitcher {}
     }
     Variants {
         model: Quickshell.screens
@@ -120,20 +68,17 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        Welcome {}
+        SafeModeNotice {}
     }
 
-    // What features show on every screen (Features.qml): each surface, made for
-    // each screen.
-    Instantiator {
-        model: Features.surfaces
-
-        delegate: Variants {
-            required property Component modelData
-
-            model: Quickshell.screens
-            delegate: modelData
-        }
+    // Alive, for systemd's watchdog (shell.service): from the thread that
+    // draws the shell, so a shell that stops answering misses it.
+    Timer {
+        interval: 5000
+        repeat: true
+        running: Quickshell.env("NOTIFY_SOCKET") !== ""
+        triggeredOnStart: true
+        onTriggered: Quickshell.execDetached(["systemd-notify", "WATCHDOG=1"])
     }
 
     // qs ipc call shell reload: reads every file again, also the modules it

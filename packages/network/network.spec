@@ -44,10 +44,13 @@ License:        GPL-3.0-or-later
 BuildArch:      noarch
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
+Requires:       shapebit-portal-shell = %{version}-%{release}
+Provides:       shell-extension(network)
+Requires:       shapebit-welcome = %{version}-%{release}
 
 %description shell
 The network's panel, its pages of Settings, and Welcome's step that joins a
-network, the shell feature qs.network: apart, so that the installer's medium
+network, the shell extension qs.network: apart, so that the installer's medium
 keeps the connection agent without the shell.
 
 %prep
@@ -65,7 +68,7 @@ keeps the connection agent without the shell.
 install -Dm755 target/rpm/connection-agent %{buildroot}%{_libexecdir}/desktop/connection-agent
 # What it shows in the shell, as the Makefile installs it.
 install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/network connections/*.qml connections/qmldir
-install -Dm644 connections/feature.qml %{buildroot}%{_datadir}/desktop/shell/features/network.qml
+install -Dm644 connections/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/network.qml
 # Each crate's license texts, which their licenses require to ship with the
 # program, from Fedora's registry, in crates/, which %files lists as license
 # texts: rpm puts them, with the crates' list, in the package's own folder.
@@ -88,4 +91,4 @@ done <cargo-vendor.txt
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/network/
-%{_datadir}/desktop/shell/features/network.qml
+%{_datadir}/desktop/shell/extensions/network.qml

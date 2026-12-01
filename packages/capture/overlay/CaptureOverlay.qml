@@ -897,7 +897,7 @@ Scope {
         x: Math.max(Theme.gap, Math.min(parent.width - width - Theme.gap, pivot
             ? parent.width / 2 - padding - pivot.x - pivot.width / 2
             : (parent.width - width) / 2))
-        y: parent.height - height - (Settings.dock === "Bottom" ? Theme.gap : 28)
+        y: parent.height - height - (Shell.barAt("Bottom") && Shell.floats(Shell.barAt("Bottom")) ? Theme.gap : 28)
         width: barRow.width + 2 * padding
         height: barRow.height + 2 * padding
 

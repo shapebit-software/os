@@ -27,7 +27,7 @@ Column {
 
     spacing: 16
 
-    // Settings makes it as it shows it (feature.qml).
+    // Settings makes it as it shows it (extension.qml).
     function shown() {
         if (visible) {
             Apps.open();

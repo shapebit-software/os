@@ -1,55 +1,49 @@
 // The bars' layout in Settings > Shell, as in the demo: a small screen with
-// the wallpaper and both bars on their edges, each with its three zones;
-// below it, what can be done with the selected item; and below that the
-// hidden items, on neither bar.
+// the wallpaper and the bars on their edges, each with its start, center,
+// and end; below it, what can be done with the selected item; and below
+// that the hidden items, on neither bar. Settings > Shell lists the selected
+// item's options after it (Shell.optionsOf).
 //
-// An item dragged onto a zone moves to where the line between items shows
-// (Shell.move); dragged onto the hidden items, it leaves the bars. A click
-// selects an item: buttons move it one place earlier or later, past its
-// zone's edge into the next zone (Shell.step), make a button on the dock
-// full or half size, and hide or show it. The system menu cannot be hidden.
+// An item dragged onto a bar's start, center, or end moves to where the line
+// between items shows (Shell.move); dragged onto the hidden items, it leaves
+// the bars. A click selects an item: buttons move it one place earlier or
+// later, past the edge of the items aligned with it to the next ones
+// (Shell.step), make a button on a bar deep enough full or half size, and
+// hide or show it. The system menu cannot be hidden.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import qs.controls
 import qs.services
-import qs.wallpaper
 
 Item {
     id: editor
 
-    // The item being dragged, by id, and where it is over: a zone as
-    // "bar zone", or "hidden"; and at which index of that zone it would land.
+    // The item being dragged, by id, and where it is over: a bar's start,
+    // center, or end as "bar align", or "hidden"; and at which index of those
+    // items it would land.
     property string dragged
     property string over
     property int at: -1
-    // The selected item, by id, and where it is (Shell.find).
-    property string selected
+    // The selected item, by id, whose options Settings > Shell lists below
+    // (Shell.editing), and where it is (Shell.find).
+    readonly property string selected: Shell.editing
     readonly property var place: selected ? Shell.find(selected) : null
 
     // The tiles' sizes: a full one, and a half one, two across the bar.
     readonly property int tileSize: 28
     readonly property int halfSize: (tileSize - 3) / 2
 
-    // The items' pictures: icons on the demo's grid, or text.
+    // The items' pictures: icons on the demo's grid, or text
+    // (Extensions.items).
     readonly property var icons: {
-        const icons = {
-            notifications: "M4 10V6.2a4 4 0 0 1 8 0V10l1.2 1.4H2.8zM6.6 12.4a1.5 1.5 0 0 0 2.8 0",
-            microphone: "M5.6 4.2a2.4 2.4 0 0 1 4.8 0v3.2a2.4 2.4 0 0 1-4.8 0zM3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2",
-            sound: "M10.8 5.9a3 3 0 0 1 0 4.2M12.7 4.2a5.6 5.6 0 0 1 0 7.6M3 6.2h2.2L8.6 3.4v9.2L5.2 9.8H3z",
-            brightness: Brightness.icon,
-            battery: "M2.2 4.6h9.6a1 1 0 0 1 1 1v4.8a1 1 0 0 1-1 1H2.2a1 1 0 0 1-1-1V5.6a1 1 0 0 1 1-1zM14.4 6.6v2.8M3.6 7v2",
-            tray: "M1.5 6h3.5v4h-3.5zM6.25 6h3.5v4h-3.5zM11 6h3.5v4h-3.5z",
-            account: "M1.7 8a6.3 6.3 0 1 0 12.6 0a6.3 6.3 0 1 0-12.6 0zM5.9 6.6a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0-4.2 0zM4.1 12.8c.8-1.6 2.2-2.4 3.9-2.4s3.1.8 3.9 2.4",
-            apps: "M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z",
-        };
-        // And the features' items' (Features.qml).
-        for (const [name, item] of Object.entries(Features.items))
+        const icons = {};
+        for (const [name, item] of Object.entries(Extensions.items))
             icons[name] = item.icon;
         return icons;
     }
 
-    height: screen.height + 8 + details.height + 8 + hidden.height
+    height: hidden.y + hidden.height
 
     // An item: its picture on glass, outlined while selected; a click
     // selects it, or clears the selection, and it drags itself.
@@ -58,7 +52,7 @@ Item {
 
         required property string modelData
         property bool half
-        // On a bar along a side, where the workspaces stand in a column.
+        // On a bar along a side.
         property bool vertical
 
         objectName: "tile"
@@ -69,13 +63,17 @@ Item {
         border.color: Theme.accent
         opacity: editor.dragged === modelData ? 0.35 : 1
 
+        // Its icon, or else its sample: a text, such as the clock's time, or
+        // a Component, such as the workspaces' squares (Extension.qml).
         Item {
             id: content
 
+            readonly property var sample: Extensions.items[tile.modelData]?.sample ?? ""
+            readonly property bool drawn: typeof sample === "object" && sample !== null
+
             anchors.centerIn: parent
-            width: tile.modelData === "workspaces" ? squares.width
-                : text.visible ? text.width : icon.width
-            height: tile.modelData === "workspaces" ? squares.height : icon.height
+            width: drawn ? drawing.width : text.visible ? text.width : icon.width
+            height: drawn ? drawing.height : icon.height
 
             Icon {
                 id: icon
@@ -88,38 +86,25 @@ Item {
             Text {
                 id: text
                 anchors.centerIn: parent
-                visible: tile.modelData === "clock" || tile.modelData === "language"
-                text: tile.modelData === "clock" ? "09:41" : Keyboard.code || "EN"
+                visible: !icon.visible && !content.drawn
+                text: content.drawn ? "" : content.sample || (Shell.items[tile.modelData] ?? "").slice(0, 2)
                 color: Theme.textBright
                 font {
                     family: Theme.font
-                    pixelSize: tile.half ? 7.5 : tile.modelData === "clock" ? 11 : 10
+                    pixelSize: tile.half ? 7.5 : 10.5
                     weight: Font.DemiBold
                 }
             }
-            Grid {
-                id: squares
-
-                visible: tile.modelData === "workspaces"
+            Loader {
+                id: drawing
                 anchors.centerIn: parent
-                columns: tile.vertical ? 1 : 4
-                spacing: 3
-
-                Repeater {
-                    model: 4
-
-                    Rectangle {
-                        required property int index
-                        width: 7
-                        height: 7
-                        color: index === 0 ? Theme.accent : Theme.sheen(0.4)
-                    }
-                }
+                active: content.drawn
+                sourceComponent: content.drawn ? content.sample : null
             }
         }
 
         TapHandler {
-            onTapped: editor.selected = editor.selected === tile.modelData ? "" : tile.modelData
+            onTapped: Shell.editing = editor.selected === tile.modelData ? "" : tile.modelData
         }
         DragHandler {
             target: null
@@ -127,7 +112,7 @@ Item {
             onActiveChanged: {
                 if (active) {
                     editor.dragged = tile.modelData;
-                    editor.selected = tile.modelData;
+                    Shell.editing = tile.modelData;
                     ghost.Drag.active = true;
                 } else {
                     ghost.Drag.drop();
@@ -151,36 +136,43 @@ Item {
         id: screen
 
         // Taller with a bar on a side, so that its items fit along it.
-        readonly property bool side: ["Left", "Right"].includes(Settings.systemBar)
-            || ["Left", "Right"].includes(Settings.dock)
+        readonly property bool side: Shell.barNames.some(b => ["Left", "Right"].includes(Shell.edgeOf(b)))
 
         width: parent.width
         height: Math.round(width * (side ? 3 / 4 : 9 / 16))
         clip: true
 
-        Backdrop {
+        // The wallpaper, if an extension provides it.
+        Rectangle {
             anchors.fill: parent
+            color: Theme.night
+        }
+        Loader {
+            anchors.fill: parent
+            sourceComponent: Extensions.provided("backdrop")
         }
 
         Repeater {
-            model: ["system", "dock"]
+            model: Shell.barNames
 
             Rectangle {
                 id: bar
 
                 required property string modelData
                 readonly property string edge: Shell.edgeOf(modelData)
-                readonly property string otherEdge: Shell.edgeOf(modelData === "system" ? "dock" : "system")
+                // The edges of the other bars, whose ends this one stops short of.
+                readonly property list<string> otherEdges: Shell.barNames.filter(b => b !== modelData).map(b => Shell.edgeOf(b))
                 readonly property bool vertical: edge === "Left" || edge === "Right"
                 readonly property int depth: editor.tileSize + 10
                 readonly property int inset: 6
 
                 x: edge === "Right" ? screen.width - inset - width : inset
                 y: edge === "Bottom" ? screen.height - inset - height
-                    : vertical && otherEdge === "Top" ? depth + 2 * inset : inset
+                    : vertical && otherEdges.includes("Top") ? depth + 2 * inset : inset
                 width: vertical ? depth : screen.width - 2 * inset
                 height: !vertical ? depth
-                    : screen.height - 2 * inset - (otherEdge === "Top" || otherEdge === "Bottom" ? depth + inset : 0)
+                    : screen.height - 2 * inset - (otherEdges.includes("Top") ? depth + inset : 0)
+                        - (otherEdges.includes("Bottom") ? depth + inset : 0)
                 color: Theme.glass(0.55)
 
                 GridLayout {
@@ -191,12 +183,12 @@ Item {
                     columnSpacing: 6
 
                     Repeater {
-                        model: Shell.zoneNames
+                        model: Shell.aligns
 
-                        // A zone: a dashed outline, solid under a dragged
+                        // The items a bar aligns at its start, center, or end: a dashed outline, solid under a dragged
                         // item, with a line where it would land.
                         Rectangle {
-                            id: zone
+                            id: aligned
 
                             required property string modelData
                             readonly property string key: `${bar.modelData} ${modelData}`
@@ -215,7 +207,7 @@ Item {
                                     for (const tile of slot.children ?? []) {
                                         if (tile.objectName !== "tile")
                                             continue;
-                                        const box = tile.mapToItem(zone, 0, 0, tile.width, tile.height);
+                                        const box = tile.mapToItem(aligned, 0, 0, tile.width, tile.height);
                                         const from = bar.vertical ? box.y : box.x;
                                         const size = bar.vertical ? box.height : box.width;
                                         if (start < 0 || from < start)
@@ -248,24 +240,24 @@ Item {
                             DropArea {
                                 anchors.fill: parent
                                 onEntered: drag => {
-                                    editor.over = zone.key;
-                                    zone.aim(drag.x, drag.y);
+                                    editor.over = aligned.key;
+                                    aligned.aim(drag.x, drag.y);
                                 }
-                                onPositionChanged: drag => zone.aim(drag.x, drag.y)
+                                onPositionChanged: drag => aligned.aim(drag.x, drag.y)
                                 onExited: {
-                                    if (editor.over === zone.key)
+                                    if (editor.over === aligned.key)
                                         editor.over = "";
                                 }
-                                onDropped: Shell.move(editor.dragged, bar.modelData, zone.modelData, editor.at)
+                                onDropped: Shell.move(editor.dragged, bar.modelData, aligned.modelData, editor.at)
                             }
 
                             GridLayout {
                                 id: inner
 
                                 x: bar.vertical ? (parent.width - width) / 2
-                                    : zone.modelData === "start" ? 3 : zone.modelData === "end" ? parent.width - width - 3 : (parent.width - width) / 2
+                                    : aligned.modelData === "start" ? 3 : aligned.modelData === "end" ? parent.width - width - 3 : (parent.width - width) / 2
                                 y: !bar.vertical ? (parent.height - height) / 2
-                                    : zone.modelData === "start" ? 3 : zone.modelData === "end" ? parent.height - height - 3 : (parent.height - height) / 2
+                                    : aligned.modelData === "start" ? 3 : aligned.modelData === "end" ? parent.height - height - 3 : (parent.height - height) / 2
                                 flow: bar.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
                                 rowSpacing: 3
                                 columnSpacing: 3
@@ -273,7 +265,7 @@ Item {
                                 // Slots as on the bar: two half-size items
                                 // across it share one.
                                 Repeater {
-                                    model: Shell.slots(bar.modelData, zone.modelData)
+                                    model: Shell.slots(bar.modelData, aligned.modelData)
 
                                     GridLayout {
                                         id: slot
@@ -299,11 +291,11 @@ Item {
                             }
 
                             Rectangle {
-                                visible: editor.over === zone.key && editor.dragged !== ""
-                                x: bar.vertical ? 3 : zone.mark - 1
-                                y: bar.vertical ? zone.mark - 1 : 3
-                                width: bar.vertical ? zone.width - 6 : 2
-                                height: bar.vertical ? 2 : zone.height - 6
+                                visible: editor.over === aligned.key && editor.dragged !== ""
+                                x: bar.vertical ? 3 : aligned.mark - 1
+                                y: bar.vertical ? aligned.mark - 1 : 3
+                                width: bar.vertical ? aligned.width - 6 : 2
+                                height: bar.vertical ? 2 : aligned.height - 6
                                 color: Theme.accent
                             }
                         }
@@ -350,14 +342,14 @@ Item {
 
             // One place along the bar: left and right, or up and down.
             SettingsChoice {
-                readonly property bool vertical: ["Left", "Right"].includes(Shell.edgeOf(editor.place?.bar || "system"))
+                readonly property bool vertical: ["Left", "Right"].includes(Shell.edgeOf(editor.place?.bar || Shell.barNames[0]))
 
                 visible: !details.hiddenItem
                 options: [[vertical ? "Move up" : "Move left", -1], [vertical ? "Move down" : "Move right", 1]]
                 onPicked: delta => Shell.step(editor.selected, delta)
             }
             SettingsChoice {
-                visible: editor.place?.bar === "dock" && Shell.canHalve(editor.selected)
+                visible: !!editor.place?.bar && Shell.halves(editor.place.bar) && Shell.canHalve(editor.selected)
                 options: [["Full size", false], ["Half size", true]]
                 selected: Shell.isHalf(editor.selected)
                 onPicked: half => Shell.setHalf(editor.selected, half)
@@ -402,7 +394,7 @@ Item {
 
         Text {
             anchors.centerIn: parent
-            visible: Settings.hiddenItems.length === 0
+            visible: Shell.hidden.length === 0
             text: "Drag items here to hide them"
             color: Theme.sheen(0.6)
             font { family: Theme.font; pixelSize: 11 }
@@ -416,7 +408,7 @@ Item {
             spacing: 4
 
             Repeater {
-                model: Settings.hiddenItems
+                model: Shell.hidden
 
                 Tile {}
             }

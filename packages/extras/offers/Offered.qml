@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// The extras Welcome offers (feature.qml's step), fixed when it opens, so
+// The extras Welcome offers (extension.qml's step), fixed when it opens, so
 // that its steps stay the same while they download, those that this person
 // may download and that are not in; and those kept, on at first unless the
 // computer has too little memory for one; and what was kept, for the install

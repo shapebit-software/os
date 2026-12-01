@@ -63,7 +63,10 @@ LONGEST_PHRASE = 15
 TURN_SECONDS = 8
 N_FFT, HOP, MELS = 400, 160, 80
 CHECK_EVERY = float(os.environ.get("DICTATION_CHECK_EVERY", 30))
+# Dictation's settings: the person's changes over the package's defaults
+# (the shell's services/preferences/SettingsFile.qml).
 SETTINGS = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or pathlib.Path.home() / ".config") / "desktop/dictation.json"
+DEFAULTS = pathlib.Path("/usr/share/desktop/shell/dictation/defaults.json")
 
 
 def load(models):
@@ -276,10 +279,14 @@ def recording(recognizer, detector, turn, source, say, gone=lambda: False, recor
 def kept_for():
     """How long, in seconds, the service stays unused before it ends, as Settings
     says; None, for always."""
-    try:
-        settings = json.loads(SETTINGS.read_text())
-    except (OSError, ValueError):
-        settings = {}
+    settings = {}
+    for path in (DEFAULTS, SETTINGS):
+        try:
+            values = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(values, dict):
+            settings.update(values)
     if settings.get("speechModel") == "ready":
         return None
     minutes = settings.get("speechModelMinutes")

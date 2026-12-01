@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// What Welcome offers to install from the apps (feature.qml's steps): the
+// What Welcome offers to install from the apps (extension.qml's steps): the
 // default browser, none picked at first, and the recommended apps, all from
 // Flathub, all kept at first; and what was chosen, for the install step
 // (Setup.qml).

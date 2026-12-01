@@ -1,31 +1,9 @@
 module qs.services
-singleton Account session/Account.qml
-singleton Audio devices/Audio.qml
-singleton Authorization session/Authorization.qml
-singleton Battery devices/Battery.qml
-singleton Brightness devices/Brightness.qml
-singleton Clipboard applications/Clipboard.qml
 singleton Compositor compositor/Compositor.qml
-singleton Displays devices/Displays.qml
-singleton Downloads applications/Downloads.qml
-singleton Dragging compositor/Dragging.qml
-Feature arrangement/Feature.qml
-singleton Features arrangement/Features.qml
-singleton FileChooser portal/FileChooser.qml
-singleton Idle devices/Idle.qml
-singleton Keyboard devices/Keyboard.qml
-singleton Layouts compositor/Layouts.qml
-singleton Lock session/Lock.qml
-singleton Notifications applications/Notifications.qml
-singleton Pointer devices/Pointer.qml
-singleton Portal portal/Portal.qml
-singleton Question portal/Question.qml
+Extension arrangement/Extension.qml
+singleton Extensions arrangement/Extensions.qml
 singleton Settings preferences/Settings.qml
 SettingsFile preferences/SettingsFile.qml
-singleton Setup session/Setup.qml
-singleton SetupReminder session/SetupReminder.qml
 singleton Shell arrangement/Shell.qml
 singleton Shortcuts compositor/Shortcuts.qml
-singleton Switcher compositor/Switcher.qml
 singleton Theme preferences/Theme.qml
-singleton Tray applications/Tray.qml

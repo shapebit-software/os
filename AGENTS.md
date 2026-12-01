@@ -4,6 +4,7 @@
 
 - Always be as precise and concise as possible, without sacrificing completeness or clarity.
 - Keep repository content in English.
+- Prioritize pragmatic, maintainable code that balances simplicity with flexibility, avoiding both over-engineering and fragile shortcuts unless specific requirements demand otherwise.
 - Do not credit AI tools, such as Claude or ChatGPT, in commit messages, pull
   requests, or code comments: no `Co-Authored-By` lines or "Generated with" notes.
 

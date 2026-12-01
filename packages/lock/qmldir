@@ -1,0 +1,5 @@
+module qs.lock
+singleton Idle Idle.qml
+singleton Lock Lock.qml
+singleton LockSettings LockSettings.qml
+LockSurface LockSurface.qml

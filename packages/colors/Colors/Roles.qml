@@ -1,5 +1,6 @@
-// The roles that colors play on a kind of surface, light or dark, which
-// /usr/share/colors/colors.toml fills for each (Colors.light, Colors.dark). A
+// The roles that colors play on a kind of surface, light or dark, or straight
+// on a dark or a light wallpaper, which /usr/share/colors/colors.toml fills
+// for each (Colors.light, Colors.dark, Colors.overDark, Colors.overLight). A
 // set leaves out the roles that nothing on its surfaces needs yet.
 import QtQuick
 
@@ -32,4 +33,8 @@ QtObject {
     property color dangerFill
     // Text and icons on the accent.
     property color textOnAccent
+    // Straight on the wallpaper: what lightens, such as glass, and what
+    // darkens, such as shadows, each at the opacity used.
+    property color sheen
+    property color shade
 }

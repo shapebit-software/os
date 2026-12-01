@@ -11,8 +11,20 @@ BuildArch:      noarch
 BuildRequires:  make
 
 %description
-The one queue of apps, browsers, and extras that the desktop downloads and
-installs, which goes on after a logout or restart.
+The one queue of apps, browsers, and extras that the desktop downloads
+and installs, which goes on after a logout or restart.
+
+%package shell
+Summary:        Downloads in the shell: Settings > Downloads and the queue's state
+License:        GPL-3.0-or-later
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(downloads)
+
+%description shell
+Settings > Downloads, and the queue's state for the shell, the shell
+extension qs.downloads.
 
 %prep
 %autosetup -n downloads
@@ -26,3 +38,8 @@ installs, which goes on after a logout or restart.
 %{_userunitdir}/downloads.service
 %{_userunitdir}/graphical-session.target.wants/
 %{_libexecdir}/desktop/
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
+%{_datadir}/desktop/shell/downloads/
+%{_datadir}/desktop/shell/extensions/downloads.qml

@@ -226,7 +226,7 @@ any host (Getting started); Git and Make are in the system.
 ## Trying things in the desktop
 
 - Welcome opens until it is finished or skipped (`welcomed` in
-  `~/.config/desktop/settings.json`). Settings live in `~/.config/desktop/`,
+  `~/.config/desktop/welcome.json`). Settings live in `~/.config/desktop/`,
   the downloads queue's state in `~/.local/state/desktop/downloads.json`.
 - To try each portal, install [ASHPD Demo](https://flathub.org/apps/com.belmoussaoui.ashpd.demo)
   from Settings > Apps; as a Flatpak, it asks as other apps do.

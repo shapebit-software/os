@@ -23,8 +23,6 @@ Requires:       python3-numpy
 # voice mode (dictate-engine); sherpa-onnx links the same library but has no
 # Python interface to it.
 Requires:       python3-onnxruntime
-# Its button, pills, and settings are the shell feature qs.dictation.
-Requires:       shapebit-shell = %{version}-%{release}
 # Parakeet, which writes speech down, is an extra.
 Requires:       shapebit-extras = %{version}-%{release}
 
@@ -32,6 +30,21 @@ Requires:       shapebit-extras = %{version}-%{release}
 Dictation writes speech into the application in use, with Parakeet on the
 computer through sherpa-onnx (sherpa-onnx/ here, published in ShapeBit's
 repository).
+
+%package shell
+Summary:        Dictation in the shell: its button, pills, keys, and settings
+License:        GPL-3.0-or-later AND MIT
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+Provides:       shell-extension(dictation)
+# The lock (qs.lock) and the microphone (qs.sound).
+Requires:       shapebit-lock = %{version}-%{release}
+Requires:       shapebit-sound-shell = %{version}-%{release}
+
+%description shell
+Dictation's button, its pills, its keys, and its settings, the shell
+extension qs.dictation.
 
 %prep
 %autosetup -n dictation
@@ -46,6 +59,10 @@ repository).
 %{_userunitdir}/speech-model.service
 %{_userunitdir}/speech-model.socket
 %{_libexecdir}/desktop/
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
 %{_datadir}/desktop/compositor/shortcuts.d/dictation.lua
 %{_datadir}/desktop/shell/dictation/
-%{_datadir}/desktop/shell/features/dictation.qml
+%{_datadir}/desktop/shell/extensions/dictation.qml

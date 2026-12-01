@@ -1,0 +1,6 @@
+module qs.language
+singleton Keyboard Keyboard.qml
+KeyboardsPage KeyboardsPage.qml
+LanguageButton LanguageButton.qml
+LanguagePanel LanguagePanel.qml
+singleton Locales Locales.qml

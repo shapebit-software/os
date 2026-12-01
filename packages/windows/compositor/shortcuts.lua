@@ -6,8 +6,8 @@
 -- other characters in other keyboard layouts, such as the numbers, are bound
 -- by their place (code:). What the shell does, it learns from "shortcut
 -- <name>" events (shell/quickshell/services/compositor/Shortcuts.qml), and the shortcuts themselves from
--- shortcuts.report. A feature's shortcuts are its own: its package installs
--- them in shortcuts.d/FEATURE.lua beside this file, which binds them with
+-- shortcuts.report. An extension's shortcuts are its own: its package installs
+-- them in shortcuts.d/NAME.lua beside this file, which binds them with
 -- shortcuts.bind, shortcuts.shell, and shortcuts.held or shortcuts.locked
 -- (shortcuts.load).
 
@@ -41,7 +41,7 @@ function shortcuts.report()
     hl.dispatch(hl.dsp.event("shortcuts " .. table.concat(list, ";")))
 end
 
--- Super alone is a feature's, the assistant's (shortcuts.d/assistant.lua):
+-- Super alone is an extension's, the assistant's (shortcuts.d/assistant.lua):
 -- it tells a tap from holding (assistant/ui/assistant.js) by what
 -- happens here: "super-down" for Super pressed with no other key down,
 -- "super-other" for any other key while it is down, which makes it a
@@ -240,7 +240,7 @@ bind("XF86MonBrightnessUp", "Brightness up",
 bind("XF86MonBrightnessDown", "Brightness down",
     hl.dsp.exec_cmd("brightnessctl --class=backlight --quiet set 5%-"), held)
 
--- The features' shortcuts: each *.lua in `folder`, shortcuts.d, in the order
+-- The extensions' shortcuts: each *.lua in `folder`, shortcuts.d, in the order
 -- of their names, after the compositor's own; one that fails is an error of
 -- the configuration, which make validate finds.
 function shortcuts.load(folder)

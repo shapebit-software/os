@@ -12,6 +12,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import qs.services
+import qs.portal
 
 Singleton {
     id: picker

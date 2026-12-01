@@ -31,13 +31,21 @@ def test_login_screen_offers_only_the_desktop_session(sh):
     assert sh("ls -A /usr/share/xsessions 2>/dev/null || true").split() == []
 
 
-def test_lock_screen_has_the_login_screens_backdrop(host):
-    # Both draw the one in Colors, the module of the system's colors, which
-    # Qt finds in its own folder of QML modules.
-    assert host.file("/usr/lib64/qt6/qml/Colors/Backdrop.qml").is_file
-    assert "Backdrop 1.0 Backdrop.qml" in host.file("/usr/lib64/qt6/qml/Colors/qmldir").content_string
-    for screen in ["/usr/share/sddm/themes/login/Main.qml", "/usr/share/desktop/shell/lock/LockSurface.qml"]:
-        assert "import Colors" in host.file(screen).content_string, screen
+def test_login_screen_shows_the_selected_persons_wallpaper(host):
+    # The module Wallpaper, which Qt finds in its own folder of QML modules,
+    # draws it and reads the person's choice, which needs XMLHttpRequest to
+    # read files.
+    assert "Choice 1.0 Choice.qml" in host.file("/usr/lib64/qt6/qml/Wallpaper/qmldir").content_string
+    assert host.file("/usr/share/desktop/backgrounds/four-seasons/europe-winter-day.jpg").is_file
+    assert "import Wallpaper" in host.file("/usr/share/sddm/themes/login/Main.qml").content_string
+    assert "GreeterEnvironment=QML_XHR_ALLOW_FILE_READ=1" in login_conf(host)
+
+
+def test_each_person_has_a_wallpaper_folder_at_sign_in(host):
+    # /var is the machine's: systemd-tmpfiles makes the folder at boot.
+    assert "d /var/lib/wallpaper 0755 root root" in host.file("/usr/lib/tmpfiles.d/wallpaper.conf").content_string
+    dropin = host.file("/usr/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf")
+    assert "/usr/libexec/desktop/wallpaper-folder %i" in dropin.content_string
 
 
 def test_login_screen_runs_in_hyprland(host):

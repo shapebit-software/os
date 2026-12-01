@@ -1,5 +1,5 @@
 -- Capture's shortcuts, which the compositor binds (windows/compositor/shortcuts.lua,
--- shortcuts.load) and capture's feature.qml answers. With Alt, Print is SysRq,
+-- shortcuts.load) and capture's extension.qml answers. With Alt, Print is SysRq,
 -- so it is bound by its place.
 local print = "code:107"
 shortcuts.bind(print, "Capture", shortcuts.shell("capture"))

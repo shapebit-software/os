@@ -3,13 +3,15 @@
 // writes to /run/os-update/status.json: "checking", "current", "skipped" (a
 // metered connection), "ready" with the version staged, or "failed". A new
 // version, once ready, is announced once; the next restart or shutdown
-// installs it. Check now (Settings > Updates, feature.qml) starts os-update@now.service,
+// installs it. Check now (Settings > Updates, extension.qml) starts os-update@now.service,
 // which the image's polkit rule lets the person at the computer start.
 pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services
+import qs.account
+import qs.clock
 
 Singleton {
     id: update
@@ -36,13 +38,13 @@ Singleton {
         if (!match)
             return version;
         const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-        const pattern = Settings.regionShown === "US" ? "MMMM d, yyyy" : "d MMMM yyyy";
+        const pattern = Time.regionShown === "US" ? "MMMM d, yyyy" : "d MMMM yyyy";
         return `${Qt.formatDate(date, pattern)} · ${match[4]}`;
     }
 
     // What Settings > Updates says about the state.
     readonly property string stateText: {
-        const checked = status.checked ? ` · checked ${Qt.formatDateTime(new Date(status.checked), Settings.timePattern)}` : "";
+        const checked = status.checked ? ` · checked ${Qt.formatDateTime(new Date(status.checked), Time.timePattern)}` : "";
         switch (state) {
         case "checking":
             return "Checking for updates…";
@@ -92,11 +94,13 @@ Singleton {
     SettingsFile {
         name: "updates"
 
-        // Quickshell does not declare the adapter's type to tooling.
+        // Each setting's type; its value by default is in the package's
+        // defaults (defaults.json). Quickshell does not declare the
+        // adapter's type to tooling.
         JsonAdapter { // qmllint disable unresolved-type
             id: kept
 
-            property string announced: ""
+            property string announced
         }
     }
 }

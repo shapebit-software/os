@@ -25,8 +25,8 @@ test-integration: ## Run the integration tests
 
 # Hyprland refuses to run as root, as a CI container is, and needs a runtime
 # directory even to verify its configuration, which it reads from a copy
-# there, with features' shortcuts in shortcuts.d: SHORTCUTS, each
-# FEATURE/shortcuts.lua, which the root's make validate passes.
+# there, with extensions' shortcuts in shortcuts.d: SHORTCUTS, each
+# NAME/shortcuts.lua, which the root's make validate passes.
 SHORTCUTS ?=
 validate: ## Verify the compositor configuration
 	runtime=$$(mktemp -d); config=$$runtime/config; \
@@ -42,9 +42,33 @@ validate: ## Verify the compositor configuration
 	fi; \
 	status=$$?; rm -r $$runtime; exit $$status
 
+# Its QML (workspaces, the module qs.windows) is linted against the shell's
+# modules, which qmllint looks up in a folder named qs, as Quickshell does:
+# SHELL_QML, the installed shell's, or this tree's, which the root's make lint
+# and the development image pass; QML_IMPORTS adds module folders, such as
+# Colors's in this tree; EXTENSION_QML, the packages of the extensions it
+# imports.
+SHELL_QML     ?= /usr/share/desktop/shell
+QML_IMPORTS   ?=
+EXTENSION_QML ?=
+.PHONY: lint
+lint: ## Lint this package's QML
+	lint=$$(mktemp -d); mkdir $$lint/qs; \
+	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	for p in $(EXTENSION_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
+	ln -sfn $(CURDIR)/workspaces $$lint/qs/windows; \
+	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
+	  $(filter-out workspaces/tst_%,$(wildcard workspaces/*.qml)); \
+	status=$$?; rm -r $$lint; exit $$status
+
 install: ## Install into DESTDIR
 	install -Dm644 -t $(data)/compositor compositor/hyprland.lua compositor/layouts.lua compositor/shortcuts.lua compositor/workspaces.lua
-	# Where features' packages put their shortcuts (shortcuts.lua, shortcuts.load).
+# What it shows in the shell: its QML, the module qs.windows, in the shell's
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
+	install -Dm644 -t $(data)/shell/windows $(filter-out workspaces/extension.qml workspaces/tst_%,$(wildcard workspaces/*.qml)) workspaces/qmldir
+	install -Dm644 workspaces/extension.qml $(data)/shell/extensions/windows.qml
+	install -Dm644 defaults.json $(data)/shell/windows/defaults.json
+	# Where extensions' packages put their shortcuts (shortcuts.lua, shortcuts.load).
 	install -d $(data)/compositor/shortcuts.d
 	install -Dm644 -t $(share)/wayland-sessions session/desktop.desktop
 	install -Dm644 -t $(share)/glib-2.0/schemas session/window-buttons.gschema.override

@@ -12,14 +12,14 @@ pkg_check_modules(xkbcommon REQUIRED IMPORTED_TARGET xkbcommon)
 include(GNUInstallDirs)
 enable_testing()
 
-# Colors, the system's colors, is a QML module of the image, which the
-# installer medium carries in Qt's own folder. Built from the repository, the
-# installer takes it from the image's source instead, for tooling and tests.
-set(COLORS_IMPORT_PATH ""
-    CACHE PATH "The folder that holds the Colors QML module, if not Qt's own")
-if(NOT EXISTS "${COLORS_IMPORT_PATH}/Colors/qmldir")
-    set(COLORS_IMPORT_PATH "")
-endif()
+# Colors, the system's colors, and Wallpaper, the wallpapers, are QML modules
+# of the image, which the installer medium carries in Qt's own folder. Built
+# from the repository, the installer takes them from the image's source
+# instead, for tooling and tests: the folders that hold them.
+set(QML_MODULE_PATHS ""
+    CACHE STRING "The folders that hold the Colors and Wallpaper QML modules, if not Qt's own")
+# For the tests' QML_IMPORT_PATH.
+string(JOIN ":" QML_MODULE_PATH ${QML_MODULE_PATHS})
 
 add_subdirectory(interface)
 add_subdirectory(backend)

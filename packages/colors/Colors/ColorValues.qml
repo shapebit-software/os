@@ -100,4 +100,22 @@ QtObject {
         dangerFill: "#b63132"
         textOnAccent: "#ffffff"
     }
+
+    readonly property Roles overDark: Roles {
+        textStrong: "#f4f5f7"
+        textBody: "#e6e8ea"
+        fill: "#1fffffff"
+        line: "#00ffffff"
+        sheen: "#ffffff"
+        shade: "#05050d"
+    }
+
+    readonly property Roles overLight: Roles {
+        textStrong: "#161227"
+        textBody: "#262041"
+        fill: "#1a201f34"
+        line: "#24201f34"
+        sheen: "#ffffff"
+        shade: "#0a071f"
+    }
 }

@@ -1,0 +1,5 @@
+[submodule "packages/wallpaper/backgrounds"]
+	path = packages/wallpaper/backgrounds
+	url = ../wallpapers.git
+	shallow = true
+	branch = main

@@ -3,7 +3,7 @@
 Built-in apps, and installing others from Flathub: the package `shapebit-apps`.
 Settings > Apps is its own QML, the module `qs.apps` ([app-center/](app-center/)),
 which the package installs in the shell's folder with
-[feature.qml](app-center/feature.qml); Welcome, in the shell, offers the recommended
+[extension.qml](app-center/extension.qml); Welcome, in the shell, offers the recommended
 apps. The work is done by
 [app-catalog](flatpak/app-catalog), [app-install](flatpak/app-install), and
 [app-remove](flatpak/app-remove), through the [downloads](../downloads/README.md)

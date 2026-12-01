@@ -17,13 +17,15 @@ Singleton {
     SettingsFile {
         name: "dictation"
 
-        // Quickshell does not declare the adapter's type to tooling.
+        // Each setting's type; its value by default is in the package's
+        // defaults (defaults.json). Quickshell does not declare the
+        // adapter's type to tooling.
         JsonAdapter { // qmllint disable unresolved-type
             id: adapter
 
-            property bool sounds: false
-            property string speechModel: "used"
-            property int speechModelMinutes: 10
+            property bool sounds
+            property string speechModel
+            property int speechModelMinutes
         }
     }
 }

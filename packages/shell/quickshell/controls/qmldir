@@ -1,10 +1,12 @@
 module qs.controls
-Avatar Avatar.qml
 BarButton BarButton.qml
+BarItem BarItem.qml
+BarPanel BarPanel.qml
 ButtonPill ButtonPill.qml
 DialogButton DialogButton.qml
 Glass Glass.qml
 Icon Icon.qml
+ImagePicker ImagePicker.qml
 PillChoice PillChoice.qml
 Popout Popout.qml
 PopoverFrame PopoverFrame.qml

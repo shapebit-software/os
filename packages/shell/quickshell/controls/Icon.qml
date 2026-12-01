@@ -9,7 +9,9 @@ Item {
 
     property string strokes
     property string fills
-    property color color: Theme.text
+    // Unless set: the plain marks of what it is drawn on, such as its bar's
+    // over the wallpaper (Theme.onWallpaper).
+    property color color: Theme.onWallpaper(icon).textBody
     property int capStyle: ShapePath.FlatCap
     property real strokeWidth: 1.4
     // Dashed strokes, as for a capture's area.

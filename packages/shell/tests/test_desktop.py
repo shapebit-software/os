@@ -56,6 +56,8 @@ def test_desktop_helper_is_a_program(host, path):
     "path",
     [
         "/usr/share/desktop/shell/shell.qml",
+        "/usr/share/desktop/shell/defaults.json",
+        "/usr/lib/systemd/user/clipboard.service",
         f"{PORTAL_DIR}/hyprland.portal",
         f"{PORTAL_DIR}/oo7-portal.portal",
         "/usr/libexec/oo7-daemon",

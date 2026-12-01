@@ -22,21 +22,24 @@ help: ## List the targets
 install: build ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(CARGO_TARGET_DIR)/release/connection-agent
 # What it shows in the shell: its QML, the module qs.network, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
-	install -Dm644 -t $(data)/shell/network $(filter-out connections/feature.qml connections/tst_%,$(wildcard connections/*.qml)) connections/qmldir
-	install -Dm644 connections/feature.qml $(data)/shell/features/network.qml
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
+	install -Dm644 -t $(data)/shell/network $(filter-out connections/extension.qml connections/tst_%,$(wildcard connections/*.qml)) connections/qmldir
+	install -Dm644 connections/extension.qml $(data)/shell/extensions/network.qml
 
 # Its QML (connections, the module qs.network) is linted against the shell's
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
-# Colors's in this tree.
+# Colors's in this tree; EXTENSION_QML, the packages of the extensions it
+# imports.
 SHELL_QML   ?= /usr/share/desktop/shell
 QML_IMPORTS ?=
+EXTENSION_QML ?=
 .PHONY: lint
-lint: ## Lint this feature's QML
+lint: ## Lint this package's QML
 	lint=$$(mktemp -d); mkdir $$lint/qs; \
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
+	for p in $(EXTENSION_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
 	ln -sfn $(CURDIR)/connections $$lint/qs/network; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
 	  $(filter-out connections/tst_%,$(wildcard connections/*.qml)); \

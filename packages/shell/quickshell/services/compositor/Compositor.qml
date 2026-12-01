@@ -120,8 +120,12 @@ Singleton {
         }) end`);
     }
 
-    // The layout of new workspaces (compositor/layouts.lua).
+    // The layout of new workspaces (compositor/layouts.lua), which the
+    // windows' settings set.
+    property string defaultLayout: "columns"
+
     function setDefaultLayout(layout: string) {
+        defaultLayout = layout;
         dispatch(`function() layouts.setDefault(${quote(layout)}) end`);
     }
 
@@ -137,7 +141,7 @@ Singleton {
     }
 
     function layoutOf(id: int): string {
-        return layouts[id] ?? Settings.defaultLayout;
+        return layouts[id] ?? defaultLayout;
     }
 
     function setLayout(id: int, layout: string) {

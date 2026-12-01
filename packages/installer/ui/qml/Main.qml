@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import Installer
 import Colors
+import Wallpaper
 
 ApplicationWindow {
     id: window
@@ -61,9 +62,11 @@ ApplicationWindow {
         function onPhaseChanged() { window.show(Backend.phase) }
     }
 
-    // The login screen's backdrop, so the installer looks like the system it
-    // installs and follows the boot splash's night without a jump.
-    Backdrop { anchors.fill: parent }
+    // Its own wallpaper, always, Pebbles (Presets.installer).
+    Backdrop {
+        anchors.fill: parent
+        name: Presets.installer
+    }
 
     Item {
         id: header

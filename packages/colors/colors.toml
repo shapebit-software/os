@@ -79,7 +79,7 @@ red500 = "#e5484d"
 red600 = "#d23a3a"
 red700 = "#b63132"
 
-# The accent, which the person chooses in Settings (the shell's settings.json
+# The accent, which the person chooses in Settings (the shell's shell.json
 # keeps the choice): fills, such as buttons and switches, with light text on
 # them; a pale tint of its hue for what is selected on light surfaces; and, as
 # text on dark surfaces, a lighter version, whose chroma shrinks only as far as
@@ -141,3 +141,25 @@ textFaint = { color = "grey0", alpha = 0.55 }
 danger = "red200"
 dangerFill = "red700"
 textOnAccent = "grey0"
+
+# What is drawn straight on the wallpaper, such as the bars' items with no
+# fill and the dock's glass: light marks over a dark wallpaper, and dark ones
+# over a light one. textStrong and textBody are the bright and the plain
+# marks; fill, what is lit, such as a button whose panel is open; sheen, the
+# glass, and shade, what darkens, each at the opacity used; line, the ring
+# around the glass, which over a light wallpaper sets it apart.
+[roles.overDark]
+textStrong = "grey50"
+textBody = "grey150"
+fill = { color = "grey0", alpha = 0.12 }
+line = { color = "grey0", alpha = 0 }
+sheen = "grey0"
+shade = "nightShade"
+
+[roles.overLight]
+textStrong = "inkDeep"
+textBody = "ink"
+fill = { color = "inkVeil", alpha = 0.1 }
+line = { color = "inkVeil", alpha = 0.14 }
+sheen = "grey0"
+shade = "inkShadow"

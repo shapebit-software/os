@@ -29,16 +29,16 @@ test-integration: ## Run the integration tests
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
-# Colors's in this tree; FEATURE_QML, the packages of the features it imports,
+# Colors's in this tree; EXTENSION_QML, the packages of the extensions it imports,
 # qs.dictation and qs.extras, in this tree (the installed ones are in the shell's folder).
 SHELL_QML   ?= /usr/share/desktop/shell
 QML_IMPORTS ?=
-FEATURE_QML ?=
+EXTENSION_QML ?=
 .PHONY: lint
-lint: ## Lint this feature's QML
+lint: ## Lint this package's QML
 	lint=$$(mktemp -d); mkdir $$lint/qs; \
 	for d in $(SHELL_QML)/*/; do ln -s $$d $$lint/qs/; done; \
-	for p in $(FEATURE_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
+	for p in $(EXTENSION_QML); do ln -sfn $$p $$lint/qs/$$(sed -n 's/^module qs[.]//p' $$p/qmldir); done; \
 	ln -sfn $(CURDIR)/conversation $$lint/qs/assistant; \
 	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
 	  $(filter-out conversation/tst_%,$(wildcard conversation/*.qml)); \
@@ -56,7 +56,8 @@ install: ## Install into DESTDIR
 	install -d $(userunit)/sockets.target.wants
 	ln -sf ../assistant.socket $(userunit)/sockets.target.wants/assistant.socket
 # What it shows in the shell: its QML, the module qs.assistant, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Features.qml).
-	install -Dm644 -t $(data)/shell/assistant $(filter-out conversation/feature.qml conversation/tst_%,$(wildcard conversation/*.qml)) conversation/assistant.js conversation/qmldir
-	install -Dm644 conversation/feature.qml $(data)/shell/features/assistant.qml
+# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
+	install -Dm644 -t $(data)/shell/assistant $(filter-out conversation/extension.qml conversation/tst_%,$(wildcard conversation/*.qml)) conversation/assistant.js conversation/qmldir
+	install -Dm644 conversation/extension.qml $(data)/shell/extensions/assistant.qml
+	install -Dm644 defaults.json $(data)/shell/assistant/defaults.json
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua

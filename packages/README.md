@@ -9,10 +9,10 @@ How the computer works, from power-on to apps, and the packages of each part:
 | Part | Packages |
 | --- | --- |
 | Starting | [boot](boot/README.md) (the boot chain), [splash](splash/), [identity](identity/) (os-release) |
-| The system | [repositories](repositories/README.md), [homes](homes/) (encrypted homes), [network](network/), [sound](sound/), [updates](updates/README.md), [licenses](licenses/README.md) |
+| The system | [repositories](repositories/README.md), [homes](homes/) (encrypted homes), [network](network/), [sound](sound/README.md), [devices](devices/README.md), [updates](updates/README.md), [licenses](licenses/README.md) |
 | Its look | [colors](colors/README.md), [font](font/) |
-| Signing in and the session | [login](login/), [windows](windows/) (the compositor), [portal](portal/) |
-| The desktop | [shell](shell/README.md), and what adds to it: [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [dictation](dictation/README.md), [downloads](downloads/), [extras](extras/) |
+| Signing in and the session | [login](login/), [windows](windows/README.md) (the compositor), [portal](portal/), [lock](lock/README.md), [account](account/README.md), [clipboard](clipboard/README.md) |
+| The desktop | [shell](shell/README.md), the frame, and its extensions: [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [clock](clock/README.md), [dictation](dictation/README.md), [downloads](downloads/README.md), [extras](extras/), [language](language/README.md), [notifications](notifications/README.md), [tray](tray/README.md), [wallpaper](wallpaper/README.md), [welcome](welcome/README.md), [user-extensions](user-extensions/README.md) (the person's own), and the extensions of the packages above |
 | Installing | [installer](installer/README.md), only on the medium |
 
 ## Building a package
@@ -36,8 +36,10 @@ tests, sit at its root, or in its `tests/` when there are several
 The [repository tools](../tools/README.md) check and test these packages.
 [conformance.py](../tools/dev/conformance/conformance.py) checks installation,
 licenses, units, and package dependencies. A Makefile can list source files
-used only for building in `BUILD_ONLY`, such as the Colors generator, and
-folders of others' license texts in `NOTICES`, which its License does not name.
+used only for building in `BUILD_ONLY`, such as the Colors generator; files
+it installs in another form in `CONVERTED`, such as the wallpaper's PNGs,
+installed as JPEGs, whose licenses still count; and folders of others'
+license texts in `NOTICES`, which its License does not name.
 QML lint uses the checkout's module declarations in `qmldir` and falls back
 to the installed shell when running a package's lint target on its own.
 
@@ -49,9 +51,13 @@ packages Colors from an isolated directory.
 
 A runtime piece that several features share, such as a QML module, is a
 package of its own that they require, as Colors is. What a package adds to the
-shell is part of it, with the shell required; but a package that the installer's
-medium holds, which has no shell, puts that in a subpackage, `NAME-shell`, as
-network and licenses do, which the desktop's composition requires.
+shell, a shell extension, provides `shell-extension(NAME)`. A package that is
+only that requires the shell; one with a part that works without the shell,
+such as a program, a service, or the compositor, puts what it adds to the
+shell in a subpackage, `NAME-shell`, which requires the rest, so that the part
+never requires the shell: the installer's medium holds network and licenses
+without it. Another package that imports the module requires `NAME-shell`
+(conformance.py).
 
 Software that Fedora lacks is packaged and published separately. Keep the
 recipe in the feature that needs it, with its spec, `sources`, and any

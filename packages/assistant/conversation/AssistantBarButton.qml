@@ -1,5 +1,5 @@
 // The assistant's button on a bar, which the shell places by its name,
-// "assistant" (feature.qml, Features.qml): it opens what was open last, its
+// "assistant" (extension.qml, Extensions.qml): it opens what was open last, its
 // bubbles or its panel (Assistant.qml), and closes it; while either is open on
 // its screen, the button is lit and its face filled. Held, it listens until let
 // go, as Super does; a right click starts voice mode, or ends it, as a double tap on
@@ -17,12 +17,6 @@ import qs.services
 BarButton {
     id: button
 
-    // The ShellBar, its half size, and its size, which the shell gives a
-    // feature's item once made (ShellItem.qml).
-    property var bar: null
-    property bool half
-
-    readonly property string screenName: bar?.modelData?.name ?? ""
     // Voice mode's state (Assistant.voiceState), or "".
     readonly property string voiceState: Assistant.voiceState
     // Bars: held to talk, or speaking in voice mode.
@@ -30,7 +24,6 @@ BarButton {
     readonly property bool working: !listening && voiceState === ""
         && (Assistant.voice === "writing" || Assistant.busy && !Assistant.attention)
 
-    tile: bar?.dock ?? false
     open: Shell.isOpen("assistant", screenName) || Assistant.panelOn === (bar?.modelData?.name ?? "-")
     fill: listening || Assistant.conversing ? Theme.accent : "transparent"
     onHeld: Assistant.listen()
@@ -89,7 +82,8 @@ BarButton {
             }
 
             height: button.half ? 14 : button.tile ? 20 : 18
-            color: Theme.textOnAccent
+            // On the accent while it listens or talks; else on the wallpaper.
+            color: button.listening || Assistant.conversing ? Theme.textOnAccent : button.wallpaperRoles.textStrong
             strokes: Assistant.face
             fills: button.open ? Assistant.face + eyes : eyes
 

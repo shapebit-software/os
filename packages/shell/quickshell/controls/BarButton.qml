@@ -1,17 +1,16 @@
-// A button on a bar: on the system bar, a plain square that darkens under the
-// pointer and is lit while its panel is open; on the dock, a glass tile.
+// A button on a bar (BarItem.qml): on a band, such as the system bar, a plain
+// square that darkens under the pointer and is lit while its panel is open;
+// on a bar that floats, such as the dock, a glass tile.
 import QtQuick
 import QtQuick.Effects
 import qs.controls
 import qs.services
 
-Item {
+BarItem {
     id: button
 
     default property alias content: holder.data
     property bool open
-    property bool tile
-    property int size: 30
     // A color over the whole button, such as red while recording.
     property color fill: "transparent"
     readonly property bool hovered: hover.hovered
@@ -34,12 +33,12 @@ Item {
     }
     Rectangle {
         anchors.fill: parent
-        color: Theme.sheen(0.12)
+        color: button.wallpaperRoles.fill
         visible: !button.tile && button.open
     }
     Rectangle {
         anchors.fill: parent
-        color: Theme.shade(1)
+        color: button.wallpaperRoles.shade
         visible: !button.tile
         opacity: hover.hovered ? 0.14 : 0
     }

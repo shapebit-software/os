@@ -1,0 +1,13 @@
+{
+  "tapToClick": true,
+  "touchpadNaturalScroll": true,
+  "touchpadSpeed": 0,
+  "mouseNaturalScroll": false,
+  "mouseSpeed": 0,
+  "scales": {},
+  "modes": {},
+  "positions": {},
+  "mirrors": {},
+  "primary": "",
+  "batteryPercentage": "Shown"
+}

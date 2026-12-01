@@ -20,6 +20,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.services
+import qs.portal
 
 Singleton {
     id: capture

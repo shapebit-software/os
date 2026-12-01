@@ -1,8 +1,9 @@
-// Welcome's step that picks the default browser (feature.qml, Recommended.qml),
+// Welcome's step that picks the default browser (extension.qml, Recommended.qml),
 // none picked at first; locked while what was chosen installs.
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services
+import qs.welcome
 
 Grid {
     columns: 2

@@ -9,244 +9,96 @@ import QtQuick
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Io
 import Quickshell.Wayland
 import qs.controls
 import qs.services
-import qs.wallpaper
 
 PanelWindow {
     id: window
 
     required property ShellScreen modelData
 
-    // The display that Settings > Display changes (Displays.qml): the one
-    // picked in the arrangement, or else this screen's.
-    property string displayName
-    readonly property var display: Displays.byName(displayName) ?? Displays.byName(modelData?.name ?? "")
-    readonly property var modes: display?.modes ?? []
-    readonly property string size: display ? `${display.width}x${display.height}` : ""
-    readonly property int rate: display?.rate ?? 0
-    property string timeZone
-    property bool automaticTime
-    property list<string> timeZones
-    // The system's language, such as "en_GB.UTF-8", and those installed.
-    property string systemLocale
-    property list<string> locales
-
-    // A locale by its own language's name, such as "polski (Polska)".
-    function localeName(locale: string): string {
-        const qt = Qt.locale(locale.split(".")[0]);
-        return qt.nativeTerritoryName ? `${qt.nativeLanguageName} (${qt.nativeTerritoryName})` : qt.nativeLanguageName || locale;
-    }
-
-    // Changes the system's language through localectl, which asks for an
-    // administrator; then reads it again.
-    function localectl(args: list<string>) {
-        localeSetter.command = ["localectl", ...args];
-        localeSetter.running = true;
-    }
-
-    // Changes the time settings through timedatectl, which asks for an
-    // administrator (Authorization.qml); then reads them again.
-    function timedate(args: list<string>) {
-        timeSetter.command = ["timedatectl", ...args];
-        timeSetter.running = true;
-    }
-
-    // The open page, or none: "picture", "wallpaper", "keyboards",
-    // "password", "wifi", "bluetooth", or "app".
+    // The open page, or none, such as "wallpaper" or an extension's.
     property string page
 
     // The shell's own sections: { id, name, icon, rows }, rows as in
-    // SettingsRow.qml. Features add theirs (Features.qml).
+    // SettingsRow.qml. Extensions add theirs (Extensions.qml), and rows to
+    // these, such as the wallpaper's to Desktop.
     readonly property var ownSections: [
-        { id: "account", name: "Account", icon: "M5.2 5.6a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0zM2.6 14.2a5.4 5.4 0 0 1 10.8 0", rows: [
-            { label: "Picture", detail: "Shown on the lock screen and in the system menu", kind: "picture",
-              open: () => page = "picture" },
-            { label: "Name", detail: "Shown on the lock screen and in the system menu", value: Account.displayName },
-            { label: "Password", detail: "Unlocks the session and the home", value: "Change",
-              open: () => page = "password" },
-            { label: "Lock automatically", detail: "After the screen has been idle", kind: "choice",
-              options: Object.keys(Settings.lockTimes), selected: Settings.autolock,
-              select: o => Settings.autolock = o },
-            { label: "Turn screen off", detail: "After the screen has been idle", kind: "choice",
-              options: Object.keys(Settings.screenOffTimes), selected: Settings.screenOff,
-              select: o => Settings.screenOff = o },
-            { label: "Welcome", detail: "The network, the browser, and the ways around", value: "Open",
-              open: () => {
-                  Settings.openOn = "";
-                  Settings.welcomeOn = window.modelData.name;
-              } },
-        ] },
-        { id: "language", name: "Language", icon: "M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0zM2 8h12M8 2c-2.2 2.4-2.2 9.6 0 12M8 2c2.2 2.4 2.2 9.6 0 12", rows: [
-            { label: "System language", detail: "For the whole computer, from the next sign-in; needs an administrator",
-              kind: "select", options: locales.map(l => [window.localeName(l), l]).sort((a, b) => a[0].localeCompare(b[0])),
-              selected: systemLocale, select: l => window.localectl(["set-locale", "LANG=" + l]) },
-            { label: "Region format", detail: "Dates in the bar and on the lock screen", kind: "choice",
-              options: ["US", "UK", "EU"], selected: Settings.regionShown, select: o => Settings.region = o },
-            { label: "Keyboards", value: "Manage", open: () => page = "keyboards",
-              detail: `${(Settings.keyboards.length ? Settings.keyboards : Keyboard.layouts).map(k => Keyboard.nameOf(k)).join(", ")} · switch with Super+Space` },
-        ] },
-        { id: "time", name: "Time", icon: "M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0zM8 4.5V8l2.4 1.6", rows: [
-            { label: "Time zone", detail: "For the whole computer; needs an administrator", kind: "select",
-              options: timeZones.map(z => [z.replace(/_/g, " "), z]), selected: timeZone,
-              select: z => window.timedate(["set-timezone", z]) },
-            { label: "Set time automatically", detail: "From the network", kind: "toggle", on: automaticTime,
-              toggle: () => window.timedate(["set-ntp", String(!window.automaticTime)]) },
-            { label: "Time format", detail: "Shown in the top bar and lock screen", kind: "choice",
-              options: ["12-hour", "24-hour"], selected: Settings.timeFormat, select: o => Settings.timeFormat = o },
-        ] },
         { id: "desktop", name: "Desktop", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
-            { label: "Accent color", detail: "Focus, selection and toggles", kind: "swatches" },
-            { label: "Wallpaper", detail: "Choose a preset or your own image", kind: "wallpapers",
-              open: () => page = "wallpaper" },
+            kept(["accent", "accentHue"], { label: "Accent color", detail: "Focus, selection and toggles", kind: "swatches" }),
+            kept(["wallpaperInk"], { label: "Text on the wallpaper", detail: "The bars' and the dock's text and icons: by how light the wallpaper is, or always dark or light", kind: "choice",
+              options: ["Automatic", "Dark", "Light"], selected: Settings.wallpaperInk,
+              select: o => Settings.wallpaperInk = o }),
         ] },
         { id: "shell", name: "Shell", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 5.4h12.4M4.6 10.6h6.8", rows: [
-            { label: "Layout", detail: "Drag an item to move it, or click it to reorder, resize, or hide it", kind: "shell" },
-            { label: "System bar", detail: "Clock and status icons", kind: "choice",
-              options: Shell.edges, selected: Settings.systemBar, select: o => Shell.place("system", o) },
-            { label: "Dock", detail: "Apps, workspaces and quick actions", kind: "choice",
-              options: Shell.edges, selected: Settings.dock, select: o => Shell.place("dock", o) },
-            { label: "Bar background", detail: "Fill behind the bars", kind: "choice",
-              options: ["None", "Glass", "Solid"], selected: Settings.barBackground,
-              select: o => Settings.barBackground = o },
-            { label: "Quick actions", detail: "Assistant, capture and dictation: buttons on the bars, or a hot corner", kind: "choice",
+            kept(["items"], { label: "Layout", detail: "Drag an item to move it, or click it to reorder, resize, or hide it", kind: "shell" }),
+            // The selected item's options, while it is on a bar.
+            ...(Shell.find(Shell.editing)?.bar ? Shell.optionsOf(Shell.editing) : []),
+            ...[].concat(...Shell.barNames.map(b => Shell.barRows(b))).map(row => kept(["bars"], row)),
+            kept(["quickActions"], { label: "Quick actions", detail: "Items that do something with a tap, such as the assistant: buttons on the bars, or a hot corner", kind: "choice",
               options: ["Buttons", "Hot corner"], selected: Settings.quickActions,
-              select: o => Settings.quickActions = o },
-            { label: "Background apps", detail: "Their icons on the bar: side by side, or stacked until the pointer is on them", kind: "choice",
-              options: ["Side by side", "Stacked"], selected: Settings.trayIcons,
-              select: o => Settings.trayIcons = o },
-            ...(Battery.available ? [{ label: "Battery percentage", detail: "Inside the battery icon in the system bar", kind: "choice",
-              options: ["Shown", "Hidden"], selected: Settings.batteryPercentage,
-              select: o => Settings.batteryPercentage = o }] : []),
+              select: o => Settings.quickActions = o }),
         ] },
-        // Do Not Disturb, and how long it stays on, and each application that has sent a notification (Notifications.qml).
-        { id: "notifications", name: "Notifications", icon: "M4 10V6.2a4 4 0 0 1 8 0V10l1.2 1.4H2.8zM6.6 12.4a1.5 1.5 0 0 0 2.8 0", rows: [
-            { label: "Do Not Disturb", kind: "toggle", on: Settings.doNotDisturb,
-              detail: !Settings.doNotDisturb ? "Holds banners back, except critical ones; they stay in the notifications"
-                  : Settings.doNotDisturbUntil > 0 ? `On until ${Qt.formatTime(new Date(Settings.doNotDisturbUntil), Settings.timePattern)}`
-                  : "On until turned off",
-              toggle: () => Notifications.setQuiet(Settings.doNotDisturb ? "" : "Until turned off") },
-            ...(Settings.doNotDisturb ? [{ label: "Stays on", detail: "Do Not Disturb turns off by itself after the time chosen",
-              kind: "choice", options: Notifications.quietChoices,
-              selected: Settings.doNotDisturbUntil > 0 ? "" : "Until turned off",
-              select: c => Notifications.setQuiet(c) }] : []),
-            { label: "Bell", detail: "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on",
-              kind: "choice", options: ["Always", "With notifications"], selected: Settings.bell,
-              select: o => Settings.bell = o },
-            ...(Notifications.apps.length ? Notifications.apps.map(a => ({ label: a.name, kind: "choice",
-              detail: a.mode === "Off" ? "Its notifications are dropped"
-                  : a.mode === "Center only" ? "No banners; kept in the notifications" : "Banners, and kept in the notifications",
-              options: Notifications.modes, selected: a.mode, select: m => Notifications.setMode(a.key, m, a.name) }))
-              : [{ label: "Apps", detail: "Each app shows here once it has sent a notification", kind: "info" }]),
-        ] },
-        { id: "windows", name: "Windows", icon: "M1.8 2.8h7v10.4h-7zM10.4 2.8h3.8v4.4h-3.8zM10.4 8.8h3.8v4.4h-3.8z", rows: [
-            { label: "Corners", detail: "Shape of tiled windows", kind: "choice",
-              options: ["Straight", "Rounded"], selected: Settings.windowCorners,
-              select: o => Settings.windowCorners = o },
-            { label: "Decoration", detail: "Edge treatment around windows", kind: "choice",
-              options: ["None", "Hairline", "Shadow", "Soft"], selected: Settings.windowDecoration,
-              select: o => Settings.windowDecoration = o },
-            { label: "Gaps", detail: "Space between tiled windows", kind: "gaps" },
-            { label: "Default layout", detail: "Used for new workspaces", kind: "select",
-              options: ["columns", "tabs", "rows"].map(id => [Layouts.byId(id).name, id]),
-              selected: Settings.defaultLayout, select: o => Settings.defaultLayout = o },
-        ] },
-        { id: "display", name: "Display", icon: "M1.8 2.6h12.4v8.4H1.8zM5.5 13.8h5M8 11v2.8", rows: [
-            ...(Displays.all.length > 1 ? [{ label: "Arrangement", kind: "displays",
-              detail: "Drag the displays to where they stand; click one to change it below",
-              selected: display?.name ?? "", select: n => window.displayName = n }] : []),
-            ...(Displays.arranged.length > 1 ? [{ label: "Primary display", kind: "select",
-              detail: "Where the session starts, with its first workspace and the pointer",
-              options: Displays.arranged.map(d => [d.label, d.name]), selected: Displays.primary,
-              select: n => Displays.setPrimary(n) }] : []),
-            // Mirrors are not in the arrangement; they are picked here.
-            ...(Displays.all.length > 1 ? [{ label: "Display", kind: "select",
-              detail: "The one the settings below change",
-              options: Displays.all.map(d => [d.label, d.name]), selected: display?.name ?? "",
-              select: n => window.displayName = n }] : []),
-            { label: "Resolution", detail: display?.label ?? "", kind: "select",
-              options: [...new Set(modes.map(m => m.size))].map(s => [s.replace("x", " × "), s]),
-              selected: size,
-              select: s => Displays.setMode(display.name, `${s}@${Math.max(...modes.filter(m => m.size === s).map(m => m.rate))}`) },
-            ...(display?.mirrorOf ? [] : [{ label: "Scale", detail: "Size of text and interface", kind: "choice",
-              options: ["100%", "125%", "150%", "200%"],
-              selected: `${Math.round((display?.scale ?? 1) * 100)}%`,
-              select: o => Displays.setScale(display.name, parseInt(o) / 100) }]),
-            { label: "Refresh rate", detail: display?.label ?? "", kind: "select",
-              options: [...new Set(modes.filter(m => m.size === size).map(m => m.rate))].map(r => [`${r} Hz`, r]),
-              selected: rate, select: r => Displays.setMode(display.name, `${size}@${r}`) },
-            // Settings goes along to the display mirrored, since its own
-            // screen goes away.
-            ...(Displays.all.length > 1 && display ? [{ label: "Mirror", kind: "select",
-              detail: `Show on ${display.label} what another display shows`,
-              options: [["Off", ""], ...Displays.arranged.filter(d => d.name !== display.name).map(d => [d.label, d.name])],
-              selected: display.mirrorOf, select: n => {
-                  const name = display.name;
-                  Displays.setMirror(name, n);
-                  if (n && Settings.openOn === name)
-                      Settings.openOn = n;
-              } }] : []),
-        ] },
-        { id: "pointing", name: "Mouse", icon: "M4.5 6a3.5 3.5 0 0 1 7 0v4a3.5 3.5 0 0 1-7 0zM8 2.5v3", rows: [
-            ...(Pointer.touchpads.length ? [
-                { label: "Tap to click", detail: "A tap on the touchpad clicks", kind: "toggle",
-                  on: Settings.tapToClick, toggle: () => Settings.tapToClick = !Settings.tapToClick },
-                { label: "Touchpad natural scrolling", detail: "The content moves with the fingers", kind: "toggle",
-                  on: Settings.touchpadNaturalScroll, toggle: () => Settings.touchpadNaturalScroll = !Settings.touchpadNaturalScroll },
-                { label: "Touchpad speed", detail: "How fast the pointer moves", kind: "slider",
-                  value: (Settings.touchpadSpeed + 1) / 2, move: v => Settings.touchpadSpeed = Math.round((v * 2 - 1) * 20) / 20 },
-            ] : []),
-            { label: "Mouse natural scrolling", detail: "The content moves with the wheel", kind: "toggle",
-              on: Settings.mouseNaturalScroll, toggle: () => Settings.mouseNaturalScroll = !Settings.mouseNaturalScroll },
-            { label: "Mouse speed", detail: "How fast the pointer moves", kind: "slider",
-              value: (Settings.mouseSpeed + 1) / 2, move: v => Settings.mouseSpeed = Math.round((v * 2 - 1) * 20) / 20 },
-        ] },
-        // Its page is its own (DownloadsPage.qml); the row is for the search.
-        { id: "downloads", name: "Downloads", own: true, icon: "M8 2v8.4M4.6 7l3.4 3.4L11.4 7M2.6 13.4h10.8", rows: [
-            { label: "Downloads", detail: "What is downloading and installing: apps, browsers, and optional downloads",
-              value: "Open", open: () => window.show("downloads") },
-        ] },
-        { id: "sound", name: "Sound", icon: "M10.8 5.9a3 3 0 0 1 0 4.2M12.7 4.2a5.6 5.6 0 0 1 0 7.6M3 6.2h2.2L8.6 3.4v9.2L5.2 9.8H3z", rows: [
-            { label: "Output", detail: Audio.output?.description ?? "No device",
-              value: `${Math.round((Audio.output?.audio?.volume ?? 0) * 100)}%` },
-            { label: "Input", detail: Audio.input?.description ?? "No device",
-              value: `${Math.round((Audio.input?.audio?.volume ?? 0) * 100)}%` },
-        ] },
+        // Every extension there is, on or off; those the shell needs stay
+        // on. What goes wrong in one is in the journal, not here
+        // (desktop-extensions log NAME).
+        { id: "extensions", name: "Extensions", icon: "M6.5 2.5h3v2a1.5 1.5 0 0 0 3 0v-2h1v11h-11v-11h1v2a1.5 1.5 0 0 0 3 0z", rows:
+            Extensions.available.map(name => Extensions.essential.includes(name)
+                ? { label: name.charAt(0).toUpperCase() + name.slice(1), detail: "Needed by the shell", kind: "info" }
+                : { label: name.charAt(0).toUpperCase() + name.slice(1), kind: "toggle",
+                    detail: Extensions.safe ? "Off in safe mode" : "",
+                    on: !Extensions.off.includes(name), toggle: () => Extensions.setOn(name, Extensions.off.includes(name)) }) },
     ]
-    // The shell's own sections in the sidebar's groups, by the names that
-    // features' sections give (Feature.qml).
+    // The last rows of Shell, after what extensions add there.
+    readonly property var lastShellRows: [
+        { label: "Reset shell settings", detail: "Every shell setting back to its default; other settings, such as the assistant's, stay",
+          kind: "button", action: "Reset", run: () => Settings.reset() },
+    ]
+
+    // A row of the shell's settings named, which can set them back to their
+    // defaults while any differs (SettingsRow.qml).
+    function kept(keys: var, row: var): var {
+        return Object.assign(row, {
+            changed: keys.some(k => Settings.changed(k)),
+            reset: () => Settings.resetKeys(keys),
+        });
+    }
+
+    // The sidebar's groups, by the names that extensions' sections give
+    // (Extension.qml), with the shell's own sections.
     readonly property var ownGroups: ({
-        "personal": ["account", "language", "time"],
-        "desktop": ["desktop", "shell", "notifications", "windows"],
-        "devices": ["display", "pointing", "sound"],
-        "system": ["downloads"],
+        "personal": [],
+        "desktop": ["desktop", "shell"],
+        "devices": [],
+        "system": [],
+        // The extensions, and a section for each of the person's own that
+        // has settings.
+        "extensions": ["extensions"],
     })
     // The shell's own pages that are rows, as a section's.
     readonly property var ownPageRows: ({
     })
-
     // The shell's own pages: their title, and the section they belong to.
     readonly property var ownPages: ({
-        "picture": ["Choose a picture", "account"],
-        "wallpaper": ["Choose a wallpaper", "desktop"],
-        "keyboards": ["Keyboards", "language"],
-        "password": ["Change password", "account"],
     })
 
-    // With what features add (Features.qml).
-    readonly property var sections: Features.sections(ownSections)
-    readonly property var groups: Features.groups(ownGroups)
-    readonly property var pageRows: Features.pageRows(ownPageRows)
-    readonly property var pages: Features.pages(ownPages)
+    // With what extensions add (Extensions.qml).
+    readonly property var sections: Extensions.sections(ownSections).map(s => s.id === "shell"
+        ? Object.assign({}, s, { rows: s.rows.concat(lastShellRows) }) : s)
+    readonly property var groups: Extensions.groups(ownGroups)
+    readonly property var pageRows: Extensions.pageRows(ownPageRows)
+    readonly property var pages: Extensions.pages(ownPages)
+    // What shows behind Settings: the wallpaper, if an extension provides
+    // it, as a Component.
+    readonly property var backdrop: Extensions.provided("backdrop")
 
-    Component.onCompleted: Features.check({
+    Component.onCompleted: Extensions.check({
         sections: ownSections.map(s => s.id),
         groups: Object.keys(ownGroups),
         pages: Object.keys(ownPages).concat(Object.keys(ownPageRows)),
-        // Welcome's own steps (Welcome.qml).
-        steps: ["install", "around"],
+        // The shell's bars (Shell.qml).
+        bars: Shell.barNames,
     })
 
     readonly property string query: search.text.trim().toLowerCase()
@@ -265,9 +117,9 @@ PanelWindow {
         Settings.openLink(url);
     }
 
-    // A feature's row opens one of its pages (Features.openPage).
+    // An extension's row opens one of its pages (Extensions.openPage).
     Connections {
-        target: Features
+        target: Extensions
 
         function onPageAsked(id: string) {
             window.page = id;
@@ -319,69 +171,11 @@ PanelWindow {
     onVisibleChanged: {
         search.text = "";
         page = "";
-        displayName = "";
         if (visible) {
             opening.restart();
-            // A feature's section of its own takes the focus itself.
+            // An extension's section of its own takes the focus itself.
             if (!section.component || page)
                 search.forceActiveFocus();
-            zone.running = true;
-            // A mouse or touchpad may have come since.
-            Pointer.refresh();
-            if (!timeZones.length)
-                zones.running = true;
-            locale.running = true;
-            if (!locales.length)
-                localeList.running = true;
-        }
-    }
-
-    // timedatectl show prints "Timezone=Europe/Warsaw" and "NTP=yes".
-    Process {
-        id: zone
-        command: ["timedatectl", "show", "--property=Timezone", "--property=NTP"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const value = name => (text.match(new RegExp(`^${name}=(.*)$`, "m")) ?? [])[1] ?? "";
-                window.timeZone = value("Timezone");
-                window.automaticTime = value("NTP") === "yes";
-            }
-        }
-    }
-    Process {
-        id: zones
-        command: ["timedatectl", "list-timezones"]
-        stdout: StdioCollector {
-            onStreamFinished: window.timeZones = text.trim().split("\n")
-        }
-    }
-    // localectl status prints "System Locale: LANG=en_GB.UTF-8".
-    Process {
-        id: locale
-        command: ["localectl", "status"]
-        stdout: StdioCollector {
-            onStreamFinished: window.systemLocale = (text.match(/LANG=(\S+)/) ?? [])[1] ?? ""
-        }
-    }
-    Process {
-        id: localeList
-        command: ["localectl", "list-locales"]
-        stdout: StdioCollector {
-            onStreamFinished: window.locales = text.trim().split("\n").filter(l => l.endsWith(".UTF-8"))
-        }
-    }
-    Process {
-        id: localeSetter
-        onRunningChanged: {
-            if (!running)
-                locale.running = true;
-        }
-    }
-    Process {
-        id: timeSetter
-        onRunningChanged: {
-            if (!running)
-                zone.running = true;
         }
     }
 
@@ -408,17 +202,24 @@ PanelWindow {
         height: window.height - y - window.reserved("Bottom")
         clip: true
 
-        Backdrop {
+        Rectangle {
+            anchors.fill: parent
+            visible: !window.backdrop
+            color: Theme.night
+        }
+        Loader {
             x: -workArea.x
             y: -workArea.y
             width: window.width
             height: window.height
+            sourceComponent: window.backdrop
         }
     }
 
-    // Everything but Settings, the bars too, slightly dimmed.
+    // The desktop around Settings, slightly dimmed; not the bars, which stay
+    // as they are over the wallpaper (Theme.over).
     Rectangle {
-        anchors.fill: parent
+        anchors.fill: workArea
         color: Theme.scrim(0.2)
     }
 
@@ -700,36 +501,7 @@ PanelWindow {
                         }
                     }
 
-                    ImagePicker {
-                        visible: window.page === "picture" || window.page === "wallpaper"
-                        width: parent.width
-                        onPicked: path => {
-                            if (window.page === "picture") {
-                                Account.setPicture(path);
-                            } else {
-                                Settings.wallpaperImage = path;
-                                Settings.wallpaper = "Image";
-                            }
-                            window.page = "";
-                        }
-                    }
-
-                    KeyboardsPage {
-                        visible: window.page === "keyboards"
-                        width: parent.width
-                    }
-
-                    PasswordPage {
-                        visible: window.page === "password"
-                        width: parent.width
-                    }
-
-                    DownloadsPage {
-                        visible: window.page === "" && !window.query && window.section.id === "downloads"
-                        width: parent.width
-                    }
-
-                    // Features' sections of their own (Features.qml).
+                    // Extensions' sections of their own (Extensions.qml).
                     Repeater {
                         model: window.sections.filter(s => s.component)
 
@@ -755,9 +527,9 @@ PanelWindow {
                         }
                     }
 
-                    // Features' pages of their own (Features.qml).
+                    // Extensions' pages of their own (Extensions.qml).
                     Repeater {
-                        model: Features.pageComponents
+                        model: Extensions.pageComponents
 
                         Loader {
                             required property var modelData

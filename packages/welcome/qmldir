@@ -1,0 +1,5 @@
+module qs.welcome
+singleton Setup Setup.qml
+singleton SetupReminder SetupReminder.qml
+Welcome Welcome.qml
+singleton WelcomeSettings WelcomeSettings.qml

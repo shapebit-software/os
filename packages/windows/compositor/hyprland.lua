@@ -60,8 +60,9 @@ hl.config({
     cursor = { no_warps = true },
 
     -- Hyprland's own windows, which ask for donations and announce new
-    -- versions, are not part of the desktop. The image updates Hyprland.
-    ecosystem = { no_update_news = true, no_donation_nag = true },
+    -- versions, are not part of the desktop. The image updates Hyprland. Its
+    -- permissions hold (below).
+    ecosystem = { no_update_news = true, no_donation_nag = true, enforce_permissions = true },
 
     misc = {
         -- The session names the desktop ShapeBit (session/desktop.desktop).
@@ -79,6 +80,18 @@ hl.config({
 
 -- The system bar and the panels are glass. Panels cover the screen, and a
 -- panel's shadow is not glass: the blur skips what is mostly transparent.
+-- Who may see the screen: capture's programs, grim and wf-recorder (which the
+-- assistant's look at the screen uses too), and Hyprland's portal, which
+-- shares it as the person picks; nothing else, so that no application, and
+-- no user extension with a window of its own, reads the screen behind the
+-- person's back (packages/user-extensions/README.md). The first rule that
+-- names a program counts. Every keyboard stays as it is.
+hl.permission({ binary = "^/usr/bin/grim$", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "^/usr/bin/wf-recorder$", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "^/usr/libexec/xdg-desktop-portal-hyprland$", type = "screencopy", mode = "allow" })
+hl.permission({ binary = ".*", type = "screencopy", mode = "deny" })
+hl.permission({ binary = ".*", type = "keyboard", mode = "allow" })
+
 hl.layer_rule({ match = { namespace = "^bar$" }, blur = true, ignore_alpha = 0 })
 -- The dock's items are glass too; the blur skips the faint shadows around them.
 hl.layer_rule({ match = { namespace = "^dock$" }, blur = true, ignore_alpha = 0.12 })

@@ -1,0 +1,9 @@
+module qs.account
+singleton Account Account.qml
+AccountButton AccountButton.qml
+AccountPanel AccountPanel.qml
+singleton Authorization Authorization.qml
+AuthorizationPrompt AuthorizationPrompt.qml
+Avatar Avatar.qml
+PasswordPage PasswordPage.qml
+PictureControl PictureControl.qml

@@ -1,4 +1,4 @@
-// Dictation's Tidy up (Dictation.qml), by its button (ButtonPill.qml), one of feature.qml's surfaces: offered
+// Dictation's Tidy up (Dictation.qml), by its button (ButtonPill.qml), one of extension.qml's surfaces: offered
 // for a few seconds after dictated text went into a field, as Super+T is until
 // the next dictation; then what it does, and how it ended, for a moment. A
 // click on "Tidy up" has the assistant's model tidy the text in its place.

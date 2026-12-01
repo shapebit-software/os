@@ -1,5 +1,7 @@
 module qs.apps
 singleton Apps Apps.qml
+AppsButton AppsButton.qml
+AppsPanel AppsPanel.qml
 AppPage AppPage.qml
 AppsPage AppsPage.qml
 singleton Recommended Recommended.qml

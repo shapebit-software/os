@@ -215,7 +215,7 @@ TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(patsubst %/,%,
 TESTS := $(patsubst %/,%,$(dir $(filter %.spec,$(TESTS)))) $(filter-out %.spec,$(TESTS))
 junit = --junitxml=$(BUILD)/results/$(shell date -u +%Y%m%dT%H%M%SZ)-$1/junit.xml
 # The installer's CTest tests labelled $1.
-ctest = cmake -S packages/installer -DCOLORS_IMPORT_PATH=$(abspath packages/colors) -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
+ctest = cmake -S packages/installer -DQML_MODULE_PATHS="$(abspath packages/colors);$(abspath packages/wallpaper)" -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
   ctest --test-dir $(BUILD)/tests/installer -L $1 --output-on-failure
 # The system tests, on the machine that --machine says; each file's marker
 # says which machine it runs on.
@@ -266,10 +266,10 @@ colors: ## Write the QML module Colors's values from the system's colors (packag
 QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Makefile))
 SHELL_QML := $(shell $(DEV) lint --qml shell)
 QML_IMPORTS := $(shell $(DEV) lint --qml imports)
-FEATURE_QML := $(shell $(DEV) lint --qml features)
+EXTENSION_QML := $(shell $(DEV) lint --qml extensions)
 lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
 	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
-	  QML_IMPORTS="$(QML_IMPORTS)" FEATURE_QML="$(FEATURE_QML)" &&)) true
+	  QML_IMPORTS="$(QML_IMPORTS)" EXTENSION_QML="$(EXTENSION_QML)" &&)) true
 	$(DEV) lint $(SCOPE)
 
 # Every file has a license (REUSE.toml, with reuse lint).
@@ -279,6 +279,11 @@ validate: ## Validate the compositor configuration, the specs' Requires, and the
 	reuse lint --quiet
 	images/foundation/requires.sh --check
 	$(DEV) external licenses $(SCOPE)
+# Each submodule that is checked out, such as the wallpapers' pictures, at
+# the commit this one pins: else the build would take other pictures than the
+# commit's. One not checked out is left out, as a clone without it may be;
+# what builds from it says so.
+	git -c safe.directory='*' submodule status | awk '/^[+U]/ { print "error: " $$2 " is not at its pinned commit: git submodule update --init"; bad = 1 } END { exit bad }'
 
 check: lint validate test ## Lint, validate, and test: all that needs no image (of PACKAGE)
 

@@ -14,6 +14,8 @@ import Quickshell
 import Quickshell.Io
 import qs.extras
 import qs.services
+import qs.lock
+import qs.sound
 
 Singleton {
     id: dictation
@@ -102,7 +104,7 @@ Singleton {
     readonly property bool available: Extras.list.some(e => e.id === "parakeet" && e.installed)
 
     // With Settings > Assistant's "Load the speech model" at "After sign-in"
-    // (feature.qml), the speech model loads now, rather than with the first
+    // (extension.qml), the speech model loads now, rather than with the first
     // recording, and stays (dictation/recognition/speech-model.service).
     readonly property bool keepLoaded: available && DictationSettings.speechModel === "ready"
     onKeepLoadedChanged: load()
@@ -262,9 +264,9 @@ Singleton {
         tidier.command = [helper(), "--tidy"];
         tidier.running = true;
         tidier.write(JSON.stringify({ text: lastInserted }) + "\n");
-        // A feature that tidies the text, such as the assistant, which answers
-        // with what the model wrote, as it writes (Features.provided).
-        Features.provided("tidy")?.(tidyId, lastInserted, event => dictation.tidiedBy(event));
+        // An extension that tidies the text, such as the assistant, which answers
+        // with what the model wrote, as it writes (Extensions.provided).
+        Extensions.provided("tidy")?.(tidyId, lastInserted, event => dictation.tidiedBy(event));
     }
 
     function tidyEnded(notice: string) {
