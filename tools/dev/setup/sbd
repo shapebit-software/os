@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""sbd, ShapeBit's development command, as `make setup` installs it in
-~/.local/bin: make, from anywhere in a ShapeBit checkout, with that checkout's
-own Makefile and tools, so it always works with the code of the tree it is in.
+"""sbd, ShapeBit's development command, as install.sh installs it in
+~/.local/bin: make, in the ShapeBit checkout it is run in, with that checkout's
+own Makefile and tools, so it always works with the code of the tree it is in;
+outside one, in the checkout that install.sh recorded (~/.config/sbd/checkout).
 `sbd vm` is that tree's `make vm`, `sbd check PACKAGE=shell` its
-`make check PACKAGE=shell`, and `sbd` alone lists the goals. Python's standard
-library alone: it runs on the host.
+`make check PACKAGE=shell`, `sbd` alone the everyday goals, and `sbd help-all`
+every goal. Python's standard library alone: it runs on the host.
 
 Usage: sbd [GOAL...] [NAME=VALUE...]"""
 
@@ -21,6 +22,15 @@ def checkout(folder):
     return None
 
 
+def default(environ):
+    """The checkout that install.sh recorded for use outside one, or None."""
+    config = pathlib.Path(environ.get("XDG_CONFIG_HOME") or pathlib.Path(environ.get("HOME", "~")) / ".config")
+    try:
+        return checkout(pathlib.Path((config / "sbd" / "checkout").read_text().strip()))
+    except OSError:
+        return None
+
+
 def command(root, args):
     """What sbd runs for ARGS in the checkout ROOT: make, quietly, as a command
     a person reads, without the folders it enters or the commands it runs;
@@ -31,7 +41,10 @@ def command(root, args):
 if __name__ == "__main__":
     root = checkout(pathlib.Path.cwd())
     if root is None:
-        sys.exit("sbd: not in a ShapeBit checkout; clone it, then run sbd in it "
-                 "(git clone https://github.com/shapebit-software/os.git)")
+        root = default(os.environ)
+        if root is None:
+            sys.exit("sbd: not in a ShapeBit checkout, and none recorded; install one: "
+                     "curl -fsSL https://shapebit.software/dev | bash")
+        print(f"sbd: in {root}", file=sys.stderr)
     argv = command(root, sys.argv[1:])
     os.execvp(argv[0], argv)

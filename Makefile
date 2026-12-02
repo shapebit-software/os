@@ -100,7 +100,7 @@ export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 export PYTHONDONTWRITEBYTECODE := 1
 
 .DEFAULT_GOAL := help
-.PHONY: help foundation development enter setup clean FORCE
+.PHONY: help help-all foundation development enter setup clean FORCE
 
 # A file that targets are made again after when it changes, made with FORCE
 # every time: $1 takes the new content, $1.new, only when it differs.
@@ -122,8 +122,17 @@ engine-id = $(ENGINE) image inspect --format '{{.Id}}' $1 >$2.new 2>/dev/null ||
 # from the Containerfile takes it, and the OS's packaging check compares with it.
 FOUNDATION_BASE = $$($(ENGINE) image inspect --format '{{index .Config.Labels "software.shapebit.foundation.base"}}' $(FOUNDATION))
 
-help: ## List targets
-	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  %-14s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+# The goals that people run every day, which make help (and sbd alone) lists;
+# make help-all lists every one.
+EVERYDAY := setup check simulate watch sync unsync vm ssh update-vm devices enter
+# The goals in $1, or every one, with what each does.
+goals = awk -F ':.*\#\# ' -v only=" $1 " '/^[a-z-]+:.*\#\# / && (only == "  " || index(only, " " $$1 " ")) \
+  { printf "  %-14s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+help: ## List the everyday goals
+	@$(call goals,$(EVERYDAY))
+	@echo "  help-all       List every goal"
+help-all: ## List every goal
+	@$(call goals,)
 
 foundation: $(BUILD)/foundation.built ## Build the foundation image, which the OS and the development image start from
 
@@ -179,10 +188,10 @@ $(BUILD)/dev-image.built: $(BUILD)/foundation.built $(BUILD)/dev-image.inputs $(
 enter: development ## Open a shell in the development image
 	$(DEV) container bash
 
-setup: ## Prepare this computer: the engine, the VM devices' rule, the sbd launcher, the development image
-	$(if $(filter environment command,$(firstword $(origin ENGINE))),,env -u ENGINE) $(DEV) setup $(if $(YES),--yes)
+setup: ## Prepare this computer: what it lacks, the sbd launcher, the engine, the VM devices' rule, the development image
+	$(if $(filter environment command,$(firstword $(origin ENGINE))),,env -u ENGINE) tools/dev/setup/install.sh $(if $(YES),--yes)
 
-GOALS := $(filter-out help foundation development enter setup clean,$(MAKECMDGOALS))
+GOALS := $(filter-out help help-all foundation development enter setup clean,$(MAKECMDGOALS))
 ifneq ($(GOALS),)
 .PHONY: $(GOALS)
 $(firstword $(GOALS)): development

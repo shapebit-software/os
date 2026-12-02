@@ -1,8 +1,8 @@
-"""Prepare this computer for developing ShapeBit (tools/README.md): check what
-the host needs, then do each step that is missing, saying what it does and
-asking before anything that needs root. Everything else runs in the
-development image, so the host needs only Git, Make, KVM, and a container
-engine. It runs on the host, with Python's standard library alone.
+"""Prepare this computer for developing ShapeBit (tools/README.md), after
+install.sh, which installs what the host needs, the sbd launcher, and runs
+this: do each step that is missing, saying what it does and asking before
+anything that needs root. Everything else runs in the development image. It
+runs on the host, with Python's standard library alone.
 
 1. The container engine: Docker, if this user may use it, else rootful Podman
    (`sudo podman`), kept in local.mk, which the Makefile includes and Git
@@ -11,9 +11,7 @@ engine. It runs on the host, with Python's standard library alone.
    (packages/wallpaper/backgrounds), as the checkout pins them.
 3. The VM devices' rule (testkit/vm-devices.rules), so that a VM may borrow
    this computer's cameras and Bluetooth radios.
-4. The sbd launcher (setup/sbd) in ~/.local/bin: `sbd GOAL` is make in the
-   checkout it is run in.
-5. The development image (make development), which every goal runs in.
+4. The development image (make development), which every goal runs in.
 
 Usage: make setup [YES=1]   (YES=1 answers yes to every question)"""
 
@@ -28,7 +26,6 @@ ROOT = HERE.parents[2]
 LOCAL = ROOT / "local.mk"
 RULE = ROOT / "testkit" / "vm-devices.rules"
 INSTALLED_RULE = pathlib.Path("/etc/udev/rules.d/70-vm-devices.rules")
-LAUNCHER = HERE / "sbd"
 
 
 def usable(path):
@@ -49,14 +46,6 @@ def engine(environ, which=shutil.which, socket=usable):
     return None, "install Docker or Podman (README.md#requirements)"
 
 
-def missing(which=shutil.which, device=usable):
-    """What the host lacks, which setup cannot install for it."""
-    lacks = [f"{tool}: install it (README.md#requirements)" for tool in ("git", "make") if not which(tool)]
-    if not device("/dev/kvm"):
-        lacks.append("/dev/kvm: turn on virtualization, and join the group kvm (sudo usermod -aG kvm $USER)")
-    return lacks
-
-
 HEADER = "# This computer's settings, which make setup writes; Git ignores this file."
 
 
@@ -64,10 +53,6 @@ def local_settings(text, chosen):
     """local.mk's text with ENGINE set to CHOSEN, keeping its other lines."""
     kept = [line for line in text.splitlines() if not line.startswith(("ENGINE", HEADER.split(",")[0]))]
     return "\n".join([HEADER, *kept, f"ENGINE ?= {chosen}"]) + "\n"
-
-
-def on_path(folder, environ):
-    return str(folder) in environ.get("PATH", "").split(os.pathsep)
 
 
 def ask(question, yes):
@@ -88,10 +73,6 @@ def run(*command):
 
 def setup(yes=False):
     ok, skipped = True, []
-    for lack in missing():
-        print(f"missing: {lack}")
-        ok = False
-
     chosen, why = engine(os.environ)
     if chosen is None:
         print(f"missing: a container engine: {why}")
@@ -113,26 +94,12 @@ def setup(yes=False):
     else:
         skipped.append("the VM devices' rule")
 
-    bin_dir = pathlib.Path.home() / ".local" / "bin"
-    target = bin_dir / "sbd"
-    if target.exists() and target.read_bytes() == LAUNCHER.read_bytes():
-        print(f"launcher: {target} is up to date")
-    elif ask(f"Install the sbd launcher in {target}?", yes):
-        bin_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(LAUNCHER, target)
-        target.chmod(0o755)
-        print(f"installed {target}")
-    else:
-        skipped.append("the sbd launcher")
-    if not on_path(bin_dir, os.environ):
-        print(f"note: {bin_dir} is not on PATH; add it in the shell's profile to type sbd anywhere")
-
     if ask("Build the development image now (make development; it takes a while the first time)?", yes):
         ok &= run("make", "-C", str(ROOT), "development", f"ENGINE={chosen}")
     else:
         skipped.append("the development image, which the first make goal builds")
     if skipped:
-        print(f"skipped: {', '.join(skipped)}; make setup again does them")
+        print(f"skipped: {', '.join(skipped)}; sbd setup again does them")
     print("ready: try sbd check" if ok else "not ready: see above")
     return ok
 

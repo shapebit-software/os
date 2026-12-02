@@ -41,12 +41,6 @@ def test_no_engine_says_what_to_install():
     assert setup.engine({}, tools(), lambda _: False) == (None, "install Docker or Podman (README.md#requirements)")
 
 
-def test_what_the_host_lacks():
-    assert setup.missing(tools("git", "make"), lambda _: True) == []
-    lacks = setup.missing(tools("git"), lambda _: False)
-    assert lacks[0].startswith("make:") and lacks[1].startswith("/dev/kvm:")
-
-
 def test_local_settings_replace_only_the_engine():
     once = setup.local_settings("", "docker")
     assert once == f"{setup.HEADER}\nENGINE ?= docker\n"
@@ -60,6 +54,15 @@ def test_local_settings_replace_only_the_engine():
 def test_the_launcher_finds_its_checkout_from_any_folder_in_it():
     assert launcher.checkout(ROOT / "packages" / "shell" / "quickshell") == ROOT
     assert launcher.checkout(pathlib.Path("/")) is None
+
+
+def test_outside_a_checkout_the_launcher_takes_the_recorded_one(tmp_path):
+    assert launcher.default({"HOME": str(tmp_path)}) is None
+    (tmp_path / "sbd").mkdir()
+    (tmp_path / "sbd" / "checkout").write_text(f"{ROOT}\n")
+    assert launcher.default({"HOME": "/nowhere", "XDG_CONFIG_HOME": str(tmp_path)}) == ROOT
+    (tmp_path / "sbd" / "checkout").write_text("/gone\n")
+    assert launcher.default({"XDG_CONFIG_HOME": str(tmp_path)}) is None
 
 
 def test_the_launcher_runs_make_in_the_checkout():

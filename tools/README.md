@@ -20,7 +20,7 @@ which has no copy of this tree.
 | `machine` | [machine.py](dev/machine.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too, from testkit ([machines.py](../testkit/machines.py)); [vm-devices.rules](../testkit/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
 | `sync` | [sync.py](dev/sync/sync.py) | `make sync`, `unsync`, and `watch` ([watch.sh](dev/sync/watch.sh)): installs this tree's features into a running ShapeBit; [apply.sh](dev/sync/apply.sh) is what it runs as root there. |
 | `simulate` | [simulator/](dev/simulator/README.md) | `make simulate`: the tree's desktop in a window, on fake system services. |
-| `setup` | [setup/](dev/setup/setup.py) | Prepares this computer: checks the host, chooses the engine (kept in the untracked `local.mk`), and, asking first, installs the VM devices' rule, the development image, and the [sbd launcher](dev/setup/sbd), which runs `make` from anywhere in a checkout. `make setup` runs it on the host. |
+| `setup` | [setup/](dev/setup/setup.py) | Prepares this computer, after [install.sh](dev/setup/install.sh) (Bash, as Python may be missing), which installs what the host lacks, clones the repository, and installs the [sbd launcher](dev/setup/sbd): chooses the engine (kept in the untracked `local.mk`), and, asking first, installs the VM devices' rule and the development image. `make setup` runs install.sh on the host. |
 | `e2e` | [e2e.py](dev/e2e/e2e.py) | `make test-e2e`, the end-to-end tests ([e2e](../e2e/README.md)), and `e2e needle`, which makes their needles. |
 
 Its tests are in [dev/tests/](dev/tests/): among them, that a package builds
@@ -62,9 +62,21 @@ what requires it, such as the shell.
 
 ## Getting started
 
-A computer needs KVM, Git, Make, OpenSSL, and Docker or Podman; nothing else
-is installed on it. One engine, `ENGINE`, builds and runs every image: Docker
-when this user may use it, else rootful Podman (`sudo podman`). `make setup`
+A computer needs KVM, Python, Git, Make, and Docker or Podman; nothing else
+is installed on it. One command installs them, asking first, on
+Debian/Ubuntu, Fedora, Arch, and their derivatives, and sets up the rest:
+
+```sh
+curl -fsSL https://shapebit.software/dev | bash   # or, in a checkout: make setup
+```
+
+The website serves [setup/install.sh](dev/setup/install.sh) from `main` at
+that address. It clones the repository to `~/ShapeBit/os` unless it runs in a
+checkout, installs the launcher, and runs `dev setup`; a new group, `kvm` or
+`docker`, takes a new sign-in first.
+
+One engine, `ENGINE`, builds and runs every image: Docker when this user may
+use it, else rootful Podman (`sudo podman`). `make setup`
 chooses it and keeps it in `local.mk`, which Git ignores; `ENGINE` in the
 environment wins. It also installs, asking first, the VM devices' rule
 ([Devices](#devices)), the `sbd` launcher in `~/.local/bin`, and the
@@ -72,12 +84,14 @@ development image:
 
 ```sh
 make setup    # once per computer; again after a change to it; YES=1 answers yes
-sbd check     # make check, from anywhere in the checkout
+sbd           # the everyday goals; sbd help-all lists every one
+sbd check     # make check, in the checkout it is run in
 ```
 
 The launcher is a copy of [setup/sbd](dev/setup/sbd), not of the tools: it
 runs the `make` of the checkout it is in, so every goal works with that tree's
-own code.
+own code. Outside a checkout, it runs that of the checkout that the setup
+recorded in `~/.config/sbd/checkout`, the first one set up, and says so.
 
 On the host, `make` builds the foundation and the development image the first
 time and whenever they change, then runs itself there with the same goals and

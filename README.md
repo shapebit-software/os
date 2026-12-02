@@ -9,16 +9,16 @@ to a login screen, which opens the [desktop](packages/shell/).
 ## Setup
 
 ```bash
-git clone https://github.com/shapebit-software/os.git
-cd os
-make setup
+curl -fsSL https://shapebit.software/dev | bash
 ```
 
-`make setup` checks what the computer needs, chooses the container engine,
-and, asking first, installs the VM devices' rule, the `sbd` launcher, and the
-development image. Then `sbd GOAL` is `make GOAL` from anywhere in the
-checkout, such as `sbd check` or `sbd vm`
-([tools](tools/README.md#getting-started)).
+It installs, asking first, what the computer lacks, clones this repository to
+`~/ShapeBit/os` (`bash -s -- FOLDER` for another), and installs the `sbd`
+launcher, the VM devices' rule, and the development image. Then `sbd GOAL` is
+`make GOAL`, such as `sbd check` or `sbd vm`: in the checkout it is run in, or
+that one elsewhere; `sbd` alone lists the everyday goals
+([tools](tools/README.md#getting-started)). In a checkout, `make setup` does
+the same.
 
 ## Development
 
@@ -39,12 +39,15 @@ The website lives in its own repository,
 
 ## Requirements
 
-A Linux x86-64 host with KVM, Git, Make, and Docker or Podman:
+A Linux x86-64 host with KVM, Python, Git, Make, and Docker or Podman:
 
 ```bash
-sudo dnf install git make podman      # Fedora
-sudo apt install git make docker.io   # Debian/Ubuntu
+sudo dnf install python3 git make podman      # Fedora
+sudo apt install python3 git make docker.io   # Debian/Ubuntu
+sudo pacman -S python git make docker         # Arch
 ```
+
+The setup installs them, asking first, on these and on their derivatives.
 
 One engine builds and runs every image. The default is `sudo podman`, because
 building the installer medium needs root; its service's socket must be the
