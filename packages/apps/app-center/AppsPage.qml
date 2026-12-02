@@ -82,10 +82,27 @@ Column {
         SettingsChoice {
             id: views
 
-            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            anchors { right: defaults.left; rightMargin: 18; verticalCenter: parent.verticalCenter }
             options: [page.allView, page.installedView]
             selected: page.view
             onPicked: value => page.view = value
+        }
+        // The apps that open each kind of file and link (DefaultApps.qml).
+        Text {
+            id: defaults
+
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            text: "Default apps"
+            color: defaultsHover.hovered ? Theme.textStrong : Theme.accentText
+            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+
+            TapHandler {
+                onTapped: Extensions.openPage("default-apps")
+            }
+            HoverHandler {
+                id: defaultsHover
+                cursorShape: Qt.PointingHandCursor
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// Settings > Licenses (extension.qml): each component's license texts under /usr/share/licenses,
+// Settings > About > Licenses (extension.qml): each component's license texts under /usr/share/licenses,
 // the optional models' included, read through licenses/viewer/licenses and shown verbatim.
 pragma ComponentBehavior: Bound
 import QtQuick

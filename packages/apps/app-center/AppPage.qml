@@ -313,6 +313,13 @@ Column {
         }
     }
 
+    // What it was allowed, and whether it starts at sign-in.
+    AppPermissions {
+        visible: page.mine !== null && (entries.length > 0 || autostart)
+        width: page.width
+        appId: page.mine !== null ? page.app.id ?? "" : ""
+    }
+
     function shownPermissions(): string {
         const permissions = app.permissions;
         if (permissions === undefined)

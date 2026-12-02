@@ -23,7 +23,8 @@ BuildArch:      noarch
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(updates)
-# The system's version (qs.account) and dates as the person reads them (qs.clock).
+# The system's version (qs.account), which About shows, and dates as the
+# person reads them (qs.clock).
 Requires:       shapebit-account = %{version}-%{release}
 Requires:       shapebit-clock = %{version}-%{release}
 

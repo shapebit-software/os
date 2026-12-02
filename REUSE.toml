@@ -73,6 +73,7 @@ path = [
   "packages/splash/sddm-splash.conf",
   "packages/updates/updater/os-update.*",
   "packages/updates/updater/os-update@.service",
+  "packages/updates/updater/os-rollback.service",
   "packages/updates/trust/**",
   "packages/wallpaper/choices/*.conf",
   "packages/wallpaper/choices/*.tmpfiles",

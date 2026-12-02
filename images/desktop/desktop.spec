@@ -15,6 +15,7 @@ BuildArch:      noarch
 
 # Every package, at this version, but the installer, which is the medium's
 # (images/desktop/test_composition.py checks that the list is complete).
+Requires:       shapebit-about = %{version}-%{release}
 Requires:       shapebit-account = %{version}-%{release}
 Requires:       shapebit-apps = %{version}-%{release}
 Requires:       shapebit-assistant = %{version}-%{release}
@@ -53,6 +54,7 @@ Requires:       shapebit-tray = %{version}-%{release}
 Requires:       shapebit-updates = %{version}-%{release}
 Requires:       shapebit-updates-shell = %{version}-%{release}
 Requires:       shapebit-user-extensions = %{version}-%{release}
+Requires:       shapebit-wallpaper = %{version}-%{release}
 Requires:       shapebit-wallpaper-shell = %{version}-%{release}
 Requires:       shapebit-welcome = %{version}-%{release}
 Requires:       shapebit-windows = %{version}-%{release}

@@ -22,7 +22,7 @@ The [source repository](https://github.com/shapebit-software/os) lists the
 license of every file in `REUSE.toml`. Fedora, the Linux kernel, and the other
 software that ShapeBit includes keep their own licenses.
 
-**Settings > Licenses** shows the license of every component on your
+**Settings > About > Licenses** shows the license of every component on your
 computer, and of each extra, also before you download it.
 
 ## Sources
@@ -33,7 +33,7 @@ code of everything else in a release is published next to it, for as long as
 that release can be downloaded:
 
 - **The system**: the version your computer runs is `IMAGE_VERSION` in
-  `/etc/os-release`, and Settings > Licenses names its sources. Download them
+  `/etc/os-release`, and Settings > About > Licenses names its sources. Download them
   with:
 
   ```sh
@@ -69,7 +69,7 @@ The ShapeBit logo, wordmark, mascot, and other original brand artwork are
 copyrighted and are not covered by any of ShapeBit's open licenses.
 You may pass them on only unmodified, inside an unmodified copy of ShapeBit OS
 or its installer; a modified version must remove or replace them and must not
-be called ShapeBit. Settings > Licenses shows these terms beside ShapeBit's
+be called ShapeBit. Settings > About > Licenses shows these terms beside ShapeBit's
 licenses, as `LicenseRef-Brand.txt`. The ShapeBit name and logo may also be protected under applicable
 trademark law. No trademark rights are granted by the software or
 documentation licenses.

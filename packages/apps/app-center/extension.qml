@@ -23,9 +23,19 @@ Extension {
         { id: "apps", name: "Apps", icon: "M2.4 2.4h4.4v4.4H2.4zM9.2 2.4h4.4v4.4H9.2zM2.4 9.2h4.4v4.4H2.4zM9.2 9.2h4.4v4.4H9.2z",
           group: "system", before: "downloads", component: store, wide: true, rows: [
             { label: "Apps", detail: "Find, install, and remove apps", value: "Open", open: () => Extensions.openSection("apps") },
+            { label: "Default apps", detail: "The apps that open links, email, music, videos, photos, and PDFs",
+              value: "Change", open: () => Extensions.openPage("default-apps") },
         ] },
     ]
-    pages: ({ "app": { title: "App details", section: "apps", component: details } })
+    pages: ({
+        "app": { title: "App details", section: "apps", component: details },
+        // Only the kinds that more than one installed app opens.
+        "default-apps": { title: "Default apps", section: "apps", rows: DefaultApps.choices.length
+            ? DefaultApps.choices.map(k => ({ label: k.name, detail: k.detail, kind: "select",
+                options: k.apps.map(id => [DefaultApps.nameOf(id), id]), selected: k.current,
+                select: id => DefaultApps.set(k, id) }))
+            : [{ label: "Nothing to choose", detail: "Each kind of file and link has only one app that opens it", kind: "info" }] },
+    })
     // The apps' daily updates (flatpak/app-update.timer), in Settings > Updates.
     rows: ({ updates: [{ label: "Apps", detail: "Updated automatically every day", kind: "info" }] })
     welcome: [

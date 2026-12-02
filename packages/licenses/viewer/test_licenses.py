@@ -1,4 +1,4 @@
-"""Settings > Licenses must read only license texts."""
+"""Settings > About > Licenses must read only license texts."""
 
 import gzip
 import importlib.machinery

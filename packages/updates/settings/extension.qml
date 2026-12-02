@@ -6,14 +6,12 @@
 import QtQuick
 import qs.updates
 import qs.services
-import qs.account
 
 Extension {
     name: "updates"
     api: 2
     sections: [
         { id: "updates", name: "Updates", icon: "M13 8a5 5 0 1 1-1.5-3.6M11.8 1.8v2.8H9", group: "system", after: "downloads", rows: [
-            { label: "System", detail: Account.system, value: OsUpdate.describe(OsUpdate.version) },
             { label: "System updates", detail: OsUpdate.stateText,
               value: OsUpdate.checking ? "Checking…" : "Check now",
               open: () => OsUpdate.checking || OsUpdate.checkNow() },

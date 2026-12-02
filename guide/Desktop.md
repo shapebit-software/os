@@ -109,7 +109,8 @@ across them:
   Network, and Bluetooth, each only when the computer has it. Mark a Wi-Fi
   network **metered**, such as a phone's hotspot, and updates wait for
   another.
-- **System**: Apps, Downloads, Updates, and Licenses.
+- **System**: About (the computer, its storage and security, and the
+  licenses), Apps, Downloads, and Updates.
 
 Then **Extensions** turns the desktop's parts on and off. Settings for the
 whole computer, such as the system language and time zone, ask for an

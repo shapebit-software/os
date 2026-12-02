@@ -11,6 +11,6 @@ Rules:
   them and updates without them.
 - An extra is downloaded once for everyone on the computer, checked against
   its known hashes, and only administrators may add or remove it.
-- Its license texts and credits are in the image, so Settings > Licenses
+- Its license texts and credits are in the image, so Settings > About > Licenses
   shows them before it is downloaded, and each downloaded extra keeps them in
   its `NOTICE` ([packages/licenses](../licenses/README.md)).

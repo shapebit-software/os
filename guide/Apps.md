@@ -29,8 +29,13 @@ you look for isn't sent anywhere.
 Apps install into your own account. Removing one asks first, and keeps the
 app's data unless you choose to delete it. Built-in apps can't be removed.
 
-Apps update every day in the background; a running app gets its update the
-next time it opens.
+Apps update every day in the background, but not on a metered network; a
+running app gets its update the next time it opens.
+
+**Default apps**, at the top of Settings > Apps, chooses which app opens
+links, email, music, videos, photos, and PDFs, where more than one can. An
+app's page shows what it was allowed, such as running in the background or
+the camera: change it, or forget it so that the app asks again.
 
 ## Browsers
 

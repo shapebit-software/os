@@ -1,4 +1,4 @@
-# Licenses: Settings > Licenses, and the license notices
+# Licenses: Settings > About > Licenses, and the license notices
 # that some installed Fedora packages lack, taken from their exact source RPMs
 # by notices/collect.py into /usr/share/licenses/<package>/.
 # Built last in the image build (images/desktop/Containerfile), where the
@@ -11,7 +11,7 @@
 Name:           shapebit-licenses
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
-Summary:        Licenses: Settings > Licenses, and the notices some packages lack
+Summary:        Licenses: Settings > About > Licenses, and the notices some packages lack
 # ShapeBit's, for the reader; each notice is under the terms of
 # the package whose folder holds it: the licenses of the installed packages
 # that the collector's rules are for.
@@ -24,20 +24,22 @@ BuildRequires:  make
 
 %description
 The reader of every component's license texts that
-Settings > Licenses shows; and the license notices that some installed Fedora
+Settings > About > Licenses shows; and the license notices that some installed Fedora
 packages lack, from their exact source RPMs. It shares each folder in
 /usr/share/licenses with the package the notices are for.
 
 %package shell
-Summary:        Settings > Licenses, the shell extension qs.licenses
+Summary:        Settings > About > Licenses, the shell extension qs.licenses
 License:        GPL-3.0-or-later
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(licenses)
 Requires:       shapebit-account = %{version}-%{release}
+# Its rows and page are in Settings > About.
+Requires:       shapebit-about = %{version}-%{release}
 
 %description shell
-Settings > Licenses, which reads every component's license texts: apart, so
+Settings > About > Licenses, which reads every component's license texts: apart, so
 that the installer's medium keeps the texts without the shell.
 
 %prep

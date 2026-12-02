@@ -103,7 +103,7 @@ NOTHING_TO_LICENSE = {
 def shapebits(sh):
     """ShapeBit's own packages (packages/, vendor ShapeBit): each carries the
     texts of the licenses its License names in its own folder,
-    /usr/share/licenses/shapebit-NAME, which Settings > Licenses lists once,
+    /usr/share/licenses/shapebit-NAME, which Settings > About > Licenses lists once,
     as "shapebit" (below)."""
     lines = sh("rpm -qa --qf '%{NAME} %{VENDOR}\\n'").splitlines()
     return {line.split()[0] for line in lines if line.endswith(" ShapeBit")}
@@ -137,7 +137,7 @@ def test_brand_artwork_comes_with_the_brands_terms(sh):
 
 
 def test_every_installed_package_has_its_license_text(sh, shapebits):
-    # Settings > Licenses lists a package, or a package of the same source, for
+    # Settings > About > Licenses lists a package, or a package of the same source, for
     # each text it finds; a package that is in neither has no text in the image.
     listed = {c["name"] for c in json.loads(sh("/usr/libexec/desktop/licenses list"))["components"]}
     sources = {}
