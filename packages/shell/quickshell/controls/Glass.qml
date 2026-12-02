@@ -2,7 +2,7 @@
 // (roles, its bar's: Theme.onWallpaper). Over a dark wallpaper, a faint light
 // pane with a soft shadow; over a light one, frosted white with a thin ring,
 // since a faint pane does not show there and a shadow reads as a smudge.
-// Following the appearance (Theme.barsFollowAppearance), the theme's own
+// On a bar that takes the theme's colors (Theme.followsTheme), the theme's own
 // glass, as a popover's, with a ring and a shadow, which reads on any
 // wallpaper.
 import QtQuick
@@ -19,7 +19,7 @@ Item {
 
     RectangularShadow {
         anchors.fill: parent
-        visible: Theme.barsFollowAppearance || glass.roles !== Theme.overLight
+        visible: pane.own || glass.roles !== Theme.overLight
         offset.y: 6
         blur: 16
         radius: pane.radius
@@ -28,7 +28,7 @@ Item {
     Rectangle {
         id: pane
 
-        readonly property bool own: Theme.barsFollowAppearance
+        readonly property bool own: Theme.followsTheme(glass)
         readonly property bool frosted: !own && glass.roles === Theme.overLight
 
         anchors.fill: parent

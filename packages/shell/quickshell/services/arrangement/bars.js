@@ -5,7 +5,7 @@
 // is off the bars, keeping where it goes back to; "full" or "half" size;
 // whether it shows "always" or only when "needed", for an item that is not
 // always; and on "all" screens or the "primary" one. Each bar has a record
-// too, { edge, style, fill, size, screens } (Shell.qml). A move returns the
+// too, { edge, style, fill, colors, size, screens } (Shell.qml). A move returns the
 // records it changes, as { id: { key: value } }, and changes none it is
 // given.
 .pragma library
@@ -191,6 +191,13 @@ function migrate(changes) {
         bars.dock = Object.assign(bars.dock || {}, { edge: next.dock });
     if (next.barBackground !== undefined)
         bars.system = Object.assign(bars.system || {}, { fill: next.barBackground });
+    // One choice for every bar, before each had its own.
+    if (next.barColors !== undefined) {
+        ["system", "dock"].forEach(function (name) {
+            bars[name] = Object.assign(bars[name] || {}, { colors: next.barColors === "Appearance" ? "Theme" : "Wallpaper" });
+        });
+        delete next.barColors;
+    }
     if (Object.keys(bars).length)
         next.bars = bars;
     var items = next.items || {};

@@ -27,7 +27,9 @@ PanelWindow {
     // Its band's fill, none for a bar that floats, and the roles of its items
     // over it or the wallpaper (Theme.over).
     readonly property string bandFill: dock ? "None" : Shell.bar(name).fill ?? "None"
-    readonly property Roles wallpaperRoles: Theme.over(edge, bandFill)
+    // Its colors: "Wallpaper", by how light it is behind, or the "Theme"'s.
+    readonly property string barColors: Shell.bar(name).colors ?? "Wallpaper"
+    readonly property Roles wallpaperRoles: Theme.over(edge, bandFill, barColors)
     // The size of the items across the window.
     readonly property int size: Shell.sizeOf(name)
     // How far the bar reaches into the screen, where panels open.
@@ -92,7 +94,7 @@ PanelWindow {
         width: window.vertical ? window.depth : window.width
         height: window.vertical ? window.height : window.depth
         visible: !window.dock
-        color: Theme.barFill(window.bandFill)
+        color: Theme.barFill(window.bandFill, window.barColors)
     }
 
     // A click on the bar but off its items closes the open panel, and the

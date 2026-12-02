@@ -59,10 +59,11 @@ own, `~/.local/share/desktop/themes`; the system's, which packages add,
 and ShapeBit's, `builtin/`. The shell's settings choose one for the light
 appearance and one for the dark (`lightTheme`, `darkTheme`); a theme that is
 gone, or of the other kind, gives way to ShapeBit's of that kind.
-Each theme colors its bars once, in its kind (`[bar]`). The setting
-`barColors` says whose bars show: by the wallpaper, the light theme's over a
-light edge and the dark theme's over a dark one, both at once; or by the
-appearance, the shown theme's; the dock's buttons on its glass (`surface`).
+Each theme colors its bars once, in its kind (`[bar]`). Each bar's
+`colors` (the shell's `bars`) says whose show: by the "Wallpaper", the light
+theme's over a light edge and the dark theme's over a dark one, both at
+once; or the "Theme"'s, the shown theme's, the dock's buttons on its glass
+(`surface`).
 
 `theme-import add FILE` keeps a person's theme: it refuses one that is not
 TOML, is larger than 64 KB, takes a name of ShapeBit's (`shapebit-…`) or the

@@ -251,6 +251,9 @@ Singleton {
             ...(floats(name) ? [] : [{ label: `${label} background`, detail: "Fill behind its items", kind: "choice",
               options: ["None", "Glass", "Solid"], selected: bar(name).fill ?? "None",
               select: o => setBar(name, { fill: o }) }]),
+            { label: `${label} colors`, detail: "Its text and icons: light or dark by the wallpaper behind it, or the theme's", kind: "choice",
+              options: ["Wallpaper", "Theme"], selected: bar(name).colors ?? "Wallpaper",
+              select: o => setBar(name, { colors: o }) },
         ];
     }
 

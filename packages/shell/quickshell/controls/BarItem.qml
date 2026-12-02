@@ -21,7 +21,7 @@ Item {
     readonly property bool vertical: bar?.vertical ?? false
     // The roles of its text and icons, over the wallpaper or its bar's fill
     // (ShellBar.wallpaperRoles), which its Icons take (Theme.onWallpaper).
-    readonly property Roles wallpaperRoles: bar?.wallpaperRoles ?? Theme.over("", "None")
+    readonly property Roles wallpaperRoles: bar?.wallpaperRoles ?? Theme.over("", "None", "Wallpaper")
     readonly property string screenName: bar?.modelData?.name ?? ""
 
     // Whether a panel is open on this item's screen.

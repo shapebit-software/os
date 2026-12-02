@@ -27,7 +27,7 @@ menu.
 In **Settings > Shell**, drag any item to another place, hide it, or make a
 dock button half size, so that two share a place. Click an item for its
 options, such as showing only on the main screen. Each bar can move to any
-edge and change its size. **Reset shell settings** brings back the bars and
+edge, change its size, and take its colors from the wallpaper or the theme. **Reset shell settings** brings back the bars and
 items as they first were, and a setting you changed shows **Reset** beside
 it.
 
@@ -35,8 +35,8 @@ it.
 
 **Settings > Desktop > Appearance** makes the popovers, panels, and windows
 light or dark, or follows the wallpaper. Each appearance has a theme, a set
-of colors: choose ShapeBit's, or add your own ([Themes](Themes.md)). The bars
-and the dock follow the wallpaper behind them, or the appearance.
+of colors: choose ShapeBit's, or add your own ([Themes](Themes.md)). Each bar
+follows the wallpaper behind it, or the theme.
 
 ## Workspaces and windows
 

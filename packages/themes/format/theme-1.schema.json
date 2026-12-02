@@ -61,7 +61,7 @@
     },
     "bar": {
       "$ref": "#/$defs/roles",
-      "description": "The bars, the dock's buttons, and what else the shell draws over the wallpaper: on a wallpaper of the theme's kind, and the dock's buttons on the theme's own glass when the bars follow the appearance."
+      "description": "The bars, the dock's buttons, and what else the shell draws over the wallpaper: on a wallpaper of the theme's kind, and the dock's buttons on the theme's own glass where a bar takes the theme's colors."
     }
   },
   "$defs": {

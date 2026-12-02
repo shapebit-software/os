@@ -137,6 +137,13 @@ TestCase {
         verify(migrated.zones === undefined && migrated.halfItems === undefined);
     }
 
+    function test_one_choice_of_colors_for_every_bar_becomes_each_bars() {
+        const migrated = Bars.migrate({ barColors: "Appearance", bars: { dock: { edge: "Left" } } });
+        compare(migrated.bars, { system: { colors: "Theme" }, dock: { edge: "Left", colors: "Theme" } });
+        verify(migrated.barColors === undefined);
+        compare(Bars.migrate({ barColors: "Wallpaper" }).bars.dock, { colors: "Wallpaper" });
+    }
+
     function test_the_earlier_defaults_are_no_change() {
         const migrated = Bars.migrate({
             systemBar: "Top", dock: "Bottom", barBackground: "None", hiddenItems: [], halfItems: ["capture", "dictation"],

@@ -8,11 +8,10 @@
   "appearance": "Automatic",
   "lightTheme": "shapebit-light",
   "darkTheme": "shapebit-dark",
-  "barColors": "Wallpaper",
   "reduceMotion": false,
   "bars": {
-    "system": { "label": "System bar", "edge": "Top", "style": "band", "fill": "None", "size": 30, "screens": "all" },
-    "dock": { "label": "Dock", "edge": "Bottom", "style": "floating", "fill": "None", "size": 60, "screens": "all" }
+    "system": { "label": "System bar", "edge": "Top", "style": "band", "fill": "None", "colors": "Wallpaper", "size": 30, "screens": "all" },
+    "dock": { "label": "Dock", "edge": "Bottom", "style": "floating", "fill": "None", "colors": "Wallpaper", "size": 60, "screens": "all" }
   },
   "items": {},
   "quickActions": "Buttons",
