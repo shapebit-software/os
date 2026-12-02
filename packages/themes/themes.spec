@@ -21,7 +21,7 @@ module that reads them, which the shell, the lock screen, the login screen,
 and the installer use.
 
 %package shell
-Summary:        The themes in the shell: their choice in Settings > Desktop, and one's own
+Summary:        The themes in the shell: their choice in Settings > Appearance, and one's own
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 # Adding the person's own themes (importing/theme-import): the schema's checks.
@@ -30,7 +30,7 @@ Requires:       python3-jsonschema
 Provides:       shell-extension(themes)
 
 %description shell
-The themes of the light and the dark appearance in Settings > Desktop, the
+The themes of the light and the dark appearance in Settings > Appearance, the
 Themes page to choose them, see them for a moment, and add one's own, and
 theme-import, which checks and keeps those: the shell extension qs.themes,
 apart, so that the login screen and the installer's medium have the themes

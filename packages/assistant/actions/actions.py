@@ -539,7 +539,7 @@ def set_keyboard_layout(context, layout):
     def do():
         before = context.shell("keyboardLayout")
         if context.shell("setKeyboardLayout", code) != "true":
-            raise Failed(f"The {code} layout isn't among the keyboards in Settings > Language.")
+            raise Failed(f"The {code} layout isn't among the keyboards in Settings > Keyboard.")
         return f"The keyboard layout is {code}.", lambda: context.shell("setKeyboardLayout", before)
 
     return Plan(f"Switch the keyboard to {code}", do)

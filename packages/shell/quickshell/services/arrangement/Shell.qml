@@ -6,7 +6,7 @@
 // (bars.js): the shell places its own (its defaults' items) and each
 // extension its items (Extension.qml, an item's `place`); Settings.items
 // keeps what the person moved, over that. On a bar as deep as the dock,
-// buttons can be half size, two to a slot. Settings > Shell changes it
+// buttons can be half size, two to a slot. Settings > Bars changes it
 // (ShellEditor.qml), through the functions here.
 //
 // A button that opens a panel tells where it is on the screen, and the panel
@@ -70,7 +70,7 @@ Singleton {
     property real depth
     // The workspace whose layout menu is open, by id.
     property int workspace
-    // The item selected in Settings > Shell's layout, by id, whose options
+    // The item selected in Settings > Bars's layout, by id, whose options
     // Settings lists (optionsOf).
     property string editing
 
@@ -207,7 +207,7 @@ Singleton {
             && (records[item]?.show === "always" || (entry.needed ?? true));
     }
 
-    // The options of an item that Settings > Shell lists when it is
+    // The options of an item that Settings > Bars lists when it is
     // selected (editing), as Settings' rows: those every item has,
     // whether it always shows and on which screens, then its own
     // (Extension.qml's options).
@@ -233,9 +233,9 @@ Singleton {
         return floats(name) ? { Small: 48, Normal: 60, Large: 72 } : { Small: 26, Normal: 30, Large: 36 };
     }
 
-    // A bar's options in Settings > Shell, as Settings' rows: its edge, its
+    // A bar's options in Settings > Bars, as Settings' rows: its edge, its
     // size, on which screens, and a band's fill.
-    // A bar's colors in Settings > Desktop, below the theme: its text, icons,
+    // A bar's colors in Settings > Bars, after its options: its text, icons,
     // and glass light or dark by the wallpaper behind it, with the theme, or
     // always light or dark, in the light or the dark theme's colors.
     function colorsRow(name: string): var {

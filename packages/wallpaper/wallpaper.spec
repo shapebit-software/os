@@ -26,7 +26,7 @@ person's choice, /var/lib/wallpaper/USER, which the login screen reads, made
 theirs at their sign-in.
 
 %package shell
-Summary:        The wallpaper in the shell: below every window, and its choice in Settings > Desktop
+Summary:        The wallpaper in the shell: below every window, and its choice in Settings > Appearance
 License:        GPL-3.0-or-later AND MIT
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
@@ -42,7 +42,7 @@ Requires:       qt6-qtimageformats
 Provides:       shell-extension(wallpaper)
 
 %description shell
-The wallpaper below every window, and its choice in Settings > Desktop, the
+The wallpaper below every window, and its choice in Settings > Appearance, the
 shell extension qs.wallpaper: apart, so that the login screen and the
 installer's medium have the wallpapers without the shell.
 

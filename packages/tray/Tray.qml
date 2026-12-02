@@ -1,7 +1,7 @@
 // The applications running in the background that show an icon for it
 // (StatusNotifierItem, which Quickshell watches for): their icons stand on a
 // bar (TrayIcons.qml), side by side or stacked, as the person chooses in
-// Settings > Shell, kept in ~/.config/desktop/tray.json (SettingsFile.qml),
+// Settings > Bars, kept in ~/.config/desktop/tray.json (SettingsFile.qml),
 // and each one's menu opens as a panel (TrayMenu.qml).
 pragma Singleton
 import QtQuick

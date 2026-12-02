@@ -1,7 +1,7 @@
-// The bars' layout in Settings > Shell, as in the demo: a small screen with
+// The bars' layout in Settings > Bars, as in the demo: a small screen with
 // the wallpaper and the bars on their edges, each with its start, center,
 // and end; below it, what can be done with the selected item; and below
-// that the hidden items, on neither bar. Settings > Shell lists the selected
+// that the hidden items, on neither bar. Settings > Bars lists the selected
 // item's options after it (Shell.optionsOf).
 //
 // An item dragged onto a bar's start, center, or end moves to where the line
@@ -25,7 +25,7 @@ Item {
     property string dragged
     property string over
     property int at: -1
-    // The selected item, by id, whose options Settings > Shell lists below
+    // The selected item, by id, whose options Settings > Bars lists below
     // (Shell.editing), and where it is (Shell.find).
     readonly property string selected: Shell.editing
     readonly property var place: selected ? Shell.find(selected) : null

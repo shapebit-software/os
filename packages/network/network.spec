@@ -39,7 +39,7 @@ Wi-Fi networks with the password the person types, through NetworkManager,
 and pairs Bluetooth devices, through BlueZ.
 
 %package shell
-Summary:        The network in the shell: its panel, Settings > Network, Welcome's step
+Summary:        The network in the shell: its panel, Settings > Wi-Fi & Network and Bluetooth, Welcome's step
 License:        GPL-3.0-or-later
 BuildArch:      noarch
 Requires:       %{name} = %{version}-%{release}

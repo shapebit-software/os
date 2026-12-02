@@ -1,5 +1,5 @@
 // The keyboard layouts of the session and the active one, from the
-// compositor, which has them from the person's choice (Settings > Language >
+// compositor, which has them from the person's choice (Settings > Keyboard >
 // Keyboards), kept in ~/.config/desktop/language.json (SettingsFile.qml).
 pragma Singleton
 import QtQuick

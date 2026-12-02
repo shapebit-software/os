@@ -1,4 +1,4 @@
-// The wallpaper in Settings > Desktop: what it is now, with its title over
+// The wallpaper in Settings > Appearance: what it is now, with its title over
 // it, which a click opens the Wallpapers page from (WallpapersPage.qml): a
 // wide control of a row (SettingsRow.qml).
 import QtQuick

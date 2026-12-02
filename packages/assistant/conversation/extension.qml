@@ -32,8 +32,9 @@ Extension {
     name: "assistant"
     api: 2
     sections: [
-        // The models and the downloads of the one on this computer, how it
-        // loads, what it can do, and what it may do unasked; then where it shows.
+        // The models and the downloads of the one on this computer, and how
+        // it loads; then pages: its voice, what it can do, what it may do
+        // unasked, and where it shows.
         { id: "assistant", name: "Assistant", icon: Assistant.icon, group: "personal", after: "account", rows: [
             { label: "Models", detail: "Gemma on this computer",
               value: Assistant.model?.name ?? "None", open: () => Extensions.openPage("assistant-models") },
@@ -44,6 +45,25 @@ Extension {
                   : `Shortly after sign-in, to answer at once; it keeps about ${modelMemory} of memory in use`,
               options: ["After sign-in", "When used"], selected: Assistant.loading === "used" ? "When used" : "After sign-in",
               select: o => Assistant.setLoading(o === "When used" ? "used" : "ready") }] : []),
+            { label: "Voice & Dictation", detail: "The speech model for dictation and voice, and the sounds they make",
+              value: "", open: () => Extensions.openPage("assistant-voice") },
+            { label: "Skills and tools", detail: "What the assistant knows how to do, and skills of your own",
+              value: `${Assistant.skills.length} ${Assistant.skills.length === 1 ? "skill" : "skills"} · ${Assistant.tools.length} tools`,
+              open: () => Extensions.openPage("assistant-skills") },
+            { label: "Permissions", detail: "What it may do without asking, and the activity log",
+              value: `${Assistant.grants.length} of ${Object.keys(Assistant.groups).length} allowed`,
+              open: () => Extensions.openPage("assistant-permissions") },
+            { label: "Panel", detail: "Where the assistant's panel shows, and the edge that opens it",
+              value: AssistantSettings.docked ? "Beside the windows" : "Over the windows",
+              open: () => Extensions.openPage("assistant-panel") },
+        ] }
+    ]
+    pages: ({
+        "assistant-models": { title: "Models", section: "assistant", component: modelsPage },
+        "assistant-skills": { title: "Skills and tools", section: "assistant", component: skillsPage },
+        // When the speech model loads and frees, and the sounds of voice; dictation
+        // adds its own (packages/dictation).
+        "assistant-voice": { title: "Voice & Dictation", section: "assistant", rows: [
             { label: "Sound when it hears you", detail: "A soft sound as soon as it takes what you said, before the answer comes",
               kind: "toggle", on: AssistantSettings.sounds, toggle: () => AssistantSettings.sounds = !AssistantSettings.sounds },
             ...(Dictation.available ? [{ label: "Load the speech model", kind: "choice",
@@ -57,21 +77,13 @@ Extension {
               options: ["5 min", "10 min", "20 min", "1 hour"],
               selected: DictationSettings.speechModelMinutes === 60 ? "1 hour" : `${DictationSettings.speechModelMinutes} min`,
               select: o => DictationSettings.speechModelMinutes = o === "1 hour" ? 60 : parseInt(o) }] : []),
-            { label: "Skills and tools", detail: "What the assistant knows how to do, and skills of your own",
-              value: `${Assistant.skills.length} ${Assistant.skills.length === 1 ? "skill" : "skills"} · ${Assistant.tools.length} tools`,
-              open: () => Extensions.openPage("assistant-skills") },
-            { label: "Permissions", detail: "What it may do without asking, and the activity log",
-              value: `${Assistant.grants.length} of ${Object.keys(Assistant.groups).length} allowed`,
-              open: () => Extensions.openPage("assistant-permissions") },
+        ] },
+        "assistant-panel": { title: "Panel", section: "assistant", rows: [
             { label: "Panel beside the windows", detail: "The assistant's panel takes its own room at the right, and windows retile beside it",
               kind: "toggle", on: AssistantSettings.docked, toggle: () => AssistantSettings.docked = !AssistantSettings.docked },
             { label: "Right edge opens the panel", detail: "Push the pointer against the middle of the screen's right edge",
               kind: "toggle", on: AssistantSettings.edge, toggle: () => AssistantSettings.edge = !AssistantSettings.edge },
-        ] }
-    ]
-    pages: ({
-        "assistant-models": { title: "Models", section: "assistant", component: modelsPage },
-        "assistant-skills": { title: "Skills and tools", section: "assistant", component: skillsPage },
+        ] },
         "assistant-permissions": { title: "Permissions", section: "assistant", rows: [
             // What the assistant may do without asking; the rest asks every time.
             ...Object.keys(Assistant.groups).map(g => ({ label: Assistant.groups[g], kind: "toggle",
@@ -83,7 +95,6 @@ Extension {
               select: o => Assistant.setRetention(o === "Always" ? 0 : parseInt(o)) },
             { label: "Clear the activity log", detail: "Conversations stay; delete them from the assistant's list", value: "Clear",
               open: () => Assistant.clearHistory() },
-        
         ] },
     })
     surfaces: [dock, edge, voicePill]

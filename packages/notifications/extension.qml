@@ -26,7 +26,7 @@ Extension {
     shortcuts: ({ "notifications": screen => Shell.request("notifications", screen) })
     sections: [
         // Do Not Disturb, and how long it stays on, and each application that has sent a notification.
-        { id: "notifications", name: "Notifications", group: "desktop", after: "shell",
+        { id: "notifications", name: "Notifications", group: "desktop", after: "bars",
           icon: "M4 10V6.2a4 4 0 0 1 8 0V10l1.2 1.4H2.8zM6.6 12.4a1.5 1.5 0 0 0 2.8 0", rows: [
             { label: "Do Not Disturb", kind: "toggle", on: NotificationsSettings.doNotDisturb,
               detail: !NotificationsSettings.doNotDisturb ? "Holds banners back, except critical ones; they stay in the notifications"

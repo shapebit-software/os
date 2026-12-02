@@ -1,5 +1,5 @@
 // Dictation's pill (extension.qml's surfaces), in the bottom right corner of the focused screen, only with
-// no button to show the state (Settings > Shell, or the hot corner), so that an
+// no button to show the state (Settings > Bars, or the hot corner), so that an
 // open microphone is never out of sight. It never takes the keyboard, so the
 // application keeps its text field.
 pragma ComponentBehavior: Bound

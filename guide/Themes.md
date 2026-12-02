@@ -2,7 +2,7 @@
 
 ## Light and dark
 
-**Settings > Desktop > Theme** makes the popovers, panels, and windows, such
+**Settings > Appearance > Theme** makes the popovers, panels, and windows, such
 as Settings, light or dark:
 
 - **Automatic** follows the wallpaper: light over a light wallpaper, dark over
@@ -11,18 +11,18 @@ as Settings, light or dark:
 
 Apps follow along: those that support a dark style switch with it.
 
-Below it, each bar has its own **colors**: the system bar's, and the dock's,
-which also color its buttons and the quick actions:
+In **Settings > Bars**, each bar has its own **colors**: the system bar's,
+and the dock's, which also color its buttons and the quick actions:
 
 - **Wallpaper**: its text is dark where the wallpaper behind it is light, and
   light where it is dark, so it reads whatever the theme.
-- **Theme**: light or dark with the Theme above.
+- **Theme**: light or dark with the Theme in Appearance.
 - **Light** or **Dark**: always that one, such as a dark dock with a light
   theme.
 
 Theme, Light, and Dark use your themes' colors. A bar keeps its background:
 with none, its text stands straight on the wallpaper, so choose **Glass** or
-**Solid** for it in **Settings > Shell** where the wallpaper makes it hard to
+**Solid** for it, beside its colors, where the wallpaper makes it hard to
 read.
 
 ## Choosing a theme

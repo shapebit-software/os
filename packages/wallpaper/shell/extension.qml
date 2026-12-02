@@ -1,7 +1,7 @@
 // What the wallpaper adds to the shell (packages/shell/quickshell/services/arrangement/Extension.qml),
 // which its package installs as the shell's extensions/wallpaper.qml, with
 // its QML as the module qs.wallpaper beside it: the wallpaper below every
-// window, what it is in Settings > Desktop, the Wallpapers page to choose
+// window, what it is in Settings > Appearance, the Wallpapers page to choose
 // one and add one's own, and the backdrop it provides to what shows the
 // empty desktop, such as Settings and the lock screen.
 import QtQuick
@@ -13,11 +13,11 @@ Extension {
     name: "wallpaper"
     api: 2
     surfaces: [wallpaper]
-    rows: ({ desktop: [
+    rows: ({ appearance: [
         { label: "Wallpaper", detail: "", kind: "wide", control: row, open: () => Extensions.openPage("wallpapers") },
     ] })
     pages: ({
-        "wallpapers": { title: "Wallpapers", section: "desktop", component: page },
+        "wallpapers": { title: "Wallpapers", section: "appearance", component: page },
     })
     provides: ({ backdrop: backdrop })
 

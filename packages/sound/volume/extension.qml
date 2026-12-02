@@ -37,7 +37,7 @@ Extension {
             place: { bar: "system", align: "end", order: 20 } },
     })
     sections: [
-        { id: "sound", name: "Sound", group: "devices",
+        { id: "sound", name: "Sound", group: "devices", after: "mouse",
           icon: "M10.8 5.9a3 3 0 0 1 0 4.2M12.7 4.2a5.6 5.6 0 0 1 0 7.6M3 6.2h2.2L8.6 3.4v9.2L5.2 9.8H3z", rows: [
             { label: "Output", detail: Audio.output?.description ?? "No device",
               value: `${Math.round((Audio.output?.audio?.volume ?? 0) * 100)}%` },

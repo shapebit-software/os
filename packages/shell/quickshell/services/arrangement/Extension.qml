@@ -50,9 +50,9 @@ QtObject {
     // "end", order: 20, size: "half" }. `kind` is "button", which can be half
     // size, or "widget"; `needed`, false while there is nothing to show, such
     // as the battery without one; `apart`, how far it stands from a widget
-    // before it on a band, 8 px unless set; `sample`, what Settings > Shell's
+    // before it on a band, 8 px unless set; `sample`, what Settings > Bars's
     // layout shows for it without an icon, a text or a Component; `options`,
-    // its own rows, as Settings' (SettingsRow.qml), which Settings > Shell
+    // its own rows, as Settings' (SettingsRow.qml), which Settings > Bars
     // shows when it is selected, after those every item has; `keepsOpen`, whether its panel
     // stays open for a click on a bar off any item; and a `required` one
     // cannot be hidden.

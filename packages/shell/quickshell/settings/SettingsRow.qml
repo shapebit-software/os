@@ -16,6 +16,8 @@
 //   wide        { control }: the same, below the labels, as wide as the row
 //   info        nothing beside the text
 //   button      { action, run() }: a button that does it
+//   heading     a group's name over the rows that follow, which the search
+//               leaves out
 //
 // A row of a setting that can be set back to its default also has
 // { changed, reset() }: while it differs, a Reset link beside its label.
@@ -31,8 +33,15 @@ Item {
     required property var modelData
     readonly property string kind: modelData.kind ?? "value"
     readonly property bool wide: ["swatches", "shell", "wide"].includes(kind)
+    readonly property bool heading: kind === "heading"
 
-    implicitHeight: Math.max(56, (wide ? labels.height + below.height + 12 : Math.max(labels.height, control.height)) + 24)
+    implicitHeight: heading ? 34 : Math.max(56, (wide ? labels.height + below.height + 12 : Math.max(labels.height, control.height)) + 24)
+
+    Rectangle {
+        visible: row.heading
+        anchors.fill: parent
+        color: Theme.surfaceSunken
+    }
 
     Column {
         id: labels
@@ -50,8 +59,8 @@ Item {
                 width: Math.min(implicitWidth, parent.width - (reset.visible ? reset.width + parent.spacing : 0))
                 elide: Text.ElideRight
                 text: row.modelData.label ?? ""
-                color: Theme.textStrong
-                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                color: row.heading ? Theme.textMuted : Theme.textStrong
+                font { family: Theme.font; pixelSize: row.heading ? 11 : 13; weight: row.heading ? Font.DemiBold : Font.Medium }
             }
             // Back to the default, while the setting differs from it.
             Text {
@@ -72,6 +81,7 @@ Item {
             }
         }
         Text {
+            visible: !row.heading
             width: parent.width
             wrapMode: Text.Wrap
             text: row.modelData.detail ?? ""

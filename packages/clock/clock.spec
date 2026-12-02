@@ -12,11 +12,13 @@ BuildRequires:  make
 # Its user interface, in the shell (extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(clock)
+# Its settings are rows of Settings > Language & Region, the language's.
+Requires:       shapebit-language = %{version}-%{release}
 
 %description
 The clock on the shell's bars, how times and dates read across the
-desktop, and Settings > Time, which sets the system's time zone and
-whether it takes the time from the network.
+desktop, and the time's rows in Settings > Language & Region, which set
+the system's time zone and whether it takes the time from the network.
 
 %prep
 %autosetup -n clock

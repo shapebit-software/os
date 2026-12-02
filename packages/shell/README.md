@@ -83,7 +83,7 @@ size, and its screens. An item goes where its extension places it (`place`),
 then where the shell's defaults put it, then where the person moved it; each
 has a record ([bars.js](quickshell/services/arrangement/bars.js)): its bar,
 where it aligns there (start, center, or end), its order, whether it is
-hidden, its size, whether it always shows, and its screens. Settings > Shell
+hidden, its size, whether it always shows, and its screens. Settings > Bars
 changes them, and an item's own options, which its extension adds.
 
 ## Settings
@@ -98,9 +98,9 @@ everyone who has not changed it
 ([SettingsFile](quickshell/services/preferences/SettingsFile.qml),
 [store.js](quickshell/services/preferences/store.js)). The shell's own,
 `shell.json`, are the bars, the items' records, the accent, the windows'
-corners, edges, and gaps, and the quick actions; Settings > Shell > Reset
-shell settings takes them back to their defaults, and leaves the
-extensions' alone. A row that differs from its default has a Reset of its
+corners, edges, and gaps, and the quick actions; Settings > Bars > Reset
+bars, appearance, and windows takes them back to their defaults, and leaves
+the extensions' alone. A row that differs from its default has a Reset of its
 own. A file of an earlier shape is brought up to date once (`legacy`,
 `migrate`).
 

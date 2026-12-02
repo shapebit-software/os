@@ -1,7 +1,7 @@
 // How the time and dates read, kept in ~/.config/desktop/clock.json
 // (SettingsFile.qml): on the bar, the lock screen, and elsewhere; and the
 // system's time zone and whether it sets the time from the network, which
-// Settings > Time changes through timedatectl, asking for an administrator.
+// Settings > Language & Region changes through timedatectl, asking for an administrator.
 pragma Singleton
 import QtQuick
 import Quickshell

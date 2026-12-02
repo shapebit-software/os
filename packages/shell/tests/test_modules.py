@@ -1,6 +1,6 @@
 """The shell's QML modules (packages/shell/quickshell): no two types of one
 module make each other, which qmllint passes but Quickshell refuses to load,
-leaving no shell at all, as when Settings' rows drew Settings > Shell's
+leaving no shell at all, as when Settings' rows drew Settings > Bars's
 layout and the layout drew rows."""
 
 import re

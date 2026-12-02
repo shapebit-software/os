@@ -5,7 +5,7 @@
 // signal and a lock if it is secured; or the devices, paired first, then those
 // nearby. A click on a network joins it, a secured one first asking its
 // password in its row; a click on a device pairs it, connects it, or
-// disconnects it. Forgetting is in Settings > Network.
+// disconnects it. Forgetting is in Settings > Wi-Fi & Network and Bluetooth.
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Networking

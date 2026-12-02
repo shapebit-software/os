@@ -40,7 +40,7 @@ extension, which chooses it.
   wallpaper itself plays ([Clip](Wallpaper/Clip.qml), apart, so that only
   it needs Qt Multimedia), a moving state's animation or video over its
   poster ([Loop](Wallpaper/Loop.qml)), playing while the shell lets it
-  (WallpaperSettings.motionAllowed, Settings > Desktop > Reduce motion),
+  (WallpaperSettings.motionAllowed, Settings > Appearance > Reduce motion),
   and an adaptive wallpaper's layers over it,
   moving or fading by the sun ([Layers](Wallpaper/Layers.qml)); [Choice](Wallpaper/Choice.qml) reads a person's
   choice, for the login screen; [Tone](Wallpaper/Tone.qml) measures a
@@ -53,7 +53,7 @@ extension, which chooses it.
   folder holds `wallpaper.json` and the copy of a picture of their own.
 - [shell](shell/): the extension ([extension.qml](shell/extension.qml)),
   the module `qs.wallpaper`: the wallpaper below every window; in Settings >
-  Desktop, what it is ([WallpaperRow](shell/WallpaperRow.qml)), and the
+  Appearance, what it is ([WallpaperRow](shell/WallpaperRow.qml)), and the
   Wallpapers page ([WallpapersPage](shell/WallpapersPage.qml)): the
   adaptive wallpapers and the pictures, the system's and one's own, an
   adaptive one's states by season, time of day, and here, and adding and

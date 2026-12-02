@@ -23,22 +23,22 @@ PanelWindow {
 
     // The shell's own sections: { id, name, icon, rows }, rows as in
     // SettingsRow.qml. Extensions add theirs (Extensions.qml), and rows to
-    // these, such as the wallpaper's to Desktop.
+    // these, such as the wallpaper's to Appearance.
     readonly property var ownSections: [
-        { id: "desktop", name: "Desktop", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
+        { id: "appearance", name: "Appearance", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
             kept(["accent", "accentHue"], { label: "Accent color", detail: "Focus, selection and toggles", kind: "swatches" }),
             kept(["appearance"], { label: "Theme", detail: "Popovers, panels, and windows: light or dark by how light the wallpaper is, or always", kind: "choice",
               options: ["Automatic", "Light", "Dark"], selected: Settings.appearance,
               select: o => Settings.appearance = o }),
-            ...Shell.barNames.map(b => Shell.colorsRow(b)),
             kept(["reduceMotion"], { label: "Reduce motion", detail: "The wallpaper keeps still", kind: "toggle",
               on: Settings.reduceMotion, toggle: () => Settings.reduceMotion = !Settings.reduceMotion }),
         ] },
-        { id: "shell", name: "Shell", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 5.4h12.4M4.6 10.6h6.8", rows: [
+        { id: "bars", name: "Bars", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 5.4h12.4M4.6 10.6h6.8", rows: [
             kept(["items"], { label: "Layout", detail: "Drag an item to move it, or click it to reorder, resize, or hide it", kind: "shell" }),
             // The selected item's options, while it is on a bar.
             ...(Shell.find(Shell.editing)?.bar ? Shell.optionsOf(Shell.editing) : []),
-            ...[].concat(...Shell.barNames.map(b => Shell.barRows(b))).map(row => kept(["bars"], row)),
+            // Each bar's place, size, and fill, then its colors.
+            ...[].concat(...Shell.barNames.map(b => Shell.barRows(b).map(row => kept(["bars"], row)).concat([Shell.colorsRow(b)]))),
             kept(["quickActions"], { label: "Quick actions", detail: "Items that do something with a tap, such as the assistant: buttons on the bars, or a hot corner", kind: "choice",
               options: ["Buttons", "Hot corner"], selected: Settings.quickActions,
               select: o => Settings.quickActions = o }),
@@ -53,9 +53,11 @@ PanelWindow {
                     detail: Extensions.safe ? "Off in safe mode" : "",
                     on: !Extensions.off.includes(name), toggle: () => Extensions.setOn(name, Extensions.off.includes(name)) }) },
     ]
-    // The last rows of Shell, after what extensions add there.
-    readonly property var lastShellRows: [
-        { label: "Reset shell settings", detail: "Every shell setting back to its default; other settings, such as the assistant's, stay",
+    // The last rows of Bars, after what extensions add there: every
+    // setting of the shell's own, which are the bars', the appearance's, and
+    // the windows'.
+    readonly property var lastBarsRows: [
+        { label: "Reset bars, appearance, and windows", detail: "Back to their defaults; other settings, such as the assistant's, stay",
           kind: "button", action: "Reset", run: () => Settings.reset() },
     ]
 
@@ -72,7 +74,7 @@ PanelWindow {
     // (Extension.qml), with the shell's own sections.
     readonly property var ownGroups: ({
         "personal": [],
-        "desktop": ["desktop", "shell"],
+        "desktop": ["appearance", "bars"],
         "devices": [],
         "system": [],
         // The extensions, and a section for each of the person's own that
@@ -87,8 +89,8 @@ PanelWindow {
     })
 
     // With what extensions add (Extensions.qml).
-    readonly property var sections: Extensions.sections(ownSections).map(s => s.id === "shell"
-        ? Object.assign({}, s, { rows: s.rows.concat(lastShellRows) }) : s)
+    readonly property var sections: Extensions.sections(ownSections).map(s => s.id === "bars"
+        ? Object.assign({}, s, { rows: s.rows.concat(lastBarsRows) }) : s)
     readonly property var groups: Extensions.groups(ownGroups)
     // The sidebar's groups of sections, and the sections that are a component
     // of their own, by id: replaced only when they change, as each new list
@@ -125,7 +127,8 @@ PanelWindow {
     readonly property string query: search.text.trim().toLowerCase()
     readonly property var section: sections.find(s => s.id === Settings.section) ?? sections[0]
     readonly property var rows: query
-        ? [].concat(...sections.map(s => s.rows), ...Object.values(pageRows)).filter(r => (r.label + " " + r.detail).toLowerCase().includes(query))
+        ? [].concat(...sections.map(s => s.rows), ...Object.values(pageRows))
+            .filter(r => r.kind !== "heading" && (r.label + " " + (r.detail ?? "")).toLowerCase().includes(query))
         : page ? pageRows[page] ?? [] : section.own || section.component ? [] : section.rows
 
     function close() {

@@ -15,7 +15,8 @@ Provides:       shell-extension(language)
 
 %description
 The input language on the shell's bars, the keyboard layouts to switch
-between, and Settings > Language, which also sets the system's language.
+between, Settings > Keyboard, and Settings > Language & Region, which
+also sets the system's language.
 
 %prep
 %autosetup -n language

@@ -1,5 +1,5 @@
 // The system's language, such as "en_GB.UTF-8", and those installed, which
-// Settings > Language changes through localectl, asking for an
+// Settings > Language & Region changes through localectl, asking for an
 // administrator; read again whenever Settings opens.
 pragma Singleton
 import QtQuick

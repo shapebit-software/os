@@ -2,7 +2,8 @@
 // which its package installs as the shell's extensions/dictation.qml, with its
 // QML as the module qs.dictation beside it: its button on the bars and in the
 // hot corner, its pill where there is no button, Tidy up's pill, its
-// shortcuts (shortcuts.lua), and its sounds in Settings > Shell.
+// shortcuts (shortcuts.lua), and its sounds in Settings > Assistant > Voice &
+// Dictation.
 import QtQuick
 import qs.dictation
 import qs.services
@@ -12,7 +13,7 @@ Extension {
 
     name: "dictation"
     api: 2
-    rows: ({ shell: [
+    rows: ({ "assistant-voice": [
         { label: "Dictation sounds", detail: "A soft sound when dictation starts and stops", kind: "toggle",
           on: DictationSettings.sounds, toggle: () => DictationSettings.sounds = !DictationSettings.sounds },
     ] })

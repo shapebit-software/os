@@ -46,7 +46,7 @@ Extension {
         "switch-done": () => Switcher.done(),
     })
     sections: [
-        { id: "windows", name: "Windows", group: "desktop", after: "notifications",
+        { id: "windows", name: "Windows", group: "desktop", after: "bars",
           icon: "M1.8 2.8h7v10.4h-7zM10.4 2.8h3.8v4.4h-3.8zM10.4 8.8h3.8v4.4h-3.8z", rows: [
             { label: "Corners", detail: "Shape of tiled windows", kind: "choice",
               options: ["Straight", "Rounded"], selected: Settings.windowCorners,
@@ -75,7 +75,7 @@ Extension {
             }
         }
     }
-    // What Settings > Shell's layout shows for them: four small maps, the
+    // What Settings > Bars's layout shows for them: four small maps, the
     // first the current one.
     property Component squares: Component {
         Grid {
