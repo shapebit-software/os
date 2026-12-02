@@ -46,6 +46,10 @@ Singleton {
     // The popovers, the panels, and the windows (Theme.darkAppearance):
     // "Automatic", by how light the wallpaper is, "Light", or "Dark".
     property alias appearance: adapter.appearance
+    // The themes of the light and the dark appearance, by id (Themes.named):
+    // ShapeBit's, the system's, or the person's own.
+    property alias lightTheme: adapter.lightTheme
+    property alias darkTheme: adapter.darkTheme
     // Less motion on the desktop: the wallpaper keeps still, and changes
     // without clips or styles, a crossfade.
     property alias reduceMotion: adapter.reduceMotion
@@ -138,6 +142,8 @@ Singleton {
             property string windowCorners
             property string windowDecoration
             property string appearance
+            property string lightTheme
+            property string darkTheme
             property bool reduceMotion
             property var bars
             property var items

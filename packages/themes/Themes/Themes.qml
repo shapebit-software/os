@@ -1,12 +1,14 @@
 // The desktop's colors for QML: the shell, the lock screen, the login screen,
 // and the installer import this module, and each one's Theme.qml picks its
 // roles from a theme: Themes.named(id). It reads the resolved files
-// (format/resolve.py) when it loads, before anything is drawn: palette.json,
-// for the accents, the signals, and the pens, and each theme's JSON, beside
-// this folder in the source tree, else in /usr/share/desktop/themes. Reading
-// them needs QML_XHR_ALLOW_FILE_READ=1 in the environment. It adds what needs
-// computing: the accent, from the person's choice, and colors from OKLCH.
+// (format/resolve.py) before anything is drawn: palette.json, for the
+// accents, the signals, and the pens, beside this folder in the source tree,
+// else in /usr/share/desktop/themes; and each theme's JSON, the person's,
+// the system's, or ShapeBit's. Reading them needs QML_XHR_ALLOW_FILE_READ=1
+// in the environment. It adds what needs computing: the accent, from the
+// person's choice, and colors from OKLCH.
 pragma Singleton
+import QtCore
 import QtQuick
 
 QtObject {
@@ -46,22 +48,39 @@ QtObject {
     // The pens that mark up a screenshot.
     readonly property var pens: palette.pens
 
+    // Where themes are, by id: the person's own (importing/theme-import), the
+    // system's, which packages add, and ShapeBit's.
+    readonly property url mine: StandardPaths.writableLocation(StandardPaths.GenericDataLocation) + "/desktop/themes"
+    readonly property var places: [mine, "file:///usr/share/desktop/themes", folder + "/builtin"]
+
     // A theme by id, such as "shapebit-light": id, title, kind ("light" or
     // "dark"), and its window, popover, overDark, and overLight, each Roles.
-    // One that is not there is ShapeBit Light.
+    // One that is not there is fallback, else ShapeBit Light. Bindings that
+    // call it take a theme again after reload(), as when the person adds one.
     property var loaded: ({})
+    property int revision: 0
     readonly property Component rolesType: Qt.createComponent("Roles.qml")
-    function named(id: string): var {
+    function named(id: string, fallback: string): var {
+        revision;
         if (loaded[id])
             return loaded[id];
-        const values = read(folder + "/builtin/" + id + ".json");
-        if (!values)
-            return id === "shapebit-light" ? null : named("shapebit-light");
+        let values = null;
+        for (let i = 0; i < places.length && !values; i++)
+            values = /^[a-z0-9][a-z0-9-]*$/.test(id) ? read(places[i] + "/" + id + ".json") : null;
+        if (!values) {
+            const next = fallback && fallback !== id ? fallback : "shapebit-light";
+            return id === next ? null : named(next, "");
+        }
         const theme = { id: values.id, title: values.title, kind: values.kind };
         for (const section of ["window", "popover", "overDark", "overLight"])
             theme[section] = rolesType.createObject(themes, values[section] ?? {});
         loaded[id] = theme;
         return theme;
+    }
+    // Reads the themes again, such as one the person added or replaced.
+    function reload() {
+        loaded = {};
+        revision++;
     }
 
     // An accent's lightness, chroma, and hue: a preset by name, or "Custom"

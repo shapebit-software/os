@@ -19,11 +19,16 @@ QtObject {
     readonly property bool darkAppearance: Settings.appearance === "Dark"
         || Settings.appearance !== "Light" && !lightWallpaper
 
-    // The themes: the windows' and the popovers' in the light appearance and
-    // in the dark one, and night, the dark glass of dialogs, maps, and the
-    // lock screen.
-    readonly property var lightTheme: Themes.named("shapebit-light")
-    readonly property var darkTheme: Themes.named("shapebit-dark")
+    // The themes: the person's choices for the light appearance and for the
+    // dark one (Settings.lightTheme, darkTheme), each ShapeBit's of its kind
+    // where the chosen one is gone or of the other kind; and night, the dark
+    // glass of dialogs, maps, and the lock screen.
+    function themeOf(id: string, kind: string): var {
+        const theme = Themes.named(id, "shapebit-" + kind);
+        return theme && theme.kind === kind ? theme : Themes.named("shapebit-" + kind, "");
+    }
+    readonly property var lightTheme: themeOf(Settings.lightTheme, "light")
+    readonly property var darkTheme: themeOf(Settings.darkTheme, "dark")
     readonly property var nightTheme: Themes.named("shapebit-night")
     readonly property var theme: darkAppearance ? darkTheme : lightTheme
 

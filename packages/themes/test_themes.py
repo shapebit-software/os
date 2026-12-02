@@ -46,24 +46,7 @@ def accent_ink(l, c, h):
     return resolve.oklch(lightness, max(0, c), h)
 
 
-def contrast(one, other):
-    """The WCAG contrast ratio of two "#rrggbb" colors."""
-    def luminance(color):
-        rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-        rgb = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in rgb]
-        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
-    high, low = sorted([luminance(one), luminance(other)], reverse=True)
-    return (high + 0.05) / (low + 0.05)
-
-
-def over(color, behind):
-    """A "#aarrggbb" or "#rrggbb" color laid over an opaque one, as "#rrggbb"."""
-    if len(color) == 7:
-        return color
-    alpha = int(color[1:3], 16) / 255
-    top, under = color[3:], behind[1:]
-    return "#" + "".join(f"{round(alpha * int(top[i:i + 2], 16) + (1 - alpha) * int(under[i:i + 2], 16)):02x}"
-                         for i in (0, 2, 4))
+contrast, over = resolve.contrast, resolve.over
 
 
 def write(folder, name, text):
@@ -170,6 +153,12 @@ def test_popover_text_reads_on_its_glass(theme, behind):
         under = over(roles[glass], NAMED[behind])
         for role in ("textStrong", "textBody", "textMuted", "textFaint"):
             assert contrast(over(roles[role], under), under) >= 4.5, (glass, role)
+
+
+@pytest.mark.parametrize("name", ["shapebit-light", "shapebit-dark"])
+def test_shapebits_themes_are_readable_as_peoples_must_be(name):
+    # theme-import refuses a theme where these do not read.
+    assert resolve.unreadable(THEMES[name]) == []
 
 
 def test_window_text_reads_on_dark_surfaces():
@@ -312,8 +301,16 @@ TestCase {
         compare(String(Themes.named("shapebit-dark").overLight.textBody), "%s");
         compare(String(Themes.named("shapebit-night").window.background), "%s");
     }
-    function test_a_theme_that_is_not_there_is_shapebit_light() {
-        compare(Themes.named("nowhere").id, "shapebit-light");
+    function test_a_theme_that_is_not_there_is_the_fallback_else_shapebit_light() {
+        compare(Themes.named("nowhere", "").id, "shapebit-light");
+        compare(Themes.named("nowhere", "shapebit-dark").id, "shapebit-dark");
+        compare(Themes.named("../builtin/shapebit-dark", "").id, "shapebit-light");
+    }
+    function test_the_persons_own_theme_is_read_and_read_again() {
+        compare(Themes.named("sand", "").title, "Sand");
+        compare(String(Themes.named("sand", "").window.background), "#f3ead8");
+        Themes.reload();
+        compare(Themes.named("sand", "").kind, "light");
     }
     function test_the_accent_and_the_signals() {
         compare(String(Themes.accent(Themes.defaultAccent, 0)), "%s");
@@ -323,6 +320,14 @@ TestCase {
 }
 """ % (LIGHT["window"]["surface"], LIGHT["overLight"]["textBody"], NAMED["night"], NAMED["violet"],
        resolve.palette(PALETTE)["signals"]["record"], len(PALETTE["pens"])))
-    result = subprocess.run([runner, "-platform", "offscreen", "-import", str(HERE), "-input", str(tmp_path)],
-                            env={**os.environ, "QML_XHR_ALLOW_FILE_READ": "1"}, capture_output=True, text=True)
+    mine = tmp_path / "data/desktop/themes"
+    mine.mkdir(parents=True)
+    (mine / "sand.json").write_text(json.dumps({**LIGHT, "id": "sand", "title": "Sand",
+                                                "window": {**LIGHT["window"], "background": "#f3ead8"}}))
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tmp_path / "tst_themes.qml").rename(tests / "tst_themes.qml")
+    result = subprocess.run([runner, "-platform", "offscreen", "-import", str(HERE), "-input", str(tests)],
+                            env={**os.environ, "QML_XHR_ALLOW_FILE_READ": "1", "XDG_DATA_HOME": str(tmp_path / "data")},
+                            capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr

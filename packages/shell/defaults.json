@@ -6,6 +6,8 @@
   "windowCorners": "Straight",
   "windowDecoration": "Hairline",
   "appearance": "Automatic",
+  "lightTheme": "shapebit-light",
+  "darkTheme": "shapebit-dark",
   "reduceMotion": false,
   "bars": {
     "system": { "label": "System bar", "edge": "Top", "style": "band", "fill": "None", "size": 30, "screens": "all" },

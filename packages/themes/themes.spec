@@ -13,12 +13,16 @@ Vendor:         ShapeBit
 Source0:        themes.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# The import helper (importing/theme-import) checks themes against the schema.
+Requires:       python3
+Requires:       python3-jsonschema
 
 %description
 The desktop's palette (palette.toml) and its built-in themes, ShapeBit
 Light, Dark, and Night, each as written and resolved, and Themes, the QML
 module that reads them, which the shell, the lock screen, the login screen,
-and the installer use.
+and the installer use; and theme-import, which checks and keeps the person's
+own themes.
 
 %prep
 %autosetup -n themes
@@ -31,3 +35,5 @@ and the installer use.
 %{_datadir}/desktop/themes/
 %{_prefix}/lib64/qt6/qml/Themes/
 %{_prefix}/lib/environment.d/60-themes.conf
+%{_libexecdir}/desktop/theme-import
+%{_libexecdir}/desktop/themes/

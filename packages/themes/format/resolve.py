@@ -17,11 +17,14 @@ import pathlib
 import sys
 import tomllib
 
-# This package's folder, wherever it is.
+# This package's folder in the source tree; installed, with the import
+# helper (importing/theme-import), it reads the system's.
 FEATURE = pathlib.Path(__file__).resolve().parent.parent
-PALETTE = FEATURE / "palette.toml"
-BUILTIN = FEATURE / "builtin"
-SCHEMA = FEATURE / "format" / "theme-1.schema.json"
+SYSTEM = pathlib.Path("/usr/share/desktop/themes")
+SOURCE = (FEATURE / "palette.toml").is_file()
+PALETTE = (FEATURE if SOURCE else SYSTEM) / "palette.toml"
+BUILTIN = (FEATURE if SOURCE else SYSTEM) / "builtin"
+SCHEMA = FEATURE / "format" / "theme-1.schema.json" if SOURCE else SYSTEM / "theme-1.schema.json"
 # The parts of a theme, each a set of roles (Themes/Roles.qml).
 SECTIONS = ("window", "popover", "overDark", "overLight")
 
@@ -129,6 +132,60 @@ def theme(path, folders=(BUILTIN,), named=None, seen=()):
         roles = {role: color(value, own, f"{ident}: {section}.{role}") for role, value in table.get(section, {}).items()}
         resolved[section] = {**base.get(section, {}), **roles}
     return resolved
+
+
+def contrast(one, other):
+    """The WCAG contrast ratio of two "#rrggbb" colors."""
+    def luminance(color):
+        rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        rgb = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in rgb]
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+    high, low = sorted([luminance(one), luminance(other)], reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+def over(color, behind):
+    """A "#aarrggbb" or "#rrggbb" color laid over an opaque one, as "#rrggbb"."""
+    if len(color) == 7:
+        return color
+    alpha = int(color[1:3], 16) / 255
+    top, under = color[3:], behind[1:]
+    return "#" + "".join(f"{round(alpha * int(top[i:i + 2], 16) + (1 - alpha) * int(under[i:i + 2], 16)):02x}"
+                         for i in (0, 2, 4))
+
+
+# Text must read as WCAG AA asks of body text.
+READABLE = 4.5
+# The lightest and the darkest of what may show through: white, and night.
+LIGHTEST, DARKEST = "#ffffff", "#1f1a3c"
+
+
+def unreadable(resolved):
+    """Where a resolved theme's main text does not read: on its windows'
+    surfaces, on its popovers' glass over the lightest or the darkest
+    wallpaper, its kind's, and as marks on the lightest and the darkest
+    wallpaper; each as "section.text on section.surface", with the ratio."""
+    behind = LIGHTEST if resolved["kind"] == "light" else DARKEST
+    found = []
+
+    def check(section, text, surface, under):
+        roles = resolved[section]
+        if text not in roles or (surface and surface not in roles):
+            return
+        ground = over(roles[surface], under) if surface else under
+        ratio = contrast(over(roles[text], ground), ground)
+        if ratio < READABLE:
+            on = f"{section}.{surface}" if surface else ("a light wallpaper" if under == LIGHTEST else "a dark one")
+            found.append(f"{section}.{text} on {on}: {ratio:.1f} to 1")
+
+    for text in ("textStrong", "textBody"):
+        for surface in ("surface", "background"):
+            check("window", text, surface, behind)
+        for glass in ("glassTop", "glassBottom"):
+            check("popover", text, glass, behind)
+        check("overLight", text, None, LIGHTEST)
+        check("overDark", text, None, "#000000")
+    return found
 
 
 def text(value):

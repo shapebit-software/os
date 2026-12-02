@@ -21,6 +21,7 @@ package `shapebit-themes`.
 | `builtin/` | ShapeBit Light and ShapeBit Dark, the appearances' defaults, and ShapeBit Night, the night glass of the login screen, the lock screen, and the installer. |
 | `format/` | The format, `theme-1.schema.json`, and `resolve.py`, which checks a theme and resolves it into JSON. |
 | `Themes/` | The QML module: `Themes.named(id)`, the accents, the signals, the pens; `Roles`, the role names. |
+| `importing/` | `theme-import`, which checks a person's own theme and keeps it, and lists the themes to choose from. |
 
 A theme is TOML: `version`, `title`, `kind` (`light` or `dark`), and
 optionally `extends`, `authors`, its own `[colors]`, and the sections, each
@@ -48,6 +49,24 @@ the installer from their own units. The portal reads `palette.json` for the
 accent it hands to applications. What cannot read the files keeps a copy that
 names the color in the palette: the boot splash, the console's colors in
 `kargs.d`, and the compositor.
+
+## Whose themes
+
+`Themes.named(id)` looks for a theme in three places, in order: the person's
+own, `~/.local/share/desktop/themes`; the system's, which packages add,
+`/usr/share/desktop/themes`, each theme's TOML with its JSON resolved;
+and ShapeBit's, `builtin/`. The shell's settings choose one for the light
+appearance and one for the dark (`lightTheme`, `darkTheme`); a theme that is
+gone, or of the other kind, gives way to ShapeBit's of that kind.
+
+`theme-import add FILE` keeps a person's theme: it refuses one that is not
+TOML, is larger than 64 KB, takes a name of ShapeBit's (`shapebit-…`) or the
+system's, fails the schema, or whose main text reads at less than 4.5 to 1
+(WCAG AA) on its windows, its popovers' glass, or as marks on the
+wallpaper. It keeps the TOML as added and its JSON beside it, under an id
+made from the file's name; adding a file of the same name again replaces
+it. `remove ID` takes away one of the person's own, and `list` gives the
+themes to choose from, ShapeBit Night aside.
 
 ## Guidelines
 

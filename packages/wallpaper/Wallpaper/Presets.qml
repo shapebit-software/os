@@ -81,16 +81,18 @@ QtObject {
     readonly property var marks: Themes.named("shapebit-light")
 
     // Where dark text and icons read better than light ones, by an edge's
-    // luminance: { Top, Bottom, Left, Right }, each true or false (the marks'
-    // overLight and overDark).
-    function lightEdges(luminances: var): var {
+    // luminance: { Top, Bottom, Left, Right }, each true or false, by the
+    // overLight and overDark marks of theme, the shown one, else ShapeBit's.
+    function lightEdges(luminances: var, theme: var): var {
         const mark = c => Tone.luminance(c.r, c.g, c.b);
-        return Tone.lightEdges(luminances, mark(marks.overLight.textBody), mark(marks.overDark.textBody));
+        const by = theme ?? marks;
+        return Tone.lightEdges(luminances, mark(by.overLight.textBody), mark(by.overDark.textBody));
     }
 
     // Whether the wallpaper is light as a whole, by its edges' luminances:
     // where dark text reads better over it, which the light appearance
-    // follows (Theme.lightWallpaper).
+    // follows (Theme.lightWallpaper); always by ShapeBit's marks, since the
+    // appearance picks the theme.
     function isLight(luminances: var): bool {
         const mark = c => Tone.luminance(c.r, c.g, c.b);
         return Tone.isLight(luminances, mark(marks.overLight.textBody), mark(marks.overDark.textBody));

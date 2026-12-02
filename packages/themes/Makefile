@@ -7,8 +7,7 @@ DESTDIR ?=
 themes  := $(DESTDIR)$(PREFIX)/share/desktop/themes
 qmldir  := $(DESTDIR)$(PREFIX)/lib64/qt6/qml
 envdir  := $(DESTDIR)$(PREFIX)/lib/environment.d
-
-BUILD_ONLY := format/resolve.py
+libexec := $(DESTDIR)$(PREFIX)/libexec/desktop
 
 .PHONY: help install values test-unit test-integration
 .DEFAULT_GOAL := help
@@ -23,6 +22,9 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(themes)/builtin builtin/*.toml builtin/*.json
 	install -Dm644 -t $(qmldir)/Themes Themes/qmldir Themes/Themes.qml Themes/Roles.qml
 	install -Dm644 themes.environment.conf $(envdir)/60-themes.conf
+# The person's own themes' importing, with the resolver's checks it uses.
+	install -Dm755 importing/theme-import $(libexec)/theme-import
+	install -Dm644 format/resolve.py $(libexec)/themes/resolve.py
 
 values: ## Resolve the palette and the built-in themes into their JSON (palette.json, builtin/*.json)
 	python3 format/resolve.py
