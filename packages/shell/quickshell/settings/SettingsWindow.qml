@@ -27,7 +27,7 @@ PanelWindow {
     readonly property var ownSections: [
         { id: "desktop", name: "Desktop", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
             kept(["accent", "accentHue"], { label: "Accent color", detail: "Focus, selection and toggles", kind: "swatches" }),
-            kept(["appearance"], { label: "Appearance", detail: "Popovers, panels, and windows: by how light the wallpaper is, or always light or dark", kind: "choice",
+            kept(["appearance"], { label: "Theme", detail: "Popovers, panels, and windows: light or dark by how light the wallpaper is, or always", kind: "choice",
               options: ["Automatic", "Light", "Dark"], selected: Settings.appearance,
               select: o => Settings.appearance = o }),
             ...Shell.barNames.map(b => Shell.colorsRow(b)),

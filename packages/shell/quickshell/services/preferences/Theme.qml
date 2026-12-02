@@ -83,15 +83,22 @@ QtObject {
     // over a dark one (overLight, overDark), along each edge by how light it
     // is: the wallpaper extension measures it into lightEdges: { Top, Bottom,
     // Left, Right }, each true where it is light, and without it the night
-    // behind is dark; or by the "Theme", the shown theme's.
+    // behind is dark; or the "Theme"'s, the shown theme's, always "Light", the
+    // light theme's, or always "Dark", the dark theme's.
     readonly property Roles overLight: (previewTheme?.kind === "light" ? previewTheme : lightTheme).bar
     readonly property Roles overDark: (previewTheme?.kind === "dark" ? previewTheme : darkTheme).bar
     property var lightEdges: ({})
+    // A bar's roles by its colors ("Theme", "Light", "Dark"), or null by the
+    // wallpaper.
+    function chosen(colors: string): Roles {
+        return colors === "Theme" ? theme.bar : colors === "Light" ? overLight : colors === "Dark" ? overDark : null;
+    }
     // The roles along an edge, under a bar's fill ("None", "Glass", "Solid")
     // and by its colors: by the wallpaper, a fill of its own is dark.
     function over(edge: string, fill: string, colors: string): Roles {
-        if (colors === "Theme")
-            return theme.bar;
+        const roles = chosen(colors);
+        if (roles)
+            return roles;
         if (fill === "Solid" || fill === "Glass")
             return overDark;
         return lightEdges[edge] === true ? overLight : overDark;
@@ -107,11 +114,12 @@ QtObject {
         }
         return over("", "None", "Wallpaper");
     }
-    // Whether an item's bar takes the theme's colors (ShellBar.barColors).
-    function followsTheme(item: var): bool {
+    // Whether an item's bar has colors of its own, not by the wallpaper
+    // (ShellBar.barColors): its glass is then a theme's.
+    function ownColors(item: var): bool {
         for (let at = item; at; at = at.parent) {
             if (at.barColors !== undefined)
-                return at.barColors === "Theme";
+                return at.barColors !== "Wallpaper";
         }
         return false;
     }
@@ -128,9 +136,9 @@ QtObject {
     readonly property color textOnDark: nightGlass.textStrong
     // A band's fill, as its bar's record says (Settings.bars): "Glass", which
     // the compositor blurs what shows through, "Solid", or "None", in the
-    // dark theme's colors by the wallpaper, or the shown theme's.
+    // dark theme's colors by the wallpaper, or those its colors choose.
     function barFill(fill: string, colors: string): color {
-        const roles = colors === "Theme" ? theme.bar : overDark;
+        const roles = chosen(colors) ?? overDark;
         return fill === "Solid" ? roles.barSolid : fill === "Glass" ? roles.barGlass : "transparent";
     }
     // The background behind the wallpaper, the same as the boot splash's.

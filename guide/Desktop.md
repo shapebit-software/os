@@ -34,10 +34,10 @@ it.
 
 ## Light, dark, and themes
 
-**Settings > Desktop > Appearance** makes the popovers, panels, and windows
-light or dark, or follows the wallpaper. Each appearance has a theme, a set
-of colors: choose ShapeBit's, or add your own ([Themes](Themes.md)). Each bar
-follows the wallpaper behind it, or the theme.
+**Settings > Desktop > Theme** makes the popovers, panels, and windows light
+or dark, or follows the wallpaper. Light and dark each have a theme, a set of
+colors: choose ShapeBit's, or add your own ([Themes](Themes.md)). Each bar
+follows the wallpaper behind it or the theme, or stays light or dark.
 
 ## Workspaces and windows
 

@@ -235,12 +235,12 @@ Singleton {
 
     // A bar's options in Settings > Shell, as Settings' rows: its edge, its
     // size, on which screens, and a band's fill.
-    // A bar's colors in Settings > Desktop, with the appearance: its text,
-    // icons, and glass light or dark by the wallpaper behind it, or the
-    // theme's.
+    // A bar's colors in Settings > Desktop, below the theme: its text, icons,
+    // and glass light or dark by the wallpaper behind it, with the theme, or
+    // always light or dark, in the light or the dark theme's colors.
     function colorsRow(name: string): var {
-        return { label: `${bar(name).label ?? name} colors`, detail: "By the wallpaper behind it, or light or dark with the theme", kind: "choice",
-                 options: ["Wallpaper", "Theme"], selected: bar(name).colors ?? "Wallpaper",
+        return { label: `${bar(name).label ?? name} colors`, detail: "Light or dark by the wallpaper behind it, with the theme, or always", kind: "choice",
+                 options: ["Wallpaper", "Theme", "Light", "Dark"], selected: bar(name).colors ?? "Wallpaper",
                  select: o => setBar(name, { colors: o }),
                  changed: (bar(name).colors ?? "Wallpaper") !== "Wallpaper", reset: () => setBar(name, { colors: "Wallpaper" }) };
     }

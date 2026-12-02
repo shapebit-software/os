@@ -27,7 +27,8 @@ PanelWindow {
     // Its band's fill, none for a bar that floats, and the roles of its items
     // over it or the wallpaper (Theme.over).
     readonly property string bandFill: dock ? "None" : Shell.bar(name).fill ?? "None"
-    // Its colors: "Wallpaper", by how light it is behind, or the "Theme"'s.
+    // Its colors: "Wallpaper", by how light it is behind, the "Theme"'s, or
+    // always "Light" or "Dark".
     readonly property string barColors: Shell.bar(name).colors ?? "Wallpaper"
     readonly property Roles wallpaperRoles: Theme.over(edge, bandFill, barColors)
     // The size of the items across the window.

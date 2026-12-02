@@ -12,10 +12,10 @@ Extension {
     name: "themes"
     api: 2
     rows: ({ desktop: [
-        { label: "Light theme", detail: "Popovers, panels, and windows in the light appearance", kind: "value",
+        { label: "Light theme", detail: "Popovers, panels, and windows when the theme is light", kind: "value",
           value: Theme.lightTheme.title, open: () => Extensions.openPage("themes"),
           changed: Settings.changed("lightTheme"), reset: () => Settings.resetKeys(["lightTheme"]) },
-        { label: "Dark theme", detail: "Popovers, panels, and windows in the dark appearance", kind: "value",
+        { label: "Dark theme", detail: "Popovers, panels, and windows when the theme is dark", kind: "value",
           value: Theme.darkTheme.title, open: () => Extensions.openPage("themes"),
           changed: Settings.changed("darkTheme"), reset: () => Settings.resetKeys(["darkTheme"]) },
     ] })

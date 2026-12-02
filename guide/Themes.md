@@ -2,8 +2,8 @@
 
 ## Light and dark
 
-**Settings > Desktop > Appearance** makes the popovers, panels, and windows,
-such as Settings, light or dark:
+**Settings > Desktop > Theme** makes the popovers, panels, and windows, such
+as Settings, light or dark:
 
 - **Automatic** follows the wallpaper: light over a light wallpaper, dark over
   a dark one.
@@ -11,25 +11,29 @@ such as Settings, light or dark:
 
 Apps follow along: those that support a dark style switch with it.
 
-Below Appearance, each bar has its own **colors**: the system bar's, and the
-dock's, which also color its buttons and the quick actions:
+Below it, each bar has its own **colors**: the system bar's, and the dock's,
+which also color its buttons and the quick actions:
 
 - **Wallpaper**: its text is dark where the wallpaper behind it is light, and
-  light where it is dark, so it reads whatever the appearance.
-- **Theme**: it is light or dark with everything else, in your theme's
-  colors. A bar keeps its background: with none, its text stands straight on
-  the wallpaper, so choose **Glass** or **Solid** for it in **Settings >
-  Shell** where the wallpaper makes it hard to read.
+  light where it is dark, so it reads whatever the theme.
+- **Theme**: light or dark with the Theme above.
+- **Light** or **Dark**: always that one, such as a dark dock with a light
+  theme.
+
+Theme, Light, and Dark use your themes' colors. A bar keeps its background:
+with none, its text stands straight on the wallpaper, so choose **Glass** or
+**Solid** for it in **Settings > Shell** where the wallpaper makes it hard to
+read.
 
 ## Choosing a theme
 
-A theme is a set of colors for one appearance. **Light theme** and **Dark
-theme**, below Appearance, show which ones you use; ShapeBit Light and
+A theme is a set of colors, light or dark. **Light theme** and **Dark
+theme**, below the bars' colors, show which ones you use; ShapeBit Light and
 ShapeBit Dark are the defaults. Either opens **Themes**:
 
 - Point at a theme to see the whole desktop in it for a moment.
-- Click it to use it for its appearance: a light theme for Light, a dark one
-  for Dark.
+- Click it to use it: a light theme as your Light theme, a dark one as your
+  Dark theme.
 - **Reset**, beside Light theme or Dark theme, goes back to ShapeBit's.
 
 Your accent color stays your own with any theme.
@@ -83,7 +87,8 @@ glassBottom = { color = "sand", alpha = 0.93 }
 textStrong = "bark"
 ```
 
-- **`kind`** is `light` or `dark`: the appearance the theme is for.
+- **`kind`** is `light` or `dark`: whether it is a Light theme or a Dark
+  theme.
 - **A color** is hex, `"#f3ead8"`, or a name: one of yours under
   `[colors]`, or one of ShapeBit's, such as `grey900`. Add an opacity with
   `{ color = "paper", alpha = 0.95 }`.
@@ -100,7 +105,7 @@ Each part of a theme is a section with its own colors:
 | --- | --- |
 | `[window]` | Windows such as Settings: `background`, `surface` (cards and panels), `surfaceSunken` (sidebars, fields), `fill` (tiles, tracks), `hover`, `line`, and the text, from `textStrong` through `textBody`, `textSoft`, and `textMuted` to `textFaint`. |
 | `[popover]` | Popovers: `glassTop` and `glassBottom`, `line` (the thin ring), `hover`, `veil` (tiles and fields on the glass), and the text, `textStrong`, `textBody`, `textMuted`, `textFaint`. |
-| `[bar]` | The bars, the dock's buttons, and the quick actions: their text, `textStrong` and `textBody`, `fill` (a button whose panel is open), `line`, `surface` (the dock buttons' glass when the dock takes the theme's colors), and `barSolid` and `barGlass` (a bar's own fill). A light theme's bar text must read on a light wallpaper, a dark theme's on a dark one: where a bar follows the wallpaper, the light theme colors it over light wallpapers and the dark theme over dark ones. |
+| `[bar]` | The bars, the dock's buttons, and the quick actions: their text, `textStrong` and `textBody`, `fill` (a button whose panel is open), `line`, `surface` (the dock buttons' glass when the dock's colors are Theme, Light, or Dark), and `barSolid` and `barGlass` (a bar's own fill). A light theme's bar text must read on a light wallpaper, a dark theme's on a dark one: where a bar follows the wallpaper, the light theme colors it over light wallpapers and the dark theme over dark ones. |
 
 The full list of colors is in the theme format,
 [theme-1.schema.json](https://github.com/shapebit-software/os/blob/main/packages/themes/format/theme-1.schema.json).
