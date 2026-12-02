@@ -57,10 +57,14 @@ Extension {
               options: [...new Set(modes.map(m => m.size))].map(s => [s.replace("x", " × "), s]),
               selected: size,
               select: s => Displays.setMode(display.name, `${s}@${Math.max(...modes.filter(m => m.size === s).map(m => m.rate))}`) },
+            // Only the scales the display takes, which depend on its resolution.
             ...(display?.mirrorOf ? [] : [{ label: "Scale", detail: "Size of text and interface", kind: "choice",
-              options: ["100%", "125%", "150%", "200%"],
-              selected: `${Math.round((display?.scale ?? 1) * 100)}%`,
-              select: o => Displays.setScale(display.name, parseInt(o) / 100) }]),
+              options: Displays.scalesOf(display).map(s => [Displays.percent(s), s]),
+              selected: Displays.scalesOf(display).find(s => Math.abs(s - display.scale) < 0.005) ?? 1,
+              select: s => Displays.setScale(display.name, s) }]),
+            ...(display?.mirrorOf ? [] : [{ label: "Rotation", detail: "How the display stands", kind: "select",
+              options: Displays.rotations, selected: display?.transform ?? 0,
+              select: t => Displays.setRotation(display.name, t) }]),
             { label: "Refresh rate", detail: display?.label ?? "", kind: "select",
               options: [...new Set(modes.filter(m => m.size === size).map(m => m.rate))].map(r => [`${r} Hz`, r]),
               selected: rate, select: r => Displays.setMode(display.name, `${size}@${r}`) },
@@ -79,8 +83,14 @@ Extension {
         // A computer without a touchpad has only a mouse, and its section says so.
         { id: "mouse", name: Pointer.touchpads.length ? "Mouse & Touchpad" : "Mouse", group: "devices", after: "display",
           icon: "M4.5 6a3.5 3.5 0 0 1 7 0v4a3.5 3.5 0 0 1-7 0zM8 2.5v3", rows: [
+            { label: "Primary button", detail: "The button that clicks; the other opens menus", kind: "choice",
+              options: ["Left", "Right"], selected: DevicesSettings.primaryButton,
+              select: o => DevicesSettings.primaryButton = o },
             ...(Pointer.touchpads.length ? [
                 { label: "Touchpad", kind: "heading" },
+                { label: "While a mouse is plugged in", detail: "The touchpad stays on, or turns off until the mouse is gone",
+                  kind: "choice", options: ["On", "Off"], selected: DevicesSettings.touchpadWithMouse ? "On" : "Off",
+                  select: o => DevicesSettings.touchpadWithMouse = o === "On" },
                 { label: "Tap to click", detail: "A tap on the touchpad clicks", kind: "toggle",
                   on: DevicesSettings.tapToClick, toggle: () => DevicesSettings.tapToClick = !DevicesSettings.tapToClick },
                 { label: "Touchpad natural scrolling", detail: "The content moves with the fingers", kind: "toggle",

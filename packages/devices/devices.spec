@@ -17,6 +17,8 @@ Requires:       brightnessctl
 Requires:       power-profiles-daemon
 # Battery state (Battery.qml).
 Requires:       upower
+# Mice and touchpads that come and go (Pointer.qml).
+Requires:       systemd-udev
 
 %description
 The battery and the display's brightness on the shell's bars, where the

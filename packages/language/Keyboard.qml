@@ -1,12 +1,15 @@
 // The keyboard layouts of the session and the active one, from the
 // compositor, which has them from the person's choice (Settings > Keyboard >
-// Keyboards), kept in ~/.config/desktop/language.json (SettingsFile.qml).
+// Keyboards), and the keyboard's settings: how keys repeat, the key for
+// special characters, and whether each window keeps its own layout (keyboard.js);
+// kept in ~/.config/desktop/language.json (SettingsFile.qml).
 pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.services
+import "keyboard.js" as Logic
 
 Singleton {
     id: keyboard
@@ -17,6 +20,35 @@ Singleton {
     // compositor's.
     property alias keyboards: adapter.keyboards
     readonly property list<string> chosen: keyboards.length ? keyboards : layouts
+    // "All windows", one layout for every window, or "Each window", which
+    // keeps the one each window had, the first for a new one.
+    property alias switching: adapter.switching
+    // How long a key is held before it repeats, in milliseconds, and how
+    // often it then repeats, a second.
+    property alias repeatDelay: adapter.repeatDelay
+    property alias repeatRate: adapter.repeatRate
+    // The key that starts a special character (Logic.specialKeys).
+    property alias specialKey: adapter.specialKey
+    readonly property var specialKeys: Object.keys(Logic.specialKeys)
+    readonly property var delays: Logic.delays
+    readonly property var rates: Logic.rates
+    function between(range: var, at: real): int {
+        return Logic.between(range, at);
+    }
+    function along(range: var, value: real): real {
+        return Logic.along(range, value);
+    }
+    readonly property string config: Logic.config({ repeatDelay: repeatDelay, repeatRate: repeatRate, specialKey: specialKey })
+    onConfigChanged: Compositor.dispatch(config)
+
+    // Each window's layout, by its address, and the window in use.
+    property var memory: ({})
+    property string window
+    onActiveChanged: {
+        if (switching === "Each window")
+            memory = Logic.remember(memory, window, active);
+    }
+    onSwitchingChanged: memory = ({})
 
     onKeyboardsChanged: {
         if (keyboards.length) {
@@ -84,6 +116,14 @@ Singleton {
         function onRawEvent(event: HyprlandEvent) {
             if (event.name === "activelayout" || event.name === "configreloaded")
                 devices.running = true;
+            if (event.name === "activewindowv2") {
+                keyboard.window = event.data;
+                const wanted = Logic.layoutOf(keyboard.memory, event.data);
+                if (keyboard.switching === "Each window" && event.data && wanted !== keyboard.active && wanted < keyboard.layouts.length)
+                    keyboard.select(wanted);
+            }
+            if (event.name === "closewindow")
+                keyboard.memory = Logic.remember(keyboard.memory, event.data, -1);
         }
     }
 
@@ -110,6 +150,7 @@ Singleton {
         onLoaded: {
             if (keyboard.keyboards.length)
                 Compositor.setKeyboards(keyboard.keyboards);
+            Compositor.dispatch(keyboard.config);
         }
 
         // Each setting's type; its value by default is in the package's
@@ -119,6 +160,10 @@ Singleton {
             id: adapter
 
             property list<string> keyboards
+            property string switching
+            property int repeatDelay
+            property int repeatRate
+            property string specialKey
         }
     }
 }

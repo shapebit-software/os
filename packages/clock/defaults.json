@@ -1,4 +1,7 @@
 {
   "timeFormat": "24-hour",
-  "region": ""
+  "region": "",
+  "weekday": true,
+  "date": true,
+  "seconds": false
 }

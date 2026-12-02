@@ -7,6 +7,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services
+import "clock.js" as Clock
 
 Singleton {
     id: time
@@ -17,7 +18,14 @@ Singleton {
     property alias region: adapter.region
     readonly property string regionShown: region || (Qt.locale().name === "en_US" ? "US"
         : Qt.locale().name.startsWith("en") || Qt.locale().name === "C" ? "UK" : "EU")
-    readonly property string timePattern: timeFormat === "12-hour" ? "h:mm AP" : "hh:mm"
+    readonly property string timePattern: Clock.timePattern(timeFormat, false)
+    // What the clock on a bar shows: the weekday, the date, and the seconds,
+    // its options in Settings > Bars.
+    property alias weekday: adapter.weekday
+    property alias date: adapter.date
+    property alias seconds: adapter.seconds
+    readonly property string barDatePattern: Clock.datePattern(regionShown, weekday, date)
+    readonly property string barTimePattern: Clock.timePattern(timeFormat, seconds)
     readonly property string datePattern: ({ "US": "ddd MMM d", "UK": "ddd d MMM", "EU": "ddd d.M." })[regionShown]
     readonly property string longDatePattern: ({ "US": "dddd, MMMM d", "UK": "dddd d MMMM", "EU": "dddd, d. MMMM" })[regionShown]
 
@@ -84,6 +92,9 @@ Singleton {
 
             property string timeFormat
             property string region
+            property bool weekday
+            property bool date
+            property bool seconds
         }
     }
 }

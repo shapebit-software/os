@@ -1,7 +1,9 @@
 # Shortcuts
 
 **Super** is the Windows key (⌘ on Apple keyboards). **Super+/** shows all
-shortcuts on a picture of the keyboard.
+shortcuts on a picture of the keyboard, and so does **Settings > Keyboard >
+Keyboard shortcuts**. There, **Super key alone** makes a tap of Super open
+the Apps menu instead of the assistant, or do nothing.
 
 ## Windows
 
@@ -42,7 +44,7 @@ Moving a window past the last workspace makes a new one, up to eight.
 | Super+I | Settings |
 | Super+L | Lock the screen |
 | Ctrl+Alt+Delete | System menu |
-| Super+Space, Super+Shift+Space | Next or previous keyboard layout |
+| Super+Space, Super+Shift+Space | Next or previous keyboard layout, for every window or, as Settings > Keyboard chooses, only the one in use |
 | Super+/ | Keyboard shortcuts |
 
 ## Screenshots and recordings

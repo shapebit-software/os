@@ -1,13 +1,16 @@
 {
+  "primaryButton": "Left",
   "tapToClick": true,
   "touchpadNaturalScroll": true,
   "touchpadSpeed": 0,
   "mouseNaturalScroll": false,
   "mouseSpeed": 0,
+  "touchpadWithMouse": true,
   "scales": {},
   "modes": {},
   "positions": {},
   "mirrors": {},
+  "rotations": {},
   "primary": "",
   "batteryPercentage": "Shown"
 }

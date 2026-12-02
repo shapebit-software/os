@@ -25,6 +25,21 @@ Extension {
           icon: "M1.5 4h13v8h-13zM4 6.8h1M7.5 6.8h1M11 6.8h1M5 9.4h6", rows: [
             { label: "Keyboards", value: "Manage", open: () => Extensions.openPage("keyboards"),
               detail: `${Keyboard.chosen.map(k => Keyboard.nameOf(k)).join(", ")} · switch with Super+Space` },
+            ...(Keyboard.chosen.length > 1 ? [{ label: "Switching", kind: "choice",
+              detail: "One keyboard for every window, or each window keeps the one it had",
+              options: ["All windows", "Each window"], selected: Keyboard.switching, select: o => Keyboard.switching = o }] : []),
+            { label: "Typing", kind: "heading" },
+            { label: "Repeat delay", detail: `A held key repeats after ${(Keyboard.repeatDelay / 1000).toFixed(1)} s`, kind: "slider",
+              value: Keyboard.along(Keyboard.delays, Keyboard.repeatDelay), move: v => Keyboard.repeatDelay = Keyboard.between(Keyboard.delays, v) },
+            { label: "Repeat speed", detail: `${Keyboard.repeatRate} characters a second`, kind: "slider",
+              value: Keyboard.along(Keyboard.rates, Keyboard.repeatRate), move: v => Keyboard.repeatRate = Keyboard.between(Keyboard.rates, v) },
+            { label: "Special characters key", kind: "select",
+              detail: Keyboard.specialKey === "None" ? "A key for characters that the layout lacks: the key, then ' and e, types é"
+                  : Keyboard.specialKey === "Right Alt" ? "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+                  : `${Keyboard.specialKey}, then ' and e, types é`,
+              options: Keyboard.specialKeys.map(k => [k, k]), selected: Keyboard.specialKey, select: k => Keyboard.specialKey = k },
+            { label: "Keyboard shortcuts", detail: "Every shortcut, as on the keyboard; also Super+/", value: "Show",
+              open: () => { Settings.openOn = ""; Shortcuts.run("help"); } },
         ] },
     ]
     pages: ({

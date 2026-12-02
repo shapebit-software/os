@@ -341,6 +341,8 @@ Singleton {
         if (Shortcuts.listOn && keyState === "idle")
             return;
         const next = Logic.key(keyState, event);
+        // Super may open Apps instead, or nothing (Settings > Keyboard).
+        const action = Logic.superAction(AssistantSettings.superKey, next.action);
         keyState = next.state;
         if (keyState === "pressed")
             hold.restart();
@@ -352,17 +354,19 @@ Singleton {
             longest.stop();
         if (keyState === "tapped")
             doubleTap.restart();
-        if (next.action === "tap" && conversing)
+        if (action === "apps")
+            Shortcuts.run("apps");
+        else if (action === "tap" && conversing)
             endConversation();
-        else if (next.action === "tap")
+        else if (action === "tap")
             tap(Shortcuts.focused, null);
-        else if (next.action === "converse")
+        else if (action === "converse")
             converse(Shortcuts.focused, null);
-        else if (next.action === "listen")
+        else if (action === "listen")
             listen();
-        else if (next.action === "send")
+        else if (action === "send")
             endListening(true);
-        else if (next.action === "cancel")
+        else if (action === "cancel")
             endListening(false);
     }
 

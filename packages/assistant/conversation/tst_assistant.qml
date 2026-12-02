@@ -23,6 +23,15 @@ TestCase {
         return actions;
     }
 
+    function test_super_does_what_the_person_chose_it_for() {
+        compare(Logic.superAction("Assistant", "listen"), "listen");
+        compare(Logic.superAction("Apps", "tap"), "apps");
+        compare(Logic.superAction("Apps", "converse"), "apps");
+        compare(Logic.superAction("Apps", "listen"), "");
+        compare(Logic.superAction("Apps", "send"), "");
+        compare(Logic.superAction("Nothing", "tap"), "");
+    }
+
     // Modes ------------------------------------------------------------
 
     function test_a_tap_opens_the_bubbles_first_and_closes_them() {

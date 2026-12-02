@@ -1,5 +1,5 @@
-// The displays, and their settings (DevicesSettings.qml): each one's mode and
-// scale, where it is beside the others, which other display it mirrors, and
+// The displays, and their settings (DevicesSettings.qml): each one's mode,
+// scale, and rotation, where it is beside the others, which other display it mirrors, and
 // the primary display, where the session starts, with its first workspace
 // and the pointer. The settings are the compositor's monitor rules, applied
 // as they change and kept in ~/.config/desktop/displays.lua, which the
@@ -12,6 +12,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import qs.services
 import qs.devices
+import "displays.js" as Logic
 
 Singleton {
     id: displays
@@ -32,16 +33,35 @@ Singleton {
     // has mirror = "", which ends mirroring; the rule for workspace 1 replaces
     // the one before it.
     readonly property string rules: {
-        const names = Object.keys(Object.assign({}, DevicesSettings.scales, DevicesSettings.modes, DevicesSettings.positions, DevicesSettings.mirrors));
+        const names = Object.keys(Object.assign({}, DevicesSettings.scales, DevicesSettings.modes, DevicesSettings.positions,
+                                                DevicesSettings.mirrors, DevicesSettings.rotations));
         const monitors = names.map(name => `hl.monitor({ output = ${Compositor.quote(name)}, mode = ${Compositor.quote(DevicesSettings.modes[name] ?? "preferred")}, `
             + `position = ${Compositor.quote(DevicesSettings.positions[name] ?? "auto")}, scale = ${DevicesSettings.scales[name] ?? '"auto"'}, `
-            + `mirror = ${Compositor.quote(DevicesSettings.mirrors[name] ?? "")} })`);
+            + `transform = ${DevicesSettings.rotations[name] ?? 0}, mirror = ${Compositor.quote(DevicesSettings.mirrors[name] ?? "")} })`);
         const primary = DevicesSettings.primary ? [
             "if displays and displays.primary then displays.primary:set_enabled(false) end",
             `displays = { primary = hl.workspace_rule({ workspace = "1", monitor = ${Compositor.quote(DevicesSettings.primary)}, default = true }) }`,
             `hl.config({ cursor = { default_monitor = ${Compositor.quote(DevicesSettings.primary)} } })`,
         ] : [];
         return [...monitors, ...primary].join("\n");
+    }
+
+    // The scales a display can take (displays.js), and the ways it can stand.
+    function scalesOf(display: var): var {
+        return display ? Logic.scales(display.width, display.height, display.scale) : [];
+    }
+    function percent(scale: real): string {
+        return Logic.percent(scale);
+    }
+    readonly property var rotations: Logic.rotations
+
+    // Turns a display, by the compositor's transform; those beside it move
+    // with its edges, as when it changes size.
+    function setRotation(name: string, transform: int) {
+        const display = byName(name);
+        if (display && display.transform % 2 !== transform % 2)
+            resize(Object.assign({}, display, { transform: transform }), display.width, display.height, display.scale);
+        DevicesSettings.rotations = Object.assign({}, DevicesSettings.rotations, { [name]: transform });
     }
 
     function byName(name: string): var {

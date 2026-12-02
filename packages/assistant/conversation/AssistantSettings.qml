@@ -10,13 +10,15 @@ import qs.services
 Singleton {
     // The way it was last opened, "bubbles" or "panel"; whether its panel is
     // docked beside the windows, and how wide, in pixels; whether the right
-    // edge of the screen opens the panel; and whether a soft sound says a
-    // spoken request was taken.
+    // edge of the screen opens the panel; whether a soft sound says a
+    // spoken request was taken; and what Super alone does: "Assistant",
+    // "Apps", or "Nothing" (assistant.js, superAction).
     property alias last: adapter.last
     property alias docked: adapter.docked
     property alias width: adapter.width
     property alias edge: adapter.edge
     property alias sounds: adapter.sounds
+    property alias superKey: adapter.superKey
 
     SettingsFile {
         name: "assistant"
@@ -32,6 +34,7 @@ Singleton {
             property int width
             property bool edge
             property bool sounds
+            property string superKey
         }
     }
 }

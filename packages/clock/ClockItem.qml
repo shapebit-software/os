@@ -15,7 +15,7 @@ BarItem {
 
     SystemClock {
         id: time
-        precision: SystemClock.Minutes
+        precision: Time.seconds ? SystemClock.Seconds : SystemClock.Minutes
     }
     Glass {
         anchors.fill: parent
@@ -29,9 +29,9 @@ BarItem {
 
         Text {
             id: day
-            visible: !clock.vertical
+            visible: !clock.vertical && text !== ""
             anchors.verticalCenter: parent.verticalCenter
-            text: Qt.formatDate(time.date, Time.datePattern)
+            text: Time.barDatePattern ? Qt.formatDate(time.date, Time.barDatePattern) : ""
             color: clock.wallpaperRoles.textBody
             opacity: 0.72
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
@@ -45,8 +45,8 @@ BarItem {
             y: day.visible ? day.y + day.baselineOffset - baselineOffset : (parent.height - height) / 2
             horizontalAlignment: clock.vertical ? Text.AlignHCenter : Text.AlignLeft
             text: clock.vertical
-                ? Qt.formatTime(time.date, Time.timePattern).replace(/[: ]/, "\n")
-                : Qt.formatTime(time.date, Time.timePattern)
+                ? Qt.formatTime(time.date, Time.barTimePattern).replace(/[: ]/, "\n")
+                : Qt.formatTime(time.date, Time.barTimePattern)
             color: clock.wallpaperRoles.textBody
             lineHeight: 0.95
             font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }

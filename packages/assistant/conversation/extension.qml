@@ -97,6 +97,14 @@ Extension {
               open: () => Assistant.clearHistory() },
         ] },
     })
+    // What Super alone does, beside the keyboard's other settings.
+    rows: ({ keyboard: [
+        { label: "Super key alone", kind: "choice",
+          detail: AssistantSettings.superKey === "Apps" ? "A tap opens the Apps menu, as Super+A does"
+              : AssistantSettings.superKey === "Nothing" ? "Super works only together with other keys"
+              : "A tap opens the assistant; held, it listens while you speak", options: ["Assistant", "Apps", "Nothing"], selected: AssistantSettings.superKey,
+          select: o => AssistantSettings.superKey = o },
+    ] })
     surfaces: [dock, edge, voicePill]
     // Super alone: a tap opens the assistant, held it listens (Assistant.qml).
     shortcuts: ({

@@ -5,8 +5,17 @@ touchpads, as the shell shows them: the package `shapebit-devices`, a shell
 extension ([extension.qml](extension.qml)).
 
 The battery and the brightness are items on the bars, shown only where the
-computer has them, each with its panel. Settings > Display and Mouse change
-the displays and pointers, which [DevicesSettings](DevicesSettings.qml)
-keeps in `~/.config/desktop/devices.json`; [Displays](Displays.qml) also
-writes the displays' rules to `~/.config/desktop/displays.lua`, which the
-compositor runs as it starts.
+computer has them, each with its panel. Settings > Display and Mouse &
+Touchpad change the displays and pointers, which
+[DevicesSettings](DevicesSettings.qml) keeps in
+`~/.config/desktop/devices.json`; [Displays](Displays.qml) also writes the
+displays' rules to `~/.config/desktop/displays.lua`, which the compositor
+runs as it starts.
+
+- A display offers only the scales the compositor takes at its resolution,
+  in 120ths at which both sides come to whole pixels, such as 160% in place
+  of 150% at 2560 × 1600 ([displays.js](displays.js)).
+- [Pointer](Pointer.qml) looks for mice and touchpads again whenever udev
+  says an input device came or went, and turns touchpads off while a mouse is
+  plugged in, if the person says so; a touchpad's own mouse, a pointing
+  stick, or a virtual pointer is not a mouse ([pointer.js](pointer.js)).

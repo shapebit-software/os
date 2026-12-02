@@ -75,6 +75,10 @@ hl.config({
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
         background_color         = "rgb(1f1a3c)",
+        -- A display with a variable refresh rate follows a full-screen
+        -- window's frames, such as a game's or a video's; elsewhere it
+        -- keeps its rate, as some displays flicker when it changes.
+        vrr                      = 2,
     },
 })
 

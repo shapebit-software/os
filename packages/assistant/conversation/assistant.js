@@ -102,6 +102,16 @@ function key(state, event) {
     return { state: state, action: "" };
 }
 
+// What the Super key's action does by what the person chose it for
+// (Settings > Keyboard): with "Assistant", the action itself; with "Apps", a
+// tap, or either tap of a double tap, opens and closes the Apps menu, "apps",
+// and holding does nothing; with "Nothing", nothing, "".
+function superAction(choice, action) {
+    if (choice === "Apps")
+        return action === "tap" || action === "converse" ? "apps" : "";
+    return choice === "Nothing" ? "" : action;
+}
+
 // Whether a conversation last used at `updated` goes on at `now`, both in
 // seconds: left for longer than restAfter, the next request begins a new one.
 var restAfter = 1800;

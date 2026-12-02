@@ -1,7 +1,8 @@
 // What the clock adds to the shell (packages/shell/quickshell/services/arrangement/Extension.qml),
 // which its package installs as the shell's extensions/clock.qml, with its
-// QML as the module qs.clock beside it: the clock on the bars, and the time's
-// rows in Settings > Language & Region, the language's section.
+// QML as the module qs.clock beside it: the clock on the bars, with its
+// options in Settings > Bars, and the time's rows in Settings > Language &
+// Region, the language's section.
 import QtQuick
 import qs.clock
 import qs.services
@@ -11,7 +12,15 @@ Extension {
     api: 2
     items: ({
         clock: { label: "Clock", kind: "widget", sample: "09:41", component: clock,
-            place: { bar: "system", align: "start", order: 10 } },
+            place: { bar: "system", align: "start", order: 10 },
+            options: [
+                { label: "Weekday", detail: "Before the date", kind: "toggle",
+                  on: Time.weekday, toggle: () => Time.weekday = !Time.weekday },
+                { label: "Date", detail: "Before the time", kind: "toggle",
+                  on: Time.date, toggle: () => Time.date = !Time.date },
+                { label: "Seconds", detail: "In the time", kind: "toggle",
+                  on: Time.seconds, toggle: () => Time.seconds = !Time.seconds },
+            ] },
     })
     rows: ({ language: [
         { label: "Region format", detail: "Dates in the bar and on the lock screen", kind: "choice",
