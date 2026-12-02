@@ -3,7 +3,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Wallpaper as Backgrounds
 
 PanelWindow {
     required property ShellScreen modelData
@@ -14,12 +13,6 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; bottom: true; left: true; right: true }
 
-    // A picture of one's own, measured once, below the wallpaper, which
-    // covers it.
-    Backgrounds.Tone {
-        source: WallpaperSettings.unmeasured ? Backgrounds.Presets.url(WallpaperSettings.own).toString() : ""
-        onMeasured: (source, luminances) => WallpaperSettings.keepTone(source, luminances)
-    }
     Backdrop {
         anchors.fill: parent
         onShownChanged: if (shown)

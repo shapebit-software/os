@@ -2,4 +2,3 @@ module Wallpaper
 singleton Presets 1.0 Presets.qml
 Backdrop 1.0 Backdrop.qml
 Choice 1.0 Choice.qml
-Tone 1.0 Tone.qml

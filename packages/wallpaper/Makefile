@@ -11,7 +11,7 @@ data     := $(share)/desktop
 qmldir   := $(usr)/lib64/qt6/qml
 libexec  := $(usr)/libexec/desktop
 
-BUILD_ONLY := pictures/build.py pictures/wallpaper-1.schema.json backgrounds/LICENSE
+BUILD_ONLY := pictures/build.py backgrounds/LICENSE
 # The pictures, the originals, which the system has as JPEGs: one wallpaper
 # each, or in a folder, an adaptive wallpaper's.
 CONVERTED := backgrounds/*.png backgrounds/*.jpg backgrounds/*.jpeg backgrounds/*/*.png backgrounds/*/*.jpg backgrounds/*/*.jpeg backgrounds/*/wallpaper.json
@@ -55,6 +55,10 @@ install: ## Install into DESTDIR
 # installer.
 	python3 pictures/build.py backgrounds $(data)/backgrounds
 	install -Dm644 -t $(qmldir)/Wallpaper $(filter-out Wallpaper/tst_%,$(wildcard Wallpaper/*.qml Wallpaper/*.js)) Wallpaper/qmldir
+# The person's own wallpapers' importing, with the manifests' checks it
+# shares with the build (manifest/), in its own folder.
+	install -Dm755 importing/wallpaper-import $(libexec)/wallpaper-import
+	install -Dm644 -t $(libexec)/wallpaper manifest/manifest.py manifest/wallpaper-1.schema.json
 # Each person's folder, made theirs at their sign-in.
 	install -Dm755 choices/wallpaper-folder $(libexec)/wallpaper-folder
 	install -Dm644 choices/user-runtime-dir.conf $(usr)/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf

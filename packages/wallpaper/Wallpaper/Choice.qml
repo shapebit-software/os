@@ -2,10 +2,10 @@
 // /var/lib/wallpaper/USER/wallpaper.json, for what shows before they sign in,
 // such as the login screen: the file it shows now (Backdrop.file), which for
 // an adaptive wallpaper is its state for the season, the time of day, and
-// the place kept there, looked at again each minute (adaptive.js), or the
-// picture of their own, in the same folder. Without one, Four Seasons. It
-// reads the files with XMLHttpRequest, which needs QML_XHR_ALLOW_FILE_READ=1
-// in the environment.
+// the place kept there, looked at again each minute (adaptive.js); their own
+// wallpapers too, in the same folder (mine.json). Without one, Four Seasons.
+// It reads the files with XMLHttpRequest, which needs
+// QML_XHR_ALLOW_FILE_READ=1 in the environment.
 import QtQuick
 
 Item {
@@ -19,16 +19,17 @@ Item {
     property string file: Presets.fallback
     property int fade: 400
     readonly property var focusPoint: index.adaptive?.[chosen.split("/")[0]]?.focus ?? [0.5, 0.5]
-    // The picture of the person's own, by its path from /.
-    property string own
 
     // What the person chose, where they are, and the pictures there are.
     property string chosen: Presets.standard
     property var place: null
     property var index: ({})
+    // The system's wallpapers, and the person's own (mine.json).
+    property var system: ({})
+    property var mine: ({})
 
     function update(natural: bool) {
-        const next = chosen === "Image" && own ? own : Presets.resolve(chosen, index, place, new Date()) || Presets.fallback;
+        const next = Presets.resolve(chosen, index, place, new Date()) || Presets.fallback;
         if (next !== file) {
             fade = natural ? 60000 : 400;
             file = next;
@@ -52,7 +53,8 @@ Item {
 
     function read() {
         chosen = Presets.standard;
-        own = "";
+        mine = {};
+        index = Presets.merged(system, mine);
         place = null;
         update(false);
         if (!folder)
@@ -61,12 +63,16 @@ Item {
         get(folder + "/wallpaper.json", kept => {
             if (asked !== choice.folder)
                 return;
-            // Only a file in the folder.
-            if (kept.image)
-                choice.own = asked + "/" + String(kept.image).split("/").pop();
             choice.place = typeof kept.place?.latitude === "number" ? kept.place : null;
             if (kept.wallpaper)
                 choice.chosen = kept.wallpaper;
+            choice.update(false);
+        });
+        get(folder + "/mine.json", found => {
+            if (asked !== choice.folder)
+                return;
+            choice.mine = found;
+            choice.index = Presets.merged(choice.system, found);
             choice.update(false);
         });
     }
@@ -74,7 +80,8 @@ Item {
     onFolderChanged: read()
     Component.onCompleted: {
         get(Presets.index, found => {
-            choice.index = found;
+            choice.system = found;
+            choice.index = Presets.merged(found, choice.mine);
             choice.update(false);
         });
         read();

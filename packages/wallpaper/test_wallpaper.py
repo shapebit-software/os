@@ -12,7 +12,7 @@ from testkit import package_dir
 
 HERE = package_dir(__file__)
 PRESETS = (HERE / "Wallpaper/Presets.qml").read_text()
-SCHEMA = json.loads((HERE / "pictures/wallpaper-1.schema.json").read_text())
+SCHEMA = json.loads((HERE / "manifest/wallpaper-1.schema.json").read_text())
 
 
 def build():
@@ -54,7 +54,7 @@ def test_pebbles_takes_any_place_and_is_the_installers():
 
 def test_the_schema_and_the_build_have_the_same_words():
     when = SCHEMA["$defs"]["when"]["properties"]
-    words = build().WORDS
+    words = build().manifest.WORDS
     for key in ("season", "time", "continent", "area"):
         assert when[key]["enum"] == words[key], key
 

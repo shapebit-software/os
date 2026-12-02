@@ -14,11 +14,18 @@ extension, which chooses it.
   place of a picture that cannot be shown, and in the installer.
 - [pictures](pictures/): the build ([build.py](pictures/build.py)), which
   checks every wallpaper against the manifest's
-  [schema](pictures/wallpaper-1.schema.json), installs each picture in
+  [schema](manifest/wallpaper-1.schema.json), installs each picture in
   `/usr/share/desktop/backgrounds` as a JPEG of high quality, about a sixth of
   the size, with a small preview, and writes the index, `backgrounds.json`:
   every wallpaper, its states, and how light each picture is along its edges.
   A mistake stops the build, saying what is wrong.
+- [manifest](manifest/): the checks of a wallpaper and its
+  [schema](manifest/wallpaper-1.schema.json), and the measuring of its
+  pictures, which the build and the importing share.
+- [importing](importing/): `wallpaper-import`, which adds the person's own
+  wallpapers, a picture (up to 50 MB) or an adaptive wallpaper, a folder or
+  .zip with a wallpaper.json (up to 500 MB), to their folder, with previews
+  and their index, `mine.json`; and removes them. Settings runs it.
 - [Wallpaper](Wallpaper/): the QML module, in Qt's own folder, with no
   shell needed. [Presets](Wallpaper/Presets.qml) has where the wallpapers
   and the choices are; [adaptive.js](Wallpaper/adaptive.js) which state fits
@@ -36,11 +43,15 @@ extension, which chooses it.
   screen reads, since their home is locked while they are signed out. The
   folder holds `wallpaper.json` and the copy of a picture of their own.
 - [shell](shell/): the extension ([extension.qml](shell/extension.qml)),
-  the module `qs.wallpaper`: the wallpaper below every window, its choice in
-  Settings > Desktop, and the backdrop it provides as `backdrop`
+  the module `qs.wallpaper`: the wallpaper below every window; in Settings >
+  Desktop, what it is ([WallpaperRow](shell/WallpaperRow.qml)), and the
+  Wallpapers page ([WallpapersPage](shell/WallpapersPage.qml)): the
+  adaptive wallpapers and the pictures, the system's and one's own, an
+  adaptive one's states by season, time of day, and here, and adding and
+  deleting one's own; and the backdrop it provides as `backdrop`
   (Extensions.provided), such as to Settings and the lock screen.
-  [WallpaperSettings](shell/WallpaperSettings.qml) keeps the choice in the
-  person's folder.
+  [WallpaperSettings](shell/WallpaperSettings.qml) keeps the choice, and
+  one's own, in the person's folder.
 
 The login screen shows the selected person's wallpaper; the installer, where
 nobody has chosen one, always shows Pebbles.

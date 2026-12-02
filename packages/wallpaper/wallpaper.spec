@@ -28,6 +28,11 @@ Summary:        The wallpaper in the shell: below every window, and its choice i
 License:        GPL-3.0-or-later AND MIT
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
+# Adding the person's own wallpapers (importing/wallpaper-import): their
+# manifests' checks, previews, and measures.
+Requires:       python3
+Requires:       python3-jsonschema
+Requires:       python3-pillow
 Provides:       shell-extension(wallpaper)
 
 %description shell
@@ -56,3 +61,5 @@ installer's medium have the wallpapers without the shell.
 %license LICENSES/MIT.txt
 %{_datadir}/desktop/shell/wallpaper/
 %{_datadir}/desktop/shell/extensions/wallpaper.qml
+%{_libexecdir}/desktop/wallpaper-import
+%{_libexecdir}/desktop/wallpaper/
