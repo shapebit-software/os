@@ -112,8 +112,10 @@ that mounts a folder into a container uses one of the repository's, such as
 `build/`, never the image's own `/tmp`. With Docker, the image's Docker client
 takes the host's socket, which belongs to the `docker` group. With rootful
 Podman, Podman in the image is the client of the host's Podman service, whose
-socket the developer must reach: `sudo systemctl enable --now podman.socket`,
-with a `SocketGroup=` of theirs in a drop-in for `podman.socket`.
+socket the developer must reach: the setup enables `podman.socket`, asking
+first, with a drop-in that gives the socket the developer's own group
+(`/etc/systemd/system/podman.socket.d/group.conf`). Like the `docker` group,
+that group may do what root may.
 
 This is the one supported way to work on ShapeBit. A Distrobox or Toolbox of
 the image, or the tools installed on the host, would be a second setup that

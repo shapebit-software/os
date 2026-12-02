@@ -5,7 +5,8 @@
 #   bash tools/dev/setup/install.sh   # in a checkout; make setup runs it too
 # It installs what the host lacks (Debian/Ubuntu, Fedora, Arch, or ShapeBit),
 # asking first; clones the repository unless it runs in a checkout; installs the
-# sbd launcher, with the checkout it uses outside one; then runs dev setup.
+# sbd launcher, with the checkout it uses outside one; lets this user use KVM
+# and the engine, Docker or rootful Podman; then runs dev setup.
 # Usage: install.sh [--yes] [FOLDER]   (FOLDER: where to clone, ~/ShapeBit/os)
 set -euo pipefail
 
@@ -13,6 +14,7 @@ REPOSITORY=https://github.com/shapebit-software/os.git
 OS_RELEASE=${OS_RELEASE:-/etc/os-release}
 KVM=${KVM:-/dev/kvm}
 DOCKER_SOCKET=${DOCKER_SOCKET:-/var/run/docker.sock}
+PODMAN_SOCKET=${PODMAN_SOCKET:-/run/podman/podman.sock}
 yes=
 
 ask() {
@@ -96,6 +98,22 @@ access() {
         if [[ ! -w $DOCKER_SOCKET ]]; then
             ask "Join the group docker, to use Docker (sudo usermod -aG docker $USER)?" &&
                 run sudo usermod -aG docker "$USER"
+            ready=1
+        fi
+    fi
+    # Rootful Podman, unless Docker is usable, as dev setup chooses: the
+    # development image reaches its socket, which a drop-in gives this user's group.
+    if command -v podman >/dev/null && ! { command -v docker >/dev/null && [[ -w $DOCKER_SOCKET ]]; } &&
+        [[ ! -w $PODMAN_SOCKET ]]; then
+        local group dropin=/etc/systemd/system/podman.socket.d/group.conf
+        group=$(id -gn)
+        if ask "Let the group $group use rootful Podman's socket, as root can ($dropin; sudo)?"; then
+            run sudo mkdir -p "$(dirname "$dropin")"
+            run sudo tee "$dropin" >/dev/null <<<$'[Socket]\nSocketGroup='"$group"$'\nSocketMode=0660'
+            run sudo systemctl daemon-reload
+            run sudo systemctl enable podman.socket
+            run sudo systemctl restart podman.socket
+        else
             ready=1
         fi
     fi

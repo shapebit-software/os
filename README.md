@@ -50,8 +50,8 @@ sudo pacman -S python git make docker         # Arch
 The setup installs them, asking first, on these and on their derivatives.
 
 One engine builds and runs every image. The default is `sudo podman`, because
-building the installer medium needs root; its service's socket must be the
-developer's to reach ([tools](tools/README.md)). To use
+building the installer medium needs root; the setup lets the developer reach
+its service's socket ([tools](tools/README.md)). To use
 Docker instead, set it once: `export ENGINE=docker` in the shell's profile, or
 `ENGINE=docker` on a command.
 

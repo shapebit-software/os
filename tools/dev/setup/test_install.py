@@ -12,7 +12,7 @@ pytestmark = pytest.mark.integration
 
 SCRIPT = pathlib.Path(__file__).with_name("install.sh")
 # The real tools that install.sh and the fakes use.
-REAL = ("dirname", "realpath", "install", "mkdir", "cat", "touch")
+REAL = ("dirname", "realpath", "install", "mkdir", "cat", "touch", "id")
 FAKE = {
     "sudo": 'echo "sudo $*" >>"$LOG"',
     "systemctl": "",
@@ -43,13 +43,15 @@ class Host:
             (self.bin / name).chmod(0o755)
         (tmp / "os-release").write_text(os_release)
         (tmp / "kvm").touch()
+        # Rootful Podman's socket, which this user may use.
+        (tmp / "podman.sock").touch()
         self.log = tmp / "log"
         self.log.touch()
 
     def run(self, *args, cwd=None, piped=True, script=SCRIPT):
         env = {"PATH": str(self.bin), "HOME": str(self.home), "USER": "dev", "LOG": str(self.log),
                "OS_RELEASE": str(self.tmp / "os-release"), "KVM": str(self.tmp / "kvm"),
-               "DOCKER_SOCKET": str(self.tmp / "docker.sock")}
+               "DOCKER_SOCKET": str(self.tmp / "docker.sock"), "PODMAN_SOCKET": str(self.tmp / "podman.sock")}
         bash = shutil.which("bash")
         command = [bash, "-s", "--", *args] if piped else [bash, str(script), *args]
         return subprocess.run(command, input=script.read_text() if piped else None, cwd=cwd or self.tmp,
@@ -143,3 +145,34 @@ def test_kvm_out_of_reach_joins_its_group(tmp_path):
     result = host.run("--yes")
     assert result.returncode == 1
     assert host.logged()[1:] == ["sudo usermod -aG kvm dev"]
+
+
+def test_rootful_podman_gives_its_socket_to_this_users_group(tmp_path):
+    host = Host(tmp_path, "ID=fedora\n", EVERYTHING)
+    (tmp_path / "podman.sock").unlink()
+    group = subprocess.run(["id", "-gn"], capture_output=True, text=True, check=True).stdout.strip()
+    result = host.run("--yes")
+    assert result.returncode == 0, result.stderr
+    assert host.logged()[1:] == [
+        "sudo mkdir -p /etc/systemd/system/podman.socket.d",
+        "sudo tee /etc/systemd/system/podman.socket.d/group.conf",
+        "sudo systemctl daemon-reload",
+        "sudo systemctl enable podman.socket",
+        "sudo systemctl restart podman.socket",
+        "python3 tools/dev/dev.py setup --yes",
+    ]
+    assert f"Let the group {group} use rootful Podman's socket" in result.stdout
+
+
+def test_podman_is_not_ready_until_its_socket_is_reachable(tmp_path):
+    host = Host(tmp_path, "ID=fedora\n", EVERYTHING)
+    (tmp_path / "podman.sock").unlink()
+    result = host.run()  # no terminal: no
+    assert result.returncode == 1 and "not ready" in result.stderr
+
+
+def test_usable_docker_needs_nothing_of_podman(tmp_path):
+    host = Host(tmp_path, "ID=fedora\n", (*EVERYTHING, "docker"))
+    (tmp_path / "podman.sock").unlink()
+    (tmp_path / "docker.sock").touch()
+    assert host.run().returncode == 0
