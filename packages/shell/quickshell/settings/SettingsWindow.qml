@@ -89,19 +89,37 @@ PanelWindow {
     readonly property var sections: Extensions.sections(ownSections).map(s => s.id === "shell"
         ? Object.assign({}, s, { rows: s.rows.concat(lastShellRows) }) : s)
     readonly property var groups: Extensions.groups(ownGroups)
+    // The sidebar's groups of sections, and the sections that are a component
+    // of their own, by id: replaced only when they change, as each new list
+    // makes the sidebar or the open section again, and the sections change
+    // whenever their rows do, such as as Settings opens (README).
+    property var sidebarGroups: []
+    property var ownComponents: []
+    function keep() {
+        const components = sections.filter(s => s.component).map(s => s.id);
+        if (JSON.stringify(groups) !== JSON.stringify(sidebarGroups))
+            sidebarGroups = groups;
+        if (JSON.stringify(components) !== JSON.stringify(ownComponents))
+            ownComponents = components;
+    }
+    onGroupsChanged: keep()
+    onSectionsChanged: keep()
     readonly property var pageRows: Extensions.pageRows(ownPageRows)
     readonly property var pages: Extensions.pages(ownPages)
     // What shows behind Settings: the wallpaper, if an extension provides
     // it, as a Component.
     readonly property var backdrop: Extensions.provided("backdrop")
 
-    Component.onCompleted: Extensions.check({
-        sections: ownSections.map(s => s.id),
-        groups: Object.keys(ownGroups),
-        pages: Object.keys(ownPages).concat(Object.keys(ownPageRows)),
-        // The shell's bars (Shell.qml).
-        bars: Shell.barNames,
-    })
+    Component.onCompleted: {
+        keep();
+        Extensions.check({
+            sections: ownSections.map(s => s.id),
+            groups: Object.keys(ownGroups),
+            pages: Object.keys(ownPages).concat(Object.keys(ownPageRows)),
+            // The shell's bars (Shell.qml).
+            bars: Shell.barNames,
+        });
+    }
 
     readonly property string query: search.text.trim().toLowerCase()
     readonly property var section: sections.find(s => s.id === Settings.section) ?? sections[0]
@@ -349,7 +367,7 @@ PanelWindow {
                     spacing: 14
 
                     Repeater {
-                        model: window.groups
+                        model: window.sidebarGroups
 
                         Column {
                             id: group
@@ -498,17 +516,17 @@ PanelWindow {
 
                     // Extensions' sections of their own (Extensions.qml).
                     Repeater {
-                        model: window.sections.filter(s => s.component)
+                        model: window.ownComponents
 
                         Loader {
                             id: ownSection
 
-                            required property var modelData
+                            required property string modelData
 
-                            visible: window.page === "" && !window.query && window.section.id === modelData.id
+                            visible: window.page === "" && !window.query && window.section.id === modelData
                             active: visible
                             width: parent.width
-                            sourceComponent: modelData.component
+                            sourceComponent: window.sections.find(s => s.id === ownSection.modelData)?.component ?? null
 
                             // One that goes to another list or text shows it from the top.
                             Connections {

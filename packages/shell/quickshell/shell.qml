@@ -13,6 +13,10 @@ import qs.services
 import qs.settings
 
 ShellRoot {
+    // A workaround for Qt 6.11 (README): 16 MB of string that keeps the
+    // engine's count of unmanaged memory above zero.
+    readonly property string ballast: "x".repeat(8 << 20)
+
     // Keyboard shortcuts reach the shell from the start.
     readonly property string shortcuts: Shortcuts.listOn
 

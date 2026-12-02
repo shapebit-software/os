@@ -104,6 +104,13 @@ extensions' alone. A row that differs from its default has a Reset of its
 own. A file of an earlier shape is brought up to date once (`legacy`,
 `migrate`).
 
+Workaround for Qt 6.11: its QML engine's count of unmanaged memory can wrap
+below zero, and it then collects garbage at almost every allocation, which
+froze the shell for seconds. [shell.qml](quickshell/shell.qml) holds 16 MB of
+string (`ballast`) to keep the count above zero, and Settings keeps its
+sidebar and pages until they really change (`keep()`). Remove both once Qt
+is fixed.
+
 ## Development
 
 `make lint validate` checks the shell and the compositor's configuration;
