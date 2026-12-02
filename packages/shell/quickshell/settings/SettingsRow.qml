@@ -59,7 +59,7 @@ Item {
 
                 visible: (row.modelData.changed ?? false) && row.modelData.reset !== undefined
                 text: "Reset"
-                color: resetHover.hovered ? Theme.textStrong : Theme.accentInk
+                color: resetHover.hovered ? Theme.textStrong : Theme.accentText
                 font { family: Theme.font; pixelSize: 12 }
 
                 TapHandler {

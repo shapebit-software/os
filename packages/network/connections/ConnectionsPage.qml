@@ -148,7 +148,7 @@ Column {
                                     required property var modelData
 
                                     text: modelData[0]
-                                    color: modelData[0] === "Forget" ? Theme.dangerInk : Theme.accent
+                                    color: modelData[0] === "Forget" ? Theme.dangerInk : Theme.accentText
                                     font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
 
                                     TapHandler {
@@ -210,7 +210,7 @@ Column {
                             x: Math.min(320, parent.width - 120) + 32
                             anchors.verticalCenter: parent.verticalCenter
                             text: "Join"
-                            color: Theme.accent
+                            color: Theme.accentText
                             opacity: password.text ? 1 : 0.45
                             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
 

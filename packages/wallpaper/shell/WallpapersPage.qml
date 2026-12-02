@@ -187,7 +187,7 @@ Column {
 
             Text {
                 text: "‹"
-                color: Theme.accent
+                color: Theme.accentText
                 font { family: Theme.font; pixelSize: 15; weight: Font.Medium }
 
                 TapHandler {

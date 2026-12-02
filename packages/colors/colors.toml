@@ -52,6 +52,19 @@ nightSlate = "#23212b"
 nightTrack = "#4a4466"
 # The line around every window, which the compositor draws.
 windowEdge = "#0b0812"
+# Graphite, dark greys with a trace of violet, from light to dark, as
+# lavender is among the light ones: the windows and the popovers in the dark
+# appearance.
+graphite500 = { oklch = [0.45, 0.008, 285] }
+graphite600 = { oklch = [0.4, 0.008, 285] }
+graphite650 = { oklch = [0.36, 0.008, 285] }
+graphite700 = { oklch = [0.33, 0.008, 285] }
+graphite750 = { oklch = [0.3, 0.008, 285] }
+graphite800 = { oklch = [0.27, 0.007, 285] }
+graphite850 = { oklch = [0.245, 0.007, 285] }
+graphite900 = { oklch = [0.22, 0.006, 285] }
+graphite925 = { oklch = [0.2, 0.006, 285] }
+graphite950 = { oklch = [0.17, 0.006, 285] }
 
 # Lavender, pale greys with a trace of violet: the popovers' glass and the
 # capture panel, as the demo writes them.
@@ -88,8 +101,10 @@ red700 = "#b63132"
 default = "Violet"
 # A custom accent's lightness and chroma; the person picks its hue.
 custom = [0.52, 0.11]
-# The tint's lightness and chroma, and the lightness of the text on dark.
+# The tint's lightness and chroma, on light surfaces and on dark ones, and
+# the lightness of the text on dark.
 soft = [0.94, 0.03]
+softDark = [0.33, 0.05]
 ink = 0.66
 
 # The accents to choose from, as OKLCH lightness, chroma, and hue.
@@ -126,9 +141,32 @@ danger = "red700"
 dangerFill = "red600"
 textOnAccent = "grey25"
 
-# Dark surfaces: glass over the backdrop, as on the login screen, the lock
-# screen, and the installer.
+# Dark surfaces: the windows in the dark appearance, the light ones turned
+# over.
 [roles.dark]
+background = "graphite925"
+surface = "graphite850"
+surfaceSunken = "graphite950"
+fill = "graphite800"
+hover = "graphite800"
+hoverStrong = "graphite750"
+line = "graphite700"
+lineSoft = "graphite800"
+lineStrong = "graphite650"
+lineHover = "graphite500"
+disabled = "graphite600"
+textStrong = "grey50"
+textBody = "grey150"
+textSoft = "grey300"
+textMuted = "grey400"
+textFaint = "grey500"
+danger = "red200"
+dangerFill = "red700"
+textOnAccent = "grey0"
+
+# Night glass over the backdrop: the login screen, the lock screen, and the
+# installer.
+[roles.glass]
 background = "night"
 surface = { color = "nightGlass", alpha = 0.94 }
 surfaceSunken = { color = "nightField", alpha = 0.5 }
@@ -141,6 +179,46 @@ textFaint = { color = "grey0", alpha = 0.55 }
 danger = "red200"
 dangerFill = "red700"
 textOnAccent = "grey0"
+
+# The popovers, the panels that open from the bars, in the light appearance,
+# as in the demo: light glass from top to bottom (glassTop, glassBottom) with
+# a thin ring (line), text in a dark violet, a violet veil for tiles, fields,
+# and what is under the pointer (veil, at the opacity used), and the light
+# along the top edge (sheen). A panel of its own on it, such as capture's, is
+# surface, with tracks in fill.
+[roles.popoverLight]
+glassTop = { color = "lavender50", alpha = 0.95 }
+glassBottom = { color = "lavender100", alpha = 0.93 }
+line = { color = "inkVeil", alpha = 0.14 }
+hover = "lavender50"
+surface = "lavender150"
+fill = "lavender250"
+disabled = "lavender500"
+textStrong = "ink"
+textBody = "inkSoft"
+textMuted = "inkMuted"
+textFaint = "inkFaint"
+veil = "inkVeil"
+sheen = "grey0"
+shade = "inkShadow"
+
+# The popovers in the dark appearance: the light ones turned over, graphite
+# glass with light text and a light veil.
+[roles.popoverDark]
+glassTop = { color = "graphite850", alpha = 0.96 }
+glassBottom = { color = "graphite900", alpha = 0.95 }
+line = { color = "grey0", alpha = 0.1 }
+hover = "graphite750"
+surface = "graphite800"
+fill = "graphite650"
+disabled = "graphite500"
+textStrong = "lavender50"
+textBody = "lavender150"
+textMuted = "lavender250"
+textFaint = "lavender500"
+veil = "grey0"
+sheen = { color = "grey0", alpha = 0.08 }
+shade = "nightShade"
 
 # What is drawn straight on the wallpaper, such as the bars' items with no
 # fill and the dock's glass: light marks over a dark wallpaper, and dark ones

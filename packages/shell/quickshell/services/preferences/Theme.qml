@@ -11,11 +11,21 @@ QtObject {
     readonly property string font: "Instrument Sans"
     readonly property string mono: "JetBrains Mono"
 
-    // The accent (Settings.accent): fills with light text on them, a pale
-    // tint for what is selected on light surfaces, and text on dark ones.
+    // The appearance (Settings.appearance): "Light", "Dark", or "Automatic",
+    // by how light the wallpaper is: lightWallpaper, which the wallpaper
+    // extension sets where dark text reads better over it. Without it, the
+    // night behind is dark.
+    property bool lightWallpaper: false
+    readonly property bool darkAppearance: Settings.appearance === "Dark"
+        || Settings.appearance !== "Light" && !lightWallpaper
+
+    // The accent (Settings.accent): fills with light text on them, a tint
+    // for what is selected, pale or deep by the appearance, text on dark
+    // surfaces, and text on the windows and popovers, by the appearance.
     readonly property color accent: Colors.accent(Settings.accent, Settings.accentHue)
-    readonly property color accentSoft: Colors.accentSoft(Settings.accent, Settings.accentHue)
+    readonly property color accentSoft: Colors.accentSoft(Settings.accent, Settings.accentHue, darkAppearance)
     readonly property color accentInk: Colors.accentInk(Settings.accent, Settings.accentHue)
+    readonly property color accentText: darkAppearance ? accentInk : accent
     // The accents to choose from, by name, and any accent, such as a custom
     // one by its hue.
     readonly property var accents: Object.keys(Colors.accents)
@@ -23,9 +33,8 @@ QtObject {
         return Colors.accent(name, hue);
     }
 
-    // The windows, such as Settings. Only light surfaces exist so far; a dark
-    // color scheme would pick Colors.dark's roles here.
-    readonly property Roles scheme: Colors.light
+    // The windows, such as Settings, light or dark by the appearance.
+    readonly property Roles scheme: darkAppearance ? Colors.dark : Colors.light
     readonly property color background: scheme.background
     readonly property color surface: scheme.surface
     readonly property color surfaceSunken: scheme.surfaceSunken
@@ -46,13 +55,13 @@ QtObject {
     readonly property color textOnAccent: scheme.textOnAccent
 
     // The lock screen's glass over the backdrop, as on the login screen.
-    readonly property Roles dark: Colors.dark
+    readonly property Roles nightGlass: Colors.glass
 
     // What is drawn straight on the wallpaper, such as the bars' items with
     // no fill and the dock's glass: light marks over a dark wallpaper and dark
-    // ones over a light one (Colors.overDark, overLight). Settings.wallpaperInk
-    // picks them, or "Automatic", by how light the wallpaper is along each
-    // edge, which the wallpaper extension measures into lightEdges: { Top,
+    // ones over a light one (Colors.overDark, overLight), always by how light
+    // the wallpaper is along each edge, so that they read whatever the
+    // appearance: the wallpaper extension measures it into lightEdges: { Top,
     // Bottom, Left, Right }, each true where it is light. Without it, the
     // night behind is dark.
     readonly property Roles overDark: Colors.overDark
@@ -63,8 +72,7 @@ QtObject {
     function over(edge: string, fill: string): Roles {
         if (fill === "Solid" || fill === "Glass")
             return overDark;
-        const ink = Settings.wallpaperInk;
-        return ink === "Dark" || (ink !== "Light" && lightEdges[edge] === true) ? overLight : overDark;
+        return lightEdges[edge] === true ? overLight : overDark;
     }
     // The roles of what an item is drawn on: those of the bar it is on
     // (BarItem.wallpaperRoles), or over a dark wallpaper.
@@ -97,28 +105,32 @@ QtObject {
     // What covers the screen the moment it locks, before the lock screen.
     readonly property color blackout: Colors.black
 
-    // Popovers, the panels that open from the bars, as in the demo: light
-    // glass from top to bottom with a thin ring, text in a dark violet, and
-    // a violet veil for tiles, fields, and what is under the pointer.
-    readonly property color popoverTop: Qt.alpha(Colors.lavender50, 0.95)
-    readonly property color popoverBottom: Qt.alpha(Colors.lavender100, 0.93)
-    readonly property color popoverRing: Qt.alpha(Colors.inkVeil, 0.14)
-    readonly property color popoverHover: Colors.lavender50
-    readonly property color ink: Colors.ink
-    readonly property color inkSoft: Colors.inkSoft
-    readonly property color inkMuted: Colors.inkMuted
-    readonly property color inkFaint: Colors.inkFaint
+    // Popovers, the panels that open from the bars, light or dark by the
+    // appearance (Colors.popoverLight, popoverDark): glass from top to bottom
+    // with a thin ring and a light along its top edge, its text, from the
+    // most to the least prominent, and a veil for tiles, fields, and what is
+    // under the pointer.
+    readonly property Roles popover: darkAppearance ? Colors.popoverDark : Colors.popoverLight
+    readonly property color popoverTop: popover.glassTop
+    readonly property color popoverBottom: popover.glassBottom
+    readonly property color popoverRing: popover.line
+    readonly property color popoverHover: popover.hover
+    readonly property color popoverEdge: popover.sheen
+    readonly property color ink: popover.textStrong
+    readonly property color inkSoft: popover.textBody
+    readonly property color inkMuted: popover.textMuted
+    readonly property color inkFaint: popover.textFaint
     function veil(alpha: real): color {
-        return Qt.alpha(Colors.inkVeil, alpha);
+        return Qt.alpha(popover.veil, alpha);
     }
     // A dark violet over a popover, behind a panel of its own.
     function inkScrim(alpha: real): color {
         return Qt.alpha(Colors.inkDeep, alpha);
     }
-    // The capture panel's light fill, its tracks, and what cannot be used yet.
-    readonly property color paneFill: Colors.lavender150
-    readonly property color paneTrack: Colors.lavender250
-    readonly property color paneDisabled: Colors.lavender500
+    // The capture panel's fill, its tracks, and what cannot be used yet.
+    readonly property color paneFill: popover.surface
+    readonly property color paneTrack: popover.fill
+    readonly property color paneDisabled: popover.disabled
 
     // White over what is dark: lines, fills, and what is under the pointer.
     function sheen(alpha: real): color {

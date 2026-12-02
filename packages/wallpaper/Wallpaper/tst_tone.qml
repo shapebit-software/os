@@ -23,4 +23,13 @@ TestCase {
         verify(Tone.lightEdges({ Top: 0.4 }, 0.02, 0.8).Top);
         verify(!Tone.lightEdges({ Top: 0.08 }, 0.02, 0.8).Top);
     }
+
+    function test_a_wallpaper_is_light_by_the_mean_of_its_edges() {
+        verify(Tone.isLight({ Top: 0.9, Bottom: 0.3, Left: 0.6, Right: 0.6 }, 0.02, 0.8));
+        verify(!Tone.isLight({ Top: 0.4, Bottom: 0.01, Left: 0.05, Right: 0.05 }, 0.02, 0.8));
+    }
+
+    function test_an_unmeasured_wallpaper_is_dark() {
+        verify(!Tone.isLight({}, 0.02, 0.8));
+    }
 }

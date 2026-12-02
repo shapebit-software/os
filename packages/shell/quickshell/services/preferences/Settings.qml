@@ -1,10 +1,10 @@
 // The shell's settings, its defaults with the person's changes over them,
 // kept in ~/.config/desktop/shell.json (SettingsFile.qml), and whether the
 // Settings surface is open: the bars, where the items are, the accent, the
-// windows' corners, edges, and the space between them, and how the quick
-// actions open. Extensions keep their own (Extension.qml). The shell applies
-// them to itself through Theme, and to the compositor when they load and
-// change.
+// appearance, the windows' corners, edges, and the space between them, and
+// how the quick actions open. Extensions keep their own (Extension.qml). The
+// shell applies them to itself through Theme, to the compositor when they
+// load and change, and the appearance to applications.
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -43,9 +43,9 @@ Singleton {
     property alias windowCorners: adapter.windowCorners
     // "None", "Hairline", "Shadow", or "Soft".
     property alias windowDecoration: adapter.windowDecoration
-    // The text and icons straight on the wallpaper (Theme.over): "Automatic",
-    // by how light it is, "Dark", or "Light".
-    property alias wallpaperInk: adapter.wallpaperInk
+    // The popovers, the panels, and the windows (Theme.darkAppearance):
+    // "Automatic", by how light the wallpaper is, "Light", or "Dark".
+    property alias appearance: adapter.appearance
     // Less motion on the desktop: the wallpaper keeps still, and changes
     // without clips or styles, a crossfade.
     property alias reduceMotion: adapter.reduceMotion
@@ -92,6 +92,20 @@ Singleton {
         Compositor.setDecoration(windowCorners, windowDecoration);
     }
 
+    // Applications follow the appearance through GNOME's color scheme, which
+    // the portal hands them; a moment after it settles, such as when the
+    // wallpaper is measured at start.
+    readonly property bool darkAppearance: Theme.darkAppearance
+    onDarkAppearanceChanged: colorScheme.restart()
+    Timer {
+        id: colorScheme
+
+        interval: 500
+        running: true
+        onTriggered: Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
+                                              settings.darkAppearance ? "prefer-dark" : "prefer-light"])
+    }
+
     onGapSizeChanged: Compositor.setGaps(gapSize)
     onWindowCornersChanged: Compositor.setDecoration(windowCorners, windowDecoration)
     onWindowDecorationChanged: Compositor.setDecoration(windowCorners, windowDecoration)
@@ -117,7 +131,7 @@ Singleton {
             property int gapPixels
             property string windowCorners
             property string windowDecoration
-            property string wallpaperInk
+            property string appearance
             property bool reduceMotion
             property var bars
             property var items

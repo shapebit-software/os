@@ -5,7 +5,7 @@
   "gapPixels": 10,
   "windowCorners": "Straight",
   "windowDecoration": "Hairline",
-  "wallpaperInk": "Automatic",
+  "appearance": "Automatic",
   "reduceMotion": false,
   "bars": {
     "system": { "label": "System bar", "edge": "Top", "style": "band", "fill": "None", "size": 30, "screens": "all" },

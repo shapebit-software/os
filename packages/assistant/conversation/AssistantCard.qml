@@ -104,7 +104,7 @@ Rectangle {
             Text {
                 anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                 text: "Undo"
-                color: Theme.accent
+                color: Theme.accentText
                 font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
 
                 TapHandler {

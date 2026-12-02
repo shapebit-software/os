@@ -32,6 +32,16 @@ QtObject {
     readonly property color nightSlate: "#23212b"
     readonly property color nightTrack: "#4a4466"
     readonly property color windowEdge: "#0b0812"
+    readonly property color graphite500: "#55555a"
+    readonly property color graphite600: "#47474c"
+    readonly property color graphite650: "#3c3d41"
+    readonly property color graphite700: "#353539"
+    readonly property color graphite750: "#2d2d32"
+    readonly property color graphite800: "#26262a"
+    readonly property color graphite850: "#202024"
+    readonly property color graphite900: "#1a1a1d"
+    readonly property color graphite925: "#161619"
+    readonly property color graphite950: "#0f0f12"
     readonly property color lavender50: "#f9f9ff"
     readonly property color lavender100: "#f2f2fb"
     readonly property color lavender150: "#eaebef"
@@ -62,6 +72,7 @@ QtObject {
     readonly property string defaultAccent: "Violet"
     readonly property var customAccent: [0.52, 0.11]
     readonly property var softAccent: [0.94, 0.03]
+    readonly property var softDarkAccent: [0.33, 0.05]
     readonly property real inkAccentLightness: 0.66
 
     readonly property Roles light: Roles {
@@ -87,6 +98,28 @@ QtObject {
     }
 
     readonly property Roles dark: Roles {
+        background: "#161619"
+        surface: "#202024"
+        surfaceSunken: "#0f0f12"
+        fill: "#26262a"
+        hover: "#26262a"
+        hoverStrong: "#2d2d32"
+        line: "#353539"
+        lineSoft: "#26262a"
+        lineStrong: "#3c3d41"
+        lineHover: "#55555a"
+        disabled: "#47474c"
+        textStrong: "#f4f5f7"
+        textBody: "#e6e8ea"
+        textSoft: "#d8dbde"
+        textMuted: "#c3c7cb"
+        textFaint: "#999ea6"
+        danger: "#ff9a8a"
+        dangerFill: "#b63132"
+        textOnAccent: "#ffffff"
+    }
+
+    readonly property Roles glass: Roles {
         background: "#1f1a3c"
         surface: "#f0171426"
         surfaceSunken: "#80120f1c"
@@ -99,6 +132,40 @@ QtObject {
         danger: "#ff9a8a"
         dangerFill: "#b63132"
         textOnAccent: "#ffffff"
+    }
+
+    readonly property Roles popoverLight: Roles {
+        glassTop: "#f2f9f9ff"
+        glassBottom: "#edf2f2fb"
+        line: "#24201f34"
+        hover: "#f9f9ff"
+        surface: "#eaebef"
+        fill: "#d8d8e0"
+        disabled: "#9696a8"
+        textStrong: "#262041"
+        textBody: "#423b65"
+        textMuted: "#554e7a"
+        textFaint: "#5d5783"
+        veil: "#201f34"
+        sheen: "#ffffff"
+        shade: "#0a071f"
+    }
+
+    readonly property Roles popoverDark: Roles {
+        glassTop: "#f5202024"
+        glassBottom: "#f21a1a1d"
+        line: "#1affffff"
+        hover: "#2d2d32"
+        surface: "#26262a"
+        fill: "#3c3d41"
+        disabled: "#55555a"
+        textStrong: "#f9f9ff"
+        textBody: "#eaebef"
+        textMuted: "#d8d8e0"
+        textFaint: "#9696a8"
+        veil: "#ffffff"
+        sheen: "#14ffffff"
+        shade: "#05050d"
     }
 
     readonly property Roles overDark: Roles {

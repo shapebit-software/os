@@ -20,7 +20,7 @@ Column {
     Text {
         visible: images.folder.toString() !== "file://" + picker.home + "/Pictures"
         text: "‹ " + images.parentFolder.toString().split("/").pop()
-        color: Theme.accent
+        color: Theme.accentText
         font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
 
         TapHandler {

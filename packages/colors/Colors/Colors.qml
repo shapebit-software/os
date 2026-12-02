@@ -19,9 +19,11 @@ ColorValues {
         const v = accentValues(name, hue);
         return oklch(v[0], v[1], v[2]);
     }
-    // A pale tint of it, for what is selected on light surfaces.
-    function accentSoft(name: string, hue: real): color {
-        return oklch(softAccent[0], softAccent[1], accentValues(name, hue)[2]);
+    // A tint of it, for what is selected: pale on light surfaces, deep on
+    // dark ones.
+    function accentSoft(name: string, hue: real, dark: bool): color {
+        const soft = dark ? softDarkAccent : softAccent;
+        return oklch(soft[0], soft[1], accentValues(name, hue)[2]);
     }
     // The accent as text on dark surfaces: lighter, so it reads on night. The
     // chroma shrinks only as far as the screen's colors need.

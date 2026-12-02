@@ -122,7 +122,7 @@ Popout {
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: choice.modelData.name
-                                color: choice.current ? Theme.accent : Theme.inkMuted
+                                color: choice.current ? Theme.accentText : Theme.inkMuted
                                 font { family: Theme.font; pixelSize: 10; weight: Font.Medium }
                             }
 

@@ -12,8 +12,9 @@
 //
 // It also sets which text and icons the bars draw over it (Theme.lightEdges)
 // from how light the shown file is along each edge, as the index has it,
-// measured when the wallpaper was built or added. They change as the screens
-// show the next one, not before.
+// measured when the wallpaper was built or added, and whether it is light as
+// a whole, which the automatic appearance follows (Theme.lightWallpaper).
+// They change as the screens show the next one, not before.
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -229,6 +230,14 @@ Singleton {
         readonly property var luminances: settings.luminancesOf(settings.shown || settings.current)
         when: luminances !== null
         value: Backgrounds.Presets.lightEdges(luminances ?? {})
+        restoreMode: Binding.RestoreNone
+    }
+    Binding {
+        target: Theme
+        property: "lightWallpaper"
+        readonly property var luminances: settings.luminancesOf(settings.shown || settings.current)
+        when: luminances !== null
+        value: Backgrounds.Presets.isLight(luminances ?? {})
         restoreMode: Binding.RestoreNone
     }
 

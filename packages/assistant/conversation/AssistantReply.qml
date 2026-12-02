@@ -158,7 +158,7 @@ Column {
         }
         Text {
             text: "Manage usage"
-            color: Theme.accent
+            color: Theme.accentText
             font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
 
             TapHandler {

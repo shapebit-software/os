@@ -524,7 +524,7 @@ PanelWindow {
                 Text {
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     text: "Undo"
-                    color: Theme.accent
+                    color: Theme.accentText
                     font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
 
                     TapHandler {

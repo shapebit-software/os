@@ -1,7 +1,9 @@
-// The roles that colors play on a kind of surface, light or dark, or straight
-// on a dark or a light wallpaper, which /usr/share/colors/colors.toml fills
-// for each (Colors.light, Colors.dark, Colors.overDark, Colors.overLight). A
-// set leaves out the roles that nothing on its surfaces needs yet.
+// The roles that colors play on a kind of surface: a window, light or dark,
+// a popover, light or dark, night glass, or straight on a dark or a light
+// wallpaper, which /usr/share/colors/colors.toml fills for each
+// (Colors.light, Colors.dark, Colors.popoverLight, Colors.popoverDark,
+// Colors.glass, Colors.overDark, Colors.overLight). A set leaves out the
+// roles that nothing on its surfaces needs yet.
 import QtQuick
 
 QtObject {
@@ -37,4 +39,9 @@ QtObject {
     // darkens, such as shadows, each at the opacity used.
     property color sheen
     property color shade
+    // A popover's glass, from top to bottom, and the veil over it, at the
+    // opacity used, for tiles, fields, and what is under the pointer.
+    property color glassTop
+    property color glassBottom
+    property color veil
 }

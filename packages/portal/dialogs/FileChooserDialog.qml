@@ -182,7 +182,7 @@ PanelWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 height: 14
                                 capStyle: ShapePath.RoundCap
-                                color: place.current ? Theme.accent : Theme.inkSoft
+                                color: place.current ? Theme.accentText : Theme.inkSoft
                                 strokes: place.modelData.path === FileChooser.home
                                     ? "M2.2 7.4L8 2.4l5.8 5M3.8 6.2v7.4h8.4V6.2"
                                     : "M1.8 4.2v8.3a.7.7 0 0 0 .7.7h11a.7.7 0 0 0 .7-.7V5.9a.7.7 0 0 0-.7-.7H8L6.6 3.5H2.5a.7.7 0 0 0-.7.7z"
@@ -245,7 +245,7 @@ PanelWindow {
 
                             anchors.verticalCenter: parent.verticalCenter
                             text: (index ? "  ›  " : "") + modelData.name
-                            color: last ? Theme.ink : crumbHover.hovered ? Theme.accent : Theme.inkFaint
+                            color: last ? Theme.ink : crumbHover.hovered ? Theme.accentText : Theme.inkFaint
                             font { family: Theme.font; pixelSize: 13; weight: last ? Font.Medium : Font.Normal }
 
                             TapHandler {
@@ -319,7 +319,7 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         height: 14
                         capStyle: ShapePath.RoundCap
-                        color: row.fileIsDir ? Theme.accent : Theme.inkFaint
+                        color: row.fileIsDir ? Theme.accentText : Theme.inkFaint
                         strokes: row.fileIsDir
                             ? "M1.8 4.2v8.3a.7.7 0 0 0 .7.7h11a.7.7 0 0 0 .7-.7V5.9a.7.7 0 0 0-.7-.7H8L6.6 3.5H2.5a.7.7 0 0 0-.7.7z"
                             : "M3.5 1.8h6l3 3v9.4h-9zM9.5 1.8v3h3"
@@ -461,7 +461,7 @@ PanelWindow {
                                 id: chipLabel
                                 anchors.centerIn: parent
                                 text: chip.modelData.name
-                                color: chip.current ? Theme.accent : Theme.inkSoft
+                                color: chip.current ? Theme.accentText : Theme.inkSoft
                                 font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
                             }
                             TapHandler {

@@ -1,5 +1,6 @@
-// The frame of a popover (Popout.qml), as in the demo: light glass from top
-// to bottom, a thin ring, and soft shadows; the content inside, padded.
+// The frame of a popover (Popout.qml), as in the demo: glass from top to
+// bottom, light or dark by the appearance, a thin ring, and soft shadows;
+// the content inside, padded.
 import QtQuick
 import QtQuick.Effects
 import qs.services
@@ -42,7 +43,7 @@ Item {
             y: 1
             width: parent.width - 2
             height: 1
-            color: Theme.surface
+            color: Theme.popoverEdge
         }
     }
 

@@ -83,4 +83,12 @@ QtObject {
         const mark = c => Tone.luminance(c.r, c.g, c.b);
         return Tone.lightEdges(luminances, mark(Colors.overLight.textBody), mark(Colors.overDark.textBody));
     }
+
+    // Whether the wallpaper is light as a whole, by its edges' luminances:
+    // where dark text reads better over it, which the light appearance
+    // follows (Theme.lightWallpaper).
+    function isLight(luminances: var): bool {
+        const mark = c => Tone.luminance(c.r, c.g, c.b);
+        return Tone.isLight(luminances, mark(Colors.overLight.textBody), mark(Colors.overDark.textBody));
+    }
 }

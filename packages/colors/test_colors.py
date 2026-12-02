@@ -170,3 +170,51 @@ def test_qml_names_no_color_of_its_own():
              for number, line in enumerate(path.read_text().splitlines(), 1)
              if LITERAL.search(line) and not line.lstrip().startswith("//")]
     assert not found, "Take colors from Theme, which takes them from Colors:\n" + "\n".join(found)
+
+
+def over(color, behind):
+    """A "#aarrggbb" or "#rrggbb" color laid over an opaque one, as "#rrggbb"."""
+    if len(color) == 7:
+        return color
+    alpha = int(color[1:3], 16) / 255
+    top, under = color[3:], behind[1:]
+    return "#" + "".join(f"{round(alpha * int(top[i:i + 2], 16) + (1 - alpha) * int(under[i:i + 2], 16)):02x}"
+                         for i in (0, 2, 4))
+
+
+def test_light_and_dark_have_the_same_roles():
+    # The appearance swaps one set for the other (Theme.scheme, Theme.popover).
+    roles = TABLE["roles"]
+    assert set(roles["light"]) <= set(roles["dark"])
+    assert set(roles["popoverLight"]) == set(roles["popoverDark"])
+
+
+@pytest.mark.parametrize("surface, behind", [("popoverLight", "grey0"), ("popoverDark", "night")])
+def test_popover_text_reads_on_its_glass(surface, behind):
+    # The glass is nearly opaque; what shows through it is at most the
+    # wallpaper, here the lightest or the darkest of it.
+    roles = colors.roles(TABLE, surface)
+    for glass in ("glassTop", "glassBottom"):
+        under = over(roles[glass], NAMED[behind])
+        for role in ("textStrong", "textBody", "textMuted", "textFaint"):
+            assert contrast(over(roles[role], under), under) >= 4.5, (glass, role)
+
+
+def test_window_text_reads_on_dark_surfaces():
+    roles = colors.roles(TABLE, "dark")
+    under = over(roles["surface"], NAMED["night"])
+    for role in ("textStrong", "textBody", "textSoft", "textMuted"):
+        assert contrast(over(roles[role], under), under) >= 4.5, role
+
+
+@pytest.mark.parametrize("name", PRESETS)
+def test_text_reads_on_the_deep_accent_tint(name):
+    hue = ACCENTS["presets"][name][2]
+    tint = colors.oklch(*ACCENTS["softDark"], hue)
+    assert contrast(NAMED["lavender50"], tint) >= 4.5
+
+
+def test_no_set_of_roles_has_a_colors_name():
+    # Both are properties of Colors: a set named as a color, such as night,
+    # declared it twice, and the shell did not load.
+    assert not set(TABLE["roles"]) & set(NAMED)

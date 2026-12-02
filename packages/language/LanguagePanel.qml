@@ -72,7 +72,7 @@ BarPanel {
                 height: 14
                 strokeWidth: 1.8
                 capStyle: ShapePath.RoundCap
-                color: Theme.accent
+                color: Theme.accentText
                 strokes: "M3.5 8.4l3 3 6-6.6"
             }
 

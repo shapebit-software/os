@@ -27,11 +27,11 @@ PanelWindow {
     readonly property var ownSections: [
         { id: "desktop", name: "Desktop", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
             kept(["accent", "accentHue"], { label: "Accent color", detail: "Focus, selection and toggles", kind: "swatches" }),
+            kept(["appearance"], { label: "Appearance", detail: "Popovers, panels, and windows: by how light the wallpaper is, or always light or dark", kind: "choice",
+              options: ["Automatic", "Light", "Dark"], selected: Settings.appearance,
+              select: o => Settings.appearance = o }),
             kept(["reduceMotion"], { label: "Reduce motion", detail: "The wallpaper keeps still", kind: "toggle",
               on: Settings.reduceMotion, toggle: () => Settings.reduceMotion = !Settings.reduceMotion }),
-            kept(["wallpaperInk"], { label: "Text on the wallpaper", detail: "The bars' and the dock's text and icons: by how light the wallpaper is, or always dark or light", kind: "choice",
-              options: ["Automatic", "Dark", "Light"], selected: Settings.wallpaperInk,
-              select: o => Settings.wallpaperInk = o }),
         ] },
         { id: "shell", name: "Shell", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 5.4h12.4M4.6 10.6h6.8", rows: [
             kept(["items"], { label: "Layout", detail: "Drag an item to move it, or click it to reorder, resize, or hide it", kind: "shell" }),

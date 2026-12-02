@@ -1077,7 +1077,7 @@ Scope {
             gridHeight: 20
             strokeWidth: 1.5
             capStyle: ShapePath.RoundCap
-            color: choice.on ? Theme.accent : Theme.inkSoft
+            color: choice.on ? Theme.accentText : Theme.inkSoft
             strokes: choice.strokes
         }
 
@@ -1120,7 +1120,7 @@ Scope {
             gridHeight: 20
             strokeWidth: 1.6
             capStyle: ShapePath.RoundCap
-            color: option.on ? Theme.accent : Theme.inkSoft
+            color: option.on ? Theme.accentText : Theme.inkSoft
             strokes: option.strokes
         }
         Rectangle {

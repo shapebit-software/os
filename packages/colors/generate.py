@@ -88,6 +88,7 @@ def qml(table):
         f'    readonly property string defaultAccent: "{accents["default"]}"',
         f"    readonly property var customAccent: {numbers(accents['custom'])}",
         f"    readonly property var softAccent: {numbers(accents['soft'])}",
+        f"    readonly property var softDarkAccent: {numbers(accents['softDark'])}",
         f"    readonly property real inkAccentLightness: {number(accents['ink'])}",
     ]
     for surface in table["roles"]:

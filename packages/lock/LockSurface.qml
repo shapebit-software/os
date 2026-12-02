@@ -47,7 +47,7 @@ Item {
 
         implicitWidth: 30 * surface.unit
         implicitHeight: 30 * surface.unit
-        color: fill.a > 0 ? fill : area.containsMouse ? Theme.dark.hover : "transparent"
+        color: fill.a > 0 ? fill : area.containsMouse ? Theme.nightGlass.hover : "transparent"
 
         Icon {
             anchors.centerIn: parent
@@ -56,7 +56,7 @@ Item {
             gridHeight: 24
             strokeWidth: 2
             capStyle: ShapePath.RoundCap
-            color: Theme.dark.textStrong
+            color: Theme.nightGlass.textStrong
             strokes: button.path
         }
         MouseArea {
@@ -77,8 +77,8 @@ Item {
         z: 2
         width: column.width + 2
         height: column.height + 2
-        color: Theme.dark.surface
-        border.color: Theme.dark.line
+        color: Theme.nightGlass.surface
+        border.color: Theme.nightGlass.line
 
         Column {
             id: column
@@ -95,20 +95,20 @@ Item {
 
                     width: 180 * surface.unit
                     height: 38 * surface.unit
-                    color: rowArea.containsMouse ? Theme.dark.hover : "transparent"
+                    color: rowArea.containsMouse ? Theme.nightGlass.hover : "transparent"
 
                     Text {
                         x: 14 * surface.unit
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.text
-                        color: Theme.dark.textStrong
+                        color: Theme.nightGlass.textStrong
                         font { family: Theme.font; pixelSize: 14 * surface.unit }
                     }
                     Text {
                         visible: row.modelData.checked === true
                         anchors { right: parent.right; rightMargin: 12 * surface.unit; verticalCenter: parent.verticalCenter }
                         text: "✓"
-                        color: Theme.dark.textStrong
+                        color: Theme.nightGlass.textStrong
                         font { family: Theme.font; pixelSize: 14 * surface.unit }
                     }
                     MouseArea {
@@ -151,13 +151,13 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: Qt.locale().toString(clock.date, "ddd d MMM")
-            color: Theme.dark.textMuted
+            color: Theme.nightGlass.textMuted
             font { family: Theme.font; pixelSize: 13 * surface.unit }
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: Qt.formatTime(clock.date, Time.timePattern)
-            color: Theme.dark.textStrong
+            color: Theme.nightGlass.textStrong
             font { family: Theme.font; pixelSize: 13 * surface.unit; weight: Font.DemiBold }
         }
         // How many notifications wait, never what they say.
@@ -165,7 +165,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: Notifications.all.length > 0
             text: Notifications.all.length === 1 ? "· 1 notification" : `· ${Notifications.all.length} notifications`
-            color: Theme.dark.textMuted
+            color: Theme.nightGlass.textMuted
             font { family: Theme.font; pixelSize: 13 * surface.unit }
         }
     }
@@ -199,14 +199,14 @@ Item {
             gridHeight: 24
             strokeWidth: 2
             capStyle: ShapePath.RoundCap
-            color: Theme.dark.textStrong
+            color: Theme.nightGlass.textStrong
             strokes: "M4 3h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-4 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
         }
         Text {
             x: (parent.width - width) / 2
             y: parent.height * 0.395 - height / 2
             text: Keyboard.code.substring(0, 2).toUpperCase()
-            color: Theme.dark.textStrong
+            color: Theme.nightGlass.textStrong
             font { family: Theme.font; pixelSize: 8 * surface.unit; weight: Font.Bold }
         }
     }
@@ -236,7 +236,7 @@ Item {
     Text {
         anchors { horizontalCenter: parent.horizontalCenter; verticalCenter: avatar.verticalCenter; verticalCenterOffset: 82 * surface.unit }
         text: Account.displayName
-        color: Theme.dark.textStrong
+        color: Theme.nightGlass.textStrong
         font { family: Theme.font; pixelSize: 20 * surface.unit; weight: Font.DemiBold }
     }
 
@@ -247,8 +247,8 @@ Item {
         anchors { verticalCenter: avatar.verticalCenter; verticalCenterOffset: 144 * surface.unit; left: parent.horizontalCenter; leftMargin: -173 * surface.unit }
         width: 299 * surface.unit
         height: 44 * surface.unit
-        color: Theme.dark.surfaceSunken
-        border.color: Lock.messageIsError ? Theme.dark.danger : Theme.dark.line
+        color: Theme.nightGlass.surfaceSunken
+        border.color: Lock.messageIsError ? Theme.nightGlass.danger : Theme.nightGlass.line
         opacity: Lock.checking ? 0.6 : 1
 
         TextInput {
@@ -259,7 +259,7 @@ Item {
             passwordCharacter: "●"
             enabled: !Lock.checking
             focus: true
-            color: Theme.dark.textStrong
+            color: Theme.nightGlass.textStrong
             selectionColor: Theme.accent
             font { family: Theme.font; pixelSize: 15 * surface.unit }
             clip: true
@@ -268,7 +268,7 @@ Item {
             Text {
                 visible: !password.text
                 text: Lock.checking ? "Checking…" : "Password"
-                color: Theme.dark.textMuted
+                color: Theme.nightGlass.textMuted
                 font: password.font
             }
         }
@@ -293,7 +293,7 @@ Item {
     Text {
         anchors { horizontalCenter: parent.horizontalCenter; top: field.bottom; topMargin: 12 * surface.unit }
         text: Lock.message
-        color: Lock.messageIsError ? Theme.dark.danger : Theme.dark.textMuted
+        color: Lock.messageIsError ? Theme.nightGlass.danger : Theme.nightGlass.textMuted
         font { family: Theme.font; pixelSize: 13 * surface.unit }
     }
 

@@ -80,7 +80,7 @@ Column {
             anchors.rightMargin: 16
             anchors.verticalCenter: parent.verticalCenter
             text: entry.action
-            color: entry.action === "Remove" ? Theme.dangerInk : Theme.accent
+            color: entry.action === "Remove" ? Theme.dangerInk : Theme.accentText
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
 
             TapHandler {

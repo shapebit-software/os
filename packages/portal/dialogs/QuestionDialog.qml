@@ -272,7 +272,7 @@ PanelWindow {
                                         id: optionLabel
                                         anchors.centerIn: parent
                                         text: option.modelData.label
-                                        color: option.current ? Theme.accent : Theme.inkSoft
+                                        color: option.current ? Theme.accentText : Theme.inkSoft
                                         font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
                                     }
                                     TapHandler {
@@ -332,7 +332,7 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight
                         text: candidate.entry?.name ?? candidate.modelData
-                        color: candidate.current ? Theme.accent : Theme.ink
+                        color: candidate.current ? Theme.accentText : Theme.ink
                         font { family: Theme.font; pixelSize: 13; weight: candidate.current ? Font.Medium : Font.Normal }
                     }
 

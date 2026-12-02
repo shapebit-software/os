@@ -42,7 +42,7 @@ Column {
                 visible: option.current
                 anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                 height: 12
-                color: Theme.accent
+                color: Theme.accentText
                 strokeWidth: 1.6
                 strokes: "M3.5 8.5l3 3 6-7"
             }
