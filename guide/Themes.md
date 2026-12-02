@@ -1,0 +1,101 @@
+# Themes
+
+## Light and dark
+
+**Settings > Desktop > Appearance** makes the popovers, panels, and windows,
+such as Settings, light or dark:
+
+- **Automatic** follows the wallpaper: light over a light wallpaper, dark over
+  a dark one.
+- **Light** or **Dark** keeps one always.
+
+Apps follow along: those that support a dark style switch with it. The text on
+the bars and the dock always follows the wallpaper behind it, so it reads
+whatever the appearance.
+
+## Choosing a theme
+
+A theme is a set of colors for one appearance. **Light theme** and **Dark
+theme**, below Appearance, show which ones you use; ShapeBit Light and
+ShapeBit Dark are the defaults. Either opens **Themes**:
+
+- Point at a theme to see the whole desktop in it for a moment.
+- Click it to use it for its appearance: a light theme for Light, a dark one
+  for Dark.
+- **Reset**, beside Light theme or Dark theme, goes back to ShapeBit's.
+
+Your accent color stays your own with any theme.
+
+## Adding your own
+
+Under **Your own**, **+** adds a theme file (`.toml`) and uses it right away.
+Point at one of your own and click **×**, then **Delete**, to remove it; if
+you were using it, ShapeBit's comes back.
+
+A theme is refused, with the reason, when:
+
+- it isn't a theme file, or it is larger than 64 KB;
+- its file name starts with `shapebit-`, which is kept for ShapeBit's own;
+- it names a color or a part that doesn't exist;
+- its text would be hard to read: main text needs a contrast of at least
+  4.5 to 1 against what it is on, as accessibility guidelines ask.
+
+Adding a file with the same name again replaces your earlier version.
+
+## Making a theme
+
+A theme is a small text file. It only needs to say what it changes: every
+color it leaves out comes from ShapeBit Light or ShapeBit Dark, whichever
+matches its kind. Save this as `sand.toml` and add it:
+
+```toml
+version = 1
+title = "Sand"
+kind = "light"
+
+# Your own colors, by name.
+[colors]
+sand = "#f3ead8"
+paper = "#fbf6ec"
+dune = "#e6dac2"
+bark = "#4a3b2a"
+
+# The windows, such as Settings.
+[window]
+background = "sand"
+surface = "paper"
+surfaceSunken = "dune"
+fill = "dune"
+textStrong = "bark"
+
+# The popovers that open from the bars: their glass, top to bottom.
+[popover]
+glassTop = { color = "paper", alpha = 0.95 }
+glassBottom = { color = "sand", alpha = 0.93 }
+textStrong = "bark"
+```
+
+- **`kind`** is `light` or `dark`: the appearance the theme is for.
+- **A color** is hex, `"#f3ead8"`, or a name: one of yours under
+  `[colors]`, or one of ShapeBit's, such as `grey900`. Add an opacity with
+  `{ color = "paper", alpha = 0.95 }`.
+- **`extends`** builds on another theme instead of ShapeBit's:
+  `extends = "sand"` in a second file takes everything from `sand.toml` that
+  it doesn't change. That theme must be added first.
+- **`authors`** lists who made it: `authors = ["Your Name"]`.
+
+### What a theme colors
+
+Each part of a theme is a section with its own colors:
+
+| Section | What it colors |
+| --- | --- |
+| `[window]` | Windows such as Settings: `background`, `surface` (cards and panels), `surfaceSunken` (sidebars, fields), `fill` (tiles, tracks), `hover`, `line`, and the text, from `textStrong` through `textBody`, `textSoft`, and `textMuted` to `textFaint`. |
+| `[popover]` | Popovers: `glassTop` and `glassBottom`, `line` (the thin ring), `hover`, `veil` (tiles and fields on the glass), and the text, `textStrong`, `textBody`, `textMuted`, `textFaint`. |
+| `[overLight]` | What is drawn straight on a light wallpaper, such as the bars' items: `textStrong`, `textBody`, `fill`. |
+| `[overDark]` | The same on a dark wallpaper. |
+
+The full list of colors is in the theme format,
+[theme-1.schema.json](https://github.com/shapebit-software/os/blob/main/packages/themes/format/theme-1.schema.json).
+ShapeBit's own themes are good examples to copy from: they are in
+`/usr/share/desktop/themes/builtin`.

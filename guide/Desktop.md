@@ -31,6 +31,12 @@ edge and change its size. **Reset shell settings** brings back the bars and
 items as they first were, and a setting you changed shows **Reset** beside
 it.
 
+## Light, dark, and themes
+
+**Settings > Desktop > Appearance** makes the popovers, panels, and windows
+light or dark, or follows the wallpaper. Each appearance has a theme, a set
+of colors: choose ShapeBit's, or add your own ([Themes](Themes.md)).
+
 ## Workspaces and windows
 
 The session starts with one workspace. While you drag a window or an app, the

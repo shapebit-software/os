@@ -4,6 +4,7 @@
 - [Installing](Install.md)
 - [Desktop](Desktop.md)
   - [Shortcuts](Shortcuts.md)
+  - [Themes](Themes.md)
 - [Apps](Apps.md)
 - [Dictation](Dictation.md)
 - [Assistant](Assistant.md)

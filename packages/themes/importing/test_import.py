@@ -5,6 +5,7 @@ theme, too large, named as ShapeBit's, or hard to read, refused, saying why."""
 import importlib.machinery
 import importlib.util
 import json
+import re
 
 import pytest
 
@@ -110,3 +111,12 @@ def test_only_ones_own_are_removed(home, tmp_path):
 def test_it_says_what_came_of_it_in_one_line_of_json(home, tmp_path, capsys):
     assert importer.main(["add", str(theme(tmp_path, "sand.txt", SAND))]) == 1
     assert json.loads(capsys.readouterr().out) == {"error": "A theme is a .toml file"}
+
+
+def test_the_guides_example_is_a_theme_as_written(home, tmp_path):
+    # guide/Themes.md, for people who make themes; not where themes is alone.
+    guide = HERE.parents[1] / "guide" / "Themes.md"
+    if not guide.is_file():
+        pytest.skip("guide/ is not beside packages/")
+    example = re.search(r"```toml\n(.*?)```", guide.read_text(), re.S)[1]
+    assert importer.add(theme(tmp_path, "sand.toml", example)) == {"id": "sand"}
