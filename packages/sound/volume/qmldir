@@ -1,5 +1,6 @@
 module qs.sound
 singleton Audio Audio.qml
+InputLevel InputLevel.qml
 MicrophoneButton MicrophoneButton.qml
 SoundButton SoundButton.qml
 VolumePanel VolumePanel.qml

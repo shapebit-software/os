@@ -1,14 +1,17 @@
 // What happens while the computer is idle or asleep, carried out by hypridle:
 // the lock screen locks after the idle time in Settings (LockSettings.qml), and before the
 // computer sleeps, which waits for it; the screens turn off after their own
-// idle time and come back on with input or after sleep. The shell writes
+// idle time and come back on with input or after sleep; and the computer
+// sleeps after its own, which differs plugged in and on battery (idle.js). The shell writes
 // hypridle's configuration from Settings and runs it again when they change.
 pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.lock
+import Quickshell.Services.UPower
 import qs.services
+import "idle.js" as Logic
 
 Singleton {
     id: idle
@@ -18,29 +21,10 @@ Singleton {
     readonly property string path: `${Quickshell.env("XDG_RUNTIME_DIR")}/desktop/idle-${Quickshell.processId}.conf`
     // hypridle reaches this shell, by its process, through its IPC (Lock.qml).
     readonly property string lockCommand: `qs ipc --pid ${Quickshell.processId} call lock lock`
-    readonly property string screensOn: `hyprctl dispatch 'hl.dsp.dpms("on")'`
-    readonly property string config: [
-        "general {",
-        `    lock_cmd = ${lockCommand}`,
-        `    before_sleep_cmd = ${lockCommand}`,
-        `    after_sleep_cmd = ${screensOn}`,
-        // Sleep waits until the screen is locked.
-        "    inhibit_sleep = 3",
-        "}",
-        ...LockSettings.lockAfter > 0 ? [
-            "listener {",
-            `    timeout = ${LockSettings.lockAfter}`,
-            `    on-timeout = ${lockCommand}`,
-            "}",
-        ] : [],
-        ...LockSettings.screenOffAfter > 0 ? [
-            "listener {",
-            `    timeout = ${LockSettings.screenOffAfter}`,
-            `    on-timeout = hyprctl dispatch 'hl.dsp.dpms("off")'`,
-            `    on-resume = ${screensOn}`,
-            "}",
-        ] : [],
-    ].join("\n") + "\n"
+    // The computer sleeps after its own idle time, plugged in or on battery.
+    readonly property int suspendAfter: UPower.onBattery ? LockSettings.suspendOnBatteryAfter : LockSettings.suspendPluggedInAfter
+    readonly property string config: Logic.config({ lockCommand: lockCommand, lockAfter: LockSettings.lockAfter,
+                                                    screenOffAfter: LockSettings.screenOffAfter, suspendAfter: suspendAfter })
 
     onConfigChanged: {
         hypridle.running = false;

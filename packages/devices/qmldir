@@ -9,3 +9,4 @@ singleton DevicesSettings DevicesSettings.qml
 DisplayArrangement DisplayArrangement.qml
 singleton Displays Displays.qml
 singleton Pointer Pointer.qml
+singleton PowerButton PowerButton.qml

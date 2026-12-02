@@ -3,6 +3,15 @@
 // the region's way of writing dates and the clock's options. Pure, so that
 // tst_clock.qml checks it.
 
+// How a locale writes a date on the bar, by its name, such as "de_DE", and
+// its short date format, such as "dd.MM.yy": "US", month first; "EU", the
+// day with a dot; or "UK", the day, then the month's name.
+function regionOf(name, shortFormat) {
+    if (name === "en_US" || /^M/.test(shortFormat))
+        return "US";
+    return /^d+\./.test(shortFormat) ? "EU" : "UK";
+}
+
 // The day before the time: the weekday, the date, both, or neither, "".
 function datePattern(region, weekday, date) {
     const dates = { "US": "MMM d", "UK": "d MMM", "EU": "d.M." };

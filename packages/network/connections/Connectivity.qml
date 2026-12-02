@@ -13,6 +13,7 @@ import Quickshell.Io
 import Quickshell.Networking
 import qs.services
 import qs.portal
+import "metered.js" as Metered
 
 Singleton {
     id: connectivity
@@ -47,6 +48,24 @@ Singleton {
     readonly property string agentPath: "/usr/libexec/desktop/connection-agent"
     // The agent's questions that are open, by its ids.
     property var asked: []
+
+    // The saved Wi-Fi networks by SSID, each { uuid, metered } (metered.js):
+    // on a metered one, updates wait (packages/updates, apps/flatpak).
+    property var saved: ({})
+    function metered(network: WifiNetwork): bool {
+        return saved[network.name]?.metered ?? false;
+    }
+    function setMetered(network: WifiNetwork, on: bool) {
+        const uuid = saved[network.name]?.uuid;
+        if (!uuid)
+            return;
+        meterer.command = ["nmcli", "connection", "modify", uuid, "connection.metered", on ? "yes" : "no"];
+        meterer.running = true;
+    }
+    // Reads the saved networks again, as their page shows.
+    function readSaved() {
+        savedReader.running = true;
+    }
 
     function toggleWifi() {
         Networking.wifiEnabled = !Networking.wifiEnabled;
@@ -153,5 +172,24 @@ Singleton {
         id: restart
         interval: 2000
         onTriggered: agent.running = true
+    }
+
+    Process {
+        id: savedReader
+
+        command: ["sh", "-c", 'nmcli -t -f UUID,TYPE connection show | while IFS=: read -r uuid type; do '
+            + '[ "$type" = 802-11-wireless ] && printf "%s\\t%s\\t%s\\n" "$uuid" "$(nmcli -g connection.metered connection show "$uuid")" '
+            + '"$(nmcli -g 802-11-wireless.ssid connection show "$uuid")"; done']
+        stdout: StdioCollector {
+            onStreamFinished: connectivity.saved = Metered.parse(text)
+        }
+    }
+    Process {
+        id: meterer
+
+        onRunningChanged: {
+            if (!running)
+                savedReader.running = true;
+        }
     }
 }

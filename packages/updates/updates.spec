@@ -44,6 +44,7 @@ restart into a new version, the shell extension qs.updates.
 %{_prefix}/lib/systemd/system-preset/50-os-update.preset
 %{_unitdir}/os-update.timer
 %{_unitdir}/os-update@.service
+%{_unitdir}/os-rollback.service
 %{_prefix}/lib/tmpfiles.d/os-update.conf
 %{_libexecdir}/os-update
 %{_datadir}/containers/registries.d/shapebit-os.yaml

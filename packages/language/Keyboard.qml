@@ -2,7 +2,7 @@
 // compositor, which has them from the person's choice (Settings > Keyboard >
 // Keyboards), and the keyboard's settings: how keys repeat, the key for
 // special characters, and whether each window keeps its own layout (keyboard.js);
-// kept in ~/.config/desktop/language.json (SettingsFile.qml).
+// kept with the language's settings (LanguageSettings.qml).
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -18,17 +18,17 @@ Singleton {
     property list<string> layouts
     // The layouts chosen, by code, such as ["us", "pl"]; empty keeps the
     // compositor's.
-    property alias keyboards: adapter.keyboards
+    readonly property list<string> keyboards: LanguageSettings.keyboards
     readonly property list<string> chosen: keyboards.length ? keyboards : layouts
     // "All windows", one layout for every window, or "Each window", which
     // keeps the one each window had, the first for a new one.
-    property alias switching: adapter.switching
+    readonly property string switching: LanguageSettings.switching
     // How long a key is held before it repeats, in milliseconds, and how
     // often it then repeats, a second.
-    property alias repeatDelay: adapter.repeatDelay
-    property alias repeatRate: adapter.repeatRate
+    readonly property int repeatDelay: LanguageSettings.repeatDelay
+    readonly property int repeatRate: LanguageSettings.repeatRate
     // The key that starts a special character (Logic.specialKeys).
-    property alias specialKey: adapter.specialKey
+    readonly property string specialKey: LanguageSettings.specialKey
     readonly property var specialKeys: Object.keys(Logic.specialKeys)
     readonly property var delays: Logic.delays
     readonly property var rates: Logic.rates
@@ -144,26 +144,10 @@ Singleton {
         }
     }
 
-    SettingsFile {
-        name: "language"
-        legacy: "settings"
-        onLoaded: {
-            if (keyboard.keyboards.length)
-                Compositor.setKeyboards(keyboard.keyboards);
-            Compositor.dispatch(keyboard.config);
-        }
-
-        // Each setting's type; its value by default is in the package's
-        // defaults (defaults.json). Quickshell does not declare the
-        // adapter's type to tooling.
-        JsonAdapter { // qmllint disable unresolved-type
-            id: adapter
-
-            property list<string> keyboards
-            property string switching
-            property int repeatDelay
-            property int repeatRate
-            property string specialKey
-        }
+    // As the settings load (LanguageSettings.qml).
+    function apply() {
+        if (keyboards.length)
+            Compositor.setKeyboards(keyboards);
+        Compositor.dispatch(config);
     }
 }

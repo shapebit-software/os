@@ -3,4 +3,5 @@ singleton Keyboard Keyboard.qml
 KeyboardsPage KeyboardsPage.qml
 LanguageButton LanguageButton.qml
 LanguagePanel LanguagePanel.qml
+singleton LanguageSettings LanguageSettings.qml
 singleton Locales Locales.qml

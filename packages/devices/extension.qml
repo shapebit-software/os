@@ -3,7 +3,7 @@
 // their QML as the module qs.devices beside it: the battery and the
 // display's brightness on the bars, only where the computer has them, each
 // with its panel, the battery's percentage its option in Settings > Bars;
-// and Settings > Display and Mouse & Touchpad.
+// Settings > Display, Mouse & Touchpad, and Power; and the power button.
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.devices
@@ -104,7 +104,24 @@ Extension {
             { label: "Mouse speed", detail: "How fast the pointer moves", kind: "slider",
               value: (DevicesSettings.mouseSpeed + 1) / 2, move: v => DevicesSettings.mouseSpeed = Math.round((v * 2 - 1) * 20) / 20 },
         ] },
+        // The lock screen adds when the screens turn off and the computer
+        // suspends (packages/lock).
+        { id: "power", name: "Power", group: "devices", after: "mouse",
+          icon: "M8 2v5.5M4.6 4.2a5.2 5.2 0 1 0 6.8 0", rows: [
+            { label: "Power mode", detail: Battery.profiles.find(p => p.profile === Battery.profile)?.detail ?? "", kind: "choice",
+              options: Battery.profiles.map(p => [p.name, p.profile]), selected: Battery.profile,
+              select: p => Battery.setProfile(p) },
+            { label: "Power button", detail: DevicesSettings.powerButton === "System menu" ? "Shows the system menu; on the lock screen, suspends"
+                  : DevicesSettings.powerButton === "Suspend" ? "Suspends the computer" : "Powers the computer off at once",
+              kind: "choice", options: PowerButton.choices, selected: DevicesSettings.powerButton,
+              select: o => DevicesSettings.powerButton = o },
+            ...(Battery.limitable ? [{ label: "Limit charging", kind: "toggle",
+              detail: "Stops charging at about 80%, so that the battery lasts more years",
+              on: Battery.limited, toggle: () => Battery.setLimited(!Battery.limited) }] : []),
+        ] },
     ]
+    // The power button (shortcuts.lua), on the lock screen too.
+    shortcuts: ({ "power-button": { whileLocked: true, run: screen => PowerButton.press(screen) } })
 
     // As Settings opens: the display of its screen again, and any mouse or
     // touchpad that came since.

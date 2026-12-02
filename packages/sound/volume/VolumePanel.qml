@@ -1,6 +1,9 @@
 // The panel of a sound device, the output or the input: a mute button, the
-// device's name and volume, and a slider.
+// device's name and volume, and a slider; then the other devices to choose
+// from, if there are, and the applications that play, each with its volume.
+pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Shapes
 import Quickshell.Services.Pipewire
 import qs.controls
 import qs.services
@@ -10,6 +13,11 @@ BarPanel {
     id: panel
 
     property PwNode node
+    // The devices of its kind, the one in use among them, and what chooses
+    // one (Audio.qml); and the applications that play, for the output.
+    property var devices: []
+    property var choose: null
+    property var streams: []
     // The device's icon, as for Icon, and the line drawn over it when muted.
     property string strokes
     property string fills
@@ -91,6 +99,103 @@ BarPanel {
                 onMoved: value => {
                     if (panel.node?.audio)
                         panel.node.audio.volume = value;
+                }
+            }
+        }
+    }
+
+    // The devices to choose from.
+    Column {
+        visible: panel.devices.length > 1
+        width: parent.width
+        spacing: 2
+
+        Rectangle {
+            width: parent.width
+            height: 1
+            color: Theme.veil(0.1)
+        }
+        Repeater {
+            model: panel.devices
+
+            Rectangle {
+                id: device
+
+                required property PwNode modelData
+                readonly property bool active: modelData === panel.node
+
+                width: parent.width
+                height: 32
+                color: deviceHover.hovered ? Theme.veil(0.07) : "transparent"
+
+                Text {
+                    x: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width - 40
+                    elide: Text.ElideRight
+                    text: Audio.nameOf(device.modelData)
+                    color: Theme.ink
+                    font { family: Theme.font; pixelSize: 12; weight: device.active ? Font.DemiBold : Font.Normal }
+                }
+                Icon {
+                    visible: device.active
+                    anchors.right: parent.right
+                    anchors.rightMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    height: 13
+                    strokeWidth: 1.8
+                    capStyle: ShapePath.RoundCap
+                    color: Theme.accentText
+                    strokes: "M3.5 8.4l3 3 6-6.6"
+                }
+                TapHandler {
+                    onTapped: panel.choose?.(device.modelData)
+                }
+                HoverHandler {
+                    id: deviceHover
+                    cursorShape: Qt.PointingHandCursor
+                }
+            }
+        }
+    }
+
+    // The applications that play, each with its volume.
+    Column {
+        visible: panel.streams.length > 0
+        width: parent.width
+        spacing: 8
+
+        Rectangle {
+            width: parent.width
+            height: 1
+            color: Theme.veil(0.1)
+        }
+        Repeater {
+            model: panel.streams
+
+            Column {
+                id: stream
+
+                required property PwNode modelData
+
+                width: parent.width
+                spacing: 5
+
+                Text {
+                    x: 2
+                    width: parent.width - 4
+                    elide: Text.ElideRight
+                    text: Audio.streamName(stream.modelData)
+                    color: Theme.inkSoft
+                    font { family: Theme.font; pixelSize: 11 }
+                }
+                Slider {
+                    width: parent.width
+                    value: stream.modelData.audio?.volume ?? 0
+                    onMoved: value => {
+                        if (stream.modelData.audio)
+                            stream.modelData.audio.volume = value;
+                    }
                 }
             }
         }

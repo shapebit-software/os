@@ -1,5 +1,5 @@
-// How the time and dates read, kept in ~/.config/desktop/clock.json
-// (SettingsFile.qml): on the bar, the lock screen, and elsewhere; and the
+// How the time and dates read, by the person's formats (Locales.qml) and
+// the settings kept in ~/.config/desktop/clock.json (SettingsFile.qml): on the bar, the lock screen, and elsewhere; and the
 // system's time zone and whether it sets the time from the network, which
 // Settings > Language & Region changes through timedatectl, asking for an administrator.
 pragma Singleton
@@ -7,6 +7,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services
+import qs.language
 import "clock.js" as Clock
 
 Singleton {
@@ -14,10 +15,12 @@ Singleton {
 
     // "12-hour" or "24-hour".
     property alias timeFormat: adapter.timeFormat
-    // How dates read: "US", "UK", or "EU"; empty follows the system locale.
-    property alias region: adapter.region
-    readonly property string regionShown: region || (Qt.locale().name === "en_US" ? "US"
-        : Qt.locale().name.startsWith("en") || Qt.locale().name === "C" ? "UK" : "EU")
+    // How dates read, by the formats: "US", "UK", or "EU" (clock.js).
+    readonly property string regionShown: Clock.regionOf(Locales.formatsName, Locales.formatsLocale.dateFormat(Locale.ShortFormat))
+    // A date in a pattern, with the formats' names of days and months.
+    function formatDate(date: date, pattern: string): string {
+        return date.toLocaleDateString(Locales.formatsLocale, pattern);
+    }
     readonly property string timePattern: Clock.timePattern(timeFormat, false)
     // What the clock on a bar shows: the weekday, the date, and the seconds,
     // its options in Settings > Bars.
@@ -91,7 +94,6 @@ Singleton {
             id: adapter
 
             property string timeFormat
-            property string region
             property bool weekday
             property bool date
             property bool seconds

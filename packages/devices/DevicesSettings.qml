@@ -36,6 +36,8 @@ Singleton {
     // Whether the battery's percentage shows inside its icon on the bar:
     // "Shown" or "Hidden".
     property alias batteryPercentage: adapter.batteryPercentage
+    // What the power button does (PowerButton.qml).
+    property alias powerButton: adapter.powerButton
 
     SettingsFile {
         name: "devices"
@@ -65,6 +67,7 @@ Singleton {
             property var rotations
             property string primary
             property string batteryPercentage
+            property string powerButton
         }
     }
 }

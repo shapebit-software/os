@@ -1,4 +1,5 @@
-// When the computer locks and the screens turn off while it is idle, kept in
+// When the computer locks, the screens turn off, and it sleeps while it is
+// idle, kept in
 // ~/.config/desktop/lock.json (SettingsFile.qml), which hypridle carries
 // out (Idle.qml).
 pragma Singleton
@@ -18,6 +19,14 @@ Singleton {
     property alias screenOff: adapter.screenOff
     readonly property var screenOffTimes: ({ "2 min": 120, "10 min": 600, "Never": 0 })
     readonly property int screenOffAfter: screenOffTimes[screenOff] ?? 600
+    // When the computer sleeps after it has been idle, plugged in and on
+    // battery: "15 min", "30 min", "1 hour", or "Never"; each in seconds, 0
+    // for never.
+    property alias suspendPluggedIn: adapter.suspendPluggedIn
+    property alias suspendOnBattery: adapter.suspendOnBattery
+    readonly property var suspendTimes: ({ "15 min": 900, "30 min": 1800, "1 hour": 3600, "Never": 0 })
+    readonly property int suspendPluggedInAfter: suspendTimes[suspendPluggedIn] ?? 0
+    readonly property int suspendOnBatteryAfter: suspendTimes[suspendOnBattery] ?? 900
 
     SettingsFile {
         name: "lock"
@@ -31,6 +40,8 @@ Singleton {
 
             property string autolock
             property string screenOff
+            property string suspendPluggedIn
+            property string suspendOnBattery
         }
     }
 }

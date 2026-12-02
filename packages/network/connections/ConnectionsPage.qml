@@ -1,7 +1,8 @@
 // A page of Settings for the Wi-Fi networks or the Bluetooth devices, as the
 // network panel lists them (Connectivity.qml), each with what can be done:
-// joining a network, a secured one with its password typed in its row, and
-// disconnecting or forgetting it; pairing, connecting, disconnecting, or
+// joining a network, a secured one with its password typed in its row,
+// disconnecting or forgetting it, and marking it metered, as a phone's
+// hotspot, so that updates wait; pairing, connecting, disconnecting, or
 // forgetting a device. While it shows, the computer looks for more.
 pragma ComponentBehavior: Bound
 import QtQuick
@@ -28,6 +29,8 @@ Column {
     function look() {
         typing = "";
         Connectivity.scan(visible && kind === "wifi", visible && kind === "bluetooth");
+        if (visible && kind === "wifi")
+            Connectivity.readSaved();
     }
 
     function networkDetail(network: WifiNetwork): string {
@@ -36,10 +39,11 @@ Column {
             return "Connecting…";
         if (outcome?.error)
             return outcome.error;
+        const metered = Connectivity.metered(network) ? " · metered: updates wait" : "";
         if (network.connected)
-            return "Connected";
+            return "Connected" + metered;
         if (network.known)
-            return "Saved";
+            return "Saved" + metered;
         return [WifiSecurityType.Open, WifiSecurityType.Owe].includes(network.security) ? "Open" : "Secured"; // qmllint disable unresolved-type
     }
 
@@ -57,6 +61,8 @@ Column {
             return [
                 ...(entry.connected ? [["Disconnect", () => entry.disconnect()]]
                     : [["Join", () => join(entry)]]),
+                ...(entry.known && Connectivity.saved[entry.name] ? [[Connectivity.metered(entry) ? "Unmark metered" : "Mark metered",
+                    () => Connectivity.setMetered(entry, !Connectivity.metered(entry))]] : []),
                 ...(entry.known ? [["Forget", () => entry.forget()]] : []),
             ];
         }

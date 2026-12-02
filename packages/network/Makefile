@@ -23,7 +23,7 @@ install: build ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(CARGO_TARGET_DIR)/release/connection-agent
 # What it shows in the shell: its QML, the module qs.network, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/network $(filter-out connections/extension.qml connections/tst_%,$(wildcard connections/*.qml)) connections/qmldir
+	install -Dm644 -t $(data)/shell/network $(filter-out connections/extension.qml connections/tst_%,$(wildcard connections/*.qml connections/*.js)) connections/qmldir
 	install -Dm644 connections/extension.qml $(data)/shell/extensions/network.qml
 
 # Its QML (connections, the module qs.network) is linted against the shell's

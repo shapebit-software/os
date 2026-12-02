@@ -18,7 +18,7 @@ Column {
         .slice(0, 30) : []
 
     function set(codes: list<string>) {
-        Keyboard.keyboards = codes;
+        LanguageSettings.keyboards = codes;
     }
 
     spacing: 22

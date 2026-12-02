@@ -46,3 +46,5 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(data)/shell/devices $(filter-out extension.qml tst_%,$(wildcard *.qml *.js)) qmldir
 	install -Dm644 extension.qml $(data)/shell/extensions/devices.qml
 	install -Dm644 defaults.json $(data)/shell/devices/defaults.json
+# The power button's binding, which the compositor loads (windows/compositor/shortcuts.lua).
+	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/devices.lua

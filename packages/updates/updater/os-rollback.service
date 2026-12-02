@@ -1,0 +1,9 @@
+# Goes back to the release before this one, which stays installed: it starts
+# at the next restart (os-update rollback). Settings > Updates starts it, and
+# polkit asks for an administrator, as for any unit.
+[Unit]
+Description=Go back to the previous system release
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/os-update rollback

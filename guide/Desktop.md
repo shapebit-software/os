@@ -105,8 +105,10 @@ across them:
 - **Personal**: Account, Assistant, and Language & Region (the language,
   formats, and time).
 - **Desktop**: Appearance, Bars, Windows, and Notifications.
-- **Devices**: Display, Keyboard, Mouse & Touchpad, Sound, Wi-Fi & Network,
-  and Bluetooth, each only when the computer has it.
+- **Devices**: Display, Keyboard, Mouse & Touchpad, Sound, Power, Wi-Fi &
+  Network, and Bluetooth, each only when the computer has it. Mark a Wi-Fi
+  network **metered**, such as a phone's hotspot, and updates wait for
+  another.
 - **System**: Apps, Downloads, Updates, and Licenses.
 
 Then **Extensions** turns the desktop's parts on and off. Settings for the

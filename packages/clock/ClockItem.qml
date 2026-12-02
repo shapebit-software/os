@@ -31,7 +31,7 @@ BarItem {
             id: day
             visible: !clock.vertical && text !== ""
             anchors.verticalCenter: parent.verticalCenter
-            text: Time.barDatePattern ? Qt.formatDate(time.date, Time.barDatePattern) : ""
+            text: Time.barDatePattern ? Time.formatDate(time.date, Time.barDatePattern) : ""
             color: clock.wallpaperRoles.textBody
             opacity: 0.72
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }

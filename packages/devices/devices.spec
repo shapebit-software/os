@@ -19,6 +19,8 @@ Requires:       power-profiles-daemon
 Requires:       upower
 # Mice and touchpads that come and go (Pointer.qml).
 Requires:       systemd-udev
+# busctl (Battery.qml), systemd-inhibit (PowerButton.qml).
+Requires:       systemd
 
 %description
 The battery and the display's brightness on the shell's bars, where the

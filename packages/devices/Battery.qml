@@ -1,10 +1,14 @@
-// The laptop's battery, through UPower: its charge, whether it charges, and
-// the time left; and the power profile, through power-profiles-daemon.
-// Computers without a battery have none.
+// The laptop's battery, through UPower: its charge, whether it charges, the
+// time left, and whether it stops charging early, where it can (battery.js);
+// and the power profile, through power-profiles-daemon. Computers without a
+// battery have none.
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.UPower
+import qs.services
+import "battery.js" as Logic
 
 Singleton {
     id: battery
@@ -43,5 +47,44 @@ Singleton {
         const minutes = Math.round(seconds / 60);
         const hours = Math.floor(minutes / 60);
         return hours ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
+    }
+
+    // The batteries that can stop charging early, at UPower's threshold,
+    // about 80%, to last longer; read again as Settings opens.
+    property var limits: []
+    readonly property bool limitable: limits.length > 0
+    readonly property bool limited: limits.some(l => l.enabled)
+    function setLimited(on: bool) {
+        limiter.command = ["sh", "-c", 'for p; do busctl call org.freedesktop.UPower "$p" org.freedesktop.UPower.Device '
+            + 'EnableChargeThreshold b "$0" || exit; done', String(on), ...limits.map(l => l.path)];
+        limiter.running = true;
+    }
+
+    Connections {
+        target: Settings
+
+        function onOpenOnChanged() {
+            if (Settings.openOn)
+                reader.running = true;
+        }
+    }
+    Process {
+        id: reader
+
+        command: ["sh", "-c", 'for p in $(busctl call org.freedesktop.UPower /org/freedesktop/UPower org.freedesktop.UPower '
+            + 'EnumerateDevices | grep -o \'"/[^"]*"\' | tr -d \'"\'); do echo "$p" $(busctl get-property org.freedesktop.UPower "$p" '
+            + 'org.freedesktop.UPower.Device Type ChargeThresholdSupported ChargeThresholdEnabled 2>/dev/null); done']
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: battery.limits = Logic.limits(text)
+        }
+    }
+    Process {
+        id: limiter
+
+        onRunningChanged: {
+            if (!running)
+                reader.running = true;
+        }
     }
 }

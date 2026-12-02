@@ -12,6 +12,14 @@ TestCase {
         compare(Clock.datePattern("EU", true, true), "ddd d.M.");
     }
 
+    function test_the_formats_say_how_the_bar_writes_a_date() {
+        compare(Clock.regionOf("en_US", "M/d/yy"), "US");
+        compare(Clock.regionOf("en_GB", "dd/MM/yyyy"), "UK");
+        compare(Clock.regionOf("de_DE", "dd.MM.yy"), "EU");
+        compare(Clock.regionOf("pl_PL", "dd.MM.yyyy"), "EU");
+        compare(Clock.regionOf("fr_FR", "dd/MM/yyyy"), "UK");
+    }
+
     function test_the_weekday_and_the_date_can_each_be_left_out() {
         compare(Clock.datePattern("UK", false, true), "d MMM");
         compare(Clock.datePattern("UK", true, false), "ddd");

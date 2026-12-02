@@ -15,6 +15,12 @@ runs as it starts.
 - A display offers only the scales the compositor takes at its resolution,
   in 120ths at which both sides come to whole pixels, such as 160% in place
   of 150% at 2560 × 1600 ([displays.js](displays.js)).
+- Settings > Power has the power mode (power-profiles-daemon), what the
+  power button does ([PowerButton](PowerButton.qml), which holds logind's
+  `handle-power-key` inhibitor while the shell runs, and binds the key in
+  [shortcuts.lua](shortcuts.lua)), and whether the battery stops charging
+  early, where UPower can make it ([battery.js](battery.js)); the lock
+  screen adds when the screens turn off and the computer suspends.
 - [Pointer](Pointer.qml) looks for mice and touchpads again whenever udev
   says an input device came or went, and turns touchpads off while a mouse is
   plugged in, if the person says so; a touchpad's own mouse, a pointing

@@ -1,7 +1,10 @@
 // System updates, which the OS image's os-update downloads and stages in the
 // background: the running system's version, and the state that os-update
 // writes to /run/os-update/status.json: "checking", "current", "skipped" (a
-// metered connection), "ready" with the version staged, or "failed". A new
+// metered connection), "ready" with the version staged, "back" when the
+// previous release starts next, or "failed"; and whether a previous release
+// is there to go back to, which Go back starts (os-rollback.service, which
+// asks for an administrator). A new
 // version, once ready, is announced once; the next restart or shutdown
 // installs it. Check now (Settings > Updates, extension.qml) starts os-update@now.service,
 // which the image's polkit rule lets the person at the computer start.
@@ -31,6 +34,8 @@ Singleton {
     readonly property string state: status.state ?? ""
     readonly property bool ready: state === "ready"
     readonly property bool checking: state === "checking" || starter.running
+    // The release before this one, which stays installed.
+    readonly property bool previous: (status.previous ?? false) && state !== "back"
 
     // A version as people read it: "30 October 2026 · e0920a".
     function describe(version: string): string {
@@ -54,6 +59,8 @@ Singleton {
             return "Not checked on a metered connection" + checked;
         case "ready":
             return `${describe(status.version)} is ready · restart to install it`;
+        case "back":
+            return "The previous release starts at the next restart";
         case "failed":
             return `The last check failed: ${status.error || "unknown error"}`;
         default:
@@ -63,6 +70,9 @@ Singleton {
 
     function checkNow() {
         starter.running = true;
+    }
+    function goBack() {
+        rollback.running = true;
     }
 
     // Announces a version once.
@@ -83,6 +93,10 @@ Singleton {
     }
     Process {
         id: announcer
+    }
+    Process {
+        id: rollback
+        command: ["systemctl", "start", "--no-block", "os-rollback.service"]
     }
     FileView {
         id: statusFile

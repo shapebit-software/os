@@ -11,7 +11,9 @@ ShapeBit updates itself. You don't have to do anything.
   update. The next time you restart or shut down, the new release is
   installed.
 - Your files, settings, and apps carry over. The previous release stays
-  installed.
+  installed: if the new one has a problem, **Settings > Updates > Go back**
+  starts the previous one at the next restart. It asks for an
+  administrator's password. A later update brings you forward again.
 
 Every release is tested by installing the previous one and updating it,
 before it reaches you. A release with a problem is withdrawn, and computers

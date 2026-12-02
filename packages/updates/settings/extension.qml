@@ -17,6 +17,9 @@ Extension {
             { label: "System updates", detail: OsUpdate.stateText,
               value: OsUpdate.checking ? "Checking…" : "Check now",
               open: () => OsUpdate.checking || OsUpdate.checkNow() },
+            ...(OsUpdate.previous ? [{ label: "Previous release",
+              detail: "Still installed: start it at the next restart if this one has a problem; a later update comes back",
+              value: "Go back", open: () => OsUpdate.goBack() }] : []),
         ] },
     ]
     provides: ({ "update-ready": () => OsUpdate.ready })

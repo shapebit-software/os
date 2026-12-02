@@ -23,8 +23,6 @@ Extension {
             ] },
     })
     rows: ({ language: [
-        { label: "Region format", detail: "Dates in the bar and on the lock screen", kind: "choice",
-          options: ["US", "UK", "EU"], selected: Time.regionShown, select: o => Time.region = o },
         { label: "Time zone", detail: "For the whole computer; needs an administrator", kind: "select",
           options: Time.zones.map(z => [z.replace(/_/g, " "), z]), selected: Time.zone,
           select: z => Time.set(["set-timezone", z]) },

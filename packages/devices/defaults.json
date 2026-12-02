@@ -12,5 +12,6 @@
   "mirrors": {},
   "rotations": {},
   "primary": "",
-  "batteryPercentage": "Shown"
+  "batteryPercentage": "Shown",
+  "powerButton": "System menu"
 }

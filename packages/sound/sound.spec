@@ -15,6 +15,9 @@ Requires:       wireplumber
 Requires:       pipewire-pulseaudio
 Requires:       pipewire-alsa
 Requires:       rtkit
+# pw-record (microphone-level), and pw-dump and pw-cli, which read and set
+# the devices' profiles (volume/Audio.qml).
+Requires:       pipewire-utils
 
 %description
 Sound for applications through PipeWire, PulseAudio, and ALSA, and the

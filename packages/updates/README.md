@@ -13,7 +13,9 @@ the computer start. It downloads and stages a new build with
 
 Rules: an update never restarts the computer or ends a session; it is
 installed at the next restart or shutdown, and the previous release stays
-installed (`bootc rollback`). The TPM unlocks the new release without
+installed: Settings > Updates > **Go back** starts `os-rollback.service`
+(`os-update rollback`, `bootc rollback`), which asks for an administrator,
+and the previous release starts at the next restart. The TPM unlocks the new release without
 re-enrollment ([packages/boot](../boot/README.md)).
 
 ## Signed updates
