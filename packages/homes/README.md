@@ -18,6 +18,13 @@ for logs, recovery, and staging an update; its size is in
 [disks.h](../installer/backend/disks.h). Today only the installer applies it,
 by sizing the first owner's home; later homes take systemd-homed's default.
 
+**Planned: a recovery key.** A home is encrypted with its owner's password,
+so a forgotten password loses the home: no administrator can open it.
+systemd-homed can add a recovery key (`homectl --recovery-key=yes`), which
+the person writes down when the home is made and which unlocks it in the
+password's place; when it is offered, and how it is kept, is still to
+decide.
+
 **Planned:** homes share one pool instead of fixed sizes. Each is guaranteed
 a minimum, can burst beyond it into shared space, and can be capped by its
 owner; a new home is created only if its minimum fits without taking space

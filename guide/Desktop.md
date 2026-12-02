@@ -110,7 +110,8 @@ across them:
   network **metered**, such as a phone's hotspot, and updates wait for
   another.
 - **System**: About (the computer, its storage and security, and the
-  licenses), Apps, Downloads, and Updates.
+  licenses), Apps, Downloads, Updates, and, for administrators, Users, who
+  add and remove the people who use the computer.
 
 Then **Extensions** turns the desktop's parts on and off. Settings for the
 whole computer, such as the system language and time zone, ask for an

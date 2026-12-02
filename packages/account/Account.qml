@@ -57,8 +57,15 @@ Singleton {
         }
     }
 
+    // Reads the full name again, after it changed (Users.qml).
+    function refresh() {
+        names.running = true;
+    }
+
     // The full name is the first field of the account's comment.
     Process {
+        id: names
+
         command: ["getent", "passwd", account.user]
         running: account.user !== ""
         stdout: StdioCollector {

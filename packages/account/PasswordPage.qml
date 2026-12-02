@@ -40,61 +40,29 @@ Column {
             current.forceActiveFocus();
     }
 
-    component Field: Rectangle {
-        property alias text: input.text
-        property alias placeholder: hint.text
-        property Item next
-
-        function forceActiveFocus() {
-            input.forceActiveFocus();
-        }
-
-        width: 320
-        height: 32
-        color: Theme.surface
-        border.color: input.activeFocus ? Theme.accent : Theme.lineStrong
-
-        TextInput {
-            id: input
-
-            anchors { left: parent.left; right: parent.right; leftMargin: 12; rightMargin: 12 }
-            anchors.verticalCenter: parent.verticalCenter
-            echoMode: TextInput.Password
-            passwordCharacter: "•"
-            enabled: !page.busy
-            color: Theme.textStrong
-            selectionColor: Theme.accent
-            font { family: Theme.font; pixelSize: 12 }
-            clip: true
-            onAccepted: {
-                if (parent.next)
-                    parent.next.forceActiveFocus();
-                else if (page.ready)
-                    page.change();
-            }
-
-            Text {
-                id: hint
-                visible: !input.text
-                color: Theme.textFaint
-                font: input.font
-            }
-        }
-    }
-
-    Field {
+    AccountField {
         id: current
+        password: true
+        busy: page.busy
         placeholder: "Current password"
         next: next
     }
-    Field {
+    AccountField {
         id: next
+        password: true
+        busy: page.busy
         placeholder: "New password"
         next: repeated
     }
-    Field {
+    AccountField {
         id: repeated
+        password: true
+        busy: page.busy
         placeholder: "New password again"
+        onDone: {
+            if (page.ready)
+                page.change();
+        }
     }
 
     Text {
