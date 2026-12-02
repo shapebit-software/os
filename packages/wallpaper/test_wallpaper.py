@@ -1,9 +1,10 @@
-"""The wallpapers: every picture in backgrounds/ is one to choose, named by
-its file name, Four Seasons is the one by default, and the login screen and the
-shell keep the person's choice in one place."""
+"""The wallpapers: those of the repository wallpapers (backgrounds/) pass the
+build's checks, Four Seasons is the one by default and complete, Pebbles
+takes any place and the installer's, and the login screen and the shell keep
+the person's choice in one place."""
 
+import importlib.util
 import json
-import re
 
 import pytest
 
@@ -11,78 +12,51 @@ from testkit import package_dir
 
 HERE = package_dir(__file__)
 PRESETS = (HERE / "Wallpaper/Presets.qml").read_text()
+SCHEMA = json.loads((HERE / "pictures/wallpaper-1.schema.json").read_text())
 
 
-# The repository wallpapers' own files beside the pictures.
-METADATA = {"README.md", "REUSE.toml", "LICENSES", ".git"}
+def build():
+    """The build (pictures/build.py), which needs its libraries."""
+    pytest.importorskip("PIL")
+    pytest.importorskip("jsonschema")
+    spec = importlib.util.spec_from_file_location("build", HERE / "pictures/build.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def backgrounds():
-    """The submodule of the pictures (README.md), checked out."""
-    folder = HERE / "backgrounds"
-    if not (folder / "REUSE.toml").is_file():
-        pytest.skip("needs the pictures: git submodule update --init")
-    return [p for p in folder.iterdir() if p.name not in METADATA]
+def wallpapers():
+    """The repository wallpapers (README.md), checked as the build checks it."""
+    if not (HERE / "backgrounds/LICENSE").is_file():
+        pytest.skip("needs the wallpapers: git submodule update --init")
+    return build().check(HERE / "backgrounds")
 
 
-def test_backgrounds_are_named_for_their_titles():
-    # Its title is its file name's words (Presets.qml, title). Folders,
-    # adaptive wallpapers, have a test of their own.
-    for picture in backgrounds():
-        if picture.is_file():
-            assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*\.(png|jpg|jpeg)", picture.name), picture.name
+def test_the_wallpapers_pass_the_builds_checks():
+    index = wallpapers()
+    assert index["pictures"] and index["adaptive"]
 
 
-def vocabulary():
-    """The words of adaptive.js's criteria."""
-    source = (HERE / "Wallpaper/adaptive.js").read_text()
-    return {word for words in re.findall(r"words: \[([^\]]*)\]", source) for word in re.findall(r'"([\w-]+)"', words)}
-
-
-def test_adaptive_wallpapers_name_their_pictures_in_its_words():
-    # A word that is not one of them would be passed over without a word.
-    words = vocabulary()
-    assert {"spring", "summer", "autumn", "winter", "day", "night", "europe", "north-america"} <= words
-    for folder in (p for p in backgrounds() if p.is_dir()):
-        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", folder.name), folder.name
-        pictures = [p for p in folder.iterdir() if p.suffix in {".png", ".jpg", ".jpeg"}]
-        assert pictures, f"{folder.name} has no pictures"
-        for picture in pictures:
-            # Each word, or two, such as north-america, one of them.
-            rest = "-" + picture.stem + "-"
-            for word in sorted(words, key=len, reverse=True):
-                rest = rest.replace("-" + word + "-", "-")
-            assert rest == "-", f"{folder.name}/{picture.name}"
-
-
-def test_default_is_four_seasons_and_pebbles_takes_any_place():
+def test_default_is_four_seasons_and_complete():
     assert 'readonly property string standard: "four-seasons"' in PRESETS
-    assert any(p.name == "four-seasons" for p in backgrounds())
     assert json.loads((HERE / "defaults.json").read_text())["wallpaper"] == "four-seasons"
-    # The original, a PNG, which the system has as a JPEG (pictures/build.py).
+    four = wallpapers()["adaptive"]["four-seasons"]
+    # Each continent and each area, by each season, by day and night.
+    assert len(four["states"]) == 9 * 4 * 2
+    assert four["title"] == "Four Seasons"
+
+
+def test_pebbles_takes_any_place_and_is_the_installers():
     assert 'readonly property string fallback: "pebbles.jpg"' in PRESETS
-    assert (HERE / "backgrounds/pebbles.png").is_file()
-
-
-def test_four_seasons_has_every_season_by_day_and_night_of_every_place():
-    # Each continent and each area (adaptive.js).
-    places = ("africa", "asia", "australia", "europe", "north-america", "south-america", "north", "desert", "tropics")
-    expected = {f"{place}-{season}-{time}" for place in places
-                for season in ("spring", "summer", "autumn", "winter") for time in ("day", "night")}
-    backgrounds()
-    assert {p.stem for p in (HERE / "backgrounds/four-seasons").glob("*.png")} == expected
-
-
-def test_installer_shows_pebbles():
-    backgrounds()
     assert 'readonly property string installer: "pebbles.jpg"' in PRESETS
-    assert (HERE / "backgrounds/pebbles.png").is_file()
+    assert wallpapers()["pictures"]["pebbles"]["file"] == "pebbles.jpg"
 
 
-def test_gradients_are_not_file_names():
-    body = re.search(r"readonly property var gradients: \(\{(.*?)\}\)", PRESETS, re.S)[1]
-    names = re.findall(r'^\s*"([^"]+)":', body, re.M)
-    assert names and not any("." in name for name in names)
+def test_the_schema_and_the_build_have_the_same_words():
+    when = SCHEMA["$defs"]["when"]["properties"]
+    words = build().WORDS
+    for key in ("season", "time", "continent", "area"):
+        assert when[key]["enum"] == words[key], key
 
 
 def test_shell_and_login_screen_keep_the_choice_in_one_folder():

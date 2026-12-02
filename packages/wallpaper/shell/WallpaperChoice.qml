@@ -20,23 +20,23 @@ Column {
     readonly property string adaptive: {
         const chosen = WallpaperSettings.wallpaper;
         const folder = chosen.includes("/") ? chosen.split("/")[0] : chosen;
-        return WallpaperSettings.adaptive[folder] ? folder : "";
+        return WallpaperSettings.statesOf(folder).length ? folder : "";
     }
 
     spacing: 14
 
     // One wallpaper to choose: `name`, as WallpaperSettings has it, drawn as
-    // `shows`.
+    // the preview of `shows`, a file.
     component Tile: Item {
         id: tile
 
         required property string name
-        property string shows: name
+        property string shows: WallpaperSettings.fileOf(name)
         property string mark
         readonly property bool current: WallpaperSettings.wallpaper === name
 
         Accessible.role: Accessible.Button
-        Accessible.name: Backgrounds.Presets.title(name) + (mark ? ", " + mark : "")
+        Accessible.name: WallpaperSettings.titleOf(name) + (mark ? ", " + mark : "")
         width: wallpapers.tileWidth
         height: Math.round(width * 0.62)
 
@@ -50,8 +50,7 @@ Column {
         }
         Backgrounds.Backdrop {
             anchors.fill: parent
-            name: tile.shows
-            picture: WallpaperSettings.picture
+            file: WallpaperSettings.previewOf(tile.shows)
         }
         Rectangle {
             visible: tile.mark !== ""
@@ -88,8 +87,7 @@ Column {
             Tile {
                 required property string modelData
                 name: modelData
-                shows: WallpaperSettings.adaptive[modelData] ? WallpaperSettings.resolve(modelData) : modelData
-                mark: WallpaperSettings.adaptive[modelData] ? qsTr("Adaptive") : ""
+                mark: WallpaperSettings.statesOf(modelData).length ? qsTr("Adaptive") : ""
             }
         }
 
@@ -119,8 +117,7 @@ Column {
             Backgrounds.Backdrop {
                 anchors.fill: parent
                 visible: WallpaperSettings.image !== ""
-                name: "Image"
-                picture: WallpaperSettings.picture
+                file: WallpaperSettings.own
             }
             Icon {
                 anchors.centerIn: parent
@@ -146,7 +143,7 @@ Column {
         visible: wallpapers.adaptive !== ""
         width: parent.width
         text: qsTr("%1 changes with the season and the time of day here. Or keep one of its pictures:")
-            .arg(Backgrounds.Presets.title(wallpapers.adaptive))
+            .arg(WallpaperSettings.titleOf(wallpapers.adaptive))
         wrapMode: Text.Wrap
         color: Theme.textMuted
         font { family: Theme.font; pixelSize: 12 }
@@ -158,16 +155,16 @@ Column {
 
         Tile {
             name: wallpapers.adaptive
-            shows: WallpaperSettings.resolve(wallpapers.adaptive)
             mark: qsTr("Adaptive")
         }
         Repeater {
-            model: WallpaperSettings.adaptive[wallpapers.adaptive] ?? []
+            model: WallpaperSettings.statesOf(wallpapers.adaptive)
 
             Tile {
-                required property string modelData
-                name: wallpapers.adaptive + "/" + modelData
-                mark: Backgrounds.Presets.title(modelData)
+                required property var modelData
+                name: wallpapers.adaptive + "/" + modelData.id
+                shows: modelData.file
+                mark: Backgrounds.Presets.title(modelData.id)
             }
         }
     }

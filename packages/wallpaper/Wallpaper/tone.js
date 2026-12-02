@@ -1,7 +1,6 @@
 // How light a wallpaper is along each edge, for the text and icons drawn on
-// it (Tone.qml): the mean luminance of a band along each edge, of a picture's
-// pixels or of a gradient's stops, and whether dark marks read better there
-// than light ones.
+// it (Tone.qml): the mean luminance of a band along each edge of a picture's
+// pixels, and whether dark marks read better there than light ones.
 .pragma library
 
 // How deep the band along an edge is, as a share of the picture.
@@ -38,32 +37,6 @@ function edges(data, width, height) {
         Left: sums.Left / (columns * height),
         Right: sums.Right / (columns * height),
     };
-}
-
-// The luminance at each edge's middle of a gradient (Presets.gradients): a
-// CSS angle, 180 from top to bottom, and stops of [position, OKLCH lightness,
-// chroma, hue]. Lightness cubed is near enough luminance for its low chroma.
-function gradientEdges(gradient) {
-    const radians = gradient[0] * Math.PI / 180;
-    const dx = Math.sin(radians), dy = -Math.cos(radians);
-    const length = Math.abs(dx) + Math.abs(dy);
-    const stops = gradient[1];
-    const at = t => {
-        if (t <= stops[0][0])
-            return stops[0][1];
-        for (let i = 1; i < stops.length; i++) {
-            if (t <= stops[i][0]) {
-                const f = (t - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
-                return stops[i - 1][1] + f * (stops[i][1] - stops[i - 1][1]);
-            }
-        }
-        return stops[stops.length - 1][1];
-    };
-    const middles = { Top: [0, -0.5], Bottom: [0, 0.5], Left: [-0.5, 0], Right: [0.5, 0] };
-    const found = {};
-    for (const edge in middles)
-        found[edge] = Math.pow(at(0.5 + (middles[edge][0] * dx + middles[edge][1] * dy) / length), 3);
-    return found;
 }
 
 function contrast(a, b) {

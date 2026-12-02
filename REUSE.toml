@@ -100,7 +100,7 @@ SPDX-License-Identifier = "LicenseRef-Brand"
 
 # Artwork: the wallpapers.
 [[annotations]]
-path = ["packages/wallpaper/backgrounds/*.png", "packages/wallpaper/backgrounds/*.jpg", "packages/wallpaper/backgrounds/*.jpeg"]
+path = "packages/wallpaper/backgrounds/**"
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 

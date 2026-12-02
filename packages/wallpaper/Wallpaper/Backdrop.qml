@@ -1,24 +1,23 @@
-// A wallpaper, by its name (Presets.qml): a picture, by its file name, or one
-// of an adaptive wallpaper's, "SET/NAME.jpg"; a gradient; or "Image", a
-// picture of the person's own. Anything else, and a picture that does not
-// load, shows the fallback, Pebbles. The next one loads behind the one shown, then fades in
-// over `fade`. The shell, the lock screen, the login screen, and the
-// installer draw theirs with it.
+// A wallpaper's picture, by its file: one of the index's, such as
+// "four-seasons/europe-winter-day.jpg" (Presets.resolve), or a person's own,
+// by its path from /. One that does not load shows the fallback, Pebbles. The
+// next one loads behind the one shown, then fades in over `fade`, its
+// `focusPoint` kept in view as it is cropped to fill. The shell, the lock
+// screen, the login screen, and the installer draw theirs with it.
 import QtQuick
-import Colors
 
 Item {
     id: backdrop
 
-    property string name: Presets.fallback
-    // The picture of one's own, for "Image".
-    property url picture
-    // How long the next wallpaper takes to fade in, in milliseconds: quick
-    // for one chosen, slow for an adaptive wallpaper's change of light.
+    property string file: Presets.fallback
+    // How long the next picture takes to fade in, in milliseconds: quick for
+    // one chosen, slow for an adaptive wallpaper's change of light.
     property int fade: 400
-    // The wallpaper it shows now, once drawn: its name, Pebbles in place of
+    // The point kept in view as the picture is cropped: [x, y], 0 to 1.
+    property var focusPoint: [0.5, 0.5]
+    // The file it shows now, once drawn: its own, the fallback in place of
     // one that does not load, or "" before anything has loaded.
-    readonly property string shown: current.ready ? current.shownName : ""
+    readonly property string shown: current.ready ? current.shownFile : ""
 
     // The one shown, and the one that loads behind it.
     property Look current: first
@@ -26,87 +25,52 @@ Item {
     property bool started
 
     function show() {
-        if (!started)
-            return;
-        if (current.name === name && current.picture.toString() === picture.toString() && !fading.running)
+        if (!started || current.file === file && !fading.running)
             return;
         fading.stop();
         next.opacity = 0;
         next.z = 1;
         current.z = 0;
-        next.name = name;
-        next.picture = picture;
+        next.file = file;
         if (next.ready)
             fading.start();
     }
 
     clip: true
-    onNameChanged: show()
-    onPictureChanged: show()
+    onFileChanged: show()
     Component.onCompleted: {
-        first.name = name;
-        first.picture = picture;
+        first.file = file;
         started = true;
     }
 
-    // One wallpaper, drawn.
+    // One picture, drawn.
     component Look: Item {
         id: look
 
-        property string name
-        property url picture
-        // Its picture did not load: Pebbles in its place.
+        property string file
+        property var focusPoint: [0.5, 0.5]
+        // Its picture did not load: the fallback in its place.
         property bool failed
 
-        readonly property var gradient: Presets.gradients[name] ?? null
-        readonly property bool own: name === "Image" && picture.toString() !== ""
-        readonly property url source: name === "" || gradient ? ""
-            : failed || !own && !Presets.picture(name).toString() ? Presets.picture(Presets.fallback)
-            : own ? picture : Presets.picture(name)
-        readonly property bool ready: gradient !== null || image.status === Image.Ready
-        readonly property string shownName: gradient || !failed && (own || Presets.picture(name).toString()) ? name : Presets.fallback
+        readonly property string shownFile: failed ? Presets.fallback : file
+        readonly property bool ready: image.status === Image.Ready
 
-        onNameChanged: failed = false
-        onPictureChanged: failed = false
-
-        // A gradient along a CSS angle: 180 runs from top to bottom. A
-        // vertical gradient, turned to the angle, as long as CSS makes it, so
-        // its ends touch the corners, and wide enough to cover the screen.
-        Rectangle {
-            id: gradientFill
-
-            readonly property real angle: look.gradient?.[0] ?? 180
-            readonly property real radians: angle * Math.PI / 180
-
-            function stop(i: int): var {
-                const stops = look.gradient?.[1] ?? [[0, 0, 0, 0]];
-                return stops[Math.min(i, stops.length - 1)];
-            }
-
-            visible: look.gradient !== null
-            anchors.centerIn: parent
-            width: look.width + look.height
-            height: Math.abs(look.width * Math.sin(radians)) + Math.abs(look.height * Math.cos(radians))
-            rotation: angle - 180
-            // Two stops or three; with two, the last repeats.
-            gradient: Gradient {
-                GradientStop { position: gradientFill.stop(0)[0]; color: Colors.oklch(...gradientFill.stop(0).slice(1)) }
-                GradientStop { position: gradientFill.stop(1)[0]; color: Colors.oklch(...gradientFill.stop(1).slice(1)) }
-                GradientStop { position: gradientFill.stop(2)[0]; color: Colors.oklch(...gradientFill.stop(2).slice(1)) }
-            }
-        }
+        onFileChanged: failed = false
 
         Image {
             id: image
 
             anchors.fill: parent
             visible: status === Image.Ready
-            source: look.source
+            source: look.file ? Presets.url(look.shownFile) : ""
             fillMode: Image.PreserveAspectCrop
+            // The crop keeps the focus in view.
+            horizontalAlignment: look.focusPoint[0] < 0.34 ? Image.AlignLeft : look.focusPoint[0] > 0.66 ? Image.AlignRight : Image.AlignHCenter
+            verticalAlignment: look.focusPoint[1] < 0.34 ? Image.AlignTop : look.focusPoint[1] > 0.66 ? Image.AlignBottom : Image.AlignVCenter
             asynchronous: true
             // A picture as large as the screen at most.
             sourceSize.width: look.width
-            onStatusChanged: if (status === Image.Error)
+            onStatusChanged: if (status === Image.Error && !look.failed)
                 look.failed = true
         }
     }
@@ -114,10 +78,12 @@ Item {
     Look {
         id: first
         anchors.fill: parent
+        focusPoint: backdrop.focusPoint
     }
     Look {
         id: second
         anchors.fill: parent
+        focusPoint: backdrop.focusPoint
         opacity: 0
     }
 
@@ -142,7 +108,7 @@ Item {
         onFinished: {
             const before = backdrop.current;
             backdrop.current = backdrop.next;
-            before.name = "";
+            before.file = "";
         }
     }
 }
