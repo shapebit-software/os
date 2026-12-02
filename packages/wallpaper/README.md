@@ -18,7 +18,9 @@ extension, which chooses it.
   `/usr/share/desktop/backgrounds` as a JPEG of high quality, about a sixth of
   the size, with a small preview, and writes the index, `backgrounds.json`:
   every wallpaper, its states, and how light each picture is along its edges.
-  A mistake stops the build, saying what is wrong.
+  A mistake stops the build, saying what is wrong. It takes most of a
+  minute, so the Makefile builds into `build/` and builds again only when an
+  original or the build changes; installs, such as `make sync`'s, copy that.
 - [manifest](manifest/): the checks of a wallpaper and its
   [schema](manifest/wallpaper-1.schema.json), and the measuring of its
   pictures, which the build and the importing share.

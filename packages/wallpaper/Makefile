@@ -48,12 +48,26 @@ lint: ## Lint this package's QML
 	  $(filter-out Wallpaper/tst_% shell/tst_%,$(wildcard Wallpaper/*.qml shell/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
-install: ## Install into DESTDIR
-# The pictures as JPEGs, from the originals here, and how light each is along
-# its edges, measured once, here (pictures/build.py); and the module that
-# draws them, in Qt's own folder, for the shell, the login screen, and the
-# installer.
-	python3 pictures/build.py backgrounds $(data)/backgrounds
+# The pictures as JPEGs, from the originals here, their previews, how light
+# each is along its edges, and the index (pictures/build.py), built into
+# build/ once, and again only when an original or the build changes: it takes
+# most of a minute, which every install, such as make sync's, would wait for.
+# A new build replaces the old whole, so a stopped or a second build leaves
+# none half done.
+built    := build/backgrounds
+originals := $(shell find backgrounds -type f -not -path '*/.git*' 2>/dev/null)
+
+$(built)/backgrounds.json: $(originals) pictures/build.py manifest/manifest.py
+	rm -rf $(built).new
+	python3 pictures/build.py backgrounds $(built).new
+	rm -rf $(built)
+	mv $(built).new $(built)
+
+install: $(built)/backgrounds.json ## Install into DESTDIR
+# The pictures, as built; and the module that draws them, in Qt's own folder,
+# for the shell, the login screen, and the installer.
+	install -d $(data)/backgrounds
+	cp -R $(built)/. $(data)/backgrounds/
 	install -Dm644 -t $(qmldir)/Wallpaper $(filter-out Wallpaper/tst_%,$(wildcard Wallpaper/*.qml Wallpaper/*.js)) Wallpaper/qmldir
 # The person's own wallpapers' importing, with the manifests' checks it
 # shares with the build (manifest/), in its own folder.
