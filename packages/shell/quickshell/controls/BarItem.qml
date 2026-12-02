@@ -22,6 +22,10 @@ Item {
     // The roles of its text and icons, over the wallpaper or its bar's fill
     // (ShellBar.wallpaperRoles), which its Icons take (Theme.onWallpaper).
     readonly property Roles wallpaperRoles: bar?.wallpaperRoles ?? Theme.over("", "None", "Wallpaper")
+    // Its bar's colors, by the wallpaper or the theme (ShellBar.barColors),
+    // which its glass takes (Theme.followsTheme): it is not in the bar's
+    // window by its parents.
+    readonly property string barColors: bar?.barColors ?? "Wallpaper"
     readonly property string screenName: bar?.modelData?.name ?? ""
 
     // Whether a panel is open on this item's screen.

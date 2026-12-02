@@ -11,15 +11,15 @@ such as Settings, light or dark:
 
 Apps follow along: those that support a dark style switch with it.
 
-Each bar has its own **colors**, in **Settings > Shell**: the system bar's,
-and the dock's, which also color its buttons and the quick actions:
+Below Appearance, each bar has its own **colors**: the system bar's, and the
+dock's, which also color its buttons and the quick actions:
 
 - **Wallpaper**: its text is dark where the wallpaper behind it is light, and
   light where it is dark, so it reads whatever the appearance.
 - **Theme**: it is light or dark with everything else, in your theme's
   colors. A bar keeps its background: with none, its text stands straight on
-  the wallpaper, so choose **Glass** or **Solid** for it where the wallpaper
-  makes it hard to read.
+  the wallpaper, so choose **Glass** or **Solid** for it in **Settings >
+  Shell** where the wallpaper makes it hard to read.
 
 ## Choosing a theme
 

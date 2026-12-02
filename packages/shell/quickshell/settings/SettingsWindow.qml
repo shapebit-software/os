@@ -30,6 +30,7 @@ PanelWindow {
             kept(["appearance"], { label: "Appearance", detail: "Popovers, panels, and windows: by how light the wallpaper is, or always light or dark", kind: "choice",
               options: ["Automatic", "Light", "Dark"], selected: Settings.appearance,
               select: o => Settings.appearance = o }),
+            ...Shell.barNames.map(b => Shell.colorsRow(b)),
             kept(["reduceMotion"], { label: "Reduce motion", detail: "The wallpaper keeps still", kind: "toggle",
               on: Settings.reduceMotion, toggle: () => Settings.reduceMotion = !Settings.reduceMotion }),
         ] },

@@ -27,7 +27,8 @@ menu.
 In **Settings > Shell**, drag any item to another place, hide it, or make a
 dock button half size, so that two share a place. Click an item for its
 options, such as showing only on the main screen. Each bar can move to any
-edge, change its size, and take its colors from the wallpaper or the theme. **Reset shell settings** brings back the bars and
+edge and change its size; its colors, by the wallpaper or the theme, are in
+**Settings > Desktop**. **Reset shell settings** brings back the bars and
 items as they first were, and a setting you changed shows **Reset** beside
 it.
 
