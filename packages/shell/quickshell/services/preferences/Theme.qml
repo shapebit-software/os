@@ -30,15 +30,21 @@ QtObject {
     readonly property var lightTheme: themeOf(Settings.lightTheme, "light")
     readonly property var darkTheme: themeOf(Settings.darkTheme, "dark")
     readonly property var nightTheme: Themes.named("shapebit-night")
-    readonly property var theme: darkAppearance ? darkTheme : lightTheme
+    // A theme shown for a moment in place of the chosen one, such as the one
+    // under the pointer in Settings' Themes, or null; apps keep the
+    // appearance's color scheme meanwhile.
+    property var previewTheme: null
+    readonly property var theme: previewTheme ?? (darkAppearance ? darkTheme : lightTheme)
+    // Whether what is shown is dark: the appearance's, or the previewed theme's.
+    readonly property bool darkShown: theme.kind === "dark"
 
     // The accent (Settings.accent): fills with light text on them, a tint
-    // for what is selected, pale or deep by the appearance, text on dark
-    // surfaces, and text on the windows and popovers, by the appearance.
+    // for what is selected, pale or deep by what is shown, text on dark
+    // surfaces, and text on the windows and popovers, by what is shown.
     readonly property color accent: Themes.accent(Settings.accent, Settings.accentHue)
-    readonly property color accentSoft: Themes.accentSoft(Settings.accent, Settings.accentHue, darkAppearance)
+    readonly property color accentSoft: Themes.accentSoft(Settings.accent, Settings.accentHue, darkShown)
     readonly property color accentInk: Themes.accentInk(Settings.accent, Settings.accentHue)
-    readonly property color accentText: darkAppearance ? accentInk : accent
+    readonly property color accentText: darkShown ? accentInk : accent
     // The accents to choose from, by name, and any accent, such as a custom
     // one by its hue.
     readonly property var accents: Object.keys(Themes.accents)

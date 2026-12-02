@@ -48,6 +48,7 @@ Requires:       shapebit-sound = %{version}-%{release}
 Requires:       shapebit-sound-shell = %{version}-%{release}
 Requires:       shapebit-splash = %{version}-%{release}
 Requires:       shapebit-themes = %{version}-%{release}
+Requires:       shapebit-themes-shell = %{version}-%{release}
 Requires:       shapebit-tray = %{version}-%{release}
 Requires:       shapebit-updates = %{version}-%{release}
 Requires:       shapebit-updates-shell = %{version}-%{release}
