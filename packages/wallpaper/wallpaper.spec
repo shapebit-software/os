@@ -33,6 +33,8 @@ Requires:       shapebit-shell = %{version}-%{release}
 Requires:       python3
 Requires:       python3-jsonschema
 Requires:       python3-pillow
+# The clips of transitions (Wallpaper/Clip.qml), WebM.
+Requires:       qt6-qtmultimedia
 Provides:       shell-extension(wallpaper)
 
 %description shell

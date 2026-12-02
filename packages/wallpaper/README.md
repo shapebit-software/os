@@ -32,8 +32,11 @@ extension, which chooses it.
   now, where the computer is: the season first, then the clock, then the
   time of day or the sun, then the area, then the continent (UTC as Europe;
   Antarctica as South America for a wallpaper without it), looked at each
-  minute; [Backdrop](Wallpaper/Backdrop.qml) draws a file, the next fading
-  in over the one shown; [Choice](Wallpaper/Choice.qml) reads a person's
+  minute, and how the next comes in; [Backdrop](Wallpaper/Backdrop.qml)
+  draws a file, the next coming in over the one shown in a style
+  (crossfade, dissolve, wipe, blur), or after a clip, which only the
+  wallpaper itself plays ([Clip](Wallpaper/Clip.qml), apart, so that only
+  it needs Qt Multimedia); [Choice](Wallpaper/Choice.qml) reads a person's
   choice, for the login screen; [Tone](Wallpaper/Tone.qml) measures a
   picture of the person's own ([tone.js](Wallpaper/tone.js)), so that the
   bars' text and icons on it are dark over a light one (the shell's

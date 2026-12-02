@@ -55,6 +55,8 @@ Requires:       python3-pytest-testinfra
 # The wallpaper's JPEGs and their measuring, and its test.
 Requires:       python3-pillow
 Requires:       python3-jsonschema
+# The wallpaper's clips, which QML lint reads (Wallpaper/Clip.qml).
+Requires:       qt6-qtmultimedia
 # The end-to-end tests: isotovideo, openQA's test engine, with Inline::Python
 # for the Python modules.
 Requires:       os-autoinst

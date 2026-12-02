@@ -3,7 +3,8 @@
 repository wallpapers), each checked (manifest/manifest.py): each picture
 installed in FOLDER as a JPEG of high quality, far smaller than the PNG it is
 made from, at the same place, with a small preview of it in FOLDER/previews;
-and FOLDER/backgrounds.json, the index the shell and the login screen read:
+each clip of a transition as it is; and FOLDER/backgrounds.json, the index
+the shell and the login screen read:
 every wallpaper, its states, and how light each picture is along its edges.
 The package's build runs it; a mistake stops it, saying what is wrong.
 
@@ -11,6 +12,7 @@ Usage: build.py SOURCE FOLDER"""
 
 import json
 import pathlib
+import shutil
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "manifest"))
@@ -54,6 +56,13 @@ def write(source, folder=None):
             for state in wallpaper["states"]:
                 image = state.pop("image")
                 state.update(install(path / image, f"{path.name}/{pathlib.PurePath(image).stem}.jpg", out))
+            # Its clips, as they are.
+            for rule in wallpaper.get("transitions", {}).get("between", []):
+                if "video" in rule:
+                    if out:
+                        (out / path.name).mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(path / rule["video"], out / path.name / rule["video"])
+                    rule["video"] = f"{path.name}/{rule['video']}"
             index["adaptive"][path.name] = wallpaper
         elif path.suffix in manifest.KINDS and manifest.NAME.fullmatch(path.stem):
             index["pictures"][path.stem] = {"title": manifest.title(path.stem),

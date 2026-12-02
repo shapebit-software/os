@@ -235,6 +235,32 @@ function pick(states, now) {
     return best;
 }
 
+// How the next state comes in (wallpaper.json's transitions): when the
+// person chooses it, as `chosen` says; else, the first of `between` whose
+// conditions both states have, such as a clip from day to night, then
+// `default`. { style, seconds, video }, the video a file, or "".
+function transition(wallpaper, from, to, natural) {
+    const transitions = wallpaper?.transitions ?? {};
+    const base = Object.assign({ style: "crossfade", seconds: natural ? 60 : 0.4 },
+                               natural ? transitions.default : transitions.chosen);
+    if (natural && from && to) {
+        const fits = (when, state) => Object.keys(when).every(key => JSON.stringify(state.when?.[key]) === JSON.stringify(when[key]));
+        const rule = (transitions.between ?? []).find(rule => fits(rule.from, from) && fits(rule.to, to));
+        if (rule)
+            return { style: rule.style ?? base.style, seconds: rule.seconds ?? base.seconds, video: rule.video ?? "" };
+    }
+    return { style: base.style, seconds: base.seconds, video: "" };
+}
+
+// How a choice's picture changes from one file to the next, as its
+// wallpaper's transitions say (transition): the states whose files they are.
+function change(index, choice, from, to, natural) {
+    const cut = choice.lastIndexOf("/");
+    const wallpaper = index?.adaptive?.[choice] ?? (cut > 0 ? index?.adaptive?.[choice.slice(0, cut)] : null);
+    const stateOf = file => wallpaper?.states.find(state => state.file === file) ?? null;
+    return transition(wallpaper, stateOf(from), stateOf(to), natural);
+}
+
 // The system's index (backgrounds.json) with the person's own (mine.json,
 // importing/wallpaper-import), whose names begin with "mine/".
 function merged(index, mine) {

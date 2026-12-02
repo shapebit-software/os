@@ -30,10 +30,10 @@ Singleton {
     // such as "four-seasons/europe-winter-night".
     property alias wallpaper: adapter.wallpaper
     // What the screens are to show (Backdrop.file): the chosen wallpaper's
-    // file, or of an adaptive one, its state now; how slowly it fades in; and
-    // what of it stays in view.
+    // file, or of an adaptive one, its state now; how it comes in (Backdrop's
+    // transition); and what of it stays in view.
     property string current: fileOf(wallpaper)
-    property int fade: 400
+    property var transition: ({ style: "crossfade", seconds: 0.4, video: "" })
     readonly property var focusPoint: index.adaptive?.[adaptiveOf(wallpaper)]?.focus ?? [0.5, 0.5]
     // Where the computer is, by its time zone: { latitude, longitude,
     // continent, area }, or null.
@@ -102,8 +102,7 @@ Singleton {
     function update(natural: bool) {
         const next = fileOf(wallpaper);
         if (next !== current) {
-            fade = natural ? (index.adaptive?.[adaptiveOf(wallpaper)]?.transitions?.default?.seconds ?? 60) * 1000
-                : (index.adaptive?.[adaptiveOf(wallpaper)]?.transitions?.chosen?.seconds ?? 0.4) * 1000;
+            transition = Backgrounds.Presets.transition(index, wallpaper, current, next, natural);
             current = next;
         }
     }

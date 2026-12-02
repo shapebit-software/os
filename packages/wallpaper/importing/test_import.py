@@ -75,6 +75,20 @@ def test_a_folder_and_a_zip_are_adaptive_wallpapers(tmp_path):
     assert meadow["states"][1]["edges"]["Top"] == pytest.approx(0, abs=0.01)
 
 
+def test_a_clip_comes_with_its_wallpaper(tmp_path):
+    folder = tmp_path / "mjs"
+    folder.mkdir()
+    source = package(tmp_path / "meadow")
+    manifest = json.loads((source / "wallpaper.json").read_text())
+    manifest["transitions"] = {"between": [{"from": {"time": "day"}, "to": {"time": "night"}, "video": "sunset.webm"}]}
+    (source / "wallpaper.json").write_text(json.dumps(manifest))
+    (source / "sunset.webm").write_bytes(b"\x1a\x45\xdf\xa3" + bytes(16))
+    importer.add(folder, source)
+    between = mine(folder)["adaptive"]["meadow"]["transitions"]["between"]
+    assert between[0]["video"] == str(folder / "packages/meadow/sunset.webm")
+    assert (folder / "packages/meadow/sunset.webm").is_file()
+
+
 def test_one_is_removed_with_its_files(tmp_path):
     folder = tmp_path / "mjs"
     folder.mkdir()

@@ -44,7 +44,7 @@ Column {
         Backgrounds.Backdrop {
             anchors.fill: parent
             file: tile.preview
-            fade: 0
+            transition: ({ style: "crossfade", seconds: 0, video: "" })
         }
         // An adaptive wallpaper: two arrows round.
         Rectangle {

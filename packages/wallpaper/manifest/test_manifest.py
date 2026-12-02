@@ -95,7 +95,32 @@ def test_notes_beside_the_pictures_are_left_out(tmp_path):
     assert [s["id"] for s in manifest.read(tmp_path / "meadow")["states"]] == ["day"]
 
 
+def clip(path):
+    path.write_bytes(b"\x1a\x45\xdf\xa3" + bytes(16))
+
+
+def test_a_transitions_clip_is_one_of_its_files(tmp_path):
+    wallpaper(tmp_path / "meadow", states={"pattern": "{time}.png"}, transitions={
+        "default": {"style": "dissolve", "seconds": 30},
+        "between": [{"from": {"time": "day"}, "to": {"time": "night"}, "video": "sunset.webm"}],
+    })
+    picture(tmp_path / "meadow/day.png")
+    picture(tmp_path / "meadow/night.png")
+    clip(tmp_path / "meadow/sunset.webm")
+    found = manifest.read(tmp_path / "meadow")
+    assert found["transitions"]["between"][0]["video"] == "sunset.webm"
+    assert [s["id"] for s in found["states"]] == ["day", "night"]
+
+
 @pytest.mark.parametrize("make, message", [
+    (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}]), picture(root / "meadow/day.png"),
+                   clip(root / "meadow/extra.webm")), "meadow/extra.webm is in no transition"),
+    (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], transitions={"between": [
+                       {"from": {}, "to": {}, "video": "sunset.webm"}]}), picture(root / "meadow/day.png")),
+     "meadow: no sunset.webm"),
+    (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], transitions={"between": [
+                       {"from": {}, "to": {}, "video": "sunset.webm"}]}), picture(root / "meadow/day.png"),
+                   (root / "meadow/sunset.webm").write_text("not a clip")), "sunset.webm is not a WebM clip"),
     (lambda root: picture(root / "meadow/day.png"), "meadow/ has no wallpaper.json"),
     (lambda root: (wallpaper(root / "meadow", states={"pattern": "{time}.png", "complete": True}),
                    picture(root / "meadow/day.png")), "meadow: missing night.png"),
