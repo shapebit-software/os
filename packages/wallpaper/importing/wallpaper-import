@@ -137,6 +137,8 @@ def add_package(folder, index, path):
         target = folder / "packages" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(root, target, ignore=shutil.ignore_patterns(".*"))
+    for layer in wallpaper.get("layers", []):
+        layer["image"] = str(target / layer["image"])
     for rule in wallpaper.get("transitions", {}).get("between", []):
         if "video" in rule:
             rule["video"] = str(target / rule["video"])

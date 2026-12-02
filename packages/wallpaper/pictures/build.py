@@ -56,7 +56,12 @@ def write(source, folder=None):
             for state in wallpaper["states"]:
                 image = state.pop("image")
                 state.update(install(path / image, f"{path.name}/{pathlib.PurePath(image).stem}.jpg", out))
-            # Its clips, as they are.
+            # Its layers' pictures and its clips, as they are.
+            for layer in wallpaper.get("layers", []):
+                if out:
+                    (out / path.name).mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(path / layer["image"], out / path.name / layer["image"])
+                layer["image"] = f"{path.name}/{layer['image']}"
             for rule in wallpaper.get("transitions", {}).get("between", []):
                 if "video" in rule:
                     if out:

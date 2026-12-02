@@ -15,7 +15,7 @@ PanelWindow {
 
     Backdrop {
         anchors.fill: parent
-        playsClips: true
+        live: true
         onShownChanged: if (shown)
             WallpaperSettings.shown = shown
     }

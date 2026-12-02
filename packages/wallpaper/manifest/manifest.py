@@ -142,7 +142,12 @@ def read(folder):
         path = pathlib.PurePath(name)
         if path.suffix not in KINDS | CLIPS or not NAME.fullmatch(path.stem):
             raise Mistake(f"{folder.name}/{name}: a picture or a clip, named in lowercase words joined by hyphens, or nothing")
-    files = [name for name in names if pathlib.PurePath(name).suffix in KINDS]
+    # The layers' pictures, PNGs for their transparency, apart from the states'.
+    layered = [layer["image"] for layer in manifest.get("layers", [])]
+    for name in layered:
+        if name not in names:
+            raise Mistake(f"{folder.name}: no {name}")
+    files = [name for name in names if pathlib.PurePath(name).suffix in KINDS and name not in layered]
     clips = {name for name in names if pathlib.PurePath(name).suffix in CLIPS}
     named = {rule["video"] for rule in manifest.get("transitions", {}).get("between", []) if "video" in rule}
     for name in sorted(clips - named):
@@ -176,7 +181,7 @@ def read(folder):
         ids.add(state_id)
         resolved.append({"id": state_id, "when": state.get("when", {}), "image": state["image"]})
     found = {"title": manifest["title"], "authors": manifest.get("authors", []), "states": resolved}
-    for key in ("license", "transitions", "focus"):
+    for key in ("license", "transitions", "focus", "layers"):
         if key in manifest:
             found[key] = manifest[key]
     return found

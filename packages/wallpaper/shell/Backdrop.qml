@@ -8,4 +8,6 @@ Backgrounds.Backdrop {
     file: WallpaperSettings.current
     transition: WallpaperSettings.transition
     focusPoint: WallpaperSettings.focusPoint
+    layers: WallpaperSettings.layers
+    place: WallpaperSettings.place
 }

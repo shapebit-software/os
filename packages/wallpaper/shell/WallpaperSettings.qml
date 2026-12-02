@@ -35,6 +35,8 @@ Singleton {
     property string current: fileOf(wallpaper)
     property var transition: ({ style: "crossfade", seconds: 0.4, video: "" })
     readonly property var focusPoint: index.adaptive?.[adaptiveOf(wallpaper)]?.focus ?? [0.5, 0.5]
+    // An adaptive wallpaper's layers, while it changes; not one state kept.
+    readonly property var layers: index.adaptive?.[wallpaper]?.layers ?? []
     // Where the computer is, by its time zone: { latitude, longitude,
     // continent, area }, or null.
     property alias place: adapter.place

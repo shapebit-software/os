@@ -112,7 +112,23 @@ def test_a_transitions_clip_is_one_of_its_files(tmp_path):
     assert [s["id"] for s in found["states"]] == ["day", "night"]
 
 
+def test_layers_are_apart_from_the_states(tmp_path):
+    wallpaper(tmp_path / "meadow", states={"pattern": "{time}.png"}, layers=[
+        {"image": "sun.png", "when": {"time": "day"}, "move": {"by": "sun", "path": [[0.1, 0.8], [0.9, 0.8]]}, "size": 0.1},
+        {"image": "stars.png", "fade": {"sun": [-2, -12]}},
+    ])
+    for name in ("day.png", "night.png", "sun.png", "stars.png"):
+        picture(tmp_path / "meadow" / name)
+    found = manifest.read(tmp_path / "meadow")
+    assert [s["id"] for s in found["states"]] == ["day", "night"]
+    assert [layer["image"] for layer in found["layers"]] == ["sun.png", "stars.png"]
+
+
 @pytest.mark.parametrize("make, message", [
+    (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], layers=[{"image": "sun.png"}]),
+                   picture(root / "meadow/day.png")), "meadow: no sun.png"),
+    (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], layers=[{"image": "sun.jpg"}]),
+                   picture(root / "meadow/day.png")), "meadow/wallpaper.json"),
     (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}]), picture(root / "meadow/day.png"),
                    clip(root / "meadow/extra.webm")), "meadow/extra.webm is in no transition"),
     (lambda root: (wallpaper(root / "meadow", states=[{"image": "day.png"}], transitions={"between": [

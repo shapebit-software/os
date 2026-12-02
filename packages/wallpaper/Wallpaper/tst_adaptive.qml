@@ -305,4 +305,39 @@ TestCase {
         compare(Adaptive.transition({}, day, night, true), { style: "crossfade", seconds: 60, video: "" });
         compare(Adaptive.transition(null, null, null, false), { style: "crossfade", seconds: 0.4, video: "" });
     }
+
+    function test_the_day_from_sunrise_to_sunset() {
+        // Warsaw at the June solstice: sunrise about 2:15 UTC, sunset about 19:00.
+        fuzzyCompare(Adaptive.daylight(new Date(Date.UTC(2026, 5, 21, 10, 36)), warsaw), 0.5, 0.05);
+        verify(Adaptive.daylight(new Date(Date.UTC(2026, 5, 21, 3, 0)), warsaw) < 0.1);
+        compare(Adaptive.daylight(new Date(Date.UTC(2026, 5, 21, 22, 0)), warsaw), null);
+        // Without a place, from 6 to 18 by the clock.
+        compare(Adaptive.daylight(new Date(2026, 5, 21, 12, 0), null), 0.5);
+        compare(Adaptive.daylight(new Date(2026, 5, 21, 20, 0), null), null);
+    }
+
+    function test_a_point_along_a_path() {
+        const path = [[0, 1], [0.5, 0], [1, 1]];
+        compare(Adaptive.along(path, 0), [0, 1]);
+        compare(Adaptive.along(path, 0.5), [0.5, 0]);
+        compare(Adaptive.along(path, 1), [1, 1]);
+        compare(Adaptive.along(path, 0.25), [0.25, 0.5]);
+    }
+
+    function test_a_layer_fades_by_the_sun() {
+        compare(Adaptive.fade([-2, -12], 10), 0);
+        compare(Adaptive.fade([-2, -12], -7), 0.5);
+        compare(Adaptive.fade([-2, -12], -20), 1);
+        // Without the sun's height, stars by night, not by day.
+        compare(Adaptive.fade([-2, -12], null, "night"), 1);
+        compare(Adaptive.fade([-2, -12], null, "day"), 0);
+        compare(Adaptive.fade([-6, 10], null, "day"), 1);
+    }
+
+    function test_a_layer_shows_when_each_condition_fits() {
+        verify(Adaptive.fitsAll({ time: "day", season: "summer" }, { time: "day", season: "summer", minutes: 600 }));
+        verify(!Adaptive.fitsAll({ time: "day" }, { time: "night", minutes: 0 }));
+        verify(Adaptive.fitsAll({ clock: ["06:00", "09:00"] }, { minutes: 420 }));
+        verify(Adaptive.fitsAll({}, {}));
+    }
 }

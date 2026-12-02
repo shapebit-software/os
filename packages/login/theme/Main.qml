@@ -80,7 +80,9 @@ Item {
         anchors.fill: parent
         file: wallpaper.file
         transition: wallpaper.transition
-        playsClips: true
+        live: true
+        layers: wallpaper.layers
+        place: wallpaper.place
         focusPoint: wallpaper.focusPoint
     }
 

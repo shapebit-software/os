@@ -36,7 +36,8 @@ extension, which chooses it.
   draws a file, the next coming in over the one shown in a style
   (crossfade, dissolve, wipe, blur), or after a clip, which only the
   wallpaper itself plays ([Clip](Wallpaper/Clip.qml), apart, so that only
-  it needs Qt Multimedia); [Choice](Wallpaper/Choice.qml) reads a person's
+  it needs Qt Multimedia), and an adaptive wallpaper's layers over it,
+  moving or fading by the sun ([Layers](Wallpaper/Layers.qml)); [Choice](Wallpaper/Choice.qml) reads a person's
   choice, for the login screen; [Tone](Wallpaper/Tone.qml) measures a
   picture of the person's own ([tone.js](Wallpaper/tone.js)), so that the
   bars' text and icons on it are dark over a light one (the shell's

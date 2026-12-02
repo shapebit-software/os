@@ -4,8 +4,9 @@
 // next one loads behind the one shown, then comes in as its `transition`
 // says (adaptive.js): crossfade fades it in; dissolve, in grains; wipe, from
 // the bottom up; blur, the one before blurring away; or a clip plays once
-// over both (Clip.qml), and it shows as the clip ends. Its `focusPoint`
-// stays in view as it is cropped to fill. The shell, the lock screen, the
+// over both (Clip.qml), and it shows as the clip ends. An adaptive
+// wallpaper's layers go over it (Layers.qml). Its `focusPoint` stays in view
+// as it is cropped to fill. The shell, the lock screen, the
 // login screen, and the installer draw theirs with it.
 import QtQuick
 import QtQuick.Effects
@@ -18,10 +19,14 @@ Item {
     property var transition: ({ style: "crossfade", seconds: 0.4, video: "" })
     // The point kept in view as the picture is cropped: [x, y], 0 to 1.
     property var focusPoint: [0.5, 0.5]
-    // Whether it plays a transition's clip, or comes in by its style alone:
-    // only the wallpaper itself plays one, not what shows it behind, such as
-    // Settings.
-    property bool playsClips
+    // Whether it is the wallpaper itself, live: it plays a transition's clip
+    // and shows the layers, where what shows it behind, such as Settings,
+    // comes in by its style alone, without them.
+    property bool live
+    // An adaptive wallpaper's layers, over its state (Layers.qml), and where
+    // the computer is, for the sun.
+    property var layers: []
+    property var place: null
     // The file it shows now, once drawn: its own, the fallback in place of
     // one that does not load, or "" before anything has loaded.
     readonly property string shown: current.ready ? current.shownFile : ""
@@ -48,7 +53,7 @@ Item {
         next.z = 1;
         current.z = 0;
         next.file = file;
-        if (transition?.video && playsClips) {
+        if (transition?.video && live) {
             clips.clipFile = Presets.url(transition.video);
             clips.active = true;
         } else {
@@ -152,6 +157,14 @@ Item {
         anchors.fill: parent
         focusPoint: backdrop.focusPoint
         opacity: 0
+    }
+
+    Layers {
+        anchors.fill: parent
+        z: 1.5
+        visible: backdrop.live && backdrop.layers.length > 0
+        list: visible ? backdrop.layers : []
+        place: backdrop.place
     }
 
     // The masks: grains, drawn once, and a rise from the bottom.
