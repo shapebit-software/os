@@ -52,8 +52,8 @@ scrim = "inkDeep"
 shadow = "inkShadow"
 
 # The bars, the dock's buttons, and what else the shell draws over the
-# wallpaper: dark marks straight on a light wallpaper, or, when the bars
-# follow the appearance, on light glass, surface, at the opacity used.
+# wallpaper: dark marks straight on a light wallpaper, and the dock's
+# buttons on light glass, surface, when the bars follow the appearance.
 # textStrong and textBody are the bright and the plain marks; fill, what is
 # lit, such as a button whose panel is open; sheen, the dock buttons' glass,
 # and shade, their shadow, each at the opacity used; line, the ring around

@@ -45,10 +45,10 @@ shade = "nightShade"
 scrim = "inkDeep"
 shadow = "inkShadow"
 
-# The bars: light marks straight on a dark wallpaper, or, when the bars
-# follow the appearance, on graphite glass, surface. A bar with a fill of its
-# own, whatever the wallpaper, is dark: barSolid, or barGlass, which the
-# compositor blurs what shows through.
+# The bars: light marks straight on a dark wallpaper, and the dock's buttons
+# on graphite glass, surface, when the bars follow the appearance. A bar with
+# a fill of its own is barSolid, or barGlass, which the compositor blurs what
+# shows through: dark by the wallpaper, whatever it is.
 [bar]
 textStrong = "grey50"
 textBody = "grey150"

@@ -82,7 +82,7 @@ QtObject {
     // over a dark one (overLight, overDark), along each edge by how light it
     // is: the wallpaper extension measures it into lightEdges: { Top, Bottom,
     // Left, Right }, each true where it is light, and without it the night
-    // behind is dark; or by the appearance, the shown theme's on its own glass.
+    // behind is dark; or by the appearance, the shown theme's.
     readonly property bool barsFollowAppearance: Settings.barColors === "Appearance"
     readonly property Roles overLight: (previewTheme?.kind === "light" ? previewTheme : lightTheme).bar
     readonly property Roles overDark: (previewTheme?.kind === "dark" ? previewTheme : darkTheme).bar
@@ -119,12 +119,12 @@ QtObject {
     readonly property color textBright: nightGlass.textBright
     readonly property color textOnDark: nightGlass.textStrong
     // A band's fill, as its bar's record says (Settings.bars): "Glass", which
-    // the compositor blurs what shows through, "Solid", or "None"; following
-    // the appearance, "None" is the theme's glass, so that its marks read.
+    // the compositor blurs what shows through, "Solid", or "None", in the
+    // dark theme's colors by the wallpaper, or the shown theme's by the
+    // appearance.
     function barFill(fill: string): color {
         const roles = barsFollowAppearance ? theme.bar : overDark;
-        return fill === "Solid" ? roles.barSolid : fill === "Glass" ? roles.barGlass
-            : barsFollowAppearance ? roles.surface : "transparent";
+        return fill === "Solid" ? roles.barSolid : fill === "Glass" ? roles.barGlass : "transparent";
     }
     // The background behind the wallpaper, the same as the boot splash's.
     readonly property color night: nightGlass.background

@@ -62,7 +62,7 @@ gone, or of the other kind, gives way to ShapeBit's of that kind.
 Each theme colors its bars once, in its kind (`[bar]`). The setting
 `barColors` says whose bars show: by the wallpaper, the light theme's over a
 light edge and the dark theme's over a dark one, both at once; or by the
-appearance, the shown theme's, on its own glass (`surface`).
+appearance, the shown theme's; the dock's buttons on its glass (`surface`).
 
 `theme-import add FILE` keeps a person's theme: it refuses one that is not
 TOML, is larger than 64 KB, takes a name of ShapeBit's (`shapebit-…`) or the
