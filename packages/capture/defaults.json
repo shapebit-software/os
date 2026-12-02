@@ -4,5 +4,7 @@
   "bubble": false,
   "cameraMicrophone": true,
   "skipSilence": false,
-  "shareRemember": false
+  "shareRemember": false,
+  "screenshotFolder": "Screenshots",
+  "alsoCopy": false
 }

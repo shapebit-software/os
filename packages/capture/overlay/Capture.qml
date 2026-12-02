@@ -2,7 +2,8 @@
 // through the capture overlay (CaptureOverlay.qml). For screenshots and screen
 // recordings the person picks an area they draw, a window, or a whole screen,
 // then captures it; after the timer, if set, a recording starts, or the
-// screenshot is saved to Pictures/Screenshots, or, with CaptureSettings.markup,
+// screenshot is saved to its folder, Pictures/Screenshots unless Settings
+// chooses another, and copied too if it says so, or, with CaptureSettings.markup,
 // first opens for markup, then is saved or copied. Screen recordings go to
 // Videos/Recordings, with the camera in a bubble if CaptureSettings.bubble;
 // voice recordings, Opus from the default microphone, to Music/Recordings; and
@@ -92,6 +93,10 @@ Singleton {
     property string pictures: `${Quickshell.env("HOME")}/Pictures`
     property string videos: `${Quickshell.env("HOME")}/Videos`
     property string music: `${Quickshell.env("HOME")}/Music`
+    property string downloads: `${Quickshell.env("HOME")}/Downloads`
+    // The folder that screenshots go to (CaptureSettings.screenshotFolder).
+    readonly property string screenshots: ({ "Pictures": pictures, "Downloads": downloads })[CaptureSettings.screenshotFolder]
+        ?? `${pictures}/Screenshots`
 
     function begin(screen: ShellScreen) {
         if (stage || busy && !SharePicker.asking)
@@ -178,9 +183,9 @@ Singleton {
         return Qt.formatDateTime(new Date(), "yyyy-MM-dd HH-mm-ss");
     }
 
-    // Where a screenshot is saved: Pictures/Screenshots, by date and time.
+    // Where a screenshot is saved: in its folder, by date and time.
     function screenshotPath(): string {
-        return `${pictures}/Screenshots/Screenshot ${stamp()}.png`;
+        return `${screenshots}/Screenshot ${stamp()}.png`;
     }
 
     function film() {
@@ -206,6 +211,8 @@ Singleton {
     function saved(path: string) {
         if (asker)
             Portal.answer(asker, { path: path });
+        else if (CaptureSettings.alsoCopy)
+            Quickshell.execDetached(["sh", "-c", 'exec wl-copy --type image/png <"$1"', "sh", path]);
         asker = null;
         close();
     }
@@ -358,13 +365,15 @@ Singleton {
         onExited: code => capture.hasCamera = code === 0 // qmllint disable signal-handler-parameters
     }
 
-    // The person's Pictures, Videos, and Music (xdg-user-dirs).
+    // The person's Pictures, Videos, Music, and Downloads (xdg-user-dirs).
     Process {
-        command: ["sh", "-c", "xdg-user-dir PICTURES; xdg-user-dir VIDEOS; xdg-user-dir MUSIC"]
+        command: ["sh", "-c", "xdg-user-dir PICTURES; xdg-user-dir VIDEOS; xdg-user-dir MUSIC; xdg-user-dir DOWNLOAD"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
-                const [pictures, videos, music] = text.split("\n");
+                const [pictures, videos, music, downloads] = text.split("\n");
+                if (downloads)
+                    capture.downloads = downloads;
                 if (pictures)
                     capture.pictures = pictures;
                 if (videos)

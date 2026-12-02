@@ -86,6 +86,10 @@ screen, your voice, or the camera:
 
 When an app asks to share your screen, the same overlay asks what to share.
 
+**Settings > Screenshots & Recording** has the same choices, and where
+screenshots are saved (Pictures/Screenshots at first), and whether they're
+copied too.
+
 ## Downloads and extras
 
 Everything the desktop downloads, such as apps, the browser, and extras, waits
@@ -104,7 +108,8 @@ across them:
 
 - **Personal**: Account, Assistant, and Language & Region (the language,
   formats, and time).
-- **Desktop**: Appearance, Bars, Windows, and Notifications.
+- **Desktop**: Appearance, Bars, Windows, Notifications, and Screenshots &
+  Recording.
 - **Devices**: Display, Keyboard, Mouse & Touchpad, Sound, Power, Wi-Fi &
   Network, and Bluetooth, each only when the computer has it. Mark a Wi-Fi
   network **metered**, such as a phone's hotspot, and updates wait for
