@@ -4,10 +4,11 @@
 // next one loads behind the one shown, then comes in as its `transition`
 // says (adaptive.js): crossfade fades it in; dissolve, in grains; wipe, from
 // the bottom up; blur, the one before blurring away; or a clip plays once
-// over both (Clip.qml), and it shows as the clip ends. An adaptive
-// wallpaper's layers go over it (Layers.qml). Its `focusPoint` stays in view
-// as it is cropped to fill. The shell, the lock screen, the
-// login screen, and the installer draw theirs with it.
+// over both (Clip.qml), and it shows as the clip ends. A state that moves,
+// an animation or a video (Loop.qml), plays over its poster, the file, while
+// `moving`. An adaptive wallpaper's layers go over it (Layers.qml). Its
+// `focusPoint` stays in view as it is cropped to fill. The shell, the lock
+// screen, the login screen, and the installer draw theirs with it.
 import QtQuick
 import QtQuick.Effects
 
@@ -27,6 +28,12 @@ Item {
     // the computer is, for the sun.
     property var layers: []
     property var place: null
+    // What moves, by its poster's file: { kind, file }, an animation or a
+    // video (the index's motion); whether it moves now, or is paused; and
+    // whether motion is reduced: still, and every change a crossfade.
+    property var motions: ({})
+    property bool moving
+    property bool reduced
     // The file it shows now, once drawn: its own, the fallback in place of
     // one that does not load, or "" before anything has loaded.
     readonly property string shown: current.ready ? current.shownFile : ""
@@ -53,7 +60,10 @@ Item {
         next.z = 1;
         current.z = 0;
         next.file = file;
-        if (transition?.video && live) {
+        next.motion = motions[file] ?? null;
+        if (reduced) {
+            begin("crossfade");
+        } else if (transition?.video && live) {
             clips.clipFile = Presets.url(transition.video);
             clips.active = true;
         } else {
@@ -94,6 +104,7 @@ Item {
     onProgressChanged: apply()
     Component.onCompleted: {
         first.file = file;
+        first.motion = motions[file] ?? null;
         started = true;
     }
 
@@ -109,6 +120,11 @@ Item {
         property Item maskItem
         property real reveal: 1
         property real blur
+        // What moves over it, as the backdrop says.
+        property var motion: null
+        property bool live
+        property bool moving
+        property bool reduced
 
         readonly property string shownFile: failed ? Presets.fallback : file
         readonly property bool ready: image.status === Image.Ready
@@ -145,17 +161,47 @@ Item {
             blur: look.blur
             blurMax: 64
         }
+        // Its motion, over its poster, once it has come in: an animation, or a
+        // video (Loop.qml), paused while it does not move.
+        Loader {
+            anchors.fill: parent
+            active: look.live && !look.reduced && look.motion !== null && look.file !== ""
+            visible: !look.effected
+            sourceComponent: look.motion?.kind === "animation" ? animated : null
+            source: look.motion?.kind === "video" ? Qt.resolvedUrl("Loop.qml") : ""
+            onLoaded: {
+                item.source = Presets.url(look.motion.file);
+                if (look.motion.kind === "video")
+                    item.playing = Qt.binding(() => look.moving);
+                else
+                    item.paused = Qt.binding(() => !look.moving);
+            }
+        }
+        Component {
+            id: animated
+
+            AnimatedImage {
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+            }
+        }
     }
 
     Look {
         id: first
         anchors.fill: parent
         focusPoint: backdrop.focusPoint
+        live: backdrop.live
+        moving: backdrop.moving
+        reduced: backdrop.reduced
     }
     Look {
         id: second
         anchors.fill: parent
         focusPoint: backdrop.focusPoint
+        live: backdrop.live
+        moving: backdrop.moving
+        reduced: backdrop.reduced
         opacity: 0
     }
 
@@ -165,6 +211,8 @@ Item {
         visible: backdrop.live && backdrop.layers.length > 0
         list: visible ? backdrop.layers : []
         place: backdrop.place
+        moving: backdrop.moving
+        reduced: backdrop.reduced
     }
 
     // The masks: grains, drawn once, and a rise from the bottom.

@@ -46,6 +46,9 @@ Singleton {
     // The text and icons straight on the wallpaper (Theme.over): "Automatic",
     // by how light it is, "Dark", or "Light".
     property alias wallpaperInk: adapter.wallpaperInk
+    // Less motion on the desktop: the wallpaper keeps still, and changes
+    // without clips or styles, a crossfade.
+    property alias reduceMotion: adapter.reduceMotion
     // The bars, by name, each { label, edge, style, fill, size, screens }:
     // what Settings calls it, on which edge of the screen ("Top", "Bottom",
     // "Left", or "Right"), "band" across
@@ -115,6 +118,7 @@ Singleton {
             property string windowCorners
             property string windowDecoration
             property string wallpaperInk
+            property bool reduceMotion
             property var bars
             property var items
             property string quickActions

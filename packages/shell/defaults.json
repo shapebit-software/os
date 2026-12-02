@@ -6,6 +6,7 @@
   "windowCorners": "Straight",
   "windowDecoration": "Hairline",
   "wallpaperInk": "Automatic",
+  "reduceMotion": false,
   "bars": {
     "system": { "label": "System bar", "edge": "Top", "style": "band", "fill": "None", "size": 30, "screens": "all" },
     "dock": { "label": "Dock", "edge": "Bottom", "style": "floating", "fill": "None", "size": 60, "screens": "all" }
