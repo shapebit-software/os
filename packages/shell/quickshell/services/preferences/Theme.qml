@@ -1,10 +1,10 @@
 // The colors, the fonts, and the sizes that every part of the shell shares.
-// The colors are roles taken from Colors, the QML module of the system's colors
-// (packages/colors/colors.toml); no other file of the shell names
-// a color (packages/colors/tests/test_colors.py).
+// The colors are roles of themes, which Themes, the QML module of the
+// desktop's themes, reads (packages/themes); no other file of the shell names
+// a color (packages/themes/test_themes.py).
 pragma Singleton
 import QtQuick
-import Colors
+import Themes
 import qs.services
 
 QtObject {
@@ -19,22 +19,30 @@ QtObject {
     readonly property bool darkAppearance: Settings.appearance === "Dark"
         || Settings.appearance !== "Light" && !lightWallpaper
 
+    // The themes: the windows' and the popovers' in the light appearance and
+    // in the dark one, and night, the dark glass of dialogs, maps, and the
+    // lock screen.
+    readonly property var lightTheme: Themes.named("shapebit-light")
+    readonly property var darkTheme: Themes.named("shapebit-dark")
+    readonly property var nightTheme: Themes.named("shapebit-night")
+    readonly property var theme: darkAppearance ? darkTheme : lightTheme
+
     // The accent (Settings.accent): fills with light text on them, a tint
     // for what is selected, pale or deep by the appearance, text on dark
     // surfaces, and text on the windows and popovers, by the appearance.
-    readonly property color accent: Colors.accent(Settings.accent, Settings.accentHue)
-    readonly property color accentSoft: Colors.accentSoft(Settings.accent, Settings.accentHue, darkAppearance)
-    readonly property color accentInk: Colors.accentInk(Settings.accent, Settings.accentHue)
+    readonly property color accent: Themes.accent(Settings.accent, Settings.accentHue)
+    readonly property color accentSoft: Themes.accentSoft(Settings.accent, Settings.accentHue, darkAppearance)
+    readonly property color accentInk: Themes.accentInk(Settings.accent, Settings.accentHue)
     readonly property color accentText: darkAppearance ? accentInk : accent
     // The accents to choose from, by name, and any accent, such as a custom
     // one by its hue.
-    readonly property var accents: Object.keys(Colors.accents)
+    readonly property var accents: Object.keys(Themes.accents)
     function accentOf(name: string, hue: real): color {
-        return Colors.accent(name, hue);
+        return Themes.accent(name, hue);
     }
 
     // The windows, such as Settings, light or dark by the appearance.
-    readonly property Roles scheme: darkAppearance ? Colors.dark : Colors.light
+    readonly property Roles scheme: theme.window
     readonly property color background: scheme.background
     readonly property color surface: scheme.surface
     readonly property color surfaceSunken: scheme.surfaceSunken
@@ -55,17 +63,17 @@ QtObject {
     readonly property color textOnAccent: scheme.textOnAccent
 
     // The lock screen's glass over the backdrop, as on the login screen.
-    readonly property Roles nightGlass: Colors.glass
+    readonly property Roles nightGlass: nightTheme.window
 
     // What is drawn straight on the wallpaper, such as the bars' items with
     // no fill and the dock's glass: light marks over a dark wallpaper and dark
-    // ones over a light one (Colors.overDark, overLight), always by how light
+    // ones over a light one (the theme's overDark, overLight), always by how light
     // the wallpaper is along each edge, so that they read whatever the
     // appearance: the wallpaper extension measures it into lightEdges: { Top,
     // Bottom, Left, Right }, each true where it is light. Without it, the
     // night behind is dark.
-    readonly property Roles overDark: Colors.overDark
-    readonly property Roles overLight: Colors.overLight
+    readonly property Roles overDark: theme.overDark
+    readonly property Roles overLight: theme.overLight
     property var lightEdges: ({})
     // The roles along an edge, under a bar's fill ("None", "Glass", "Solid"):
     // a fill of its own is dark.
@@ -92,25 +100,25 @@ QtObject {
 
     // Text on what is dark, such as the dark glass of dialogs and the lock
     // screen, and the brightest marks there, such as icons.
-    readonly property color text: Colors.grey150
-    readonly property color textBright: Colors.grey50
-    readonly property color textOnDark: Colors.grey0
+    readonly property color text: nightGlass.textBody
+    readonly property color textBright: nightGlass.textBright
+    readonly property color textOnDark: nightGlass.textStrong
     // A band's fill, as its bar's record says (Settings.bars): "Glass", which
     // the compositor blurs what shows through, "Solid", or "None".
     function barFill(fill: string): color {
-        return fill === "Solid" ? Colors.nightBar : fill === "Glass" ? Qt.alpha(Colors.nightBarGlass, 0.5) : "transparent";
+        return fill === "Solid" ? overDark.barSolid : fill === "Glass" ? Qt.alpha(overDark.barGlass, 0.5) : "transparent";
     }
     // The background behind the wallpaper, the same as the boot splash's.
-    readonly property color night: Colors.night
+    readonly property color night: nightGlass.background
     // What covers the screen the moment it locks, before the lock screen.
-    readonly property color blackout: Colors.black
+    readonly property color blackout: nightGlass.blackout
 
     // Popovers, the panels that open from the bars, light or dark by the
-    // appearance (Colors.popoverLight, popoverDark): glass from top to bottom
+    // appearance (the theme's popover): glass from top to bottom
     // with a thin ring and a light along its top edge, its text, from the
     // most to the least prominent, and a veil for tiles, fields, and what is
     // under the pointer.
-    readonly property Roles popover: darkAppearance ? Colors.popoverDark : Colors.popoverLight
+    readonly property Roles popover: theme.popover
     readonly property color popoverTop: popover.glassTop
     readonly property color popoverBottom: popover.glassBottom
     readonly property color popoverRing: popover.line
@@ -125,7 +133,7 @@ QtObject {
     }
     // A dark violet over a popover, behind a panel of its own.
     function inkScrim(alpha: real): color {
-        return Qt.alpha(Colors.inkDeep, alpha);
+        return Qt.alpha(popover.scrim, alpha);
     }
     // The capture panel's fill, its tracks, and what cannot be used yet.
     readonly property color paneFill: popover.surface
@@ -134,43 +142,43 @@ QtObject {
 
     // White over what is dark: lines, fills, and what is under the pointer.
     function sheen(alpha: real): color {
-        return Qt.alpha(Colors.grey0, alpha);
+        return Qt.alpha(nightGlass.sheen, alpha);
     }
     // What dims the screen behind a dialog or a capture.
     function scrim(alpha: real): color {
-        return Qt.alpha(Colors.nightScrim, alpha);
+        return Qt.alpha(nightGlass.scrim, alpha);
     }
     // Dark violet glass over the backdrop or the wallpaper.
     function glass(alpha: real): color {
-        return Qt.alpha(Colors.nightGlass, alpha);
+        return Qt.alpha(nightGlass.surface, alpha);
     }
     // Near black under glass that the compositor blurs.
     function shade(alpha: real): color {
-        return Qt.alpha(Colors.nightShade, alpha);
+        return Qt.alpha(nightGlass.shade, alpha);
     }
     // Controls that float over windows, such as leaving full screen.
     function hud(alpha: real): color {
-        return Qt.alpha(Colors.nightSlate, alpha);
+        return Qt.alpha(nightGlass.hud, alpha);
     }
     // Shadows under popovers, pills, and handles.
     function shadow(alpha: real): color {
-        return Qt.alpha(Colors.inkShadow, alpha);
+        return Qt.alpha(popover.shadow, alpha);
     }
     // Light marks over the dark workspace maps, by how bright.
-    readonly property color mapLight: Colors.grey25
-    readonly property color mapMid: Colors.grey400
-    readonly property color mapDim: Colors.grey500
-    readonly property color mapGlow: Colors.grey200
+    readonly property color mapLight: nightGlass.mapLight
+    readonly property color mapMid: nightGlass.mapMid
+    readonly property color mapDim: nightGlass.mapDim
+    readonly property color mapGlow: nightGlass.mapGlow
 
     // Warnings: lines and areas on dark, such as muted devices; fills behind
     // light text; and the recording button.
-    readonly property color danger: Colors.red400
-    readonly property color dangerFill: Colors.red600
-    readonly property color record: Colors.red500
+    readonly property color danger: Themes.signals.danger
+    readonly property color dangerFill: Themes.signals.dangerFill
+    readonly property color record: Themes.signals.record
     // The pens that mark up a screenshot; the last but one is also the text
     // on the light pens.
-    readonly property var pens: Colors.pens
-    readonly property color penInk: Colors.pens[3]
+    readonly property var pens: Themes.pens
+    readonly property color penInk: Themes.pens[3]
 
     // The space between tiles, and between tiles and the screen edges; the
     // shell sets the compositor's to the same (Settings.qml).
@@ -185,6 +193,6 @@ QtObject {
     // A color from OKLCH, for colors that the person picks, such as the
     // wallpaper's gradient.
     function oklch(l: real, c: real, h: real, alpha: real): color {
-        return Colors.oklch(l, c, h, alpha);
+        return Themes.oklch(l, c, h, alpha);
     }
 }

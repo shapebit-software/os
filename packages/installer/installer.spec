@@ -34,9 +34,9 @@ Requires:       mesa-dri-drivers
 # The interface's fonts.
 Requires:       google-noto-sans-fonts
 Requires:       google-noto-sans-mono-fonts
-# The interface's colors, the QML module Colors, and its backdrop, Pebbles
+# The interface's colors, the QML module Themes, and its backdrop, Pebbles
 # (the QML module Wallpaper), which the OS under the medium has.
-Requires:       shapebit-colors = %{version}-%{release}
+Requires:       shapebit-themes = %{version}-%{release}
 Requires:       shapebit-wallpaper = %{version}-%{release}
 
 %description

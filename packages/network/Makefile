@@ -30,7 +30,7 @@ install: build ## Install into DESTDIR
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:
 # SHELL_QML, the installed shell's, or this tree's, which the root's make lint
 # and the development image pass; QML_IMPORTS adds module folders, such as
-# Colors's in this tree; EXTENSION_QML, the packages of the extensions it
+# Themes's in this tree; EXTENSION_QML, the packages of the extensions it
 # imports.
 SHELL_QML   ?= /usr/share/desktop/shell
 QML_IMPORTS ?=

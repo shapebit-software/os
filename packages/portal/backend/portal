@@ -22,7 +22,6 @@ import re
 import shutil
 import subprocess
 import time
-import tomllib
 
 import gi
 
@@ -779,8 +778,8 @@ class Notifications:
 
 
 def oklch(l, c, h):
-    """A color from OKLCH as sRGB, as Colors makes them (/usr/lib64/qt6/qml/Colors)
-    and packages/colors/generate.py; packages/colors/tests/test_colors.py checks they agree."""
+    """A color from OKLCH as sRGB, as Themes makes them (/usr/lib64/qt6/qml/Themes)
+    and packages/themes/format/resolve.py; packages/themes/test_themes.py checks they agree."""
     a, b = c * math.cos(math.radians(h)), c * math.sin(math.radians(h))
     l_ = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3
     m_ = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3
@@ -795,16 +794,16 @@ def oklch(l, c, h):
             gamma(-0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_))
 
 
-def system_colors():
-    """The system's colors, colors/colors.toml in the first data folder that
-    has it: /usr/share in the image."""
+def system_palette():
+    """The desktop's palette, resolved: desktop/themes/palette.json in the
+    first data folder that has it, /usr/share in the image."""
     for folder in GLib.get_system_data_dirs():
         try:
-            with open(os.path.join(folder, "colors", "colors.toml"), "rb") as file:
-                return tomllib.load(file)
+            with open(os.path.join(folder, "desktop", "themes", "palette.json")) as file:
+                return json.load(file)
         except FileNotFoundError:
             continue
-    raise FileNotFoundError("colors/colors.toml is in no data folder")
+    raise FileNotFoundError("desktop/themes/palette.json is in no data folder")
 
 
 def shell_settings():
@@ -825,9 +824,9 @@ def shell_settings():
 
 
 def accent_color():
-    """The shell's accent (Settings.accent), as Colors.accent makes it."""
+    """The shell's accent (Settings.accent), as Themes.accent makes it."""
     chosen = shell_settings()
-    accents = system_colors()["accents"]
+    accents = system_palette()["accents"]
     accent = chosen.get("accent", accents["default"])
     if accent == "Custom":
         return oklch(*accents["custom"], chosen.get("accentHue", 25))

@@ -7,7 +7,7 @@ checked for what its engine lacks.
 
 With --qml shell|imports|extensions, print the folders that a package's QML lint
 imports from this checkout: the shell's Quickshell configuration, the folders
-of plain QML modules, such as Colors, and the extensions' qs.NAME modules.
+of plain QML modules, such as Themes, and the extensions' qs.NAME modules.
 
 Usage: dev lint [FOLDER...]                   (make lint, with PACKAGE)
        dev lint --qml shell|imports|extensions"""

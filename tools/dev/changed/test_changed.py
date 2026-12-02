@@ -12,13 +12,13 @@ GRAPH = changed.dependents()
 
 
 def test_a_package_touches_itself_and_what_requires_it():
-    found = changed.touched(["packages/colors/colors.toml"], GRAPH)
-    assert {"colors", "shell", "login", "installer"} <= found
+    found = changed.touched(["packages/themes/palette.toml"], GRAPH)
+    assert {"themes", "shell", "login", "installer"} <= found
 
 
 def test_a_package_touches_the_packages_whose_tests_read_its_files():
-    # packages/colors/tests/test_colors.py reads the splash's theme.
-    assert "colors" in changed.touched(["packages/splash/plymouth/boot.plymouth"], GRAPH)
+    # packages/themes/test_themes.py reads the splash's theme.
+    assert "themes" in changed.touched(["packages/splash/plymouth/boot.plymouth"], GRAPH)
 
 
 def test_the_tools_touch_every_package():

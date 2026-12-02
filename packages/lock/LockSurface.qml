@@ -4,7 +4,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
-import Colors
 import Quickshell
 import qs.account
 import qs.clock

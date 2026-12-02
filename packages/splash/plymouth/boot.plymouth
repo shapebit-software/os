@@ -3,8 +3,8 @@
 # Fedora's spinner theme with ShapeBit's logo; the build copies the spinner's
 # images here (see Containerfile). watermark.png is the logo of
 # packages/installer/ui/images/horizontal.png, 320 pixels wide. Its colors are copies
-# of the system's (/usr/share/colors/colors.toml): night, nightTrack, and
-# grey0; packages/colors/tests/test_colors.py checks them.
+# of the system's (/usr/share/desktop/themes/palette.toml): night, nightTrack, and
+# grey0; packages/themes/test_themes.py checks them.
 [Plymouth Theme]
 Name=Boot
 Description=The ShapeBit logo and a spinner.

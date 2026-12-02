@@ -13,7 +13,7 @@ target_link_libraries(tst_ui PRIVATE ui uiplugin Qt6::Test)
 target_compile_definitions(tst_ui PRIVATE INSTALLER_BACKEND="$<TARGET_FILE:installer-backend>")
 add_test(NAME ui COMMAND dbus-run-session -- $<TARGET_FILE:tst_ui>)
 set_tests_properties(ui PROPERTIES LABELS integration
-                     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QML_IMPORT_PATH=${QML_MODULE_PATH}")
+                     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QML_XHR_ALLOW_FILE_READ=1;QML_IMPORT_PATH=${QML_MODULE_PATH}")
 
 # The D-Bus interface, exercised by installerctl against the simulated backend.
 add_test(NAME interface COMMAND dbus-run-session -- python3 ${CMAKE_CURRENT_SOURCE_DIR}/tst_interface.py

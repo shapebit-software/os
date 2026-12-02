@@ -32,7 +32,7 @@ Singleton {
         Qt.openUrlExternally(url);
     }
 
-    // One of Colors.accents, or "Custom" for `accentHue`.
+    // One of Themes.accents, or "Custom" for `accentHue`.
     property alias accent: adapter.accent
     property alias accentHue: adapter.accentHue
     // One of `gapSizes`, or "Custom" for `gapPixels`: the space between

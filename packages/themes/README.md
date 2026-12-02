@@ -1,0 +1,58 @@
+# Themes
+
+The desktop's palette and themes, and the QML module that reads them: the
+package `shapebit-themes`.
+
+## Goals
+
+- One place names every color: the [palette](palette.toml). Everything else
+  plays a role: the surface of a window, the text on a popover, a mark on the
+  wallpaper.
+- A theme says which colors play which roles. It may set only a few; the
+  rest come from the theme it extends, else from ShapeBit's of its kind.
+- The parts of the desktop know role names, not colors or how themes are
+  stored: they read themes through the module `Themes` and the files below.
+
+## Structure
+
+| Path | What it is |
+| --- | --- |
+| `palette.toml` | Every color by name; the accents to choose from; the pens and the signals (warnings, recording), which no theme changes. |
+| `builtin/` | ShapeBit Light and ShapeBit Dark, the appearances' defaults, and ShapeBit Night, the night glass of the login screen, the lock screen, and the installer. |
+| `format/` | The format, `theme-1.schema.json`, and `resolve.py`, which checks a theme and resolves it into JSON. |
+| `Themes/` | The QML module: `Themes.named(id)`, the accents, the signals, the pens; `Roles`, the role names. |
+
+A theme is TOML: `version`, `title`, `kind` (`light` or `dark`), and
+optionally `extends`, `authors`, its own `[colors]`, and the sections, each
+a set of roles: `[window]`, `[popover]`, and the marks on the wallpaper,
+`[overDark]` and `[overLight]`. A role is a color by name, from the theme's
+colors or the palette, or hex, or either at an opacity,
+`{ color = "grey0", alpha = 0.12 }`. The schema lists the roles; `Roles.qml`
+says what each is for.
+
+## How it is read
+
+`resolve.py` resolves the palette and the built-in themes into JSON,
+`palette.json` and `builtin/*.json`, with every color as `#rrggbb`, or
+`#aarrggbb` with an opacity, and every role a theme leaves out filled in.
+They are committed beside their TOML, so the source tree reads as the
+installed system does; `make themes` writes them, and `test_themes.py`
+fails when one is out of date. The image installs all of it in
+`/usr/share/desktop/themes`, and the module in Qt's own folder.
+
+The module reads the JSON when it loads, before anything is drawn: beside
+its folder in the source tree, else in `/usr/share/desktop/themes`. QML reads
+local files only with `QML_XHR_ALLOW_FILE_READ=1`, which the session gets
+from `environment.d` (`themes.environment.conf`), and the login screen and
+the installer from their own units. The portal reads `palette.json` for the
+accent it hands to applications. What cannot read the files keeps a copy that
+names the color in the palette: the boot splash, the console's colors in
+`kargs.d`, and the compositor.
+
+## Guidelines
+
+- A new color goes in the palette; a new use of one is a role, added to the
+  schema and `Roles.qml` together, and to the themes that need it.
+- No part names a color of its own: each one's `Theme.qml` takes roles from a
+  theme, and `test_themes.py` checks it, as it checks that text reads on
+  each surface, the accents, and the copies.

@@ -9,9 +9,9 @@ Vendor:         ShapeBit
 Source0:        shell.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# The shell, and its colors (the QML module Colors).
+# The shell, and its colors (the QML module Themes).
 Requires:       quickshell
-Requires:       shapebit-colors = %{version}-%{release}
+Requires:       shapebit-themes = %{version}-%{release}
 # The shell's monospace font.
 Requires:       jetbrains-mono-fonts
 

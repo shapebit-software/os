@@ -36,7 +36,7 @@ tests, sit at its root, or in its `tests/` when there are several
 The [repository tools](../tools/README.md) check and test these packages.
 [conformance.py](../tools/dev/conformance/conformance.py) checks installation,
 licenses, units, and package dependencies. A Makefile can list source files
-used only for building in `BUILD_ONLY`, such as the Colors generator; files
+used only for building in `BUILD_ONLY`, such as the themes' resolver; files
 it installs in another form in `CONVERTED`, such as the wallpaper's PNGs,
 installed as JPEGs, whose licenses still count; and folders of others'
 license texts in `NOTICES`, which its License does not name.
@@ -47,10 +47,10 @@ Tests find their package with `package_dir(__file__)`. Tests that need another
 package use `sibling(NAME, __file__)`, which skips when the other package is
 absent. See [testkit](../testkit/README.md) for discovery and levels.
 [The standalone test](../tools/dev/tests/test_standalone.py) builds and
-packages Colors from an isolated directory.
+packages Themes from an isolated directory.
 
 A runtime piece that several features share, such as a QML module, is a
-package of its own that they require, as Colors is. What a package adds to the
+package of its own that they require, as Themes is. What a package adds to the
 shell, a shell extension, provides `shell-extension(NAME)`. A package that is
 only that requires the shell; one with a part that works without the shell,
 such as a program, a service, or the compositor, puts what it adds to the

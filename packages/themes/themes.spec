@@ -1,0 +1,33 @@
+# Themes: the desktop's palette and themes, and the QML module that reads them.
+# A standard spec: Source0 is this folder as a tarball, with the texts of the
+# licenses that License names in LICENSES/ (images' rpmbuild.sh makes it in
+# the image build). Without image_version, its version is 0.
+
+Name:           shapebit-themes
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
+Summary:        Themes: the desktop's palette and themes, and the QML module that reads them
+License:        LGPL-3.0-or-later
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        themes.tar.gz
+BuildArch:      noarch
+BuildRequires:  make
+
+%description
+The desktop's palette (palette.toml) and its built-in themes, ShapeBit
+Light, Dark, and Night, each as written and resolved, and Themes, the QML
+module that reads them, which the shell, the lock screen, the login screen,
+and the installer use.
+
+%prep
+%autosetup -n themes
+
+%install
+%make_install
+
+%files
+%license LICENSES/LGPL-3.0-or-later.txt
+%{_datadir}/desktop/themes/
+%{_prefix}/lib64/qt6/qml/Themes/
+%{_prefix}/lib/environment.d/60-themes.conf

@@ -3,7 +3,7 @@
 // pane with a soft shadow; over a light one, frosted white with a thin ring,
 // since a faint pane does not show there and a shadow reads as a smudge.
 import QtQuick
-import Colors
+import Themes
 import QtQuick.Effects
 import qs.services
 

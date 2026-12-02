@@ -6,7 +6,7 @@
 // half-size buttons share a slot, one above the other across the bar.
 pragma ComponentBehavior: Bound
 import QtQuick
-import Colors
+import Themes
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland

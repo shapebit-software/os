@@ -1,0 +1,38 @@
+# ShapeBit Night: night glass over the backdrop, for the login screen, the
+# lock screen, and the installer, and the shell's dark glass, such as its
+# dialogs and the workspace maps. Not offered in Settings yet. Colors are
+# named in palette.toml.
+version = 1
+title = "ShapeBit Night"
+kind = "dark"
+extends = "shapebit-dark"
+
+[window]
+background = "night"
+surface = { color = "nightGlass", alpha = 0.94 }
+surfaceSunken = { color = "nightField", alpha = 0.5 }
+fill = { color = "grey0", alpha = 0.16 }
+hover = { color = "grey0", alpha = 0.12 }
+line = { color = "grey0", alpha = 0.22 }
+textStrong = "grey0"
+textBody = "grey150"
+textBright = "grey50"
+textMuted = { color = "grey0", alpha = 0.7 }
+textFaint = { color = "grey0", alpha = 0.55 }
+danger = "red200"
+dangerFill = "red700"
+textOnAccent = "grey0"
+# White over what is dark, what dims the screen behind a dialog or a capture,
+# near black under glass that the compositor blurs, controls that float over
+# windows, such as leaving full screen, and what covers the screen the moment
+# it locks.
+sheen = "grey0"
+scrim = "nightScrim"
+shade = "nightShade"
+hud = "nightSlate"
+blackout = "black"
+# Light marks over the dark workspace maps, by how bright.
+mapLight = "grey25"
+mapMid = "grey400"
+mapDim = "grey500"
+mapGlow = "grey200"

@@ -55,7 +55,7 @@ private slots:
         QTRY_VERIFY(!stack->property("busy").toBool());
     }
 
-    // The colors come from Colors, the system's module of colors, which Qt
+    // The colors come from Themes, the module of the desktop's themes, which Qt
     // must find; a binding that cannot reach it only warns and leaves the
     // color black. The default accent is the brand's violet.
     void colorsComeFromTheSystemsList()

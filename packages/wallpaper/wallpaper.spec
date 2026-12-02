@@ -16,8 +16,8 @@ BuildRequires:  python3-pillow
 BuildRequires:  python3-jsonschema
 # The posters of videos, their first frames.
 BuildRequires:  ffmpeg-free
-# The gradients' colors (the QML module Colors).
-Requires:       shapebit-colors = %{version}-%{release}
+# The marks it is measured against (the QML module Themes).
+Requires:       shapebit-themes = %{version}-%{release}
 
 %description
 The wallpapers to choose from, pictures and gradients, with Winter by

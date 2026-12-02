@@ -1,9 +1,8 @@
-// The roles that colors play on a kind of surface: a window, light or dark,
-// a popover, light or dark, night glass, or straight on a dark or a light
-// wallpaper, which /usr/share/colors/colors.toml fills for each
-// (Colors.light, Colors.dark, Colors.popoverLight, Colors.popoverDark,
-// Colors.glass, Colors.overDark, Colors.overLight). A set leaves out the
-// roles that nothing on its surfaces needs yet.
+// The roles that colors play on a kind of surface, each a section of a theme
+// (Themes.named): its windows, its popovers, and what is drawn straight on a
+// dark or a light wallpaper (window, popover, overDark, overLight). These are
+// the names that themes set (format/theme-1.schema.json) and that the parts of
+// the desktop read; no part reads a palette's color by name.
 import QtQuick
 
 QtObject {
@@ -26,6 +25,7 @@ QtObject {
     property color disabled
     // Text, from the most to the least prominent.
     property color textStrong
+    property color textBright
     property color textBody
     property color textSoft
     property color textMuted
@@ -39,6 +39,21 @@ QtObject {
     // darkens, such as shadows, each at the opacity used.
     property color sheen
     property color shade
+    // Over what is dark: what dims the screen behind a dialog, controls that
+    // float over windows, and what covers the screen the moment it locks.
+    property color scrim
+    property color hud
+    property color blackout
+    // Under popovers, pills, and handles.
+    property color shadow
+    // A bar's own fill: solid, or glass that the compositor blurs.
+    property color barSolid
+    property color barGlass
+    // Light marks over the dark workspace maps, by how bright.
+    property color mapLight
+    property color mapMid
+    property color mapDim
+    property color mapGlow
     // A popover's glass, from top to bottom, and the veil over it, at the
     // opacity used, for tiles, fields, and what is under the pointer.
     property color glassTop

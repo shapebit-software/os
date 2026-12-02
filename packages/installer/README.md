@@ -74,7 +74,7 @@ from the repository's root, build and test:
 
 ```sh
 cmake -S packages/installer -B build/installer -G Ninja \
-    -DQML_MODULE_PATHS="$PWD/packages/colors;$PWD/packages/wallpaper"
+    -DQML_MODULE_PATHS="$PWD/packages/themes;$PWD/packages/wallpaper"
 cmake --build build/installer
 ctest --test-dir build/installer --output-on-failure
 ```
@@ -84,7 +84,7 @@ disks and progress on the session bus:
 
 ```sh
 build/installer/backend/installer-backend --simulate &
-QML_IMPORT_PATH="$PWD/packages/colors" build/installer/ui/installer --session
+QML_XHR_ALLOW_FILE_READ=1 QML_IMPORT_PATH="$PWD/packages/themes" build/installer/ui/installer --session
 ```
 
 A first owner named `fail` makes the simulated installation fail, and the

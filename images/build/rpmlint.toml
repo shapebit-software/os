@@ -20,5 +20,5 @@ Filters = [
     'shapebit-network.x86_64: E: files-duplicated-waste',
     # Qt finds QML modules only in its own folder, which is under /usr/lib64;
     # the module itself is text, the same on every architecture.
-    'shapebit-colors.noarch: E: noarch-with-lib64',
+    'shapebit-themes.noarch: E: noarch-with-lib64',
 ]

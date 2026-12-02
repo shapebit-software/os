@@ -19,7 +19,7 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 # Code that other programs embed: the QML module Colors, and the helper for
 # writing a user extension.
 [[annotations]]
-path = ["packages/colors/**", "packages/user-extensions/sdk/**"]
+path = ["packages/themes/**", "packages/user-extensions/sdk/**"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LGPL-3.0-or-later"
 

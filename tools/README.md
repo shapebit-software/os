@@ -54,10 +54,10 @@ such as `release`:
 
 ```sh
 make check PACKAGE=shell                 # its lint, validation, and tests
-make watch PACKAGE="shell colors"        # only these, at every save
+make watch PACKAGE="shell themes"        # only these, at every save
 ```
 
-`make sync PACKAGE=colors` lays only Colors over `/usr`, and still refreshes
+`make sync PACKAGE=themes` lays only Themes over `/usr`, and still refreshes
 what requires it, such as the shell.
 
 ## Getting started

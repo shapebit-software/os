@@ -1,0 +1,3 @@
+module Themes
+singleton Themes 1.0 Themes.qml
+Roles 1.0 Roles.qml

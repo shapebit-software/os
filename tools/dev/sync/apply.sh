@@ -122,7 +122,7 @@ echo "Changed: ${changed[*]}"
 [ -e $simulator ] || systemd-sysext refresh
 
 # Those, and the features that require one of them, such as the shell, which
-# imports Colors.
+# imports Themes.
 refresh=("${changed[@]}")
 for dir in "$tree"/*/; do
   feature=$(basename "$dir")

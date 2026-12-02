@@ -21,9 +21,9 @@ Requires:       mesa-dri-drivers
 Requires:       oo7-daemon
 Requires:       oo7-portal
 Requires:       pam_oo7
-# The greeter's colors, the QML module Colors, and its backdrop, the selected
+# The greeter's colors, the QML module Themes, and its backdrop, the selected
 # person's wallpaper (the QML module Wallpaper).
-Requires:       shapebit-colors = %{version}-%{release}
+Requires:       shapebit-themes = %{version}-%{release}
 Requires:       shapebit-wallpaper = %{version}-%{release}
 
 %description

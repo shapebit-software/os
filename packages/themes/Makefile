@@ -1,0 +1,35 @@
+# Themes: the desktop's palette and themes, and the QML module that reads them.
+# A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
+# package's own tests and resolver.
+
+PREFIX  ?= /usr
+DESTDIR ?=
+themes  := $(DESTDIR)$(PREFIX)/share/desktop/themes
+qmldir  := $(DESTDIR)$(PREFIX)/lib64/qt6/qml
+envdir  := $(DESTDIR)$(PREFIX)/lib/environment.d
+
+BUILD_ONLY := format/resolve.py
+
+.PHONY: help install values test-unit test-integration
+.DEFAULT_GOAL := help
+
+help: ## List the targets
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
+
+# The palette and the built-in themes, each as written and resolved, and the
+# format, for themes to name in $schema.
+install: ## Install into DESTDIR
+	install -Dm644 -t $(themes) palette.toml palette.json format/theme-1.schema.json
+	install -Dm644 -t $(themes)/builtin builtin/*.toml builtin/*.json
+	install -Dm644 -t $(qmldir)/Themes Themes/qmldir Themes/Themes.qml Themes/Roles.qml
+	install -Dm644 themes.environment.conf $(envdir)/60-themes.conf
+
+values: ## Resolve the palette and the built-in themes into their JSON (palette.json, builtin/*.json)
+	python3 format/resolve.py
+
+# A level with no tests passes (pytest's exit status 5).
+test-unit: ## Run the unit tests
+	python3 -m pytest -m unit . || test $$? = 5
+
+test-integration: ## Run the integration tests
+	python3 -m pytest -m integration . || test $$? = 5

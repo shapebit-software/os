@@ -12,7 +12,7 @@ BuildRequires:  make
 # Its user interface, in the shell (extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(lock)
-Requires:       shapebit-colors = %{version}-%{release}
+Requires:       shapebit-themes = %{version}-%{release}
 # The person's name and picture (qs.account), the time (qs.clock), the input language (qs.language), the notifications (qs.notifications), and the wallpaper (qs.wallpaper) on the lock screen.
 Requires:       shapebit-account = %{version}-%{release}
 Requires:       shapebit-clock = %{version}-%{release}

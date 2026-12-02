@@ -3,7 +3,6 @@
 import QtQml
 import QtQuick
 import SddmComponents as Sddm
-import Colors
 import Wallpaper
 
 Item {

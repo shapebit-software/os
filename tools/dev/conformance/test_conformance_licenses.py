@@ -12,7 +12,7 @@ import conformance
 
 def test_the_last_matching_annotation_counts():
     assert conformance.license_of("packages/shell/quickshell/shell.qml", ROOT) == "GPL-3.0-or-later"
-    assert conformance.license_of("packages/colors/README.md", ROOT) == "CC-BY-SA-4.0"
+    assert conformance.license_of("packages/themes/README.md", ROOT) == "CC-BY-SA-4.0"
     assert conformance.license_of("packages/assistant/skills/writing.md", ROOT) == "MIT"
     assert conformance.license_of("packages/splash/plymouth/watermark.png", ROOT) == "LicenseRef-Brand"
 

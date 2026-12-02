@@ -24,8 +24,8 @@ test-integration: ## Run the integration tests
 	python3 -m pytest -m integration . || test $$? = 5
 
 # The shell's folders import each other as qs.<folder>, which qmllint looks up
-# in a directory named qs. Colors is the installed module, in Qt's folder of
-# modules; QML_IMPORTS adds module folders, such as Colors's in this tree,
+# in a directory named qs. Themes is the installed module, in Qt's folder of
+# modules; QML_IMPORTS adds module folders, such as Themes's in this tree,
 # which the root's make lint and the development image pass.
 QML_IMPORTS ?=
 .PHONY: lint

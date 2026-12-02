@@ -8,7 +8,7 @@
 // /var/lib/wallpaper/USER, which the login screen reads too.
 pragma Singleton
 import QtQuick
-import Colors
+import Themes
 import "tone.js" as Tone
 import "adaptive.js" as Adaptive
 
@@ -76,12 +76,16 @@ QtObject {
         return Adaptive.locate(tables, zone);
     }
 
+    // The marks drawn straight on the wallpaper, which it is measured
+    // against: ShapeBit's (Themes).
+    readonly property var marks: Themes.named("shapebit-light")
+
     // Where dark text and icons read better than light ones, by an edge's
-    // luminance: { Top, Bottom, Left, Right }, each true or false (Colors
+    // luminance: { Top, Bottom, Left, Right }, each true or false (the marks'
     // overLight and overDark).
     function lightEdges(luminances: var): var {
         const mark = c => Tone.luminance(c.r, c.g, c.b);
-        return Tone.lightEdges(luminances, mark(Colors.overLight.textBody), mark(Colors.overDark.textBody));
+        return Tone.lightEdges(luminances, mark(marks.overLight.textBody), mark(marks.overDark.textBody));
     }
 
     // Whether the wallpaper is light as a whole, by its edges' luminances:
@@ -89,6 +93,6 @@ QtObject {
     // follows (Theme.lightWallpaper).
     function isLight(luminances: var): bool {
         const mark = c => Tone.luminance(c.r, c.g, c.b);
-        return Tone.isLight(luminances, mark(Colors.overLight.textBody), mark(Colors.overDark.textBody));
+        return Tone.isLight(luminances, mark(marks.overLight.textBody), mark(marks.overDark.textBody));
     }
 }

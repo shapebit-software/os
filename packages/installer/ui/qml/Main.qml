@@ -5,7 +5,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import Installer
-import Colors
 import Wallpaper
 
 ApplicationWindow {

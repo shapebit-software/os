@@ -77,7 +77,7 @@ SKIP           ?=
 RPM            ?= sherpa-onnx
 RPMS           ?= $(BUILD)/rpms
 # The packages that lint, validate, the tests, sync, unsync, and watch work
-# on: every one, or those named, as in PACKAGE="shell colors". CI names those
+# on: every one, or those named, as in PACKAGE="shell themes". CI names those
 # that a change touches (tools/dev/changed/changed.py).
 PACKAGE        ?=
 # The kinds of this computer's USB devices that a VM in a window borrows,
@@ -215,7 +215,7 @@ TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(patsubst %/,%,
 TESTS := $(patsubst %/,%,$(dir $(filter %.spec,$(TESTS)))) $(filter-out %.spec,$(TESTS))
 junit = --junitxml=$(BUILD)/results/$(shell date -u +%Y%m%dT%H%M%SZ)-$1/junit.xml
 # The installer's CTest tests labelled $1.
-ctest = cmake -S packages/installer -DQML_MODULE_PATHS="$(abspath packages/colors);$(abspath packages/wallpaper)" -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
+ctest = cmake -S packages/installer -DQML_MODULE_PATHS="$(abspath packages/themes);$(abspath packages/wallpaper)" -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
   ctest --test-dir $(BUILD)/tests/installer -L $1 --output-on-failure
 # The system tests, on the machine that --machine says; each file's marker
 # says which machine it runs on.
@@ -235,7 +235,7 @@ RUST := $(patsubst packages/%/Cargo.toml,%,$(wildcard packages/*/Cargo.toml))
 KEYS := $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.key $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.crt \
         $(KEYS_DIR)/$(SIGNING_KEY)-pcr.key
 
-.PHONY: desktop colors lint validate check test test-unit test-integration test-system test-system-image \
+.PHONY: desktop themes lint validate check test test-unit test-integration test-system test-system-image \
   test-system-medium test-system-update test-e2e publish medium rpm pull-medium \
   disk vm devices update-vm sync unsync watch simulate medium-vm ssh update-builds release-key
 
@@ -259,8 +259,8 @@ $(DESKTOP_ARCHIVE): $(KEYS) $(BUILD)/foundation.built $(BUILD)/desktop.inputs $(
 	@$(call engine-id,$(DESKTOP_IMAGE),$(BUILD)/desktop.id)
 	touch $@
 
-colors: ## Write the QML module Colors's values from the system's colors (packages/colors/colors.toml)
-	$(MAKE) -C packages/colors values
+themes: ## Resolve the palette and the built-in themes into the JSON that programs read (packages/themes)
+	$(MAKE) -C packages/themes values
 
 # Lint against the checkout's shell and modules.
 QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Makefile))

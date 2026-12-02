@@ -86,7 +86,7 @@ ShellRoot {
     }
 
     // qs ipc call shell reload: reads every file again, also the modules it
-    // imports from elsewhere, such as Colors, keeping the windows; how
+    // imports from elsewhere, such as Themes, keeping the windows; how
     // shell.service reloads (make sync).
     IpcHandler {
         target: "shell"
