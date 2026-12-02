@@ -53,6 +53,11 @@ QtObject {
         return Adaptive.resolve(choice, index, place, date);
     }
 
+    // The conditions now at a place (placeOf, or null): { season, time, … }.
+    function now(place: var): var {
+        return Adaptive.conditions(new Date(), place);
+    }
+
     // The system's index with a person's own (mine.json), named "mine/…".
     function merged(index: var, mine: var): var {
         return Adaptive.merged(index, mine);

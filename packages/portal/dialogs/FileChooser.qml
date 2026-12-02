@@ -41,11 +41,27 @@ Singleton {
     }
 
     function send(answer: var) {
-        if (asker)
+        if (reply)
+            reply(answer.paths ?? []);
+        else if (asker)
             Portal.answer(asker, answer);
         asker = null;
+        reply = null;
         request = null;
     }
+
+    // A question of the shell itself, such as Settings adding a wallpaper:
+    // `reply` gets the paths picked, or none. One already open turns it away.
+    function askFor(question: var, answer: var) {
+        if (asking) {
+            answer([]);
+            return;
+        }
+        screen = Hyprland.focusedMonitor?.name ?? "";
+        reply = answer;
+        request = question;
+    }
+    property var reply: null
 
     function ask(socket: Socket, question: var) {
         if (asking) {

@@ -63,6 +63,8 @@ def test_a_folder_and_a_zip_are_adaptive_wallpapers(tmp_path):
         for path in source.iterdir():
             archive.write(path, f"meadow/{path.name}")
     assert importer.add(folder, tmp_path / "meadow-pack.zip") == "meadow-2"
+    # Picked by its manifest, as a file chooser picks.
+    assert importer.add(folder, source / "wallpaper.json") == "meadow-3"
     meadow = mine(folder)["adaptive"]["meadow"]
     assert meadow["title"] == "Meadow" and meadow["license"] == "CC0-1.0"
     assert [(s["id"], s["when"], s["file"]) for s in meadow["states"]] == [

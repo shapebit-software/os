@@ -1,7 +1,7 @@
 // One wallpaper, or one of an adaptive wallpaper's states, in Settings'
-// Wallpapers (WallpapersPage.qml): its preview, its title below, a mark,
-// such as Adaptive, and a ring while it is the one chosen. One's own can be
-// deleted, after asking.
+// Wallpapers (WallpapersPage.qml): its preview and, below, its title; a
+// ring while it is the one chosen, and a small mark on an adaptive one.
+// One's own shows ×, on the pointer, which then asks Delete.
 import QtQuick
 import qs.controls
 import qs.services
@@ -13,7 +13,7 @@ Column {
     // Its preview, a file (WallpaperSettings.previewOf), and its title.
     property string preview
     property string title
-    property string mark
+    property bool adaptive
     property bool current
     property bool deletable
     property bool asking
@@ -23,7 +23,7 @@ Column {
     spacing: 6
 
     Accessible.role: Accessible.Button
-    Accessible.name: title + (mark ? ", " + mark : "")
+    Accessible.name: title
 
     Item {
         width: tile.width
@@ -32,8 +32,8 @@ Column {
         Rectangle {
             visible: tile.current
             anchors.fill: parent
-            anchors.margins: -4
-            color: Theme.surface
+            anchors.margins: -3
+            color: "transparent"
             border.width: 2
             border.color: Theme.accent
         }
@@ -46,91 +46,77 @@ Column {
             file: tile.preview
             fade: 0
         }
+        // An adaptive wallpaper: two arrows round.
         Rectangle {
-            visible: tile.mark !== ""
-            anchors { left: parent.left; bottom: parent.bottom; margins: 6 }
-            width: markText.implicitWidth + 12
+            visible: tile.adaptive
+            anchors { left: parent.left; top: parent.top; margins: 6 }
+            width: 18
             height: 18
-            radius: Theme.rounded ? 9 : 0
+            radius: 9
             color: Theme.surface
-            border.color: Theme.line
-
-            Text {
-                id: markText
-                anchors.centerIn: parent
-                text: tile.mark
-                color: Theme.textBody
-                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
-            }
-        }
-
-        TapHandler {
-            onTapped: tile.asking ? tile.asking = false : tile.chosen()
-        }
-        HoverHandler {
-            id: hover
-            cursorShape: Qt.PointingHandCursor
-        }
-
-        // One's own: deleted after asking.
-        Rectangle {
-            visible: tile.deletable && hover.hovered && !tile.asking
-            anchors { right: parent.right; top: parent.top; margins: 6 }
-            width: 22
-            height: 22
-            radius: Theme.rounded ? 11 : 0
-            color: Theme.surface
-            border.color: Theme.line
+            opacity: 0.9
 
             Icon {
                 anchors.centerIn: parent
                 height: 10
+                gridWidth: 12
+                gridHeight: 12
+                strokeWidth: 1.3
+                color: Theme.textBody
+                strokes: "M2.5 6a3.5 3.5 0 0 1 6-2.5M9.5 6a3.5 3.5 0 0 1-6 2.5M8.6 1.6v2h-2M3.4 10.4v-2h2"
+            }
+        }
+
+        TapHandler {
+            onTapped: tile.chosen()
+        }
+        HoverHandler {
+            id: hover
+            cursorShape: Qt.PointingHandCursor
+            onHoveredChanged: if (!hovered)
+                tile.asking = false
+        }
+
+        // One's own: ×, then Delete.
+        Rectangle {
+            visible: tile.deletable && (hover.hovered || tile.asking)
+            anchors { right: parent.right; top: parent.top; margins: 6 }
+            width: tile.asking ? deleteText.implicitWidth + 16 : 20
+            height: 20
+            radius: 10
+            color: tile.asking ? Theme.dangerFill : Theme.surface
+            opacity: 0.95
+
+            Icon {
+                anchors.centerIn: parent
+                visible: !tile.asking
+                height: 8
                 gridWidth: 10
                 gridHeight: 10
-                strokeWidth: 1.4
+                strokeWidth: 1.5
                 color: Theme.textBody
                 strokes: "M2 2l6 6M8 2l-6 6"
             }
+            Text {
+                id: deleteText
+                anchors.centerIn: parent
+                visible: tile.asking
+                text: qsTr("Delete")
+                color: Theme.textOnAccent
+                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+            }
             TapHandler {
-                onTapped: tile.asking = true
+                onTapped: {
+                    if (tile.asking) {
+                        tile.asking = false;
+                        tile.deleted();
+                    } else {
+                        tile.asking = true;
+                    }
+                }
             }
             Accessible.role: Accessible.Button
             Accessible.name: qsTr("Delete %1").arg(tile.title)
-        }
-        Rectangle {
-            visible: tile.asking
-            anchors.fill: parent
-            color: Theme.scrim(0.6)
-
-            Column {
-                anchors.centerIn: parent
-                spacing: 8
-
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    text: qsTr("Delete it?")
-                    color: Theme.textOnDark
-                    font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
-                }
-                Row {
-                    spacing: 6
-
-                    DialogButton {
-                        width: 70
-                        text: qsTr("Delete")
-                        strong: true
-                        onActivated: {
-                            tile.asking = false;
-                            tile.deleted();
-                        }
-                    }
-                    DialogButton {
-                        width: 70
-                        text: qsTr("Keep")
-                        onActivated: tile.asking = false
-                    }
-                }
-            }
         }
     }
 
@@ -138,7 +124,7 @@ Column {
         width: tile.width
         text: tile.title
         elide: Text.ElideRight
-        color: tile.current ? Theme.textStrong : Theme.textBody
-        font { family: Theme.font; pixelSize: 12; weight: tile.current ? Font.Medium : Font.Normal }
+        color: tile.current ? Theme.textStrong : Theme.textMuted
+        font { family: Theme.font; pixelSize: 12 }
     }
 }
