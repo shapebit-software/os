@@ -9,6 +9,15 @@
 set -euo pipefail
 here=$(dirname "$(realpath "$0")")
 
+# The session's environment, as UWSM and systemd give it, before the buses,
+# which hand theirs to what they start: the desktop's name, which picks its
+# portals (shapebit-portals.conf), so that applications get its settings,
+# such as the appearance; and environment.d's.
+export XDG_CURRENT_DESKTOP=ShapeBit XDG_SESSION_DESKTOP=ShapeBit XDG_SESSION_TYPE=wayland
+set -a
+for file in /usr/lib/environment.d/*.conf; do . "$file"; done
+set +a
+
 DBUS_SESSION_BUS_ADDRESS=$(dbus-daemon --session --fork --print-address)
 DBUS_SYSTEM_BUS_ADDRESS=$(dbus-daemon --config-file="$here/system-bus.conf" --fork --print-address)
 export DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS
