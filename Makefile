@@ -196,7 +196,8 @@ ifneq ($(GOALS),)
 .PHONY: $(GOALS)
 $(firstword $(GOALS)): development
 	$(if $(filter test-e2e,$(GOALS)),DEV_NETWORK=private) \
-	  $(DEV) container $(if $(filter $(DESKTOP_GOALS),$(GOALS)),--desktop) $(MAKE) $(GOALS)
+	  $(DEV) container $(if $(filter $(DESKTOP_GOALS),$(GOALS)),--desktop) \
+	  $(if $(SBD),python3 tools/dev/setup/sbd --filter) $(MAKE) $(GOALS)
 $(wordlist 2,$(words $(GOALS)),$(GOALS)): $(firstword $(GOALS)) ; @:
 endif
 

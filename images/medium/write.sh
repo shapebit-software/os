@@ -11,7 +11,7 @@ set -euo pipefail
 archive=${1:?usage: write.sh ARCHIVE}
 cd "$(dirname "$0")/../.."
 
-[[ -f $archive ]] || { echo "error: $archive not found; run 'make medium'" >&2; exit 1; }
+[[ -f $archive ]] || { echo "error: $archive not found; build it with: sbd medium" >&2; exit 1; }
 
 rm -f "$MEDIUM"
 truncate -s "$MEDIUM_SIZE" "$MEDIUM"

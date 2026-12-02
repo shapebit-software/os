@@ -4,6 +4,8 @@ import importlib.machinery
 import importlib.util
 import pathlib
 
+import pytest
+
 from testkit import package_dir
 
 import setup
@@ -69,3 +71,36 @@ def test_the_launcher_runs_make_in_the_checkout():
     quiet = ["make", "--no-print-directory", "-s", "-C", str(ROOT)]
     assert launcher.command(ROOT, ["vm", "DEVICES="]) == [*quiet, "vm", "DEVICES="]
     assert launcher.command(ROOT, []) == [*quiet, "help"]
+
+
+def test_the_launcher_drops_only_makes_own_error_lines():
+    errors = launcher.Errors()
+    assert errors.feed(b"error: no VM is running\nmake: *** [Makefile:359: devices] Error 1\n"
+                       b"make[1]: *** [Makefile:2: vm] Interrupt\n") == b"error: no VM is running\n"
+    assert errors.feed(b"make: *** No rule to make target 'x'.  Stop.\n") == b"make: *** No rule to make target 'x'.  Stop.\n"
+    assert errors.dropped
+
+
+def test_the_launcher_passes_a_prompt_on_before_its_newline():
+    errors = launcher.Errors()
+    assert errors.feed(b"Password: ") == b"Password: "
+    assert errors.feed(b"make: *** [a] Error 1\n") == b"make: *** [a] Error 1\n"  # the prompt's line goes on
+
+
+def test_the_launcher_holds_only_what_may_still_be_makes_line():
+    errors = launcher.Errors()
+    assert errors.feed(b"ma") == b""
+    assert errors.feed(b"ke: *** [Makefile:1: a] Error 2\n") == b""
+    assert errors.feed(b"m") + errors.feed(b"aker\n") == b"maker\n"
+    assert errors.feed(b"make") + errors.end() == b"make"
+
+
+@pytest.mark.integration
+def test_the_launcher_says_which_goals_failed_when_nothing_else_did(tmp_path, capfd):
+    make = tmp_path / "make"
+    make.write_text("#!/bin/sh\necho 'make: *** [Makefile:1: vm] Error 1' >&2\nexit 2\n")
+    make.chmod(0o755)
+    assert launcher.run([str(make), "-s", "vm", "DEVICES="], fallback=True) == 2
+    assert capfd.readouterr().err == "sbd: vm failed\n"
+    assert launcher.run([str(make), "vm"], fallback=False) == 2
+    assert capfd.readouterr().err == ""

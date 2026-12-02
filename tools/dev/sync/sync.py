@@ -99,4 +99,4 @@ def main(argv):
     if os.environ.get("PACKAGE"):
         script = f"export SYNC_PACKAGES={shlex.quote(os.environ['PACKAGE'])}\n{script}"
     if subprocess.run(command(script), input=archive(directory)).returncode:
-        sys.exit("error: the machine did not take the tree; is it running ('make vm', or 'make simulate')?")
+        sys.exit("error: the machine did not take the tree; is it running? Start one with: sbd vm, or sbd simulate")

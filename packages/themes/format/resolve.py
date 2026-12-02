@@ -207,7 +207,7 @@ def main(args):
     if args == ["--check"]:
         stale = [p for p, t in found.items() if not p.is_file() or p.read_text() != t]
         for path in stale:
-            print(f"{path.relative_to(FEATURE.parent)} is out of date: run `make themes`", file=sys.stderr)
+            print(f"{path.relative_to(FEATURE.parent)} is out of date: run sbd themes", file=sys.stderr)
         return 1 if stale else 0
     if args:
         print(__doc__, file=sys.stderr)

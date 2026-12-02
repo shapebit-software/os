@@ -92,6 +92,9 @@ The launcher is a copy of [setup/sbd](dev/setup/sbd), not of the tools: it
 runs the `make` of the checkout it is in, so every goal works with that tree's
 own code. Outside a checkout, it runs that of the checkout that the setup
 recorded in `~/.config/sbd/checkout`, the first one set up, and says so.
+It shows what a goal's tools say, without make's own `*** ... Error N`
+lines, which `make` keeps for logs and CI; the tools' errors say what to run
+next, as `sbd` goals.
 
 On the host, `make` builds the foundation and the development image the first
 time and whenever they change, then runs itself there with the same goals and

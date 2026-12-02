@@ -139,7 +139,7 @@ def qmp(path):
         try:
             connection.connect(str(path))
         except (FileNotFoundError, ConnectionRefusedError):
-            sys.exit("error: no machine is running in a window ('make vm')")
+            sys.exit("error: no VM is running; start one with: sbd vm")
         stream = connection.makefile("rw")
 
         def reply():
@@ -416,11 +416,11 @@ class Machine:
         its console on this terminal (window); or detached until SSH is up
         (background)."""
         if not pathlib.Path(self.disk).exists():
-            sys.exit(f"error: {self.disk} not found; run 'make disk'")
+            sys.exit(f"error: {self.disk} not found; install one with: sbd disk")
         if not pathlib.Path(FIRMWARE_CODE).exists():
             sys.exit(f"error: {FIRMWARE_CODE} not found; run this in the development image")
         if self.medium and not pathlib.Path(self.medium).exists():
-            sys.exit(f"error: {self.medium} not found; run 'make medium'")
+            sys.exit(f"error: {self.medium} not found; build it with: sbd medium")
         self.directory.mkdir(parents=True, exist_ok=True)
         new_machine = not self.file("efivars.qcow2").exists()
         if new_machine:
@@ -524,7 +524,7 @@ def installed():
     """The machine that `make disk` installed, with VM as its directory."""
     disk = path("DISK")
     if not disk.with_name(disk.name + ".json").exists():
-        sys.exit(f"error: {disk}.json not found; run 'make disk'")
+        sys.exit(f"error: {disk}.json not found; install a disk with: sbd disk")
     return Machine(directory=path("VM"), disk=disk)
 
 
