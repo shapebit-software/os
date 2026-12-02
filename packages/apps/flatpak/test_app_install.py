@@ -95,3 +95,20 @@ def test_an_update_updates_all_then_removes_what_no_app_uses(tmp_path):
     result = subprocess.run([APP_INSTALL, "update"], env=env, capture_output=True, text=True, timeout=30)
     assert json.loads(result.stdout.splitlines()[-1]) == {"done": "updated"}
     assert log.read_text().splitlines() == ["--user update --noninteractive", "--user uninstall --unused --noninteractive"]
+
+
+@pytest.mark.parametrize("theme_fails", [False, True])
+def test_apps_bring_the_dark_theme_of_gtk3_apps_which_they_work_without(tmp_path, theme_fails):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    fail = '[[ "$*" == *Gtk3theme* ]] && exit 1\n' if theme_fails else ""
+    (bin_dir / "flatpak").write_text(f'#!/bin/bash\necho "$*" >> "$LOG"\n{fail}exit 0\n')
+    (bin_dir / "flatpak").chmod(0o755)
+    log = tmp_path / "log"
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "LOG": str(log)}
+    result = subprocess.run([APP_INSTALL, "apps", "org.example.App"], env=env, capture_output=True, text=True, timeout=30)
+    assert json.loads(result.stdout.splitlines()[-1]) == {"done": ["org.example.App"]}
+    assert log.read_text().splitlines()[-2:] == [
+        "--user install --noninteractive --or-update flathub org.example.App",
+        "--user install --noninteractive --or-update flathub org.gtk.Gtk3theme.Adwaita-dark//3.22",
+    ]

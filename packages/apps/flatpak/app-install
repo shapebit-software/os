@@ -41,6 +41,8 @@ BROWSERS = {
     "firefox": ("org.mozilla.firefox", "flathub"),
     "epiphany": ("org.gnome.Epiphany", "flathub"),
 }
+# The dark appearance of GTK 3 apps.
+DARK_THEME = "org.gtk.Gtk3theme.Adwaita-dark//3.22"
 # What the default browser opens.
 TYPES = ["x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"]
 
@@ -130,6 +132,13 @@ def install_apps(apps):
         step = "Installing" if len(apps) == 1 else f"Installing apps ({number} of {len(apps)})"
         say(step=step)
         flatpak_install("flathub", app, step)
+    # GTK 3 apps are dark only in this theme, which the shell names in
+    # GNOME's gtk-theme; Flatpak's runtimes lack it. Installed by name, it is
+    # pinned, so removing what no app uses keeps it. The apps work without it.
+    try:
+        flatpak("install", "--noninteractive", "--or-update", "flathub", DARK_THEME)
+    except (Failed, OSError):
+        pass
     return apps
 
 

@@ -102,8 +102,14 @@ Singleton {
 
         interval: 500
         running: true
-        onTriggered: Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
-                                              settings.darkAppearance ? "prefer-dark" : "prefer-light"])
+        onTriggered: {
+            Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
+                                     settings.darkAppearance ? "prefer-dark" : "prefer-light"]);
+            // GTK 3 applications follow only the theme's name; their Flatpaks
+            // get Adwaita-dark with the apps (packages/apps/flatpak/app-install).
+            Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme",
+                                     settings.darkAppearance ? "Adwaita-dark" : "Adwaita"]);
+        }
     }
 
     onGapSizeChanged: Compositor.setGaps(gapSize)
