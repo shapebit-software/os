@@ -51,22 +51,15 @@
     "scrim": "#161227",
     "shadow": "#0a071f"
   },
-  "overDark": {
+  "bar": {
     "textStrong": "#f4f5f7",
     "textBody": "#e6e8ea",
     "fill": "#1fffffff",
     "line": "#00ffffff",
     "sheen": "#ffffff",
     "shade": "#05050d",
+    "surface": "#eb202024",
     "barSolid": "#1c1826",
-    "barGlass": "#0c0c18"
-  },
-  "overLight": {
-    "textStrong": "#161227",
-    "textBody": "#262041",
-    "fill": "#1a201f34",
-    "line": "#24201f34",
-    "sheen": "#ffffff",
-    "shade": "#0a071f"
+    "barGlass": "#800c0c18"
   }
 }

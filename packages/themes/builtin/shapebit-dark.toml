@@ -1,10 +1,8 @@
 # ShapeBit Dark: the dark appearance, the light one turned over, in graphite,
-# dark greys with a trace of violet; the marks on the wallpaper are ShapeBit
-# Light's. Colors are named in palette.toml.
+# dark greys with a trace of violet. Colors are named in palette.toml.
 version = 1
 title = "ShapeBit Dark"
 kind = "dark"
-extends = "shapebit-light"
 
 # The windows, such as Settings.
 [window]
@@ -46,3 +44,18 @@ sheen = { color = "grey0", alpha = 0.08 }
 shade = "nightShade"
 scrim = "inkDeep"
 shadow = "inkShadow"
+
+# The bars: light marks straight on a dark wallpaper, or, when the bars
+# follow the appearance, on graphite glass, surface. A bar with a fill of its
+# own, whatever the wallpaper, is dark: barSolid, or barGlass, which the
+# compositor blurs what shows through.
+[bar]
+textStrong = "grey50"
+textBody = "grey150"
+fill = { color = "grey0", alpha = 0.12 }
+line = { color = "grey0", alpha = 0 }
+sheen = "grey0"
+shade = "nightShade"
+surface = { color = "graphite850", alpha = 0.92 }
+barSolid = "nightBar"
+barGlass = { color = "nightBarGlass", alpha = 0.5 }

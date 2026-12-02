@@ -35,7 +35,8 @@ it.
 
 **Settings > Desktop > Appearance** makes the popovers, panels, and windows
 light or dark, or follows the wallpaper. Each appearance has a theme, a set
-of colors: choose ShapeBit's, or add your own ([Themes](Themes.md)).
+of colors: choose ShapeBit's, or add your own ([Themes](Themes.md)). The bars
+and the dock follow the wallpaper behind them, or the appearance.
 
 ## Workspaces and windows
 

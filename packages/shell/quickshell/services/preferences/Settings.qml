@@ -50,6 +50,9 @@ Singleton {
     // ShapeBit's, the system's, or the person's own.
     property alias lightTheme: adapter.lightTheme
     property alias darkTheme: adapter.darkTheme
+    // The bars' and the dock's colors (Theme.over): "Wallpaper", by how light
+    // it is behind each edge, or "Appearance", the shown theme's on its glass.
+    property alias barColors: adapter.barColors
     // Less motion on the desktop: the wallpaper keeps still, and changes
     // without clips or styles, a crossfade.
     property alias reduceMotion: adapter.reduceMotion
@@ -144,6 +147,7 @@ Singleton {
             property string appearance
             property string lightTheme
             property string darkTheme
+            property string barColors
             property bool reduceMotion
             property var bars
             property var items

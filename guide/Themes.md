@@ -9,9 +9,15 @@ such as Settings, light or dark:
   a dark one.
 - **Light** or **Dark** keeps one always.
 
-Apps follow along: those that support a dark style switch with it. The text on
-the bars and the dock always follows the wallpaper behind it, so it reads
-whatever the appearance.
+Apps follow along: those that support a dark style switch with it.
+
+**Bars and dock**, below Appearance, chooses what the bars, the dock's
+buttons, and the quick actions follow:
+
+- **Wallpaper**: their text is dark where the wallpaper behind them is light,
+  and light where it is dark, so it reads whatever the appearance.
+- **Appearance**: they are light or dark with everything else, on glass that
+  reads over any wallpaper.
 
 ## Choosing a theme
 
@@ -92,8 +98,7 @@ Each part of a theme is a section with its own colors:
 | --- | --- |
 | `[window]` | Windows such as Settings: `background`, `surface` (cards and panels), `surfaceSunken` (sidebars, fields), `fill` (tiles, tracks), `hover`, `line`, and the text, from `textStrong` through `textBody`, `textSoft`, and `textMuted` to `textFaint`. |
 | `[popover]` | Popovers: `glassTop` and `glassBottom`, `line` (the thin ring), `hover`, `veil` (tiles and fields on the glass), and the text, `textStrong`, `textBody`, `textMuted`, `textFaint`. |
-| `[overLight]` | What is drawn straight on a light wallpaper, such as the bars' items: `textStrong`, `textBody`, `fill`. |
-| `[overDark]` | The same on a dark wallpaper. |
+| `[bar]` | The bars, the dock's buttons, and the quick actions: their text, `textStrong` and `textBody`, `fill` (a button whose panel is open), `line`, `surface` (their glass when they follow the appearance), and `barSolid` and `barGlass` (a bar's own fill). A light theme's bar text must read on a light wallpaper, a dark theme's on a dark one: when the bars follow the wallpaper, the light theme colors them over light wallpapers and the dark theme over dark ones. |
 
 The full list of colors is in the theme format,
 [theme-1.schema.json](https://github.com/shapebit-software/os/blob/main/packages/themes/format/theme-1.schema.json).

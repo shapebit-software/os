@@ -54,7 +54,7 @@ QtObject {
     readonly property var places: [mine, "file:///usr/share/desktop/themes", folder + "/builtin"]
 
     // A theme by id, such as "shapebit-light": id, title, kind ("light" or
-    // "dark"), and its window, popover, overDark, and overLight, each Roles.
+    // "dark"), and its window, popover, and bar, each Roles.
     // One that is not there is fallback, else ShapeBit Light. Bindings that
     // call it take a theme again after reload(), as when the person adds one.
     property var loaded: ({})
@@ -72,7 +72,7 @@ QtObject {
             return id === next ? null : named(next, "");
         }
         const theme = { id: values.id, title: values.title, kind: values.kind };
-        for (const section of ["window", "popover", "overDark", "overLight"])
+        for (const section of ["window", "popover", "bar"])
             theme[section] = rolesType.createObject(themes, values[section] ?? {});
         loaded[id] = theme;
         return theme;

@@ -229,7 +229,7 @@ Singleton {
         property: "lightEdges"
         readonly property var luminances: settings.luminancesOf(settings.shown || settings.current)
         when: luminances !== null
-        value: Backgrounds.Presets.lightEdges(luminances ?? {}, Theme.theme)
+        value: Backgrounds.Presets.lightEdges(luminances ?? {}, Theme.overLight, Theme.overDark)
         restoreMode: Binding.RestoreNone
     }
     Binding {

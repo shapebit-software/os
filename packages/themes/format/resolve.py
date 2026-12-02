@@ -26,7 +26,7 @@ PALETTE = (FEATURE if SOURCE else SYSTEM) / "palette.toml"
 BUILTIN = (FEATURE if SOURCE else SYSTEM) / "builtin"
 SCHEMA = FEATURE / "format" / "theme-1.schema.json" if SOURCE else SYSTEM / "theme-1.schema.json"
 # The parts of a theme, each a set of roles (Themes/Roles.qml).
-SECTIONS = ("window", "popover", "overDark", "overLight")
+SECTIONS = ("window", "popover", "bar")
 
 
 class Invalid(ValueError):
@@ -162,10 +162,12 @@ LIGHTEST, DARKEST = "#ffffff", "#1f1a3c"
 
 def unreadable(resolved):
     """Where a resolved theme's main text does not read: on its windows'
-    surfaces, on its popovers' glass over the lightest or the darkest
-    wallpaper, its kind's, and as marks on the lightest and the darkest
-    wallpaper; each as "section.text on section.surface", with the ratio."""
-    behind = LIGHTEST if resolved["kind"] == "light" else DARKEST
+    surfaces and its popovers' glass, over the lightest or the darkest
+    wallpaper, its kind's; and on its bars, straight on a wallpaper of its
+    kind, the lightest or the darkest, and on their own glass over the
+    other; each as "section.text on section.surface", with the ratio."""
+    light = resolved["kind"] == "light"
+    behind, other = (LIGHTEST, DARKEST) if light else (DARKEST, LIGHTEST)
     found = []
 
     def check(section, text, surface, under):
@@ -175,7 +177,7 @@ def unreadable(resolved):
         ground = over(roles[surface], under) if surface else under
         ratio = contrast(over(roles[text], ground), ground)
         if ratio < READABLE:
-            on = f"{section}.{surface}" if surface else ("a light wallpaper" if under == LIGHTEST else "a dark one")
+            on = f"{section}.{surface}" if surface else ("a light wallpaper" if light else "a dark wallpaper")
             found.append(f"{section}.{text} on {on}: {ratio:.1f} to 1")
 
     for text in ("textStrong", "textBody"):
@@ -183,8 +185,8 @@ def unreadable(resolved):
             check("window", text, surface, behind)
         for glass in ("glassTop", "glassBottom"):
             check("popover", text, glass, behind)
-        check("overLight", text, None, LIGHTEST)
-        check("overDark", text, None, "#000000")
+        check("bar", text, None, LIGHTEST if light else "#000000")
+        check("bar", text, "surface", other)
     return found
 
 

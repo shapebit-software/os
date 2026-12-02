@@ -87,7 +87,7 @@ def test_a_theme_takes_what_it_leaves_out_from_shapebit_of_its_kind(tmp_path):
     assert mine["window"]["surface"] == "#102030"
     assert {**mine["window"], "surface": DARK["window"]["surface"]} == DARK["window"]
     assert mine["popover"] == DARK["popover"]
-    assert mine["overLight"] == LIGHT["overLight"]
+    assert mine["bar"] == DARK["bar"]
 
 
 def test_a_theme_takes_what_it_leaves_out_from_the_theme_it_extends(tmp_path):
@@ -128,20 +128,36 @@ def test_light_and_dark_have_the_same_roles():
     assert set(LIGHT["popover"]) == set(DARK["popover"])
 
 
-def test_marks_on_the_wallpaper_read_on_its_lightest_and_darkest():
+def test_bars_read_straight_on_the_lightest_and_darkest_wallpaper():
+    # By the wallpaper, a light edge has the light theme's bar, a dark one the
+    # dark theme's.
     for role in ("textStrong", "textBody"):
-        assert contrast(LIGHT["overLight"][role], NAMED["grey0"]) >= 4.5, role
-        assert contrast(LIGHT["overDark"][role], NAMED["black"]) >= 4.5, role
+        assert contrast(LIGHT["bar"][role], NAMED["grey0"]) >= 4.5, role
+        assert contrast(DARK["bar"][role], NAMED["black"]) >= 4.5, role
 
 
-def test_marks_on_the_wallpaper_read_where_they_change():
+def test_bars_read_where_the_wallpaper_changes_from_light_to_dark():
     # Where dark marks start to read better than light ones (Wallpaper's
     # tone.js), both still read as icons and large text do: 3 to 1.
     def grey(level):
         return "#" + f"{level:02x}" * 3
-    light, dark = LIGHT["overLight"]["textBody"], LIGHT["overDark"]["textBody"]
+    light, dark = LIGHT["bar"]["textBody"], DARK["bar"]["textBody"]
     change = next(grey(v) for v in range(256) if contrast(light, grey(v)) > contrast(dark, grey(v)))
     assert contrast(light, change) >= 3 and contrast(dark, change) >= 3
+
+
+@pytest.mark.parametrize("theme, behind", [("shapebit-light", "night"), ("shapebit-dark", "grey0")])
+def test_bars_read_on_their_glass_over_any_wallpaper(theme, behind):
+    # Following the appearance, a bar's glass is over whatever wallpaper.
+    roles = THEMES[theme]["bar"]
+    under = over(roles["surface"], NAMED[behind])
+    for role in ("textStrong", "textBody"):
+        assert contrast(over(roles[role], under), under) >= 4.5, role
+
+
+def test_filled_bars_and_glass_are_in_both_themes():
+    for theme in (LIGHT, DARK):
+        assert {"surface", "barSolid", "barGlass", "fill", "line", "sheen", "shade"} <= set(theme["bar"])
 
 
 @pytest.mark.parametrize("theme, behind", [("shapebit-light", "grey0"), ("shapebit-dark", "night")])
@@ -298,7 +314,7 @@ TestCase {
         const light = Themes.named("shapebit-light");
         compare(light.kind, "light");
         compare(String(light.window.surface), "%s");
-        compare(String(Themes.named("shapebit-dark").overLight.textBody), "%s");
+        compare(String(Themes.named("shapebit-dark").bar.textBody), "%s");
         compare(String(Themes.named("shapebit-night").window.background), "%s");
     }
     function test_a_theme_that_is_not_there_is_the_fallback_else_shapebit_light() {
@@ -318,7 +334,7 @@ TestCase {
         compare(Themes.pens.length, %d);
     }
 }
-""" % (LIGHT["window"]["surface"], LIGHT["overLight"]["textBody"], NAMED["night"], NAMED["violet"],
+""" % (LIGHT["window"]["surface"], DARK["bar"]["textBody"], NAMED["night"], NAMED["violet"],
        resolve.palette(PALETTE)["signals"]["record"], len(PALETTE["pens"])))
     mine = tmp_path / "data/desktop/themes"
     mine.mkdir(parents=True)

@@ -26,8 +26,8 @@ package `shapebit-themes`.
 
 A theme is TOML: `version`, `title`, `kind` (`light` or `dark`), and
 optionally `extends`, `authors`, its own `[colors]`, and the sections, each
-a set of roles: `[window]`, `[popover]`, and the marks on the wallpaper,
-`[overDark]` and `[overLight]`. A role is a color by name, from the theme's
+a set of roles: `[window]`, `[popover]`, and `[bar]`, the bars and what
+else the shell draws over the wallpaper. A role is a color by name, from the theme's
 colors or the palette, or hex, or either at an opacity,
 `{ color = "grey0", alpha = 0.12 }`. The schema lists the roles; `Roles.qml`
 says what each is for.
@@ -59,6 +59,10 @@ own, `~/.local/share/desktop/themes`; the system's, which packages add,
 and ShapeBit's, `builtin/`. The shell's settings choose one for the light
 appearance and one for the dark (`lightTheme`, `darkTheme`); a theme that is
 gone, or of the other kind, gives way to ShapeBit's of that kind.
+Each theme colors its bars once, in its kind (`[bar]`). The setting
+`barColors` says whose bars show: by the wallpaper, the light theme's over a
+light edge and the dark theme's over a dark one, both at once; or by the
+appearance, the shown theme's, on its own glass (`surface`).
 
 `theme-import add FILE` keeps a person's theme: it refuses one that is not
 TOML, is larger than 64 KB, takes a name of ShapeBit's (`shapebit-…`) or the

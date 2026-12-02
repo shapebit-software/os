@@ -1,6 +1,5 @@
-# ShapeBit Light: the light appearance's windows and popovers, and the marks
-# drawn straight on the wallpaper, which the other themes take from here
-# unless they set their own. Colors are named in palette.toml.
+# ShapeBit Light: the light appearance's windows, popovers, and bars.
+# Colors are named in palette.toml.
 version = 1
 title = "ShapeBit Light"
 kind = "light"
@@ -52,28 +51,22 @@ shade = "inkShadow"
 scrim = "inkDeep"
 shadow = "inkShadow"
 
-# What is drawn straight on the wallpaper, such as the bars' items with no
-# fill and the dock's glass: light marks over a dark wallpaper, and dark ones
-# over a light one. textStrong and textBody are the bright and the plain
-# marks; fill, what is lit, such as a button whose panel is open; sheen, the
-# glass, and shade, what darkens, each at the opacity used; line, the ring
-# around the glass, which over a light wallpaper sets it apart. A bar with a
-# fill of its own is dark: barSolid, or barGlass, which the compositor blurs
-# what shows through.
-[overDark]
-textStrong = "grey50"
-textBody = "grey150"
-fill = { color = "grey0", alpha = 0.12 }
-line = { color = "grey0", alpha = 0 }
-sheen = "grey0"
-shade = "nightShade"
-barSolid = "nightBar"
-barGlass = "nightBarGlass"
-
-[overLight]
+# The bars, the dock's buttons, and what else the shell draws over the
+# wallpaper: dark marks straight on a light wallpaper, or, when the bars
+# follow the appearance, on light glass, surface, at the opacity used.
+# textStrong and textBody are the bright and the plain marks; fill, what is
+# lit, such as a button whose panel is open; sheen, the dock buttons' glass,
+# and shade, their shadow, each at the opacity used; line, the ring around
+# the glass, which over a light wallpaper sets it apart. A bar with a fill of
+# its own is barSolid, or barGlass, which the compositor blurs what shows
+# through.
+[bar]
 textStrong = "inkDeep"
 textBody = "ink"
 fill = { color = "inkVeil", alpha = 0.1 }
 line = { color = "inkVeil", alpha = 0.14 }
 sheen = "grey0"
 shade = "inkShadow"
+surface = { color = "lavender50", alpha = 0.92 }
+barSolid = "lavender100"
+barGlass = { color = "lavender50", alpha = 0.75 }

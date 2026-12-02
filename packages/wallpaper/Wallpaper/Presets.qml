@@ -77,16 +77,16 @@ QtObject {
     }
 
     // The marks drawn straight on the wallpaper, which it is measured
-    // against: ShapeBit's (Themes).
-    readonly property var marks: Themes.named("shapebit-light")
+    // against: ShapeBit's (Themes), the light theme's bar and the dark one's.
+    readonly property var lightMarks: Themes.named("shapebit-light", "").bar
+    readonly property var darkMarks: Themes.named("shapebit-dark", "").bar
 
     // Where dark text and icons read better than light ones, by an edge's
     // luminance: { Top, Bottom, Left, Right }, each true or false, by the
-    // overLight and overDark marks of theme, the shown one, else ShapeBit's.
-    function lightEdges(luminances: var, theme: var): var {
+    // marks of the light and the dark theme shown, else ShapeBit's.
+    function lightEdges(luminances: var, light: var, dark: var): var {
         const mark = c => Tone.luminance(c.r, c.g, c.b);
-        const by = theme ?? marks;
-        return Tone.lightEdges(luminances, mark(by.overLight.textBody), mark(by.overDark.textBody));
+        return Tone.lightEdges(luminances, mark((light ?? lightMarks).textBody), mark((dark ?? darkMarks).textBody));
     }
 
     // Whether the wallpaper is light as a whole, by its edges' luminances:
@@ -95,6 +95,6 @@ QtObject {
     // appearance picks the theme.
     function isLight(luminances: var): bool {
         const mark = c => Tone.luminance(c.r, c.g, c.b);
-        return Tone.isLight(luminances, mark(marks.overLight.textBody), mark(marks.overDark.textBody));
+        return Tone.isLight(luminances, mark(lightMarks.textBody), mark(darkMarks.textBody));
     }
 }
