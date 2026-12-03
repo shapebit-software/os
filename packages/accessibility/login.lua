@@ -4,9 +4,10 @@
 -- reader, which hears the keyboard through the plugin (keys/); Super+Alt+8
 -- zooms around the pointer, and Super+= or - zooms more or less.
 
-local plugin = "/usr/lib64/desktop/accessibility.so"
-hl.permission({ binary = "^" .. plugin:gsub("%.", "%%.") .. "$", type = "plugin", mode = "allow" })
-hl.plugin.load(plugin)
+-- Allowed by its path, as a regular expression (RE2), as in the session,
+-- whose compositor asks before it loads a plugin.
+hl.permission({ binary = "^/usr/lib64/desktop/accessibility\\.so$", type = "plugin", mode = "allow" })
+hl.plugin.load("/usr/lib64/desktop/accessibility.so")
 
 local levels = { 1, 1.5, 2, 3, 4, 6, 8 }
 local zoom = 1

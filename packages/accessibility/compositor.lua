@@ -6,9 +6,10 @@
 -- (shell/Accessibility.qml); and a window's bell, which the shell may flash.
 -- Clicks go through wlrctl, a virtual pointer; the pointer moves in here.
 
-local plugin = "/usr/lib64/desktop/accessibility.so"
-hl.permission({ binary = "^" .. plugin:gsub("%.", "%%.") .. "$", type = "plugin", mode = "allow" })
-hl.plugin.load(plugin)
+-- The session's compositor asks before it loads a plugin (enforce_permissions);
+-- this one it allows, by its path, as a regular expression (RE2).
+hl.permission({ binary = "^/usr/lib64/desktop/accessibility\\.so$", type = "plugin", mode = "allow" })
+hl.plugin.load("/usr/lib64/desktop/accessibility.so")
 
 local shell, held, locked = shortcuts.shell, shortcuts.held, shortcuts.locked
 -- The keys by their place: 8, =, and -, whatever the layout types there.
