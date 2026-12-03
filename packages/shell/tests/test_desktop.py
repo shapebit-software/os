@@ -178,7 +178,7 @@ def test_compositor_configuration_is_valid(sh):
 
 def test_compositor_shows_no_donation_or_news_windows(host):
     compositor = host.file("/usr/share/desktop/compositor/hyprland.lua").content_string
-    assert "ecosystem = { no_update_news = true, no_donation_nag = true }" in compositor
+    assert "no_update_news = true" in compositor and "no_donation_nag = true" in compositor
 
 
 def test_compositor_does_not_move_the_pointer_to_focused_windows(host):

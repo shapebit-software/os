@@ -26,7 +26,7 @@ person's choice, /var/lib/wallpaper/USER, which the login screen reads, made
 theirs at their sign-in.
 
 %package shell
-Summary:        The wallpaper in the shell: below every window, and its choice in Settings > Appearance
+Summary:        The wallpaper in the shell: below every window, and its settings
 License:        GPL-3.0-or-later AND MIT
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}

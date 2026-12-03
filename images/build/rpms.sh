@@ -34,9 +34,10 @@ tarball() {
   name=$(basename "$folder")
   stage=/tmp/rpm/stage
   mkdir -p "$stage/$name/LICENSES" /tmp/rpm/SOURCES
-  # License as rpm reads it, with the defines given, such as one that names
-  # licenses computed in the build.
-  for id in $(rpmspec -q --srpm --qf '%{LICENSE}' --define "image_version $IMAGE_VERSION" "${options[@]}" \
+  # License as rpm reads it, every package's of the spec, its subpackages'
+  # too, with the defines given, such as one that names licenses computed in
+  # the build.
+  for id in $(rpmspec -q --qf '%{LICENSE}\n' --define "image_version $IMAGE_VERSION" "${options[@]}" \
       "$folder/$name.spec" | grep -oE '[A-Za-z0-9.+-]+'); do
     if [ -f "$licenses/$id.txt" ]; then cp "$licenses/$id.txt" "$stage/$name/LICENSES/"; fi
   done

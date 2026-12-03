@@ -25,7 +25,7 @@ install: ## Install into DESTDIR
 	install -Dm644 themes.environment.conf $(envdir)/60-themes.conf
 # The person's own themes' importing, with the resolver's checks it uses.
 	install -Dm755 importing/theme-import $(libexec)/theme-import
-	install -Dm644 format/resolve.py $(libexec)/themes/resolve.py
+	install -Dm755 format/resolve.py $(libexec)/themes/resolve.py
 # What it shows in the shell: its QML, the module qs.themes, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
 	install -Dm644 -t $(shell)/themes $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir

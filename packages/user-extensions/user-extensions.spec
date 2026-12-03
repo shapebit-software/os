@@ -17,6 +17,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        user-extensions.tar.gz
 BuildRequires:  cargo-rpm-macros
+# %%{python3_sitelib}, where the SDK goes.
+BuildRequires:  python3-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
@@ -86,4 +88,4 @@ done <cargo-vendor.txt
 %{_datadir}/desktop/shell/userextensions/
 %{_datadir}/desktop/shell/extensions/user-extensions.qml
 %{_datadir}/desktop/extension-example/
-%{python3_sitelib}/desktop_extension.py
+%pycached %{python3_sitelib}/desktop_extension.py

@@ -21,4 +21,7 @@ Filters = [
     # Qt finds QML modules only in its own folder, which is under /usr/lib64;
     # the module itself is text, the same on every architecture.
     'shapebit-themes.noarch: E: noarch-with-lib64',
+    'shapebit-wallpaper.noarch: E: noarch-with-lib64',
+    # glib2 is required for its programs, gio and gsettings, not its library.
+    'E: explicit-lib-dependency glib2',
 ]

@@ -23,6 +23,8 @@ Requires:       shapebit-identity = %{version}-%{release}
 # through the connection agent, the encrypted home it creates, and the
 # repositories the installed system takes packages from.
 Requires:       shapebit-themes = %{version}-%{release}
+# The installer's backdrop, the QML module Wallpaper (installer.spec).
+Requires:       shapebit-wallpaper = %{version}-%{release}
 Requires:       shapebit-font = %{version}-%{release}
 Requires:       shapebit-network = %{version}-%{release}
 Requires:       shapebit-homes = %{version}-%{release}
