@@ -19,6 +19,27 @@ Singleton {
     readonly property string filters: "/usr/share/desktop/accessibility/filters"
     readonly property var settings: AccessibilitySettings
 
+    // What Settings chooses from (accessibility.js), for the extension,
+    // which sits apart from this folder once installed.
+    readonly property var zoomLevels: A11y.zoomLevels
+    readonly property var filterNames: Object.keys(A11y.filters)
+    readonly property var cursorSizes: A11y.cursorSizes
+    readonly property var keyDelays: A11y.keyDelays
+    readonly property var dwellTimes: A11y.dwellTimes
+    readonly property var notificationTimes: A11y.notificationTimes
+
+    function along(levels: var, value: var): real {
+        return A11y.along(levels, value);
+    }
+
+    function between(levels: var, place: real): var {
+        return A11y.between(levels, place);
+    }
+
+    function seconds(s: int): string {
+        return A11y.seconds(s);
+    }
+
     // A dwell click's time passed, from 0 to 1, and where the pointer
     // rests, in the compositor's coordinates (DwellRing.qml).
     property real dwell

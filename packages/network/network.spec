@@ -67,7 +67,7 @@ keeps the connection agent without the shell.
 %install
 install -Dm755 target/rpm/connection-agent %{buildroot}%{_libexecdir}/desktop/connection-agent
 # What it shows in the shell, as the Makefile installs it.
-install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/network connections/*.qml connections/qmldir
+install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/network $(ls connections/*.qml connections/*.js | grep -v '/tst_') connections/qmldir
 install -Dm644 connections/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/network.qml
 # Each crate's license texts, which their licenses require to ship with the
 # program, from Fedora's registry, in crates/, which %files lists as license

@@ -62,3 +62,14 @@ def test_no_types_of_a_module_make_each_other():
 def test_a_cycle_is_found():
     assert cycle({"Row": {"Editor"}, "Editor": {"Row"}}) == ["Editor", "Row", "Editor"]
     assert cycle({"Window": {"Row"}, "Row": set()}) is None
+
+
+def test_an_extension_imports_only_modules():
+    # Each package installs its extension.qml in the shell's extensions/,
+    # apart from its own folder, so a file it imports by its path is not
+    # there, and the shell leaves the whole extension out, as accessibility's
+    # accessibility.js once was: what it needs comes through its module.
+    packages = package_dir(__file__).parent
+    found = [str(p.relative_to(packages)) for p in sorted(packages.glob("*/**/extension.qml"))
+             if re.search(r'^import\s+"', p.read_text(), re.M)]
+    assert found == []

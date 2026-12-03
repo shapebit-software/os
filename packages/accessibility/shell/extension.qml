@@ -10,7 +10,6 @@
 import QtQuick
 import qs.services
 import qs.accessibility
-import "accessibility.js" as A11y
 
 Extension {
     id: extension
@@ -58,11 +57,11 @@ Extension {
             toggle("Zoom", "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less",
                 s.zoom, v => s.zoom = v),
             { label: "Zoom level", detail: `${s.zoomLevel} times`, kind: "slider",
-              value: A11y.along(A11y.zoomLevels, s.zoomLevel), move: v => s.zoomLevel = A11y.between(A11y.zoomLevels, v) },
+              value: Accessibility.along(Accessibility.zoomLevels, s.zoomLevel), move: v => s.zoomLevel = Accessibility.between(Accessibility.zoomLevels, v) },
             { label: "Text size", detail: "The desktop's text and applications'", kind: "choice",
               options: Object.keys(Settings.textSizes), selected: Settings.textSize, select: o => Settings.textSize = o,
               changed: Settings.changed("textSize"), reset: () => Settings.resetKeys(["textSize"]) },
-            { label: "Pointer size", kind: "choice", options: Object.keys(A11y.cursorSizes),
+            { label: "Pointer size", kind: "choice", options: Object.keys(Accessibility.cursorSizes),
               selected: s.cursorSize, select: o => s.cursorSize = o },
             toggle("Increase contrast", "Text and lines stand out more, in the desktop and in applications",
                 Settings.increaseContrast, v => Settings.increaseContrast = v),
@@ -70,14 +69,14 @@ Extension {
                 Settings.reduceTransparency, v => Settings.reduceTransparency = v),
             toggle("Reduce motion", "No animations; the wallpaper keeps still", Settings.reduceMotion, v => Settings.reduceMotion = v),
             { label: "Color filter", detail: "For color blindness, or to see the screen in shades of gray", kind: "select",
-              options: Object.keys(A11y.filters).map(f => [f, f]), selected: s.colorFilter, select: f => s.colorFilter = f },
+              options: Accessibility.filterNames.map(f => [f, f]), selected: s.colorFilter, select: f => s.colorFilter = f },
 
             { label: "Hearing", kind: "heading" },
             toggle("Mono audio", "Both ears hear the same", s.monoAudio, v => s.monoAudio = v),
             toggle("Flash the screen", "For a window's alert sound and a new notification", s.flashAlerts, v => s.flashAlerts = v),
             toggle("Live captions", "Captions of what the computer plays, made on this computer", s.liveCaptions, v => s.liveCaptions = v),
             { label: "Notifications stay", detail: "How long a notification shows before it goes to the list", kind: "choice",
-              options: A11y.notificationTimes.map(t => [A11y.seconds(t), t]), selected: s.notificationTime, select: t => s.notificationTime = t },
+              options: Accessibility.notificationTimes.map(t => [Accessibility.seconds(t), t]), selected: s.notificationTime, select: t => s.notificationTime = t },
 
             { label: "Typing", kind: "heading" },
             toggle("On-screen keyboard", "Type with the pointer or by touch; Super+K", s.onScreenKeyboard, v => s.onScreenKeyboard = v),
@@ -85,17 +84,17 @@ Extension {
                 s.stickyKeys, v => s.stickyKeys = v),
             toggle("Slow keys", "A key counts only when held a moment, so a brushed key types nothing", s.slowKeys, v => s.slowKeys = v),
             ...(s.slowKeys ? [{ label: "Slow keys delay", detail: `${s.slowKeysDelay} ms`, kind: "slider",
-              value: A11y.along(A11y.keyDelays, s.slowKeysDelay), move: v => s.slowKeysDelay = A11y.between(A11y.keyDelays, v) }] : []),
+              value: Accessibility.along(Accessibility.keyDelays, s.slowKeysDelay), move: v => s.slowKeysDelay = Accessibility.between(Accessibility.keyDelays, v) }] : []),
             toggle("Bounce keys", "A key pressed again right away counts once", s.bounceKeys, v => s.bounceKeys = v),
             ...(s.bounceKeys ? [{ label: "Bounce keys delay", detail: `${s.bounceKeysDelay} ms`, kind: "slider",
-              value: A11y.along(A11y.keyDelays, s.bounceKeysDelay), move: v => s.bounceKeysDelay = A11y.between(A11y.keyDelays, v) }] : []),
+              value: Accessibility.along(Accessibility.keyDelays, s.bounceKeysDelay), move: v => s.bounceKeysDelay = Accessibility.between(Accessibility.keyDelays, v) }] : []),
 
             { label: "Pointing", kind: "heading" },
             toggle("Mouse keys", "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button",
                 s.mouseKeys, v => s.mouseKeys = v),
             toggle("Dwell click", "Resting the pointer clicks; move it to click again", s.dwellClick, v => s.dwellClick = v),
             ...(s.dwellClick ? [{ label: "Dwell time", detail: `${(s.dwellTime / 1000).toFixed(1)} s`, kind: "slider",
-              value: A11y.along(A11y.dwellTimes, s.dwellTime), move: v => s.dwellTime = A11y.between(A11y.dwellTimes, v) }] : []),
+              value: Accessibility.along(Accessibility.dwellTimes, s.dwellTime), move: v => s.dwellTime = Accessibility.between(Accessibility.dwellTimes, v) }] : []),
 
             { label: "Shortcuts", kind: "heading" },
             toggle("Quick switches on the system bar", "Turn these on and off from the bar, as from the login and lock screens",
