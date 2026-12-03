@@ -23,7 +23,7 @@ Rectangle {
         text: About.deviceName
         color: Theme.textStrong
         selectionColor: Theme.accent
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         clip: true
         maximumLength: 64
         onAccepted: focus = false

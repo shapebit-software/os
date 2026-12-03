@@ -135,7 +135,7 @@ PanelWindow {
                     elide: Text.ElideRight
                     text: Account.displayName
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                 }
                 IconImage {
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -150,7 +150,7 @@ PanelWindow {
                     wrapMode: Text.Wrap
                     text: window.request?.title ?? ""
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 15; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
                 }
                 Text {
                     width: parent.width
@@ -159,7 +159,7 @@ PanelWindow {
                     wrapMode: Text.Wrap
                     text: window.request?.subtitle ?? ""
                     color: Theme.inkSoft
-                    font { family: Theme.font; pixelSize: 13 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                 }
                 Text {
                     width: parent.width
@@ -168,7 +168,7 @@ PanelWindow {
                     wrapMode: Text.Wrap
                     text: window.request?.body ?? ""
                     color: Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
             }
 
@@ -191,7 +191,7 @@ PanelWindow {
                 horizontalAlignment: Text.AlignHCenter
                 text: window.request?.code ?? ""
                 color: Theme.ink
-                font { family: Theme.mono; pixelSize: 30; weight: Font.Medium; letterSpacing: 6 }
+                font { family: Theme.mono; pixelSize: Theme.fontSize(30); weight: Font.Medium; letterSpacing: 6 }
             }
 
             // The text fields, such as a launcher's name or a password.
@@ -239,7 +239,7 @@ PanelWindow {
                                 elide: Text.ElideRight
                                 text: choice.modelData.label
                                 color: Theme.ink
-                                font { family: Theme.font; pixelSize: 13 }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                             }
                             Switch {
                                 id: toggle
@@ -273,10 +273,11 @@ PanelWindow {
                                         anchors.centerIn: parent
                                         text: option.modelData.label
                                         color: option.current ? Theme.accentText : Theme.inkSoft
-                                        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                                        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                                     }
-                                    TapHandler {
-                                        onTapped: window.choose(choice.modelData.id, option.modelData.id)
+                                    Press {
+                                        name: option.modelData.label
+                                        onActivated: window.choose(choice.modelData.id, option.modelData.id)
                                     }
                                     HoverHandler {
                                         id: optionHover
@@ -296,7 +297,7 @@ PanelWindow {
                 horizontalAlignment: Text.AlignHCenter
                 text: "No application can open this."
                 color: Theme.inkFaint
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
             ListView {
                 id: apps
@@ -319,6 +320,20 @@ PanelWindow {
                     width: apps.width
                     height: 40
                     color: current ? Theme.accentSoft : Theme.veil(candidateHover.hovered ? 0.06 : 0)
+                    // Space chooses it, Enter opens with it, as a double click.
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.RadioButton
+                    Accessible.name: candidate.entry?.name ?? candidate.modelData
+                    Accessible.checkable: true
+                    Accessible.checked: candidate.current
+                    Accessible.onPressAction: window.app = candidate.modelData
+                    Keys.onSpacePressed: window.app = candidate.modelData
+                    Keys.onReturnPressed: {
+                        window.app = candidate.modelData;
+                        window.grant();
+                    }
+
+                    FocusRing {}
 
                     IconImage {
                         x: 12
@@ -333,7 +348,7 @@ PanelWindow {
                         elide: Text.ElideRight
                         text: candidate.entry?.name ?? candidate.modelData
                         color: candidate.current ? Theme.accentText : Theme.ink
-                        font { family: Theme.font; pixelSize: 13; weight: candidate.current ? Font.Medium : Font.Normal }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: candidate.current ? Font.Medium : Font.Normal }
                     }
 
                     TapHandler {
@@ -407,7 +422,7 @@ PanelWindow {
             passwordCharacter: "•"
             color: Theme.ink
             selectionColor: Theme.accent
-            font { family: Theme.font; pixelSize: 13 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13) }
             clip: true
             onTextEdited: window.typed = Object.assign({}, window.typed, { [field.modelData.id]: text })
             onAccepted: window.grant()

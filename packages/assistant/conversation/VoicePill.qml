@@ -73,9 +73,10 @@ ButtonPill {
             readonly property string markdown: pill.line.kind === "answer" ? Logic.markdown(pill.line.text, Theme.accent) : ""
             textFormat: markdown ? Text.MarkdownText : Text.PlainText
             lineHeight: 1.15
-            font { family: Theme.font; pixelSize: 14 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(14) }
 
             // A note's words open the bubbles; an action's buttons are apart.
+            // Pointer only: the pill takes no keyboard; Super opens the bubbles.
             TapHandler {
                 enabled: !pill.voice
                 onTapped: Assistant.openNote()
@@ -98,7 +99,7 @@ ButtonPill {
                 text: spoken ? `${pill.waiting?.title ?? ""}? Say yes or no.` : `${pill.waiting?.title ?? ""}?`
                 color: Theme.ink
                 elide: Text.ElideRight
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
             Row {
                 id: buttons

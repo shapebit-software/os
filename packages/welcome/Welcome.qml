@@ -159,6 +159,7 @@ PanelWindow {
         padding: 28
 
         // Clicks on Welcome stay in it.
+        // Pointer only: it only keeps clicks in Welcome.
         TapHandler {}
 
         Column {
@@ -174,7 +175,7 @@ PanelWindow {
                     id: title
                     text: window.current.title
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 20; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(20); weight: Font.DemiBold }
                 }
                 Row {
                     anchors { right: parent.right; verticalCenter: parent.verticalCenter }
@@ -199,7 +200,7 @@ PanelWindow {
                 wrapMode: Text.Wrap
                 text: window.current.text
                 color: Theme.inkSoft
-                font { family: Theme.font; pixelSize: 13 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13) }
             }
 
             // Extensions' steps (Extension.welcome).
@@ -244,7 +245,7 @@ PanelWindow {
                                 elide: Text.ElideRight
                                 text: task.modelData.label
                                 color: Theme.ink
-                                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                             }
                             Text {
                                 id: taskState
@@ -255,7 +256,7 @@ PanelWindow {
                                 text: ({ "": "Waiting", queued: "Waiting", done: "Done", failed: `Couldn't install: ${task.modelData.note}`,
                                     installing: `${task.modelData.note}${task.modelData.percent > 0 ? ` ${task.modelData.percent}%` : "…"}` })[task.modelData.state]
                                 color: task.modelData.state === "failed" ? Theme.danger : Theme.inkFaint
-                                font { family: Theme.font; pixelSize: 12 }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                             }
                         }
                         Rectangle {
@@ -308,7 +309,7 @@ PanelWindow {
                                 anchors.centerIn: parent
                                 text: tip.modelData.keys
                                 color: Theme.ink
-                                font { family: Theme.mono; pixelSize: 11; weight: Font.DemiBold }
+                                font { family: Theme.mono; pixelSize: Theme.fontSize(11); weight: Font.DemiBold }
                             }
                         }
                         Text {
@@ -317,7 +318,7 @@ PanelWindow {
                             wrapMode: Text.Wrap
                             text: tip.modelData.text
                             color: Theme.inkSoft
-                            font { family: Theme.font; pixelSize: 12 }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                         }
                     }
                 }
@@ -327,7 +328,7 @@ PanelWindow {
                     wrapMode: Text.Wrap
                     text: "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
                     color: Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 Text {
                     visible: Setup.failed && !Setup.working
@@ -335,7 +336,7 @@ PanelWindow {
                     wrapMode: Text.Wrap
                     text: "Some of what you chose couldn't be installed. Go back to try again."
                     color: Theme.danger
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
             }
 

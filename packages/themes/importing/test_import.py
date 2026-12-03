@@ -88,7 +88,7 @@ def test_a_theme_of_the_system_keeps_its_name(home, tmp_path):
         importer.add(theme(tmp_path, "sand.toml", SAND))
 
 
-def test_the_list_has_shapebits_the_systems_and_the_persons_but_night(home, tmp_path):
+def test_the_list_has_shapebits_the_systems_and_the_persons_but_night_and_contrast(home, tmp_path):
     system = tmp_path / "system"
     system.mkdir()
     (system / "dusk.json").write_text(json.dumps({"id": "dusk", "title": "Dusk", "kind": "dark"}))

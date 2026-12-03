@@ -76,7 +76,7 @@ PanelWindow {
         opacity: corner.fanned ? 1 : 0
         visible: opacity > 0
 
-        Behavior on opacity { NumberAnimation { duration: 140 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.duration(140) } }
 
         Rectangle {
             x: parent.width - 170
@@ -104,13 +104,15 @@ PanelWindow {
                 color: Theme.sheen(buttonHover.hovered ? 0.2 : 0.1)
                 scale: corner.fanned ? 1 : 0.4
 
-                Behavior on scale { NumberAnimation { duration: 180 } }
+                Behavior on scale { NumberAnimation { duration: Theme.duration(180) } }
 
                 Icon {
                     anchors.centerIn: parent
                     color: Theme.textBright
                     strokes: button.modelData.icon
                 }
+                // Pointer only: each quick action has a keyboard shortcut, as Super+/
+                // lists.
                 TapHandler {
                     onTapped: corner.act(button.modelData, button)
                 }
@@ -166,8 +168,9 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             text: Extensions.doing("recording")?.elapsed ?? ""
             color: Theme.textOnAccent
-            font { family: Theme.mono; pixelSize: 11; weight: Font.DemiBold }
+            font { family: Theme.mono; pixelSize: Theme.fontSize(11); weight: Font.DemiBold }
         }
+        // Pointer only: the capture's shortcut stops the recording too.
         TapHandler {
             onTapped: Extensions.doing("recording")?.stop()
         }

@@ -33,7 +33,7 @@ Rectangle {
         enabled: !field.busy
         color: Theme.textStrong
         selectionColor: Theme.accent
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         clip: true
         onAccepted: {
             if (field.next)

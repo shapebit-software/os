@@ -36,7 +36,7 @@ BarButton {
         visible: button.picture === ""
         text: button.entry?.label ?? ""
         color: button.wallpaperRoles.textBody
-        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
     }
     Rectangle {
         visible: (button.entry?.badge ?? "") !== ""
@@ -52,7 +52,7 @@ BarButton {
             anchors.centerIn: parent
             text: button.entry?.badge ?? ""
             color: Theme.textOnAccent
-            font { family: Theme.font; pixelSize: 9; weight: Font.Bold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(9); weight: Font.Bold }
         }
     }
 

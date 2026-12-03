@@ -67,7 +67,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 color: Theme.textStrong
                 selectionColor: Theme.accent
-                font { family: Theme.font; pixelSize: 13 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                 clip: true
                 onTextChanged: Apps.search(text)
 
@@ -94,10 +94,11 @@ Column {
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
             text: "Default apps"
             color: defaultsHover.hovered ? Theme.textStrong : Theme.accentText
-            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-            TapHandler {
-                onTapped: Extensions.openPage("default-apps")
+            Press {
+                name: "Default apps"
+                onActivated: Extensions.openPage("default-apps")
             }
             HoverHandler {
                 id: defaultsHover
@@ -129,10 +130,13 @@ Column {
                     anchors.centerIn: parent
                     text: chip.modelData[0]
                     color: chip.current ? Theme.textOnAccent : Theme.textBody
-                    font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                 }
-                TapHandler {
-                    onTapped: Apps.pickCategory(chip.modelData[1])
+                Press {
+                    name: chip.modelData[0]
+                    checkable: true
+                    checked: chip.current
+                    onActivated: Apps.pickCategory(chip.modelData[1])
                 }
                 HoverHandler {
                     id: chipHover
@@ -166,8 +170,9 @@ Column {
                 color: Theme.surface
                 border.color: cardHover.hovered ? Theme.lineHover : Theme.line
 
-                TapHandler {
-                    onTapped: page.opened(card.modelData)
+                Press {
+                    name: card.modelData.name
+                    onActivated: page.opened(card.modelData)
                 }
                 HoverHandler {
                     id: cardHover
@@ -193,7 +198,7 @@ Column {
                         elide: Text.ElideRight
                         text: card.modelData.name
                         color: Theme.textStrong
-                        font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.DemiBold }
                     }
                     Text {
                         width: parent.width
@@ -203,7 +208,7 @@ Column {
                         elide: Text.ElideRight
                         text: card.work?.error ?? card.modelData.summary
                         color: card.work?.error ? Theme.dangerInk : Theme.textMuted
-                        font { family: Theme.font; pixelSize: 11 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                     }
                 }
 
@@ -226,11 +231,12 @@ Column {
                             : card.canRemove ? "Remove"
                             : card.mine ? "Installed" : ""
                         color: parent.acts ? (card.canInstall ? Theme.textOnAccent : Theme.dangerInk) : Theme.textMuted
-                        font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                     }
-                    TapHandler {
+                    Press {
+                        name: `${action.text} ${card.modelData.name}`
                         enabled: parent.acts
-                        onTapped: {
+                        onActivated: {
                             if (card.canInstall)
                                 Apps.install(card.modelData.id);
                             else
@@ -258,7 +264,7 @@ Column {
             : Apps.query ? `No apps match “${Apps.query}”`
             : page.showsAll ? "No apps here" : "No apps installed"
         color: page.problem ? Theme.dangerInk : Theme.textMuted
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
 
     DialogButton {

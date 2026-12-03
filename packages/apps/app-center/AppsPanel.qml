@@ -96,7 +96,7 @@ Popout {
                         anchors.verticalCenter: parent.verticalCenter
                         color: Theme.ink
                         selectionColor: Theme.accent
-                        font { family: Theme.font; pixelSize: 13 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                         clip: true
                         onTextChanged: {
                             panel.page = 0;
@@ -130,6 +130,7 @@ Popout {
                         id: arrow
 
                         property string strokes
+                        property string name
                         property bool enabled_
                         signal clicked
 
@@ -146,8 +147,10 @@ Popout {
                             color: Theme.ink
                             strokes: arrow.strokes
                         }
-                        TapHandler {
-                            onTapped: arrow.clicked()
+                        Press {
+                            name: arrow.name
+                            enabled: arrow.enabled_
+                            onActivated: arrow.clicked()
                         }
                         HoverHandler {
                             id: arrowHover
@@ -157,6 +160,7 @@ Popout {
 
                     Arrow {
                         strokes: "M10 3L5 8l5 5"
+                        name: "Previous page"
                         enabled_: panel.shownPage > 0
                         onClicked: panel.step(-1)
                     }
@@ -174,16 +178,21 @@ Popout {
                                 height: 3
                                 color: index === panel.shownPage ? Theme.accent : Theme.veil(0.2)
 
-                                Behavior on width { NumberAnimation { duration: 160 } }
+                                Behavior on width { NumberAnimation { duration: Theme.duration(160) } }
 
-                                TapHandler {
-                                    onTapped: panel.page = parent.index
+                                Press {
+                                    name: `Page ${parent.index + 1}`
+                                    checkable: true
+                                    checked: parent.index === panel.shownPage
+                                    margin: 6
+                                    onActivated: panel.page = parent.index
                                 }
                             }
                         }
                     }
                     Arrow {
                         strokes: "M6 3l5 5-5 5"
+                        name: "Next page"
                         enabled_: panel.shownPage < panel.pages - 1
                         onClicked: panel.step(1)
                     }
@@ -230,7 +239,7 @@ Popout {
                                 elide: Text.ElideRight
                                 text: app.modelData.name
                                 color: Theme.ink
-                                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                             }
 
                             Drag.dragType: Drag.Automatic
@@ -239,12 +248,13 @@ Popout {
                             Drag.imageSourceSize: Qt.size(38, 38)
                             Drag.onDragFinished: Dragging.clear()
 
-                            TapHandler {
-                                onTapped: panel.launch(app.modelData)
-                            }
-                            TapHandler {
-                                acceptedButtons: Qt.RightButton
-                                onTapped: panel.offering = panel.offering === app.modelData.id || !panel.details ? "" : app.modelData.id
+                            // A click opens it; a right click, the Menu key, or
+                            // Shift+F10 offers what can be done with it.
+                            Press {
+                                name: app.modelData.name
+                                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                                onActivated: panel.launch(app.modelData)
+                                onRightClicked: panel.offering = panel.offering === app.modelData.id || !panel.details ? "" : app.modelData.id
                             }
 
                             // What a right click offers, over the application.
@@ -269,15 +279,17 @@ Popout {
                                             horizontalAlignment: Text.AlignHCenter
                                             text: modelData[0]
                                             color: modelData[1] ? Theme.danger : Theme.ink
-                                            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                                            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-                                            TapHandler {
-                                                onTapped: panel.manage(app.modelData, parent.modelData[1])
+                                            Press {
+                                                name: parent.modelData[0]
+                                                onActivated: panel.manage(app.modelData, parent.modelData[1])
                                             }
                                         }
                                     }
                                 }
                                 // Clicks here don't open the application.
+                                // Pointer only: it only holds clicks back.
                                 TapHandler {}
                             }
                             // Dragged to a map on the dock, the application
@@ -321,7 +333,7 @@ Popout {
                 horizontalAlignment: Text.AlignHCenter
                 text: `No apps match “${search.text.trim()}”`
                 color: Theme.inkFaint
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
         }
     }

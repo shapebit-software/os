@@ -1,6 +1,7 @@
 // A network or a device in a list (NetworkPanel.qml, WifiList.qml): its icon,
 // name, and state, lit when in use, and what is at its end, such as a lock.
 import QtQuick
+import qs.controls
 import qs.services
 
 Rectangle {
@@ -34,7 +35,7 @@ Rectangle {
             elide: Text.ElideRight
             text: item.title
             color: Theme.ink
-            font { family: Theme.font; pixelSize: 12; weight: item.lit ? Font.Medium : Font.Normal }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: item.lit ? Font.Medium : Font.Normal }
         }
         Text {
             width: parent.width
@@ -42,7 +43,7 @@ Rectangle {
             elide: Text.ElideRight
             text: item.detail
             color: item.failed ? Theme.danger : Theme.inkFaint
-            font { family: Theme.font; pixelSize: 10 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(10) }
         }
     }
     Item {
@@ -53,8 +54,9 @@ Rectangle {
         width: 10
         height: 11
     }
-    TapHandler {
-        onTapped: item.chosen()
+    Press {
+        name: item.title
+        onActivated: item.chosen()
     }
     HoverHandler {
         id: itemHover

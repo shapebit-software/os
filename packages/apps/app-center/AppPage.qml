@@ -59,14 +59,14 @@ Column {
                 elide: Text.ElideRight
                 text: page.app.name ?? ""
                 color: Theme.textStrong
-                font { family: Theme.font; pixelSize: 16; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Theme.fontSize(16); weight: Font.DemiBold }
             }
             Text {
                 width: parent.width
                 elide: Text.ElideRight
                 text: page.app.summary ?? ""
                 color: Theme.textBody
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
             Text {
                 width: parent.width
@@ -74,7 +74,7 @@ Column {
                 elide: Text.ElideRight
                 text: [page.app.developer, page.app.verified ? "Verified" : "", page.mine?.version, page.mine?.size].filter(t => t).join(" · ")
                 color: Theme.textMuted
-                font { family: Theme.font; pixelSize: 11 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(11) }
             }
         }
         Row {
@@ -86,13 +86,13 @@ Column {
                 visible: page.busy
                 text: page.busy ? `${page.work.note}…` : ""
                 color: Theme.textMuted
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
             Text {
                 visible: !page.busy && (page.app.builtIn === true || (page.mine !== null && !page.mine.removable))
                 text: page.app.builtIn ? "Built in" : "For everyone"
                 color: Theme.textMuted
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
             DialogButton {
                 visible: !page.busy && page.mine !== null && page.mine.removable && !page.confirming
@@ -114,7 +114,7 @@ Column {
         wrapMode: Text.Wrap
         text: `Couldn't ${page.work?.action ?? "do that"}: ${page.work?.error ?? ""}`
         color: Theme.dangerInk
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     // Asking before removing.
@@ -139,7 +139,7 @@ Column {
                 text: `Remove ${page.app.name ?? "this app"}?`
                     + (page.mine?.browser ? " It's your default browser, so links won't open until you choose another." : "")
                 color: Theme.textStrong
-                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
             }
             Item {
                 width: parent.width
@@ -156,7 +156,7 @@ Column {
                     anchors { left: dataSwitch.right; leftMargin: 10; verticalCenter: parent.verticalCenter }
                     text: "Also delete its data and settings"
                     color: Theme.textBody
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 Row {
                     anchors.right: parent.right
@@ -218,7 +218,7 @@ Column {
         rightPadding: Math.max(0, page.width - 720)
         color: Theme.textStrong
         lineHeight: 1.2
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
 
     // What it may reach, and where it comes from.
@@ -263,7 +263,7 @@ Column {
                         y: 12
                         text: fact.modelData[0]
                         color: Theme.textStrong
-                        font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                     }
                     Text {
                         id: value
@@ -274,7 +274,7 @@ Column {
                         wrapMode: Text.Wrap
                         text: fact.modelData[1]
                         color: Theme.textBody
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                     }
                 }
             }
@@ -297,12 +297,12 @@ Column {
             Text {
                 text: "Notifications"
                 color: Theme.textStrong
-                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
             }
             Text {
                 text: "Banners, only the notifications' panel, or none"
                 color: Theme.textMuted
-                font { family: Theme.font; pixelSize: 11 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(11) }
             }
         }
         SettingsChoice {

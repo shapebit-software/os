@@ -65,7 +65,7 @@ Column {
             id: label
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.textStrong
-            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.DemiBold }
         }
         Item {
             id: right
@@ -107,7 +107,7 @@ Column {
             anchors { left: parent.left; right: parent.right; leftMargin: 12; rightMargin: 12; verticalCenter: parent.verticalCenter }
             color: Theme.textStrong
             selectionColor: Theme.accent
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             clip: true
 
             Text {
@@ -123,10 +123,11 @@ Column {
         signal tapped
 
         color: Theme.accent
-        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-        TapHandler {
-            onTapped: parent.tapped()
+        Press {
+            name: parent.text
+            onActivated: parent.tapped()
         }
         HoverHandler {
             cursorShape: Qt.PointingHandCursor
@@ -139,7 +140,7 @@ Column {
         text: "Skills are instructions the assistant reads when a request needs them, such as how to write a longer "
             + "text. A skill can also set the temperature: low for exact actions, higher for writing."
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     Heading {
@@ -195,7 +196,7 @@ Column {
                         wrapMode: TextEdit.Wrap
                         color: Theme.textStrong
                         selectionColor: Theme.accent
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
 
                         Text {
                             visible: !instructionsEdit.text
@@ -212,7 +213,7 @@ Column {
                 wrapMode: Text.Wrap
                 text: Assistant.skillError
                 color: Theme.dangerInk
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
             Row {
                 spacing: 8
@@ -262,7 +263,7 @@ Column {
                         elide: Text.ElideRight
                         text: skill.modelData.name
                         color: Theme.textStrong
-                        font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                     }
                     Text {
                         width: parent.width
@@ -271,7 +272,7 @@ Column {
                                skill.modelData.temperature !== null ? `temperature ${skill.modelData.temperature}` : ""]
                             .filter(t => t).join(" · ")
                         color: Theme.textMuted
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                     }
                     Text {
                         visible: skill.open
@@ -280,7 +281,7 @@ Column {
                         wrapMode: Text.Wrap
                         text: skill.modelData.instructions
                         color: Theme.textBody
-                        font { family: Theme.mono; pixelSize: 11 }
+                        font { family: Theme.mono; pixelSize: Theme.fontSize(11) }
                     }
                 }
                 Row {
@@ -343,12 +344,12 @@ Column {
                         wrapMode: Text.Wrap
                         text: tool.modelData.description
                         color: Theme.textStrong
-                        font { family: Theme.font; pixelSize: 13 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                     }
                     Text {
                         text: tool.modelData.name
                         color: Theme.textMuted
-                        font { family: Theme.mono; pixelSize: 11 }
+                        font { family: Theme.mono; pixelSize: Theme.fontSize(11) }
                     }
                 }
                 Text {
@@ -356,7 +357,7 @@ Column {
                     anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
                     text: page.riskOf(tool.modelData)
                     color: Theme.textBody
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
             }
         }

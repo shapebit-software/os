@@ -121,7 +121,7 @@ Popout {
                             anchors.verticalCenter: parent.verticalCenter
                             text: Assistant.model?.name ?? "No model"
                             color: Theme.inkSoft
-                            font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                         }
                         Icon {
                             anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
@@ -130,8 +130,9 @@ Popout {
                             strokeWidth: 1.5
                             strokes: panel.choosing ? "M4 10l4-4 4 4" : "M4 6l4 4 4-4"
                         }
-                        TapHandler {
-                            onTapped: panel.choosing = !panel.choosing
+                        Press {
+                            name: `Model: ${chosen.text}`
+                            onActivated: panel.choosing = !panel.choosing
                         }
                         HoverHandler {
                             id: chooserHover

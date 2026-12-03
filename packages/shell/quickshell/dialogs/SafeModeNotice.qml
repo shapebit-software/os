@@ -35,7 +35,7 @@ PanelWindow {
             text: "Safe mode: the shell failed again and again, so only what it needs is on. "
                 + "Sign out and in, or run systemctl --user restart shell, to try again."
             color: Theme.textOnDark
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
     }
 }

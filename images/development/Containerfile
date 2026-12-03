@@ -12,8 +12,8 @@ ARG FOUNDATION
 # The foundation, which the OS also starts from, so the desktop under
 # development runs on the OS's own packages, and only the tools here.
 
-# Only what the installer and the features with Rust programs (a Cargo.toml)
-# build with, and the composition's Requires, so that the installs below run
+# Only what the installer, accessibility's compositor plugin, and the features
+# with Rust programs (a Cargo.toml) build with, and the composition's Requires, so that the installs below run
 # again only when those change, not with every change to a package: make
 # builds this image again whenever a spec changes.
 FROM ${FOUNDATION} AS development-needs
@@ -21,16 +21,20 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
 set -euo pipefail
 export PACKAGES=/src
 mkdir /out
-/run/images/foundation/requires.sh --build installer/installer.spec \
+/run/images/foundation/requires.sh --build installer/installer.spec accessibility/accessibility.spec \
   $(cd /src && ls */Cargo.toml | sed 's|\(.*\)/Cargo.toml|\1/\1.spec|') >/out/build
 /run/images/foundation/requires.sh /run/images/development/development.spec >/out/composition
 EOF
 
 FROM ${FOUNDATION} AS development
-# What the installer and the Rust programs build with.
+# What the installer, the plugin, and the Rust programs build with; the
+# plugin's Hyprland headers are those of the foundation's Hyprland, exactly
+# (packages/accessibility/accessibility.spec).
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,from=development-needs,source=/out,target=/run/needs \
-    dnf -y install $(cat /run/needs/build)
+    --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
+    dnf -y install $(cat /run/needs/build) && \
+    dnf -y install --enablerepo=hyprland "hyprland-devel-$(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)"
 
 # The composition (development.spec): building and packaging, lint and
 # validate, the unit and integration tests (with the fake system services that

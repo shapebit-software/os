@@ -27,8 +27,12 @@ QtObject {
         const theme = Themes.named(id, "shapebit-" + kind);
         return theme && theme.kind === kind ? theme : Themes.named("shapebit-" + kind, "");
     }
-    readonly property var lightTheme: themeOf(Settings.lightTheme, "light")
-    readonly property var darkTheme: themeOf(Settings.darkTheme, "dark")
+    // With Increase contrast, ShapeBit's themes with more contrast stand in
+    // for the chosen ones (Settings.increaseContrast).
+    readonly property var lightTheme: Settings.increaseContrast ? Themes.named("shapebit-contrast-light", "shapebit-light")
+        : themeOf(Settings.lightTheme, "light")
+    readonly property var darkTheme: Settings.increaseContrast ? Themes.named("shapebit-contrast-dark", "shapebit-dark")
+        : themeOf(Settings.darkTheme, "dark")
     readonly property var nightTheme: Themes.named("shapebit-night")
     // A theme shown for a moment in place of the chosen one, such as the one
     // under the pointer in Settings' Themes, or null; apps keep the
@@ -152,8 +156,8 @@ QtObject {
     // most to the least prominent, and a veil for tiles, fields, and what is
     // under the pointer.
     readonly property Roles popover: theme.popover
-    readonly property color popoverTop: popover.glassTop
-    readonly property color popoverBottom: popover.glassBottom
+    readonly property color popoverTop: solid ? Qt.alpha(popover.glassTop, 1) : popover.glassTop
+    readonly property color popoverBottom: solid ? Qt.alpha(popover.glassBottom, 1) : popover.glassBottom
     readonly property color popoverRing: popover.line
     readonly property color popoverHover: popover.hover
     readonly property color popoverEdge: popover.sheen
@@ -212,6 +216,21 @@ QtObject {
     // on the light pens.
     readonly property var pens: Themes.pens
     readonly property color penInk: Themes.pens[3]
+
+    // Settings > Accessibility. Glass hides what is behind it, and bands
+    // have a fill of their own (Settings.reduceTransparency).
+    readonly property bool solid: Settings.reduceTransparency
+    // How much larger text is (Settings.textSize), and a size in pixels by
+    // it: every text of the shell takes its size from fontSize().
+    readonly property real textScale: Settings.textSizes[Settings.textSize] ?? 1
+    function fontSize(pixels: real): int {
+        return Math.round(pixels * textScale);
+    }
+    // How long an animation takes: none with Reduce motion
+    // (Settings.reduceMotion), which every animation of the shell asks here.
+    function duration(ms: int): int {
+        return Settings.reduceMotion ? 0 : ms;
+    }
 
     // The space between tiles, and between tiles and the screen edges; the
     // shell sets the compositor's to the same (Settings.qml).

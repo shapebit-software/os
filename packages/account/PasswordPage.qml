@@ -6,6 +6,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Io
 import qs.account
+import qs.controls
 import qs.services
 
 Column {
@@ -69,7 +70,7 @@ Column {
         height: 16
         text: page.busy ? "Changing…" : page.message
         color: page.messageIsError ? Theme.dangerInk : Theme.textBody
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     Rectangle {
@@ -82,11 +83,12 @@ Column {
             anchors.centerIn: parent
             text: "Change password"
             color: Theme.textOnAccent
-            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
         }
-        TapHandler {
+        Press {
+            name: label.text
             enabled: page.ready
-            onTapped: page.change()
+            onActivated: page.change()
         }
         HoverHandler {
             cursorShape: page.ready ? Qt.PointingHandCursor : Qt.ArrowCursor

@@ -3,6 +3,7 @@
 // to add others.
 pragma ComponentBehavior: Bound
 import QtQuick
+import qs.controls
 import qs.services
 import qs.language
 
@@ -63,7 +64,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: Keyboard.languageOf(entry.modelData)
             color: Theme.textStrong
-            font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Bold }
         }
         Text {
             x: 52
@@ -72,7 +73,7 @@ Column {
             elide: Text.ElideRight
             text: Keyboard.nameOf(entry.modelData)
             color: Theme.textStrong
-            font { family: Theme.font; pixelSize: 13 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13) }
         }
         Text {
             id: actionText
@@ -81,10 +82,11 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: entry.action
             color: entry.action === "Remove" ? Theme.dangerInk : Theme.accentText
-            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-            TapHandler {
-                onTapped: entry.acted()
+            Press {
+                name: `${entry.action} ${Keyboard.nameOf(entry.modelData)}`
+                onActivated: entry.acted()
             }
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor
@@ -117,7 +119,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.textStrong
             selectionColor: Theme.accent
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             clip: true
 
             Text {

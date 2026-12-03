@@ -60,7 +60,7 @@ BarButton {
                     visible: icon.percentage
                     text: Battery.percent
                     color: icon.color
-                    font { family: Theme.font; pixelSize: 9; weight: Font.Bold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(9); weight: Font.Bold }
                 }
             }
         }

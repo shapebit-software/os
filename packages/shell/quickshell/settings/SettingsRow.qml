@@ -21,6 +21,9 @@
 //
 // A row of a setting that can be set back to its default also has
 // { changed, reset() }: while it differs, a Reset link beside its label.
+//
+// Every control here takes the keyboard (Tab) and gives a screen reader the
+// row's label as its name and the detail as its description.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
@@ -34,6 +37,8 @@ Item {
     readonly property string kind: modelData.kind ?? "value"
     readonly property bool wide: ["swatches", "shell", "wide"].includes(kind)
     readonly property bool heading: kind === "heading"
+    readonly property string label: modelData.label ?? ""
+    readonly property string detail: modelData.detail ?? ""
 
     implicitHeight: heading ? 34 : Math.max(56, (wide ? labels.height + below.height + 12 : Math.max(labels.height, control.height)) + 24)
 
@@ -58,9 +63,10 @@ Item {
             Text {
                 width: Math.min(implicitWidth, parent.width - (reset.visible ? reset.width + parent.spacing : 0))
                 elide: Text.ElideRight
-                text: row.modelData.label ?? ""
+                text: row.label
                 color: row.heading ? Theme.textMuted : Theme.textStrong
-                font { family: Theme.font; pixelSize: row.heading ? 11 : 13; weight: row.heading ? Font.DemiBold : Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(row.heading ? 11 : 13); weight: row.heading ? Font.DemiBold : Font.Medium }
+                Accessible.role: row.heading ? Accessible.Heading : Accessible.StaticText
             }
             // Back to the default, while the setting differs from it.
             Text {
@@ -69,8 +75,15 @@ Item {
                 visible: (row.modelData.changed ?? false) && row.modelData.reset !== undefined
                 text: "Reset"
                 color: resetHover.hovered ? Theme.textStrong : Theme.accentText
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
+                activeFocusOnTab: visible
+                Accessible.role: Accessible.Button
+                Accessible.name: `Reset ${row.label}`
+                Accessible.onPressAction: row.modelData.reset()
+                Keys.onSpacePressed: row.modelData.reset()
+                Keys.onReturnPressed: row.modelData.reset()
 
+                FocusRing {}
                 TapHandler {
                     onTapped: row.modelData.reset()
                 }
@@ -84,9 +97,9 @@ Item {
             visible: !row.heading
             width: parent.width
             wrapMode: Text.Wrap
-            text: row.modelData.detail ?? ""
+            text: row.detail
             color: Theme.textMuted
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
     }
 
@@ -104,14 +117,27 @@ Item {
 
         // A value, with a chevron when it opens a page.
         Row {
+            id: value
+
+            readonly property bool opens: row.kind === "value" && row.modelData.open !== undefined
+
             visible: row.kind === "value"
             spacing: 10
+            activeFocusOnTab: opens
+            Accessible.role: opens ? Accessible.Button : Accessible.StaticText
+            Accessible.name: `${row.label}: ${row.modelData.value ?? ""}`
+            Accessible.description: row.detail
+            Accessible.onPressAction: if (opens) row.modelData.open()
+            Keys.onSpacePressed: if (opens) row.modelData.open()
+            Keys.onReturnPressed: if (opens) row.modelData.open()
+
+            FocusRing {}
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: row.modelData.value ?? ""
                 color: Theme.textBody
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
             Icon {
                 visible: row.kind === "value" && row.modelData.open !== undefined
@@ -148,12 +174,21 @@ Item {
                     id: step
 
                     property string strokes
+                    property string name
                     signal clicked
 
                     width: 26
                     height: 26
                     anchors.verticalCenter: parent.verticalCenter
                     color: stepHover.hovered ? Theme.hover : "transparent"
+                    activeFocusOnTab: visible
+                    Accessible.role: Accessible.Button
+                    Accessible.name: name
+                    Accessible.onPressAction: clicked()
+                    Keys.onSpacePressed: clicked()
+                    Keys.onReturnPressed: clicked()
+
+                    FocusRing {}
 
                     Icon {
                         anchors.centerIn: parent
@@ -174,6 +209,7 @@ Item {
                 }
 
                 Step {
+                    name: "Smaller gaps"
                     strokes: "M2 5h6"
                     onClicked: Settings.gapPixels = Math.max(0, Settings.gapPixels - 2)
                 }
@@ -183,9 +219,10 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     text: `${Settings.gapPixels} px`
                     color: Theme.textStrong
-                    font { family: Theme.mono; pixelSize: 11 }
+                    font { family: Theme.mono; pixelSize: Theme.fontSize(11) }
                 }
                 Step {
+                    name: "Larger gaps"
                     strokes: "M2 5h6M5 2v6"
                     onClicked: Settings.gapPixels = Math.min(32, Settings.gapPixels + 2)
                 }
@@ -195,6 +232,8 @@ Item {
                 visible: row.kind === "choice" || row.kind === "gaps"
                 options: row.kind === "gaps" ? [...Object.keys(Settings.gapSizes), "Custom"] : row.modelData.options ?? []
                 selected: row.kind === "gaps" ? Settings.gaps : row.modelData.selected
+                name: row.label
+                Accessible.description: row.detail
                 onPicked: value => row.kind === "gaps" ? Settings.gaps = value : row.modelData.select(value)
             }
         }
@@ -203,12 +242,16 @@ Item {
             visible: row.kind === "select"
             options: row.modelData.options ?? []
             selected: row.modelData.selected
+            name: row.label
+            Accessible.description: row.detail
             onPicked: value => row.modelData.select(value)
         }
 
         Slider {
             visible: row.kind === "slider"
             width: 180
+            name: row.label
+            Accessible.description: row.detail
             value: row.modelData.value ?? 0
             onMoved: value => row.modelData.move(value)
         }
@@ -225,12 +268,15 @@ Item {
         DialogButton {
             visible: row.kind === "button"
             text: row.modelData.action ?? ""
+            Accessible.description: row.label
             onActivated: row.modelData.run()
         }
 
         Switch {
             visible: row.kind === "toggle"
             on: row.modelData.on ?? false
+            name: row.label
+            Accessible.description: row.detail
             offColor: Theme.lineStrong
             onToggled: row.modelData.toggle()
         }
@@ -262,11 +308,25 @@ Item {
                 id: swatch
 
                 property bool current
+                property string name
                 signal clicked
 
                 width: 22
                 height: 22
                 radius: 11
+                activeFocusOnTab: true
+                Accessible.role: Accessible.RadioButton
+                Accessible.name: name
+                Accessible.checkable: true
+                Accessible.checked: current
+                Accessible.onPressAction: clicked()
+                Keys.onSpacePressed: clicked()
+                Keys.onReturnPressed: clicked()
+
+                FocusRing {
+                    radius: swatch.radius + outset
+                    outset: 6
+                }
 
                 // The ring around the current color, a white space apart.
                 Rectangle {
@@ -295,12 +355,14 @@ Item {
                     required property string modelData
 
                     color: Theme.accentOf(modelData, 0)
+                    name: modelData
                     current: Settings.accent === modelData
                     onClicked: Settings.accent = modelData
                 }
             }
             Swatch {
                 current: Settings.accent === "Custom"
+                name: "Custom"
                 color: current ? Theme.accent : Theme.surface
                 border.color: current ? "transparent" : Theme.lineStrong
                 onClicked: Settings.accent = "Custom"
@@ -319,9 +381,29 @@ Item {
 
             // The custom hue, along the colors of every hue.
             Item {
+                id: hue
+
+                readonly property real value: Settings.accentHue / 359
+                readonly property real minimumValue: 0
+                readonly property real maximumValue: 1
+                readonly property real stepSize: 10 / 359
+
+                function step(by: int) {
+                    Settings.accentHue = (Settings.accentHue + by + 360) % 360;
+                }
+
                 visible: Settings.accent === "Custom"
                 width: 130
                 height: 22
+                activeFocusOnTab: visible
+                Accessible.role: Accessible.Slider
+                Accessible.name: "Custom accent hue"
+                Accessible.onIncreaseAction: step(10)
+                Accessible.onDecreaseAction: step(-10)
+                Keys.onRightPressed: step(10)
+                Keys.onLeftPressed: step(-10)
+
+                FocusRing {}
 
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter

@@ -17,8 +17,9 @@ import qs.wallpaper
 Item {
     id: surface
 
-    // "Large text" in the accessibility menu scales every size.
-    property real unit: 1
+    // Every size, by the person's text size (Theme.textScale); "Large text"
+    // in the accessibility menu makes it larger still.
+    property real unit: Theme.textScale
     property bool reveal
     property string openMenu
 
@@ -41,8 +42,19 @@ Item {
         property string path
         property real iconSize: 18 * surface.unit
         property color fill: "transparent"
+        // What it does, for a screen reader.
+        property string name
 
         signal clicked()
+
+        activeFocusOnTab: true
+        Accessible.role: Accessible.Button
+        Accessible.name: name
+        Accessible.onPressAction: clicked()
+        Keys.onSpacePressed: clicked()
+        Keys.onReturnPressed: clicked()
+        border.width: activeFocus ? 2 : 0
+        border.color: Theme.accent
 
         implicitWidth: 30 * surface.unit
         implicitHeight: 30 * surface.unit
@@ -94,7 +106,21 @@ Item {
 
                     width: 180 * surface.unit
                     height: 38 * surface.unit
-                    color: rowArea.containsMouse ? Theme.nightGlass.hover : "transparent"
+                    color: rowArea.containsMouse || activeFocus ? Theme.nightGlass.hover : "transparent"
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.MenuItem
+                    Accessible.name: row.modelData.text
+                    Accessible.checkable: row.modelData.checked !== undefined
+                    Accessible.checked: row.modelData.checked === true
+                    Accessible.onPressAction: run()
+                    Keys.onSpacePressed: run()
+                    Keys.onReturnPressed: run()
+                    Keys.onEscapePressed: surface.openMenu = ""
+
+                    function run() {
+                        surface.openMenu = "";
+                        row.modelData.run();
+                    }
 
                     Text {
                         x: 14 * surface.unit
@@ -115,10 +141,7 @@ Item {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            surface.openMenu = "";
-                            row.modelData.run();
-                        }
+                        onClicked: row.run()
                     }
                 }
             }
@@ -130,6 +153,7 @@ Item {
     }
 
     // The click that closes an open menu.
+    // Pointer only: Escape in the menu, or its button again, closes it.
     MouseArea {
         anchors.fill: parent
         z: 1
@@ -171,6 +195,7 @@ Item {
 
     IconButton {
         id: powerButton
+        name: "Power"
         anchors { right: parent.right; rightMargin: 12 * surface.unit }
         y: 7 * surface.unit
         path: "M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"
@@ -211,6 +236,7 @@ Item {
     }
     IconButton {
         id: accessibilityButton
+        name: "Accessibility"
         anchors { right: language.left; rightMargin: 8 * surface.unit; verticalCenter: powerButton.verticalCenter }
         path: "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 6.6a.6.6 0 1 0 0 1.2a.6.6 0 1 0 0-1.2z"
             + "M7.5 10.2l4.5 1l4.5-1M12 11.2v3.3l-2.3 3.6M12 14.5l2.3 3.6"
@@ -219,7 +245,10 @@ Item {
     Menu {
         visible: surface.openMenu === "accessibility"
         anchors { right: accessibilityButton.right; top: accessibilityButton.bottom; topMargin: 4 * surface.unit }
-        entries: [{ text: "Large text", checked: surface.unit > 1, run: () => surface.unit = surface.unit > 1 ? 1 : 1.25 }]
+        // Large text, and the accessibility extension's switches, where it is.
+        entries: [{ text: "Large text", checked: surface.unit > Theme.textScale,
+                    run: () => surface.unit = surface.unit > Theme.textScale ? Theme.textScale : Theme.textScale * 1.25 },
+                  ...(Extensions.provided("accessibility-switches") ?? [])]
     }
 
     Avatar {
@@ -275,6 +304,7 @@ Item {
         IconButton {
             anchors { right: parent.right; rightMargin: 7 * surface.unit; verticalCenter: parent.verticalCenter }
             iconSize: 16 * surface.unit
+            name: surface.reveal ? "Hide password" : "Show password"
             path: "M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"
                 + (surface.reveal ? "M4 4l16 16" : "")
             onClicked: surface.reveal = !surface.reveal
@@ -282,6 +312,7 @@ Item {
     }
     IconButton {
         anchors { left: field.right; verticalCenter: field.verticalCenter }
+        name: "Unlock"
         width: 47 * surface.unit
         height: field.height
         fill: Theme.accent

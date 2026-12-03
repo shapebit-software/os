@@ -123,11 +123,15 @@ Popout {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: choice.modelData.name
                                 color: choice.current ? Theme.accentText : Theme.inkMuted
-                                font { family: Theme.font; pixelSize: 10; weight: Font.Medium }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(10); weight: Font.Medium }
                             }
 
-                            TapHandler {
-                                onTapped: {
+                            Press {
+                                name: choice.modelData.name
+                                role: Accessible.RadioButton
+                                checkable: true
+                                checked: choice.current
+                                onActivated: {
                                     Compositor.setLayout(menu.workspace, choice.modelData.id);
                                     menu.dismissed();
                                 }

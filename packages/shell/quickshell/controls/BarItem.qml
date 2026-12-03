@@ -8,6 +8,8 @@ import qs.services
 Item {
     id: item
 
+    Accessible.name: label
+
     // The ShellBar it is on: its edge, whether it is vertical or floats
     // (dock), its screen (modelData), and where an item of it is (place).
     property var bar: null
@@ -15,6 +17,10 @@ Item {
     // several, such as those of the person's own extensions.
     property string itemId
     property bool half
+    // Its name, as its extension gives it (Extension.qml's items' label),
+    // which a screen reader says; one that shows a value says it too, such
+    // as the clock's time, with Accessible.description.
+    readonly property string label: Extensions.items[itemId]?.label ?? itemId
     property int size: 30
     // On glass of its own, as on a bar that floats.
     property bool tile: bar?.dock ?? false

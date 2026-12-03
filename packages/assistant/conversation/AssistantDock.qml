@@ -132,6 +132,8 @@ PanelWindow {
         height: dock.height - 2 * Theme.gap
 
         // A click in the panel gives it the keyboard.
+        // Pointer only: the keyboard is the panel's already when it opens
+        // from the keyboard (Super), and Tab goes on within it.
         TapHandler {
             gesturePolicy: TapHandler.DragThreshold
             onPressedChanged: {
@@ -200,16 +202,35 @@ PanelWindow {
                 text: Assistant.listing ? "Conversations" : dock.conversation?.title ?? "New conversation"
                 color: Theme.ink
                 elide: Text.ElideRight
-                font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.DemiBold }
 
-                TapHandler {
-                    enabled: dock.conversation !== null && !Assistant.listing
-                    onDoubleTapped: {
-                        renaming.text = dock.conversation.title;
-                        renaming.visible = true;
-                        renaming.forceActiveFocus();
-                        renaming.selectAll();
+                readonly property bool renamable: dock.conversation !== null && !Assistant.listing
+
+                function rename() {
+                    renaming.text = dock.conversation.title;
+                    renaming.visible = true;
+                    renaming.forceActiveFocus();
+                    renaming.selectAll();
+                }
+
+                // A double click renames it; so do Enter and F2 once the
+                // keyboard is on it.
+                activeFocusOnTab: renamable
+                Accessible.role: renamable ? Accessible.Button : Accessible.StaticText
+                Accessible.name: renamable ? `Rename ${text}` : text
+                Accessible.onPressAction: if (renamable) rename()
+                Keys.onReturnPressed: if (renamable) rename()
+                Keys.onPressed: event => {
+                    if (event.key === Qt.Key_F2 && renamable) {
+                        rename();
+                        event.accepted = true;
                     }
+                }
+
+                FocusRing {}
+                TapHandler {
+                    enabled: title.renamable
+                    onDoubleTapped: title.rename()
                 }
             }
             TextInput {
@@ -292,7 +313,7 @@ PanelWindow {
                     color: Theme.inkFaint
                     wrapMode: Text.Wrap
                     lineHeight: 1.4
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 AssistantMessages {
                     width: parent.width
@@ -339,7 +360,7 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         text: Assistant.model?.name ?? "No model"
                         color: Theme.inkSoft
-                        font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                     }
                     Icon {
                         anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
@@ -348,8 +369,9 @@ PanelWindow {
                         strokeWidth: 1.5
                         strokes: dock.choosing ? "M4 6l4 4 4-4" : "M4 10l4-4 4 4"
                     }
-                    TapHandler {
-                        onTapped: dock.choosing = !dock.choosing
+                    Press {
+                        name: `Model: ${modelName.text}`
+                        onActivated: dock.choosing = !dock.choosing
                     }
                     HoverHandler {
                         id: modelHover
@@ -394,7 +416,7 @@ PanelWindow {
                     color: Theme.ink
                     selectionColor: Theme.accent
                     clip: true
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                     onTextChanged: Assistant.search(text)
                     Keys.onEscapePressed: Assistant.list(false)
 
@@ -435,14 +457,14 @@ PanelWindow {
                             text: row.modelData.title
                             color: Theme.ink
                             elide: Text.ElideRight
-                            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                         }
                         Text {
                             width: parent.width
                             text: row.modelData.snippet.replace(/\s+/g, " ")
                             color: Theme.inkFaint
                             elide: Text.ElideRight
-                            font { family: Theme.font; pixelSize: 11 }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                         }
                     }
                     Text {
@@ -451,7 +473,7 @@ PanelWindow {
                         horizontalAlignment: Text.AlignRight
                         text: dock.when(row.modelData.updated)
                         color: Theme.inkFaint
-                        font { family: Theme.mono; pixelSize: 10 }
+                        font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                     }
                     Rectangle {
                         id: remove
@@ -459,7 +481,7 @@ PanelWindow {
                         anchors { right: parent.right; rightMargin: 2; verticalCenter: parent.verticalCenter }
                         width: 26
                         height: 26
-                        opacity: rowHover.hovered ? 1 : 0
+                        opacity: rowHover.hovered || removePress.activeFocus ? 1 : 0
                         color: removeHover.hovered ? Theme.veil(0.1) : "transparent"
 
                         Icon {
@@ -468,8 +490,10 @@ PanelWindow {
                             color: Theme.inkFaint
                             strokes: "M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"
                         }
-                        TapHandler {
-                            onTapped: Assistant.remove(row.modelData.id)
+                        Press {
+                            id: removePress
+                            name: `Delete ${row.modelData.title}`
+                            onActivated: Assistant.remove(row.modelData.id)
                         }
                         HoverHandler {
                             id: removeHover
@@ -486,8 +510,10 @@ PanelWindow {
                         id: rowHover
                         cursorShape: Qt.PointingHandCursor
                     }
-                    TapHandler {
-                        onTapped: {
+                    Press {
+                        name: row.modelData.title
+                        z: -1
+                        onActivated: {
                             Assistant.open(row.modelData.id);
                             Assistant.list(false);
                         }
@@ -499,7 +525,7 @@ PanelWindow {
                     anchors.centerIn: parent
                     text: Assistant.found !== null ? "No conversation matches" : "No conversations yet"
                     color: Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
             }
 
@@ -519,16 +545,17 @@ PanelWindow {
                     text: `Deleted “${Assistant.deleted?.title ?? ""}”`
                     color: Theme.inkSoft
                     elide: Text.ElideRight
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 Text {
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     text: "Undo"
                     color: Theme.accentText
-                    font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-                    TapHandler {
-                        onTapped: Assistant.restore()
+                    Press {
+                        name: "Undo delete"
+                        onActivated: Assistant.restore()
                     }
                     HoverHandler {
                         cursorShape: Qt.PointingHandCursor

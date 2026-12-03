@@ -86,6 +86,7 @@ PanelWindow {
                 color: Theme.sheen(shown ? 0.3 : 0.12)
                 border.color: Theme.sheen(0.14)
 
+                // Pointer only: Super+Left and Super+Right go through the tabs.
                 TapHandler {
                     onTapped: Compositor.focusWindow(tab.modelData.address)
                 }
@@ -103,7 +104,7 @@ PanelWindow {
                     elide: Text.ElideRight
                     text: surface.nameOf(tab.modelData)
                     color: tab.shown ? Theme.textBright : Qt.alpha(Theme.text, 0.75)
-                    font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Bold }
                 }
             }
         }
@@ -155,9 +156,10 @@ PanelWindow {
                     elide: Text.ElideRight
                     text: surface.nameOf(strip.modelData)
                     color: Qt.alpha(Theme.text, 0.75)
-                    font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Bold }
                 }
 
+                // Pointer only: Super+Left and Super+Right go through the windows.
                 TapHandler {
                     onTapped: Compositor.focusWindow(strip.modelData.address)
                 }

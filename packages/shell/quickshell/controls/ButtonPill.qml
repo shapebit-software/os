@@ -58,7 +58,7 @@ PanelWindow {
         padding: 10
         opacity: pill.visible ? 1 : 0
 
-        Behavior on opacity { NumberAnimation { duration: 160 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.duration(160) } }
 
         HoverHandler {
             id: hover

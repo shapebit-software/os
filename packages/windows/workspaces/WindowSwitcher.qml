@@ -43,6 +43,7 @@ PanelWindow {
     }
 
     // A click off the windows cancels.
+    // Pointer only: Escape cancels.
     MouseArea {
         anchors.fill: parent
         onClicked: Switcher.close()
@@ -121,20 +122,22 @@ PanelWindow {
                         elide: Text.ElideRight
                         text: tile.modelData.title || tile.entry?.name || tile.modelData.lastIpcObject.class || ""
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 11; weight: tile.picked ? Font.DemiBold : Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: tile.picked ? Font.DemiBold : Font.Medium }
                     }
                     // The place of its workspace on the strip.
                     Text {
                         anchors { right: parent.right; top: parent.top; margins: 6 }
                         text: window.placeOf(tile.modelData.workspace) || ""
                         color: Theme.inkFaint
-                        font { family: Theme.mono; pixelSize: 10; weight: Font.DemiBold }
+                        font { family: Theme.mono; pixelSize: Theme.fontSize(10); weight: Font.DemiBold }
                     }
 
                     HoverHandler {
                         id: hover
                         cursorShape: Qt.PointingHandCursor
                     }
+                    // Pointer only: Alt+Tab goes from window to window, and letting go
+                    // of Alt opens the one chosen.
                     TapHandler {
                         onTapped: Switcher.pick(tile.index)
                     }

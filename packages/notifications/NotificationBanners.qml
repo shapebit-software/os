@@ -12,6 +12,7 @@ import Quickshell.Hyprland
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
 import qs.notifications
+import qs.controls
 import qs.services
 
 PanelWindow {
@@ -70,8 +71,9 @@ PanelWindow {
                     id: rest
                 }
                 Timer {
-                    // The application's time, in milliseconds; held within reason.
-                    interval: Math.max(2000, Math.min(30000, banner.modelData.expireTimeout > 0
+                    // The application's time, in milliseconds, held within
+                    // reason, but never shorter than the person asked for.
+                    interval: Math.max(2000, Notifications.bannerTime, Math.min(30000, banner.modelData.expireTimeout > 0
                         ? banner.modelData.expireTimeout : Notifications.bannerTime))
                     running: !banner.critical && !rest.hovered
                     onTriggered: Notifications.hideBanner(banner.modelData)
@@ -91,10 +93,11 @@ PanelWindow {
                 anchors.centerIn: parent
                 text: `+${Notifications.moreBanners} more`
                 color: Theme.inkSoft
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
-            TapHandler {
-                onTapped: Shell.request("notifications", window.modelData?.name ?? "")
+            Press {
+                name: `${Notifications.moreBanners} more notifications`
+                onActivated: Shell.request("notifications", window.modelData?.name ?? "")
             }
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor

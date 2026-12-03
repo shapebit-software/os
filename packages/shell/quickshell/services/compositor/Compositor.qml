@@ -120,6 +120,11 @@ Singleton {
         }) end`);
     }
 
+    // The compositor's animations, which Reduce motion ends.
+    function setAnimations(on: bool) {
+        dispatch(`function() hl.config({ animations = { enabled = ${on} } }) end`);
+    }
+
     // The layout of new workspaces (compositor/layouts.lua), which the
     // windows' settings set.
     property string defaultLayout: "columns"

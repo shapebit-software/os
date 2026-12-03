@@ -38,7 +38,7 @@ Column {
             text: Downloads.busy ? "It goes on if you close Settings, and after you sign in again."
                 : "What the desktop downloads and installs shows here."
             color: Theme.textMuted
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
         DialogButton {
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
@@ -52,7 +52,7 @@ Column {
         visible: page.shown.length === 0
         text: "Nothing is downloading or installing."
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
 
     Rectangle {
@@ -103,14 +103,14 @@ Column {
                                 elide: Text.ElideRight
                                 text: job.modelData.name
                                 color: Theme.textStrong
-                                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                             }
                             Text {
                                 width: parent.width
                                 elide: Text.ElideRight
                                 text: `${page.kindOf(job.modelData)} · ${Downloads.describe(job.modelData)}`
                                 color: job.modelData.state === "failed" ? Theme.dangerInk : Theme.textMuted
-                                font { family: Theme.font; pixelSize: 11 }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                             }
                             Rectangle {
                                 visible: job.modelData.state === "running"

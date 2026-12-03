@@ -266,7 +266,7 @@ Item {
                     anchors.centerIn: parent
                     text: mark.modelData.n ?? ""
                     color: Qt.color(mark.modelData.ink).hslLightness > 0.6 ? Theme.penInk : Theme.textOnDark
-                    font { family: Theme.font; pixelSize: 14; weight: Font.Bold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(14); weight: Font.Bold }
                 }
             }
 
@@ -309,7 +309,7 @@ Item {
         visible: false
         color: markup.ink
         selectionColor: Theme.accent
-        font { family: Theme.font; pixelSize: 20; weight: Font.DemiBold }
+        font { family: Theme.font; pixelSize: Theme.fontSize(20); weight: Font.DemiBold }
         onAccepted: markup.commit()
         Keys.onEscapePressed: visible = false
 
@@ -322,6 +322,8 @@ Item {
         }
     }
 
+    // Pointer only: marks are drawn; Ctrl+Z and Delete undo and remove them
+    // from the keyboard.
     MouseArea {
         anchors.fill: parent
         hoverEnabled: markup.tool === "Move"

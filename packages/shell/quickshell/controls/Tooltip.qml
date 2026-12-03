@@ -51,7 +51,7 @@ PopupWindow {
             id: label
             anchors.centerIn: parent
             color: Theme.ink
-            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
         }
     }
 }

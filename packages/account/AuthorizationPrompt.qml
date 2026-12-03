@@ -64,7 +64,7 @@ PanelWindow {
             anchors.horizontalCenter: parent.horizontalCenter
             text: "Authentication required"
             color: Theme.text
-            font { family: Theme.font; pixelSize: 18; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(18); weight: Font.DemiBold }
         }
         Text {
             width: parent.width
@@ -73,7 +73,7 @@ PanelWindow {
             text: Authorization.flow?.message ?? ""
             color: Theme.text
             opacity: 0.72
-            font { family: Theme.font; pixelSize: 13 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13) }
         }
 
         // The password field, as on the lock screen.
@@ -96,7 +96,7 @@ PanelWindow {
                 enabled: Authorization.flow?.isResponseRequired ?? false
                 color: Theme.text
                 selectionColor: Theme.accent
-                font { family: Theme.font; pixelSize: 14; letterSpacing: 1 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(14); letterSpacing: 1 }
                 clip: true
                 Keys.onEscapePressed: Authorization.cancel()
 
@@ -113,7 +113,7 @@ PanelWindow {
                         : `Password for ${Authorization.identity.displayName || Authorization.identity.string}`
                     color: Theme.text
                     opacity: 0.6
-                    font { family: Theme.font; pixelSize: 13 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                 }
             }
         }
@@ -123,7 +123,7 @@ PanelWindow {
             height: 16
             text: Authorization.failed ? "Wrong password" : Authorization.flow?.supplementaryMessage ?? ""
             color: Authorization.failed || Authorization.flow?.supplementaryIsError ? Theme.danger : Theme.text
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
 
         Rectangle {
@@ -137,11 +137,12 @@ PanelWindow {
                 anchors.centerIn: parent
                 text: "Cancel"
                 color: Theme.text
-                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
             }
 
-            TapHandler {
-                onTapped: Authorization.cancel()
+            Press {
+                name: "Cancel"
+                onActivated: Authorization.cancel()
             }
             HoverHandler {
                 id: cancelHover

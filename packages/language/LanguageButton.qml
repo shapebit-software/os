@@ -24,7 +24,7 @@ BarButton {
             verticalAlignment: Text.AlignVCenter
             text: Keyboard.code
             color: button.wallpaperRoles.textStrong
-            font { family: Theme.font; pixelSize: 8; weight: Font.ExtraBold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(8); weight: Font.ExtraBold }
         }
     }
 }

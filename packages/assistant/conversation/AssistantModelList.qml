@@ -36,7 +36,7 @@ Column {
                 textFormat: Text.StyledText
                 text: `${option.modelData.name} <font color="${Theme.inkFaint}">· ${option.where}</font>`
                 color: option.current ? Theme.ink : Theme.inkSoft
-                font { family: Theme.font; pixelSize: 12; weight: option.current ? Font.Medium : Font.Normal }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: option.current ? Font.Medium : Font.Normal }
             }
             Icon {
                 visible: option.current
@@ -46,8 +46,12 @@ Column {
                 strokeWidth: 1.6
                 strokes: "M3.5 8.5l3 3 6-7"
             }
-            TapHandler {
-                onTapped: {
+            Press {
+                name: option.modelData.name
+                role: Accessible.RadioButton
+                checkable: true
+                checked: option.current
+                onActivated: {
                     if (!option.current)
                         Assistant.chooseModel(option.modelData.id);
                     list.chosen();

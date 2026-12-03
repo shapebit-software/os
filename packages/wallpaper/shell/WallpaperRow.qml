@@ -2,6 +2,7 @@
 // it, which a click opens the Wallpapers page from (WallpapersPage.qml): a
 // wide control of a row (SettingsRow.qml).
 import QtQuick
+import qs.controls
 import qs.services
 import qs.wallpaper
 import Wallpaper as Backgrounds
@@ -47,11 +48,12 @@ Item {
                 text: WallpaperSettings.titleOf(wallpaperRow.adaptive || WallpaperSettings.wallpaper)
                 elide: Text.ElideRight
                 color: Theme.textStrong
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
         }
-        TapHandler {
-            onTapped: wallpaperRow.row?.open()
+        Press {
+            name: `Wallpaper: ${WallpaperSettings.titleOf(wallpaperRow.adaptive || WallpaperSettings.wallpaper)}`
+            onActivated: wallpaperRow.row?.open()
         }
         HoverHandler {
             cursorShape: Qt.PointingHandCursor

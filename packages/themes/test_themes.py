@@ -177,6 +177,25 @@ def test_shapebits_themes_are_readable_as_peoples_must_be(name):
     assert resolve.unreadable(THEMES[name]) == []
 
 
+@pytest.mark.parametrize("name, behind", [("shapebit-contrast-light", "grey0"), ("shapebit-contrast-dark", "night")])
+def test_more_contrast_reads_at_seven_to_one(name, behind):
+    # Settings > Accessibility > Increase contrast: WCAG's AAA for text, on
+    # every surface it is drawn on, and lines that a person can find at 3 to 1.
+    theme = THEMES[name]
+    assert resolve.unreadable(theme) == []
+    window = theme["window"]
+    for surface in ("background", "surface", "surfaceSunken"):
+        under = over(window[surface], NAMED[behind])
+        for role in ("textStrong", "textBody", "textSoft", "textMuted"):
+            assert contrast(over(window[role], under), under) >= 7, (surface, role)
+        assert contrast(over(window["lineStrong"], under), under) >= 3, surface
+    popover = theme["popover"]
+    for glass in ("glassTop", "glassBottom"):
+        under = over(popover[glass], NAMED[behind])
+        for role in ("textStrong", "textBody", "textMuted", "textFaint"):
+            assert contrast(over(popover[role], under), under) >= 7, (glass, role)
+
+
 def test_window_text_reads_on_dark_surfaces():
     roles = DARK["window"]
     under = over(roles["surface"], NAMED["night"])

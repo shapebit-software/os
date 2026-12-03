@@ -87,48 +87,48 @@ BarButton {
             strokes: Assistant.face
             fills: button.open ? Assistant.face + eyes : eyes
 
-            Behavior on squint { NumberAnimation { duration: 120 } }
+            Behavior on squint { NumberAnimation { duration: Theme.duration(120) } }
             // Read: from left to right, a moment, and back.
             SequentialAnimation {
                 running: face.mode === "read"
                 loops: Animation.Infinite
                 onRunningChanged: if (!running) face.rest()
-                NumberAnimation { target: face; property: "look"; to: 1.2; duration: 1080; easing.type: Easing.InOutSine }
-                PauseAnimation { duration: 150 }
-                NumberAnimation { target: face; property: "look"; to: -1.2; duration: 270; easing.type: Easing.OutSine }
+                NumberAnimation { target: face; property: "look"; to: 1.2; duration: Theme.duration(1080); easing.type: Easing.InOutSine }
+                PauseAnimation { duration: Theme.duration(150) }
+                NumberAnimation { target: face; property: "look"; to: -1.2; duration: Theme.duration(270); easing.type: Easing.OutSine }
             }
             // Think: up to one side, then the other, back, and a blink.
             SequentialAnimation {
                 running: face.mode === "think"
                 loops: Animation.Infinite
                 onRunningChanged: if (!running) face.rest()
-                PauseAnimation { duration: 320 }
+                PauseAnimation { duration: Theme.duration(320) }
                 ParallelAnimation {
-                    NumberAnimation { target: face; property: "look"; to: 1.1; duration: 380; easing.type: Easing.InOutSine }
-                    NumberAnimation { target: face; property: "lookUp"; to: -1.2; duration: 380; easing.type: Easing.InOutSine }
+                    NumberAnimation { target: face; property: "look"; to: 1.1; duration: Theme.duration(380); easing.type: Easing.InOutSine }
+                    NumberAnimation { target: face; property: "lookUp"; to: -1.2; duration: Theme.duration(380); easing.type: Easing.InOutSine }
                 }
-                PauseAnimation { duration: 770 }
-                NumberAnimation { target: face; property: "look"; to: -1.1; duration: 380; easing.type: Easing.InOutSine }
-                PauseAnimation { duration: 640 }
+                PauseAnimation { duration: Theme.duration(770) }
+                NumberAnimation { target: face; property: "look"; to: -1.1; duration: Theme.duration(380); easing.type: Easing.InOutSine }
+                PauseAnimation { duration: Theme.duration(640) }
                 ParallelAnimation {
-                    NumberAnimation { target: face; property: "look"; to: 0; duration: 380; easing.type: Easing.InOutSine }
-                    NumberAnimation { target: face; property: "lookUp"; to: 0; duration: 380; easing.type: Easing.InOutSine }
+                    NumberAnimation { target: face; property: "look"; to: 0; duration: Theme.duration(380); easing.type: Easing.InOutSine }
+                    NumberAnimation { target: face; property: "lookUp"; to: 0; duration: Theme.duration(380); easing.type: Easing.InOutSine }
                 }
-                PauseAnimation { duration: 170 }
-                NumberAnimation { target: face; property: "lids"; to: 0.1; duration: 70 }
-                NumberAnimation { target: face; property: "lids"; to: 1; duration: 90 }
+                PauseAnimation { duration: Theme.duration(170) }
+                NumberAnimation { target: face; property: "lids"; to: 0.1; duration: Theme.duration(70) }
+                NumberAnimation { target: face; property: "lids"; to: 1; duration: Theme.duration(90) }
             }
             // Blink: twice, now and then, as one does while listening.
             SequentialAnimation {
                 running: face.mode === "blink"
                 loops: Animation.Infinite
                 onRunningChanged: if (!running) face.rest()
-                PauseAnimation { duration: 2030 }
-                NumberAnimation { target: face; property: "lids"; to: 0.1; duration: 100 }
-                NumberAnimation { target: face; property: "lids"; to: 1; duration: 100 }
-                NumberAnimation { target: face; property: "lids"; to: 0.1; duration: 100 }
-                NumberAnimation { target: face; property: "lids"; to: 1; duration: 100 }
-                PauseAnimation { duration: 170 }
+                PauseAnimation { duration: Theme.duration(2030) }
+                NumberAnimation { target: face; property: "lids"; to: 0.1; duration: Theme.duration(100) }
+                NumberAnimation { target: face; property: "lids"; to: 1; duration: Theme.duration(100) }
+                NumberAnimation { target: face; property: "lids"; to: 0.1; duration: Theme.duration(100) }
+                NumberAnimation { target: face; property: "lids"; to: 1; duration: Theme.duration(100) }
+                PauseAnimation { duration: Theme.duration(170) }
             }
         }
         Rectangle {

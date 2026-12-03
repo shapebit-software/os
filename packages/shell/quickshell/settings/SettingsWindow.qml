@@ -3,7 +3,9 @@
 // in groups on the left with a search across all of them, and the open
 // section's settings on the right (SettingsRow.qml). Some settings lead to a
 // page of their own, such as choosing a picture. Escape, the close button, or
-// a click beside it closes it; on a page, Escape goes back.
+// a click beside it closes it; on a page, Escape goes back. Tab goes from the
+// search to the sections, where the arrows go between them, and on to the
+// open section's settings, which scroll to the one that has the keyboard.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
@@ -30,8 +32,6 @@ PanelWindow {
             kept(["appearance"], { label: "Theme", detail: "Popovers, panels, and windows: light or dark by how light the wallpaper is, or always", kind: "choice",
               options: ["Automatic", "Light", "Dark"], selected: Settings.appearance,
               select: o => Settings.appearance = o }),
-            kept(["reduceMotion"], { label: "Reduce motion", detail: "The wallpaper keeps still", kind: "toggle",
-              on: Settings.reduceMotion, toggle: () => Settings.reduceMotion = !Settings.reduceMotion }),
         ] },
         { id: "bars", name: "Bars", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 5.4h12.4M4.6 10.6h6.8", rows: [
             kept(["items"], { label: "Layout", detail: "Drag an item to move it, or click it to reorder, resize, or hide it", kind: "shell" }),
@@ -241,6 +241,7 @@ PanelWindow {
     }
 
     // A click beside the card closes Settings, as outside a panel.
+    // Pointer only: Escape or the close button closes Settings too.
     MouseArea {
         anchors.fill: workArea
         onClicked: window.close()
@@ -271,11 +272,12 @@ PanelWindow {
         ParallelAnimation {
             id: opening
 
-            NumberAnimation { target: card; property: "opacity"; from: 0; to: 1; duration: 150; easing.type: Easing.OutCubic }
-            NumberAnimation { target: card; property: "scale"; from: 0.98; to: 1; duration: 150; easing.type: Easing.OutCubic }
+            NumberAnimation { target: card; property: "opacity"; from: 0; to: 1; duration: Theme.duration(150); easing.type: Easing.OutCubic }
+            NumberAnimation { target: card; property: "scale"; from: 0.98; to: 1; duration: Theme.duration(150); easing.type: Easing.OutCubic }
         }
 
         // Clicks on the card stay on it.
+        // Pointer only: it only keeps clicks on the card from closing Settings.
         MouseArea {
             anchors.fill: parent
         }
@@ -311,7 +313,7 @@ PanelWindow {
                     leftPadding: 8
                     text: "Settings"
                     color: Theme.textStrong
-                    font { family: Theme.font; pixelSize: 15; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
                 }
 
                 Rectangle {
@@ -332,11 +334,15 @@ PanelWindow {
                     TextInput {
                         id: search
 
+                        Accessible.role: Accessible.EditableText
+                        Accessible.name: "Find a setting"
+                        activeFocusOnTab: true
+
                         anchors { left: parent.left; right: parent.right; leftMargin: 30; rightMargin: 10 }
                         anchors.verticalCenter: parent.verticalCenter
                         color: Theme.textStrong
                         selectionColor: Theme.accent
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                         clip: true
                         onTextChanged: {
                             if (text)
@@ -404,6 +410,21 @@ PanelWindow {
                                     width: group.width
                                     height: 36
                                     color: current ? Theme.surface : entryHover.hovered ? Theme.hoverStrong : "transparent"
+                                    activeFocusOnTab: true
+                                    Accessible.role: Accessible.PageTab
+                                    Accessible.name: entry.section.name
+                                    Accessible.checkable: true
+                                    Accessible.checked: entry.current
+                                    Accessible.onPressAction: window.show(entry.modelData)
+                                    Keys.onSpacePressed: window.show(entry.modelData)
+                                    Keys.onReturnPressed: window.show(entry.modelData)
+                                    Keys.onEnterPressed: window.show(entry.modelData)
+                                    Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus()
+                                    Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus()
+
+                                    FocusRing {
+                                        outset: -1
+                                    }
 
                                     Icon {
                                         x: 10
@@ -417,7 +438,7 @@ PanelWindow {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: entry.section.name
                                         color: entry.current ? Theme.textStrong : Theme.textBody
-                                        font { family: Theme.font; pixelSize: 13; weight: entry.current ? Font.DemiBold : Font.Normal }
+                                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: entry.current ? Font.DemiBold : Font.Normal }
                                     }
 
                                     TapHandler {
@@ -446,6 +467,14 @@ PanelWindow {
                 width: 30
                 height: 30
                 color: closeHover.hovered ? Theme.hover : "transparent"
+                activeFocusOnTab: true
+                Accessible.role: Accessible.Button
+                Accessible.name: "Close Settings"
+                Accessible.onPressAction: window.close()
+                Keys.onSpacePressed: window.close()
+                Keys.onReturnPressed: window.close()
+
+                FocusRing {}
 
                 Icon {
                     anchors.centerIn: parent
@@ -476,6 +505,18 @@ PanelWindow {
                 contentHeight: content.height + 36
                 clip: true
 
+                // The setting that has the keyboard stays in view.
+                readonly property Item focused: Window.activeFocusItem
+                onFocusedChanged: {
+                    if (!focused || !content.contains(content.mapFromItem(focused, 0, 0)))
+                        return;
+                    const top = focused.mapToItem(content, 0, 0).y;
+                    if (top < contentY)
+                        contentY = Math.max(0, top - 16);
+                    else if (top + focused.height > contentY + height)
+                        contentY = Math.min(contentHeight - height, top + focused.height - height + 16);
+                }
+
                 Column {
                     id: content
 
@@ -492,6 +533,14 @@ PanelWindow {
                             height: 26
                             anchors.verticalCenter: parent.verticalCenter
                             color: backHover.hovered ? Theme.hover : "transparent"
+                            activeFocusOnTab: window.page !== ""
+                            Accessible.role: Accessible.Button
+                            Accessible.name: "Back"
+                            Accessible.onPressAction: window.page = ""
+                            Keys.onSpacePressed: window.page = ""
+                            Keys.onReturnPressed: window.page = ""
+
+                            FocusRing {}
 
                             Icon {
                                 anchors.centerIn: parent
@@ -514,7 +563,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             text: window.pages[window.page]?.[0] ?? ""
                             color: Theme.textStrong
-                            font { family: Theme.font; pixelSize: 15; weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
                         }
                     }
 
@@ -604,7 +653,7 @@ PanelWindow {
                         visible: window.page === "" && window.query !== "" && window.rows.length === 0
                         text: `No settings match “${search.text.trim()}”`
                         color: Theme.textMuted
-                        font { family: Theme.font; pixelSize: 13 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                     }
                 }
             }

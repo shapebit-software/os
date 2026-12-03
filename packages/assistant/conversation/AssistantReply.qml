@@ -64,7 +64,7 @@ Column {
                     text: chip.modelData.text
                     color: Theme.inkSoft
                     elide: Text.ElideRight
-                    font { family: Theme.mono; pixelSize: 10 }
+                    font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                 }
                 Icon {
                     anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
@@ -72,8 +72,9 @@ Column {
                     color: Theme.inkFaint
                     strokes: "M4 4l8 8M12 4l-8 8"
                 }
-                TapHandler {
-                    onTapped: {
+                Press {
+                    name: `Remove ${chip.modelData.name}`
+                    onActivated: {
                         if (chip.modelData.name === "window") {
                             Assistant.drop("app");
                             Assistant.drop("title");
@@ -138,8 +139,9 @@ Column {
                 strokes: send.stopping ? "" : "M8 13V3M3.5 7.5 8 3l4.5 4.5"
                 fills: send.stopping ? "M4.5 4.5h7v7h-7z" : ""
             }
-            TapHandler {
-                onTapped: send.stopping ? Assistant.stop() : reply.go()
+            Press {
+                name: send.stopping ? "Stop" : "Send"
+                onActivated: send.stopping ? Assistant.stop() : reply.go()
             }
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor
@@ -154,15 +156,16 @@ Column {
         Text {
             text: "Using ChatGPT plan"
             color: Theme.inkFaint
-            font { family: Theme.font; pixelSize: 11 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11) }
         }
         Text {
             text: "Manage usage"
             color: Theme.accentText
-            font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
 
-            TapHandler {
-                onTapped: Qt.openUrlExternally(Assistant.providers.chatgpt?.usage ?? "https://chatgpt.com/settings/usage")
+            Press {
+                name: "Manage usage"
+                onActivated: Qt.openUrlExternally(Assistant.providers.chatgpt?.usage ?? "https://chatgpt.com/settings/usage")
             }
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor

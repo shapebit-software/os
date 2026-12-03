@@ -37,6 +37,29 @@ Item {
     // A click or a drop went to this workspace or one of its windows.
     signal activated
 
+    function go() {
+        Compositor.focusWorkspace(modelData.id);
+        activated();
+    }
+
+    // The keyboard reaches it on the bars (Super+B), and its windows after
+    // it: Space or Enter goes there; the Menu key or Shift+F10 opens its
+    // layouts.
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: `Workspace ${modelData.id}${current ? ", current" : ""}`
+    Accessible.description: `${modelData.toplevels.values.length} windows`
+    Accessible.onPressAction: go()
+    Keys.onSpacePressed: go()
+    Keys.onReturnPressed: go()
+    Keys.onMenuPressed: toggleMenu()
+    Keys.onPressed: event => {
+        if (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier) {
+            toggleMenu();
+            event.accepted = true;
+        }
+    }
+
     readonly property bool current: modelData.active
     // Its marks over the wallpaper (Theme.over): light greys over a dark one;
     // over a light one, frosted white, as the dock's glass (Glass.qml), its
@@ -120,10 +143,7 @@ Item {
     opacity: Dragging.workspace === modelData.id ? 0.4 : 1
 
     TapHandler {
-        onTapped: {
-            Compositor.focusWorkspace(map.modelData.id);
-            map.activated();
-        }
+        onTapped: map.go()
     }
     TapHandler {
         acceptedButtons: Qt.RightButton
@@ -207,6 +227,20 @@ Item {
                     height: Math.max(2, area.height * cells.sy - map.cellGap)
                     opacity: Dragging.window === modelData ? 0.35 : 1
                     radius: Theme.rounded ? 2.5 : 0
+
+                    function go() {
+                        Compositor.focusWindow(modelData.address);
+                        map.activated();
+                    }
+
+                    activeFocusOnTab: visible
+                    Accessible.role: Accessible.Button
+                    Accessible.name: [cell.entry?.name ?? cell.ipc.class ?? "", cell.modelData.title].filter(t => t).join(": ")
+                    Accessible.onPressAction: go()
+                    Keys.onSpacePressed: go()
+                    Keys.onReturnPressed: go()
+
+                    FocusRing {}
                     color: !map.current ? Qt.alpha(map.markDim, 0.55)
                         : modelData.activated ? Qt.alpha(map.markLight, 0.98)
                         : Qt.alpha(map.markMid, 0.8)
@@ -241,10 +275,7 @@ Item {
                     }
 
                     TapHandler {
-                        onTapped: {
-                            Compositor.focusWindow(cell.modelData.address);
-                            map.activated();
-                        }
+                        onTapped: cell.go()
                         onDoubleTapped: Compositor.toggleFullscreen(cell.modelData.address)
                     }
                     TapHandler {
@@ -356,10 +387,10 @@ Item {
             strokes: "M1 1h10v10H1z" + Layouts.byId(Compositor.layoutOf(map.modelData.id)).icon
         }
 
-        TapHandler {
-            // Takes the click from the map below.
-            gesturePolicy: TapHandler.WithinBounds
-            onTapped: map.toggleMenu()
+        // Takes the click from the map below.
+        Press {
+            name: `Layout of workspace ${map.modelData.id}`
+            onActivated: map.toggleMenu()
         }
         HoverHandler {
             id: buttonHover

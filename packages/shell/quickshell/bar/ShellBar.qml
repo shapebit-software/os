@@ -4,6 +4,12 @@
 // dock. Its items align at its start, the left or top, its center, or its
 // end, the right or bottom, each in order. On a bar deep enough, two
 // half-size buttons share a slot, one above the other across the bar.
+//
+// The keyboard reaches the bars with Super+B (Shell.focusBars): the arrows,
+// Tab, Home, and End go between the items in the order they stand, past
+// the last to the next bar; Space or Enter clicks one. A panel it opens
+// borrows the keyboard, which comes back to the item when it closes, and
+// Escape gives it back to the windows.
 pragma ComponentBehavior: Bound
 import QtQuick
 import Themes
@@ -26,7 +32,8 @@ PanelWindow {
     readonly property bool vertical: edge === "Left" || edge === "Right"
     // Its band's fill, none for a bar that floats, and the roles of its items
     // over it or the wallpaper (Theme.over).
-    readonly property string bandFill: dock ? "None" : Shell.bar(name).fill ?? "None"
+    // With Reduce transparency, a band has a solid fill (Theme.solid).
+    readonly property string bandFill: dock ? "None" : Theme.solid ? "Solid" : Shell.bar(name).fill ?? "None"
     // Its colors: "Wallpaper", by how light it is behind, the "Theme"'s, or
     // always "Light" or "Dark".
     readonly property string barColors: Shell.bar(name).colors ?? "Wallpaper"
@@ -59,7 +66,70 @@ PanelWindow {
         Shell.toggle(panel, at.screen, at.rect, at.edge, at.depth);
     }
 
+    // Whether this bar has the keyboard: not while a panel or Settings,
+    // which take it, is open, nor on the lock screen.
+    readonly property bool keyboard: Shell.keyboardScreen === (modelData?.name ?? "") && Shell.keyboardBar === name
+        && !Shell.panel && !Settings.openOn && !(Extensions.provided("lock")?.locked ?? false)
+    // The item that last had the keyboard here, which has it again.
+    property Item lastFocused: null
+
+    // The items the keyboard reaches, in the order they stand.
+    function focusables(): var {
+        const found = [];
+        const walk = item => {
+            for (const child of item.children) {
+                if (!child.visible)
+                    continue;
+                if (child.activeFocusOnTab)
+                    found.push(child);
+                else
+                    walk(child);
+            }
+        };
+        walk(content);
+        const at = item => item.mapToItem(content, 0, 0);
+        return found.sort((a, b) => window.vertical ? at(a).y - at(b).y : at(a).x - at(b).x);
+    }
+
+    function focusAt(index: int) {
+        const items = focusables();
+        const item = items[Math.max(0, Math.min(items.length - 1, index))];
+        if (item) {
+            lastFocused = item;
+            item.forceActiveFocus();
+        }
+    }
+
+    // A step along the bar; past either end, to the next bar.
+    function step(by: int) {
+        const items = focusables();
+        const index = items.findIndex(i => i.activeFocus) + by;
+        if (index < 0 || index >= items.length) {
+            lastFocused = null;
+            Shell.nextBar(by);
+        } else {
+            focusAt(index);
+        }
+    }
+
+    onKeyboardChanged: if (keyboard)
+        takeFocus.restart()
+    // Once the compositor has given the keyboard.
+    Timer {
+        id: takeFocus
+
+        interval: 0
+        onTriggered: {
+            const items = window.focusables();
+            if (window.lastFocused && items.includes(window.lastFocused))
+                window.lastFocused.forceActiveFocus();
+            else
+                window.focusAt(0);
+        }
+    }
+
     screen: modelData
+    WlrLayershell.keyboardFocus: keyboard ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.layer: WlrLayer.Top
     // The compositor blurs behind the system bar (compositor/hyprland.lua).
     WlrLayershell.namespace: dock ? "dock" : "bar"
@@ -101,6 +171,7 @@ PanelWindow {
     // A click on the bar but off its items closes the open panel, and the
     // assistant's over the windows; they stay open for clicks on the bars
     // otherwise (Popout.qml, AssistantDock.qml).
+    // Pointer only: Escape closes a panel.
     TapHandler {
         onTapped: point => {
             for (const part of content.children) {
@@ -126,6 +197,26 @@ PanelWindow {
         y: window.edge === "Bottom" ? window.height - inset - height : !window.vertical ? inset : 0
         width: window.vertical ? window.size : window.width
         height: window.vertical ? window.height : window.size
+
+        Accessible.role: Accessible.ToolBar
+        Accessible.name: Shell.bar(window.name).label ?? window.name
+        Keys.onPressed: event => {
+            const forward = [Qt.Key_Right, Qt.Key_Down, Qt.Key_Tab];
+            const back = [Qt.Key_Left, Qt.Key_Up, Qt.Key_Backtab];
+            if (forward.includes(event.key))
+                window.step(1);
+            else if (back.includes(event.key))
+                window.step(-1);
+            else if (event.key === Qt.Key_Home)
+                window.focusAt(0);
+            else if (event.key === Qt.Key_End)
+                window.focusAt(window.focusables().length - 1);
+            else if (event.key === Qt.Key_Escape)
+                Shell.leaveBars();
+            else
+                return;
+            event.accepted = true;
+        }
 
         Repeater {
             model: Shell.aligns

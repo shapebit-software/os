@@ -22,7 +22,7 @@ Column {
         color: Theme.ink
         wrapMode: Text.Wrap
         lineHeight: 1.4
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
     Text {
         width: get.width
@@ -34,7 +34,7 @@ Column {
             : get.extra.fits === false ? "This computer has little memory for it, so it may be slow." : ""
         color: get.progress?.state === "failed" ? Theme.danger : Theme.inkFaint
         wrapMode: Text.Wrap
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     Rectangle {
         visible: get.progress?.state === "working"

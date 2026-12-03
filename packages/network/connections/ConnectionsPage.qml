@@ -7,6 +7,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Networking
+import qs.controls
 import qs.services
 
 Column {
@@ -127,7 +128,7 @@ Column {
                                 elide: Text.ElideRight
                                 text: entry.modelData.name
                                 color: Theme.textStrong
-                                font { family: Theme.font; pixelSize: 13; weight: entry.modelData.connected ? Font.Medium : Font.Normal }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: entry.modelData.connected ? Font.Medium : Font.Normal }
                             }
                             Text {
                                 width: parent.width
@@ -136,7 +137,7 @@ Column {
                                 text: entry.detail
                                 color: (page.kind === "wifi" ? Connectivity.joins[entry.modelData.name]
                                     : Connectivity.pairs[entry.modelData.dbusPath])?.error !== undefined ? Theme.dangerInk : Theme.textMuted
-                                font { family: Theme.font; pixelSize: 11 }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                             }
                         }
                         Row {
@@ -155,10 +156,11 @@ Column {
 
                                     text: modelData[0]
                                     color: modelData[0] === "Forget" ? Theme.dangerInk : Theme.accentText
-                                    font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                                    font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-                                    TapHandler {
-                                        onTapped: parent.modelData[1]()
+                                    Press {
+                                        name: parent.modelData[0]
+                                        onActivated: parent.modelData[1]()
                                     }
                                     HoverHandler {
                                         cursorShape: Qt.PointingHandCursor
@@ -192,7 +194,7 @@ Column {
                                 passwordCharacter: "•"
                                 color: Theme.textStrong
                                 selectionColor: Theme.accent
-                                font { family: Theme.font; pixelSize: 12 }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                                 clip: true
                                 onAccepted: submit()
                                 Keys.onEscapePressed: page.typing = ""
@@ -218,10 +220,11 @@ Column {
                             text: "Join"
                             color: Theme.accentText
                             opacity: password.text ? 1 : 0.45
-                            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-                            TapHandler {
-                                onTapped: password.submit()
+                            Press {
+                                name: "Join"
+                                onActivated: password.submit()
                             }
                             HoverHandler {
                                 cursorShape: Qt.PointingHandCursor
@@ -243,7 +246,7 @@ Column {
                 padding: 16
                 text: page.kind === "wifi" ? "Looking for networks…" : "Looking for devices…"
                 color: Theme.textMuted
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
         }
     }

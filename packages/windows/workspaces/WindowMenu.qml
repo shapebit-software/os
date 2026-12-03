@@ -117,13 +117,19 @@ BarPanel {
                 width: list.width
                 height: 32
                 color: menu.current === index ? Theme.veil(0.08) : "transparent"
+                // The row the arrows are on has the keyboard, for a screen
+                // reader; the menu's keys above still answer.
+                focus: menu.current === index
+                Accessible.role: Accessible.MenuItem
+                Accessible.name: row.modelData.change ? `${row.modelData.label}: ${Layouts.all.find(l => l.id === menu.layout)?.name ?? ""}` : row.modelData.label
+                Accessible.description: row.modelData.change ? "Left and right change it" : row.modelData.keys ?? ""
 
                 Text {
                     x: 10
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.label
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                 }
                 // The shortcut that does the same, or the layout between
                 // arrows that change it.
@@ -131,7 +137,7 @@ BarPanel {
                     anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                     text: row.modelData.change ? `‹  ${Layouts.all.find(l => l.id === menu.layout)?.name ?? ""}  ›` : row.modelData.keys
                     color: row.modelData.change ? Theme.ink : Theme.inkFaint
-                    font { family: row.modelData.change ? Theme.font : Theme.mono; pixelSize: row.modelData.change ? 13 : 10 }
+                    font { family: row.modelData.change ? Theme.font : Theme.mono; pixelSize: Theme.fontSize(row.modelData.change ? 13 : 10) }
                 }
 
                 HoverHandler {

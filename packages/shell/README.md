@@ -86,6 +86,19 @@ where it aligns there (start, center, or end), its order, whether it is
 hidden, its size, whether it always shows, and its screens. Settings > Bars
 changes them, and an item's own options, which its extension adds.
 
+## Accessibility
+
+Every control the shell and its extensions draw takes the keyboard (Tab, and
+Super+B for the bars, ShellBar.qml) and gives a screen reader its role, name,
+and state; the keyboard's focus shows as a ring in the accent
+(controls/FocusRing.qml). A shared control does this itself; anything else
+that answers a click is a `Press` (controls/Press.qml), or says, in a comment
+starting "Pointer only:", what does the same without a pointer
+([test_accessible.py](tests/test_accessible.py)). Text sizes go through
+`Theme.fontSize`, which follows Settings > Accessibility > Text size, and
+animations through `Theme.duration`, which Reduce motion ends. The rest of
+accessibility is the extension [accessibility](../accessibility/README.md).
+
 ## Settings
 
 Each extension's settings by default are its `defaults.json`, installed

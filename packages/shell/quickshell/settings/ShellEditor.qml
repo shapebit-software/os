@@ -103,8 +103,11 @@ Item {
             }
         }
 
-        TapHandler {
-            onTapped: Shell.editing = editor.selected === tile.modelData ? "" : tile.modelData
+        Press {
+            name: Shell.items[tile.modelData] ?? tile.modelData
+            checkable: true
+            checked: editor.selected === tile.modelData
+            onActivated: Shell.editing = editor.selected === tile.modelData ? "" : tile.modelData
         }
         DragHandler {
             target: null
@@ -321,7 +324,7 @@ Item {
             visible: !details.shown
             text: "Click an item to move it, resize it, or hide it"
             color: Theme.textSoft
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
 
         Text {
@@ -331,7 +334,7 @@ Item {
             text: Shell.items[editor.selected] ?? ""
             elide: Text.ElideRight
             color: Theme.textStrong
-            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.DemiBold }
         }
         Row {
             id: actions
@@ -397,7 +400,7 @@ Item {
             visible: Shell.hidden.length === 0
             text: "Drag items here to hide them"
             color: Theme.sheen(0.6)
-            font { family: Theme.font; pixelSize: 11 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11) }
         }
         Flow {
             id: items

@@ -1,5 +1,6 @@
 // What the keyboard shortcuts ask of the shell (compositor/shortcuts.lua), on
 // the focused screen: Settings, the list of shortcuts (ShortcutsWindow.qml),
+// the keyboard on the bars (Shell.focusBars),
 // and those extensions answer (Extensions.qml), such as the sound's and the
 // window switcher's. While the screen is locked (what the extension that
 // provides "lock" says), only those an extension marks whileLocked work,
@@ -38,6 +39,9 @@ Singleton {
                 Settings.openOn = "";
             else
                 Settings.open(focused, Settings.section);
+            break;
+        case "bars":
+            Shell.focusBars(focused);
             break;
         case "help":
             listOn = listOn === focused ? "" : focused;

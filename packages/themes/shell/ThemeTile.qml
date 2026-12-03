@@ -23,9 +23,6 @@ Column {
 
     spacing: 6
 
-    Accessible.role: Accessible.Button
-    Accessible.name: theme.title
-
     // Not shown once it is gone, such as when Settings closes under the pointer.
     Component.onDestruction: if (Theme.previewTheme === tile.theme)
         Theme.previewTheme = null
@@ -138,8 +135,9 @@ Column {
             }
         }
 
-        TapHandler {
-            onTapped: tile.chosen()
+        Press {
+            name: tile.theme.title
+            onActivated: tile.chosen()
         }
         HoverHandler {
             id: hover
@@ -181,10 +179,11 @@ Column {
                 visible: tile.asking
                 text: qsTr("Delete")
                 color: Theme.textOnAccent
-                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
             }
-            TapHandler {
-                onTapped: {
+            Press {
+                name: tile.asking ? qsTr("Delete %1, sure?").arg(tile.theme.title) : qsTr("Delete %1").arg(tile.theme.title)
+                onActivated: {
                     if (tile.asking) {
                         tile.asking = false;
                         tile.deleted();
@@ -193,8 +192,6 @@ Column {
                     }
                 }
             }
-            Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Delete %1").arg(tile.theme.title)
         }
     }
 
@@ -203,6 +200,6 @@ Column {
         text: tile.theme.title
         elide: Text.ElideRight
         color: tile.current ? Theme.textStrong : Theme.textMuted
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 }

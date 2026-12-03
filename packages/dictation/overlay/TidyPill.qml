@@ -32,7 +32,7 @@ ButtonPill {
             text: pill.status
             color: Theme.inkSoft
             wrapMode: Text.Wrap
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
         PillChoice {
             visible: Dictation.tidyOffered && Dictation.tidying === ""

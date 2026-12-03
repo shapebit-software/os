@@ -2,6 +2,7 @@
 // control of a row (SettingsRow.qml), with open().
 import QtQuick
 import qs.account
+import qs.controls
 import qs.services
 
 Row {
@@ -15,15 +16,16 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         text: "Change"
         color: Theme.textBody
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     Avatar {
         width: 44
         height: 44
     }
 
-    TapHandler {
-        onTapped: control.row?.open()
+    Press {
+        name: "Change picture"
+        onActivated: control.row?.open()
     }
     HoverHandler {
         cursorShape: Qt.PointingHandCursor

@@ -36,12 +36,12 @@ BarPanel {
                     Text {
                         text: option.modelData.name
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                     }
                     Text {
                         text: option.modelData.detail
                         color: Theme.inkFaint
-                        font { family: Theme.font; pixelSize: 11 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                     }
                 }
                 Rectangle {
@@ -55,8 +55,9 @@ BarPanel {
                     color: Theme.accent
                 }
 
-                TapHandler {
-                    onTapped: Battery.setProfile(option.modelData.profile)
+                Press {
+                    name: option.modelData.name
+                    onActivated: Battery.setProfile(option.modelData.profile)
                 }
                 HoverHandler {
                     id: optionHover

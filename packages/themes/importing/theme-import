@@ -31,8 +31,10 @@ import resolve  # noqa: E402
 LIMIT = 64 * 1024
 # The names of ShapeBit's own themes, which nobody else's takes.
 RESERVED = "shapebit-"
-# Not offered to choose from yet: the night glass of the lock screen.
-UNOFFERED = {"shapebit-night"}
+# Not offered to choose from: the night glass of the lock screen, and the
+# themes with more contrast, which Settings > Accessibility > Increase
+# contrast puts in place of the chosen ones.
+UNOFFERED = {"shapebit-night", "shapebit-contrast-light", "shapebit-contrast-dark"}
 
 
 class Refused(Exception):

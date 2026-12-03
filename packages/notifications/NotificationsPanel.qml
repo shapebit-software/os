@@ -36,7 +36,7 @@ BarPanel {
             x: 6
             text: "Downloads"
             color: Theme.inkFaint
-            font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
         }
         Repeater {
             model: Downloads.active
@@ -61,14 +61,14 @@ BarPanel {
                         elide: Text.ElideRight
                         text: job.modelData.name
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.DemiBold }
                     }
                     Text {
                         width: parent.width
                         elide: Text.ElideRight
                         text: Downloads.describe(job.modelData)
                         color: Theme.inkSoft
-                        font { family: Theme.font; pixelSize: 11 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                     }
                     Rectangle {
                         visible: job.modelData.state === "running"
@@ -83,8 +83,9 @@ BarPanel {
                         }
                     }
                 }
-                TapHandler {
-                    onTapped: {
+                Press {
+                    name: `Downloads: ${job.modelData.name ?? ""}`
+                    onActivated: {
                         Settings.open(panel.screenName, "downloads");
                         Shell.close();
                     }
@@ -102,7 +103,7 @@ BarPanel {
         visible: Notifications.all.length === 0 && Downloads.active.length === 0
         text: "No notifications"
         color: Theme.inkFaint
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     Flickable {
@@ -142,7 +143,7 @@ BarPanel {
                             elide: Text.ElideRight
                             text: group.modelData.name
                             color: Theme.inkFaint
-                            font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                         }
                         Rectangle {
                             anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
@@ -156,8 +157,9 @@ BarPanel {
                                 color: Theme.inkSoft
                                 strokes: "M4 4l8 8M12 4l-8 8"
                             }
-                            TapHandler {
-                                onTapped: Notifications.clearGroup(group.modelData.key)
+                            Press {
+                                name: `Clear ${group.modelData.name ?? "group"}`
+                                onActivated: Notifications.clearGroup(group.modelData.key)
                             }
                             HoverHandler {
                                 id: groupClear
@@ -181,10 +183,11 @@ BarPanel {
                         visible: group.more > 0
                         text: group.open ? "Show less" : `${group.more} more`
                         color: moreHover.hovered ? Theme.ink : Theme.inkSoft
-                        font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
 
-                        TapHandler {
-                            onTapped: panel.unfolded = group.open
+                        Press {
+                            name: parent.text
+                            onActivated: panel.unfolded = group.open
                                 ? panel.unfolded.filter(k => k !== group.modelData.key)
                                 : [...panel.unfolded, group.modelData.key]
                         }
@@ -204,10 +207,11 @@ BarPanel {
         visible: Notifications.all.length > 0
         text: "Clear all"
         color: clearHover.hovered ? Theme.ink : Theme.inkSoft
-        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-        TapHandler {
-            onTapped: Notifications.clear()
+        Press {
+            name: "Clear all"
+            onActivated: Notifications.clear()
         }
         HoverHandler {
             id: clearHover

@@ -53,8 +53,9 @@ BarPanel {
                 strokes: panel.mutedStroke
             }
 
-            TapHandler {
-                onTapped: {
+            Press {
+                name: panel.muted ? "Unmute" : "Mute"
+                onActivated: {
                     if (panel.node?.audio)
                         panel.node.audio.muted = !panel.muted;
                 }
@@ -80,7 +81,7 @@ BarPanel {
                     elide: Text.ElideRight
                     text: panel.node?.description || panel.node?.nickname || "No device"
                     color: Theme.inkSoft
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 Text {
                     id: percent
@@ -88,7 +89,7 @@ BarPanel {
                     anchors.baseline: name.baseline
                     text: Math.round(panel.volume * 100) + "%"
                     color: Theme.inkFaint
-                    font { family: Theme.mono; pixelSize: 10 }
+                    font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                 }
             }
 
@@ -135,7 +136,7 @@ BarPanel {
                     elide: Text.ElideRight
                     text: Audio.nameOf(device.modelData)
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 12; weight: device.active ? Font.DemiBold : Font.Normal }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: device.active ? Font.DemiBold : Font.Normal }
                 }
                 Icon {
                     visible: device.active
@@ -148,8 +149,9 @@ BarPanel {
                     color: Theme.accentText
                     strokes: "M3.5 8.4l3 3 6-6.6"
                 }
-                TapHandler {
-                    onTapped: panel.choose?.(device.modelData)
+                Press {
+                    name: device.modelData.description ?? device.modelData.name ?? ""
+                    onActivated: panel.choose?.(device.modelData)
                 }
                 HoverHandler {
                     id: deviceHover
@@ -187,7 +189,7 @@ BarPanel {
                     elide: Text.ElideRight
                     text: Audio.streamName(stream.modelData)
                     color: Theme.inkSoft
-                    font { family: Theme.font; pixelSize: 11 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                 }
                 Slider {
                     width: parent.width

@@ -86,14 +86,14 @@ BarPanel {
                 elide: Text.ElideRight
                 text: Account.displayName
                 color: Theme.ink
-                font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Theme.fontSize(14); weight: Font.DemiBold }
             }
             Text {
                 width: parent.width
                 elide: Text.ElideRight
                 text: [Account.user, Account.hostname].filter(s => s).join(" · ")
                 color: Theme.inkFaint
-                font { family: Theme.mono; pixelSize: 10 }
+                font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
             }
         }
         Rectangle {
@@ -121,8 +121,9 @@ BarPanel {
                     + "M3.4 8L1.7 8M4.75 4.75L3.55 3.55M8 3.4L8 1.7M11.25 4.75L12.45 3.55"
             }
 
-            TapHandler {
-                onTapped: panel.openSettings("account")
+            Press {
+                name: "Settings"
+                onActivated: panel.openSettings("account")
             }
             HoverHandler {
                 id: settingsHover
@@ -169,12 +170,13 @@ BarPanel {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: tile.modelData.label
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                     }
                 }
 
-                TapHandler {
-                    onTapped: panel.act(tile.modelData.action)
+                Press {
+                    name: tile.modelData.label
+                    onActivated: panel.act(tile.modelData.action)
                 }
                 HoverHandler {
                     id: tileHover
@@ -205,12 +207,13 @@ BarPanel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Log out"
                 color: Theme.ink
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
         }
 
-        TapHandler {
-            onTapped: panel.act("logout")
+        Press {
+            name: "Log out"
+            onActivated: panel.act("logout")
         }
         HoverHandler {
             id: logoutHover
@@ -237,14 +240,14 @@ BarPanel {
             Text {
                 text: panel.confirmations[panel.confirming]?.title ?? ""
                 color: Theme.ink
-                font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Theme.fontSize(14); weight: Font.DemiBold }
             }
             Text {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: "Open apps will close, and unsaved work in them may be lost."
                 color: Theme.inkFaint
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
         }
         Row {
@@ -277,6 +280,9 @@ BarPanel {
         color: strong ? Theme.accent : Theme.veil(buttonHover.hovered ? 0.1 : 0.05)
         border.width: activeFocus ? 2 : 0
         border.color: strong ? Theme.ink : Theme.accent
+        Accessible.role: Accessible.Button
+        Accessible.name: label.text
+        Accessible.onPressAction: activated()
         Keys.onReturnPressed: activated()
         Keys.onEnterPressed: activated()
         Keys.onSpacePressed: activated()
@@ -285,7 +291,7 @@ BarPanel {
             id: label
             anchors.centerIn: parent
             color: button.strong ? Theme.textOnAccent : Theme.ink
-            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
         }
 
         TapHandler {

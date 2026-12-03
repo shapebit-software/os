@@ -32,14 +32,14 @@ Column {
                 Text {
                     text: `${extraItem.modelData.name} · ${Extras.sizeOf(extraItem.modelData)}`
                     color: extraItem.on ? Theme.ink : Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                 }
                 Text {
                     width: parent.width
                     wrapMode: Text.Wrap
                     text: extraItem.modelData.detail
                     color: Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 11 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                 }
             }
             Switch {

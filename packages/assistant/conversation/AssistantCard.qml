@@ -4,6 +4,7 @@
 // (only changes and looks at the screen, never what asks every time), Don't
 // refuses. A change done in this session can be undone.
 import QtQuick
+import qs.controls
 import qs.services
 
 Rectangle {
@@ -40,14 +41,14 @@ Rectangle {
             Text {
                 text: card.heading.toUpperCase()
                 color: card.phase === "failed" ? Theme.danger : Theme.inkFaint
-                font { family: Theme.mono; pixelSize: 10; letterSpacing: 1 }
+                font { family: Theme.mono; pixelSize: Theme.fontSize(10); letterSpacing: 1 }
             }
             Text {
                 width: parent.width - 20
                 text: card.message.title ?? ""
                 color: Theme.ink
                 wrapMode: Text.Wrap
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
             Text {
                 width: parent.width - 20
@@ -56,7 +57,7 @@ Rectangle {
                     : card.phase === "done" && card.message.risk === "change" ? "" : card.message.detail ?? ""
                 color: card.phase === "failed" ? Theme.danger : Theme.inkFaint
                 wrapMode: Text.Wrap
-                font { family: Theme.mono; pixelSize: 11 }
+                font { family: Theme.mono; pixelSize: Theme.fontSize(11) }
             }
         }
 
@@ -99,16 +100,17 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Applied"
                 color: Theme.inkFaint
-                font { family: Theme.font; pixelSize: 11 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(11) }
             }
             Text {
                 anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                 text: "Undo"
                 color: Theme.accentText
-                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
 
-                TapHandler {
-                    onTapped: Assistant.undo(card.message.id)
+                Press {
+                    name: "Undo"
+                    onActivated: Assistant.undo(card.message.id)
                 }
                 HoverHandler {
                     cursorShape: Qt.PointingHandCursor
@@ -134,11 +136,12 @@ Rectangle {
             id: label
             anchors.centerIn: parent
             color: button.strong ? Theme.textOnAccent : Theme.inkSoft
-            font { family: Theme.font; pixelSize: 11; weight: button.strong ? Font.Medium : Font.Normal }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: button.strong ? Font.Medium : Font.Normal }
         }
 
-        TapHandler {
-            onTapped: button.activated()
+        Press {
+            name: label.text
+            onActivated: button.activated()
         }
         HoverHandler {
             id: buttonHover

@@ -22,6 +22,6 @@ Column {
         visible: Connectivity.wifi === null
         text: "This computer has no Wi-Fi. Plug in a network cable to connect."
         color: Theme.inkFaint
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 }

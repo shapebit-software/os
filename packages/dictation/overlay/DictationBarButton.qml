@@ -65,7 +65,7 @@ BarButton {
             loops: Animation.Infinite
             from: 0
             to: 360
-            duration: 900
+            duration: Theme.duration(900)
         }
     }
     Icon {
@@ -86,7 +86,7 @@ BarButton {
         property: "scale"
         from: 0.4
         to: 1
-        duration: 260
+        duration: Theme.duration(260)
         easing.type: Easing.OutBack
     }
     Connections {

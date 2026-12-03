@@ -47,8 +47,9 @@ Singleton {
     // The applications that have sent one: [{ key, name, mode }], by name.
     readonly property var apps: Rules.list(NotificationsSettings.notificationApps)
 
-    // How long a banner stays, unless the application says.
-    readonly property int bannerTime: 5000
+    // How long a banner stays, unless the application says: as Settings >
+    // Accessibility > Notifications stay says, where it is there.
+    readonly property int bannerTime: Extensions.provided("banner-time") ?? 5000
     // Where the banners show: { top, side }, nearest the bell.
     readonly property var corner: {
         const place = Shell.find("notifications");
@@ -196,8 +197,11 @@ Singleton {
                 if (known)
                     NotificationsSettings.notificationApps = known;
             }
-            if (banner)
+            if (banner) {
                 notifications.banners = [notification, ...notifications.banners];
+                // The screen flashes, with Settings > Accessibility > Flash the screen.
+                Extensions.provided("alert")?.();
+            }
             else if (Rules.held(apps, key, urgency, notifications.quiet))
                 notifications.held += 1;
         }

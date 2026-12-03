@@ -28,12 +28,12 @@ Column {
                 Text {
                     text: app.modelData.name
                     color: app.on ? Theme.ink : Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                 }
                 Text {
                     text: app.modelData.detail
                     color: Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 11 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                 }
             }
             Switch {

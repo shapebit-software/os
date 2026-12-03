@@ -1,0 +1,9 @@
+module qs.accessibility
+singleton Accessibility Accessibility.qml
+singleton AccessibilitySettings AccessibilitySettings.qml
+AccessibilityButton AccessibilityButton.qml
+AccessibilityPanel AccessibilityPanel.qml
+Captions Captions.qml
+DwellRing DwellRing.qml
+Flash Flash.qml
+OnScreenKeyboard OnScreenKeyboard.qml

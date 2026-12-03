@@ -4,12 +4,14 @@ BarItem BarItem.qml
 BarPanel BarPanel.qml
 ButtonPill ButtonPill.qml
 DialogButton DialogButton.qml
+FocusRing FocusRing.qml
 Glass Glass.qml
 Icon Icon.qml
 ImagePicker ImagePicker.qml
 PillChoice PillChoice.qml
 Popout Popout.qml
 PopoverFrame PopoverFrame.qml
+Press Press.qml
 SettingsChoice SettingsChoice.qml
 SettingsSelect SettingsSelect.qml
 Slider Slider.qml

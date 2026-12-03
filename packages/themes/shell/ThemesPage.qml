@@ -47,7 +47,7 @@ Column {
 
     component Heading: Text {
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
     }
 
     // The themes of one kind, each chosen with a click.
@@ -82,7 +82,7 @@ Column {
         text: ThemeSettings.busy ? qsTr("Adding…") : page.message
         wrapMode: Text.Wrap
         color: ThemeSettings.busy ? Theme.textMuted : Theme.dangerInk
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     Heading {
@@ -124,16 +124,15 @@ Column {
             color: Theme.textMuted
             strokes: "M6 1.5v9M1.5 6h9"
         }
-        TapHandler {
+        Press {
+            name: qsTr("Add a theme")
             enabled: !ThemeSettings.busy
-            onTapped: page.addOwn()
+            onActivated: page.addOwn()
         }
         HoverHandler {
             id: addHover
             cursorShape: Qt.PointingHandCursor
         }
-        Accessible.role: Accessible.Button
-        Accessible.name: qsTr("Add a theme")
     }
     Text {
         visible: !!page.chooseFile
@@ -141,6 +140,6 @@ Column {
         text: qsTr("A theme is a .toml file of colors; one of a theme's kind, light or dark, goes with the others of its kind.")
         wrapMode: Text.Wrap
         color: Theme.textFaint
-        font { family: Theme.font; pixelSize: 11 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(11) }
     }
 }

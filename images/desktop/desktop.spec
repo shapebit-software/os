@@ -17,6 +17,8 @@ BuildArch:      noarch
 # (images/desktop/test_composition.py checks that the list is complete).
 Requires:       shapebit-about = %{version}-%{release}
 Requires:       shapebit-account = %{version}-%{release}
+Requires:       shapebit-accessibility = %{version}-%{release}
+Requires:       shapebit-accessibility-shell = %{version}-%{release}
 Requires:       shapebit-apps = %{version}-%{release}
 Requires:       shapebit-assistant = %{version}-%{release}
 Requires:       shapebit-assistant-shell = %{version}-%{release}

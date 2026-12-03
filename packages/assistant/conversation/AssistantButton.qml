@@ -26,8 +26,9 @@ Rectangle {
         strokeWidth: 1.3
         strokes: button.strokes
     }
-    TapHandler {
-        onTapped: button.activated()
+    Press {
+        name: button.tip
+        onActivated: button.activated()
     }
     HoverHandler {
         id: hover
@@ -47,7 +48,7 @@ Rectangle {
             anchors.centerIn: parent
             text: button.tip
             color: Theme.textOnAccent
-            font { family: Theme.font; pixelSize: 11 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11) }
         }
     }
 }

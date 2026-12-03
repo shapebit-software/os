@@ -30,11 +30,18 @@ Rectangle {
     readonly property bool replies: !banner && (notification?.hasInlineReply ?? false)
 
     implicitHeight: Math.max(icon.visible ? icon.height : 0, text.height) + 24
+
+    // A banner is said by a screen reader as it comes.
+    Component.onCompleted: if (banner)
+        Accessible.announce([notification?.appName, notification?.summary, notification?.body].filter(t => t).join(". "))
     color: banner ? Theme.popoverTop : Theme.veil(hover.hovered ? 0.1 : 0.05)
     border.color: banner ? (critical ? Theme.danger : Theme.popoverRing) : "transparent"
 
-    TapHandler {
-        onTapped: Notifications.open(card.notification)
+    Press {
+        name: [card.notification?.appName, card.notification?.summary].filter(t => t).join(": ")
+        description: card.notification?.body ?? ""
+        z: -1
+        onActivated: Notifications.open(card.notification)
     }
     HoverHandler {
         id: hover
@@ -64,7 +71,7 @@ Rectangle {
             elide: Text.ElideRight
             text: card.notification?.appName ?? ""
             color: Theme.inkFaint
-            font { family: Theme.font; pixelSize: 11 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11) }
         }
         Text {
             width: parent.width
@@ -72,7 +79,7 @@ Rectangle {
             textFormat: Text.PlainText
             text: card.notification?.summary ?? ""
             color: Theme.ink
-            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.DemiBold }
         }
         Text {
             width: parent.width
@@ -83,7 +90,7 @@ Rectangle {
             textFormat: Text.PlainText
             text: card.notification?.body ?? ""
             color: Theme.inkSoft
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
 
         // The reply: Enter sends it, which closes the notification.
@@ -100,7 +107,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 color: Theme.ink
                 selectionColor: Theme.accent
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 clip: true
                 onAccepted: {
                     if (reply.text.trim())
@@ -115,6 +122,7 @@ Rectangle {
                 }
             }
             // The click is the field's, not the card's.
+            // Pointer only: Tab reaches the field itself.
             TapHandler {
                 gesturePolicy: TapHandler.WithinBounds
                 onTapped: reply.forceActiveFocus()
@@ -149,12 +157,12 @@ Rectangle {
                         elide: Text.ElideRight
                         text: button.modelData.text
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                     }
                     // The click is the button's, not the card's.
-                    TapHandler {
-                        gesturePolicy: TapHandler.WithinBounds
-                        onTapped: button.modelData.invoke()
+                    Press {
+                        name: button.modelData.text
+                        onActivated: button.modelData.invoke()
                     }
                     HoverHandler {
                         id: buttonHover
@@ -182,9 +190,9 @@ Rectangle {
             strokes: "M4 4l8 8M12 4l-8 8"
         }
         // The click is the cross's, not the card's.
-        TapHandler {
-            gesturePolicy: TapHandler.WithinBounds
-            onTapped: card.notification?.dismiss()
+        Press {
+            name: "Dismiss"
+            onActivated: card.notification?.dismiss()
         }
         HoverHandler {
             id: closeHover

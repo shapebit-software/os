@@ -76,19 +76,21 @@ PanelWindow {
                     loops: Animation.Infinite
                     from: 0
                     to: 360
-                    duration: 900
+                    duration: Theme.duration(900)
                 }
             }
             Text {
                 id: status
                 text: Dictation.status
                 color: Theme.textOnAccent
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
         }
+        // Pointer only: Super+D stops dictating too.
         TapHandler {
             onTapped: Dictation.toggle(false)
         }
+        // Pointer only: Super+Shift+D dictates only to copy.
         TapHandler {
             acceptedButtons: Qt.RightButton
             onTapped: Dictation.secondary()

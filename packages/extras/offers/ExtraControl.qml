@@ -28,7 +28,7 @@ Row {
             : !Extras.writable ? "An administrator can download this"
             : Extras.sizeOf(extra.info)
         color: extra.progress?.state === "failed" ? Theme.danger : Theme.textBody
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     DialogButton {
         visible: extra.info !== null && !extra.working && Extras.writable

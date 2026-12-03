@@ -45,7 +45,7 @@ BarItem {
     implicitHeight: bar.vertical ? length : size
 
     Behavior on pitch {
-        NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
+        NumberAnimation { duration: Theme.duration(140); easing.type: Easing.OutCubic }
     }
 
     Glass {
@@ -77,6 +77,31 @@ BarItem {
             y: tray.bar.vertical ? along : across
             width: tray.place
             height: tray.place
+
+            function activate() {
+                if (modelData.onlyMenu)
+                    tray.showMenu(modelData, icon);
+                else
+                    modelData.activate();
+            }
+
+            // The keyboard reaches it on the bars (Super+B): Space or Enter
+            // is its click, the Menu key or Shift+F10 its menu.
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: modelData.tooltipTitle || modelData.title
+            Accessible.onPressAction: activate()
+            Keys.onSpacePressed: activate()
+            Keys.onReturnPressed: activate()
+            Keys.onMenuPressed: tray.showMenu(modelData, icon)
+            Keys.onPressed: event => {
+                if (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier) {
+                    tray.showMenu(modelData, icon);
+                    event.accepted = true;
+                }
+            }
+
+            FocusRing {}
 
             // Stacked, a white card with round corners behind the icon,
             // which covers the one before it.
@@ -118,12 +143,7 @@ BarItem {
             }
 
             TapHandler {
-                onTapped: {
-                    if (icon.modelData.onlyMenu)
-                        tray.showMenu(icon.modelData, icon);
-                    else
-                        icon.modelData.activate();
-                }
+                onTapped: icon.activate()
             }
             TapHandler {
                 acceptedButtons: Qt.MiddleButton

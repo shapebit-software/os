@@ -50,7 +50,7 @@ PanelWindow {
         opacity: corner.shown ? 1 : 0
         transform: Translate { y: corner.shown ? 0 : -6 }
 
-        Behavior on opacity { NumberAnimation { duration: 140 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.duration(140) } }
 
         Icon {
             anchors.centerIn: parent
@@ -63,6 +63,7 @@ PanelWindow {
             strokes: "M2 2l8 8M10 2l-8 8"
         }
 
+        // Pointer only: Super+F ends full screen too.
         TapHandler {
             onTapped: Compositor.exitFullscreen(corner.workspace.id)
         }

@@ -22,9 +22,6 @@ Column {
 
     spacing: 6
 
-    Accessible.role: Accessible.Button
-    Accessible.name: title
-
     Item {
         width: tile.width
         height: Math.round(width * 9 / 16)
@@ -67,8 +64,9 @@ Column {
             }
         }
 
-        TapHandler {
-            onTapped: tile.chosen()
+        Press {
+            name: tile.title
+            onActivated: tile.chosen()
         }
         HoverHandler {
             id: hover
@@ -103,10 +101,11 @@ Column {
                 visible: tile.asking
                 text: qsTr("Delete")
                 color: Theme.textOnAccent
-                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
             }
-            TapHandler {
-                onTapped: {
+            Press {
+                name: tile.asking ? qsTr("Delete %1, sure?").arg(tile.title) : qsTr("Delete %1").arg(tile.title)
+                onActivated: {
                     if (tile.asking) {
                         tile.asking = false;
                         tile.deleted();
@@ -115,8 +114,6 @@ Column {
                     }
                 }
             }
-            Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Delete %1").arg(tile.title)
         }
     }
 
@@ -125,6 +122,6 @@ Column {
         text: tile.title
         elide: Text.ElideRight
         color: tile.current ? Theme.textStrong : Theme.textMuted
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 }

@@ -68,14 +68,14 @@ BarPanel {
                 elide: Text.ElideRight
                 text: entry.title
                 color: Theme.ink
-                font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
             }
             Text {
                 width: parent.width
                 elide: Text.ElideRight
                 text: entry.detail
                 color: Theme.inkFaint
-                font { family: Theme.font; pixelSize: 10 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(10) }
             }
         }
         Icon {
@@ -94,8 +94,9 @@ BarPanel {
             width: parent.width - (entry.switchable ? 50 : 0)
             height: parent.height
 
-            TapHandler {
-                onTapped: entry.unfold()
+            Press {
+                name: entry.title
+                onActivated: entry.unfold()
             }
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor
@@ -222,7 +223,7 @@ BarPanel {
         bottomPadding: 6
         text: "Looking for devices…"
         color: Theme.inkFaint
-        font { family: Theme.font; pixelSize: 11 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(11) }
     }
 
     Text {
@@ -231,6 +232,6 @@ BarPanel {
         padding: 10
         text: "No network devices"
         color: Theme.inkFaint
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 }

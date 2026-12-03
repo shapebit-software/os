@@ -217,6 +217,9 @@ bind("SUPER + L", "Lock", shell("lock"))
 bind("SUPER + A", "Apps", shell("apps"))
 bind("CTRL + ALT + Delete", "System menu", shell("system"))
 bind("SUPER + code:61", "Keyboard shortcuts", shell("help"))
+-- The bars take the keyboard: the arrows go between their items, Escape
+-- gives it back (shell/quickshell/bar/ShellBar.qml).
+bind("SUPER + B", "Bars", shell("bars"))
 -- The keyboard layouts in Settings > Keyboard > Keyboards.
 bind("SUPER + space", "Next keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 bind("SUPER + SHIFT + space", "Previous keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all prev"))

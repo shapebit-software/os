@@ -20,7 +20,7 @@ Row {
 
     spacing: 2
 
-    Behavior on shown { NumberAnimation { duration: 120 } }
+    Behavior on shown { NumberAnimation { duration: Theme.duration(120) } }
 
     Repeater {
         model: [0.5, 0.8, 1, 0.7, 0.45]

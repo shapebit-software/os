@@ -110,7 +110,7 @@ Column {
                         passwordCharacter: "•"
                         color: Theme.ink
                         selectionColor: Theme.accent
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                         clip: true
                         onAccepted: list.submit(network.modelData, text)
                         Keys.onEscapePressed: list.typing = ""
@@ -141,10 +141,11 @@ Column {
                         anchors.centerIn: parent
                         text: "Join"
                         color: Theme.textOnAccent
-                        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                     }
-                    TapHandler {
-                        onTapped: list.submit(network.modelData, password.text)
+                    Press {
+                        name: "Join"
+                        onActivated: list.submit(network.modelData, password.text)
                     }
                     HoverHandler {
                         cursorShape: Qt.PointingHandCursor
@@ -167,6 +168,6 @@ Column {
         bottomPadding: 6
         text: "Looking for networks…"
         color: Theme.inkFaint
-        font { family: Theme.font; pixelSize: 11 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(11) }
     }
 }

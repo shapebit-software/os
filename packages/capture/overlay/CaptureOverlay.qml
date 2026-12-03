@@ -231,6 +231,8 @@ Scope {
         }
 
         // Picking: drawing or moving the selection, or a window.
+        // Pointer only: the capture's shortcuts take a window or the whole screen
+        // (Alt+Print, Super+Print), and Enter takes what is picked.
         MouseArea {
             id: picker
 
@@ -322,6 +324,7 @@ Scope {
                 border.color: Theme.shadow(0.25)
 
                 // The opposite corner stays where it is.
+                // Pointer only: the selection keeps its corners otherwise; Enter takes it.
                 MouseArea {
                     anchors.fill: parent
                     anchors.margins: -6
@@ -358,7 +361,7 @@ Scope {
                 anchors.centerIn: parent
                 text: `${Math.round(window.lit.width * window.pixels)} × ${Math.round(window.lit.height * window.pixels)}`
                 color: Theme.textOnDark
-                font { family: Theme.mono; pixelSize: 11 }
+                font { family: Theme.mono; pixelSize: Theme.fontSize(11) }
             }
         }
 
@@ -387,7 +390,7 @@ Scope {
             color: Theme.textOnDark
             style: Text.Raised
             styleColor: Theme.shadow(0.4)
-            font { family: Theme.font; pixelSize: 15; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.Medium }
         }
 
         // For the voice: what is recorded.
@@ -502,9 +505,15 @@ Scope {
                 radius: 14
                 color: window.ready ? Theme.accent : Theme.paneDisabled
                 scale: shareTap.pressed ? 0.96 : 1
+                activeFocusOnTab: visible && window.ready
+                Accessible.role: Accessible.Button
+                Accessible.name: "Share"
+                Accessible.onPressAction: window.capture()
+                Keys.onSpacePressed: window.capture()
+                Keys.onReturnPressed: window.capture()
 
-                Behavior on color { ColorAnimation { duration: 160 } }
-                Behavior on scale { NumberAnimation { duration: 90 } }
+                Behavior on color { ColorAnimation { duration: Theme.duration(160) } }
+                Behavior on scale { NumberAnimation { duration: Theme.duration(90) } }
 
                 Rectangle {
                     anchors.fill: parent
@@ -530,7 +539,7 @@ Scope {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "Share"
                         color: Theme.textOnDark
-                        font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(14); weight: Font.DemiBold }
                     }
                 }
                 TapHandler {
@@ -633,8 +642,9 @@ Scope {
                 color: Theme.ink
                 strokes: "M4 4l8 8M12 4l-8 8"
             }
-            TapHandler {
-                onTapped: Capture.cancel()
+            Press {
+                name: "Cancel"
+                onActivated: Capture.cancel()
             }
             HoverHandler {
                 id: closeHover
@@ -685,6 +695,7 @@ Scope {
                     id: swatch
 
                     required property color modelData
+                    required property int index
                     readonly property bool current: Qt.colorEqual(markup.ink, modelData)
 
                     anchors.verticalCenter: parent?.verticalCenter
@@ -710,8 +721,12 @@ Scope {
                         color: swatch.modelData
                         border.color: Theme.veil(0.2)
                     }
-                    TapHandler {
-                        onTapped: markup.ink = swatch.modelData
+                    Press {
+                        name: `Pen ${swatch.index + 1}`
+                        role: Accessible.RadioButton
+                        checkable: true
+                        checked: swatch.current
+                        onActivated: markup.ink = swatch.modelData
                     }
                     HoverHandler {
                         id: swatchHover
@@ -832,7 +847,7 @@ Scope {
                 anchors.centerIn: parent
                 text: Capture.countdown
                 color: Theme.textOnDark
-                font { family: Theme.font; pixelSize: 30; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Theme.fontSize(30); weight: Font.DemiBold }
             }
         }
     }
@@ -876,7 +891,7 @@ Scope {
                 running: false
                 from: 0.8
                 to: 0
-                duration: 450
+                duration: Theme.duration(450)
                 easing.type: Easing.OutCubic
             }
         }
@@ -932,6 +947,13 @@ Scope {
         property bool strong
         signal activated
 
+        activeFocusOnTab: enabled
+        Accessible.role: Accessible.Button
+        Keys.onSpacePressed: activated()
+        Keys.onReturnPressed: activated()
+        Accessible.onPressAction: activated()
+        Accessible.name: text
+
         anchors.verticalCenter: parent?.verticalCenter
         width: content.width + 32
         height: 44
@@ -940,7 +962,11 @@ Scope {
             : textHover.hovered ? Theme.popoverHover : Theme.surface
         scale: textTap.pressed ? 0.96 : 1
 
-        Behavior on scale { NumberAnimation { duration: 90 } }
+        Behavior on scale { NumberAnimation { duration: Theme.duration(90) } }
+
+        FocusRing {
+            radius: textButton.radius + outset
+        }
 
         Rectangle {
             anchors.fill: parent
@@ -969,7 +995,7 @@ Scope {
                 id: label
                 anchors.verticalCenter: parent.verticalCenter
                 color: textButton.strong ? Theme.textOnAccent : Theme.ink
-                font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Theme.fontSize(14); weight: Font.DemiBold }
             }
         }
 
@@ -994,6 +1020,26 @@ Scope {
         readonly property bool on: Capture.kind === modelData.kind
         readonly property bool live: on && window.ready
 
+        function activate() {
+            if (on)
+                window.capture();
+            else
+                Capture.kind = modelData.kind;
+        }
+
+        activeFocusOnTab: enabled
+        Accessible.role: Accessible.Button
+        Keys.onSpacePressed: activate()
+        Keys.onReturnPressed: activate()
+        Accessible.onPressAction: activate()
+        Accessible.name: !live ? modelData.tip : Capture.record ? "Start recording" : "Take screenshot"
+        Accessible.checkable: true
+        Accessible.checked: on
+
+        FocusRing {
+            radius: kind.radius + outset
+        }
+
         anchors.verticalCenter: parent?.verticalCenter
         width: 52
         height: 52
@@ -1005,8 +1051,8 @@ Scope {
             : Capture.record ? overlay.red : Theme.accent
         scale: on && kindTap.pressed ? 0.94 : 1
 
-        Behavior on color { ColorAnimation { duration: 160 } }
-        Behavior on scale { NumberAnimation { duration: 90 } }
+        Behavior on color { ColorAnimation { duration: Theme.duration(160) } }
+        Behavior on scale { NumberAnimation { duration: Theme.duration(90) } }
 
         Rectangle {
             anchors.fill: parent
@@ -1028,12 +1074,7 @@ Scope {
         TapHandler {
             id: kindTap
             enabled: kind.enabled
-            onTapped: {
-                if (kind.on)
-                    window.capture();
-                else
-                    Capture.kind = kind.modelData.kind;
-            }
+            onTapped: kind.activate()
         }
         HoverHandler {
             id: kindHover
@@ -1056,6 +1097,19 @@ Scope {
         property string strokes
         property bool on
         signal activated
+
+        activeFocusOnTab: enabled
+        Accessible.role: Accessible.Button
+        Keys.onSpacePressed: activated()
+        Keys.onReturnPressed: activated()
+        Accessible.onPressAction: activated()
+        Accessible.name: tip
+        Accessible.checkable: true
+        Accessible.checked: on
+
+        FocusRing {
+            radius: choice.radius + outset
+        }
 
         width: 52
         height: 52
@@ -1107,6 +1161,19 @@ Scope {
         property bool on
         signal activated
 
+        activeFocusOnTab: enabled
+        Accessible.role: Accessible.Button
+        Keys.onSpacePressed: activated()
+        Keys.onReturnPressed: activated()
+        Accessible.onPressAction: activated()
+        Accessible.name: tip
+        Accessible.checkable: true
+        Accessible.checked: on
+
+        FocusRing {
+            radius: option.radius + outset
+        }
+
         anchors.verticalCenter: parent?.verticalCenter
         width: 44
         height: 44
@@ -1139,7 +1206,7 @@ Scope {
                 anchors.centerIn: parent
                 text: option.badge
                 color: Theme.textOnAccent
-                font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
+                font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Bold }
             }
         }
 

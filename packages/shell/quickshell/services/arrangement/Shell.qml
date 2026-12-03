@@ -78,6 +78,36 @@ Singleton {
     // buttons can switch panels.
     property list<QtObject> bars
 
+    // The bar that has the keyboard (Super+B, ShellBar.qml), by its screen
+    // and its name, or none; it lends it to a panel it opens, and takes it
+    // back when the panel closes. Escape gives it back to the windows.
+    property string keyboardScreen
+    property string keyboardBar
+
+    // Gives the keyboard to the first bar of a screen shown there, or takes
+    // it back from the bars.
+    function focusBars(screen: string) {
+        if (keyboardScreen === screen) {
+            leaveBars();
+            return;
+        }
+        keyboardBar = barNames.find(b => onScreen(bar(b), screen)) ?? "";
+        keyboardScreen = keyboardBar ? screen : "";
+    }
+
+    // The keyboard goes from a bar to the next one of its screen, or the
+    // one before, round.
+    function nextBar(by: int) {
+        const shown = barNames.filter(b => onScreen(bar(b), keyboardScreen));
+        if (shown.length)
+            keyboardBar = shown[(shown.indexOf(keyboardBar) + by + shown.length) % shown.length];
+    }
+
+    function leaveBars() {
+        keyboardScreen = "";
+        keyboardBar = "";
+    }
+
     // A bar's record, and of it: its edge, whether it floats, and how far it
     // reaches into the screen, its depth.
     function bar(name: string): var {

@@ -60,7 +60,7 @@ Column {
         wrapMode: Text.Wrap
         text: `Their home will have ${Users.size(Users.room)}, encrypted with their password.`
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     AccountField {
         id: name
@@ -105,7 +105,7 @@ Column {
         height: 16
         text: page.busy ? "Adding…" : page.message
         color: Theme.dangerInk
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     DialogButton {
         strong: true

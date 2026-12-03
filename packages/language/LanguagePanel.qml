@@ -41,7 +41,7 @@ BarPanel {
                     anchors.centerIn: parent
                     text: Keyboard.languageOf(entry.modelData)
                     color: entry.active ? Theme.textOnAccent : Theme.inkSoft
-                    font { family: Theme.font; pixelSize: 10; weight: Font.Bold; letterSpacing: 0.6 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(10); weight: Font.Bold; letterSpacing: 0.6 }
                 }
             }
             Column {
@@ -55,13 +55,13 @@ BarPanel {
                     elide: Text.ElideRight
                     text: Keyboard.nameOf(entry.modelData)
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                 }
                 Text {
                     visible: text !== ""
                     text: Keyboard.arrangementOf(entry.modelData)
                     color: Theme.inkFaint
-                    font { family: Theme.mono; pixelSize: 10 }
+                    font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                 }
             }
             Icon {
@@ -76,8 +76,9 @@ BarPanel {
                 strokes: "M3.5 8.4l3 3 6-6.6"
             }
 
-            TapHandler {
-                onTapped: {
+            Press {
+                name: Keyboard.nameOf(entry.modelData)
+                onActivated: {
                     Keyboard.select(entry.index);
                     panel.dismissed();
                 }

@@ -1,0 +1,20 @@
+{
+  "screenReader": false,
+  "zoom": false,
+  "zoomLevel": 2,
+  "colorFilter": "None",
+  "cursorSize": "Default",
+  "stickyKeys": false,
+  "slowKeys": false,
+  "slowKeysDelay": 300,
+  "bounceKeys": false,
+  "bounceKeysDelay": 300,
+  "mouseKeys": false,
+  "dwellClick": false,
+  "dwellTime": 1200,
+  "onScreenKeyboard": false,
+  "monoAudio": false,
+  "flashAlerts": false,
+  "notificationTime": 5,
+  "liveCaptions": false
+}

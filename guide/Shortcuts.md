@@ -46,6 +46,18 @@ Moving a window past the last workspace makes a new one, up to eight.
 | Ctrl+Alt+Delete | System menu |
 | Super+Space, Super+Shift+Space | Next or previous keyboard layout, for every window or, as Settings > Keyboard chooses, only the one in use |
 | Super+/ | Keyboard shortcuts |
+| Super+B | Move to the bars: the arrows go between their items, Enter opens one, Escape goes back |
+
+## Accessibility
+
+The first three work on the login and lock screens too.
+
+| Shortcut | Action |
+|---|---|
+| Super+Alt+S | Turn the screen reader on or off |
+| Super+Alt+8 | Turn zoom on or off |
+| Super+= / Super+- | Zoom in or out |
+| Super+K | Show or hide the on-screen keyboard |
 
 ## Screenshots and recordings
 

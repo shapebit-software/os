@@ -2,8 +2,9 @@
 -- showing SDDM's greeter full screen (sddm.conf.d/10-login.conf). Weston,
 -- SDDM's usual one, draws no cursor: it tells the greeter that the pointer
 -- entered without a serial, and Qt sets a cursor only with one.
--- Nothing else is configured: no shortcuts, no animations, and the night color
--- of the boot splash behind the greeter until it draws.
+-- Nothing else is configured: no animations, and the night color of the boot
+-- splash behind the greeter until it draws; the only shortcuts are
+-- accessibility's, where its package is (packages/accessibility/login.lua).
 hl.config({
     general    = { gaps_in = 0, gaps_out = 0, border_size = 0 },
     decoration = { rounding = 0, shadow = { enabled = false }, blur = { enabled = false } },
@@ -19,3 +20,5 @@ hl.config({
 })
 
 hl.window_rule({ match = { class = ".*" }, fullscreen = true })
+
+pcall(dofile, "/usr/share/desktop/accessibility/login.lua")

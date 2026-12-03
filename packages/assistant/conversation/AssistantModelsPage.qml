@@ -96,7 +96,7 @@ Column {
             anchors { left: parent.left; right: parent.right; leftMargin: 12; rightMargin: 12; verticalCenter: parent.verticalCenter }
             color: Theme.textStrong
             selectionColor: Theme.accent
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             clip: true
 
             Text {
@@ -112,10 +112,11 @@ Column {
         signal tapped
 
         color: Theme.accent
-        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-        TapHandler {
-            onTapped: parent.tapped()
+        Press {
+            name: parent.text
+            onActivated: parent.tapped()
         }
         HoverHandler {
             cursorShape: Qt.PointingHandCursor
@@ -126,7 +127,7 @@ Column {
         width: page.width - 32
         wrapMode: Text.Wrap
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     
     Text {
@@ -138,7 +139,7 @@ Column {
                 ? " An online model gets what you ask, and what the assistant reads for it, on its provider's servers, under your account there."
                 : " No online AI provider is enabled.")
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     // Every model.
@@ -174,7 +175,7 @@ Column {
                         anchors.centerIn: parent
                         text: row.modelData.mark
                         color: Theme.textOnAccent
-                        font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Bold }
                     }
                 }
                 Column {
@@ -189,14 +190,14 @@ Column {
                         elide: Text.ElideRight
                         text: row.modelData.name
                         color: Theme.textStrong
-                        font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                     }
                     Text {
                         width: parent.width
                         wrapMode: Text.Wrap
                         text: page.describe(row.modelData)
                         color: Theme.textMuted
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                     }
                 }
                 Row {
@@ -208,7 +209,7 @@ Column {
                         visible: row.current
                         text: "In use"
                         color: Theme.textBody
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                     }
                     Link {
                         visible: !row.current
@@ -247,7 +248,7 @@ Column {
                     elide: Text.ElideRight
                     text: `ChatGPT · ${Assistant.chatgpt?.email || "signed in"}`
                     color: Theme.textStrong
-                    font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                 }
                 Text {
                     width: parent.width
@@ -255,7 +256,7 @@ Column {
                     text: "Using your ChatGPT plan: what the assistant asks counts toward its usage limits, "
                         + "and is never billed otherwise."
                     color: Theme.textMuted
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
             }
             Row {
@@ -285,7 +286,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: "Add a model"
             color: Theme.textStrong
-            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.DemiBold }
         }
         DialogButton {
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }

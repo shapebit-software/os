@@ -60,7 +60,7 @@ Column {
         height: 16
         text: page.busy ? "Changing…" : page.message
         color: page.message && page.message !== "Name changed" ? Theme.dangerInk : Theme.textBody
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     DialogButton {
         strong: true

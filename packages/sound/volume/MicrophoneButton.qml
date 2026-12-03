@@ -38,7 +38,7 @@ BarButton {
             height: (meter.lower - meter.upper) * Math.min(1, Audio.level)
             clip: true
 
-            Behavior on height { NumberAnimation { duration: 90 } }
+            Behavior on height { NumberAnimation { duration: Theme.duration(90) } }
 
             Icon {
                 y: -parent.y

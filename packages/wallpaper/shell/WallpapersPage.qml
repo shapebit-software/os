@@ -65,7 +65,7 @@ Column {
 
     component Heading: Text {
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
     }
 
     Text {
@@ -74,7 +74,7 @@ Column {
         text: WallpaperSettings.busy ? qsTr("Adding…") : page.message
         wrapMode: Text.Wrap
         color: WallpaperSettings.busy ? Theme.textMuted : Theme.dangerInk
-        font { family: Theme.font; pixelSize: 12 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     // All of them.
@@ -149,16 +149,15 @@ Column {
                     color: Theme.textMuted
                     strokes: "M6 1.5v9M1.5 6h9"
                 }
-                TapHandler {
+                Press {
+                    name: qsTr("Add a wallpaper")
                     enabled: !WallpaperSettings.busy
-                    onTapped: page.addOwn()
+                    onActivated: page.addOwn()
                 }
                 HoverHandler {
                     id: addHover
                     cursorShape: Qt.PointingHandCursor
                 }
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("Add a wallpaper")
             }
         }
     }
@@ -188,21 +187,20 @@ Column {
             Text {
                 text: "‹"
                 color: Theme.accentText
-                font { family: Theme.font; pixelSize: 15; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.Medium }
 
-                TapHandler {
-                    onTapped: page.open("")
+                Press {
+                    name: qsTr("All wallpapers")
+                    onActivated: page.open("")
                 }
                 HoverHandler {
                     cursorShape: Qt.PointingHandCursor
                 }
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("All wallpapers")
             }
             Text {
                 text: WallpaperSettings.titleOf(page.opened)
                 color: Theme.textStrong
-                font { family: Theme.font; pixelSize: 14; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.fontSize(14); weight: Font.Medium }
             }
         }
 
@@ -266,7 +264,7 @@ Column {
             text: WallpaperSettings.creditOf(page.opened)
             wrapMode: Text.Wrap
             color: Theme.textFaint
-            font { family: Theme.font; pixelSize: 11 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(11) }
         }
     }
 }

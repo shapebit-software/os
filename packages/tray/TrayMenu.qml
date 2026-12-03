@@ -92,7 +92,7 @@ BarPanel {
             width: parent.width - x - (row.submenu ? 26 : 10)
             elide: Text.ElideRight
             color: row.back ? Theme.inkSoft : Theme.ink
-            font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
         }
         Icon {
             anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
@@ -103,8 +103,9 @@ BarPanel {
             strokes: "M6.4 3.6L10.8 8l-4.4 4.4"
         }
 
-        TapHandler {
-            onTapped: row.picked()
+        Press {
+            name: row.text ?? ""
+            onActivated: row.picked()
         }
         HoverHandler {
             id: rowHover

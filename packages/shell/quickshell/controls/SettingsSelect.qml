@@ -1,4 +1,5 @@
 // A drop-down list in Settings, for choices too long to show side by side.
+// Qt's ComboBox takes the keyboard: Space opens it, the arrows choose.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
@@ -11,18 +12,26 @@ ComboBox {
     // Each option is [label, value].
     property var options: []
     property var selected
+    // What it chooses, for a screen reader, such as its row's label.
+    property string name
     signal picked(var value)
+
+    Accessible.name: name
 
     model: options.map(o => o[0])
     currentIndex: options.findIndex(o => o[1] === selected)
     onActivated: index => picked(options[index][1])
     implicitWidth: Math.max(120, contentItem.implicitWidth + 40)
     implicitHeight: 30
-    font { family: Theme.font; pixelSize: 12 }
+    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
 
     background: Rectangle {
         color: Theme.surface
         border.color: select.hovered ? Theme.lineHover : Theme.lineStrong
+
+        FocusRing {
+            visible: select.visualFocus
+        }
     }
     contentItem: Text {
         leftPadding: 10

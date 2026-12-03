@@ -161,7 +161,7 @@ PanelWindow {
                         elide: Text.ElideRight
                         text: window.request?.title || (window.saving ? "Save File" : "Open File")
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 15; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
                     }
 
                     Repeater {
@@ -194,11 +194,12 @@ PanelWindow {
                                 elide: Text.ElideRight
                                 text: place.modelData.name
                                 color: Theme.ink
-                                font { family: Theme.font; pixelSize: 13; weight: place.current ? Font.Medium : Font.Normal }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: place.current ? Font.Medium : Font.Normal }
                             }
 
-                            TapHandler {
-                                onTapped: window.browse(place.modelData.path)
+                            Press {
+                                name: place.modelData.name
+                                onActivated: window.browse(place.modelData.path)
                             }
                             HoverHandler {
                                 id: placeHover
@@ -246,10 +247,11 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             text: (index ? "  ›  " : "") + modelData.name
                             color: last ? Theme.ink : crumbHover.hovered ? Theme.accentText : Theme.inkFaint
-                            font { family: Theme.font; pixelSize: 13; weight: last ? Font.Medium : Font.Normal }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: last ? Font.Medium : Font.Normal }
 
-                            TapHandler {
-                                onTapped: window.browse(crumb.modelData.path)
+                            Press {
+                                name: crumb.modelData.name
+                                onActivated: window.browse(crumb.modelData.path)
                             }
                             HoverHandler {
                                 id: crumbHover
@@ -275,6 +277,11 @@ PanelWindow {
                 boundsBehavior: Flickable.StopAtBounds
                 currentIndex: -1
                 highlightMoveDuration: 0
+                // Tab reaches it; the arrows choose in it, Enter opens or
+                // accepts, Backspace goes up.
+                activeFocusOnTab: true
+                Accessible.role: Accessible.List
+                Accessible.name: "Files"
 
                 Keys.onReturnPressed: window.accept()
                 Keys.onEnterPressed: window.accept()
@@ -313,6 +320,11 @@ PanelWindow {
                     width: ListView.view.width
                     height: 32
                     color: chosen ? Theme.accentSoft : Theme.veil(rowHover.hovered ? 0.05 : 0)
+                    border.width: ListView.isCurrentItem && list.activeFocus ? 2 : 0
+                    border.color: Theme.accent
+                    Accessible.role: Accessible.ListItem
+                    Accessible.name: row.fileIsDir ? `Folder ${row.fileName}` : row.fileName
+                    Accessible.selected: row.chosen
 
                     Icon {
                         x: 10
@@ -331,7 +343,7 @@ PanelWindow {
                         elide: Text.ElideMiddle
                         text: row.fileName
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 13 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                     }
                     Text {
                         id: details
@@ -340,7 +352,7 @@ PanelWindow {
                         text: (row.fileIsDir ? "" : window.sizeText(row.fileSize) + "   ")
                             + row.fileModified.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
                         color: Theme.inkFaint
-                        font { family: Theme.mono; pixelSize: 11 }
+                        font { family: Theme.mono; pixelSize: Theme.fontSize(11) }
                     }
 
                     TapHandler {
@@ -374,7 +386,7 @@ PanelWindow {
                     visible: list.count === 0
                     text: window.folders ? "No folders here" : "Nothing here"
                     color: Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 13 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                 }
             }
 
@@ -409,7 +421,7 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         color: Theme.ink
                         selectionColor: Theme.accent
-                        font { family: Theme.font; pixelSize: 13 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                         clip: true
                         onTextEdited: window.replacing = false
                         onAccepted: window.accept()
@@ -433,7 +445,7 @@ PanelWindow {
                     text: window.replacing ? "Already exists"
                         : window.selected.length > 1 ? `${window.selected.length} selected` : ""
                     color: window.replacing ? Theme.danger : Theme.inkFaint
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
 
                 Row {
@@ -462,10 +474,11 @@ PanelWindow {
                                 anchors.centerIn: parent
                                 text: chip.modelData.name
                                 color: chip.current ? Theme.accentText : Theme.inkSoft
-                                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                                font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                             }
-                            TapHandler {
-                                onTapped: window.filterIndex = chip.index
+                            Press {
+                                name: chip.modelData.name
+                                onActivated: window.filterIndex = chip.index
                             }
                             HoverHandler {
                                 id: chipHover

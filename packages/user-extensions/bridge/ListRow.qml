@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
+import qs.controls
 import qs.services
 
 Column {
@@ -45,7 +46,7 @@ Column {
                     elide: Text.ElideRight
                     text: entry.modelData.label
                     color: Theme.textStrong
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 Text {
                     width: parent.width
@@ -53,11 +54,12 @@ Column {
                     elide: Text.ElideRight
                     text: entry.modelData.detail
                     color: Theme.textMuted
-                    font { family: Theme.font; pixelSize: 11 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                 }
             }
-            TapHandler {
-                onTapped: list.row?.pick(entry.modelData.id)
+            Press {
+                name: entry.modelData.label ?? ""
+                onActivated: list.row?.pick(entry.modelData.id)
             }
             HoverHandler {
                 id: hover

@@ -126,6 +126,7 @@ PanelWindow {
         anchors.fill: parent
         color: Theme.scrim(0.45)
 
+        // Pointer only: Escape closes the list too.
         TapHandler {
             onTapped: Shortcuts.listOn = ""
         }
@@ -158,6 +159,7 @@ PanelWindow {
         scale: Math.min(1, window.width * 0.94 / natural, window.height * 0.94 / (board.height + 2 * padding))
 
         // Clicks on the list stay in it.
+        // Pointer only: it only keeps clicks on the list from closing it.
         TapHandler {}
 
         Column {
@@ -176,7 +178,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Keyboard shortcuts"
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 16; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(16); weight: Font.DemiBold }
                 }
                 Repeater {
                     model: window.combinations
@@ -197,14 +199,17 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: chip.modelData || "No modifier"
                             color: chip.chosen ? Theme.textOnAccent : Theme.ink
-                            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                         }
                         HoverHandler {
                             id: chipHover
                             cursorShape: Qt.PointingHandCursor
                         }
-                        TapHandler {
-                            onTapped: window.choose(chip.modelData)
+                        Press {
+                            name: chip.modelData || "No modifier"
+                            checkable: true
+                            checked: chip.chosen
+                            onActivated: window.choose(chip.modelData)
                         }
                     }
                 }
@@ -236,7 +241,7 @@ PanelWindow {
                 text: shortcut ? `${[...shortcut.mods, window.hovered.label].join("+")}  —  ${shortcut.description}`
                     : "Hold modifiers, or choose them above, to see what the keys do with them."
                 color: shortcut ? Theme.ink : Theme.inkFaint
-                font { family: Theme.font; pixelSize: 13 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13) }
             }
         }
     }
@@ -272,7 +277,7 @@ PanelWindow {
                         y: 4
                         text: cap.modelData.label
                         color: cap.held ? Theme.textOnAccent : Theme.inkFaint
-                        font { family: Theme.mono; pixelSize: 10; weight: Font.DemiBold }
+                        font { family: Theme.mono; pixelSize: Theme.fontSize(10); weight: Font.DemiBold }
                     }
                     Text {
                         x: 5
@@ -285,7 +290,7 @@ PanelWindow {
                         elide: Text.ElideRight
                         lineHeight: 0.9
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 9; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(9); weight: Font.Medium }
                     }
                     HoverHandler {
                         onHoveredChanged: {

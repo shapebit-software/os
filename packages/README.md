@@ -12,7 +12,7 @@ How the computer works, from power-on to apps, and the packages of each part:
 | The system | [repositories](repositories/README.md), [homes](homes/) (encrypted homes), [network](network/), [sound](sound/README.md), [devices](devices/README.md), [updates](updates/README.md), [licenses](licenses/README.md) |
 | Its look | [colors](colors/README.md), [font](font/) |
 | Signing in and the session | [login](login/), [windows](windows/README.md) (the compositor), [portal](portal/), [lock](lock/README.md), [account](account/README.md), [clipboard](clipboard/README.md) |
-| The desktop | [shell](shell/README.md), the frame, and its extensions: [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [clock](clock/README.md), [dictation](dictation/README.md), [downloads](downloads/README.md), [extras](extras/), [language](language/README.md), [notifications](notifications/README.md), [tray](tray/README.md), [wallpaper](wallpaper/README.md), [welcome](welcome/README.md), [user-extensions](user-extensions/README.md) (the person's own), and the extensions of the packages above |
+| The desktop | [shell](shell/README.md), the frame, and its extensions: [accessibility](accessibility/README.md), [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [clock](clock/README.md), [dictation](dictation/README.md), [downloads](downloads/README.md), [extras](extras/), [language](language/README.md), [notifications](notifications/README.md), [tray](tray/README.md), [wallpaper](wallpaper/README.md), [welcome](welcome/README.md), [user-extensions](user-extensions/README.md) (the person's own), and the extensions of the packages above |
 | Installing | [installer](installer/README.md), only on the medium |
 
 ## Building a package

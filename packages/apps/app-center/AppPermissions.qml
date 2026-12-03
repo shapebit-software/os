@@ -7,6 +7,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.controls
 import qs.services
 import "permissions.js" as Logic
 
@@ -40,7 +41,7 @@ Column {
     Text {
         text: "Permissions"
         color: Theme.textStrong
-        font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
     }
 
     Rectangle {
@@ -84,14 +85,14 @@ Column {
                         elide: Text.ElideRight
                         text: entry.title
                         color: Theme.textStrong
-                        font { family: Theme.font; pixelSize: 13 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                     }
                     Text {
                         width: parent.width
                         elide: Text.ElideRight
                         text: entry.detail
                         color: Theme.textMuted
-                        font { family: Theme.font; pixelSize: 11 }
+                        font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                     }
                 }
                 Row {
@@ -108,10 +109,11 @@ Column {
 
                             text: modelData[0]
                             color: Theme.accentText
-                            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-                            TapHandler {
-                                onTapped: parent.modelData[1]()
+                            Press {
+                                name: parent.modelData[0]
+                                onActivated: parent.modelData[1]()
                             }
                             HoverHandler {
                                 cursorShape: Qt.PointingHandCursor

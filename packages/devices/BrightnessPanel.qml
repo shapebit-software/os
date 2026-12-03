@@ -46,7 +46,7 @@ BarPanel {
                     elide: Text.ElideRight
                     text: "Built-in display"
                     color: Theme.inkSoft
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 Text {
                     id: percent
@@ -54,7 +54,7 @@ BarPanel {
                     anchors.baseline: name.baseline
                     text: Math.round(Brightness.value * 100) + "%"
                     color: Theme.inkFaint
-                    font { family: Theme.mono; pixelSize: 10 }
+                    font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                 }
             }
 

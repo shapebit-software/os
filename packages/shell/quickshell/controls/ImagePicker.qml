@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
+import qs.controls
 import qs.services
 
 Column {
@@ -21,10 +22,11 @@ Column {
         visible: images.folder.toString() !== "file://" + picker.home + "/Pictures"
         text: "‹ " + images.parentFolder.toString().split("/").pop()
         color: Theme.accentText
-        font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+        font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
-        TapHandler {
-            onTapped: images.folder = images.parentFolder
+        Press {
+            name: `Back to ${images.parentFolder.toString().split("/").pop()}`
+            onActivated: images.folder = images.parentFolder
         }
         HoverHandler {
             cursorShape: Qt.PointingHandCursor
@@ -84,11 +86,12 @@ Column {
                     elide: Text.ElideMiddle
                     text: tile.fileName + " ›"
                     color: Theme.textBody
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
 
-                TapHandler {
-                    onTapped: tile.fileIsDir ? images.folder = "file://" + tile.filePath : picker.picked(tile.filePath)
+                Press {
+                    name: tile.fileIsDir ? `Folder ${tile.fileName}` : tile.fileName
+                    onActivated: tile.fileIsDir ? images.folder = "file://" + tile.filePath : picker.picked(tile.filePath)
                 }
                 HoverHandler {
                     id: tileHover
@@ -102,6 +105,6 @@ Column {
         visible: images.status === FolderListModel.Ready && images.count === 0
         text: "No pictures in this folder"
         color: Theme.textMuted
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
 }

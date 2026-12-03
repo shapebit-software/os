@@ -34,7 +34,7 @@ BarItem {
             text: Time.barDatePattern ? Time.formatDate(time.date, Time.barDatePattern) : ""
             color: clock.wallpaperRoles.textBody
             opacity: 0.72
-            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
         }
         // On the day's baseline, so both sit on one line; as wide as its
         // widest digits, so what follows the clock holds still as the time
@@ -49,7 +49,7 @@ BarItem {
                 : Qt.formatTime(time.date, Time.barTimePattern)
             color: clock.wallpaperRoles.textBody
             lineHeight: 0.95
-            font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.DemiBold }
 
             TextMetrics {
                 id: widest

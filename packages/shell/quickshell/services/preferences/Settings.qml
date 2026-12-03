@@ -51,8 +51,19 @@ Singleton {
     property alias lightTheme: adapter.lightTheme
     property alias darkTheme: adapter.darkTheme
     // Less motion on the desktop: the wallpaper keeps still, and changes
-    // without clips or styles, a crossfade.
+    // without clips or styles, a crossfade; the shell's animations and the
+    // compositor's end at once (Theme.duration), and applications are asked
+    // to do the same.
     property alias reduceMotion: adapter.reduceMotion
+    // Settings > Accessibility (packages/accessibility): glass that hides
+    // what is behind it, bars with a fill of their own (Theme.solid); the
+    // themes with more contrast in place of the chosen ones; and the size of
+    // the shell's text, "Default", "Large", or "Larger" (Theme.textScale),
+    // which applications get too.
+    property alias reduceTransparency: adapter.reduceTransparency
+    property alias increaseContrast: adapter.increaseContrast
+    property alias textSize: adapter.textSize
+    readonly property var textSizes: ({ "Default": 1, "Large": 1.25, "Larger": 1.5 })
     // The bars, by name, each { label, edge, style, fill, size, screens }:
     // what Settings calls it, on which edge of the screen ("Top", "Bottom",
     // "Left", or "Right"), "band" across
@@ -94,6 +105,8 @@ Singleton {
     function apply() {
         Compositor.setGaps(gapSize);
         Compositor.setDecoration(windowCorners, windowDecoration);
+        Compositor.setAnimations(!reduceMotion);
+        accessibility.restart();
     }
 
     // Applications follow the appearance through GNOME's color scheme, which
@@ -113,6 +126,27 @@ Singleton {
             // get Adwaita-dark with the apps (packages/apps/flatpak/app-install).
             Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme",
                                      settings.darkAppearance ? "Adwaita-dark" : "Adwaita"]);
+        }
+    }
+
+    // What applications read of the accessibility settings, through GNOME's
+    // settings, which GTK, the portal (portal/backend), and Qt's GNOME theme
+    // follow: animations, high contrast, and the size of text.
+    onReduceMotionChanged: {
+        Compositor.setAnimations(!reduceMotion);
+        accessibility.restart();
+    }
+    onIncreaseContrastChanged: accessibility.restart()
+    onTextSizeChanged: accessibility.restart()
+    Timer {
+        id: accessibility
+
+        interval: 300
+        onTriggered: {
+            const set = (schema, key, value) => Quickshell.execDetached(["gsettings", "set", schema, key, value]);
+            set("org.gnome.desktop.interface", "enable-animations", String(!settings.reduceMotion));
+            set("org.gnome.desktop.a11y.interface", "high-contrast", String(settings.increaseContrast));
+            set("org.gnome.desktop.interface", "text-scaling-factor", String(settings.textSizes[settings.textSize] ?? 1));
         }
     }
 
@@ -145,6 +179,9 @@ Singleton {
             property string lightTheme
             property string darkTheme
             property bool reduceMotion
+            property bool reduceTransparency
+            property bool increaseContrast
+            property string textSize
             property var bars
             property var items
             property string quickActions

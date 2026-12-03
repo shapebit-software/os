@@ -87,7 +87,7 @@ Rectangle {
                     elide: Text.ElideRight
                     text: tile.modelData.label
                     color: Theme.textStrong
-                    font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                 }
                 Text {
                     width: parent.width
@@ -96,10 +96,12 @@ Rectangle {
                     text: [tile.primary ? "Primary" : "", tile.mirrors.length ? `Also on ${tile.mirrors.map(d => d.label).join(", ")}` : ""]
                         .filter(t => t).join(" · ")
                     color: Theme.textMuted
-                    font { family: Theme.font; pixelSize: 11 }
+                    font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                 }
             }
 
+            // Pointer only: dragging places the displays; the rows below, Primary
+            // display and Mirror, are the keyboard's.
             MouseArea {
                 property point from
                 property bool moved

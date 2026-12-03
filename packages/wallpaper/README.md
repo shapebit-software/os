@@ -40,7 +40,7 @@ extension, which chooses it.
   wallpaper itself plays ([Clip](Wallpaper/Clip.qml), apart, so that only
   it needs Qt Multimedia), a moving state's animation or video over its
   poster ([Loop](Wallpaper/Loop.qml)), playing while the shell lets it
-  (WallpaperSettings.motionAllowed, Settings > Appearance > Reduce motion),
+  (WallpaperSettings.motionAllowed, Settings > Accessibility > Reduce motion),
   and an adaptive wallpaper's layers over it,
   moving or fading by the sun ([Layers](Wallpaper/Layers.qml)); [Choice](Wallpaper/Choice.qml) reads a person's
   choice, for the login screen; [Tone](Wallpaper/Tone.qml) measures a

@@ -45,7 +45,7 @@ Column {
             height: (item.message.role === "action" ? card.height : item.message.role === "user" ? bubble.height : said.height) + 2 * pad
             opacity: list.bubbles && Logic.dimmed(index, list.shown.length, list.scrolled) && !itemHover.hovered ? 0.45 : 1
 
-            Behavior on opacity { NumberAnimation { duration: 140 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.duration(140) } }
 
             // The bubble's card.
             PopoverFrame {
@@ -94,14 +94,14 @@ Column {
                     text: `${item.message.spoken ? "Said, with " : "With "}${words}`
                     color: Theme.inkSoft
                     elide: Text.ElideRight
-                    font { family: Theme.mono; pixelSize: 10 }
+                    font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                 }
                 Text {
                     visible: item.message.state === "queued"
                     anchors { right: parent.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
                     text: "Waiting"
                     color: Theme.inkFaint
-                    font { family: Theme.mono; pixelSize: 10 }
+                    font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                 }
             }
             // The assistant's.

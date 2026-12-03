@@ -81,6 +81,8 @@ PanelWindow {
                 height: place.height
                 color: area.containsMouse || area.pressed ? Theme.sheen(0.22) : "transparent"
 
+                // Pointer only: there is no keyboard way to resize yet; the layouts
+                // (Super+W) arrange the tiles evenly.
                 MouseArea {
                     id: area
 

@@ -37,7 +37,7 @@ Item {
         color: Theme.accent
 
         Behavior on width {
-            NumberAnimation { duration: 90 }
+            NumberAnimation { duration: Theme.duration(90) }
         }
     }
 }

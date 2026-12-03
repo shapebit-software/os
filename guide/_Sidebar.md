@@ -5,6 +5,7 @@
 - [Desktop](Desktop.md)
   - [Shortcuts](Shortcuts.md)
   - [Themes](Themes.md)
+  - [Accessibility](Accessibility.md)
 - [Apps](Apps.md)
 - [Dictation](Dictation.md)
 - [Assistant](Assistant.md)

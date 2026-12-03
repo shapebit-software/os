@@ -23,7 +23,7 @@ BarPanel {
         text: panel.shown?.name ?? ""
         elide: Text.ElideRight
         color: Theme.textStrong
-        font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.DemiBold }
     }
     Repeater {
         model: panel.rows.length

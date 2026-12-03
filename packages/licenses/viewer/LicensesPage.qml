@@ -79,7 +79,7 @@ Column {
         wrapMode: Text.Wrap
         text: page.selected || page.opened?.name || "Licenses and notices for the system and its supported model downloads."
         color: Theme.textBody
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
     Row {
         spacing: 12
@@ -113,7 +113,7 @@ Column {
             anchors { fill: parent; margins: 10 }
             color: Theme.textStrong
             selectionColor: Theme.accent
-            font { family: Theme.font; pixelSize: 13 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13) }
             clip: true
         }
         Text {
@@ -121,7 +121,7 @@ Column {
             visible: search.text === ""
             text: page.opened ? "Find a notice" : "Find a component"
             color: Theme.textMuted
-            font { family: Theme.font; pixelSize: 13 }
+            font { family: Theme.font; pixelSize: Theme.fontSize(13) }
         }
     }
     Text {
@@ -130,7 +130,7 @@ Column {
         wrapMode: Text.Wrap
         text: page.problem
         color: Theme.danger
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
     ListView {
         id: list
@@ -154,17 +154,18 @@ Column {
                 text: entry.modelData.name
                 elide: Text.ElideMiddle
                 color: Theme.textStrong
-                font { family: Theme.font; pixelSize: 13 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(13) }
             }
             Text {
                 id: count
                 anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                 text: page.opened ? "Read" : `${entry.modelData.files.length} files`
                 color: Theme.textMuted
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
-            TapHandler {
-                onTapped: {
+            Press {
+                name: entry.modelData.name
+                onActivated: {
                     if (page.opened) {
                         page.open(entry.modelData.path);
                     } else {
@@ -190,6 +191,6 @@ Column {
         wrapMode: TextEdit.Wrap
         color: Theme.textBody
         selectionColor: Theme.accent
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
 }
