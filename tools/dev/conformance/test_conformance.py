@@ -76,9 +76,12 @@ def test_a_converted_file_counts_for_licenses_not_for_installing(tmp_path):
     feature = tmp_path / "demo"
     (feature / "pictures").mkdir(parents=True)
     (feature / "pictures" / "sky.png").write_text("png")
+    (feature / "pictures" / "sea.png").write_text("png")
     (feature / "demo.spec").write_text("Name: shapebit-demo\nLicense: MIT\n")
+    # A list that goes on in the next line, as make reads it.
     (feature / "Makefile").write_text(textwrap.dedent("""\
-        CONVERTED := pictures/*.png
+        CONVERTED := pictures/sky.png \\
+          pictures/sea.png
         install:
         \tmkdir -p $(DESTDIR)/usr/share/demo && echo jpg > $(DESTDIR)/usr/share/demo/sky.jpg
         """))

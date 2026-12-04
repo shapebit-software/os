@@ -13,8 +13,10 @@ libexec  := $(usr)/libexec/desktop
 
 BUILD_ONLY := pictures/build.py backgrounds/LICENSE
 # The pictures, the originals, which the system has as JPEGs: one wallpaper
-# each, or in a folder, an adaptive wallpaper's.
-CONVERTED := backgrounds/*.png backgrounds/*.jpg backgrounds/*.jpeg backgrounds/*/*.png backgrounds/*/*.jpg backgrounds/*/*.jpeg backgrounds/*/wallpaper.json
+# each, or in a folder, an adaptive wallpaper's; and its catalogs, installed
+# compiled (packages/language/README.md).
+CONVERTED := backgrounds/*.png backgrounds/*.jpg backgrounds/*.jpeg backgrounds/*/*.png backgrounds/*/*.jpg backgrounds/*/*.jpeg backgrounds/*/wallpaper.json \
+  translations/*.po
 
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
@@ -55,7 +57,9 @@ lint: ## Lint this package's QML
 # A new build replaces the old whole, so a stopped or a second build leaves
 # none half done.
 built    := build/backgrounds
-originals := $(shell find backgrounds -type f -not -path '*/.git*' 2>/dev/null)
+# Only what the build reads, as CONVERTED names it: another file, such as one
+# whose name has a space, which Make cannot name, is not the build's.
+originals := $(wildcard $(filter backgrounds/%,$(CONVERTED)))
 
 $(built)/backgrounds.json: $(originals) pictures/build.py manifest/manifest.py
 	rm -rf $(built).new
@@ -82,3 +86,12 @@ install: $(built)/backgrounds.json ## Install into DESTDIR
 	install -Dm644 -t $(data)/shell/wallpaper $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
 	install -Dm644 shell/extension.qml $(data)/shell/extensions/wallpaper.qml
 	install -Dm644 defaults.json $(data)/shell/wallpaper/defaults.json
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/wallpaper.qm; done
+	# Its helpers' words in each language, compiled (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/locale/$$l/LC_MESSAGES; \
+	  msgfmt --use-fuzzy -o $(data)/locale/$$l/LC_MESSAGES/wallpaper.mo $$po; done

@@ -30,7 +30,10 @@ Rectangle {
     Keys.onEnterPressed: toggled()
 
     Rectangle {
-        x: control.on ? 15 : 2
+        id: knob
+
+        // On at the end: the left, where the windows mirror.
+        x: Mirror.x(knob, control.on ? 15 : 2)
         y: 2
         width: 13
         height: 13

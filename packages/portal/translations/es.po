@@ -1,0 +1,145 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: es\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "Carpeta personal"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "Guardar archivo"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "Abrir archivo"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "Archivos"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "No hay carpetas aquí"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "No hay nada aquí"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "Nombre"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "Ya existe"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n seleccionado"
+msgstr[1] "%n seleccionados"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "Ninguna aplicación puede abrir esto."
+
+#, fuzzy
+msgid "An application"
+msgstr "Una aplicación"
+
+#, fuzzy, python-brace-format
+msgid "Open “{filename}” with"
+msgstr "Abrir «{filename}» con"
+
+#, fuzzy
+msgid "Open with"
+msgstr "Abrir con"
+
+#, fuzzy
+msgid "Open"
+msgstr "Abrir"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, fuzzy
+msgid "Allow"
+msgstr "Permitir"
+
+#, fuzzy
+msgid "Deny"
+msgstr "Denegar"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "¿Compartir tus datos?"
+
+#, fuzzy, python-brace-format
+msgid "{app} asks for your name and picture."
+msgstr "{app} pide tu nombre y tu imagen."
+
+#, fuzzy
+msgid "Share"
+msgstr "Compartir"
+
+#, fuzzy, python-brace-format
+msgid "{app} is running in the background"
+msgstr "{app} se está ejecutando en segundo plano"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "No tiene ventanas abiertas. Puede seguir ejecutándose o salir."
+
+#, fuzzy
+msgid "Quit"
+msgstr "Salir"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "¿Añadir a Aplicaciones?"
+
+#, fuzzy, python-brace-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app} añade un lanzador a Aplicaciones."
+
+#, fuzzy
+msgid "Name"
+msgstr "Nombre"
+
+#, fuzzy
+msgid "Add"
+msgstr "Añadir"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "¿Establecer como fondo de pantalla?"
+
+#, fuzzy, python-brace-format
+msgid "{app} sets the wallpaper."
+msgstr "{app} establece el fondo de pantalla."
+
+#, fuzzy
+msgid "Set"
+msgstr "Establecer"

@@ -9,6 +9,8 @@ share    := $(usr)/share
 systemd  := $(usr)/lib/systemd
 userunit := $(systemd)/user
 data     := $(share)/desktop
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
 
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
@@ -47,3 +49,8 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(userunit) shell.service shell-safe.service
 	install -d $(userunit)/graphical-session.target.wants
 	ln -sf ../shell.service $(userunit)/graphical-session.target.wants/shell.service
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/shell.qm; done

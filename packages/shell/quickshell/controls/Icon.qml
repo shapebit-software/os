@@ -19,6 +19,14 @@ Item {
     // The grid; wider icons (the input language) are 20 wide.
     property real gridWidth: 16
     property real gridHeight: 16
+    // An icon that points a way, such as back, a chevron to a page, or undo:
+    // mirrored where the window is, for a language written right to left.
+    property bool directional
+
+    transform: Scale {
+        origin.x: icon.width / 2
+        xScale: icon.directional && icon.LayoutMirroring.enabled ? -1 : 1
+    }
 
     // As wide as the grid's shape at the height drawn, so it centers.
     implicitWidth: height * gridWidth / gridHeight

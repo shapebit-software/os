@@ -5,6 +5,7 @@
 // or devices,
 // Welcome's step that joins a network, and the connection agent, which joins
 // networks with a password and pairs devices (Connectivity.qml).
+pragma Translator: "network"
 import QtQuick
 import Quickshell.Networking
 import qs.network
@@ -21,31 +22,31 @@ Extension {
     name: "network"
     api: 2
     sections: [
-        { id: "network", name: "Wi-Fi & Network", icon: icon, group: "devices", after: "mouse", rows: [
-            ...(Connectivity.wired.length ? [{ label: "Ethernet", detail: "Wired connection",
+        { id: "network", name: qsTr("Wi-Fi & Network"), icon: icon, group: "devices", after: "mouse", rows: [
+            ...(Connectivity.wired.length ? [{ label: qsTr("Ethernet"), detail: qsTr("Wired connection"),
               value: Connectivity.wiredConnected ? "Connected" : "Disconnected" }] : []),
-            ...(Connectivity.wifi ? [{ label: "Wi-Fi", detail: Connectivity.wifiDetail, kind: "toggle",
+            ...(Connectivity.wifi ? [{ label: qsTr("Wi-Fi"), detail: Connectivity.wifiDetail, kind: "toggle",
               on: Networking.wifiEnabled, toggle: () => Connectivity.toggleWifi() }] : []),
-            ...(Connectivity.wifi && Networking.wifiEnabled ? [{ label: "Wi-Fi networks",
-              detail: "Join, disconnect, or forget networks", value: "Manage", open: () => Extensions.openPage("wifi") }] : []),
+            ...(Connectivity.wifi && Networking.wifiEnabled ? [{ label: qsTr("Wi-Fi networks"),
+              detail: qsTr("Join, disconnect, or forget networks"), value: qsTr("Manage"), open: () => Extensions.openPage("wifi") }] : []),
         ] },
         // Only where the computer has Bluetooth.
-        ...(Connectivity.adapter ? [{ id: "bluetooth", name: "Bluetooth", icon: bluetoothIcon, group: "devices", after: "network", rows: [
-            { label: "Bluetooth", detail: Connectivity.bluetoothDetail, kind: "toggle",
+        ...(Connectivity.adapter ? [{ id: "bluetooth", name: qsTr("Bluetooth"), icon: bluetoothIcon, group: "devices", after: "network", rows: [
+            { label: qsTr("Bluetooth"), detail: Connectivity.bluetoothDetail, kind: "toggle",
               on: Connectivity.adapter.enabled, toggle: () => Connectivity.toggleBluetooth() },
-            ...(Connectivity.adapter.enabled ? [{ label: "Bluetooth devices",
-              detail: "Pair, connect, or forget devices", value: "Manage", open: () => Extensions.openPage("bluetooth") }] : []),
+            ...(Connectivity.adapter.enabled ? [{ label: qsTr("Bluetooth devices"),
+              detail: qsTr("Pair, connect, or forget devices"), value: qsTr("Manage"), open: () => Extensions.openPage("bluetooth") }] : []),
         ] }] : []),
     ]
     pages: ({
-        "wifi": { title: "Wi-Fi networks", section: "network", component: wifiPage },
-        "bluetooth": { title: "Bluetooth devices", section: "bluetooth", component: bluetoothPage },
+        "wifi": { title: qsTr("Wi-Fi networks"), section: "network", component: wifiPage },
+        "bluetooth": { title: qsTr("Bluetooth devices"), section: "bluetooth", component: bluetoothPage },
     })
-    items: ({ network: { label: "Network", icon: icon, component: barButton, panel: panel,
+    items: ({ network: { label: qsTr("Network"), icon: icon, component: barButton, panel: panel,
         place: { bar: "system", align: "end", order: 40 } } })
     welcome: [
-        { id: "network", order: 0, title: "Connect to the internet", shown: Setup.startedOffline, component: step,
-          text: Setup.online ? "You're connected." : "Join a Wi-Fi network to install a browser. You can do it later from the network panel." },
+        { id: "network", order: 0, title: qsTr("Connect to the internet"), shown: Setup.startedOffline, component: step,
+          text: Setup.online ? qsTr("You're connected.") : qsTr("Join a Wi-Fi network to install a browser. You can do it later from the network panel.") },
     ]
 
     property Component barButton: Component { NetworkBarButton {} }

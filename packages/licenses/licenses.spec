@@ -21,6 +21,13 @@ Vendor:         ShapeBit
 Source0:        licenses.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
+# Its helper's words in the person's language come from desktop_translations
+# where shapebit-language is, as on the desktop; the medium, without it, has
+# them in English.
 
 %description
 The reader of every component's license texts that
@@ -65,8 +72,10 @@ python3 notices/collect.py %{buildroot} %{cache}
 %files -f notices.files
 %license own/*
 %{_libexecdir}/desktop/licenses
+%{_datadir}/desktop/locale/*/LC_MESSAGES/licenses.mo
 
 %files shell
 %license own/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/licenses/
 %{_datadir}/desktop/shell/extensions/licenses.qml
+%{_datadir}/desktop/translations/*/licenses.qm

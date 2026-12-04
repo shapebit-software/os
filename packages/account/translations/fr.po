@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "Se déconnecter ?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "Redémarrer et mettre à jour ?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "Redémarrer ?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "Redémarrer"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "Éteindre ?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "Éteindre"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "Paramètres"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "Verrouiller"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "Mettre en veille"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "Redémarrer pour mettre à jour"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "Les applications ouvertes vont se fermer, et le travail non enregistré peut être perdu."
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "Annuler"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "Les mots de passe sont différents"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "Trop faible : %1"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Their home will have %1, encrypted with their password."
+msgstr "Son dossier personnel aura %1, chiffré avec son mot de passe."
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "Nom, par exemple Claire Martin"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "Nom d'utilisateur, pour se connecter"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "Son mot de passe"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "Son mot de passe, de nouveau"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "Ajouter"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "Authentification requise"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "Vérification…"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "Mot de passe"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "Mot de passe de %1"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "Mot de passe incorrect"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "Annuler"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "Nom modifié"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "Le mot de passe est incorrect"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "Nom"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "Ton mot de passe"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "Modifier le nom"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "Les nouveaux mots de passe sont différents"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password"
+msgstr "Mot de passe actuel"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "Nouveau mot de passe, de nouveau"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "Modifier le mot de passe"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "Le mot de passe actuel est incorrect"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "Trop faible : %1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "Mot de passe modifié"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "Modifier"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "Modifier l'image"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "Menu système"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "Compte"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "Image"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "Affichée sur l'écran de verrouillage et dans le menu système"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "Nom"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · affichée sur l'écran de verrouillage et dans le menu système"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "Modifier"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "Mot de passe"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "Déverrouille la session et le dossier personnel"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "Utilisateurs"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "Ajouter un utilisateur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "Un dossier personnel à lui, chiffré avec son mot de passe"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "Ajouter"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has no room for another home: the first takes what updates do not need, until homes share the disk"
+msgstr "Le disque n'a pas de place pour un autre dossier personnel : le premier prend ce dont les mises à jour n'ont pas besoin, jusqu'à ce que les dossiers personnels partagent le disque"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "Choisir une image"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "Modifier le nom"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "Modifier le mot de passe"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "Utilisateur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "Administrateur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "L'ordinateur en a besoin d'un ; crée-en un autre d'abord"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "Type de compte"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "Standard"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "Installe les mises à jour du système et modifie ce qui appartient à l'ordinateur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "Utilise l'ordinateur"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "Supprimer le dossier personnel de %1"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "Supprimer"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "Ses fichiers, applications et paramètres disparaissent définitivement ; cette action est irréversible"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "Retirer"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "Le retire, avec son dossier personnel et tous ses fichiers"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "Cela n'a pas fonctionné"

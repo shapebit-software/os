@@ -30,6 +30,10 @@ pub struct Session<'a> {
     pub runtime: &'a Path,
     pub wayland: &'a str,
     pub lang: &'a str,
+    /// LC_MESSAGES and LANGUAGE, the person's language, so that an extension
+    /// speaks it; empty when the session has none.
+    pub messages: &'a str,
+    pub language: &'a str,
 }
 
 fn push(args: &mut Vec<String>, items: &[&str]) {
@@ -130,6 +134,11 @@ pub fn command(manifest: &Manifest, data: &Path, session: &Session, unit: Option
             "1",
         ],
     );
+    for (name, value) in [("LC_MESSAGES", session.messages), ("LANGUAGE", session.language)] {
+        if !value.is_empty() {
+            push(&mut args, &["--setenv", name, value]);
+        }
+    }
     for permission in &manifest.permissions {
         match permission {
             Permission::Network => push(&mut args, &["--share-net"]),
@@ -190,6 +199,8 @@ mod tests {
             runtime: Path::new("/run/user/1000"),
             wayland: "wayland-1",
             lang: "C.UTF-8",
+            messages: "",
+            language: "",
         }
     }
 
@@ -243,5 +254,19 @@ mod tests {
         assert!(line.contains("--ro-bind /run/user/1000/wayland-1 /run/user/wayland-0"));
         assert!(line.contains("--bind-try /home/ann/Music /data/Music"));
         assert!(line.contains("--ro-bind-try /home/ann/Documents /data/Documents"));
+    }
+
+    #[test]
+    fn it_speaks_the_persons_language() {
+        let line = joined(&command(&manifest(vec![]), Path::new("/data-dir"), &session(), None));
+        assert!(line.contains("--setenv LANG C.UTF-8"));
+        assert!(!line.contains("LC_MESSAGES") && !line.contains("LANGUAGE"));
+        let polish = Session {
+            messages: "pl_PL.UTF-8",
+            language: "pl:en",
+            ..session()
+        };
+        let line = joined(&command(&manifest(vec![]), Path::new("/data-dir"), &polish, None));
+        assert!(line.contains("--setenv LC_MESSAGES pl_PL.UTF-8") && line.contains("--setenv LANGUAGE pl:en"));
     }
 }

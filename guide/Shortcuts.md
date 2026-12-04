@@ -44,7 +44,7 @@ Moving a window past the last workspace makes a new one, up to eight.
 | Super+I | Settings |
 | Super+L | Lock the screen |
 | Ctrl+Alt+Delete | System menu |
-| Super+Space, Super+Shift+Space | Next or previous keyboard layout, for every window or, as Settings > Keyboard chooses, only the one in use |
+| Super+Space, Super+Shift+Space | Next or previous keyboard in Settings > Keyboard, a layout or an input method such as Chinese (Pinyin), for every window or, as Settings chooses, only the one in use |
 | Super+/ | Keyboard shortcuts |
 | Super+B | Move to the bars: the arrows go between their items, Enter opens one, Escape goes back |
 

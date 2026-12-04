@@ -6,6 +6,7 @@
 // pill there shows the time; a click on it stops the recording
 // (Extensions.activity). While an extension listens or writes down what was
 // said, a pill there shows it (Extensions.activity), as its button on a bar would.
+// The screen's corner, in every language: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
@@ -177,5 +178,9 @@ PanelWindow {
         HoverHandler {
             cursorShape: Qt.PointingHandCursor
         }
+    }
+
+    NotMirrored {
+        item: corner.contentItem
     }
 }

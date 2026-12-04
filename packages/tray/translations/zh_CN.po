@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "TrayMenu|"
+msgid "Back"
+msgstr "返回"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Background apps"
+msgstr "后台应用"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Icons"
+msgstr "图标"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side, or stacked until the pointer is on them"
+msgstr "并排，或堆叠直到指针移到上面"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side"
+msgstr "并排"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Stacked"
+msgstr "堆叠"

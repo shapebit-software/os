@@ -14,6 +14,9 @@ BUILD_ONLY := notices/collect.py
 # Others' license texts, which the License tag does not name.
 NOTICES    := notices
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -54,3 +57,12 @@ install: ## Install into DESTDIR
 	install -Dm644 viewer/extension.qml $(data)/shell/extensions/licenses.qml
 # The texts that no source RPM of their package holds (notices/collect.py).
 	for f in $$(cd notices && find . -mindepth 2 -type f -not -path '*/__pycache__/*'); do install -Dm644 notices/$$f $(share)/licenses/$$f; done
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/licenses.qm; done
+	# Its helpers' words in each language, compiled (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/locale/$$l/LC_MESSAGES; \
+	  msgfmt --use-fuzzy -o $(data)/locale/$$l/LC_MESSAGES/licenses.mo $$po; done

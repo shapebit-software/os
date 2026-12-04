@@ -159,7 +159,7 @@ Singleton {
         if (socket?.connected)
             request({ op: "tidy", id, text });
         else
-            tidied({ id, error: "The assistant isn't running." });
+            tidied({ id, error: qsTr("The assistant isn't running.") });
     }
     property real level
     property string notice
@@ -175,8 +175,8 @@ Singleton {
     // That an AI answers, wherever the assistant is used: people must know (the EU's
     // AI Act, article 50).
     readonly property string disclosure: model?.where === "online"
-        ? `Answers come from ${providers[model?.provider]?.name ?? "an online AI model"}, online, and can be wrong.`
-        : "Answers come from an AI model on this computer, and can be wrong."
+        ? qsTr("Answers come from %1, online, and can be wrong.").arg(providers[model?.provider]?.name ?? qsTr("an online AI model"))
+        : qsTr("Answers come from an AI model on this computer, and can be wrong.")
 
     function request(fields: var) {
         if (!socket?.connected)
@@ -375,8 +375,8 @@ Singleton {
         const why = Logic.cannotListen(Lock.locked, Authorization.asking, Dictation.active, Dictation.available,
             Audio.input !== null, ready);
         if (why === "" && Audio.input.audio?.muted)
-            return "Microphone is muted";
-        return why === "download" ? "Needs a download" : why === "microphone" ? "No microphone" : why === "" ? "" : " ";
+            return qsTr("Microphone is muted");
+        return why === "download" ? qsTr("Needs a download") : why === "microphone" ? qsTr("No microphone") : why === "" ? "" : " ";
     }
 
     // Voice mode, started by a double tap on Super or a right click on the
@@ -499,11 +499,11 @@ Singleton {
         const why = Logic.cannotListen(Lock.locked, Authorization.asking, Dictation.active, Dictation.available,
             Audio.input !== null, ready);
         if (why === "" && Audio.input.audio?.muted)
-            notice = "Microphone is muted";
+            notice = qsTr("Microphone is muted");
         else if (why === "download")
-            notice = "Needs a download";
+            notice = qsTr("Needs a download");
         else if (why === "microphone")
-            notice = "No microphone";
+            notice = qsTr("No microphone");
         // The button says why not; nothing opens, as Super may only have
         // been held on the way to a shortcut.
         if (why !== "" || notice !== "")
@@ -550,9 +550,9 @@ Singleton {
         } else if (message.state === "writing") {
             voice = "writing";
         } else if (message.state === "nothing") {
-            notice = "Didn't catch that";
+            notice = qsTr("Didn't catch that");
         } else if (message.state === "failed") {
-            notice = "Couldn't hear that";
+            notice = qsTr("Couldn't hear that");
         } else if (message.state === "done" && voice !== "") {
             // With the selection and the window as they are now.
             selection.then = message.text;

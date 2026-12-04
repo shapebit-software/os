@@ -34,6 +34,7 @@ BarButton {
             border.color: icon.color
 
             Rectangle {
+                // A battery's picture, the same in every language: not mirrored.
                 x: 2
                 y: 2
                 width: (parent.width - 4) * Math.max(0.08, Battery.percent / 100)
@@ -65,6 +66,7 @@ BarButton {
             }
         }
         Rectangle {
+            // Its tip: not mirrored.
             x: body.width + 1
             anchors.verticalCenter: parent.verticalCenter
             width: 2

@@ -24,15 +24,15 @@ Row {
         text: !extra.info ? ""
             : extra.progress?.state === "failed" ? extra.progress.note
             : extra.working ? (extra.progress.percent > 0 ? `${extra.progress.note} ${extra.progress.percent}%` : extra.progress.note)
-            : extra.info.installed ? "Installed"
-            : !Extras.writable ? "An administrator can download this"
+            : extra.info.installed ? qsTr("Installed")
+            : !Extras.writable ? qsTr("An administrator can download this")
             : Extras.sizeOf(extra.info)
         color: extra.progress?.state === "failed" ? Theme.danger : Theme.textBody
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     DialogButton {
         visible: extra.info !== null && !extra.working && Extras.writable
-        text: !extra.info ? "" : extra.info.installed ? "Remove" : extra.progress ? "Try again" : "Download"
+        text: !extra.info ? "" : extra.info.installed ? qsTr("Remove") : extra.progress ? qsTr("Try again") : qsTr("Download")
         onActivated: extra.info.installed ? Extras.remove(extra.info.id) : Extras.install(extra.info.id)
     }
 }

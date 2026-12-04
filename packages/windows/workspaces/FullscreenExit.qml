@@ -1,5 +1,6 @@
 // The way out of full screen on one screen: while a window covers it, the
 // pointer in the top right corner shows a button that ends full screen.
+// The screen's corner, in every language: not mirrored.
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
@@ -71,5 +72,9 @@ PanelWindow {
             id: buttonHover
             cursorShape: Qt.PointingHandCursor
         }
+    }
+
+    NotMirrored {
+        item: corner.contentItem
     }
 }

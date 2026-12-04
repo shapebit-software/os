@@ -16,10 +16,10 @@ path = "**"
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# Code that other programs embed: the QML module Colors, and the helper for
-# writing a user extension.
+# Code that other programs embed: the QML modules Themes and Translations,
+# and the helper for writing a user extension.
 [[annotations]]
-path = ["packages/themes/**", "packages/user-extensions/sdk/**"]
+path = ["packages/themes/**", "packages/language/Translations/**", "packages/language/test_language.py", "packages/user-extensions/sdk/**"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LGPL-3.0-or-later"
 
@@ -88,8 +88,14 @@ path = [
   "packages/accessibility/filters/*.frag",
   "packages/*/shortcuts.lua",
   "packages/*/defaults.json",
+  "packages/*/shell/defaults.json",
   "packages/splash/plymouth/boot.plymouth",
   "packages/apps/fedora.filter",
+  "packages/fonts/52-desktop-fonts.conf",
+  "packages/fonts/*.gschema.override",
+  "packages/input-methods/input-methods.service",
+  "packages/input-methods/environment.conf",
+  "packages/input-methods/fcitx5.conf",
   "packages/**/*.asc",
   "packages/**/*.pub",
   "packages/assistant/skills/*.md",
@@ -110,11 +116,6 @@ SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # Others' work.
-[[annotations]]
-path = ["packages/font/InstrumentSans.ttf", "packages/font/OFL.txt"]
-SPDX-FileCopyrightText = "2022 The Instrument Sans Project Authors"
-SPDX-License-Identifier = "OFL-1.1"
-
 [[annotations]]
 path = "packages/licenses/notices/shim-x64/COPYRIGHT"
 SPDX-FileCopyrightText = ["2012 Red Hat, Inc", "2009-2012 Intel Corporation"]

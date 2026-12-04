@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: es\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Lead"
+msgstr "Principal"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Dwindle"
+msgstr "Espiral"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Columns"
+msgstr "Columnas"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Center"
+msgstr "Centro"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Grid"
+msgstr "Cuadrícula"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Tabs"
+msgstr "Pestañas"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Rows"
+msgstr "Filas"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Accordion"
+msgstr "Acordeón"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "End full screen"
+msgstr "Salir de pantalla completa"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to workspace %1"
+msgstr "Mover al espacio de trabajo %1"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Move to a new workspace"
+msgstr "Mover a un espacio de trabajo nuevo"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to screen %1"
+msgstr "Mover a la pantalla %1"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Layout"
+msgstr "Disposición"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Close"
+msgstr "Cerrar"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Left and right change it"
+msgstr "Izquierda y derecha lo cambian"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Workspace %1%2"
+msgstr "Espacio de trabajo %1%2"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "%1 windows"
+msgstr "%1 ventanas"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Layout of workspace %1"
+msgstr "Disposición del espacio de trabajo %1"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Workspaces"
+msgstr "Espacios de trabajo"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Windows"
+msgstr "Ventanas"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Corners"
+msgstr "Esquinas"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shape of tiled windows"
+msgstr "Forma de las ventanas en mosaico"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Straight"
+msgstr "Rectas"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Rounded"
+msgstr "Redondeadas"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Decoration"
+msgstr "Decoración"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Edge treatment around windows"
+msgstr "Tratamiento del borde de las ventanas"
+
+#, fuzzy
+msgctxt "windows|decoration"
+msgid "None"
+msgstr "Ninguna"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Hairline"
+msgstr "Línea fina"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shadow"
+msgstr "Sombra"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Soft"
+msgstr "Suave"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Gaps"
+msgstr "Espacios"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Space between tiled windows"
+msgstr "Espacio entre las ventanas en mosaico"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Default layout"
+msgstr "Disposición predeterminada"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Used for new workspaces"
+msgstr "Se usa para los espacios de trabajo nuevos"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window"
+msgstr "Ventana siguiente"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window"
+msgstr "Ventana anterior"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window of the app"
+msgstr "Ventana siguiente de la aplicación"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window of the app"
+msgstr "Ventana anterior de la aplicación"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Close window"
+msgstr "Cerrar la ventana"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Window menu"
+msgstr "Menú de la ventana"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Focus "
+msgstr "Enfocar "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window "
+msgstr "Mover la ventana "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous workspace"
+msgstr "Espacio de trabajo anterior"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next workspace"
+msgstr "Espacio de trabajo siguiente"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to previous workspace"
+msgstr "Mover la ventana al espacio de trabajo anterior"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to next workspace"
+msgstr "Mover la ventana al espacio de trabajo siguiente"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Workspace "
+msgstr "Espacio de trabajo "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to workspace "
+msgstr "Mover la ventana al espacio de trabajo "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Settings"
+msgstr "Ajustes"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Lock"
+msgstr "Bloquear"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Apps"
+msgstr "Aplicaciones"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "System menu"
+msgstr "Menú del sistema"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "Atajos de teclado"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Bars"
+msgstr "Barras"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next keyboard layout"
+msgstr "Distribución de teclado siguiente"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous keyboard layout"
+msgstr "Distribución de teclado anterior"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume up"
+msgstr "Subir el volumen"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume down"
+msgstr "Bajar el volumen"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute"
+msgstr "Silenciar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute microphone"
+msgstr "Silenciar el micrófono"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Play or pause"
+msgstr "Reproducir o pausar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next track"
+msgstr "Pista siguiente"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous track"
+msgstr "Pista anterior"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness up"
+msgstr "Subir el brillo"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness down"
+msgstr "Bajar el brillo"

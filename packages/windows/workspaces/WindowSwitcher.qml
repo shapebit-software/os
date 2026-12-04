@@ -113,6 +113,7 @@ PanelWindow {
                         source: Quickshell.iconPath(tile.entry?.icon ?? "", "application-x-executable")
                     }
                     Text {
+                        // As wide as the tile less its margins: not mirrored.
                         x: 8
                         y: 66
                         width: parent.width - 16

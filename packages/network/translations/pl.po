@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Language: pl\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Disconnect"
+msgstr "Rozłącz"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Join"
+msgstr "Dołącz"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Unmark metered"
+msgstr "Usuń oznaczenie taryfowe"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Mark metered"
+msgstr "Oznacz jako taryfowe"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Forget"
+msgstr "Zapomnij"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Password"
+msgstr "Hasło"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for networks…"
+msgstr "Szukanie sieci…"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for devices…"
+msgstr "Szukanie urządzeń…"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Off"
+msgstr "Wył."
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Not connected"
+msgstr "Brak połączenia"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Looking for devices…"
+msgstr "Szukanie urządzeń…"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "No network devices"
+msgstr "Brak urządzeń sieciowych"
+
+#, fuzzy
+msgctxt "NetworkStep|"
+msgid "This computer has no Wi-Fi. Plug in a network cable to connect."
+msgstr "Ten komputer nie ma Wi-Fi. Podłącz kabel sieciowy, żeby się połączyć."
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Password"
+msgstr "Hasło"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Join"
+msgstr "Dołącz"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Looking for networks…"
+msgstr "Szukanie sieci…"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi & Network"
+msgstr "Wi-Fi i sieć"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wired connection"
+msgstr "Połączenie przewodowe"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi networks"
+msgstr "Sieci Wi-Fi"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join, disconnect, or forget networks"
+msgstr "Dołączaj do sieci, rozłączaj je lub zapominaj"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Manage"
+msgstr "Zarządzaj"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth devices"
+msgstr "Urządzenia Bluetooth"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Pair, connect, or forget devices"
+msgstr "Paruj, łącz lub zapominaj urządzenia"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Network"
+msgstr "Sieć"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Connect to the internet"
+msgstr "Połącz się z internetem"
+
+#, fuzzy
+msgctxt "network|"
+msgid "You're connected."
+msgstr "Masz połączenie."
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join a Wi-Fi network to install a browser. You can do it later from the network panel."
+msgstr "Dołącz do sieci Wi-Fi, żeby zainstalować przeglądarkę. Możesz to zrobić później z panelu sieci."

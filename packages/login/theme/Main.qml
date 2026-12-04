@@ -8,6 +8,11 @@ import Wallpaper
 Item {
     id: root
 
+    // The system's language written right to left, such as Arabic, mirrors
+    // the screen.
+    LayoutMirroring.enabled: Qt.locale().textDirection === Qt.RightToLeft
+    LayoutMirroring.childrenInherit: true
+
     property int userIndex: userModel.lastIndex
     // Without a list of users, the name is typed.
     readonly property var user: users.count > 0 ? users.objectAt(Math.max(0, userIndex)) : null
@@ -96,7 +101,8 @@ Item {
     }
 
     Row {
-        x: 14 * Theme.unit
+        anchors.left: parent.left
+        anchors.leftMargin: 14 * Theme.unit
         height: 44 * Theme.unit
         spacing: 8 * Theme.unit
 

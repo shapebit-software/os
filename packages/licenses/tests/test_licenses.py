@@ -1,5 +1,5 @@
 """Required notices must reach the image, not just exist in a build stage. The
-committed texts (packages/identity, packages/font) are checked beside them."""
+committed texts (packages/identity) are checked beside them."""
 
 import json
 
@@ -115,7 +115,7 @@ OWN = {"GPL-3.0-or-later", "LGPL-3.0-or-later", "MIT", "CC-BY-SA-4.0", "LicenseR
 
 
 def test_every_own_package_carries_its_licenses(sh, shapebits):
-    # Each in the package's own folder; the font is Instrument Sans, under the OFL. An image's composition, a
+    # Each in the package's own folder. An image's composition, a
     # metapackage, installs nothing, so it carries no text.
     assert shapebits
     for name in shapebits:
@@ -124,8 +124,6 @@ def test_every_own_package_carries_its_licenses(sh, shapebits):
         texts = sh("rpm -qL %s", name).split()
         license = sh("rpm -q --qf '%%{LICENSE}' %s", name)
         expected = {f"/usr/share/licenses/{name}/{i}.txt" for i in license.split(" AND ") if i in OWN}
-        if name == "shapebit-font":
-            expected = {"/usr/share/licenses/instrument-sans/OFL.txt"}
         assert expected and expected <= set(texts), name
 
 

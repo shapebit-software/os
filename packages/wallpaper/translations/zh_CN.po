@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "ShapeBit 壁纸 · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "壁纸：%1"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "无法添加"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "删除"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "确定删除 %1 吗？"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "删除 %1"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "添加壁纸"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "添加"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "图片和壁纸"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "正在添加…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "自适应"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "图片"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "所有壁纸"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "变化"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "壁纸"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "壁纸"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "四季"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "山谷"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "卵石"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "缎带"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "非洲"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "亚洲"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "澳大利亚"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "沙漠"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "欧洲"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "北方"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "北美洲"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "南美洲"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "热带"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "夜晚"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "暮光"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "低日"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "高日"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name} 超过 50 MB"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name} 不是可以显示的图片"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "{name} 包含超过 {count} 个文件"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name} 解压后超过 500 MB"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "{name} 中有一个文件位于其文件夹之外：{filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "{name} 没有 wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name} 超过 500 MB"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "不存在 {path}"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}：一张图片（PNG 或 JPEG），或一个包含 wallpaper.json 的文件夹或 .zip"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "没有名为 {name} 的壁纸"

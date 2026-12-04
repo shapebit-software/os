@@ -29,7 +29,8 @@ Column {
             color: optionHover.hovered ? Theme.veil(0.07) : "transparent"
 
             Text {
-                x: 8
+                anchors.left: parent.left
+                anchors.leftMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - 36
                 elide: Text.ElideRight

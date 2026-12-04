@@ -159,7 +159,7 @@ PanelWindow {
                         topPadding: 6
                         bottomPadding: 14
                         elide: Text.ElideRight
-                        text: window.request?.title || (window.saving ? "Save File" : "Open File")
+                        text: window.request?.title || (window.saving ? qsTr("Save File") : qsTr("Open File"))
                         color: Theme.ink
                         font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
                     }
@@ -178,7 +178,8 @@ PanelWindow {
                             color: current ? Theme.accentSoft : Theme.veil(placeHover.hovered ? 0.06 : 0)
 
                             Icon {
-                                x: 10
+                                anchors.left: parent.left
+                                anchors.leftMargin: 10
                                 anchors.verticalCenter: parent.verticalCenter
                                 height: 14
                                 capStyle: ShapePath.RoundCap
@@ -188,7 +189,8 @@ PanelWindow {
                                     : "M1.8 4.2v8.3a.7.7 0 0 0 .7.7h11a.7.7 0 0 0 .7-.7V5.9a.7.7 0 0 0-.7-.7H8L6.6 3.5H2.5a.7.7 0 0 0-.7.7z"
                             }
                             Text {
-                                x: 34
+                                anchors.left: parent.left
+                                anchors.leftMargin: 34
                                 width: parent.width - 42
                                 anchors.verticalCenter: parent.verticalCenter
                                 elide: Text.ElideRight
@@ -281,7 +283,7 @@ PanelWindow {
                 // accepts, Backspace goes up.
                 activeFocusOnTab: true
                 Accessible.role: Accessible.List
-                Accessible.name: "Files"
+                Accessible.name: qsTr("Files")
 
                 Keys.onReturnPressed: window.accept()
                 Keys.onEnterPressed: window.accept()
@@ -327,7 +329,8 @@ PanelWindow {
                     Accessible.selected: row.chosen
 
                     Icon {
-                        x: 10
+                        anchors.left: parent.left
+                        anchors.leftMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
                         height: 14
                         capStyle: ShapePath.RoundCap
@@ -337,7 +340,8 @@ PanelWindow {
                             : "M3.5 1.8h6l3 3v9.4h-9zM9.5 1.8v3h3"
                     }
                     Text {
-                        x: 34
+                        anchors.left: parent.left
+                        anchors.leftMargin: 34
                         width: parent.width - 34 - details.width - 20
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideMiddle
@@ -384,7 +388,7 @@ PanelWindow {
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0
-                    text: window.folders ? "No folders here" : "Nothing here"
+                    text: window.folders ? qsTr("No folders here") : qsTr("Nothing here")
                     color: Theme.inkFaint
                     font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                 }
@@ -407,9 +411,11 @@ PanelWindow {
                     id: field
 
                     visible: window.saving
-                    x: 18
+                    anchors.left: parent.left
+                    anchors.leftMargin: 18
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Math.min(280, buttons.x - x - filters.width - 24)
+                    // Up to the filters, before the buttons, 18 from the end.
+                    width: Math.min(280, parent.width - 18 - buttons.width - 18 - filters.width - 24)
                     height: 34
                     color: Theme.veil(0.06)
                     border.color: window.replacing ? Theme.danger : "transparent"
@@ -429,7 +435,7 @@ PanelWindow {
 
                         Text {
                             visible: !name.text
-                            text: "Name"
+                            text: qsTr("Name")
                             color: Theme.inkFaint
                             font: name.font
                         }
@@ -438,12 +444,13 @@ PanelWindow {
 
                 // Asking before replacing, otherwise how many are selected.
                 Text {
-                    x: window.saving ? field.x + field.width + 12 : 18
-                    width: buttons.x - x - filters.width - 24
+                    anchors.left: parent.left
+                    anchors.leftMargin: window.saving ? 18 + field.width + 12 : 18
+                    width: parent.width - 18 - buttons.width - anchors.leftMargin - filters.width - 24
                     anchors.verticalCenter: parent.verticalCenter
                     elide: Text.ElideRight
-                    text: window.replacing ? "Already exists"
-                        : window.selected.length > 1 ? `${window.selected.length} selected` : ""
+                    text: window.replacing ? qsTr("Already exists")
+                        : window.selected.length > 1 ? qsTr("%n selected", "", window.selected.length) : ""
                     color: window.replacing ? Theme.danger : Theme.inkFaint
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
@@ -495,7 +502,7 @@ PanelWindow {
                     spacing: 4
 
                     DialogButton {
-                        text: "Cancel"
+                        text: qsTr("Cancel")
                         onActivated: FileChooser.cancel()
                     }
                     DialogButton {

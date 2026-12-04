@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Language: ru\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "the network"
+msgstr "сеть"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "a window of its own"
+msgstr "собственное окно"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder, to change it"
+msgstr "твою папку «%1» с правом изменять"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder"
+msgstr "твою папку «%1»"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "Cannot start"
+msgstr "Не удаётся запустить"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for more: %1. Turn it on to allow."
+msgstr "Просит больше: %1. Включи, чтобы разрешить."
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Has %1"
+msgstr "Имеет %1"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for %1"
+msgstr "Просит %1"

@@ -26,6 +26,7 @@ Step {
 
         Column {
             id: list
+            // As wide as the list less its margins: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
@@ -80,6 +81,7 @@ Step {
                     }
                     RowLayout {
                         visible: entry.open
+                        // As wide as the entry less its margins: not mirrored.
                         x: 12
                         width: parent.width - 24
                         height: 54

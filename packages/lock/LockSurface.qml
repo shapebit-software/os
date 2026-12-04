@@ -93,6 +93,7 @@ Item {
 
         Column {
             id: column
+            // The menu is as wide as it and its border: not mirrored.
             x: 1
             y: 1
 
@@ -123,7 +124,8 @@ Item {
                     }
 
                     Text {
-                        x: 14 * surface.unit
+                        anchors.left: parent.left
+                        anchors.leftMargin: 14 * surface.unit
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.text
                         color: Theme.nightGlass.textStrong
@@ -167,7 +169,8 @@ Item {
     }
 
     Row {
-        x: 14 * surface.unit
+        anchors.left: parent.left
+        anchors.leftMargin: 14 * surface.unit
         height: 44 * surface.unit
         spacing: 8 * surface.unit
 
@@ -195,7 +198,7 @@ Item {
 
     IconButton {
         id: powerButton
-        name: "Power"
+        name: qsTr("Power")
         anchors { right: parent.right; rightMargin: 12 * surface.unit }
         y: 7 * surface.unit
         path: "M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"
@@ -205,9 +208,9 @@ Item {
         visible: surface.openMenu === "power"
         anchors { right: powerButton.right; top: powerButton.bottom; topMargin: 4 * surface.unit }
         entries: [
-            { text: "Suspend", run: () => surface.power("suspend") },
-            { text: "Restart", run: () => surface.power("reboot") },
-            { text: "Shut down", run: () => surface.power("poweroff") }
+            { text: qsTr("Suspend"), run: () => surface.power("suspend") },
+            { text: qsTr("Restart"), run: () => surface.power("reboot") },
+            { text: qsTr("Shut down"), run: () => surface.power("poweroff") }
         ]
     }
     // The input language.
@@ -236,7 +239,7 @@ Item {
     }
     IconButton {
         id: accessibilityButton
-        name: "Accessibility"
+        name: qsTr("Accessibility")
         anchors { right: language.left; rightMargin: 8 * surface.unit; verticalCenter: powerButton.verticalCenter }
         path: "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 6.6a.6.6 0 1 0 0 1.2a.6.6 0 1 0 0-1.2z"
             + "M7.5 10.2l4.5 1l4.5-1M12 11.2v3.3l-2.3 3.6M12 14.5l2.3 3.6"
@@ -246,7 +249,7 @@ Item {
         visible: surface.openMenu === "accessibility"
         anchors { right: accessibilityButton.right; top: accessibilityButton.bottom; topMargin: 4 * surface.unit }
         // Large text, and the accessibility extension's switches, where it is.
-        entries: [{ text: "Large text", checked: surface.unit > Theme.textScale,
+        entries: [{ text: qsTr("Large text"), checked: surface.unit > Theme.textScale,
                     run: () => surface.unit = surface.unit > Theme.textScale ? Theme.textScale : Theme.textScale * 1.25 },
                   ...(Extensions.provided("accessibility-switches") ?? [])]
     }
@@ -304,7 +307,7 @@ Item {
         IconButton {
             anchors { right: parent.right; rightMargin: 7 * surface.unit; verticalCenter: parent.verticalCenter }
             iconSize: 16 * surface.unit
-            name: surface.reveal ? "Hide password" : "Show password"
+            name: surface.reveal ? qsTr("Hide password") : qsTr("Show password")
             path: "M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"
                 + (surface.reveal ? "M4 4l16 16" : "")
             onClicked: surface.reveal = !surface.reveal
@@ -312,7 +315,7 @@ Item {
     }
     IconButton {
         anchors { left: field.right; verticalCenter: field.verticalCenter }
-        name: "Unlock"
+        name: qsTr("Unlock")
         width: 47 * surface.unit
         height: field.height
         fill: Theme.accent

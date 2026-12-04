@@ -51,7 +51,9 @@ on demand by `language-model@.socket`; the model itself is an
 - **AI disclosure** (EU AI Act, article 50): it always says that an AI
   answers, and that answers can be wrong.
 - **The prompt** stays the same between requests, so a local model keeps it
-  processed: instructions, actions, and the computer's facts; the time comes
+  processed: instructions, actions, and the computer's facts, among them the
+  desktop's language, which it answers in when a message's own is unclear
+  (otherwise it answers in the message's); the time comes
   from an action. Skills ([skills/](skills/)) keep it short: only their names
   and descriptions are in it, and the model reads one when needed. A skill can
   set the temperature (writing 0.8, everything else 0.2). Built-in skills are

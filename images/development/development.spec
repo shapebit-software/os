@@ -41,6 +41,11 @@ Requires:       qt6-qtdeclarative-devel
 Requires:       reuse
 Requires:       license-validate
 
+# Translations: lupdate writes the packages' catalogs from their QML, and
+# msgfmt checks them (packages/language/README.md).
+Requires:       qt6-linguist
+Requires:       gettext
+
 # testkit: pytest, and a bus of their own for dbusmock's made-up services;
 # QML's test runner (qt6-qtdeclarative-devel, above), ffmpeg for the
 # recordings, and the ChatGPT tests' signed identities.
@@ -78,6 +83,10 @@ Requires:       qemu-device-usb-host
 Requires:       edk2-ovmf
 Requires:       swtpm
 Requires:       openssh-clients
+# The simulator's hidden display (tools/dev/simulator): Mutter with no screen,
+# whose virtual monitor the compositor runs in, as in a window, for the shots;
+# its Wayland is new enough for Hyprland, as Weston's and cage's are not.
+Requires:       mutter
 
 %description
 ShapeBit's development image: what dev and the tests run with, beyond the

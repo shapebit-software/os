@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in pl, and its style (packages/language/README.md).
+# Address: ty (informal).
+# Buttons and menu items: the imperative (Zainstaluj, Usuń).
+# Quotes: „…”.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Ustawienia
+Workspace	obszar roboczy
+Window	okno
+App	aplikacja
+Extension	rozszerzenie
+Extras	dodatki
+Wallpaper	tapeta
+Theme	motyw
+Appearance	wygląd
+Dock	dok
+Panel	panel
+Assistant	asystent
+Model (AI)	model
+Skill (of the assistant)	umiejętność
+Downloads	pobrane
+Capture (screenshots and recordings)	przechwytywanie
+Screenshot	zrzut ekranu
+Recording	nagranie
+Dictation	dyktowanie
+Accessibility	ułatwienia dostępu
+Screen reader	czytnik ekranu
+On-screen keyboard	klawiatura ekranowa
+Do Not Disturb	Nie przeszkadzać
+Notification	powiadomienie
+Lock (the screen)	zablokuj
+Sign in	zaloguj się
+Sign out	wyloguj się
+Restart	uruchom ponownie
+Shut down	wyłącz
+Update	aktualizacja
+Install	zainstaluj
+Remove	usuń
+Password	hasło
+Recovery key	klucz odzyskiwania
+Administrator	administrator
+Account	konto
+Keyboard layout	układ klawiatury
+Language & Region	Język i region
+Formats	formaty
+Device	urządzenie
+Disk	dysk
+Your home (folder)	twój folder domowy
+Trash	kosz
+Clipboard	schowek
+Permission	uprawnienie
+Default	domyślny
+Computer	komputer
+Installer	instalator

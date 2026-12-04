@@ -49,7 +49,8 @@ Step {
 
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            x: 18
+            anchors.left: parent.left
+            anchors.leftMargin: 18
             spacing: 3
             Text {
                 objectName: "city"

@@ -3,6 +3,7 @@
 // while it is the one chosen. Under the pointer the desktop shows it for a
 // moment (Theme.previewTheme). One's own shows ×, on the pointer, which
 // then asks Delete.
+// A small picture of the theme's colors: not mirrored.
 import QtQuick
 import qs.controls
 import qs.services
@@ -43,6 +44,8 @@ Column {
             id: ground
 
             anchors.fill: parent
+            LayoutMirroring.enabled: false
+            LayoutMirroring.childrenInherit: true
             color: tile.window.background
             border.color: Theme.line
             clip: true
@@ -136,7 +139,7 @@ Column {
         }
 
         Press {
-            name: tile.theme.title
+            name: ThemeSettings.titleOf(tile.theme)
             onActivated: tile.chosen()
         }
         HoverHandler {
@@ -182,7 +185,7 @@ Column {
                 font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
             }
             Press {
-                name: tile.asking ? qsTr("Delete %1, sure?").arg(tile.theme.title) : qsTr("Delete %1").arg(tile.theme.title)
+                name: tile.asking ? qsTr("Delete %1, sure?").arg(ThemeSettings.titleOf(tile.theme)) : qsTr("Delete %1").arg(ThemeSettings.titleOf(tile.theme))
                 onActivated: {
                     if (tile.asking) {
                         tile.asking = false;
@@ -197,7 +200,7 @@ Column {
 
     Text {
         width: tile.width
-        text: tile.theme.title
+        text: ThemeSettings.titleOf(tile.theme)
         elide: Text.ElideRight
         color: tile.current ? Theme.textStrong : Theme.textMuted
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }

@@ -59,29 +59,29 @@ Singleton {
     // where there is no button.
     readonly property string status: {
         if (notice === "Needs a download")
-            return "Dictation needs a download · click to get it";
+            return qsTr("Dictation needs a download · click to get it");
         if (notice === "No microphone")
-            return "No microphone · click for Sound settings";
+            return qsTr("No microphone · click for Sound settings");
         if (notice === "Microphone is muted")
-            return "Microphone is muted · click to unmute and dictate";
+            return qsTr("Microphone is muted · click to unmute and dictate");
         if (notice)
             return notice;
         if (state === "failed")
-            return "It could not be written down";
+            return qsTr("It could not be written down");
         if (result?.inserted)
-            return "Inserted";
+            return qsTr("Inserted");
         if (result?.copied)
-            return "Copied";
+            return qsTr("Copied");
         if (writing)
-            return "Writing it down";
+            return qsTr("Writing it down");
         if (listening) {
-            const said = quiet ? "Can't hear you" : idle ? "Still listening" : onlyCopy ? "Dictating to copy" : "Dictating";
+            const said = quiet ? qsTr("Can't hear you") : idle ? qsTr("Still listening") : onlyCopy ? qsTr("Dictating to copy") : qsTr("Dictating");
             const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-            return `${said} ${time} · click to stop`;
+            return qsTr("%1 %2 · click to stop").arg(said).arg(time);
         }
         if (!available)
-            return "Dictation needs a download";
-        return "Dictate into this app · right click to only copy";
+            return qsTr("Dictation needs a download");
+        return qsTr("Dictate into this app · right click to only copy");
     }
     // Something the person should see without pointing at the button.
     readonly property bool telling: notice !== "" || quiet && listening || idle && listening || state === "failed"
@@ -249,7 +249,7 @@ Singleton {
         if (tidying !== "")
             return;
         if (!lastInserted) {
-            tidyNotice = "Nothing dictated to tidy up";
+            tidyNotice = qsTr("Nothing dictated to tidy up");
             return;
         }
         if (!pillAt)
@@ -298,7 +298,7 @@ Singleton {
     function copyTidied() {
         Quickshell.execDetached(["wl-copy", "--", tidied]);
         lastInserted = "";
-        tidyEnded("Tidied and copied: the text was no longer where it was dictated");
+        tidyEnded(qsTr("Tidied and copied: the text was no longer where it was dictated"));
     }
 
     IpcHandler {
@@ -396,7 +396,7 @@ Singleton {
                     }
                 } else if (state === "tidied") {
                     dictation.lastInserted = dictation.tidied;
-                    dictation.tidyEnded("Tidied up");
+                    dictation.tidyEnded(qsTr("Tidied up"));
                 }
             }
         }

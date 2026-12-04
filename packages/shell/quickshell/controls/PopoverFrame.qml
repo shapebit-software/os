@@ -39,6 +39,7 @@ Item {
 
         // The light along the top edge.
         Rectangle {
+            // As wide as the frame less its border: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
@@ -49,6 +50,7 @@ Item {
 
     Item {
         id: holder
+        // The frame is as wide as it and its padding: not mirrored.
         x: frame.padding
         y: frame.padding
         width: childrenRect.width

@@ -90,10 +90,10 @@ DEVICES        ?= camera
 # those on make's command line cross in MAKEFLAGS. They are this file's own,
 # set with ?= above (but ENGINE, which dev container sets there), the test settings
 # of testkit's machines.py, and those read elsewhere: test-system's IMAGE_DIGEST
-# and GUEST, and the simulator's SCENARIO.
+# and GUEST, the simulator's SCENARIO, and the shots' LANGUAGES and KEEP.
 export DEV_ENV := $(filter-out ENGINE,$(shell sed -n 's/^\([A-Z][A-Z0-9_]*\) *?=.*/\1/p' Makefile)) \
   $(shell sed -n '/^SETTINGS = {/,/^}/s/^ *"\([A-Z][A-Z0-9_]*\)":.*/\1/p' testkit/machines.py) \
-  IMAGE_DIGEST GUEST SCENARIO
+  IMAGE_DIGEST GUEST SCENARIO LANGUAGES KEEP
 export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE
 
 # Checks that run here leave no bytecode in the tree.
@@ -247,7 +247,8 @@ KEYS := $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.key $(KEYS_DIR)/$(SIGNING_KEY)-sec
 
 .PHONY: desktop themes lint validate check test test-unit test-integration test-system test-system-image \
   test-system-medium test-system-update test-e2e publish medium rpm pull-medium \
-  disk vm devices update-vm sync unsync watch simulate medium-vm ssh update-builds release-key
+  disk vm devices update-vm sync unsync watch simulate shots medium-vm ssh update-builds release-key \
+  translations translations-update
 
 desktop: $(DESKTOP_ARCHIVE) ## Build the desktop image with its signed UKI
 
@@ -277,18 +278,23 @@ QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Make
 SHELL_QML := $(shell $(DEV) lint --qml shell)
 QML_IMPORTS := $(shell $(DEV) lint --qml imports)
 EXTENSION_QML := $(shell $(DEV) lint --qml extensions)
+# Translations is a compiled module (packages/language): built first,
+# its folder is one to import from.
 lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
+	$(MAKE) -s -C packages/language build >/dev/null
 	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
-	  QML_IMPORTS="$(QML_IMPORTS)" EXTENSION_QML="$(EXTENSION_QML)" &&)) true
+	  QML_IMPORTS="$(QML_IMPORTS) $(CURDIR)/packages/language/build" EXTENSION_QML="$(EXTENSION_QML)" &&)) true
 	$(DEV) lint $(SCOPE)
 
-# Every file has a license (REUSE.toml, with reuse lint).
-validate: ## Validate the compositor configuration, the specs' Requires, and the licenses (of PACKAGE)
+# Every file has a license (REUSE.toml, with reuse lint); every catalog is
+# whole (tools/dev/translations).
+validate: ## Validate the compositor configuration, the specs' Requires, the licenses, and the catalogs (of PACKAGE)
 	$(if $(call scoped,windows),$(MAKE) -C packages/windows validate \
 	  SHORTCUTS="$(abspath $(filter-out packages/windows/%,$(wildcard packages/*/shortcuts.lua)))")
 	reuse lint --quiet
 	images/foundation/requires.sh --check
 	$(DEV) external licenses $(SCOPE)
+	$(DEV) translations check $(SCOPE)
 # Each submodule that is checked out, such as the wallpapers' pictures, at
 # the commit this one pins: else the build would take other pictures than the
 # commit's. One not checked out is left out, as a clone without it may be;
@@ -296,6 +302,14 @@ validate: ## Validate the compositor configuration, the specs' Requires, and the
 	git -c safe.directory='*' submodule status | awk '/^[+U]/ { print "error: " $$2 " is not at its pinned commit: git submodule update --init"; bad = 1 } END { exit bad }'
 
 check: lint validate test ## Lint, validate, and test: all that needs no image (of PACKAGE)
+
+# The packages' catalogs (packages/language/README.md): how much of each
+# language is translated, and writing them from the code, keeping what is
+# translated.
+translations: ## Show how much of each language is translated (of PACKAGE)
+	$(DEV) translations status $(SCOPE)
+translations-update: ## Write the catalogs from the code, keeping what is translated (of PACKAGE)
+	$(DEV) translations update $(SCOPE)
 
 test: test-unit test-integration ## Run the unit and integration tests (of PACKAGE)
 
@@ -373,6 +387,8 @@ watch: ## Sync as make sync does, at once and after every change to packages/ (P
 
 simulate: ## Run the tree's desktop in a window, on fake system services (SCENARIO=; tools/dev/simulator)
 	$(DEV) simulate
+shots: ## Take pictures of the desktop's surfaces in each language, hidden (LANGUAGES="en ar", SHOTS=names; tools/dev/simulator)
+	$(DEV) shots $(SHOTS)
 
 medium-vm: $(call need,medium) ## Boot the medium with a new disk in a window, to install by hand
 	$(MACHINES) install --window

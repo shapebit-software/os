@@ -2,8 +2,11 @@
 
 #include "names.h"
 
+#include <QCoreApplication>
 #include <QFile>
+#include <QGuiApplication>
 #include <QLocale>
+#include <QQmlEngine>
 
 #include <unistd.h>
 
@@ -70,6 +73,18 @@ QString Backend::languageName(const QString &locale)
     if (!name.isEmpty())
         name[0] = name.at(0).toUpper();
     return QStringLiteral("%1 (%2)").arg(name, QLocale::territoryToCode(language.territory()));
+}
+
+void Backend::setLanguage(const QString &locale)
+{
+    QCoreApplication::removeTranslator(&m_translator);
+    // For pl_PL.UTF-8, :/i18n/pl_PL.qm or :/i18n/pl.qm.
+    if (m_translator.load(QLocale(locale), {}, {}, QStringLiteral(":/i18n")))
+        QCoreApplication::installTranslator(&m_translator);
+    // Arabic runs right to left: the window mirrors (Main.qml).
+    QGuiApplication::setLayoutDirection(QLocale(locale).textDirection());
+    if (QQmlEngine *engine = qmlEngine(this))
+        engine->retranslate();
 }
 
 bool Backend::sendSecret(const QString &kind, const QString &text)

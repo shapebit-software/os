@@ -40,7 +40,8 @@ def declared_paths(feature, variable):
     makefile = feature / "Makefile"
     if not makefile.is_file():
         return set()
-    return {path.rstrip("/") for line in makefile.read_text().splitlines()
+    # A line may go on in the next, after a backslash, as make reads it.
+    return {path.rstrip("/") for line in makefile.read_text().replace("\\\n", " ").splitlines()
             if (match := re.fullmatch(rf"{variable}\s*:?=\s*(.*)", line))
             for path in match[1].split()}
 

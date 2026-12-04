@@ -2,6 +2,7 @@
 // one into place, where it snaps against the edge of another (Displays.snap),
 // or click it to change it with the settings below. The primary display has
 // a bar along its top, and a display that others mirror names them.
+// The displays stand where they are on the desk: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services
@@ -30,6 +31,8 @@ Rectangle {
     property var held: null
     readonly property var frame: held ?? live
 
+    LayoutMirroring.enabled: false
+    LayoutMirroring.childrenInherit: true
     height: 200
     clip: true
     color: Theme.fill
@@ -93,7 +96,7 @@ Rectangle {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
-                    text: [tile.primary ? "Primary" : "", tile.mirrors.length ? `Also on ${tile.mirrors.map(d => d.label).join(", ")}` : ""]
+                    text: [tile.primary ? qsTr("Primary") : "", tile.mirrors.length ? qsTr("Also on %1").arg(tile.mirrors.map(d => d.label).join(", ")) : ""]
                         .filter(t => t).join(" · ")
                     color: Theme.textMuted
                     font { family: Theme.font; pixelSize: Theme.fontSize(11) }

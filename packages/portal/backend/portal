@@ -28,6 +28,12 @@ import gi
 gi.require_version("GioUnix", "2.0")
 from gi.repository import Gio, GioUnix, GLib
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("portal").gettext if Translator else str
+
 BUS_NAME = "org.freedesktop.impl.portal.desktop.shell"
 OBJECT_PATH = "/org/freedesktop/portal/desktop"
 PORTAL = "org.freedesktop.impl.portal."
@@ -138,7 +144,7 @@ def mime_globs():
         with open(MIME_GLOBS) as lines:
             for line in lines:
                 if not line.startswith("#"):
-                    _, mime, glob = line.rstrip("\n").split(":")[:3]
+                    unused, mime, glob = line.rstrip("\n").split(":")[:3]
                     globs.setdefault(mime, []).append(glob)
     except OSError:
         pass
@@ -169,7 +175,7 @@ def file_question(method, title, options):
     """What the shell needs to show the file chooser."""
     filters = options.get("filters", [])
     current = options.get("current_filter")
-    globs = mime_globs() if any(kind == 1 for _, rules in filters for kind, _ in rules) else {}
+    globs = mime_globs() if any(kind == 1 for unused, rules in filters for kind, unused in rules) else {}
     question = {
         "portal": "file-chooser",
         "save": method == "SaveFile",
@@ -224,7 +230,7 @@ def app_info(app_id):
 
 def app_name(app_id):
     info = app_info(app_id)
-    return info.get_display_name() if info else app_id or "An application"
+    return info.get_display_name() if info else app_id or _("An application")
 
 
 def app_icon(app_id):
@@ -291,7 +297,7 @@ class Request:
 
         def answered(lines, result):
             try:
-                line, _ = lines.read_line_finish_utf8(result)
+                line, unused = lines.read_line_finish_utf8(result)
                 answer = json.loads(line or "{}")
             except (GLib.Error, ValueError):
                 answer = {}
@@ -305,7 +311,7 @@ class Request:
 
         def finished(process, result):
             try:
-                _, out, _ = process.communicate_finish(result)
+                unused, out, unused = process.communicate_finish(result)
                 ok = process.get_successful()
             except GLib.Error:
                 ok = False
@@ -364,14 +370,14 @@ def pick_color(request):
 
 
 def file_chooser(connection, method, parameters, invocation):
-    handle, _, _, title, options = parameters.unpack()
+    handle, unused, unused, title, options = parameters.unpack()
     filters = options.get("filters", [])
     Request(connection, invocation, handle).ask_shell(
         file_question(method, title, options), lambda answer: file_results(answer, filters))
 
 
 def screenshot(connection, method, parameters, invocation):
-    handle, _, _, options = parameters.unpack()
+    handle, unused, unused, options = parameters.unpack()
     request = Request(connection, invocation, handle)
     if method == "Screenshot":
         take_screenshot(request, options)
@@ -385,19 +391,19 @@ def app_chooser(connection, method, parameters, invocation):
         # The question keeps the applications it opened with.
         invocation.return_value(None)
         return
-    handle, _, _, choices, options = parameters.unpack()
+    handle, unused, unused, choices, options = parameters.unpack()
     filename = options.get("filename", "")
     content_type = options.get("content_type", "")
     question = {
         "portal": "question",
         "kind": "open-with",
-        "title": f"Open “{filename}” with" if filename else "Open with",
+        "title": _("Open “{filename}” with").format(filename=filename) if filename else _("Open with"),
         "subtitle": Gio.content_type_get_description(content_type) if filename and content_type else "",
         "body": "" if filename else options.get("uri", ""),
         "apps": choices,
         "app": options.get("last_choice", ""),
-        "grant": "Open",
-        "deny": "Cancel",
+        "grant": _("Open"),
+        "deny": _("Cancel"),
     }
 
     def results(answer):
@@ -415,7 +421,7 @@ def access(connection, method, parameters, invocation):
     """Whether an application may do something, such as use the camera; with
     choices the application offers, a box to tick or one option of several
     each."""
-    handle, app_id, _, title, subtitle, body, options = parameters.unpack()
+    handle, app_id, unused, title, subtitle, body, options = parameters.unpack()
     choices = options.get("choices", [])
     question = {
         "portal": "question",
@@ -424,8 +430,8 @@ def access(connection, method, parameters, invocation):
         "title": title,
         "subtitle": subtitle,
         "body": body,
-        "grant": options.get("grant_label", "") or "Allow",
-        "deny": options.get("deny_label", "") or "Deny",
+        "grant": options.get("grant_label", "") or _("Allow"),
+        "deny": options.get("deny_label", "") or _("Deny"),
         "choices": [{"id": id_, "label": label, "options": [{"id": o, "label": l} for o, l in offered], "value": value}
                     for id_, label, offered, value in choices],
     }
@@ -434,23 +440,23 @@ def access(connection, method, parameters, invocation):
         if not answer.get("granted"):
             return asked(answer), {}
         chosen = answer.get("choices", {})
-        return CHOSEN, {"choices": GLib.Variant("a(ss)", [(id_, str(chosen.get(id_, value))) for id_, _, _, value in choices])}
+        return CHOSEN, {"choices": GLib.Variant("a(ss)", [(id_, str(chosen.get(id_, value))) for id_, unused, unused, value in choices])}
 
     Request(connection, invocation, handle).ask_shell(question, results)
 
 
 def account(connection, method, parameters, invocation):
     """The person's name and picture, if they share them."""
-    handle, app_id, _, options = parameters.unpack()
+    handle, app_id, unused, options = parameters.unpack()
     question = {
         "portal": "question",
         "kind": "account",
         "icon": app_icon(app_id),
-        "title": "Share your details?",
-        "subtitle": f"{app_name(app_id)} asks for your name and picture.",
+        "title": _("Share your details?"),
+        "subtitle": _("{app} asks for your name and picture.").format(app=app_name(app_id)),
         "body": options.get("reason", ""),
-        "grant": "Share",
-        "deny": "Cancel",
+        "grant": _("Share"),
+        "deny": _("Cancel"),
     }
 
     def results(answer):
@@ -490,10 +496,10 @@ def background(connection, method, parameters, invocation):
         "portal": "question",
         "kind": "background",
         "icon": app_icon(app_id),
-        "title": f"{name or app_name(app_id)} is running in the background",
-        "body": "It has no windows open. It can go on running, or quit.",
-        "grant": "Allow",
-        "deny": "Quit",
+        "title": _("{app} is running in the background").format(app=name or app_name(app_id)),
+        "body": _("It has no windows open. It can go on running, or quit."),
+        "grant": _("Allow"),
+        "deny": _("Quit"),
     }
 
     # Allowed, forbidden, or, dismissed, allowed this time.
@@ -523,7 +529,7 @@ def watch_windows(connection):
 
     def line_read(lines, result, stream):
         try:
-            line, _ = lines.read_line_finish_utf8(result)
+            line, unused = lines.read_line_finish_utf8(result)
         except GLib.Error:
             return
         if line is None:
@@ -542,7 +548,7 @@ def dynamic_launcher(connection, method, parameters, invocation):
         # Launchers are added only through the question.
         invocation.return_value(GLib.Variant("(u)", (2,)))
         return
-    handle, app_id, _, name, _, options = parameters.unpack()
+    handle, app_id, unused, name, unused, options = parameters.unpack()
     icon = parameters.get_child_value(4)
     icon_name, image = icon_of(icon.get_variant(), invocation)
     question = {
@@ -550,12 +556,12 @@ def dynamic_launcher(connection, method, parameters, invocation):
         "kind": "launcher",
         "icon": icon_name or app_icon(app_id),
         "image": image,
-        "title": "Add to Apps?",
-        "subtitle": f"{app_name(app_id)} adds a launcher to Apps.",
+        "title": _("Add to Apps?"),
+        "subtitle": _("{app} adds a launcher to Apps.").format(app=app_name(app_id)),
         "body": options.get("target", "") if options.get("launcher_type", 1) == 2 else "",
-        "fields": [{"id": "name", "label": "Name", "value": name, "readOnly": not options.get("editable_name", True)}],
-        "grant": "Add",
-        "deny": "Cancel",
+        "fields": [{"id": "name", "label": _("Name"), "value": name, "readOnly": not options.get("editable_name", True)}],
+        "grant": _("Add"),
+        "deny": _("Cancel"),
     }
 
     def results(answer):
@@ -619,11 +625,11 @@ class Monitor:
 
 def inhibit(connection, method, parameters, invocation):
     if method == "Inhibit":
-        handle, app_id, _, flags, options = parameters.unpack()
+        handle, app_id, unused, flags, options = parameters.unpack()
         Inhibition(connection, handle, app_id, flags, options.get("reason", ""))
         invocation.return_value(None)
     elif method == "CreateMonitor":
-        handle, session, _, _ = parameters.unpack()
+        handle, session, unused, unused = parameters.unpack()
         Monitor(connection, session)
         invocation.return_value(GLib.Variant("(u)", (CHOSEN,)))
     else:
@@ -633,7 +639,7 @@ def inhibit(connection, method, parameters, invocation):
 def wallpaper(connection, method, parameters, invocation):
     """A picture an application sets as the wallpaper, kept as the shell's,
     asking first if the application wants the person to see it."""
-    handle, app_id, _, uri, options = parameters.unpack()
+    handle, app_id, unused, uri, options = parameters.unpack()
     request = Request(connection, invocation, handle, reply="(u)")
     source = Gio.File.new_for_uri(uri).get_path() or ""
     path = os.path.join(WALLPAPERS, f"{time.time_ns()}{os.path.splitext(source)[1]}")
@@ -649,10 +655,10 @@ def wallpaper(connection, method, parameters, invocation):
         "preview": options.get("show-preview", False),
         "icon": app_icon(app_id),
         "image": path,
-        "title": "Set as wallpaper?",
-        "subtitle": f"{app_name(app_id)} sets the wallpaper.",
-        "grant": "Set",
-        "deny": "Cancel",
+        "title": _("Set as wallpaper?"),
+        "subtitle": _("{app} sets the wallpaper.").format(app=app_name(app_id)),
+        "grant": _("Set"),
+        "deny": _("Cancel"),
     }
 
     # Only the picture set is kept.
@@ -833,13 +839,40 @@ def accent_color():
     return oklch(*accents["presets"].get(accent, accents["presets"][accents["default"]]))
 
 
+# GNOME's fonts, which name roles (packages/fonts), and the roles' names.
+FONT_KEYS = ("font-name", "document-font-name", "monospace-font-name")
+FONT_ROLES = {"system-ui", "sans-serif", "sans", "serif", "monospace"}
+# The person's fonts, which Settings writes (packages/fonts/shell/Fonts.qml).
+CHOSEN_FONTS = os.path.join(GLib.get_user_config_dir(), "fontconfig", "conf.d", "50-chosen-fonts.conf")
+
+
+def concrete_font(description):
+    """A font as GNOME's settings write it, such as "system-ui 11", with a
+    role's name as the family fontconfig finds for it, the person's choice
+    first, such as "IBM Plex Sans 11": Flatpak applications have the
+    computer's fonts but not its rules."""
+    family, unused, size = description.rpartition(" ")
+    if not family or not size.replace(".", "", 1).isdigit():
+        family, size = description, ""
+    if family.lower() not in FONT_ROLES:
+        return description
+    try:
+        # fc-match reads "a-b" as the family a at size b.
+        found = subprocess.run(["fc-match", "-f", "%{family[0]}", family.replace("-", "\\-")],
+                               capture_output=True, text=True, timeout=5, check=False).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return description
+    return f"{found} {size}".strip() if found else description
+
+
 class Settings:
     """The settings applications follow: GNOME's, which GTK applications
-    read, such as the window buttons (window-buttons.gschema.override); and
-    the appearance: the color scheme, contrast, and motion, from GNOME's, and
-    the shell's accent."""
+    read, such as the window buttons (window-buttons.gschema.override), with
+    its fonts as families (concrete_font); and the appearance: the color
+    scheme, contrast, and motion, from GNOME's, and the shell's accent."""
 
     APPEARANCE = "org.freedesktop.appearance"
+    INTERFACE = "org.gnome.desktop.interface"
 
     def __init__(self, connection):
         self.connection = connection
@@ -854,6 +887,9 @@ class Settings:
         os.makedirs(os.path.dirname(SHELL_SETTINGS), exist_ok=True)
         self.monitor = Gio.File.new_for_path(SHELL_SETTINGS).monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, None)
         self.monitor.connect("changed", lambda *_: self.appearance_changed())
+        os.makedirs(os.path.dirname(CHOSEN_FONTS), exist_ok=True)
+        self.fonts_monitor = Gio.File.new_for_path(CHOSEN_FONTS).monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, None)
+        self.fonts_monitor.connect("changed", lambda *_: self.fonts_changed())
 
     def keys(self, namespace):
         return self.gnome[namespace].props.settings_schema.list_keys()
@@ -874,8 +910,14 @@ class Settings:
             "reduced-motion": GLib.Variant("u", int(self.flag("org.gnome.desktop.interface", "enable-animations") is False)),
         }
 
+    def value(self, namespace, key):
+        value = self.gnome[namespace].get_value(key)
+        if namespace == self.INTERFACE and key in FONT_KEYS:
+            return GLib.Variant("s", concrete_font(value.get_string()))
+        return value
+
     def namespaces(self):
-        found = {ns: {key: s.get_value(key) for key in self.keys(ns)} for ns, s in self.gnome.items()}
+        found = {ns: {key: self.value(ns, key) for key in self.keys(ns)} for ns in self.gnome}
         found[self.APPEARANCE] = self.appearance
         return found
 
@@ -900,8 +942,15 @@ class Settings:
                                     GLib.Variant("(ssv)", (namespace, key, value)))
 
     def on_changed(self, settings, key, namespace):
-        self.changed(namespace, key, settings.get_value(key))
+        self.changed(namespace, key, self.value(namespace, key))
         self.appearance_changed()
+
+    def fonts_changed(self):
+        if self.INTERFACE not in self.gnome:
+            return
+        for key in FONT_KEYS:
+            if self.gnome[self.INTERFACE].props.settings_schema.has_key(key):
+                self.changed(self.INTERFACE, key, self.value(self.INTERFACE, key))
 
     def appearance_changed(self):
         appearance = self.read_appearance()

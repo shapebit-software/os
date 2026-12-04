@@ -72,13 +72,13 @@ QList<Disk> parseDisks(const QByteArray &lsblkJson)
             disk.id = QStringLiteral("serial-") + serial;
 
         if (inUse(device))
-            disk.reason = QStringLiteral("In use by the running system");
+            disk.reason = QString::fromUtf8(QT_TRANSLATE_NOOP("Disks", "In use by the running system"));
         else if (device.value(QLatin1String("ro")).toBool())
-            disk.reason = QStringLiteral("Read-only");
+            disk.reason = QString::fromUtf8(QT_TRANSLATE_NOOP("Disks", "Read-only"));
         else if (disk.id.isEmpty())
-            disk.reason = QStringLiteral("Reports no serial number");
+            disk.reason = QString::fromUtf8(QT_TRANSLATE_NOOP("Disks", "Reports no serial number"));
         else if (disk.size < minimumDiskSize)
-            disk.reason = QStringLiteral("Smaller than 16 GiB");
+            disk.reason = QString::fromUtf8(QT_TRANSLATE_NOOP("Disks", "Smaller than 16 GiB"));
         disks.append(disk);
     }
     return disks;

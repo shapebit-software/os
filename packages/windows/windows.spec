@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        windows.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # The compositor and the session. Hyprland, its dialogs, hypridle,
 # xdg-desktop-portal-hyprland, and Quickshell come from a third-party COPR
 # (repositories/hyprland.repo); Fedora has no Hyprland.
@@ -54,3 +56,4 @@ layout menus, and Settings > Windows, the shell extension qs.windows.
 %license LICENSES/MIT.txt
 %{_datadir}/desktop/shell/windows/
 %{_datadir}/desktop/shell/extensions/windows.qml
+%{_datadir}/desktop/translations/*/windows.qm

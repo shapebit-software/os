@@ -18,9 +18,9 @@ BarPanel {
     // A system update waits for the restart (Extensions.provided, updates').
     readonly property bool updateReady: Extensions.provided("update-ready")?.() ?? false
     readonly property var confirmations: ({
-        logout: { title: "Log out?", label: "Log out" },
-        reboot: { title: updateReady ? "Restart and update?" : "Restart?", label: "Restart" },
-        poweroff: { title: "Shut down?", label: "Shut down" },
+        logout: { title: qsTr("Log out?"), label: qsTr("Log out") },
+        reboot: { title: updateReady ? qsTr("Restart and update?") : qsTr("Restart?"), label: qsTr("Restart") },
+        poweroff: { title: qsTr("Shut down?"), label: qsTr("Shut down") },
     })
 
     function act(action: string) {
@@ -69,16 +69,18 @@ BarPanel {
 
         Avatar {
             id: avatar
-            x: 6
+            anchors.left: parent.left
+            anchors.leftMargin: 6
             y: 6
             width: 40
             height: 40
             round: true
         }
         Column {
-            x: avatar.x + avatar.width + 12
+            anchors.left: avatar.right
+            anchors.leftMargin: 12
             anchors.verticalCenter: avatar.verticalCenter
-            width: parent.width - x - settingsButton.width - 4
+            width: parent.width - avatar.width - 18 - settingsButton.width - 4
             spacing: 3
 
             Text {
@@ -122,7 +124,7 @@ BarPanel {
             }
 
             Press {
-                name: "Settings"
+                name: qsTr("Settings")
                 onActivated: panel.openSettings("account")
             }
             HoverHandler {
@@ -140,10 +142,10 @@ BarPanel {
 
         Repeater {
             model: [
-                { label: "Lock", action: "lock", icon: "M3.2 7.5a.5.5 0 0 1 .5-.5h8.6a.5.5 0 0 1 .5.5v5.8a.5.5 0 0 1-.5.5H3.7a.5.5 0 0 1-.5-.5zM5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" },
-                { label: "Suspend", action: "suspend", icon: "M12.8 9.6A5.4 5.4 0 1 1 6.4 3.2a4.3 4.3 0 0 0 6.4 6.4z" },
-                { label: panel.updateReady ? "Restart to update" : "Restart", action: "reboot", icon: "M13 8a5 5 0 1 1-1.5-3.6M11.8 1.8v2.8H9" },
-                { label: "Shut down", action: "poweroff", icon: "M8 1.8v5.6M4.6 4a5.2 5.2 0 1 0 6.8 0" },
+                { label: qsTr("Lock"), action: "lock", icon: "M3.2 7.5a.5.5 0 0 1 .5-.5h8.6a.5.5 0 0 1 .5.5v5.8a.5.5 0 0 1-.5.5H3.7a.5.5 0 0 1-.5-.5zM5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" },
+                { label: qsTr("Suspend"), action: "suspend", icon: "M12.8 9.6A5.4 5.4 0 1 1 6.4 3.2a4.3 4.3 0 0 0 6.4 6.4z" },
+                { label: panel.updateReady ? qsTr("Restart to update") : qsTr("Restart"), action: "reboot", icon: "M13 8a5 5 0 1 1-1.5-3.6M11.8 1.8v2.8H9" },
+                { label: qsTr("Shut down"), action: "poweroff", icon: "M8 1.8v5.6M4.6 4a5.2 5.2 0 1 0 6.8 0" },
             ]
 
             Rectangle {
@@ -202,17 +204,18 @@ BarPanel {
                 capStyle: ShapePath.RoundCap
                 color: Theme.ink
                 strokes: "M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10.5 5l3 3-3 3M13.5 8H6"
+                directional: true
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Log out"
+                text: qsTr("Log out")
                 color: Theme.ink
                 font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
         }
 
         Press {
-            name: "Log out"
+            name: qsTr("Log out")
             onActivated: panel.act("logout")
         }
         HoverHandler {
@@ -232,6 +235,7 @@ BarPanel {
         }
 
         Column {
+            // As wide as the panel less its margins: not mirrored.
             x: 6
             width: parent.width - 12
             topPadding: 6
@@ -245,7 +249,7 @@ BarPanel {
             Text {
                 width: parent.width
                 wrapMode: Text.WordWrap
-                text: "Open apps will close, and unsaved work in them may be lost."
+                text: qsTr("Open apps will close, and unsaved work in them may be lost.")
                 color: Theme.inkFaint
                 font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
@@ -255,7 +259,7 @@ BarPanel {
 
             ConfirmButton {
                 id: cancel
-                text: "Cancel"
+                text: qsTr("Cancel")
                 onActivated: panel.confirming = ""
             }
             ConfirmButton {

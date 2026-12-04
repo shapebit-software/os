@@ -9,11 +9,13 @@ Vendor:         ShapeBit
 Source0:        clock.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # Its user interface, in the shell (extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(clock)
 # Its settings are rows of Settings > Language & Region, the language's.
-Requires:       shapebit-language = %{version}-%{release}
+Requires:       shapebit-language-shell = %{version}-%{release}
 
 %description
 The clock on the shell's bars, how times and dates read across the

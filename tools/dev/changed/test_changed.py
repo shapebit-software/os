@@ -32,7 +32,7 @@ def test_the_testing_library_touches_everything():
 
 
 def test_a_package_without_dependents_only_touches_itself():
-    assert changed.touched(["packages/font/InstrumentSans.ttf"], GRAPH) == {"font"}
+    assert changed.touched(["packages/identity/Makefile"], GRAPH) == {"identity"}
 
 
 def test_dependencies_are_found_in_colocated_tests(tmp_path, monkeypatch):

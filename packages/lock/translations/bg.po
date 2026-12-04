@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Wrong password"
+msgstr "Грешна парола"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Could not check the password"
+msgstr "Паролата не можа да се провери"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Power"
+msgstr "Захранване"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Suspend"
+msgstr "Приспи"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Restart"
+msgstr "Рестартирай"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Shut down"
+msgstr "Изключи"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Accessibility"
+msgstr "Достъпност"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Large text"
+msgstr "Едър текст"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Hide password"
+msgstr "Скрий паролата"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Show password"
+msgstr "Покажи паролата"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Unlock"
+msgstr "Отключи"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 min"
+msgstr "1 мин"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "2 min"
+msgstr "2 мин"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "5 min"
+msgstr "5 мин"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "10 min"
+msgstr "10 мин"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "15 min"
+msgstr "15 мин"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "30 min"
+msgstr "30 мин"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 hour"
+msgstr "1 час"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Never"
+msgstr "Никога"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Lock automatically"
+msgstr "Автоматично заключване"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the screen has been idle"
+msgstr "След като екранът е бездействал"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "When idle"
+msgstr "При бездействие"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Turn screen off"
+msgstr "Изключи екрана"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend when plugged in"
+msgstr "Приспиване при захранване от мрежата"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend"
+msgstr "Приспи"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the computer has been idle; it locks first"
+msgstr "След като компютърът е бездействал; първо се заключва"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend on battery"
+msgstr "Приспиване на батерия"

@@ -264,7 +264,8 @@ def test_applications_show_no_window_buttons(sh):
 
 
 def test_monospace_font_is_installed(sh):
-    assert "JetBrains Mono" in sh("fc-list : family").splitlines()
+    # The shell's Theme.mono (packages/fonts).
+    assert sh("fc-match -f '%{family[0]}' monospace") == "IBM Plex Mono"
 
 
 def test_the_desktops_files_are_their_features_packages(sh):

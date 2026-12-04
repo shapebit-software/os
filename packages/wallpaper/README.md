@@ -11,7 +11,9 @@ extension, which chooses it.
   a folder with a `wallpaper.json`: states, each a picture with when it
   fits, by the season, the time of day, the sun's height, the clock, and the
   place, by the time zone. Four Seasons is the default; Pebbles shows in
-  place of a picture that cannot be shown, and in the installer.
+  place of a picture that cannot be shown, and in the installer. Their
+  titles, and the words of their states' names, are in English, and the
+  shell translates them (`WallpaperSettings.titleOf`); one's own keep theirs.
 - [pictures](pictures/): the build ([build.py](pictures/build.py)), which
   checks every wallpaper against the manifest's
   [schema](manifest/wallpaper-1.schema.json), installs each picture in

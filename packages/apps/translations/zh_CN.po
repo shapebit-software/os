@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Built in"
+msgstr "内置"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "For everyone"
+msgstr "供所有人使用"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Remove"
+msgstr "移除"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Install"
+msgstr "安装"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't remove it: %1"
+msgstr "无法移除：%1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't install it: %1"
+msgstr "无法安装：%1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Remove %1?"
+msgstr "要移除 %1 吗？"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "this app"
+msgstr "此应用"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Also delete its data and settings"
+msgstr "同时删除其数据和设置"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Can reach"
+msgstr "可访问"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "License"
+msgstr "许可证"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Website"
+msgstr "网站"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Banners, only the notifications' panel, or none"
+msgstr "横幅、仅通知面板，或不通知"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Checking…"
+msgstr "正在检查…"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Couldn't be checked"
+msgstr "无法检查"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Nothing beyond its own window"
+msgstr "仅限其自己的窗口"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Permissions"
+msgstr "权限"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Starts at sign-in"
+msgstr "登录时启动"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "It asked to, and runs in the background from then on"
+msgstr "它请求过，从此在后台运行"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allowed"
+msgstr "已允许"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Not allowed"
+msgstr "不允许"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Don't allow"
+msgstr "不允许"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allow"
+msgstr "允许"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Forget"
+msgstr "忘记"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Waiting"
+msgstr "等待中"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Apps couldn't be listed"
+msgstr "无法列出应用"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The list of apps couldn't be updated"
+msgstr "无法更新应用列表"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The search stopped"
+msgstr "搜索已停止"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Search"
+msgstr "搜索"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All apps"
+msgstr "所有应用"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Installed"
+msgstr "已安装"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Default apps"
+msgstr "默认应用"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Built in"
+msgstr "内置"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Install"
+msgstr "安装"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Remove"
+msgstr "移除"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Looking…"
+msgstr "正在查找…"
+
+#, fuzzy, qt-format
+msgctxt "AppsPage|"
+msgid "No apps match “%1”"
+msgstr "没有与“%1”匹配的应用"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps here"
+msgstr "这里没有应用"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps installed"
+msgstr "没有已安装的应用"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Show more"
+msgstr "显示更多"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Search apps"
+msgstr "搜索应用"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Previous page"
+msgstr "上一页"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Next page"
+msgstr "下一页"
+
+#, fuzzy, qt-format
+msgctxt "AppsPanel|"
+msgid "No apps match “%1”"
+msgstr "没有与“%1”匹配的应用"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Google, on Flathub · Google's terms apply"
+msgstr "来自 Google，在 Flathub 上 · 适用 Google 的条款"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Fedora"
+msgstr "来自 Fedora"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Mozilla, on Flathub"
+msgstr "来自 Mozilla，在 Flathub 上"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From GNOME, on Flathub"
+msgstr "来自 GNOME，在 Flathub 上"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Text Editor"
+msgstr "文本编辑器"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Plain text and code"
+msgstr "纯文本和代码"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Image Viewer"
+msgstr "图像查看器"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Document Viewer"
+msgstr "文档查看器"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "PDF and other documents"
+msgstr "PDF 和其他文档"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Video Player"
+msgstr "视频播放器"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Audio Player"
+msgstr "音频播放器"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Calculator"
+msgstr "计算器"
+
+#, fuzzy
+msgctxt "RecommendedBrowsers|"
+msgid "Installed · your default browser"
+msgstr "已安装 · 你的默认浏览器"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Browser"
+msgstr "浏览器"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Web pages and links"
+msgstr "网页和链接"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email"
+msgstr "电子邮件"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email addresses that you click"
+msgstr "你点击的电子邮件地址"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Music"
+msgstr "音乐"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Songs and other sound"
+msgstr "歌曲和其他声音"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Videos"
+msgstr "视频"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Films and clips"
+msgstr "电影和短片"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Photos"
+msgstr "照片"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Pictures"
+msgstr "图片"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "PDF"
+msgstr "PDF"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Documents to read and print"
+msgstr "用于阅读和打印的文档"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Apps"
+msgstr "应用"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Find, install, and remove apps"
+msgstr "查找、安装和移除应用"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Open"
+msgstr "打开"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Default apps"
+msgstr "默认应用"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "The apps that open links, email, music, videos, photos, and PDFs"
+msgstr "打开链接、电子邮件、音乐、视频、照片和 PDF 的应用"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Change"
+msgstr "更改"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "App details"
+msgstr "应用详情"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Nothing to choose"
+msgstr "没有可选的"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Each kind of file and link has only one app that opens it"
+msgstr "每种文件和链接都只有一个应用可以打开"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Updated automatically every day"
+msgstr "每天自动更新"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Choose a browser"
+msgstr "选择浏览器"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "It's installed for you and opens your links. You can change it later."
+msgstr "它会为你安装并打开你的链接。你以后可以更改。"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Recommended apps"
+msgstr "推荐的应用"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "These are installed for you. Turn off any you don't want."
+msgstr "这些应用会为你安装。关闭你不想要的。"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Running in the background"
+msgstr "在后台运行"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Camera"
+msgstr "摄像头"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Microphone"
+msgstr "麦克风"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Speakers"
+msgstr "扬声器"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Location"
+msgstr "位置"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screenshots"
+msgstr "截图"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screen sharing"
+msgstr "屏幕共享"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Remote control"
+msgstr "远程控制"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Wallpaper"
+msgstr "壁纸"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Taking all keys"
+msgstr "占用所有按键"
+
+#, fuzzy
+msgid "Files"
+msgstr "文件"
+
+#, fuzzy
+msgid "Browse and organize your files"
+msgstr "浏览和整理你的文件"
+
+#, fuzzy
+msgid "Terminal"
+msgstr "终端"
+
+#, fuzzy
+msgid "Use the command line"
+msgstr "使用命令行"
+
+#, fuzzy
+msgid "Network"
+msgstr "网络"
+
+#, fuzzy
+msgid "Older display system (X11)"
+msgstr "旧版显示系统（X11）"
+
+#, fuzzy
+msgid "Sound and microphone"
+msgstr "声音和麦克风"
+
+#, fuzzy
+msgid "System services"
+msgstr "系统服务"
+
+#, fuzzy
+msgid "Other apps' services"
+msgstr "其他应用的服务"
+
+#, fuzzy
+msgid "SSH keys"
+msgstr "SSH 密钥"
+
+#, fuzzy
+msgid "Printers"
+msgstr "打印机"
+
+#, fuzzy
+msgid "All devices, including cameras"
+msgstr "所有设备，包括摄像头"
+
+#, fuzzy
+msgid "Virtual machines"
+msgstr "虚拟机"
+
+#, fuzzy
+msgid "All your files"
+msgstr "你的所有文件"
+
+#, fuzzy
+msgid "The system's files"
+msgstr "系统的文件"
+
+#, fuzzy
+msgid "The system's settings"
+msgstr "系统的设置"
+
+#, fuzzy
+msgid "Your home folder"
+msgstr "你的主文件夹"
+
+#, fuzzy
+msgid "The list of apps isn't available yet"
+msgstr "应用列表尚不可用"
+
+#, fuzzy
+msgid "Some of your folders"
+msgstr "你的部分文件夹"
+
+#, fuzzy
+msgid "Installing"
+msgstr "正在安装"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "正在安装应用（第 {number} 个，共 {count} 个）"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "正在更新应用"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "正在移除没有应用使用的内容"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "正在设为默认浏览器"
+
+#, fuzzy
+msgid "Removing"
+msgstr "正在移除"

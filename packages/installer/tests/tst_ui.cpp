@@ -55,6 +55,52 @@ private slots:
         QTRY_VERIFY(!stack->property("busy").toBool());
     }
 
+    // Choosing a language on the first page translates the installer at once,
+    // from catalogs compiled into it; a locale with a territory finds them too.
+    void languageChangesItsWords()
+    {
+        QQmlApplicationEngine engine;
+        engine.loadFromModule("Installer", "Main");
+        QCOMPARE(engine.rootObjects().size(), 1);
+        m_window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        m_stack = m_window->findChild<QObject *>("stack");
+        auto *backend = engine.singletonInstance<Backend *>("Installer", "Backend");
+        backend->setLanguage("pl_PL.UTF-8");
+        next();
+        QTRY_VERIFY(!m_stack->property("busy").toBool());
+        QCOMPARE(heading(), "Układ klawiatury");
+        backend->setLanguage("zh_CN.UTF-8");
+        QCOMPARE(heading(), "键盘布局");
+        backend->setLanguage("en_US.UTF-8");
+        QCOMPARE(heading(), "Keyboard layout");
+    }
+
+    // Arabic runs right to left: the window mirrors, so what stood at the
+    // left edge stands at the right; English puts it back.
+    void arabicMirrorsTheWindow()
+    {
+        QQmlApplicationEngine engine;
+        engine.loadFromModule("Installer", "Main");
+        QCOMPARE(engine.rootObjects().size(), 1);
+        m_window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        m_stack = m_window->findChild<QObject *>("stack");
+        auto *backend = engine.singletonInstance<Backend *>("Installer", "Backend");
+        next();
+        QTRY_VERIFY(!m_stack->property("busy").toBool());
+        QQuickItem *logo = nullptr; // The header's, the one shown.
+        for (QObject *found : m_window->findChildren<QObject *>("logo"))
+            if (found->property("visible").toBool())
+                logo = qobject_cast<QQuickItem *>(found);
+        QVERIFY(logo);
+        const qreal left = logo->mapToScene({0, 0}).x();
+        backend->setLanguage("ar_EG.UTF-8");
+        QCOMPARE(QGuiApplication::layoutDirection(), Qt::RightToLeft);
+        QTRY_VERIFY(logo->mapToScene({0, 0}).x() > m_window->width() / 2);
+        backend->setLanguage("en_US.UTF-8");
+        QCOMPARE(QGuiApplication::layoutDirection(), Qt::LeftToRight);
+        QTRY_COMPARE(logo->mapToScene({0, 0}).x(), left);
+    }
+
     // The colors come from Themes, the module of the desktop's themes, which Qt
     // must find; a binding that cannot reach it only warns and leaves the
     // color black. The default accent is the brand's violet.

@@ -34,6 +34,8 @@ Item {
     id: row
 
     required property var modelData
+    // The gaps' sizes as shown, by their names in Settings.gapSizes.
+    readonly property var gapWords: ({ Tight: qsTr("Tight"), Normal: qsTr("Normal"), Wide: qsTr("Wide"), Custom: qsTr("Custom") })
     readonly property string kind: modelData.kind ?? "value"
     readonly property bool wide: ["swatches", "shell", "wide"].includes(kind)
     readonly property bool heading: kind === "heading"
@@ -51,7 +53,8 @@ Item {
     Column {
         id: labels
 
-        x: 16
+        anchors.left: parent.left
+        anchors.leftMargin: 16
         y: row.wide ? 12 : (row.height - height) / 2
         width: row.width - 32 - (row.wide ? 0 : control.width + 16)
         spacing: 3
@@ -73,12 +76,12 @@ Item {
                 id: reset
 
                 visible: (row.modelData.changed ?? false) && row.modelData.reset !== undefined
-                text: "Reset"
+                text: qsTr("Reset")
                 color: resetHover.hovered ? Theme.textStrong : Theme.accentText
                 font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 activeFocusOnTab: visible
                 Accessible.role: Accessible.Button
-                Accessible.name: `Reset ${row.label}`
+                Accessible.name: qsTr("Reset %1").arg(row.label)
                 Accessible.onPressAction: row.modelData.reset()
                 Keys.onSpacePressed: row.modelData.reset()
                 Keys.onReturnPressed: row.modelData.reset()
@@ -209,7 +212,7 @@ Item {
                 }
 
                 Step {
-                    name: "Smaller gaps"
+                    name: qsTr("Smaller gaps")
                     strokes: "M2 5h6"
                     onClicked: Settings.gapPixels = Math.max(0, Settings.gapPixels - 2)
                 }
@@ -217,12 +220,12 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 44
                     horizontalAlignment: Text.AlignHCenter
-                    text: `${Settings.gapPixels} px`
+                    text: qsTr("%1 px").arg(Settings.gapPixels)
                     color: Theme.textStrong
                     font { family: Theme.mono; pixelSize: Theme.fontSize(11) }
                 }
                 Step {
-                    name: "Larger gaps"
+                    name: qsTr("Larger gaps")
                     strokes: "M2 5h6M5 2v6"
                     onClicked: Settings.gapPixels = Math.min(32, Settings.gapPixels + 2)
                 }
@@ -230,7 +233,8 @@ Item {
             SettingsChoice {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: row.kind === "choice" || row.kind === "gaps"
-                options: row.kind === "gaps" ? [...Object.keys(Settings.gapSizes), "Custom"] : row.modelData.options ?? []
+                options: row.kind === "gaps" ? [...Object.keys(Settings.gapSizes), "Custom"].map(k => [row.gapWords[k] ?? k, k])
+                    : row.modelData.options ?? []
                 selected: row.kind === "gaps" ? Settings.gaps : row.modelData.selected
                 name: row.label
                 Accessible.description: row.detail
@@ -286,7 +290,8 @@ Item {
     Item {
         id: below
 
-        x: 16
+        anchors.left: parent.left
+        anchors.leftMargin: 16
         y: labels.y + labels.height + 12
         visible: row.wide
         width: row.width - 32
@@ -299,7 +304,8 @@ Item {
             id: swatches
 
             visible: row.kind === "swatches"
-            x: 4
+            anchors.left: parent.left
+            anchors.leftMargin: 4
             topPadding: 4
             bottomPadding: 4
             spacing: 8
@@ -362,7 +368,7 @@ Item {
             }
             Swatch {
                 current: Settings.accent === "Custom"
-                name: "Custom"
+                name: qsTr("Custom")
                 color: current ? Theme.accent : Theme.surface
                 border.color: current ? "transparent" : Theme.lineStrong
                 onClicked: Settings.accent = "Custom"
@@ -397,7 +403,7 @@ Item {
                 height: 22
                 activeFocusOnTab: visible
                 Accessible.role: Accessible.Slider
-                Accessible.name: "Custom accent hue"
+                Accessible.name: qsTr("Custom accent hue")
                 Accessible.onIncreaseAction: step(10)
                 Accessible.onDecreaseAction: step(-10)
                 Keys.onRightPressed: step(10)
@@ -407,6 +413,8 @@ Item {
 
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
+                    // The hues, from red, as a color wheel has them in every
+                    // language: not mirrored.
                     x: 6
                     width: 120
                     height: 8
@@ -424,6 +432,7 @@ Item {
                 }
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
+                    // On the hues: not mirrored.
                     x: 6 + Settings.accentHue / 359 * 120 - width / 2
                     width: 14
                     height: 14

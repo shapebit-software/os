@@ -548,6 +548,7 @@ def test_the_model_is_told_the_computer_and_its_skills(tmp_path):
         made.client.done()
         system = made.model.requests[0]["messages"][0]["content"]
         assert "About this computer: ShapeBit OS 45.20261112; language and region: pl_PL; time zone: " in system
+        assert "The person's desktop is in Polish: answer in Polish when the language of their message is unclear" in system
         assert "use_skill: writing: Write or rewrite a longer text" in system
         assert system.endswith("Keep answers under fifty words.")
         # The small model wrote marks it saw, such as the time a message was sent, into its answers.

@@ -32,4 +32,6 @@ function percent(scale) {
 
 // The ways a display can stand, by the compositor's transform: its top at
 // the top, at the left, at the bottom, or at the right.
-var rotations = [["Landscape", 0], ["Portrait", 1], ["Landscape, upside down", 2], ["Portrait, upside down", 3]];
+// Marked for lupdate; Settings translates the names (extension.qml).
+var rotations = [[QT_TRANSLATE_NOOP("displays", "Landscape"), 0], [QT_TRANSLATE_NOOP("displays", "Portrait"), 1],
+                 [QT_TRANSLATE_NOOP("displays", "Landscape, upside down"), 2], [QT_TRANSLATE_NOOP("displays", "Portrait, upside down"), 3]];

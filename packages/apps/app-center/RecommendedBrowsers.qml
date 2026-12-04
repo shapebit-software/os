@@ -28,7 +28,8 @@ Grid {
             border.color: Theme.accent
 
             Column {
-                x: 16
+                anchors.left: parent.left
+                anchors.leftMargin: 16
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 2
 
@@ -39,7 +40,7 @@ Grid {
                 }
                 Text {
                     text: card.picked && Setup.progressOf(Recommended.browserChoices[0]).state === "done"
-                        ? "Installed · your default browser" : card.modelData.from
+                        ? qsTr("Installed · your default browser") : card.modelData.from
                     color: Theme.inkFaint
                     font { family: Theme.font; pixelSize: Theme.fontSize(11) }
                 }

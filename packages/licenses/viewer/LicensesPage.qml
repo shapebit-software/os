@@ -54,7 +54,7 @@ Column {
                     page.components = result.components ?? [];
                     page.problem = result.error ?? "";
                 } catch (_) {
-                    page.problem = "The license list could not be read.";
+                    page.problem = qsTr("The license list could not be read.");
                 }
             }
         }
@@ -68,7 +68,7 @@ Column {
                     page.body = result.text ?? "";
                     page.problem = result.error ?? "";
                 } catch (_) {
-                    page.problem = "This license file could not be read.";
+                    page.problem = qsTr("This license file could not be read.");
                 }
             }
         }
@@ -77,7 +77,7 @@ Column {
     Text {
         width: parent.width
         wrapMode: Text.Wrap
-        text: page.selected || page.opened?.name || "Licenses and notices for the system and its supported model downloads."
+        text: page.selected || page.opened?.name || qsTr("Licenses and notices for the system and its supported model downloads.")
         color: Theme.textBody
         font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
@@ -85,7 +85,7 @@ Column {
         spacing: 12
         DialogButton {
             visible: page.selected !== "" || page.opened !== null
-            text: page.selected ? "Component files" : "All components"
+            text: page.selected ? qsTr("Component files") : qsTr("All components")
             onActivated: {
                 if (page.selected)
                     page.selected = "";
@@ -97,7 +97,7 @@ Column {
             }
         }
         DialogButton {
-            text: "Sources"
+            text: qsTr("Sources")
             onActivated: Settings.openLink("https://shapebit.software/docs/license/#sources")
         }
     }
@@ -119,7 +119,7 @@ Column {
         Text {
             anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
             visible: search.text === ""
-            text: page.opened ? "Find a notice" : "Find a component"
+            text: page.opened ? qsTr("Find a notice") : qsTr("Find a component")
             color: Theme.textMuted
             font { family: Theme.font; pixelSize: Theme.fontSize(13) }
         }

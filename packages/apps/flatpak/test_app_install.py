@@ -1,6 +1,7 @@
 """packages/apps/flatpak/app-install: it tells Flatpak's progress; cancelling it stops
 the flatpak under way too, so nothing goes on installing unseen, and removes
-what that fetched; and updates remove what no app uses any more."""
+what that fetched; updates remove what no app uses any more; and apps come
+with the translations of every language ShapeBit has."""
 
 import json
 import os
@@ -94,7 +95,8 @@ def test_an_update_updates_all_then_removes_what_no_app_uses(tmp_path):
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "LOG": str(log)}
     result = subprocess.run([APP_INSTALL, "update"], env=env, capture_output=True, text=True, timeout=30)
     assert json.loads(result.stdout.splitlines()[-1]) == {"done": "updated"}
-    assert log.read_text().splitlines() == ["--user update --noninteractive", "--user uninstall --unused --noninteractive"]
+    assert log.read_text().splitlines() == ["--user config --set languages en;zh;es;ar;fr;ru;pl;bg", "--user update --noninteractive",
+                                            "--user uninstall --unused --noninteractive"]
 
 
 @pytest.mark.parametrize("theme_fails", [False, True])
@@ -108,6 +110,8 @@ def test_apps_bring_the_dark_theme_of_gtk3_apps_which_they_work_without(tmp_path
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "LOG": str(log)}
     result = subprocess.run([APP_INSTALL, "apps", "org.example.App"], env=env, capture_output=True, text=True, timeout=30)
     assert json.loads(result.stdout.splitlines()[-1]) == {"done": ["org.example.App"]}
+    # Apps come with their Polish and Bulgarian translations whatever the person's language now.
+    assert log.read_text().splitlines()[0] == "--user config --set languages en;zh;es;ar;fr;ru;pl;bg"
     assert log.read_text().splitlines()[-2:] == [
         "--user install --noninteractive --or-update flathub org.example.App",
         "--user install --noninteractive --or-update flathub org.gtk.Gtk3theme.Adwaita-dark//3.22",

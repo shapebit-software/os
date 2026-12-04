@@ -169,6 +169,7 @@ Item {
                 readonly property int depth: editor.tileSize + 10
                 readonly property int inset: 6
 
+                // On its edge of the screen: not mirrored.
                 x: edge === "Right" ? screen.width - inset - width : inset
                 y: edge === "Bottom" ? screen.height - inset - height
                     : vertical && otherEdges.includes("Top") ? depth + 2 * inset : inset
@@ -195,14 +196,20 @@ Item {
 
                             required property string modelData
                             readonly property string key: `${bar.modelData} ${modelData}`
-                            // Where the line stands along the bar.
+                            // Where the line stands along the bar, in its
+                            // coordinates.
                             property real mark
 
                             // The index the dragged item would land at, by
                             // how many tiles' middles are before the pointer,
-                            // and the line after the last of them.
+                            // and the line after the last of them; before in
+                            // reading order, from the right in a language
+                            // written right to left.
                             function aim(x: real, y: real) {
-                                const along = bar.vertical ? y : x;
+                                const back = !bar.vertical && aligned.LayoutMirroring.enabled;
+                                const length = bar.vertical ? aligned.height : aligned.width;
+                                const read = (at, size) => back ? length - at - size : at;
+                                const along = read(bar.vertical ? y : x, 0);
                                 let count = 0;
                                 let end = -1;
                                 let start = -1;
@@ -211,8 +218,8 @@ Item {
                                         if (tile.objectName !== "tile")
                                             continue;
                                         const box = tile.mapToItem(aligned, 0, 0, tile.width, tile.height);
-                                        const from = bar.vertical ? box.y : box.x;
                                         const size = bar.vertical ? box.height : box.width;
+                                        const from = read(bar.vertical ? box.y : box.x, size);
                                         if (start < 0 || from < start)
                                             start = from;
                                         if (from + size / 2 < along) {
@@ -221,8 +228,8 @@ Item {
                                         }
                                     }
                                 editor.at = count;
-                                mark = end >= 0 ? end + 1.5 : start >= 0 ? start - 1.5
-                                    : (bar.vertical ? inner.y : inner.x) - 1.5;
+                                const first = bar.vertical ? inner.y : read(inner.x, inner.width);
+                                mark = read(end >= 0 ? end + 1.5 : start >= 0 ? start - 1.5 : first - 1.5, 0);
                             }
 
                             // A third of the bar, or as long as its items.
@@ -257,8 +264,9 @@ Item {
                             GridLayout {
                                 id: inner
 
-                                x: bar.vertical ? (parent.width - width) / 2
-                                    : aligned.modelData === "start" ? 3 : aligned.modelData === "end" ? parent.width - width - 3 : (parent.width - width) / 2
+                                // As on the bar (ShellBar.qml).
+                                x: bar.vertical ? (parent.width - width) / 2 : Mirror.x(inner,
+                                    aligned.modelData === "start" ? 3 : aligned.modelData === "end" ? parent.width - width - 3 : (parent.width - width) / 2)
                                 y: !bar.vertical ? (parent.height - height) / 2
                                     : aligned.modelData === "start" ? 3 : aligned.modelData === "end" ? parent.height - height - 3 : (parent.height - height) / 2
                                 flow: bar.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
@@ -295,6 +303,7 @@ Item {
 
                             Rectangle {
                                 visible: editor.over === aligned.key && editor.dragged !== ""
+                                // Where aim() puts it: not mirrored.
                                 x: bar.vertical ? 3 : aligned.mark - 1
                                 y: bar.vertical ? aligned.mark - 1 : 3
                                 width: bar.vertical ? aligned.width - 6 : 2
@@ -322,7 +331,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: !details.shown
-            text: "Click an item to move it, resize it, or hide it"
+            text: qsTr("Click an item to move it, resize it, or hide it")
             color: Theme.textSoft
             font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
@@ -348,12 +357,12 @@ Item {
                 readonly property bool vertical: ["Left", "Right"].includes(Shell.edgeOf(editor.place?.bar || Shell.barNames[0]))
 
                 visible: !details.hiddenItem
-                options: [[vertical ? "Move up" : "Move left", -1], [vertical ? "Move down" : "Move right", 1]]
+                options: [[vertical ? qsTr("Move up") : qsTr("Move left"), -1], [vertical ? qsTr("Move down") : qsTr("Move right"), 1]]
                 onPicked: delta => Shell.step(editor.selected, delta)
             }
             SettingsChoice {
                 visible: !!editor.place?.bar && Shell.halves(editor.place.bar) && Shell.canHalve(editor.selected)
-                options: [["Full size", false], ["Half size", true]]
+                options: [[qsTr("Full size"), false], [qsTr("Half size"), true]]
                 selected: Shell.isHalf(editor.selected)
                 onPicked: half => Shell.setHalf(editor.selected, half)
             }
@@ -398,13 +407,14 @@ Item {
         Text {
             anchors.centerIn: parent
             visible: Shell.hidden.length === 0
-            text: "Drag items here to hide them"
+            text: qsTr("Drag items here to hide them")
             color: Theme.sheen(0.6)
             font { family: Theme.font; pixelSize: Theme.fontSize(11) }
         }
         Flow {
             id: items
 
+            // As wide as its parent less its margins: not mirrored.
             x: 8
             y: 8
             width: parent.width - 16

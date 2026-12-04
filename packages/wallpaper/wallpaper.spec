@@ -10,6 +10,10 @@ Vendor:         ShapeBit
 Source0:        wallpaper.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # Checks the wallpapers, makes the pictures JPEGs, and measures them
 # (pictures/build.py).
 BuildRequires:  python3-pillow
@@ -29,6 +33,8 @@ theirs at their sign-in.
 Summary:        The wallpaper in the shell: below every window, and its settings
 License:        GPL-3.0-or-later AND MIT
 Requires:       %{name} = %{version}-%{release}
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 # Adding the person's own wallpapers (importing/wallpaper-import): their
 # manifests' checks, previews, and measures.
@@ -67,5 +73,7 @@ installer's medium have the wallpapers without the shell.
 %license LICENSES/MIT.txt
 %{_datadir}/desktop/shell/wallpaper/
 %{_datadir}/desktop/shell/extensions/wallpaper.qml
+%{_datadir}/desktop/locale/*/LC_MESSAGES/wallpaper.mo
+%{_datadir}/desktop/translations/*/wallpaper.qm
 %{_libexecdir}/desktop/wallpaper-import
 %{_libexecdir}/desktop/wallpaper/

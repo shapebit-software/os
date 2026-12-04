@@ -9,6 +9,10 @@ Vendor:         ShapeBit
 Source0:        apps.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # Its user interface, in the shell (app-center, app-center/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(apps)
@@ -40,6 +44,8 @@ Requires:       gst-thumbnailers
 Requires:       distrobox
 # The app installer (app-install, app-catalog) talks to Flatpak through GObject.
 Requires:       python3-gobject
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
 
 %description
 Applications come from Flatpak, with Flathub's remote, and Settings > Apps

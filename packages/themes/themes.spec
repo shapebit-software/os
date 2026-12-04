@@ -13,6 +13,10 @@ Vendor:         ShapeBit
 Source0:        themes.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 
 %description
 The desktop's palette (palette.toml) and its built-in themes, ShapeBit
@@ -23,6 +27,8 @@ and the installer use.
 %package shell
 Summary:        The themes in the shell: their choice in Settings > Appearance, and one's own
 Requires:       %{name} = %{version}-%{release}
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 # Adding the person's own themes (importing/theme-import): the schema's checks.
 Requires:       python3
@@ -52,5 +58,7 @@ without the shell.
 %license LICENSES/LGPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/themes/
 %{_datadir}/desktop/shell/extensions/themes.qml
+%{_datadir}/desktop/locale/*/LC_MESSAGES/themes.mo
+%{_datadir}/desktop/translations/*/themes.qm
 %{_libexecdir}/desktop/theme-import
 %{_libexecdir}/desktop/themes/

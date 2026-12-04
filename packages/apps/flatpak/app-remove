@@ -10,6 +10,12 @@ import json
 import subprocess
 import sys
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("apps").gettext if Translator else str
+
 
 class Failed(Exception):
     pass
@@ -33,7 +39,7 @@ def main():
         print("usage: app-remove APP_ID [--delete-data]", file=sys.stderr)
         return 2
     try:
-        say(step="Removing")
+        say(step=_("Removing"))
         flatpak(*args[1:], args[0])
         # The app is gone either way; what is left only takes up room.
         try:

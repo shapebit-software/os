@@ -116,6 +116,7 @@ PanelWindow {
             Keys.onEnterPressed: window.grant()
 
             Column {
+                // As wide as the dialog less its margins: not mirrored.
                 x: 24
                 width: parent.width - 48
                 spacing: 8
@@ -174,6 +175,7 @@ PanelWindow {
 
             // The wallpaper's preview.
             Image {
+                // As wide as the dialog less its margins: not mirrored.
                 x: 24
                 visible: window.kind === "wallpaper"
                 width: parent.width - 48
@@ -196,6 +198,7 @@ PanelWindow {
 
             // The text fields, such as a launcher's name or a password.
             Column {
+                // As wide as the dialog less its margins: not mirrored.
                 x: 24
                 visible: window.fields.length > 0
                 width: parent.width - 48
@@ -212,6 +215,7 @@ PanelWindow {
 
             // The choices: a box to tick, or one option of several.
             Column {
+                // As wide as the dialog less its margins: not mirrored.
                 x: 24
                 visible: (window.request?.choices?.length ?? 0) > 0
                 width: parent.width - 48
@@ -295,13 +299,14 @@ PanelWindow {
                 width: parent.width
                 visible: window.kind === "open-with" && !(window.request?.apps?.length)
                 horizontalAlignment: Text.AlignHCenter
-                text: "No application can open this."
+                text: qsTr("No application can open this.")
                 color: Theme.inkFaint
                 font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
             ListView {
                 id: apps
 
+                // As wide as the dialog less its margins: not mirrored.
                 x: 12
                 visible: window.kind === "open-with" && count > 0
                 width: parent.width - 24
@@ -336,13 +341,15 @@ PanelWindow {
                     FocusRing {}
 
                     IconImage {
-                        x: 12
+                        anchors.left: parent.left
+                        anchors.leftMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
                         implicitSize: 24
                         source: Quickshell.iconPath(candidate.entry?.icon ?? "", "application-x-executable")
                     }
                     Text {
-                        x: 46
+                        anchors.left: parent.left
+                        anchors.leftMargin: 46
                         width: parent.width - 58
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight

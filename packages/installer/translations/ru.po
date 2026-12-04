@@ -1,0 +1,363 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Language: ru\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Create your account"
+msgstr "Создай учётную запись"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "First name"
+msgstr "Имя"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Last name"
+msgstr "Фамилия"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Password"
+msgstr "Пароль"
+
+#, fuzzy, qt-format
+msgctxt "AccountPage|"
+msgid "At least %1 characters"
+msgstr "Не менее %1 символов"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Weak: easy to guess"
+msgstr "Слабый: легко угадать"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Good"
+msgstr "Хороший"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Strong"
+msgstr "Надёжный"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Confirm password"
+msgstr "Подтверди пароль"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "The passwords are different."
+msgstr "Пароли разные."
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "User name"
+msgstr "Имя пользователя"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Lowercase letters, digits, - and _"
+msgstr "Строчные латинские буквы, цифры, - и _"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "External %1"
+msgstr "Внешний %1"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "Internal %1"
+msgstr "Внутренний %1"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Disk"
+msgstr "Диск"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Choose a disk"
+msgstr "Выбери диск"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Erase disk and install ShapeBit"
+msgstr "Стереть диск и установить ShapeBit"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0."
+msgstr "ShapeBit нужен компьютер, который загружается в режиме UEFI и имеет TPM 2.0."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "No disks found."
+msgstr "Диски не найдены."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "All data on the disk will be deleted. This can’t be undone."
+msgstr "Все данные на диске будут удалены. Это нельзя отменить."
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "I understand that all data on %1 (%2) will be deleted. This can’t be undone."
+msgstr "Я понимаю, что все данные на %1 (%2) будут удалены. Это нельзя отменить."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Look again"
+msgstr "Поискать снова"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "ShapeBit is installed"
+msgstr "ShapeBit установлена"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Remove the USB drive, then restart."
+msgstr "Извлеки USB-накопитель и перезагрузи компьютер."
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Restart now"
+msgstr "Перезагрузить сейчас"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installation failed"
+msgstr "Установка не удалась"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installer is not ready"
+msgstr "Установщик не готов"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "If the disk was already erased, it has no usable system. Starting over erases it again."
+msgstr "Если диск уже стёрт, на нём нет рабочей системы. Начать заново — значит снова стереть его."
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Start over"
+msgstr "Начать заново"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Try again"
+msgstr "Повторить"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Keyboard layout"
+msgstr "Раскладка клавиатуры"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Search keyboard layouts"
+msgstr "Поиск раскладки клавиатуры"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "No layout matches."
+msgstr "Нет подходящей раскладки."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Install ShapeBit"
+msgstr "Установка ShapeBit"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect to a network"
+msgstr "Подключись к сети"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Continue"
+msgstr "Продолжить"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Skip for now"
+msgstr "Пока пропустить"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connected"
+msgstr "Подключено"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Open"
+msgstr "Открыть"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Password"
+msgstr "Пароль"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Others can see what you send over an open network."
+msgstr "В открытой сети другие могут видеть, что ты отправляешь."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect"
+msgstr "Подключиться"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "No Wi-Fi networks found."
+msgstr "Сети Wi-Fi не найдены."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Look again"
+msgstr "Поискать снова"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking this computer"
+msgstr "Проверка этого компьютера"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Preparing; the disk is still untouched"
+msgstr "Подготовка; диск пока не тронут"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Erasing the disk and creating encrypted storage"
+msgstr "Стирание диска и создание зашифрованного хранилища"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Writing the system"
+msgstr "Запись системы"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Setting up the TPM, the recovery key, and your account"
+msgstr "Настройка TPM, ключа восстановления и твоей учётной записи"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking the installation"
+msgstr "Проверка установки"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Installing ShapeBit"
+msgstr "Установка ShapeBit"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "This usually takes a few minutes. Keep the computer plugged in and turned on."
+msgstr "Обычно это занимает несколько минут. Не отключай компьютер от сети и не выключай его."
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Cancel"
+msgstr "Отмена"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Save your recovery key"
+msgstr "Сохрани ключ восстановления"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If this computer ever can’t unlock its disk, only this key can."
+msgstr "Если этот компьютер когда-нибудь не сможет разблокировать свой диск, это сможет сделать только этот ключ."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Finish"
+msgstr "Готово"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "Запиши или сфотографируй его и храни подальше от этого компьютера. Он больше не будет показан, а потерянный ключ нельзя восстановить."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "I saved my recovery key"
+msgstr "Я сохранил ключ восстановления"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Continue"
+msgstr "Продолжить"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Back"
+msgstr "Назад"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Search city or region"
+msgstr "Поиск города или региона"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "No city or region matches."
+msgstr "Нет подходящего города или региона."
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "Get started"
+msgstr "Начать"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "LANGUAGE"
+msgstr "ЯЗЫК"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "In use by the running system"
+msgstr "Используется работающей системой"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Read-only"
+msgstr "Только чтение"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Reports no serial number"
+msgstr "Не сообщает серийный номер"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Smaller than 16 GiB"
+msgstr "Меньше 16 ГиБ"
+
+#, fuzzy
+msgctxt "Backend|"
+msgid "The password could not be sent."
+msgstr "Не удалось отправить пароль."

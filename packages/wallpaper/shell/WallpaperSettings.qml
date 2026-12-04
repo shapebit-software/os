@@ -87,12 +87,35 @@ Singleton {
         return previews[file] ?? file;
     }
 
-    // What a wallpaper is called; a state, by its name's words.
+    // ShapeBit's own wallpapers' titles, and their states' words, which
+    // their manifests and file names hold in English, for the catalogs.
+    readonly property var builtinTitles: [
+        QT_TRANSLATE_NOOP("wallpaper", "Four Seasons"),
+        QT_TRANSLATE_NOOP("wallpaper", "Valley"),
+        QT_TRANSLATE_NOOP("wallpaper", "Pebbles"),
+        QT_TRANSLATE_NOOP("wallpaper", "Ribbon"),
+        QT_TRANSLATE_NOOP("wallpaper", "Africa"),
+        QT_TRANSLATE_NOOP("wallpaper", "Asia"),
+        QT_TRANSLATE_NOOP("wallpaper", "Australia"),
+        QT_TRANSLATE_NOOP("wallpaper", "Desert"),
+        QT_TRANSLATE_NOOP("wallpaper", "Europe"),
+        QT_TRANSLATE_NOOP("wallpaper", "North"),
+        QT_TRANSLATE_NOOP("wallpaper", "North America"),
+        QT_TRANSLATE_NOOP("wallpaper", "South America"),
+        QT_TRANSLATE_NOOP("wallpaper", "Tropics"),
+        QT_TRANSLATE_NOOP("wallpaper", "Night"),
+        QT_TRANSLATE_NOOP("wallpaper", "Twilight"),
+        QT_TRANSLATE_NOOP("wallpaper", "Low Sun"),
+        QT_TRANSLATE_NOOP("wallpaper", "High Sun"),
+    ]
+
+    // What a wallpaper is called in the person's language; a state, by its
+    // name's words. One's own keep the titles they were given.
     function titleOf(name: string): string {
         const found = index.pictures?.[name] ?? index.adaptive?.[name];
-        if (found)
+        if (found?.mine)
             return found.title;
-        return Backgrounds.Presets.title(name);
+        return qsTranslate("wallpaper", found ? found.title : Backgrounds.Presets.title(name));
     }
 
     // Who made a wallpaper, and its license: one's own as its manifest says,

@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add a font"
+msgstr "إضافة خط"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add"
+msgstr "إضافة"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Fonts"
+msgstr "الخطوط"
+
+#, fuzzy, qt-format
+msgctxt "Fonts|"
+msgid "%1 is added"
+msgstr "أُضيف %1"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "That is not a font file"
+msgstr "هذا ليس ملف خط"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Could not add it"
+msgstr "تعذّرت الإضافة"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Interface"
+msgstr "الواجهة"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Menus, buttons, and labels of the shell and apps"
+msgstr "قوائم سطح المكتب والتطبيقات وأزرارها وتسمياتها"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Sans-serif"
+msgstr "بلا تذييل"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for sans-serif, such as many web pages"
+msgstr "النص الذي يطلب خطًا بلا تذييل، مثل كثير من صفحات الويب"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Serif"
+msgstr "بتذييل"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for serif, such as books and articles"
+msgstr "النص الذي يطلب خطًا بتذييل، مثل الكتب والمقالات"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Monospace"
+msgstr "ثابت العرض"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Terminals and code"
+msgstr "الطرفيات والشيفرة"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Fonts"
+msgstr "الخطوط"
+
+#, fuzzy, qt-format
+msgctxt "fonts|"
+msgid "Default (%1)"
+msgstr "افتراضي (%1)"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add a font"
+msgstr "إضافة خط"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "A font file of your own, for you only; apps see it as they start"
+msgstr "ملف خط خاص بك، لك وحدك؛ تراه التطبيقات عند بدء تشغيلها"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add…"
+msgstr "إضافة…"

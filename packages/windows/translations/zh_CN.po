@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Lead"
+msgstr "主次"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Dwindle"
+msgstr "螺旋"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Columns"
+msgstr "列"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Center"
+msgstr "居中"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Grid"
+msgstr "网格"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Tabs"
+msgstr "标签页"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Rows"
+msgstr "行"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Accordion"
+msgstr "手风琴"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "End full screen"
+msgstr "退出全屏"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Full screen"
+msgstr "全屏"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to workspace %1"
+msgstr "移到工作区 %1"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Move to a new workspace"
+msgstr "移到新工作区"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to screen %1"
+msgstr "移到屏幕 %1"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Layout"
+msgstr "布局"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Close"
+msgstr "关闭"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Left and right change it"
+msgstr "用左右键更改"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Workspace %1%2"
+msgstr "工作区 %1%2"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "%1 windows"
+msgstr "%1 个窗口"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Layout of workspace %1"
+msgstr "工作区 %1 的布局"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Workspaces"
+msgstr "工作区"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Windows"
+msgstr "窗口"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Corners"
+msgstr "圆角"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shape of tiled windows"
+msgstr "平铺窗口的形状"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Straight"
+msgstr "直角"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Rounded"
+msgstr "圆角"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Decoration"
+msgstr "装饰"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Edge treatment around windows"
+msgstr "窗口周围的边缘处理"
+
+#, fuzzy
+msgctxt "windows|decoration"
+msgid "None"
+msgstr "无"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Hairline"
+msgstr "细线"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shadow"
+msgstr "阴影"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Soft"
+msgstr "柔和"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Gaps"
+msgstr "间距"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Space between tiled windows"
+msgstr "平铺窗口之间的空间"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Default layout"
+msgstr "默认布局"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Used for new workspaces"
+msgstr "用于新工作区"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window"
+msgstr "下一个窗口"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window"
+msgstr "上一个窗口"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window of the app"
+msgstr "该应用的下一个窗口"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window of the app"
+msgstr "该应用的上一个窗口"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Close window"
+msgstr "关闭窗口"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Full screen"
+msgstr "全屏"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Window menu"
+msgstr "窗口菜单"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Focus "
+msgstr "聚焦 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window "
+msgstr "移动窗口 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous workspace"
+msgstr "上一个工作区"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next workspace"
+msgstr "下一个工作区"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to previous workspace"
+msgstr "将窗口移到上一个工作区"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to next workspace"
+msgstr "将窗口移到下一个工作区"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Workspace "
+msgstr "工作区 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to workspace "
+msgstr "将窗口移到工作区 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Settings"
+msgstr "设置"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Lock"
+msgstr "锁定"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Apps"
+msgstr "应用"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "System menu"
+msgstr "系统菜单"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Bars"
+msgstr "栏"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next keyboard layout"
+msgstr "下一个键盘布局"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous keyboard layout"
+msgstr "上一个键盘布局"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume up"
+msgstr "增大音量"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume down"
+msgstr "减小音量"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute"
+msgstr "静音"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute microphone"
+msgstr "麦克风静音"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Play or pause"
+msgstr "播放或暂停"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next track"
+msgstr "下一曲"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous track"
+msgstr "上一曲"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness up"
+msgstr "增大亮度"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness down"
+msgstr "减小亮度"

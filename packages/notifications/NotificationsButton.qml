@@ -25,6 +25,7 @@ BarButton {
             strokes: "M2.5 2.5l11 11"
         }
         Rectangle {
+            // On the icon, which is the same in every language: not mirrored.
             x: parent.width - 6
             y: 1
             visible: Notifications.unseen && !NotificationsSettings.doNotDisturb
@@ -34,6 +35,7 @@ BarButton {
             color: Theme.accent
         }
         Rectangle {
+            // On the icon: not mirrored.
             x: parent.width - 7
             y: parent.height - 8
             visible: Downloads.busy

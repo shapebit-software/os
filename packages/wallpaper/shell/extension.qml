@@ -4,6 +4,7 @@
 // window, what it is in Settings > Appearance, the Wallpapers page to choose
 // one and add one's own, and the backdrop it provides to what shows the
 // empty desktop, such as Settings and the lock screen.
+pragma Translator: "wallpaper"
 import QtQuick
 import qs.controls
 import qs.services
@@ -14,10 +15,10 @@ Extension {
     api: 2
     surfaces: [wallpaper]
     rows: ({ appearance: [
-        { label: "Wallpaper", detail: "", kind: "wide", control: row, open: () => Extensions.openPage("wallpapers") },
+        { label: qsTr("Wallpaper"), detail: "", kind: "wide", control: row, open: () => Extensions.openPage("wallpapers") },
     ] })
     pages: ({
-        "wallpapers": { title: "Wallpapers", section: "appearance", component: page },
+        "wallpapers": { title: qsTr("Wallpapers"), section: "appearance", component: page },
     })
     provides: ({ backdrop: backdrop })
 

@@ -15,6 +15,7 @@
 // show where the windows would be with one more, and the free cell. The
 // layout button drags the workspace, which takes the place of the one it is
 // dropped on.
+// The windows are where they are on the screen: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
@@ -42,13 +43,15 @@ Item {
         activated();
     }
 
+    LayoutMirroring.enabled: false
+    LayoutMirroring.childrenInherit: true
     // The keyboard reaches it on the bars (Super+B), and its windows after
     // it: Space or Enter goes there; the Menu key or Shift+F10 opens its
     // layouts.
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
-    Accessible.name: `Workspace ${modelData.id}${current ? ", current" : ""}`
-    Accessible.description: `${modelData.toplevels.values.length} windows`
+    Accessible.name: qsTr("Workspace %1%2").arg(modelData.id).arg(current ? ", current" : "")
+    Accessible.description: qsTr("%1 windows").arg(modelData.toplevels.values.length)
     Accessible.onPressAction: go()
     Keys.onSpacePressed: go()
     Keys.onReturnPressed: go()
@@ -389,7 +392,7 @@ Item {
 
         // Takes the click from the map below.
         Press {
-            name: `Layout of workspace ${map.modelData.id}`
+            name: qsTr("Layout of workspace %1").arg(map.modelData.id)
             onActivated: map.toggleMenu()
         }
         HoverHandler {

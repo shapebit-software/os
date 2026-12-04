@@ -7,6 +7,7 @@
 // captions on every screen; and, for the notifications, how long a banner stays and
 // whether it flashes ("banner-time", "alert"); and its switches for the lock
 // screen ("accessibility-switches").
+pragma Translator: "accessibility"
 import QtQuick
 import qs.services
 import qs.accessibility
@@ -19,7 +20,7 @@ Extension {
     name: "accessibility"
     api: 2
     items: ({
-        accessibility: { label: "Accessibility", component: button, panel: panel,
+        accessibility: { label: qsTr("Accessibility"), component: button, panel: panel,
             place: { bar: "system", align: "end", order: 45, hidden: true } },
     })
     shortcuts: ({
@@ -35,13 +36,16 @@ Extension {
         // The lock screen's accessibility menu (packages/lock): as the quick
         // switches, each { text, checked, run }.
         "accessibility-switches": [
-            { text: "Screen reader", checked: AccessibilitySettings.screenReader, run: () => Accessibility.toggleScreenReader() },
-            { text: "Zoom", checked: AccessibilitySettings.zoom, run: () => Accessibility.toggleZoom() },
-            { text: "Increase contrast", checked: Settings.increaseContrast, run: () => Settings.increaseContrast = !Settings.increaseContrast },
-            { text: "Reduce motion", checked: Settings.reduceMotion, run: () => Settings.reduceMotion = !Settings.reduceMotion },
+            { text: qsTr("Screen reader"), checked: AccessibilitySettings.screenReader, run: () => Accessibility.toggleScreenReader() },
+            { text: qsTr("Zoom"), checked: AccessibilitySettings.zoom, run: () => Accessibility.toggleZoom() },
+            { text: qsTr("Increase contrast"), checked: Settings.increaseContrast, run: () => Settings.increaseContrast = !Settings.increaseContrast },
+            { text: qsTr("Reduce motion"), checked: Settings.reduceMotion, run: () => Settings.reduceMotion = !Settings.reduceMotion },
         ],
     })
     surfaces: [flash, dwellRing, keyboard, captions]
+
+    // The sizes of text and of the pointer, as people read them.
+    readonly property var sizes: ({ "Default": qsTr("Default"), "Large": qsTr("Large"), "Larger": qsTr("Larger") })
 
     // A toggle row of a setting of this extension's, or of the shell's.
     function toggle(label: string, detail: string, on: bool, set: var): var {
@@ -49,57 +53,57 @@ Extension {
     }
 
     sections: [
-        { id: "accessibility", name: "Accessibility", group: "personal", after: "language",
+        { id: "accessibility", name: qsTr("Accessibility"), group: "personal", after: "language",
           icon: "M8 1.8a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8zM3 5.2l5 1.1 5-1.1M8 6.3v3.2l-2.4 4.2M8 9.5l2.4 4.2", rows: [
-            { label: "Seeing", kind: "heading" },
-            toggle("Screen reader", "Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S",
+            { label: qsTr("Seeing"), kind: "heading" },
+            toggle(qsTr("Screen reader"), qsTr("Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S"),
                 s.screenReader, v => s.screenReader = v),
-            toggle("Zoom", "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less",
+            toggle(qsTr("Zoom"), qsTr("Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less"),
                 s.zoom, v => s.zoom = v),
-            { label: "Zoom level", detail: `${s.zoomLevel} times`, kind: "slider",
+            { label: qsTr("Zoom level"), detail: qsTr("%1 times").arg(s.zoomLevel), kind: "slider",
               value: Accessibility.along(Accessibility.zoomLevels, s.zoomLevel), move: v => s.zoomLevel = Accessibility.between(Accessibility.zoomLevels, v) },
-            { label: "Text size", detail: "The desktop's text and applications'", kind: "choice",
-              options: Object.keys(Settings.textSizes), selected: Settings.textSize, select: o => Settings.textSize = o,
+            { label: qsTr("Text size"), detail: qsTr("The desktop's text and applications'"), kind: "choice",
+              options: Object.keys(Settings.textSizes).map(k => [sizes[k] ?? k, k]), selected: Settings.textSize, select: o => Settings.textSize = o,
               changed: Settings.changed("textSize"), reset: () => Settings.resetKeys(["textSize"]) },
-            { label: "Pointer size", kind: "choice", options: Object.keys(Accessibility.cursorSizes),
+            { label: qsTr("Pointer size"), kind: "choice", options: Object.keys(Accessibility.cursorSizes).map(k => [sizes[k] ?? k, k]),
               selected: s.cursorSize, select: o => s.cursorSize = o },
-            toggle("Increase contrast", "Text and lines stand out more, in the desktop and in applications",
+            toggle(qsTr("Increase contrast"), qsTr("Text and lines stand out more, in the desktop and in applications"),
                 Settings.increaseContrast, v => Settings.increaseContrast = v),
-            toggle("Reduce transparency", "Panels and bars are solid, so nothing shows through them",
+            toggle(qsTr("Reduce transparency"), qsTr("Panels and bars are solid, so nothing shows through them"),
                 Settings.reduceTransparency, v => Settings.reduceTransparency = v),
-            toggle("Reduce motion", "No animations; the wallpaper keeps still", Settings.reduceMotion, v => Settings.reduceMotion = v),
-            { label: "Color filter", detail: "For color blindness, or to see the screen in shades of gray", kind: "select",
-              options: Accessibility.filterNames.map(f => [f, f]), selected: s.colorFilter, select: f => s.colorFilter = f },
+            toggle(qsTr("Reduce motion"), qsTr("No animations; the wallpaper keeps still"), Settings.reduceMotion, v => Settings.reduceMotion = v),
+            { label: qsTr("Color filter"), detail: qsTr("For color blindness, or to see the screen in shades of gray"), kind: "select",
+              options: Accessibility.filterNames.map(f => [qsTranslate("filters", f), f]), selected: s.colorFilter, select: f => s.colorFilter = f },
 
-            { label: "Hearing", kind: "heading" },
-            toggle("Mono audio", "Both ears hear the same", s.monoAudio, v => s.monoAudio = v),
-            toggle("Flash the screen", "For a window's alert sound and a new notification", s.flashAlerts, v => s.flashAlerts = v),
-            toggle("Live captions", "Captions of what the computer plays, made on this computer", s.liveCaptions, v => s.liveCaptions = v),
-            { label: "Notifications stay", detail: "How long a notification shows before it goes to the list", kind: "choice",
+            { label: qsTr("Hearing"), kind: "heading" },
+            toggle(qsTr("Mono audio"), qsTr("Both ears hear the same"), s.monoAudio, v => s.monoAudio = v),
+            toggle(qsTr("Flash the screen"), qsTr("For a window's alert sound and a new notification"), s.flashAlerts, v => s.flashAlerts = v),
+            toggle(qsTr("Live captions"), qsTr("Captions of what the computer plays, made on this computer"), s.liveCaptions, v => s.liveCaptions = v),
+            { label: qsTr("Notifications stay"), detail: qsTr("How long a notification shows before it goes to the list"), kind: "choice",
               options: Accessibility.notificationTimes.map(t => [Accessibility.seconds(t), t]), selected: s.notificationTime, select: t => s.notificationTime = t },
 
-            { label: "Typing", kind: "heading" },
-            toggle("On-screen keyboard", "Type with the pointer or by touch; Super+K", s.onScreenKeyboard, v => s.onScreenKeyboard = v),
-            toggle("Sticky keys", "Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again",
+            { label: qsTr("Typing"), kind: "heading" },
+            toggle(qsTr("On-screen keyboard"), qsTr("Type with the pointer or by touch; Super+K"), s.onScreenKeyboard, v => s.onScreenKeyboard = v),
+            toggle(qsTr("Sticky keys"), qsTr("Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again"),
                 s.stickyKeys, v => s.stickyKeys = v),
-            toggle("Slow keys", "A key counts only when held a moment, so a brushed key types nothing", s.slowKeys, v => s.slowKeys = v),
-            ...(s.slowKeys ? [{ label: "Slow keys delay", detail: `${s.slowKeysDelay} ms`, kind: "slider",
+            toggle(qsTr("Slow keys"), qsTr("A key counts only when held a moment, so a brushed key types nothing"), s.slowKeys, v => s.slowKeys = v),
+            ...(s.slowKeys ? [{ label: qsTr("Slow keys delay"), detail: qsTr("%1 ms").arg(s.slowKeysDelay), kind: "slider",
               value: Accessibility.along(Accessibility.keyDelays, s.slowKeysDelay), move: v => s.slowKeysDelay = Accessibility.between(Accessibility.keyDelays, v) }] : []),
-            toggle("Bounce keys", "A key pressed again right away counts once", s.bounceKeys, v => s.bounceKeys = v),
-            ...(s.bounceKeys ? [{ label: "Bounce keys delay", detail: `${s.bounceKeysDelay} ms`, kind: "slider",
+            toggle(qsTr("Bounce keys"), qsTr("A key pressed again right away counts once"), s.bounceKeys, v => s.bounceKeys = v),
+            ...(s.bounceKeys ? [{ label: qsTr("Bounce keys delay"), detail: qsTr("%1 ms").arg(s.bounceKeysDelay), kind: "slider",
               value: Accessibility.along(Accessibility.keyDelays, s.bounceKeysDelay), move: v => s.bounceKeysDelay = Accessibility.between(Accessibility.keyDelays, v) }] : []),
 
-            { label: "Pointing", kind: "heading" },
-            toggle("Mouse keys", "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button",
+            { label: qsTr("Pointing"), kind: "heading" },
+            toggle(qsTr("Mouse keys"), qsTr("The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button"),
                 s.mouseKeys, v => s.mouseKeys = v),
-            toggle("Dwell click", "Resting the pointer clicks; move it to click again", s.dwellClick, v => s.dwellClick = v),
-            ...(s.dwellClick ? [{ label: "Dwell time", detail: `${(s.dwellTime / 1000).toFixed(1)} s`, kind: "slider",
+            toggle(qsTr("Dwell click"), qsTr("Resting the pointer clicks; move it to click again"), s.dwellClick, v => s.dwellClick = v),
+            ...(s.dwellClick ? [{ label: qsTr("Dwell time"), detail: qsTr("%1 s").arg((s.dwellTime / 1000).toFixed(1)), kind: "slider",
               value: Accessibility.along(Accessibility.dwellTimes, s.dwellTime), move: v => s.dwellTime = Accessibility.between(Accessibility.dwellTimes, v) }] : []),
 
-            { label: "Shortcuts", kind: "heading" },
-            toggle("Quick switches on the system bar", "Turn these on and off from the bar, as from the login and lock screens",
+            { label: qsTr("Shortcuts"), kind: "heading" },
+            toggle(qsTr("Quick switches on the system bar"), qsTr("Turn these on and off from the bar, as from the login and lock screens"),
                 !!Shell.find("accessibility")?.bar, v => v ? Shell.show("accessibility") : Shell.move("accessibility", "", "", -1)),
-            { label: "Keyboard shortcuts", detail: "Every shortcut, as on the keyboard; also Super+/", value: "Show",
+            { label: qsTr("Keyboard shortcuts"), detail: qsTr("Every shortcut, as on the keyboard; also Super+/"), value: qsTr("Show"),
               open: () => { Settings.openOn = ""; Shortcuts.run("help"); } },
         ] },
     ]

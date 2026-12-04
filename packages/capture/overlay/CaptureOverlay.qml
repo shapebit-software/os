@@ -32,6 +32,8 @@
 // tools and colors, Delete, Undo, Redo, Copy, and Save; Enter saves.
 // Without, the screen flashes where it was taken. During the timer, only the
 // countdown shows, and lets clicks through.
+// What it picks is the screen's, and so the panel stays as it is in every
+// language: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
@@ -61,10 +63,10 @@ Scope {
     readonly property string microphone: "M7.5 5a2.5 2.5 0 0 1 5 0v5a2.5 2.5 0 0 1-5 0zM4.75 9.5a5.25 5.25 0 0 0 10.5 0M10 14.75v2.5"
     readonly property string webcam: "M4.5 8.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0zM8 8.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0zM6.5 17.25h7M10 14v3.25"
     readonly property var kinds: [
-        { kind: "Shot", tip: "Screenshot", strokes: camera },
-        { kind: "Screen", tip: "Screen recording", strokes: video },
-        { kind: "Voice", tip: "Voice recording", strokes: microphone },
-        { kind: "Camera", tip: "Camera recording", strokes: webcam },
+        { kind: "Shot", tip: qsTr("Screenshot"), strokes: camera },
+        { kind: "Screen", tip: qsTr("Screen recording"), strokes: video },
+        { kind: "Voice", tip: qsTr("Voice recording"), strokes: microphone },
+        { kind: "Camera", tip: qsTr("Camera recording"), strokes: webcam },
     ]
     // Sharing's: a screen with an arrow up.
     readonly property string share: "M2.75 3.75h14.5v9.5H2.75zM7 16.25h6M10 13.25v3M10 11V6M7.75 8.25 10 6l2.25 2.25"
@@ -385,8 +387,8 @@ Scope {
             anchors.centerIn: parent
             visible: !window.marking && window.picks && !window.ready && !picker.dragging
                 && !(Capture.mode === "Window" && window.hovered.width > 0)
-            text: (Capture.mode === "Window" ? "Click a window" : "Drag to select an area")
-                + (overlay.sharing ? " to share" : "")
+            text: Capture.mode === "Window" ? (overlay.sharing ? qsTr("Click a window to share") : qsTr("Click a window"))
+                : overlay.sharing ? qsTr("Drag to select an area to share") : qsTr("Drag to select an area")
             color: Theme.textOnDark
             style: Text.Raised
             styleColor: Theme.shadow(0.4)
@@ -418,7 +420,7 @@ Scope {
                 }
             }
             Hint {
-                text: CaptureSettings.skipSilence ? "Your voice, without its silences" : "Your voice"
+                text: CaptureSettings.skipSilence ? qsTr("Your voice, without its silences") : qsTr("Your voice")
             }
         }
 
@@ -437,7 +439,7 @@ Scope {
             }
             Hint {
                 visible: !Capture.hasCamera
-                text: "No camera found"
+                text: qsTr("No camera found")
             }
         }
         // The panel, one row at the bottom: what to pick, if anything; what
@@ -455,21 +457,21 @@ Scope {
             // What to pick: the chosen one raised in white.
             Choice {
                 visible: window.picks
-                tip: "Selection"
+                tip: qsTr("Selection")
                 on: Capture.mode === "Area"
                 strokes: "M3.5 7V3.5H7M13 3.5h3.5V7M16.5 13v3.5H13M7 16.5H3.5V13"
                 onActivated: window.pickWhat("Area")
             }
             Choice {
                 visible: window.picks
-                tip: "Window"
+                tip: qsTr("Window")
                 on: Capture.mode === "Window"
                 strokes: "M2.75 4.25h14.5v11.5H2.75zM2.75 7.5h14.5"
                 onActivated: window.pickWhat("Window")
             }
             Choice {
                 visible: window.picks
-                tip: "Screen"
+                tip: qsTr("Screen")
                 on: Capture.mode === "Screen"
                 strokes: "M2.75 3.75h14.5v9.5H2.75zM7 16.25h6M10 13.25v3"
                 onActivated: window.pickWhat("Screen")
@@ -507,7 +509,7 @@ Scope {
                 scale: shareTap.pressed ? 0.96 : 1
                 activeFocusOnTab: visible && window.ready
                 Accessible.role: Accessible.Button
-                Accessible.name: "Share"
+                Accessible.name: qsTr("Share")
                 Accessible.onPressAction: window.capture()
                 Keys.onSpacePressed: window.capture()
                 Keys.onReturnPressed: window.capture()
@@ -537,7 +539,7 @@ Scope {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Share"
+                        text: qsTr("Share")
                         color: Theme.textOnDark
                         font { family: Theme.font; pixelSize: Theme.fontSize(14); weight: Font.DemiBold }
                     }
@@ -567,35 +569,35 @@ Scope {
                 Option {
                     visible: !overlay.sharing && (Capture.kind === "Screen" || Capture.kind === "Camera")
                     badge: Capture.delay ? `${Capture.delay}` : ""
-                    tip: "Timer"
+                    tip: qsTr("Timer")
                     on: Capture.delay > 0
                     strokes: "M4.5 11a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0zM10 8v3l2 1.5M8 2.75h4"
                     onActivated: Capture.delay = Capture.delay === 0 ? 3 : Capture.delay === 3 ? 10 : 0
                 }
                 Option {
                     visible: !overlay.sharing && Capture.kind === "Shot"
-                    tip: "Edit before saving"
+                    tip: qsTr("Edit before saving")
                     on: CaptureSettings.markup
                     strokes: "M9 4.25H5.25a1.5 1.5 0 0 0-1.5 1.5v9a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V11M14 3.5l2.5 2.5L10 12.5H7.5V10z"
                     onActivated: CaptureSettings.markup = !CaptureSettings.markup
                 }
                 Option {
                     visible: !overlay.sharing && Capture.kind === "Screen"
-                    tip: "Record the microphone"
+                    tip: qsTr("Record the microphone")
                     on: CaptureSettings.microphone
                     strokes: overlay.microphone
                     onActivated: CaptureSettings.microphone = !CaptureSettings.microphone
                 }
                 Option {
                     visible: !overlay.sharing && (Capture.kind === "Screen" || Capture.kind === "Camera") && Capture.hasCamera
-                    tip: "Show the camera in a bubble"
+                    tip: qsTr("Show the camera in a bubble")
                     on: CaptureSettings.bubble
                     strokes: "M2.75 3.75h14.5v10.5H2.75zM11 11a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0-4.5 0zM7 17.25h6"
                     onActivated: CaptureSettings.bubble = !CaptureSettings.bubble
                 }
                 Option {
                     visible: !overlay.sharing && Capture.kind === "Camera"
-                    tip: "Record the microphone"
+                    tip: qsTr("Record the microphone")
                     on: CaptureSettings.cameraMicrophone
                     strokes: overlay.microphone
                     onActivated: CaptureSettings.cameraMicrophone = !CaptureSettings.cameraMicrophone
@@ -604,14 +606,14 @@ Scope {
                     visible: !overlay.sharing && (Capture.kind === "Voice" || Capture.kind === "Camera")
                     enabled: Capture.kind === "Voice" || CaptureSettings.cameraMicrophone
                     opacity: enabled ? 1 : 0.4
-                    tip: "Skip silence"
+                    tip: qsTr("Skip silence")
                     on: CaptureSettings.skipSilence && enabled
                     strokes: "M3 8.5v3M5.5 6v8M8 8v4M12 8v4M14.5 5v10M17 8.5v3"
                     onActivated: CaptureSettings.skipSilence = !CaptureSettings.skipSilence
                 }
                 Option {
                     visible: overlay.sharing
-                    tip: "Let the app share it again without asking"
+                    tip: qsTr("Let the app share it again without asking")
                     on: CaptureSettings.shareRemember
                     strokes: "M3.5 10a6.5 6.5 0 1 0 1.9-4.6M3.25 3v3.25H6.5M10 6.5V10l2.5 1.5"
                     onActivated: CaptureSettings.shareRemember = !CaptureSettings.shareRemember
@@ -643,7 +645,7 @@ Scope {
                 strokes: "M4 4l8 8M12 4l-8 8"
             }
             Press {
-                name: "Cancel"
+                name: qsTr("Cancel")
                 onActivated: Capture.cancel()
             }
             HoverHandler {
@@ -653,7 +655,7 @@ Scope {
             Tooltip {
                 target: closer
                 edge: "Bottom"
-                text: "Cancel"
+                text: qsTr("Cancel")
                 hovered: closeHover.hovered
             }
         }
@@ -667,18 +669,18 @@ Scope {
 
             Repeater {
                 model: [
-                    { name: "Move", strokes: "M10 2.75v14.5M2.75 10h14.5M7.75 5 10 2.75 12.25 5M7.75 15 10 17.25 12.25 15M5 7.75 2.75 10 5 12.25M15 7.75 17.25 10 15 12.25" },
-                    { name: "Arrow", strokes: "M4 16L16 4M9.5 4H16v6.5" },
-                    { name: "Highlight", strokes: "M3 17h14M5 13.5l7.5-7.5 2.5 2.5L7.5 16H5z" },
-                    { name: "Pixelate", strokes: "M3.5 3.5h13v13h-13zM3.5 7.83h13M3.5 12.17h13M7.83 3.5v13M12.17 3.5v13" },
-                    { name: "Number", strokes: "M3.5 10a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0zM8.8 7.8l1.4-1v6.6" },
-                    { name: "Text", strokes: "M4.5 5.5V4h11v1.5M10 4v12M8 16h4" },
+                    { name: "Move", tip: qsTr("Move"), strokes: "M10 2.75v14.5M2.75 10h14.5M7.75 5 10 2.75 12.25 5M7.75 15 10 17.25 12.25 15M5 7.75 2.75 10 5 12.25M15 7.75 17.25 10 15 12.25" },
+                    { name: "Arrow", tip: qsTr("Arrow"), strokes: "M4 16L16 4M9.5 4H16v6.5" },
+                    { name: "Highlight", tip: qsTr("Highlight"), strokes: "M3 17h14M5 13.5l7.5-7.5 2.5 2.5L7.5 16H5z" },
+                    { name: "Pixelate", tip: qsTr("Pixelate"), strokes: "M3.5 3.5h13v13h-13zM3.5 7.83h13M3.5 12.17h13M7.83 3.5v13M12.17 3.5v13" },
+                    { name: "Number", tip: qsTr("Number"), strokes: "M3.5 10a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0zM8.8 7.8l1.4-1v6.6" },
+                    { name: "Text", tip: qsTr("Text"), strokes: "M4.5 5.5V4h11v1.5M10 4v12M8 16h4" },
                 ]
 
                 Choice {
                     required property var modelData
 
-                    tip: modelData.name
+                    tip: modelData.tip
                     strokes: modelData.strokes
                     on: markup.tool === modelData.name
                     onActivated: {
@@ -722,7 +724,7 @@ Scope {
                         border.color: Theme.veil(0.2)
                     }
                     Press {
-                        name: `Pen ${swatch.index + 1}`
+                        name: qsTr("Pen %1").arg(swatch.index + 1)
                         role: Accessible.RadioButton
                         checkable: true
                         checked: swatch.current
@@ -736,19 +738,20 @@ Scope {
             }
             Divider {}
             Option {
-                tip: "Delete"
+                tip: qsTr("Delete")
                 strokes: "M3.75 5.5h12.5M8 5.5V3.75h4V5.5M5.25 5.5l.75 10.75h8l.75-10.75M8.5 8.5v5M11.5 8.5v5"
                 opacity: markup.selected >= 0 ? 1 : 0.4
                 onActivated: markup.remove()
             }
             Option {
-                tip: "Undo"
+                tip: qsTr("Undo")
                 strokes: "M7 4.5 3.5 8l3.5 3.5M3.5 8H12a4 4 0 0 1 0 8H9"
+                directional: true
                 opacity: markup.history.length || markup.editing ? 1 : 0.4
                 onActivated: markup.undo()
             }
             Option {
-                tip: "Redo"
+                tip: qsTr("Redo")
                 strokes: "M13 4.5 16.5 8 13 11.5M16.5 8H8a4 4 0 0 0 0 8h3"
                 opacity: markup.future.length && !markup.editing ? 1 : 0.4
                 onActivated: markup.redo()
@@ -756,16 +759,20 @@ Scope {
             Divider {}
             TextButton {
                 visible: !overlay.portal
-                text: "Copy"
+                text: qsTr("Copy")
                 strokes: "M7.25 7.25h9v9h-9zM12.75 7.25v-3.5h-9v9h3.5"
                 onActivated: window.copy()
             }
             TextButton {
-                text: overlay.portal ? "Share" : "Save"
+                text: overlay.portal ? qsTr("Share") : qsTr("Save")
                 strokes: "M10 3.5v9M6.25 9 10 12.75 13.75 9M3.75 13.5v1.75a1.5 1.5 0 0 0 1.5 1.5h9.5a1.5 1.5 0 0 0 1.5-1.5V13.5"
                 strong: true
                 onActivated: window.save()
             }
+        }
+
+        NotMirrored {
+            item: window.contentItem
         }
     }
 
@@ -822,9 +829,15 @@ Scope {
                     Math.max(0, Math.min(cameraWindow.height - liveCamera.height, from.y - translation.y)))
             }
         }
+
+        NotMirrored {
+            item: cameraWindow.contentItem
+        }
     }
     // The timer's countdown, which lets clicks through to the screen.
     PanelWindow {
+        id: countdownWindow
+
         visible: overlay.here && Capture.stage === "wait" && Capture.countdown > 0
         screen: overlay.modelData
         color: "transparent"
@@ -849,6 +862,10 @@ Scope {
                 color: Theme.textOnDark
                 font { family: Theme.font; pixelSize: Theme.fontSize(30); weight: Font.DemiBold }
             }
+        }
+
+        NotMirrored {
+            item: countdownWindow.contentItem
         }
     }
 
@@ -894,6 +911,10 @@ Scope {
                 duration: Theme.duration(450)
                 easing.type: Easing.OutCubic
             }
+        }
+
+        NotMirrored {
+            item: confirmation.contentItem
         }
     }
 
@@ -1032,7 +1053,7 @@ Scope {
         Keys.onSpacePressed: activate()
         Keys.onReturnPressed: activate()
         Accessible.onPressAction: activate()
-        Accessible.name: !live ? modelData.tip : Capture.record ? "Start recording" : "Take screenshot"
+        Accessible.name: !live ? modelData.tip : Capture.record ? qsTr("Start recording") : qsTr("Take screenshot")
         Accessible.checkable: true
         Accessible.checked: on
 
@@ -1083,7 +1104,7 @@ Scope {
         Tooltip {
             target: kind
             edge: "Bottom"
-            text: !kind.live ? kind.modelData.tip : Capture.record ? "Start recording" : "Take screenshot"
+            text: !kind.live ? kind.modelData.tip : Capture.record ? qsTr("Start recording") : qsTr("Take screenshot")
             hovered: kindHover.hovered && kind.enabled
         }
     }
@@ -1157,6 +1178,8 @@ Scope {
 
         property string badge
         property string strokes
+        // An icon that points a way, mirrored right to left (Icon).
+        property bool directional
         property string tip
         property bool on
         signal activated
@@ -1189,6 +1212,7 @@ Scope {
             capStyle: ShapePath.RoundCap
             color: option.on ? Theme.accentText : Theme.inkSoft
             strokes: option.strokes
+            directional: option.directional
         }
         Rectangle {
             visible: option.badge !== ""

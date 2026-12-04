@@ -28,7 +28,8 @@ Column {
 
             Image {
                 id: icon
-                x: 6
+                anchors.left: parent.left
+                anchors.leftMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
                 visible: entry.modelData.icon !== ""
                 width: 18
@@ -37,9 +38,10 @@ Column {
                     : Quickshell.iconPath(entry.modelData.icon, true)
             }
             Column {
-                x: icon.visible ? 32 : 6
+                anchors.left: parent.left
+                anchors.leftMargin: icon.visible ? 32 : 6
                 anchors.verticalCenter: parent.verticalCenter
-                width: parent.width - x - 6
+                width: parent.width - anchors.leftMargin - 6
 
                 Text {
                     width: parent.width

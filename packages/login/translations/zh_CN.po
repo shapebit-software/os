@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "No desktop session is installed"
+msgstr "没有安装桌面会话"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Large text"
+msgstr "大号文字"

@@ -20,6 +20,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        accessibility.tar.gz
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  hyprland-devel = %{hyprland_version}
@@ -54,9 +56,17 @@ Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(accessibility)
 # Live captions use dictation's speech model (shell/Captions.qml); the
-# on-screen keyboard types with wtype, the captions hear with pw-record.
+# on-screen keyboard types with wtype, or through Fcitx5 while an input
+# method is active, and its helper reads keycaps from xkb (on-screen-keyboard/);
+# the captions hear with pw-record. It reads the active keyboard from the
+# language extension.
 Requires:       shapebit-dictation = %{version}-%{release}
+Requires:       shapebit-language-shell = %{version}-%{release}
+Requires:       shapebit-input-methods = %{version}-%{release}
 Requires:       wtype
+Requires:       python3-gobject
+Requires:       libxkbcommon
+Requires:       xkeyboard-config
 Requires:       pipewire-utils
 Requires:       glib2
 
@@ -87,3 +97,5 @@ installer's medium can keep the screen reader without the shell.
 %license LICENSES/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/accessibility/
 %{_datadir}/desktop/shell/extensions/accessibility.qml
+%{_libexecdir}/desktop/on-screen-keyboard
+%{_datadir}/desktop/translations/*/accessibility.qm

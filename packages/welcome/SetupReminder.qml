@@ -32,8 +32,8 @@ Singleton {
                 if (!reminder.waiting || !Setup.isOnline(text))
                     return;
                 WelcomeSettings.setupPending = false;
-                Notifications.post("Welcome", "system-software-install", "Finish setting up",
-                    "Now that you're online, choose a browser and apps.", "welcome", false);
+                Notifications.post(qsTr("Welcome"), "system-software-install", qsTr("Finish setting up"),
+                    qsTr("Now that you're online, choose a browser and apps."), "welcome", false);
             }
         }
     }

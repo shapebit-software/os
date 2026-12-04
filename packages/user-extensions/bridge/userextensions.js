@@ -109,11 +109,12 @@ function sections(states, send, controls) {
 // What a permission is, as the person reads it.
 function permission(name) {
     if (name === "network")
-        return "the network";
+        return qsTr("the network");
     if (name === "window")
-        return "a window of its own";
+        return qsTr("a window of its own");
     var parts = name.split(":");
-    return parts[0] === "files" ? "your " + parts[1] + " folder" + (parts[2] === "rw" ? ", to change it" : "") : name;
+    return parts[0] !== "files" ? name
+        : parts[2] === "rw" ? qsTr("your %1 folder, to change it").arg(parts[1]) : qsTr("your %1 folder").arg(parts[1]);
 }
 
 // The rows that turn each extension there is on and off, in Settings >
@@ -123,10 +124,10 @@ function permission(name) {
 function catalogRows(catalog, setOn) {
     return (catalog || []).map(function (entry) {
         if (entry.state === "broken")
-            return { label: entry.name, detail: "Cannot start", kind: "info" };
+            return { label: entry.name, detail: qsTr("Cannot start"), kind: "info" };
         var asked = (entry.permissions || []).map(permission);
-        var detail = entry.state === "asks" ? "Asks for more: " + asked.join(", ") + ". Turn it on to allow."
-            : asked.length ? (entry.state === "on" ? "Has " : "Asks for ") + asked.join(", ") : "";
+        var detail = entry.state === "asks" ? qsTr("Asks for more: %1. Turn it on to allow.").arg(asked.join(", "))
+            : asked.length ? (entry.state === "on" ? qsTr("Has %1") : qsTr("Asks for %1")).arg(asked.join(", ")) : "";
         return {
             label: entry.name, detail: detail, kind: "toggle", on: entry.state === "on",
             toggle: function () { setOn(entry.id, entry.state !== "on", entry.permissions || []); },

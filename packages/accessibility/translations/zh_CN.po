@@ -1,0 +1,488 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Screen reader"
+msgstr "屏幕阅读器"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Zoom"
+msgstr "缩放"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "On-screen keyboard"
+msgstr "屏幕键盘"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Large text"
+msgstr "大号文字"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Increase contrast"
+msgstr "提高对比度"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Reduce motion"
+msgstr "减少动画"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Accessibility settings"
+msgstr "无障碍设置"
+
+#, fuzzy
+msgctxt "Captions|"
+msgid "Live captions need the speech model, in Settings > Extras"
+msgstr "实时字幕需要语音模型，请在“设置 > 附加内容”中获取"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "On-screen keyboard"
+msgstr "屏幕键盘"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Previous candidates"
+msgstr "上一页候选词"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "More candidates"
+msgstr "更多候选词"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Hide the keyboard"
+msgstr "隐藏键盘"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "None"
+msgstr "无"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Grayscale"
+msgstr "灰度"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Inverted"
+msgstr "反色"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (protanopia)"
+msgstr "红绿（红色盲）"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (deuteranopia)"
+msgstr "红绿（绿色盲）"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Blue-yellow (tritanopia)"
+msgstr "蓝黄（蓝色盲）"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 s"
+msgstr "%1 秒"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 min"
+msgstr "%1 分钟"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Accessibility"
+msgstr "无障碍"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Screen reader"
+msgstr "屏幕阅读器"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom"
+msgstr "缩放"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Increase contrast"
+msgstr "提高对比度"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce motion"
+msgstr "减少动画"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Default"
+msgstr "默认"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Large"
+msgstr "大"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Larger"
+msgstr "更大"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Seeing"
+msgstr "视觉"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S"
+msgstr "朗读屏幕上的内容以及键盘可到达的内容；Super+Alt+S"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less"
+msgstr "放大指针周围的区域；Super+Alt+8，Super+= 或 - 调整放大倍数"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom level"
+msgstr "缩放级别"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 times"
+msgstr "%1 倍"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text size"
+msgstr "文字大小"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The desktop's text and applications'"
+msgstr "桌面和应用中的文字"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointer size"
+msgstr "指针大小"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text and lines stand out more, in the desktop and in applications"
+msgstr "桌面和应用中的文字和线条更加醒目"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce transparency"
+msgstr "减少透明度"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Panels and bars are solid, so nothing shows through them"
+msgstr "面板和栏不透明，不会透出后面的内容"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "No animations; the wallpaper keeps still"
+msgstr "没有动画；壁纸保持静止"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Color filter"
+msgstr "颜色滤镜"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For color blindness, or to see the screen in shades of gray"
+msgstr "用于色盲，或以灰度查看屏幕"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Hearing"
+msgstr "听觉"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mono audio"
+msgstr "单声道音频"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Both ears hear the same"
+msgstr "两只耳朵听到相同的声音"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Flash the screen"
+msgstr "闪烁屏幕"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For a window's alert sound and a new notification"
+msgstr "用于窗口的提示音和新通知"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Live captions"
+msgstr "实时字幕"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Captions of what the computer plays, made on this computer"
+msgstr "为电脑播放的内容生成字幕，在这台电脑上完成"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Notifications stay"
+msgstr "通知显示时长"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "How long a notification shows before it goes to the list"
+msgstr "通知在进入列表前显示多久"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Typing"
+msgstr "打字"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "On-screen keyboard"
+msgstr "屏幕键盘"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Type with the pointer or by touch; Super+K"
+msgstr "用指针或触摸打字；Super+K"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Sticky keys"
+msgstr "粘滞键"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again"
+msgstr "按一次 Shift、Ctrl、Alt 或 Super 会保持到下一个键；按两次则保持到再次按下"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys"
+msgstr "慢速键"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key counts only when held a moment, so a brushed key types nothing"
+msgstr "按键需按住片刻才生效，轻碰不会输入"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys delay"
+msgstr "慢速键延迟"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 ms"
+msgstr "%1 毫秒"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys"
+msgstr "防抖键"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key pressed again right away counts once"
+msgstr "紧接着再次按下的键只算一次"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys delay"
+msgstr "防抖键延迟"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointing"
+msgstr "指向"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mouse keys"
+msgstr "鼠标键"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button"
+msgstr "数字键盘移动指针；5 单击，+ 双击，/、*、- 选择按键"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell click"
+msgstr "停留点击"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Resting the pointer clicks; move it to click again"
+msgstr "指针停留即点击；移动后可再次点击"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell time"
+msgstr "停留时间"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shortcuts"
+msgstr "快捷方式"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Quick switches on the system bar"
+msgstr "系统栏上的快速开关"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Turn these on and off from the bar, as from the login and lock screens"
+msgstr "在栏上开启或关闭这些功能，就像在登录和锁屏界面一样"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "所有快捷键，与键盘上一致；也可按 Super+/"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Show"
+msgstr "显示"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Backspace"
+msgstr "退格"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Enter"
+msgstr "回车"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Space"
+msgstr "空格"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Tab"
+msgstr "Tab"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Escape"
+msgstr "Esc"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Left"
+msgstr "左"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Right"
+msgstr "右"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Up"
+msgstr "上"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Down"
+msgstr "下"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Shift"
+msgstr "Shift"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Control"
+msgstr "Ctrl"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Alt"
+msgstr "Alt"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Super"
+msgstr "Super"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Letters"
+msgstr "字母"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Numbers and symbols"
+msgstr "数字和符号"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Accented letters"
+msgstr "带重音的字母"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Screen reader"
+msgstr "屏幕阅读器"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom"
+msgstr "缩放"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom in"
+msgstr "放大"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom out"
+msgstr "缩小"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "On-screen keyboard"
+msgstr "屏幕键盘"

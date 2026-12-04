@@ -1,0 +1,3 @@
+module qs.fonts
+singleton FontSettings FontSettings.qml
+singleton Fonts Fonts.qml

@@ -30,6 +30,7 @@ Step {
         Text {
             id: key
             objectName: "recoveryKey"
+            // As wide as the box less its margins: not mirrored.
             x: 20
             y: 20
             width: parent.width - 40

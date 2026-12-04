@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "要退出登录吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "退出登录"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "要重新启动并更新吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "要重新启动吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "重新启动"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "要关机吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "关机"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "设置"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "锁定"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "挂起"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "重新启动以更新"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "打开的应用将会关闭，其中未保存的工作可能会丢失。"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "两次输入的密码不一致"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "太弱：%1"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Their home will have %1, encrypted with their password."
+msgstr "对方的主文件夹将有 %1，用对方的密码加密。"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "姓名，例如 张伟"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "用户名，用于登录"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "对方的密码"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "再次输入对方的密码"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "添加"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "需要身份验证"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "正在检查…"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "%1 的密码"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "密码错误"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "姓名已更改"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "密码错误"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "姓名"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "你的密码"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "更改姓名"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "两次输入的新密码不一致"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password"
+msgstr "当前密码"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "新密码"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "再次输入新密码"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "更改密码"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "当前密码错误"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "太弱：%1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "密码已更改"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "更改"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "更改头像"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "系统菜单"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "账户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "头像"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "显示在锁屏界面和系统菜单中"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "姓名"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · 显示在锁屏界面和系统菜单中"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "更改"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "解锁会话和主文件夹"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "用户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "添加用户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "拥有自己的主文件夹，用其密码加密"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "添加"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has no room for another home: the first takes what updates do not need, until homes share the disk"
+msgstr "磁盘没有空间再添加主文件夹：第一个主文件夹会占用更新不需要的全部空间，直到多个主文件夹共享磁盘"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "选择图片"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "更改姓名"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "更改密码"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "用户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "管理员"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "电脑至少需要一位管理员；请先设置另一位"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "账户类型"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "标准"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "安装系统更新，并更改属于电脑的设置"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "使用电脑"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "删除 %1 的主文件夹"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "删除"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "对方的文件、应用和设置将永久删除；此操作无法撤销"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "移除"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "移除该用户及其主文件夹和所有文件"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "操作未成功"

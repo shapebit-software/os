@@ -178,7 +178,7 @@ PanelWindow {
                 anchors { left: parent.left; leftMargin: 5; verticalCenter: parent.verticalCenter }
 
                 AssistantButton {
-                    tip: "New conversation"
+                    tip: qsTr("New conversation")
                     tipLeft: true
                     strokes: "M8 3.5v9M3.5 8h9"
                     onActivated: {
@@ -199,7 +199,7 @@ PanelWindow {
 
                 visible: !renaming.visible
                 anchors { left: conversationButtons.right; leftMargin: 8; right: viewButtons.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
-                text: Assistant.listing ? "Conversations" : dock.conversation?.title ?? "New conversation"
+                text: Assistant.listing ? qsTr("Conversations") : dock.conversation?.title ?? qsTr("New conversation")
                 color: Theme.ink
                 elide: Text.ElideRight
                 font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.DemiBold }
@@ -262,13 +262,13 @@ PanelWindow {
                 anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
 
                 AssistantButton {
-                    tip: "Show as bubbles"
+                    tip: qsTr("Show as bubbles")
                     strokes: "M2.5 3h8v5h-8zM5.5 10.5h8v3h-8z"
                     onActivated: Assistant.openBubbles(dock.modelData.name)
                 }
                 AssistantButton {
                     visible: !dock.narrow
-                    tip: dock.docked ? "Over the windows" : "Beside the windows"
+                    tip: dock.docked ? qsTr("Over the windows") : qsTr("Beside the windows")
                     on: dock.docked
                     strokes: "M2.5 2.5h11v11h-11zM10 2.5v11"
                     onActivated: Assistant.dock(!dock.docked, dock.narrow)
@@ -296,6 +296,7 @@ PanelWindow {
             Column {
                 id: thread
 
+                // As wide as the panel less its margins: not mirrored.
                 x: 12
                 y: 14
                 width: scroller.width - 24
@@ -308,8 +309,7 @@ PanelWindow {
                 Text {
                     visible: Assistant.ready && Assistant.messages.length === 0
                     width: parent.width
-                    text: "Ask a question, or ask for a change: the brightness, the volume, Wi-Fi, an app to open. "
-                        + "The assistant shows what it would do before it does it."
+                    text: qsTr("Ask a question, or ask for a change: the brightness, the volume, Wi-Fi, an app to open. The assistant shows what it would do before it does it.")
                     color: Theme.inkFaint
                     wrapMode: Text.Wrap
                     lineHeight: 1.4
@@ -338,6 +338,7 @@ PanelWindow {
             }
             Column {
                 id: lower
+                // As wide as the panel less its margins: not mirrored.
                 x: 10
                 y: 11
                 width: parent.width - 20
@@ -356,9 +357,10 @@ PanelWindow {
 
                     Text {
                         id: modelName
-                        x: 8
+                        anchors.left: parent.left
+                        anchors.leftMargin: 8
                         anchors.verticalCenter: parent.verticalCenter
-                        text: Assistant.model?.name ?? "No model"
+                        text: Assistant.model?.name ?? qsTr("No model")
                         color: Theme.inkSoft
                         font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                     }
@@ -394,6 +396,7 @@ PanelWindow {
             Rectangle {
                 id: searchBox
 
+                // As wide as the panel less its margins: not mirrored.
                 x: 10
                 y: 10
                 width: parent.width - 20
@@ -402,7 +405,8 @@ PanelWindow {
                 border.color: Theme.veil(0.12)
 
                 Icon {
-                    x: 10
+                    anchors.left: parent.left
+                    anchors.leftMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
                     height: 12
                     color: Theme.inkFaint
@@ -422,7 +426,7 @@ PanelWindow {
 
                     Text {
                         visible: !search.text
-                        text: "Search conversations"
+                        text: qsTr("Search conversations")
                         color: Theme.inkFaint
                         font: search.font
                     }
@@ -523,7 +527,7 @@ PanelWindow {
                 Text {
                     visible: list.count === 0
                     anchors.centerIn: parent
-                    text: Assistant.found !== null ? "No conversation matches" : "No conversations yet"
+                    text: Assistant.found !== null ? qsTr("No conversation matches") : qsTr("No conversations yet")
                     color: Theme.inkFaint
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
@@ -539,22 +543,23 @@ PanelWindow {
                 visible: Assistant.deleted !== null
 
                 Text {
-                    x: 12
+                    anchors.left: parent.left
+                    anchors.leftMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 80
-                    text: `Deleted “${Assistant.deleted?.title ?? ""}”`
+                    text: qsTr("Deleted “%1”").arg(Assistant.deleted?.title ?? "")
                     color: Theme.inkSoft
                     elide: Text.ElideRight
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
                 Text {
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                    text: "Undo"
+                    text: qsTr("Undo")
                     color: Theme.accentText
                     font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
                     Press {
-                        name: "Undo delete"
+                        name: qsTr("Undo delete")
                         onActivated: Assistant.restore()
                     }
                     HoverHandler {
@@ -569,6 +574,7 @@ PanelWindow {
         Item {
             id: grip
 
+            // The window's edge toward the screen's middle: not mirrored.
             x: -3
             width: 8
             height: parent.height

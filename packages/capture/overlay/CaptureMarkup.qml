@@ -6,6 +6,7 @@
 // picks the mark under the pointer, which a drag moves and `remove` deletes.
 // Undo and Redo step through every change.
 // `save` writes the area with its markup at the screen's full resolution.
+// The marks are where they are on the screenshot: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
@@ -33,6 +34,8 @@ Item {
     property var draft: null
     readonly property bool editing: editor.visible
 
+    LayoutMirroring.enabled: false
+    LayoutMirroring.childrenInherit: true
     onToolChanged: selected = -1
 
     function clear() {

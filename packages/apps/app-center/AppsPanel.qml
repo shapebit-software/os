@@ -74,14 +74,16 @@ Popout {
                 height: 46
 
                 Rectangle {
-                    x: 12
+                    anchors.left: parent.left
+                    anchors.leftMargin: 12
                     y: 12
                     width: Math.min(320, parent.width - pager.width - 40)
                     height: 32
                     color: Theme.veil(0.06)
 
                     Icon {
-                        x: 11
+                        anchors.left: parent.left
+                        anchors.leftMargin: 11
                         anchors.verticalCenter: parent.verticalCenter
                         height: 13
                         strokeWidth: 1.5
@@ -111,7 +113,7 @@ Popout {
 
                         Text {
                             visible: !search.text
-                            text: "Search apps"
+                            text: qsTr("Search apps")
                             color: Theme.inkFaint
                             font: search.font
                         }
@@ -146,6 +148,7 @@ Popout {
                             capStyle: ShapePath.SquareCap
                             color: Theme.ink
                             strokes: arrow.strokes
+                            directional: true
                         }
                         Press {
                             name: arrow.name
@@ -160,7 +163,7 @@ Popout {
 
                     Arrow {
                         strokes: "M10 3L5 8l5 5"
-                        name: "Previous page"
+                        name: qsTr("Previous page")
                         enabled_: panel.shownPage > 0
                         onClicked: panel.step(-1)
                     }
@@ -192,7 +195,7 @@ Popout {
                     }
                     Arrow {
                         strokes: "M6 3l5 5-5 5"
-                        name: "Next page"
+                        name: qsTr("Next page")
                         enabled_: panel.shownPage < panel.pages - 1
                         onClicked: panel.step(1)
                     }
@@ -208,7 +211,8 @@ Popout {
                 Row {
                     id: row
 
-                    x: 8
+                    anchors.left: parent.left
+                    anchors.leftMargin: 8
                     y: 10
                     spacing: 2
 
@@ -233,6 +237,7 @@ Popout {
                             }
                             Text {
                                 y: 55
+                                // As wide as the tile less its margins: not mirrored.
                                 x: 4
                                 width: parent.width - 8
                                 horizontalAlignment: Text.AlignHCenter
@@ -331,7 +336,7 @@ Popout {
                 topPadding: 18
                 bottomPadding: 22
                 horizontalAlignment: Text.AlignHCenter
-                text: `No apps match “${search.text.trim()}”`
+                text: qsTr("No apps match “%1”").arg(search.text.trim())
                 color: Theme.inkFaint
                 font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }

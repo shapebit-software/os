@@ -79,7 +79,7 @@ BarPanel {
                     id: name
                     width: parent.width - percent.width - 8
                     elide: Text.ElideRight
-                    text: panel.node?.description || panel.node?.nickname || "No device"
+                    text: panel.node?.description || panel.node?.nickname || qsTr("No device")
                     color: Theme.inkSoft
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
@@ -130,7 +130,8 @@ BarPanel {
                 color: deviceHover.hovered ? Theme.veil(0.07) : "transparent"
 
                 Text {
-                    x: 8
+                    anchors.left: parent.left
+                    anchors.leftMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 40
                     elide: Text.ElideRight
@@ -184,6 +185,7 @@ BarPanel {
                 spacing: 5
 
                 Text {
+                    // As wide as the stream less its margins: not mirrored.
                     x: 2
                     width: parent.width - 4
                     elide: Text.ElideRight

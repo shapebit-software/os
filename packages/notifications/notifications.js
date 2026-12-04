@@ -7,9 +7,16 @@
 // What an application's notifications do: show as banners and stay in the
 // center, only stay in the center, or are dropped.
 var modes = ["Banners", "Center only", "Off"];
+// The names as people read them, for lupdate; Settings translates them.
+QT_TRANSLATE_NOOP("notifications", "Banners");
+QT_TRANSLATE_NOOP("notifications", "Center only");
+QT_TRANSLATE_NOOP("notifications", "Off");
 
 // How long Do Not Disturb stays on.
 var quietChoices = ["For 1 hour", "Until tomorrow", "Until turned off"];
+QT_TRANSLATE_NOOP("notifications", "For 1 hour");
+QT_TRANSLATE_NOOP("notifications", "Until tomorrow");
+QT_TRANSLATE_NOOP("notifications", "Until turned off");
 
 // The banners shown at once; the rest are counted.
 var maxBanners = 3;

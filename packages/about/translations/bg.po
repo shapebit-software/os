@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "about|"
+msgid "About"
+msgstr "Относно"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Device name"
+msgstr "Име на устройството"
+
+#, fuzzy
+msgctxt "about|"
+msgid "As other devices see it, such as over Bluetooth; needs an administrator"
+msgstr "Както го виждат другите устройства, например през Bluetooth; нужен е администратор"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Model"
+msgstr "Модел"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Processor"
+msgstr "Процесор"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Memory"
+msgstr "Памет"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Graphics"
+msgstr "Графика"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Storage"
+msgstr "Хранилище"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 free of %2"
+msgstr "%1 свободни от %2"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Show"
+msgstr "Покажи"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System"
+msgstr "Система"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy details"
+msgstr "Копирай подробностите"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The device, its parts, and the system, as text, for a bug report"
+msgstr "Устройството, частите му и системата като текст за доклад за грешка"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy"
+msgstr "Копирай"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Security"
+msgstr "Сигурност"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Secure Boot"
+msgstr "Безопасно зареждане"
+
+#, fuzzy
+msgctxt "about|"
+msgid "On: the computer starts only signed systems"
+msgstr "Включено: компютърът стартира само подписани системи"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
+msgstr "Изключено: включи го в настройките на фърмуера, за да не се стартира нищо друго вместо ShapeBit"
+
+#, fuzzy
+msgctxt "about|"
+msgid "This computer has none"
+msgstr "Този компютър няма такова"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System files"
+msgstr "Системни файлове"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Sealed: every file of the system is checked against the signed image as it is read"
+msgstr "Запечатани: всеки файл на системата се проверява спрямо подписания образ при четене"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not sealed: this build's files are not checked"
+msgstr "Незапечатани: файловете на тази версия не се проверяват"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Your home"
+msgstr "Твоята домашна папка"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Encrypted with your password: while you are signed out, no one can read it"
+msgstr "Шифрована с паролата ти: докато си излязъл, никой не може да я прочете"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not encrypted"
+msgstr "Нешифрована"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Free"
+msgstr "Свободно"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 of %2 on this computer's disk"
+msgstr "%1 от %2 на диска на този компютър"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Apps"
+msgstr "Приложения"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1; parts no app uses go with the daily updates"
+msgstr "%1; частите, които никое приложение не използва, се махат с ежедневните актуализации"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Manage"
+msgstr "Управление"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Extras"
+msgstr "Допълнения"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1, such as the assistant's models, for everyone on this computer"
+msgstr "%1, например моделите на асистента, за всички на този компютър"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Trash"
+msgstr "Кошче"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Empty"
+msgstr "Изпразни"

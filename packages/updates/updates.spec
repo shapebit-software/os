@@ -10,6 +10,8 @@ Vendor:         ShapeBit
 Source0:        updates.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 
 %description
 os-update checks for and stages system updates with bootc, on a timer and
@@ -57,3 +59,4 @@ restart into a new version, the shell extension qs.updates.
 %license LICENSES/MIT.txt
 %{_datadir}/desktop/shell/updates/
 %{_datadir}/desktop/shell/extensions/updates.qml
+%{_datadir}/desktop/translations/*/updates.qm

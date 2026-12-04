@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Built in"
+msgstr "مدمج"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "For everyone"
+msgstr "للجميع"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Remove"
+msgstr "إزالة"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Install"
+msgstr "تثبيت"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't remove it: %1"
+msgstr "تعذّرت الإزالة: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't install it: %1"
+msgstr "تعذّر التثبيت: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Remove %1?"
+msgstr "إزالة %1؟"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "this app"
+msgstr "هذا التطبيق"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Also delete its data and settings"
+msgstr "حذف بياناته وإعداداته أيضًا"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Can reach"
+msgstr "يمكنه الوصول إلى"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "License"
+msgstr "الترخيص"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Banners, only the notifications' panel, or none"
+msgstr "لافتات، أو لوحة الإشعارات فقط، أو لا شيء"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Checking…"
+msgstr "جارٍ التحقق…"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Couldn't be checked"
+msgstr "تعذّر التحقق"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Nothing beyond its own window"
+msgstr "لا شيء خارج نافذته"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Permissions"
+msgstr "الأذونات"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Starts at sign-in"
+msgstr "يبدأ عند تسجيل الدخول"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "It asked to, and runs in the background from then on"
+msgstr "طلب ذلك، ويعمل في الخلفية منذ ذلك الحين"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allowed"
+msgstr "مسموح"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Not allowed"
+msgstr "غير مسموح"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Don't allow"
+msgstr "عدم السماح"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allow"
+msgstr "السماح"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Forget"
+msgstr "نسيان"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Waiting"
+msgstr "في الانتظار"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Apps couldn't be listed"
+msgstr "تعذّر عرض التطبيقات"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The list of apps couldn't be updated"
+msgstr "تعذّر تحديث قائمة التطبيقات"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The search stopped"
+msgstr "توقف البحث"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Search"
+msgstr "بحث"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All apps"
+msgstr "كل التطبيقات"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Installed"
+msgstr "مثبّت"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Default apps"
+msgstr "التطبيقات الافتراضية"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Built in"
+msgstr "مدمج"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Install"
+msgstr "تثبيت"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Remove"
+msgstr "إزالة"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Looking…"
+msgstr "جارٍ البحث…"
+
+#, fuzzy, qt-format
+msgctxt "AppsPage|"
+msgid "No apps match “%1”"
+msgstr "لا تطابق أي تطبيقات «%1»"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps here"
+msgstr "لا تطبيقات هنا"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps installed"
+msgstr "لا تطبيقات مثبّتة"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Show more"
+msgstr "إظهار المزيد"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Search apps"
+msgstr "البحث في التطبيقات"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+#, fuzzy, qt-format
+msgctxt "AppsPanel|"
+msgid "No apps match “%1”"
+msgstr "لا تطابق أي تطبيقات «%1»"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Google, on Flathub · Google's terms apply"
+msgstr "من Google، على Flathub · تسري شروط Google"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Fedora"
+msgstr "من Fedora"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Mozilla, on Flathub"
+msgstr "من Mozilla، على Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From GNOME, on Flathub"
+msgstr "من GNOME، على Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Text Editor"
+msgstr "محرر النصوص"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Plain text and code"
+msgstr "نص عادي وشيفرة"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Image Viewer"
+msgstr "عارض الصور"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Document Viewer"
+msgstr "عارض المستندات"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "PDF and other documents"
+msgstr "PDF ومستندات أخرى"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Video Player"
+msgstr "مشغّل الفيديو"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Audio Player"
+msgstr "مشغّل الصوت"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Calculator"
+msgstr "الآلة الحاسبة"
+
+#, fuzzy
+msgctxt "RecommendedBrowsers|"
+msgid "Installed · your default browser"
+msgstr "مثبّت · متصفحك الافتراضي"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Browser"
+msgstr "المتصفح"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Web pages and links"
+msgstr "صفحات الويب والروابط"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email addresses that you click"
+msgstr "عناوين البريد التي تنقر عليها"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Music"
+msgstr "الموسيقى"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Songs and other sound"
+msgstr "الأغاني والأصوات الأخرى"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Videos"
+msgstr "الفيديو"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Films and clips"
+msgstr "الأفلام والمقاطع"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Photos"
+msgstr "الصور"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Pictures"
+msgstr "الصور"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "PDF"
+msgstr "PDF"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Documents to read and print"
+msgstr "مستندات للقراءة والطباعة"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Apps"
+msgstr "التطبيقات"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Find, install, and remove apps"
+msgstr "ابحث عن التطبيقات وثبّتها وأزلها"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Open"
+msgstr "فتح"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Default apps"
+msgstr "التطبيقات الافتراضية"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "The apps that open links, email, music, videos, photos, and PDFs"
+msgstr "التطبيقات التي تفتح الروابط والبريد والموسيقى والفيديو والصور وملفات PDF"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Change"
+msgstr "تغيير"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "App details"
+msgstr "تفاصيل التطبيق"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Nothing to choose"
+msgstr "لا شيء للاختيار"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Each kind of file and link has only one app that opens it"
+msgstr "لكل نوع من الملفات والروابط تطبيق واحد فقط يفتحه"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Updated automatically every day"
+msgstr "تُحدَّث تلقائيًا كل يوم"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Choose a browser"
+msgstr "اختيار متصفح"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "It's installed for you and opens your links. You can change it later."
+msgstr "يُثبَّت لك ويفتح روابطك. يمكنك تغييره لاحقًا."
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Recommended apps"
+msgstr "التطبيقات المقترحة"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "These are installed for you. Turn off any you don't want."
+msgstr "تُثبَّت لك. عطّل ما لا تريده منها."
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Running in the background"
+msgstr "العمل في الخلفية"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Camera"
+msgstr "الكاميرا"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Microphone"
+msgstr "الميكروفون"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Speakers"
+msgstr "السماعات"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Location"
+msgstr "الموقع"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screenshots"
+msgstr "لقطات الشاشة"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screen sharing"
+msgstr "مشاركة الشاشة"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Remote control"
+msgstr "التحكم عن بُعد"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Wallpaper"
+msgstr "خلفية الشاشة"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Taking all keys"
+msgstr "التقاط كل المفاتيح"
+
+#, fuzzy
+msgid "Files"
+msgstr "الملفات"
+
+#, fuzzy
+msgid "Browse and organize your files"
+msgstr "تصفّح ملفاتك ونظّمها"
+
+#, fuzzy
+msgid "Terminal"
+msgstr "الطرفية"
+
+#, fuzzy
+msgid "Use the command line"
+msgstr "استخدم سطر الأوامر"
+
+#, fuzzy
+msgid "Network"
+msgstr "الشبكة"
+
+#, fuzzy
+msgid "Older display system (X11)"
+msgstr "نظام العرض القديم (X11)"
+
+#, fuzzy
+msgid "Sound and microphone"
+msgstr "الصوت والميكروفون"
+
+#, fuzzy
+msgid "System services"
+msgstr "خدمات النظام"
+
+#, fuzzy
+msgid "Other apps' services"
+msgstr "خدمات التطبيقات الأخرى"
+
+#, fuzzy
+msgid "SSH keys"
+msgstr "مفاتيح SSH"
+
+#, fuzzy
+msgid "Printers"
+msgstr "الطابعات"
+
+#, fuzzy
+msgid "All devices, including cameras"
+msgstr "كل الأجهزة، بما فيها الكاميرات"
+
+#, fuzzy
+msgid "Virtual machines"
+msgstr "الأجهزة الافتراضية"
+
+#, fuzzy
+msgid "All your files"
+msgstr "كل ملفاتك"
+
+#, fuzzy
+msgid "The system's files"
+msgstr "ملفات النظام"
+
+#, fuzzy
+msgid "The system's settings"
+msgstr "إعدادات النظام"
+
+#, fuzzy
+msgid "Your home folder"
+msgstr "مجلدك الشخصي"
+
+#, fuzzy
+msgid "The list of apps isn't available yet"
+msgstr "قائمة التطبيقات غير متاحة بعد"
+
+#, fuzzy
+msgid "Some of your folders"
+msgstr "بعض مجلداتك"
+
+#, fuzzy
+msgid "Installing"
+msgstr "جارٍ التثبيت"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "جارٍ تثبيت التطبيقات ({number} من {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "جارٍ تحديث التطبيقات"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "جارٍ إزالة ما لا يستخدمه أي تطبيق"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "جارٍ جعله المتصفح الافتراضي"
+
+#, fuzzy
+msgid "Removing"
+msgstr "جارٍ الإزالة"

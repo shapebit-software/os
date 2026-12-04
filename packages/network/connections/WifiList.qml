@@ -95,9 +95,10 @@ Column {
                 height: 40
 
                 Rectangle {
-                    x: 34
+                    anchors.left: parent.left
+                    anchors.leftMargin: 34
                     anchors.verticalCenter: parent.verticalCenter
-                    width: parent.width - x - joinButton.width - 16
+                    width: parent.width - 34 - joinButton.width - 16
                     height: 28
                     color: Theme.veil(0.06)
 
@@ -121,7 +122,7 @@ Column {
 
                         Text {
                             visible: !password.text
-                            text: "Password"
+                            text: qsTr("Password")
                             color: Theme.inkFaint
                             font: password.font
                         }
@@ -139,12 +140,12 @@ Column {
                     Text {
                         id: joinLabel
                         anchors.centerIn: parent
-                        text: "Join"
+                        text: qsTr("Join")
                         color: Theme.textOnAccent
                         font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                     }
                     Press {
-                        name: "Join"
+                        name: qsTr("Join")
                         onActivated: list.submit(network.modelData, password.text)
                     }
                     HoverHandler {
@@ -166,7 +167,7 @@ Column {
         leftPadding: 34
         topPadding: 6
         bottomPadding: 6
-        text: "Looking for networks…"
+        text: qsTr("Looking for networks…")
         color: Theme.inkFaint
         font { family: Theme.font; pixelSize: Theme.fontSize(11) }
     }

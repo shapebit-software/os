@@ -10,8 +10,8 @@ import qs.controls
 ButtonPill {
     id: pill
 
-    readonly property string status: Dictation.tidying === "asking" ? "Tidying up…"
-        : Dictation.tidying === "writing" ? "Writing it in…" : Dictation.tidyNotice
+    readonly property string status: Dictation.tidying === "asking" ? qsTr("Tidying up…")
+        : Dictation.tidying === "writing" ? qsTr("Writing it in…") : Dictation.tidyNotice
 
     name: "tidy"
     at: Dictation.pillAt
@@ -37,7 +37,7 @@ ButtonPill {
         PillChoice {
             visible: Dictation.tidyOffered && Dictation.tidying === ""
             anchors.verticalCenter: parent.verticalCenter
-            text: "Tidy up"
+            text: qsTr("Tidy up")
             strong: true
             onActivated: Dictation.tidy()
         }

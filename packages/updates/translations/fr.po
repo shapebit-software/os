@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Checking for updates…"
+msgstr "Recherche de mises à jour…"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "Up to date · checked %1"
+msgstr "À jour · vérifié %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Up to date"
+msgstr "À jour"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "Not checked on a metered connection · checked %1"
+msgstr "Non vérifié sur une connexion limitée · vérifié %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Not checked on a metered connection"
+msgstr "Non vérifié sur une connexion limitée"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "%1 is ready · restart to install it"
+msgstr "%1 est prête · redémarre pour l'installer"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "The previous release starts at the next restart"
+msgstr "La version précédente démarre au prochain redémarrage"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "The last check failed: %1"
+msgstr "La dernière vérification a échoué : %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "unknown error"
+msgstr "erreur inconnue"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Checks automatically every few hours"
+msgstr "Vérifie automatiquement toutes les quelques heures"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "System update"
+msgstr "Mise à jour du système"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Update ready"
+msgstr "Mise à jour prête"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "%1 installs when you restart or shut down."
+msgstr "%1 s'installe quand tu redémarres ou éteins."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Updates"
+msgstr "Mises à jour"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "System updates"
+msgstr "Mises à jour du système"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Checking…"
+msgstr "Vérification…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Check now"
+msgstr "Vérifier maintenant"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Previous release"
+msgstr "Version précédente"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Still installed: start it at the next restart if this one has a problem; a later update comes back"
+msgstr "Toujours installée : démarre-la au prochain redémarrage si celle-ci pose problème ; une mise à jour ultérieure reviendra"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Go back"
+msgstr "Revenir"

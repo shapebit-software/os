@@ -22,6 +22,8 @@ BuildRequires:  gcc-c++
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  libxkbcommon-devel
+# Its catalogs, compiled into the interface (CMake's qt_add_lrelease).
+BuildRequires:  cmake(Qt6LinguistTools)
 
 # cage shows the installer full screen; nothing else of a desktop is needed.
 Requires:       cage

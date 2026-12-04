@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        tray.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # Its user interface, in the shell (extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(tray)

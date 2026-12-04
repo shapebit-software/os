@@ -14,7 +14,7 @@ Row {
 
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: "Change"
+        text: qsTr("Change")
         color: Theme.textBody
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
@@ -24,7 +24,7 @@ Row {
     }
 
     Press {
-        name: "Change picture"
+        name: qsTr("Change picture")
         onActivated: control.row?.open()
     }
     HoverHandler {

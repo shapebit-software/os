@@ -88,6 +88,8 @@ def arguments(command, desktop=False):
     for gid in os.getgroups():
         args += ["--group-add", str(gid)]
     args += device("/dev/kvm")
+    # The GPU, for the VMs' windows and the hidden simulator's display (dev shots).
+    args += device("/dev/dri")
     socket, client = engine_socket(os.environ["ENGINE"])
     if not pathlib.Path(socket).is_socket():
         sys.exit(f"error: {socket}: no socket of ENGINE={os.environ['ENGINE']} (tools/README.md)")
@@ -97,7 +99,6 @@ def arguments(command, desktop=False):
             sys.exit("error: --desktop needs XDG_RUNTIME_DIR and WAYLAND_DISPLAY")
         runtime = os.environ["XDG_RUNTIME_DIR"]
         args += ["-v", f"{runtime}:{runtime}", *passed("XDG_RUNTIME_DIR", "WAYLAND_DISPLAY", "LANG")]
-        args += device("/dev/dri")
         # USB devices, as they come and go, for a VM to borrow (DEVICES): QEMU
         # opens only those that this computer lets the developer open.
         if os.path.isdir("/dev/bus/usb"):

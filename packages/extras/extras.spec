@@ -9,12 +9,18 @@ Vendor:         ShapeBit
 Source0:        extras.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # Welcome's step and the control that offers one in Settings are the shell
 # extension qs.extras.
 Requires:       shapebit-shell = %{version}-%{release}
 Requires:       shapebit-downloads-shell = %{version}-%{release}
 Provides:       shell-extension(extras)
 Requires:       shapebit-welcome = %{version}-%{release}
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
 
 %description
 Downloads what is too large for the OS image and not everyone needs, such as

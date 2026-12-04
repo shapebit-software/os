@@ -52,7 +52,7 @@ Item {
             }
         }
         Press {
-            name: `Wallpaper: ${WallpaperSettings.titleOf(wallpaperRow.adaptive || WallpaperSettings.wallpaper)}`
+            name: qsTr("Wallpaper: %1").arg(WallpaperSettings.titleOf(wallpaperRow.adaptive || WallpaperSettings.wallpaper))
             onActivated: wallpaperRow.row?.open()
         }
         HoverHandler {

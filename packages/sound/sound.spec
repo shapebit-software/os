@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        sound.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # Sound (volume/Audio.qml), for applications through PulseAudio and ALSA too.
 Requires:       pipewire
 Requires:       wireplumber
@@ -50,3 +52,4 @@ qs.sound.
 %license LICENSES/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/sound/
 %{_datadir}/desktop/shell/extensions/sound.qml
+%{_datadir}/desktop/translations/*/sound.qm

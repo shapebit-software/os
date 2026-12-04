@@ -22,7 +22,8 @@ Column {
             height: 40
 
             Column {
-                x: 4
+                anchors.left: parent.left
+                anchors.leftMargin: 4
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {

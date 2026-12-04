@@ -35,6 +35,8 @@ Step {
         implicitHeight: 6
         color: Theme.track
         Rectangle {
+            // From the start: the right in a language written right to left.
+            anchors.left: parent.left
             width: parent.width * Math.max(0, page.current) / page.phases.length
             height: parent.height
             color: Theme.accent

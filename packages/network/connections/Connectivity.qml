@@ -25,7 +25,7 @@ Singleton {
     readonly property bool wiredConnected: wired.some(d => d.connected)
     readonly property WifiDevice wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property WifiNetwork wifiNetwork: wifi?.networks.values.find(n => n.connected) ?? null
-    readonly property string wifiDetail: !Networking.wifiEnabled ? "Off" : wifiNetwork?.name ?? "Not connected"
+    readonly property string wifiDetail: !Networking.wifiEnabled ? qsTr("Off") : wifiNetwork?.name ?? qsTr("Not connected")
     // The networks in reach, with names: the one in use first, then those
     // known, then by signal.
     readonly property var networks: [...(wifi?.networks.values ?? [])].filter(n => n.name)

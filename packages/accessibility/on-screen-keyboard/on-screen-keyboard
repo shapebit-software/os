@@ -1,0 +1,184 @@
+#!/usr/bin/python3
+# The on-screen keyboard's helper, which runs while the keyboard shows
+# (shell/OnScreenKeyboard.qml), between it on standard input and output, one
+# JSON line or command a line, and the system:
+#
+# - The keycaps of a layout, from xkb, so that they follow the active one:
+#   "layout fr(azerty)" answers {"rows": [[{text, shifted, sym, shiftedSym,
+#   code}, ...], ...]}, the letter rows' keys as xkb types them, with Shift
+#   and without, and their key codes.
+# - Fcitx5's on-screen keyboard (its virtualkeyboard addon): it owns
+#   org.fcitx.Fcitx5.VirtualKeyboard, so Fcitx5 tells it what the input method
+#   is composing, which it passes on as {"preedit": text, "caret": index} and
+#   {"candidates": [...], "hasPrev", "hasNext", "cursor"}; and it hands
+#   Fcitx5 the keys pressed while an input method is active, "key SYM CODE
+#   STATE", which go into the focused text field as a physical keyboard's do,
+#   and the choices, "select INDEX", "prev", "next". "show" and "hide" tell
+#   Fcitx5 the keyboard is in use, so that its candidates come here rather
+#   than beside the text.
+import ctypes
+import json
+
+import gi
+
+gi.require_version("Gio", "2.0")
+gi.require_version("GioUnix", "2.0")
+from gi.repository import Gio, GioUnix, GLib
+
+NAME = "org.fcitx.Fcitx5.VirtualKeyboard"
+PATH = "/org/fcitx/virtualkeyboard/impanel"
+BACKEND = ("org.fcitx.Fcitx5.VirtualKeyboardBackend", "/virtualkeyboard",
+           "org.fcitx.Fcitx5.VirtualKeyboardBackend1")
+FCITX = ("org.fcitx.Fcitx5", "/virtualkeyboard", "org.fcitx.Fcitx.VirtualKeyboard1")
+INTERFACE = f"""<node><interface name="{NAME}1">
+  <method name="ShowVirtualKeyboard"/>
+  <method name="HideVirtualKeyboard"/>
+  <method name="UpdatePreeditCaret"><arg type="i" direction="in"/></method>
+  <method name="UpdatePreeditArea"><arg type="s" direction="in"/></method>
+  <method name="UpdateCandidateArea">
+    <arg type="as" direction="in"/><arg type="b" direction="in"/><arg type="b" direction="in"/>
+    <arg type="i" direction="in"/><arg type="i" direction="in"/>
+  </method>
+  <method name="NotifyIMActivated"><arg type="s" direction="in"/></method>
+  <method name="NotifyIMDeactivated"><arg type="s" direction="in"/></method>
+  <method name="NotifyIMListChanged"/>
+</interface></node>"""
+
+# The letter rows of a keyboard by xkb key code (evdev's + 8): AD01 to AD12,
+# AC01 to AC11, AB01 to AB10.
+ROWS = [range(24, 36), range(38, 49), range(52, 62)]
+
+
+class RuleNames(ctypes.Structure):
+    _fields_ = [(field, ctypes.c_char_p) for field in ("rules", "model", "layout", "variant", "options")]
+
+
+def keycaps(layout):
+    """The letter rows of LAYOUT, such as "us" or "fr(azerty)"."""
+    xkb = ctypes.CDLL("libxkbcommon.so.0")
+    xkb.xkb_context_new.restype = ctypes.c_void_p
+    xkb.xkb_keymap_new_from_names.restype = ctypes.c_void_p
+    xkb.xkb_keymap_new_from_names.argtypes = [ctypes.c_void_p, ctypes.POINTER(RuleNames), ctypes.c_int]
+    xkb.xkb_keymap_mod_get_index.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    xkb.xkb_state_new.restype = ctypes.c_void_p
+    xkb.xkb_state_new.argtypes = [ctypes.c_void_p]
+    xkb.xkb_state_update_mask.argtypes = [ctypes.c_void_p] + [ctypes.c_uint32] * 6
+    xkb.xkb_state_key_get_utf8.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
+    xkb.xkb_state_key_get_one_sym.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+    xkb.xkb_state_unref.argtypes = xkb.xkb_keymap_unref.argtypes = xkb.xkb_context_unref.argtypes = [ctypes.c_void_p]
+
+    name, _, variant = layout.partition("(")
+    names = RuleNames(b"evdev", b"pc105", name.encode(), variant.rstrip(")").encode(), b"")
+    context = xkb.xkb_context_new(0)
+    keymap = xkb.xkb_keymap_new_from_names(context, ctypes.byref(names), 0)
+    if not keymap:
+        xkb.xkb_context_unref(context)
+        raise ValueError(f"no layout {layout}")
+    shift = 1 << xkb.xkb_keymap_mod_get_index(keymap, b"Shift")
+    plain, shifted = xkb.xkb_state_new(keymap), xkb.xkb_state_new(keymap)
+    xkb.xkb_state_update_mask(shifted, shift, 0, 0, 0, 0, 0)
+    buffer = ctypes.create_string_buffer(16)
+
+    def typed(state, code):
+        xkb.xkb_state_key_get_utf8(state, code, buffer, len(buffer))
+        return buffer.value.decode()
+
+    rows = []
+    for row in ROWS:
+        keys = []
+        for code in row:
+            text = typed(plain, code)
+            if text.isprintable() and text.strip():
+                keys.append({"text": text, "shifted": typed(shifted, code) or text, "code": code,
+                             "sym": xkb.xkb_state_key_get_one_sym(plain, code),
+                             "shiftedSym": xkb.xkb_state_key_get_one_sym(shifted, code)})
+        rows.append(keys)
+    for state in (plain, shifted):
+        xkb.xkb_state_unref(state)
+    xkb.xkb_keymap_unref(keymap)
+    xkb.xkb_context_unref(context)
+    return rows
+
+
+def tell(message):
+    print(json.dumps(message, ensure_ascii=False), flush=True)
+
+
+class Fcitx:
+    """What Fcitx5 calls on the keyboard, and what it calls on Fcitx5."""
+
+    def __init__(self, bus):
+        self.bus = bus
+        info = Gio.DBusNodeInfo.new_for_xml(INTERFACE)
+        bus.register_object(PATH, info.interfaces[0], self.called, None, None)
+        Gio.bus_own_name_on_connection(bus, NAME, Gio.BusNameOwnerFlags.REPLACE, None, None)
+
+    def called(self, bus, sender, path, interface, method, args, invocation):
+        values = args.unpack()
+        if method == "UpdatePreeditArea":
+            tell({"preedit": values[0]})
+        elif method == "UpdatePreeditCaret":
+            tell({"caret": values[0]})
+        elif method == "UpdateCandidateArea":
+            candidates, has_prev, has_next, _page, cursor = values
+            tell({"candidates": candidates, "hasPrev": has_prev, "hasNext": has_next, "cursor": cursor})
+        invocation.return_value(None)
+
+    def call(self, target, method, args=None):
+        name, path, interface = target
+        self.bus.call(name, path, interface, method, args, None, Gio.DBusCallFlags.NONE, 1000, None, None)
+
+    def command(self, words):
+        if words[0] == "key":
+            sym, code, state = (int(word) for word in words[1:4])
+            for release in (False, True):
+                self.call(BACKEND, "ProcessKeyEvent", GLib.Variant("(uuubu)", (sym, code, state, release, 0)))
+        elif words[0] == "select":
+            self.call(BACKEND, "SelectCandidate", GLib.Variant("(i)", (int(words[1]),)))
+        elif words[0] == "prev":
+            self.call(BACKEND, "PrevPage")
+        elif words[0] == "next":
+            self.call(BACKEND, "NextPage")
+        elif words[0] == "show":
+            self.call(FCITX, "ShowVirtualKeyboard")
+        elif words[0] == "hide":
+            self.call(FCITX, "HideVirtualKeyboard")
+
+
+def main():
+    loop = GLib.MainLoop()
+    try:
+        fcitx = Fcitx(Gio.bus_get_sync(Gio.BusType.SESSION))
+    except GLib.Error:
+        fcitx = None
+
+    def handle(text):
+        words = text.split()
+        if words and words[0] == "layout" and len(words) == 2:
+            try:
+                tell({"rows": keycaps(words[1])})
+            except ValueError:
+                pass
+        elif words and fcitx:
+            try:
+                fcitx.command(words)
+            except (ValueError, IndexError):
+                pass
+
+    # Standard input, a line at a time; it ends with the keyboard.
+    stream = Gio.DataInputStream.new(GioUnix.InputStream.new(0, False))
+
+    def read(source, result):
+        text, _ = source.read_line_finish_utf8(result)
+        if text is None:
+            loop.quit()
+            return
+        handle(text)
+        source.read_line_async(GLib.PRIORITY_DEFAULT, None, read)
+
+    stream.read_line_async(GLib.PRIORITY_DEFAULT, None, read)
+    loop.run()
+
+
+if __name__ == "__main__":
+    main()

@@ -53,15 +53,17 @@ BarPanel {
 
         Item {
             id: iconHolder
-            x: 10
+            anchors.left: parent.left
+            anchors.leftMargin: 10
             anchors.verticalCenter: parent.verticalCenter
             width: 13
             height: 11
         }
         Column {
-            x: 34
+            anchors.left: parent.left
+            anchors.leftMargin: 34
             anchors.verticalCenter: parent.verticalCenter
-            width: parent.width - x - (entry.switchable ? 50 : 10) - (entry.unfoldable ? 16 : 0)
+            width: parent.width - 34 - (entry.switchable ? 50 : 10) - (entry.unfoldable ? 16 : 0)
 
             Text {
                 width: parent.width
@@ -87,6 +89,7 @@ BarPanel {
             rotation: entry.unfolded ? 90 : 0
             color: Theme.inkFaint
             strokes: "M6 3.5l4.5 4.5L6 12.5"
+            directional: true
         }
         // The row but its switch unfolds the list.
         Item {
@@ -117,7 +120,7 @@ BarPanel {
 
     Entry {
         visible: Connectivity.wired.length > 0
-        title: "Ethernet"
+        title: qsTr("Ethernet")
         detail: Connectivity.wiredConnected ? "Connected" : "Disconnected"
         lit: Connectivity.wiredConnected
 
@@ -131,7 +134,7 @@ BarPanel {
 
     Entry {
         visible: Connectivity.wifi !== null
-        title: "Wi-Fi"
+        title: qsTr("Wi-Fi")
         detail: Connectivity.wifiDetail
         lit: Connectivity.wifiNetwork !== null
         switchable: true
@@ -156,7 +159,7 @@ BarPanel {
 
     Entry {
         visible: Connectivity.adapter !== null
-        title: "Bluetooth"
+        title: qsTr("Bluetooth")
         detail: Connectivity.bluetoothDetail
         lit: Connectivity.bluetoothDevice !== null
         switchable: true
@@ -221,7 +224,7 @@ BarPanel {
         leftPadding: 34
         topPadding: 6
         bottomPadding: 6
-        text: "Looking for devices…"
+        text: qsTr("Looking for devices…")
         color: Theme.inkFaint
         font { family: Theme.font; pixelSize: Theme.fontSize(11) }
     }
@@ -230,7 +233,7 @@ BarPanel {
         visible: Connectivity.wired.length === 0 && Connectivity.wifi === null && Connectivity.adapter === null
         width: panel.panelWidth - 20
         padding: 10
-        text: "No network devices"
+        text: qsTr("No network devices")
         color: Theme.inkFaint
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }

@@ -73,7 +73,8 @@ BarItem {
             readonly property string name: Logic.iconName(modelData.icon)
             readonly property bool current: tray.menuOpen && Tray.menuOf === modelData
 
-            x: tray.bar.vertical ? across : along
+            // Along the bar, from its start (ShellBar.qml).
+            x: tray.bar.vertical ? across : Mirror.x(icon, along)
             y: tray.bar.vertical ? along : across
             width: tray.place
             height: tray.place
@@ -133,6 +134,7 @@ BarItem {
                 }
             }
             Rectangle {
+                // On the icon: not mirrored.
                 x: parent.width - 8
                 y: 2
                 visible: Tray.needsAttention(icon.modelData)

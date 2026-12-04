@@ -88,7 +88,7 @@ PanelWindow {
             width: Math.min(implicitWidth, captions.width - 88)
             wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignHCenter
-            text: model.exists ? captions.lines.join("\n") : "Live captions need the speech model, in Settings > Extras"
+            text: model.exists ? captions.lines.join("\n") : qsTr("Live captions need the speech model, in Settings > Extras")
             color: Theme.textOnDark
             font { family: Theme.font; pixelSize: Theme.fontSize(20); weight: Font.Medium }
             Accessible.role: Accessible.StaticText

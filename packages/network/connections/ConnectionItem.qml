@@ -20,15 +20,17 @@ Rectangle {
 
     Item {
         id: itemIcon
-        x: 14
+        anchors.left: parent.left
+        anchors.leftMargin: 14
         anchors.verticalCenter: parent.verticalCenter
         width: 11
         height: 11
     }
     Column {
-        x: 34
+        anchors.left: parent.left
+        anchors.leftMargin: 34
         anchors.verticalCenter: parent.verticalCenter
-        width: parent.width - x - 30
+        width: parent.width - 34 - 30
 
         Text {
             width: parent.width

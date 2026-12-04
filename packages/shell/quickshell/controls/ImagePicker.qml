@@ -25,7 +25,7 @@ Column {
         font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
         Press {
-            name: `Back to ${images.parentFolder.toString().split("/").pop()}`
+            name: qsTr("Back to %1").arg(images.parentFolder.toString().split("/").pop())
             onActivated: images.folder = images.parentFolder
         }
         HoverHandler {
@@ -103,7 +103,7 @@ Column {
 
     Text {
         visible: images.status === FolderListModel.Ready && images.count === 0
-        text: "No pictures in this folder"
+        text: qsTr("No pictures in this folder")
         color: Theme.textMuted
         font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }

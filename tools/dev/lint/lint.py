@@ -3,7 +3,8 @@ repository), by its extension or its first line; a file with a #! line must be
 executable. openQA's modules are left out: their API comes from
 `from testapi import *`, so pyflakes cannot tell which of its names exist. Rust
 files must be as rustfmt formats them (rustfmt.toml). QML's JavaScript is
-checked for what its engine lacks.
+checked for what its engine lacks, and a QML item's place along x mirrors in a
+language written right to left (placements).
 
 With --qml shell|imports|extensions, print the folders that a package's QML lint
 imports from this checkout: the shell's Quickshell configuration, the folders
@@ -13,6 +14,7 @@ Usage: dev lint [FOLDER...]                   (make lint, with PACKAGE)
        dev lint --qml shell|imports|extensions"""
 
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -56,6 +58,40 @@ def kind(path):
     return None, problems
 
 
+# An item's place along x, which LayoutMirroring does not mirror: through
+# Mirror.x (packages/shell/quickshell/controls/Mirror.qml), or by a control's
+# `mirrored` or LayoutMirroring.enabled, where Mirror is not; centered; or said
+# to be the screen's or of content with no direction, "not mirrored", on its
+# line, in the comment over it, or in the file's first comment, for all of it.
+PLACEMENT = re.compile(r"^\s*x:\s")
+CENTERED = re.compile(r"^\s*x:\s*\(\s*[\w.]*width\s*-\s*width\s*\)\s*/\s*2\s*$", re.IGNORECASE)
+
+
+def placements(text):
+    """The numbers of the lines that place an item along x and do not mirror."""
+    found = []
+    lines = text.splitlines()
+    head = []
+    for line in lines:
+        if not line.strip().startswith("//"):
+            break
+        head.append(line)
+    if any("not mirrored" in line.lower() for line in head):
+        return []
+    for number, line in enumerate(lines, 1):
+        if not PLACEMENT.match(line) or re.search(r"Mirror\.x\(|mirrored \?|Mirroring\.enabled \?", line) \
+                or CENTERED.match(line):
+            continue
+        said = [line]
+        above = number - 2
+        while above >= 0 and lines[above].strip().startswith("//"):
+            said.append(lines[above])
+            above -= 1
+        if not any("not mirrored" in s for s in said):
+            found.append(number)
+    return found
+
+
 def lint(folders):
     listed = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", *folders],
                             capture_output=True, text=True, check=True, cwd=ROOT).stdout.split()
@@ -84,6 +120,11 @@ def lint(folders):
         for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
             if "Object.fromEntries" in line:
                 print(f"error: {path}:{number}: QML's JavaScript has no Object.fromEntries", file=sys.stderr)
+                ok = False
+        if path.suffix == ".qml" and not path.name.startswith("tst_"):
+            for number in placements(path.read_text(errors="replace")):
+                print(f"error: {path}:{number}: a place along x mirrors: Mirror.x, or say why it is \"not mirrored\"",
+                      file=sys.stderr)
                 ok = False
     return ok
 

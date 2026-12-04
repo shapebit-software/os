@@ -19,7 +19,7 @@ Column {
 
     function change() {
         if (next.text !== repeated.text) {
-            message = "The new passwords differ";
+            message = qsTr("The new passwords differ");
             messageIsError = true;
             return;
         }
@@ -45,21 +45,21 @@ Column {
         id: current
         password: true
         busy: page.busy
-        placeholder: "Current password"
+        placeholder: qsTr("Current password")
         next: next
     }
     AccountField {
         id: next
         password: true
         busy: page.busy
-        placeholder: "New password"
+        placeholder: qsTr("New password")
         next: repeated
     }
     AccountField {
         id: repeated
         password: true
         busy: page.busy
-        placeholder: "New password again"
+        placeholder: qsTr("New password again")
         onDone: {
             if (page.ready)
                 page.change();
@@ -81,7 +81,7 @@ Column {
         Text {
             id: label
             anchors.centerIn: parent
-            text: "Change password"
+            text: qsTr("Change password")
             color: Theme.textOnAccent
             font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
         }
@@ -110,12 +110,12 @@ Column {
             // 8 characters".
             const error = errors.text.trim().split("\n")[0];
             if (error) {
-                page.message = error.startsWith("Password incorrect") ? "The current password is wrong"
-                    : error.startsWith("Password too weak: ") ? "Too weak: " + error.slice(19) : error;
+                page.message = error.startsWith("Password incorrect") ? qsTr("The current password is wrong")
+                    : error.startsWith("Password too weak: ") ? qsTr("Too weak: %1").arg(error.slice(19)) : error;
                 page.messageIsError = true;
             } else {
                 page.clear();
-                page.message = "Password changed";
+                page.message = qsTr("Password changed");
                 page.messageIsError = false;
             }
             changer.environment = {};

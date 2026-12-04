@@ -4,6 +4,7 @@
 // hot corner, its pill where there is no button, Tidy up's pill, its
 // shortcuts (shortcuts.lua), and its sounds in Settings > Assistant > Voice &
 // Dictation.
+pragma Translator: "dictation"
 import QtQuick
 import qs.dictation
 import qs.services
@@ -14,7 +15,7 @@ Extension {
     name: "dictation"
     api: 2
     rows: ({ "assistant-voice": [
-        { label: "Dictation sounds", detail: "A soft sound when dictation starts and stops", kind: "toggle",
+        { label: qsTr("Dictation sounds"), detail: qsTr("A soft sound when dictation starts and stops"), kind: "toggle",
           on: DictationSettings.sounds, toggle: () => DictationSettings.sounds = !DictationSettings.sounds },
     ] })
     surfaces: [overlay, tidyPill]
@@ -24,7 +25,7 @@ Extension {
         "dictate-release": () => Dictation.release(),
         "tidy": () => Dictation.tidy(),
     })
-    items: ({ dictation: { label: "Dictation", icon: icon, component: barButton, tap: () => Dictation.toggle(false),
+    items: ({ dictation: { label: qsTr("Dictation"), icon: icon, component: barButton, tap: () => Dictation.toggle(false),
         place: { bar: "dock", align: "end", order: 20, size: "half" } } })
 
     property Component overlay: Component { DictationOverlay {} }

@@ -9,20 +9,20 @@ import Quickshell
 Singleton {
     // Each browser: { id, name, from }, as the docs list them; the one picked.
     readonly property var browsers: [
-        { id: "chrome", name: "Google Chrome", from: "From Google, on Flathub · Google's terms apply" },
-        { id: "chromium", name: "Chromium", from: "From Fedora" },
-        { id: "firefox", name: "Firefox", from: "From Mozilla, on Flathub" },
-        { id: "epiphany", name: "GNOME Web", from: "From GNOME, on Flathub" },
+        { id: "chrome", name: "Google Chrome", from: qsTr("From Google, on Flathub · Google's terms apply") },
+        { id: "chromium", name: "Chromium", from: qsTr("From Fedora") },
+        { id: "firefox", name: "Firefox", from: qsTr("From Mozilla, on Flathub") },
+        { id: "epiphany", name: "GNOME Web", from: qsTr("From GNOME, on Flathub") },
     ]
     property string browser
     // The recommended apps: { id, name, detail }; and those kept.
     readonly property var apps: [
-        { id: "org.gnome.TextEditor", name: "Text Editor", detail: "Plain text and code" },
-        { id: "org.gnome.Loupe", name: "Image Viewer", detail: "Loupe" },
-        { id: "org.gnome.Papers", name: "Document Viewer", detail: "PDF and other documents" },
-        { id: "org.gnome.Showtime", name: "Video Player", detail: "Showtime" },
-        { id: "org.gnome.Decibels", name: "Audio Player", detail: "Decibels" },
-        { id: "org.gnome.Calculator", name: "Calculator", detail: "GNOME Calculator" },
+        { id: "org.gnome.TextEditor", name: qsTr("Text Editor"), detail: qsTr("Plain text and code") },
+        { id: "org.gnome.Loupe", name: qsTr("Image Viewer"), detail: "Loupe" },
+        { id: "org.gnome.Papers", name: qsTr("Document Viewer"), detail: qsTr("PDF and other documents") },
+        { id: "org.gnome.Showtime", name: qsTr("Video Player"), detail: "Showtime" },
+        { id: "org.gnome.Decibels", name: qsTr("Audio Player"), detail: "Decibels" },
+        { id: "org.gnome.Calculator", name: qsTr("Calculator"), detail: "GNOME Calculator" },
     ]
     property list<string> kept
 

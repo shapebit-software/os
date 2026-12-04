@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "The license list could not be read."
+msgstr "Списъкът с лицензи не можа да се прочете."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "This license file could not be read."
+msgstr "Този лицензен файл не можа да се прочете."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Licenses and notices for the system and its supported model downloads."
+msgstr "Лицензи и бележки за системата и поддържаните ѝ изтегляния на модели."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Component files"
+msgstr "Файлове на компонента"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "All components"
+msgstr "Всички компоненти"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Sources"
+msgstr "Изходен код"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a notice"
+msgstr "Намери бележка"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a component"
+msgstr "Намери компонент"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses"
+msgstr "Лицензи"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses and notices"
+msgstr "Лицензи и бележки"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read the installed materials for each component"
+msgstr "Чети инсталираните материали за всеки компонент"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read"
+msgstr "Четене"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Sources"
+msgstr "Изходен код"
+
+#, fuzzy, qt-format
+msgctxt "licenses|"
+msgid "Each version's sources are published next to it: ghcr.io/shapebit-software/os:%1-sources"
+msgstr "Изходният код на всяка версия се публикува до нея: ghcr.io/shapebit-software/os:%1-sources"
+
+#, fuzzy
+msgid "Choose a packaged license file."
+msgstr "Избери пакетиран лицензен файл."

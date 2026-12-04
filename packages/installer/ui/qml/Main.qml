@@ -19,6 +19,19 @@ ApplicationWindow {
     title: qsTr("Install ShapeBit")
     color: Theme.background
 
+    // A language written right to left mirrors the window: its rows, anchors,
+    // and text run from the right (Backend.setLanguage sets the direction).
+    Binding {
+        target: window.contentItem
+        property: "LayoutMirroring.enabled"
+        value: Qt.application.layoutDirection === Qt.RightToLeft
+    }
+    Binding {
+        target: window.contentItem
+        property: "LayoutMirroring.childrenInherit"
+        value: true
+    }
+
     // What the user chose. The password stays here only until it is sent.
     QtObject {
         id: plan
@@ -73,6 +86,8 @@ ApplicationWindow {
         height: 22
 
         Logo {
+            // At the start, which a language written right to left mirrors.
+            anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             // A page that shows the logo itself does not need it twice.
             visible: !(window.page && window.page.logoVisible)

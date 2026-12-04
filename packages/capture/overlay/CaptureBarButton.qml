@@ -43,10 +43,10 @@ BarButton {
         target: button
         edge: button.bar?.edge ?? "Bottom"
         hovered: button.visible && button.hovered && (button.red || button.shared || button.cutting)
-        text: button.red ? `Recording ${Capture.elapsed} · click to stop`
-            : button.cutting ? "Skipping the recording's silences"
-            : SharePicker.viewers.length ? `Sharing the screen with ${SharePicker.viewers.join(", ")}`
-            : "Sharing the screen"
+        text: button.red ? qsTr("Recording %1 · click to stop").arg(Capture.elapsed)
+            : button.cutting ? qsTr("Skipping the recording's silences")
+            : SharePicker.viewers.length ? qsTr("Sharing the screen with %1").arg(SharePicker.viewers.join(", "))
+            : qsTr("Sharing the screen")
     }
     Icon {
         visible: !button.red

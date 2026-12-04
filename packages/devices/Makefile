@@ -8,6 +8,9 @@ usr      := $(DESTDIR)$(PREFIX)
 share    := $(usr)/share
 data     := $(share)/desktop
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -48,3 +51,8 @@ install: ## Install into DESTDIR
 	install -Dm644 defaults.json $(data)/shell/devices/defaults.json
 # The power button's binding, which the compositor loads (windows/compositor/shortcuts.lua).
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/devices.lua
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/devices.qm; done

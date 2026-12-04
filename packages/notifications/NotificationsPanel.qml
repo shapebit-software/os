@@ -33,8 +33,9 @@ BarPanel {
         spacing: 4
 
         Text {
-            x: 6
-            text: "Downloads"
+            anchors.left: parent.left
+            anchors.leftMargin: 6
+            text: qsTr("Downloads")
             color: Theme.inkFaint
             font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
         }
@@ -51,6 +52,7 @@ BarPanel {
                 color: Theme.veil(jobHover.hovered ? 0.1 : 0.05)
 
                 Column {
+                    // As wide as the job less its margins: not mirrored.
                     x: 12
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 24
@@ -77,6 +79,8 @@ BarPanel {
                         color: Theme.veil(0.12)
 
                         Rectangle {
+                            // From the start: the right in a language written right to left.
+                            anchors.left: parent.left
                             width: parent.width * (job.modelData.percent ?? 0) / 100
                             height: parent.height
                             color: Theme.accent
@@ -84,7 +88,7 @@ BarPanel {
                     }
                 }
                 Press {
-                    name: `Downloads: ${job.modelData.name ?? ""}`
+                    name: qsTr("Downloads: %1").arg(job.modelData.name ?? "")
                     onActivated: {
                         Settings.open(panel.screenName, "downloads");
                         Shell.close();
@@ -99,9 +103,10 @@ BarPanel {
     }
 
     Text {
-        x: 6
+        anchors.left: parent.left
+        anchors.leftMargin: 6
         visible: Notifications.all.length === 0 && Downloads.active.length === 0
-        text: "No notifications"
+        text: qsTr("No notifications")
         color: Theme.inkFaint
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
@@ -137,7 +142,8 @@ BarPanel {
                         height: 20
 
                         Text {
-                            x: 6
+                            anchors.left: parent.left
+                            anchors.leftMargin: 6
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - 40
                             elide: Text.ElideRight
@@ -158,7 +164,7 @@ BarPanel {
                                 strokes: "M4 4l8 8M12 4l-8 8"
                             }
                             Press {
-                                name: `Clear ${group.modelData.name ?? "group"}`
+                                name: qsTr("Clear %1").arg(group.modelData.name ?? qsTr("group"))
                                 onActivated: Notifications.clearGroup(group.modelData.key)
                             }
                             HoverHandler {
@@ -179,9 +185,10 @@ BarPanel {
                     }
 
                     Text {
-                        x: 6
+                        anchors.left: parent.left
+                        anchors.leftMargin: 6
                         visible: group.more > 0
-                        text: group.open ? "Show less" : `${group.more} more`
+                        text: group.open ? qsTr("Show less") : qsTr("%1 more").arg(group.more)
                         color: moreHover.hovered ? Theme.ink : Theme.inkSoft
                         font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
 
@@ -205,12 +212,12 @@ BarPanel {
         anchors.right: parent.right
         anchors.rightMargin: 6
         visible: Notifications.all.length > 0
-        text: "Clear all"
+        text: qsTr("Clear all")
         color: clearHover.hovered ? Theme.ink : Theme.inkSoft
         font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
         Press {
-            name: "Clear all"
+            name: qsTr("Clear all")
             onActivated: Notifications.clear()
         }
         HoverHandler {

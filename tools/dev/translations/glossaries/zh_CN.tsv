@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in zh_CN, and its style (packages/language/README.md).
+# Address: 你 (informal), never 您.
+# Buttons and menu items: a verb, no ending punctuation.
+# Punctuation: full-width （），：；。 in Chinese text; a space between Chinese and Latin words or numbers.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	设置
+Workspace	工作区
+Window	窗口
+App	应用
+Extension	扩展
+Extras	附加内容
+Wallpaper	壁纸
+Theme	主题
+Appearance	外观
+Dock	程序坞
+Panel	面板
+Assistant	助手
+Model (AI)	模型
+Skill (of the assistant)	技能
+Downloads	下载
+Capture (screenshots and recordings)	捕获
+Screenshot	截图
+Recording	录制
+Dictation	听写
+Accessibility	无障碍
+Screen reader	屏幕阅读器
+On-screen keyboard	屏幕键盘
+Do Not Disturb	勿扰
+Notification	通知
+Lock (the screen)	锁定
+Sign in	登录
+Sign out	退出登录
+Restart	重新启动
+Shut down	关机
+Update	更新
+Install	安装
+Remove	移除
+Password	密码
+Recovery key	恢复密钥
+Administrator	管理员
+Account	账户
+Keyboard layout	键盘布局
+Language & Region	语言和地区
+Formats	格式
+Device	设备
+Disk	磁盘
+Your home (folder)	你的主文件夹
+Trash	回收站
+Clipboard	剪贴板
+Permission	权限
+Default	默认
+Computer	电脑
+Installer	安装程序

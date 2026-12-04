@@ -10,9 +10,7 @@ Weston, SDDM's usual compositor, shows it without a cursor. The theme, in
 [theme](theme), draws
 the screen: the date and time, the accessibility and power menus, and the
 person who signs in with their password. It lists systemd-homed users, uses
-the Instrument Sans font (SIL Open Font License, in
-[font](../font/),
-since Fedora has no package of it), and shows the selected person's
+the interface font, `system-ui` ([fonts](../fonts/README.md)), and shows the selected person's
 wallpaper ([wallpaper](../wallpaper/README.md)).
 
 Signing in starts the desktop session: Hyprland with the ShapeBit shell, run

@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "VolumePanel|"
+msgid "No device"
+msgstr "لا جهاز"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Microphone"
+msgstr "الميكروفون"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Sound"
+msgstr "الصوت"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Output"
+msgstr "الإخراج"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Device"
+msgstr "الجهاز"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "What plays the sound"
+msgstr "ما يشغّل الصوت"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Volume"
+msgstr "مستوى الصوت"
+
+#, fuzzy, qt-format
+msgctxt "sound|"
+msgid "%1 · %2%"
+msgstr "%1 · %2%"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "No device"
+msgstr "لا جهاز"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Input"
+msgstr "الإدخال"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "What hears you"
+msgstr "ما يسمعك"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Level"
+msgstr "المستوى"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Speak to see how loud it hears you"
+msgstr "تحدّث لترى مدى ارتفاع صوتك كما يسمعه"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Devices"
+msgstr "الأجهزة"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "How it works"
+msgstr "كيف يعمل"

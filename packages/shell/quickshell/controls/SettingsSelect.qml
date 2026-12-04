@@ -35,13 +35,16 @@ ComboBox {
     }
     contentItem: Text {
         leftPadding: 10
+        rightPadding: 10
+        // At the start, the right where the windows mirror (ComboBox's mirrored).
+        horizontalAlignment: Text.AlignLeft
         verticalAlignment: Text.AlignVCenter
         text: select.displayText
         color: Theme.textStrong
         font: select.font
     }
     indicator: Icon {
-        x: select.width - width - 10
+        x: select.mirrored ? 10 : select.width - width - 10
         y: (select.height - height) / 2
         height: 10
         gridWidth: 10

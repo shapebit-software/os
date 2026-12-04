@@ -12,6 +12,9 @@ data     := $(share)/desktop
 # Others' license texts, which the License tag does not name.
 NOTICES  := model-licenses
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -53,3 +56,12 @@ install: ## Install into DESTDIR
 	install -Dm644 offers/extension.qml $(data)/shell/extensions/extras.qml
 	install -Dm644 extra/extras.tmpfiles $(usr)/lib/tmpfiles.d/extras.conf
 	install -d $(share)/licenses && cp -r model-licenses/. $(share)/licenses/
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/extras.qm; done
+	# Its helpers' words in each language, compiled (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/locale/$$l/LC_MESSAGES; \
+	  msgfmt --use-fuzzy -o $(data)/locale/$$l/LC_MESSAGES/extras.mo $$po; done

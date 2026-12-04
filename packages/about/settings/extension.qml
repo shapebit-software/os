@@ -3,6 +3,7 @@
 // QML as the module qs.about beside it: Settings > About, what the computer
 // is and runs, how it is kept safe, and its Storage page; the licenses add
 // their rows and page after these (packages/licenses).
+pragma Translator: "about"
 import QtQuick
 import Quickshell
 import qs.about
@@ -12,7 +13,8 @@ import qs.updates
 
 Extension {
     readonly property var storage: About.storage
-    // The details as text, for a bug report or the assistant.
+    // The details as text, for a bug report or the assistant: in English,
+    // as whoever reads a report reads it.
     readonly property string details: [
         `Device name: ${About.deviceName}`,
         `Model: ${About.model}`,
@@ -28,44 +30,44 @@ Extension {
     name: "about"
     api: 2
     sections: [
-        { id: "about", name: "About", icon: "M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0zM8 7.2v4M8 4.8v.1",
+        { id: "about", name: qsTr("About"), icon: "M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0zM8 7.2v4M8 4.8v.1",
           group: "system", before: "apps", rows: [
-            { label: "Device name", detail: "As other devices see it, such as over Bluetooth; needs an administrator",
+            { label: qsTr("Device name"), detail: qsTr("As other devices see it, such as over Bluetooth; needs an administrator"),
               kind: "control", control: nameField },
-            { label: "Model", detail: About.model, kind: "info" },
-            { label: "Processor", detail: About.processor, kind: "info" },
-            { label: "Memory", detail: About.memory, kind: "info" },
-            { label: "Graphics", detail: About.graphics, kind: "info" },
-            { label: "Storage", detail: storage.disk ? `${About.size(storage.disk.free)} free of ${About.size(storage.disk.total)}` : "",
-              value: "Show", open: () => Extensions.openPage("storage") },
-            { label: "System", detail: Account.system, value: OsUpdate.describe(Account.version) },
-            { label: "Copy details", detail: "The device, its parts, and the system, as text, for a bug report", kind: "button",
-              action: "Copy", run: () => Quickshell.execDetached(["wl-copy", details]) },
-            { label: "Security", kind: "heading" },
-            { label: "Secure Boot", kind: "info",
-              detail: About.secureBoot === "On" ? "On: the computer starts only signed systems"
-                  : About.secureBoot === "Off" ? "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
-                  : "This computer has none" },
-            { label: "System files", kind: "info",
-              detail: About.sealed ? "Sealed: every file of the system is checked against the signed image as it is read"
-                  : "Not sealed: this build's files are not checked" },
-            { label: "Your home", kind: "info",
-              detail: About.homeEncrypted ? "Encrypted with your password: while you are signed out, no one can read it"
-                  : "Not encrypted" },
+            { label: qsTr("Model"), detail: About.model, kind: "info" },
+            { label: qsTr("Processor"), detail: About.processor, kind: "info" },
+            { label: qsTr("Memory"), detail: About.memory, kind: "info" },
+            { label: qsTr("Graphics"), detail: About.graphics, kind: "info" },
+            { label: qsTr("Storage"), detail: storage.disk ? qsTr("%1 free of %2").arg(About.size(storage.disk.free)).arg(About.size(storage.disk.total)) : "",
+              value: qsTr("Show"), open: () => Extensions.openPage("storage") },
+            { label: qsTr("System"), detail: Account.system, value: OsUpdate.describe(Account.version) },
+            { label: qsTr("Copy details"), detail: qsTr("The device, its parts, and the system, as text, for a bug report"), kind: "button",
+              action: qsTr("Copy"), run: () => Quickshell.execDetached(["wl-copy", details]) },
+            { label: qsTr("Security"), kind: "heading" },
+            { label: qsTr("Secure Boot"), kind: "info",
+              detail: About.secureBoot === "On" ? qsTr("On: the computer starts only signed systems")
+                  : About.secureBoot === "Off" ? qsTr("Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place")
+                  : qsTr("This computer has none") },
+            { label: qsTr("System files"), kind: "info",
+              detail: About.sealed ? qsTr("Sealed: every file of the system is checked against the signed image as it is read")
+                  : qsTr("Not sealed: this build's files are not checked") },
+            { label: qsTr("Your home"), kind: "info",
+              detail: About.homeEncrypted ? qsTr("Encrypted with your password: while you are signed out, no one can read it")
+                  : qsTr("Not encrypted") },
         ] },
     ]
     pages: ({
-        "storage": { title: "Storage", section: "about", rows: [
-            { label: "Free", kind: "info",
-              detail: storage.disk ? `${About.size(storage.disk.free)} of ${About.size(storage.disk.total)} on this computer's disk` : "" },
-            { label: "Your home", kind: "info",
+        "storage": { title: qsTr("Storage"), section: "about", rows: [
+            { label: qsTr("Free"), kind: "info",
+              detail: storage.disk ? qsTr("%1 of %2 on this computer's disk").arg(About.size(storage.disk.free)).arg(About.size(storage.disk.total)) : "" },
+            { label: qsTr("Your home"), kind: "info",
               detail: storage.home ? `${About.size(storage.home.used)} used of ${About.size(storage.home.total)}, your files and your apps' data` : "" },
-            { label: "Apps", detail: `${About.size(storage.apps ?? 0)}; parts no app uses go with the daily updates`,
-              value: "Manage", open: () => Extensions.openSection("apps") },
-            { label: "Extras", detail: `${About.size(storage.extras ?? 0)}, such as the assistant's models, for everyone on this computer`,
-              value: "Manage", open: () => Extensions.openSection("assistant") },
-            { label: "Trash", detail: About.size(storage.trash ?? 0), kind: "button",
-              action: "Empty", run: () => About.emptyTrash() },
+            { label: qsTr("Apps"), detail: qsTr("%1; parts no app uses go with the daily updates").arg(About.size(storage.apps ?? 0)),
+              value: qsTr("Manage"), open: () => Extensions.openSection("apps") },
+            { label: qsTr("Extras"), detail: qsTr("%1, such as the assistant's models, for everyone on this computer").arg(About.size(storage.extras ?? 0)),
+              value: qsTr("Manage"), open: () => Extensions.openSection("assistant") },
+            { label: qsTr("Trash"), detail: About.size(storage.trash ?? 0), kind: "button",
+              action: qsTr("Empty"), run: () => About.emptyTrash() },
         ] },
     })
 

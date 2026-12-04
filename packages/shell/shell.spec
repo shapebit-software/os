@@ -9,11 +9,15 @@ Vendor:         ShapeBit
 Source0:        shell.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
-# The shell, and its colors (the QML module Themes).
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
+# The shell, its colors (the QML module Themes), and its words in the
+# person's language (the QML module Translations).
 Requires:       quickshell
 Requires:       shapebit-themes = %{version}-%{release}
-# The shell's monospace font.
-Requires:       jetbrains-mono-fonts
+Requires:       shapebit-language = %{version}-%{release}
+# The fonts its roles, system-ui and monospace, name.
+Requires:       shapebit-fonts = %{version}-%{release}
 
 %description
 The Quickshell shell, the frame that extensions add to: the bars with

@@ -9,6 +9,10 @@ Vendor:         ShapeBit
 Source0:        assistant.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # The assistant's language model server (llama-server@.service), built from
 # llama.cpp (llama-server/ here, published in ShapeBit's repository); Fedora's
 # llama-cpp is too old for Gemma 4. The model it serves is downloaded (extras).
@@ -16,6 +20,8 @@ Requires:       llama-server
 # Its models are extras; it hears through dictation (hear).
 Requires:       shapebit-extras = %{version}-%{release}
 Requires:       shapebit-dictation = %{version}-%{release}
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
 
 %description
 The assistant answers and acts through typed actions, with a language model
@@ -34,7 +40,7 @@ Provides:       shell-extension(assistant)
 Requires:       shapebit-dictation-shell = %{version}-%{release}
 Requires:       shapebit-account = %{version}-%{release}
 Requires:       shapebit-clock = %{version}-%{release}
-Requires:       shapebit-language = %{version}-%{release}
+Requires:       shapebit-language-shell = %{version}-%{release}
 Requires:       shapebit-lock = %{version}-%{release}
 Requires:       shapebit-notifications = %{version}-%{release}
 Requires:       shapebit-sound-shell = %{version}-%{release}
@@ -64,6 +70,7 @@ Super, which opens it, the shell extension qs.assistant.
 %{_userunitdir}/sockets.target.wants/assistant.socket
 %{_libexecdir}/desktop/
 %{_datadir}/desktop/assistant/
+%{_datadir}/desktop/locale/*/LC_MESSAGES/assistant.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
@@ -71,3 +78,4 @@ Super, which opens it, the shell extension qs.assistant.
 %{_datadir}/desktop/compositor/shortcuts.d/assistant.lua
 %{_datadir}/desktop/shell/assistant/
 %{_datadir}/desktop/shell/extensions/assistant.qml
+%{_datadir}/desktop/translations/*/assistant.qm

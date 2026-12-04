@@ -60,13 +60,13 @@ Singleton {
     function describe(job: var): string {
         switch (job.state) {
         case "queued":
-            return "Waiting";
+            return qsTr("Waiting");
         case "running":
             return job.percent > 0 ? `${job.note} ${job.percent}%` : `${job.note}…`;
         case "done":
-            return job.action === "remove" ? "Removed" : "Done";
+            return job.action === "remove" ? qsTr("Removed") : qsTr("Done");
         case "failed":
-            return job.error || "Failed";
+            return job.error || qsTr("Failed");
         default:
             return "Cancelled";
         }

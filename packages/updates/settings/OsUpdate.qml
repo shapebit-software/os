@@ -49,22 +49,22 @@ Singleton {
 
     // What Settings > Updates says about the state.
     readonly property string stateText: {
-        const checked = status.checked ? ` · checked ${Qt.formatDateTime(new Date(status.checked), Time.timePattern)}` : "";
+        const checked = status.checked ? Qt.formatDateTime(new Date(status.checked), Time.timePattern) : "";
         switch (state) {
         case "checking":
-            return "Checking for updates…";
+            return qsTr("Checking for updates…");
         case "current":
-            return "Up to date" + checked;
+            return checked ? qsTr("Up to date · checked %1").arg(checked) : qsTr("Up to date");
         case "skipped":
-            return "Not checked on a metered connection" + checked;
+            return checked ? qsTr("Not checked on a metered connection · checked %1").arg(checked) : qsTr("Not checked on a metered connection");
         case "ready":
-            return `${describe(status.version)} is ready · restart to install it`;
+            return qsTr("%1 is ready · restart to install it").arg(describe(status.version));
         case "back":
-            return "The previous release starts at the next restart";
+            return qsTr("The previous release starts at the next restart");
         case "failed":
-            return `The last check failed: ${status.error || "unknown error"}`;
+            return qsTr("The last check failed: %1").arg(status.error || qsTr("unknown error"));
         default:
-            return "Checks automatically every few hours";
+            return qsTr("Checks automatically every few hours");
         }
     }
 
@@ -82,8 +82,8 @@ Singleton {
         update.announced = status.version;
         announcer.command = ["gdbus", "call", "--session", "--dest", "org.freedesktop.Notifications",
             "--object-path", "/org/freedesktop/Notifications", "--method", "org.freedesktop.Notifications.Notify",
-            "System update", "0", "system-software-update", "Update ready",
-            `${describe(status.version)} installs when you restart or shut down.`, "[]", "{}", "0"];
+            qsTr("System update"), "0", "system-software-update", qsTr("Update ready"),
+            qsTr("%1 installs when you restart or shut down.").arg(describe(status.version)), "[]", "{}", "0"];
         announcer.running = true;
     }
 

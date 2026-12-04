@@ -18,10 +18,23 @@ TEST = re.compile(r"(test_.+\.py|tst_.+\.(cpp|qml|py)|conftest\.py|CMakeLists\.t
 
 def files():
     for folder, folders, names in os.walk(ROOT):
-        # build/ is the root's output; images/build/ is code.
-        folders[:] = [f for f in folders if f not in SKIPPED or (f == "build" and folder != str(ROOT))]
+        # build/ is the root's output; images/build/ is code; a folder that a
+        # package's .gitignore names, such as packages/language/build, is its output.
+        ignored = ignored_names(pathlib.Path(folder))
+        folders[:] = [f for f in folders if f not in ignored
+                      and (f not in SKIPPED or (f == "build" and folder != str(ROOT)))]
         for name in names:
-            yield pathlib.Path(folder, name).relative_to(ROOT)
+            if name not in ignored:
+                yield pathlib.Path(folder, name).relative_to(ROOT)
+
+
+def ignored_names(folder):
+    """The plain names, without patterns, that FOLDER's own .gitignore lists."""
+    ignore = folder / ".gitignore"
+    if folder == ROOT or not ignore.exists():
+        return set()
+    lines = (line.strip() for line in ignore.read_text().splitlines())
+    return {line.rstrip("/") for line in lines if line and not line.startswith(("#", "!")) and not re.search(r"[*?\[/]", line.rstrip("/"))}
 
 
 def test_every_file_in_tests_is_named_for_its_kind():
@@ -138,3 +151,8 @@ def test_no_folder_holds_a_single_file():
     alone = [folder for folder, names in by_folder.items()
              if folder != "." and len(names) == 1 and folder not in folders and not ONE_FILE.match(folder)]
     assert sorted(alone) == []
+
+
+def test_what_a_packages_gitignore_names_is_its_output_not_its_files(tmp_path):
+    (tmp_path / ".gitignore").write_text("# The module as built.\nbuild\ntarget/\nkeys/plugin.so\n*.o\n")
+    assert ignored_names(tmp_path) == {"build", "target"}

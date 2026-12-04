@@ -28,6 +28,12 @@ import sys
 import termios
 from pathlib import Path
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("apps").gettext if Translator else str
+
 DATA = Path("/usr/share/desktop/browsers")
 # The image's copy of Flathub's remote; elsewhere, as in the unit tests, Flathub's.
 FLATHUB = "/usr/share/flatpak/remotes.d/flathub.flatpakrepo"
@@ -41,6 +47,10 @@ BROWSERS = {
     "firefox": ("org.mozilla.firefox", "flathub"),
     "epiphany": ("org.gnome.Epiphany", "flathub"),
 }
+# The languages whose translations apps come with (their Locale extensions),
+# whatever language the person has now, so that changing it later needs no
+# download: those ShapeBit is translated into (packages/language, issue #57).
+LANGUAGES = "en;zh;es;ar;fr;ru;pl;bg"
 # The dark appearance of GTK 3 apps.
 DARK_THEME = "org.gtk.Gtk3theme.Adwaita-dark//3.22"
 # What the default browser opens.
@@ -120,6 +130,7 @@ def flatpak_progress(step, *args):
 
 
 def add_remote(name):
+    flatpak("config", "--set", "languages", LANGUAGES)
     if name == "flathub":
         flatpak("remote-add", "--if-not-exists", "flathub", FLATHUB)
     elif name == "fedora":
@@ -129,7 +140,7 @@ def add_remote(name):
 def install_apps(apps):
     add_remote("flathub")
     for number, app in enumerate(apps, 1):
-        step = "Installing" if len(apps) == 1 else f"Installing apps ({number} of {len(apps)})"
+        step = _("Installing") if len(apps) == 1 else _("Installing apps ({number} of {count})").format(number=number, count=len(apps))
         say(step=step)
         flatpak_install("flathub", app, step)
     # GTK 3 apps are dark only in this theme, which the shell names in
@@ -143,9 +154,10 @@ def install_apps(apps):
 
 
 def update():
-    say(step="Updating apps")
+    flatpak("config", "--set", "languages", LANGUAGES)
+    say(step=_("Updating apps"))
     flatpak_progress("Updating apps", "update", "--noninteractive")
-    say(step="Removing what no app uses")
+    say(step=_("Removing what no app uses"))
     remove_unused()
     return "updated"
 
@@ -157,9 +169,9 @@ def remove_unused():
 def install(browser):
     app, remote = BROWSERS[browser]
     add_remote(remote)
-    say(step="Installing")
-    flatpak_install(remote, app, "Installing")
-    say(step="Making it the default browser")
+    say(step=_("Installing"))
+    flatpak_install(remote, app, _("Installing"))
+    say(step=_("Making it the default browser"))
     for kind in TYPES:
         run("gio", "mime", kind, f"{app}.desktop")
     return app

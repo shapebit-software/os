@@ -21,12 +21,12 @@ Column {
 
     function kindOf(job: var): string {
         if (job.kind === "extra")
-            return job.action === "remove" ? "Optional download · removing" : "Optional download";
+            return job.action === "remove" ? qsTr("Optional download · removing") : qsTr("Optional download");
         if (job.kind === "browser")
-            return "Browser";
+            return qsTr("Browser");
         if (job.kind === "update")
-            return "Every app";
-        return job.action === "remove" ? "App · removing" : "App";
+            return qsTr("Every app");
+        return job.action === "remove" ? qsTr("App · removing") : qsTr("App");
     }
 
     Item {
@@ -34,23 +34,25 @@ Column {
         height: 30
 
         Text {
+            anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            text: Downloads.busy ? "It goes on if you close Settings, and after you sign in again."
-                : "What the desktop downloads and installs shows here."
+            text: Downloads.busy ? qsTr("It goes on if you close Settings, and after you sign in again.")
+                : qsTr("What the desktop downloads and installs shows here.")
             color: Theme.textMuted
             font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
         DialogButton {
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
             visible: Downloads.anyEnded
-            text: "Clear finished"
+            text: qsTr("Clear finished")
             onActivated: Downloads.clear()
         }
     }
 
     Text {
+        anchors.left: parent.left
         visible: page.shown.length === 0
-        text: "Nothing is downloading or installing."
+        text: qsTr("Nothing is downloading or installing.")
         color: Theme.textMuted
         font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
@@ -65,6 +67,7 @@ Column {
         Column {
             id: list
 
+            // As wide as the list less its margins: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
@@ -93,7 +96,8 @@ Column {
                         height: 64
 
                         Column {
-                            x: 16
+                            anchors.left: parent.left
+                            anchors.leftMargin: 16
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - 32 - actions.width
                             spacing: 3
@@ -120,6 +124,8 @@ Column {
                                 color: Theme.lineSoft
 
                                 Rectangle {
+                                    // From the start: the right in a language written right to left.
+                                    anchors.left: parent.left
                                     width: parent.width * job.modelData.percent / 100
                                     height: parent.height
                                     radius: 2
@@ -135,12 +141,12 @@ Column {
 
                             DialogButton {
                                 visible: job.active && !job.modelData.cancel
-                                text: "Cancel"
+                                text: qsTr("Cancel")
                                 onActivated: Downloads.cancel([job.modelData.key])
                             }
                             DialogButton {
                                 visible: job.again
-                                text: "Try again"
+                                text: qsTr("Try again")
                                 onActivated: Downloads.retry(job.modelData)
                             }
                         }

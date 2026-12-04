@@ -25,7 +25,8 @@ Column {
             Column {
                 id: extraText
 
-                x: 4
+                anchors.left: parent.left
+                anchors.leftMargin: 4
                 width: parent.width - 70
                 anchors.verticalCenter: parent.verticalCenter
 

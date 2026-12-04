@@ -36,6 +36,7 @@ requires it:
 
 | Package | Where | Why |
 | --- | --- | --- |
+| `ibm-plex-sans-sc-fonts` | `packages/fonts/ibm-plex-sans-sc-fonts/` | IBM Plex Sans SC, Simplified Chinese in the interface's font; Fedora has IBM Plex but not this family. The four weights the desktop draws. |
 | `llama-server` | `packages/assistant/inference/llama-server/` | The assistant's language model server, from llama.cpp; Fedora's `llama-cpp` is too old for Gemma 4. Its libraries stay private in `/usr/libexec/llama`. |
 | `python3-sherpa-onnx` | `packages/dictation/recognition/sherpa-onnx/` | Dictation's speech recognition; Fedora has no package. Built against Fedora's ONNX Runtime, not upstream's bundled copy. |
 

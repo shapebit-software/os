@@ -27,6 +27,12 @@ for place in (HERE.parent / "manifest", pathlib.Path("/usr/libexec/desktop/wallp
         break
 import manifest  # noqa: E402
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("wallpaper").gettext if Translator else str
+
 # How large what the person adds may be.
 PICTURE_LIMIT = 50 * 1024 * 1024
 PACKAGE_LIMIT = 500 * 1024 * 1024
@@ -83,9 +89,9 @@ def save(folder, index):
 
 def add_picture(folder, index, path):
     if path.stat().st_size > PICTURE_LIMIT:
-        raise Refused(f"{path.name} is larger than 50 MB")
+        raise Refused(_("{name} is larger than 50 MB").format(name=path.name))
     if not readable(path):
-        raise Refused(f"{path.name} is not a picture that can be shown")
+        raise Refused(_("{name} is not a picture that can be shown").format(name=path.name))
     name = name_of(path.stem, set(index["pictures"]) | set(index["adaptive"]))
     target = folder / "pictures" / f"{name}{path.suffix.lower()}"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -105,27 +111,27 @@ def package_root(path, scratch):
     with zipfile.ZipFile(path) as archive:
         members = archive.infolist()
         if len(members) > PACKAGE_FILES:
-            raise Refused(f"{path.name} has more than {PACKAGE_FILES} files")
+            raise Refused(_("{name} has more than {count} files").format(name=path.name, count=PACKAGE_FILES))
         if sum(m.file_size for m in members) > PACKAGE_LIMIT:
-            raise Refused(f"{path.name} is larger than 500 MB unpacked")
+            raise Refused(_("{name} is larger than 500 MB unpacked").format(name=path.name))
         for member in members:
             parts = pathlib.PurePosixPath(member.filename).parts
             if member.filename.startswith("/") or ".." in parts or (member.external_attr >> 16) & 0o170000 == 0o120000:
-                raise Refused(f"{path.name} has a file outside its folder: {member.filename}")
+                raise Refused(_("{name} has a file outside its folder: {filename}").format(name=path.name, filename=member.filename))
         archive.extractall(scratch)
     if (scratch / "wallpaper.json").is_file():
         return scratch, path.stem
     folders = [p for p in scratch.iterdir() if p.is_dir()]
     if len(folders) == 1 and (folders[0] / "wallpaper.json").is_file():
         return folders[0], folders[0].name
-    raise Refused(f"{path.name} has no wallpaper.json")
+    raise Refused(_("{name} has no wallpaper.json").format(name=path.name))
 
 
 def add_package(folder, index, path):
     with tempfile.TemporaryDirectory(dir=folder) as scratch:
         root, stem = package_root(path, pathlib.Path(scratch) / "unpacked")
         if size_of(root) > PACKAGE_LIMIT:
-            raise Refused(f"{path.name} is larger than 500 MB")
+            raise Refused(_("{name} is larger than 500 MB").format(name=path.name))
         try:
             wallpaper = manifest.read(root)
         except manifest.Mistake as mistake:
@@ -133,7 +139,7 @@ def add_package(folder, index, path):
         for state in wallpaper["states"]:
             for key in ("image", "poster", "animation"):
                 if key in state and not readable(root / state[key]):
-                    raise Refused(f"{state[key]} is not a picture that can be shown")
+                    raise Refused(_("{name} is not a picture that can be shown").format(name=state[key]))
         name = name_of(stem, set(index["pictures"]) | set(index["adaptive"]))
         target = folder / "packages" / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -169,14 +175,14 @@ def add(folder, path):
     if path.name == "wallpaper.json":
         path = path.parent
     if not path.exists():
-        raise Refused(f"there is no {path}")
+        raise Refused(_("there is no {path}").format(path=path))
     index = load(folder)
     if path.is_dir() or path.suffix.lower() == ".zip":
         name = add_package(folder, index, path)
     elif path.suffix.lower() in manifest.KINDS:
         name = add_picture(folder, index, path)
     else:
-        raise Refused(f"{path.name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json")
+        raise Refused(_("{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json").format(name=path.name))
     save(folder, index)
     return name
 
@@ -193,7 +199,7 @@ def remove(folder, name):
         shutil.rmtree(folder / "previews" / "packages" / name, ignore_errors=True)
         del index["adaptive"][name]
     else:
-        raise Refused(f"there is no wallpaper {name}")
+        raise Refused(_("there is no wallpaper {name}").format(name=name))
     save(folder, index)
     return name
 

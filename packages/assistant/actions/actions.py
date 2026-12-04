@@ -30,17 +30,24 @@ import uuid
 import skills
 import web
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("assistant").gettext if Translator else str
+N_ = str
+
 HELPERS = pathlib.Path("/usr/libexec/desktop")
 DOWNLOADS = HELPERS / "downloads"
 APP_CATALOG = HELPERS / "app-catalog"
 
 # The groups a person allows at once, for actions that change something.
 GROUPS = {
-    "settings": "Change the volume, brightness, keyboard layout, and Do Not Disturb",
-    "connections": "Turn Wi-Fi and Bluetooth on and off",
-    "windows": "Open apps, move windows, take screenshots, and lock the screen",
-    "screen": "See the screen: window titles, background apps, and pictures of workspaces",
-    "web": "Look things up on the web: read web pages and search Wikipedia; what is looked up leaves this computer",
+    "settings": N_("Change the volume, brightness, keyboard layout, and Do Not Disturb"),
+    "connections": N_("Turn Wi-Fi and Bluetooth on and off"),
+    "windows": N_("Open apps, move windows, take screenshots, and lock the screen"),
+    "screen": N_("See the screen: window titles, background apps, and pictures of workspaces"),
+    "web": N_("Look things up on the web: read web pages and search Wikipedia; what is looked up leaves this computer"),
 }
 # The widest picture of the screen the model gets, in pixels, and how many
 # windows of a workspace that isn't shown it gets pictures of.
@@ -56,9 +63,9 @@ def run(*command, timeout=20):
     try:
         done = subprocess.run(command, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
     except FileNotFoundError:
-        raise Failed(f"{command[0]} isn't available on this computer.") from None
+        raise Failed(_("{program} isn't available on this computer.").format(program=command[0])) from None
     except subprocess.TimeoutExpired:
-        raise Failed(f"{command[0]} didn't answer in time.") from None
+        raise Failed(_("{program} didn't answer in time.").format(program=command[0])) from None
     if done.returncode != 0:
         raise Failed((done.stderr or done.stdout).strip().splitlines()[-1:][0] if (done.stderr or done.stdout).strip()
                      else f"{command[0]} failed.")  # fmt: skip
@@ -76,7 +83,7 @@ class Context:
 
     def shell(self, function, *args):
         if not self.shell_pid:
-            raise Failed("The desktop isn't running.")
+            raise Failed(_("The desktop isn't running."))
         answer = run(os.environ.get("ASSISTANT_QS", "qs"), "ipc", "--pid", str(self.shell_pid), "call", "assistant",
                      function, *[str(a).lower() if isinstance(a, bool) else str(a) for a in args])  # fmt: skip
         return answer.strip()
@@ -113,11 +120,11 @@ class Action:
     def check(self, args):
         """The arguments, as the schema says, or Failed."""
         if not isinstance(args, dict):
-            raise Failed("The arguments must be an object.")
+            raise Failed(_("The arguments must be an object."))
         clean = {}
         for key, spec in self.params.items():
             if key not in args:
-                raise Failed(f"{key} is missing.")
+                raise Failed(_("{key} is missing.").format(key=key))
             value = args[key]
             kind = spec["type"]
             if kind == "integer" and isinstance(value, float) and value.is_integer():
@@ -128,13 +135,13 @@ class Action:
                 value = value.lower() == "true"
             types = {"integer": int, "boolean": bool, "string": str}[kind]
             if not isinstance(value, types) or (kind == "integer" and isinstance(value, bool)):
-                raise Failed(f"{key} must be a {kind}.")
+                raise Failed(_("{key} must be a {kind}.").format(key=key, kind=kind))
             if "enum" in spec and value not in spec["enum"]:
-                raise Failed(f"{key} must be one of {', '.join(spec['enum'])}.")
+                raise Failed(_("{key} must be one of {choices}.").format(key=key, choices=', '.join(spec['enum'])))
             if "minimum" in spec and value < spec["minimum"] or "maximum" in spec and value > spec["maximum"]:
-                raise Failed(f"{key} must be from {spec.get('minimum')} to {spec.get('maximum')}.")
+                raise Failed(_("{key} must be from {minimum} to {maximum}.").format(key=key, minimum=spec.get('minimum'), maximum=spec.get('maximum')))
             if kind == "string" and not value.strip():
-                raise Failed(f"{key} is empty.")
+                raise Failed(_("{key} is empty.").format(key=key))
             clean[key] = value
         return clean
 
@@ -215,7 +222,7 @@ def get_status(context):
                 facts[name] = "unknown"
         return "; ".join(f"{k}: {v}" for k, v in facts.items()), None
 
-    return Plan("Check the computer's status", do)
+    return Plan(_("Check the computer's status"), do)
 
 
 def application_dirs():
@@ -268,16 +275,16 @@ def find_app(name):
     ranked.sort(reverse=True)
     if not ranked:
         names = ", ".join(sorted({e["name"] for e in entries.values()})[:40])
-        raise Failed(f"No app called {name} is installed. Installed apps: {names}.")
+        raise Failed(_("No app called {name} is installed. Installed apps: {names}.").format(name=name, names=names))
     best = [r for r in ranked if r[0] == ranked[0][0]]
     if len(best) > 1 and ranked[0][0] < 4:
-        raise Failed(f"More than one app matches {name}: {', '.join(r[1] for r in best[:8])}. Ask which one.")
+        raise Failed(_("More than one app matches {name}: {apps}. Ask which one.").format(name=name, apps=", ".join(r[1] for r in best[:8])))
     return best[0][2], best[0][1]
 
 
 @action("List the installed apps.", "read")
 def list_apps(context):
-    return Plan("List the installed apps", lambda: (", ".join(sorted({e["name"] for e in desktop_entries().values()})), None))
+    return Plan(_("List the installed apps"), lambda: (", ".join(sorted({e["name"] for e in desktop_entries().values()})), None))
 
 
 @action("Search the person's files by name.", "read", untrusted=True, query={"type": "string"})
@@ -294,7 +301,7 @@ def search_files(context, query):
                 break
         return ("Found in the home folder: " + "; ".join(found[:20])) if found else f"No file named like {query}.", None
 
-    return Plan(f"Search files for “{query}”", do)
+    return Plan(_("Search files for “{query}”").format(query=query), do)
 
 
 @action("Read the instructions of a skill, before a request it is for.", "read", name={"type": "string"})
@@ -302,8 +309,8 @@ def use_skill(context, name):
     found = skills.load()
     skill = found.get(name.strip().casefold())
     if not skill:
-        raise Failed(f"No skill is called {name}. Skills: {', '.join(found) or 'none'}.")
-    plan = Plan(f"Use the {skill['name']} skill", lambda: (skill["instructions"], None))
+        raise Failed(_("No skill is called {name}. Skills: {skills}.").format(name=name, skills=", ".join(found) or _("none")))
+    plan = Plan(_("Use the {name} skill").format(name=skill['name']), lambda: (skill["instructions"], None))
     if skill["temperature"] is not None:
         plan.options = {"temperature": skill["temperature"]}
     return plan
@@ -317,7 +324,7 @@ def hyprctl(what):
     try:
         return json.loads(run("hyprctl", what, "-j"))
     except ValueError:
-        raise Failed("The compositor gave no answer.") from None
+        raise Failed(_("The compositor gave no answer.")) from None
 
 
 def window_names():
@@ -391,7 +398,7 @@ def get_windows(context):
         lines.append(f"Running in the background: {', '.join(background) if background else 'nothing that shows it'}.")
         return "\n".join(lines), None
 
-    return Plan("Check the open windows", do)
+    return Plan(_("Check the open windows"), do)
 
 
 def scale_for(width):
@@ -402,11 +409,11 @@ def scale_for(width):
         untrusted=True, workspace={"type": "integer", "minimum": 0, "maximum": 20})  # fmt: skip
 def look_at_screen(context, workspace):
     if not context.sees:
-        raise Failed("Seeing the screen needs the Screen understanding download, in Settings > Assistant.")
+        raise Failed(_("Seeing the screen needs the Screen understanding download, in Settings > Assistant."))
     monitors = hyprctl("monitors")
     focused = next((m for m in monitors if m.get("focused")), None)
     if focused is None:
-        raise Failed("No screen is on.")
+        raise Failed(_("No screen is on."))
     number = workspace or focused["activeWorkspace"]["id"]
     shown = next((m for m in monitors if m["activeWorkspace"]["id"] == number), None)
 
@@ -427,14 +434,14 @@ def look_at_screen(context, workspace):
         pictured = on[:MOST_WINDOWS]
         for window in pictured:
             if not window["id"]:
-                raise Failed("The compositor can't capture single windows.")
+                raise Failed(_("The compositor can't capture single windows."))
             shot("-T", window["id"], "-s", scale_for(window["width"]))
         rest = f" {count(len(on) - len(pictured), 'more window')} aren't pictured." if len(on) > len(pictured) else ""
         return (f"Workspace {number} isn't on the screen. Pictures of its windows, one each, follow the tool results, "
                 f"in this order: {'; '.join(f'{i}. {label(w)}' for i, w in enumerate(pictured, 1))}.{rest}"), None  # fmt: skip
 
-    plan = Plan("Look at the screen" if shown is focused else f"Look at workspace {number}", do,
-                "The pictures go to the model for this request only, and aren't kept.")  # fmt: skip
+    plan = Plan(_("Look at the screen") if shown is focused else _("Look at workspace {number}").format(number=number), do,
+                _("The pictures go to the model for this request only, and aren't kept."))  # fmt: skip
     return plan
 
 
@@ -450,7 +457,7 @@ def web_address(url):
     before the person allows it: even the name's lookup tells the site."""
     address = url.strip() if "://" in url else f"https://{url.strip()}"
     if urllib.parse.urlsplit(address).scheme not in ("http", "https") or not urllib.parse.urlsplit(address).hostname:
-        raise Failed("Only web addresses, http or https, can be used.")
+        raise Failed(_("Only web addresses, http or https, can be used."))
     return address
 
 
@@ -464,14 +471,14 @@ def from_web(step):
 @action("Read what the web page at an address says, such as shapebit.software or example.org/news.", "see", "web", untrusted=True, outward=True, url={"type": "string"})
 def read_web_page(context, url):
     address = web_address(url)
-    return Plan(f"Read {site(address)}", lambda: (from_web(lambda: web.read_page(address)), None), address)
+    return Plan(_("Read {site}").format(site=site(address)), lambda: (from_web(lambda: web.read_page(address)), None), address)
 
 
 @action("Search Wikipedia, only when the person asks to look something up, or for a fact you don't know.", "see", "web",
         untrusted=True, outward=True,
         query={"type": "string"})  # fmt: skip
 def search_wikipedia(context, query):
-    return Plan(f"Search Wikipedia for “{query}”", lambda: (from_web(lambda: web.search_wikipedia(query)), None))
+    return Plan(_("Search Wikipedia for “{query}”").format(query=query), lambda: (from_web(lambda: web.search_wikipedia(query)), None))
 
 
 @action("Open a web page in the person's browser.", "change", "windows", url={"type": "string"})
@@ -482,7 +489,7 @@ def open_url(context, url):
         context.shell("openUrl", address)
         return f"{site(address)} is open in the browser.", None
 
-    return Plan(f"Open {site(address)}", do, address)
+    return Plan(_("Open {site}").format(site=site(address)), do, address)
 
 
 # Changing settings, which can be undone.
@@ -495,17 +502,17 @@ def set_brightness(context, percent):
         run("brightnessctl", "--class=backlight", "set", f"{percent}%")
         return f"Brightness is {percent}%.", lambda: run("brightnessctl", "--class=backlight", "set", f"{before}%")
 
-    return Plan(f"Set brightness to {percent}%", do)
+    return Plan(_("Set brightness to {percent}%").format(percent=percent), do)
 
 
 @action("Set the sound output volume.", "change", "settings", percent=PERCENT)
 def set_volume(context, percent):
     def do():
-        before, _ = volume()
+        before, muted = volume()
         run("wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", f"{percent}%")
         return f"Volume is {percent}%.", lambda: run("wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", f"{before}%")
 
-    return Plan(f"Set volume to {percent}%", do)
+    return Plan(_("Set volume to {percent}%").format(percent=percent), do)
 
 
 @action("Mute or unmute a sound device.", "change", "settings",
@@ -519,7 +526,7 @@ def set_mute(context, device, muted):
         run("wpctl", "set-mute", node, "1" if muted else "0")
         return f"{name.capitalize()} {'muted' if muted else 'on'}.", lambda: run("wpctl", "set-mute", node, "1" if before else "0")
 
-    return Plan(f"{'Mute' if muted else 'Unmute'} {name}", do)
+    return Plan((_("Mute {name}") if muted else _("Unmute {name}")).format(name=name), do)
 
 
 @action("Turn Do Not Disturb on or off.", "change", "settings", enabled=ON)
@@ -529,7 +536,7 @@ def set_do_not_disturb(context, enabled):
         context.shell("setDoNotDisturb", enabled)
         return f"Do Not Disturb is {'on' if enabled else 'off'}.", lambda: context.shell("setDoNotDisturb", before)
 
-    return Plan(f"Turn Do Not Disturb {'on' if enabled else 'off'}", do)
+    return Plan(_("Turn Do Not Disturb on") if enabled else _("Turn Do Not Disturb off"), do)
 
 
 @action("Switch the keyboard layout.", "change", "settings", layout={"type": "string", "description": "XKB code, such as us or pl"})
@@ -539,10 +546,10 @@ def set_keyboard_layout(context, layout):
     def do():
         before = context.shell("keyboardLayout")
         if context.shell("setKeyboardLayout", code) != "true":
-            raise Failed(f"The {code} layout isn't among the keyboards in Settings > Keyboard.")
+            raise Failed(_("The {code} layout isn't among the keyboards in Settings > Keyboard.").format(code=code))
         return f"The keyboard layout is {code}.", lambda: context.shell("setKeyboardLayout", before)
 
-    return Plan(f"Switch the keyboard to {code}", do)
+    return Plan(_("Switch the keyboard to {code}").format(code=code), do)
 
 
 @action("Turn Wi-Fi on or off.", "change", "connections", enabled=ON)
@@ -552,7 +559,7 @@ def set_wifi(context, enabled):
         run("nmcli", "radio", "wifi", "on" if enabled else "off")
         return f"Wi-Fi is {'on' if enabled else 'off'}.", lambda: run("nmcli", "radio", "wifi", "on" if before else "off")
 
-    return Plan(f"Turn Wi-Fi {'on' if enabled else 'off'}", do)
+    return Plan(_("Turn Wi-Fi on") if enabled else _("Turn Wi-Fi off"), do)
 
 
 @action("Turn Bluetooth on or off.", "change", "connections", enabled=ON)
@@ -562,7 +569,7 @@ def set_bluetooth(context, enabled):
         run("bluetoothctl", "power", "on" if enabled else "off")
         return f"Bluetooth is {'on' if enabled else 'off'}.", lambda: run("bluetoothctl", "power", "on" if before else "off")
 
-    return Plan(f"Turn Bluetooth {'on' if enabled else 'off'}", do)
+    return Plan(_("Turn Bluetooth on") if enabled else _("Turn Bluetooth off"), do)
 
 
 # Apps and windows.
@@ -576,17 +583,17 @@ def open_app(context, name):
         context.shell("launch", app_id)
         return f"Opened {title}.", None
 
-    return Plan(f"Open {title}", do)
+    return Plan(_("Open {title}").format(title=title), do)
 
 
 @action("Move the focused window to a workspace.", "change", "windows", workspace={"type": "integer", "minimum": 1, "maximum": 8})
 def move_window_to_workspace(context, workspace):
     def do():
         if context.shell("moveWindow", workspace) != "true":
-            raise Failed("No window has the focus.")
+            raise Failed(_("No window has the focus."))
         return f"Moved the window to workspace {workspace}.", None
 
-    return Plan(f"Move the window to workspace {workspace}", do)
+    return Plan(_("Move the window to workspace {workspace}").format(workspace=workspace), do)
 
 
 @action("Take a screenshot.", "change", "windows", target={"type": "string", "enum": ["area", "window", "screen"]})
@@ -610,7 +617,7 @@ def then(step, said):
 
 @action("Lock the screen.", "change", "windows")
 def lock_screen(context):
-    return Plan("Lock the screen", then(lambda: context.shell("lock"), "The screen is locked."))
+    return Plan(_("Lock the screen"), then(lambda: context.shell("lock"), "The screen is locked."))
 
 
 # What asks every time.
@@ -618,14 +625,14 @@ def lock_screen(context):
 
 @action("Shut the computer down.", "confirm")
 def power_off(context):
-    return Plan("Shut down", then(lambda: run("systemctl", "poweroff"), "Shutting down."),
-                "Apps that are open close, and unsaved work is lost.")  # fmt: skip
+    return Plan(_("Shut down"), then(lambda: run("systemctl", "poweroff"), "Shutting down."),
+                _("Apps that are open close, and unsaved work is lost."))  # fmt: skip
 
 
 @action("Restart the computer.", "confirm")
 def restart(context):
-    return Plan("Restart", then(lambda: run("systemctl", "reboot"), "Restarting."),
-                "Apps that are open close, and unsaved work is lost.")  # fmt: skip
+    return Plan(_("Restart"), then(lambda: run("systemctl", "reboot"), "Restarting."),
+                _("Apps that are open close, and unsaved work is lost."))  # fmt: skip
 
 
 def catalog(*args):
@@ -651,16 +658,16 @@ def install_app(context, name):
         catalog("refresh")
         found = catalog("search", "--limit", "8", name)
     if not found:
-        raise Failed(f"Flathub has no app called {name}.")
+        raise Failed(_("Flathub has no app called {name}.").format(name=name))
     app = next((a for a in found if a["name"].casefold() == name.casefold()), found[0])
     if any(a["id"] == app["id"] for a in catalog("installed")):
-        raise Failed(f"{app['name']} is already installed.")
+        raise Failed(_("{name} is already installed.").format(name=app['name']))
 
     def do():
         queue("install", app)
         return f"{app['name']} is being installed; Settings > Downloads shows how far.", None
 
-    return Plan(f"Install {app['name']}", do, f"{app.get('summary', '')} · {app['id']}, from Flathub".lstrip(" ·"))
+    return Plan(_("Install {name}").format(name=app['name']), do, _("{summary} · {id}, from Flathub").format(summary=app.get("summary", ""), id=app["id"]).lstrip(" ·"))
 
 
 @action("Remove an installed app.", "confirm", name={"type": "string"})
@@ -669,12 +676,12 @@ def remove_app(context, name):
     app = next((a for a in installed if a["name"].casefold() == name.casefold()), None) or \
         next((a for a in installed if name.casefold() in a["name"].casefold()), None)  # fmt: skip
     if not app:
-        raise Failed(f"No installed app is called {name}.")
+        raise Failed(_("No installed app is called {name}.").format(name=name))
     if not app.get("removable"):
-        raise Failed(f"{app['name']} is part of the system, or installed for everyone, and can't be removed here.")
+        raise Failed(_("{name} is part of the system, or installed for everyone, and can't be removed here.").format(name=app['name']))
 
     def do():
         queue("remove", app)
         return f"{app['name']} is being removed.", None
 
-    return Plan(f"Remove {app['name']}", do, "Its data stays, for if it comes back.")
+    return Plan(_("Remove {name}").format(name=app['name']), do, _("Its data stays, for if it comes back."))

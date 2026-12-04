@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Waiting"
+msgstr "En attente"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Removed"
+msgstr "Supprimé"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Done"
+msgstr "Terminé"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Failed"
+msgstr "Échec"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download · removing"
+msgstr "Téléchargement facultatif · suppression"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download"
+msgstr "Téléchargement facultatif"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Browser"
+msgstr "Navigateur"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Every app"
+msgstr "Toutes les applications"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App · removing"
+msgstr "Application · suppression"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App"
+msgstr "Application"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "It goes on if you close Settings, and after you sign in again."
+msgstr "Cela continue si tu fermes les Paramètres, et après une nouvelle connexion."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "What the desktop downloads and installs shows here."
+msgstr "Ce que le bureau télécharge et installe s'affiche ici."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Clear finished"
+msgstr "Effacer les terminés"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Nothing is downloading or installing."
+msgstr "Rien n'est en cours de téléchargement ou d'installation."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Cancel"
+msgstr "Annuler"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Try again"
+msgstr "Réessayer"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Downloads"
+msgstr "Téléchargements"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "What is downloading and installing: apps, browsers, and optional downloads"
+msgstr "Ce qui se télécharge et s'installe : applications, navigateurs et téléchargements facultatifs"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Open"
+msgstr "Ouvrir"
+
+#, fuzzy
+msgid "Waiting"
+msgstr "En attente"
+
+#, fuzzy
+msgid "Starting"
+msgstr "Démarrage"
+
+#, fuzzy
+msgid "It stopped before it finished."
+msgstr "Cela s'est arrêté avant la fin."

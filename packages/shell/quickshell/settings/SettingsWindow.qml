@@ -27,38 +27,55 @@ PanelWindow {
     // SettingsRow.qml. Extensions add theirs (Extensions.qml), and rows to
     // these, such as the wallpaper's to Appearance.
     readonly property var ownSections: [
-        { id: "appearance", name: "Appearance", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
-            kept(["accent", "accentHue"], { label: "Accent color", detail: "Focus, selection and toggles", kind: "swatches" }),
-            kept(["appearance"], { label: "Theme", detail: "Popovers, panels, and windows: light or dark by how light the wallpaper is, or always", kind: "choice",
-              options: ["Automatic", "Light", "Dark"], selected: Settings.appearance,
+        { id: "appearance", name: qsTr("Appearance"), icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 11l3.6-3.4 3 2.6 2.2-1.8 3.6 2.8M9.6 5.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0z", rows: [
+            kept(["accent", "accentHue"], { label: qsTr("Accent color"), detail: qsTr("Focus, selection and toggles"), kind: "swatches" }),
+            kept(["appearance"], { label: qsTr("Theme"), detail: qsTr("Popovers, panels, and windows: light or dark by how light the wallpaper is, or always"), kind: "choice",
+              options: [[qsTr("Automatic"), "Automatic"], [qsTr("Light"), "Light"], [qsTr("Dark"), "Dark"]], selected: Settings.appearance,
               select: o => Settings.appearance = o }),
         ] },
-        { id: "bars", name: "Bars", icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 5.4h12.4M4.6 10.6h6.8", rows: [
-            kept(["items"], { label: "Layout", detail: "Drag an item to move it, or click it to reorder, resize, or hide it", kind: "shell" }),
+        { id: "bars", name: qsTr("Bars"), icon: "M1.8 2.8h12.4v10.4H1.8zM1.8 5.4h12.4M4.6 10.6h6.8", rows: [
+            kept(["items"], { label: qsTr("Layout"), detail: qsTr("Drag an item to move it, or click it to reorder, resize, or hide it"), kind: "shell" }),
             // The selected item's options, while it is on a bar.
             ...(Shell.find(Shell.editing)?.bar ? Shell.optionsOf(Shell.editing) : []),
             // Each bar's place, size, and fill, then its colors.
             ...[].concat(...Shell.barNames.map(b => Shell.barRows(b).map(row => kept(["bars"], row)).concat([Shell.colorsRow(b)]))),
-            kept(["quickActions"], { label: "Quick actions", detail: "Items that do something with a tap, such as the assistant: buttons on the bars, or a hot corner", kind: "choice",
-              options: ["Buttons", "Hot corner"], selected: Settings.quickActions,
+            kept(["quickActions"], { label: qsTr("Quick actions"), detail: qsTr("Items that do something with a tap, such as the assistant: buttons on the bars, or a hot corner"), kind: "choice",
+              options: [[qsTr("Buttons"), "Buttons"], [qsTr("Hot corner"), "Hot corner"]], selected: Settings.quickActions,
               select: o => Settings.quickActions = o }),
         ] },
         // Every extension there is, on or off; those the shell needs stay
         // on. What goes wrong in one is in the journal, not here
         // (desktop-extensions log NAME).
-        { id: "extensions", name: "Extensions", icon: "M6.5 2.5h3v2a1.5 1.5 0 0 0 3 0v-2h1v11h-11v-11h1v2a1.5 1.5 0 0 0 3 0z", rows:
+        { id: "extensions", name: qsTr("Extensions"), icon: "M6.5 2.5h3v2a1.5 1.5 0 0 0 3 0v-2h1v11h-11v-11h1v2a1.5 1.5 0 0 0 3 0z", rows:
             Extensions.available.map(name => Extensions.essential.includes(name)
-                ? { label: name.charAt(0).toUpperCase() + name.slice(1), detail: "Needed by the shell", kind: "info" }
-                : { label: name.charAt(0).toUpperCase() + name.slice(1), kind: "toggle",
-                    detail: Extensions.safe ? "Off in safe mode" : "",
+                ? { label: extensionName(name), detail: qsTr("Needed by the shell"), kind: "info" }
+                : { label: extensionName(name), kind: "toggle",
+                    detail: Extensions.safe ? qsTr("Off in safe mode") : "",
                     on: !Extensions.off.includes(name), toggle: () => Extensions.setOn(name, Extensions.off.includes(name)) }) },
     ]
+    // An extension's name as people read it: ShapeBit's own, translated, as an
+    // extension that is off says nothing of itself; another's, as its file is named.
+    readonly property var extensionNames: ({
+        "about": qsTr("About"), "accessibility": qsTr("Accessibility"), "account": qsTr("Account"), "apps": qsTr("Apps"),
+        "assistant": qsTr("Assistant"), "capture": qsTr("Screenshots & Recording"), "clock": qsTr("Clock"),
+        "devices": qsTr("Devices"), "dictation": qsTr("Dictation"), "downloads": qsTr("Downloads"),
+        "extras": qsTr("Optional downloads"), "fonts": qsTr("Fonts"), "language": qsTr("Language & Region"),
+        "licenses": qsTr("Licenses"), "lock": qsTr("Lock screen"), "network": qsTr("Network"),
+        "notifications": qsTr("Notifications"), "portal": qsTr("App requests"), "sound": qsTr("Sound"),
+        "themes": qsTr("Themes"), "tray": qsTr("Tray"), "updates": qsTr("Updates"),
+        "user-extensions": qsTr("Your extensions"), "wallpaper": qsTr("Wallpaper"), "welcome": qsTr("Welcome"),
+        "windows": qsTr("Windows & Workspaces"),
+    })
+    function extensionName(name: string): string {
+        return extensionNames[name] ?? name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
     // The last rows of Bars, after what extensions add there: every
     // setting of the shell's own, which are the bars', the appearance's, and
     // the windows'.
     readonly property var lastBarsRows: [
-        { label: "Reset bars, appearance, and windows", detail: "Back to their defaults; other settings, such as the assistant's, stay",
-          kind: "button", action: "Reset", run: () => Settings.reset() },
+        { label: qsTr("Reset bars, appearance, and windows"), detail: qsTr("Back to their defaults; other settings, such as the assistant's, stay"),
+          kind: "button", action: qsTr("Reset"), run: () => Settings.reset() },
     ]
 
     // A row of the shell's settings named, which can set them back to their
@@ -220,6 +237,7 @@ PanelWindow {
     Item {
         id: workArea
 
+        // The screen's: not mirrored.
         x: window.reserved("Left")
         y: window.reserved("Top")
         width: window.width - x - window.reserved("Right")
@@ -232,6 +250,7 @@ PanelWindow {
             color: Theme.night
         }
         Loader {
+            // The screen's: not mirrored.
             x: -workArea.x
             y: -workArea.y
             width: window.width
@@ -286,12 +305,17 @@ PanelWindow {
         Rectangle {
             id: sidebar
 
-            x: 1
+            // At the start: the right, where the windows mirror.
+            anchors.left: parent.left
+            anchors.leftMargin: 1
             y: 1
             width: 228
             height: parent.height - 2
-            topLeftRadius: Math.max(card.radius - 1, 0)
+            readonly property real corner: Math.max(card.radius - 1, 0)
+            topLeftRadius: LayoutMirroring.enabled ? 0 : corner
             bottomLeftRadius: topLeftRadius
+            topRightRadius: LayoutMirroring.enabled ? corner : 0
+            bottomRightRadius: topRightRadius
             color: Theme.surfaceSunken
 
             Rectangle {
@@ -304,27 +328,31 @@ PanelWindow {
             Column {
                 id: heading
 
-                x: 10
+                anchors.left: parent.left
+                anchors.leftMargin: 10
                 y: 18
                 width: parent.width - 20
                 spacing: 14
 
                 Text {
-                    leftPadding: 8
-                    text: "Settings"
+                    anchors.left: parent.left
+                    anchors.leftMargin: 8
+                    text: qsTr("Settings")
                     color: Theme.textStrong
                     font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
                 }
 
                 Rectangle {
-                    x: 2
+                    anchors.left: parent.left
+                    anchors.leftMargin: 2
                     width: parent.width - 4
                     height: 30
                     color: Theme.surface
                     border.color: Theme.lineStrong
 
                     Icon {
-                        x: 10
+                        anchors.left: parent.left
+                        anchors.leftMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
                         height: 12
                         color: Theme.textMuted
@@ -335,7 +363,7 @@ PanelWindow {
                         id: search
 
                         Accessible.role: Accessible.EditableText
-                        Accessible.name: "Find a setting"
+                        Accessible.name: qsTr("Find a setting")
                         activeFocusOnTab: true
 
                         anchors { left: parent.left; right: parent.right; leftMargin: 30; rightMargin: 10 }
@@ -343,6 +371,8 @@ PanelWindow {
                         color: Theme.textStrong
                         selectionColor: Theme.accent
                         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
+                        // At the start, as the windows mirror.
+                        horizontalAlignment: TextInput.AlignLeft
                         clip: true
                         onTextChanged: {
                             if (text)
@@ -351,7 +381,9 @@ PanelWindow {
 
                         Text {
                             visible: !search.text
-                            text: "Find a setting"
+                            width: parent.width
+                            horizontalAlignment: Text.AlignLeft
+                            text: qsTr("Find a setting")
                             color: Theme.textMuted
                             font: search.font
                         }
@@ -362,7 +394,8 @@ PanelWindow {
 
             // The groups, which scroll when the screen is too short for them.
             Flickable {
-                x: 10
+                anchors.left: parent.left
+                anchors.leftMargin: 10
                 y: heading.y + heading.height + 14
                 width: parent.width - 20
                 height: parent.height - y
@@ -427,14 +460,16 @@ PanelWindow {
                                     }
 
                                     Icon {
-                                        x: 10
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 10
                                         anchors.verticalCenter: parent.verticalCenter
                                         height: 15
                                         color: entry.current ? Theme.textStrong : Theme.textBody
                                         strokes: entry.section.icon
                                     }
                                     Text {
-                                        x: 35
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 35
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: entry.section.name
                                         color: entry.current ? Theme.textStrong : Theme.textBody
@@ -469,7 +504,7 @@ PanelWindow {
                 color: closeHover.hovered ? Theme.hover : "transparent"
                 activeFocusOnTab: true
                 Accessible.role: Accessible.Button
-                Accessible.name: "Close Settings"
+                Accessible.name: qsTr("Close Settings")
                 Accessible.onPressAction: window.close()
                 Keys.onSpacePressed: window.close()
                 Keys.onReturnPressed: window.close()
@@ -497,7 +532,8 @@ PanelWindow {
 
             Flickable {
                 id: settingsContent
-                x: 36
+                anchors.left: parent.left
+                anchors.leftMargin: 36
                 y: 62
                 // A wide section, such as Apps, has room for more.
                 width: Math.min(window.section.wide && !window.query ? 980 : 620, parent.width - 72)
@@ -535,7 +571,7 @@ PanelWindow {
                             color: backHover.hovered ? Theme.hover : "transparent"
                             activeFocusOnTab: window.page !== ""
                             Accessible.role: Accessible.Button
-                            Accessible.name: "Back"
+                            Accessible.name: qsTr("Back")
                             Accessible.onPressAction: window.page = ""
                             Keys.onSpacePressed: window.page = ""
                             Keys.onReturnPressed: window.page = ""
@@ -550,6 +586,7 @@ PanelWindow {
                                 strokeWidth: 1.4
                                 color: Theme.textBody
                                 strokes: "M6.5 2l-3 3 3 3"
+                                directional: true
                             }
                             TapHandler {
                                 onTapped: window.page = ""
@@ -617,7 +654,8 @@ PanelWindow {
                         Column {
                             id: list
 
-                            x: 1
+                            anchors.left: parent.left
+                            anchors.leftMargin: 1
                             y: 1
                             width: parent.width - 2
 
@@ -651,7 +689,9 @@ PanelWindow {
 
                     Text {
                         visible: window.page === "" && window.query !== "" && window.rows.length === 0
-                        text: `No settings match “${search.text.trim()}”`
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        text: qsTr("No settings match “%1”").arg(search.text.trim())
                         color: Theme.textMuted
                         font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                     }

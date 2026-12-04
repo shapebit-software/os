@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "خلفيات ShapeBit · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "خلفية الشاشة: %1"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "تعذّرت الإضافة"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "حذف"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "حذف %1، هل أنت متأكد؟"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "حذف %1"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "إضافة خلفية"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "إضافة"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "الصور والخلفيات"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "جارٍ الإضافة…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "متكيّفة"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "الصور"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "كل الخلفيات"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "متغيّرة"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "خلفية الشاشة"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "الخلفيات"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "الفصول الأربعة"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "الوادي"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "حصى"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "شريط"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "أفريقيا"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "آسيا"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "أستراليا"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "الصحراء"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "أوروبا"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "الشمال"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "أمريكا الشمالية"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "أمريكا الجنوبية"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "المناطق الاستوائية"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "الليل"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "الشفق"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "شمس منخفضة"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "شمس عالية"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name} أكبر من 50 ميغابايت"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name} ليس صورة يمكن عرضها"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "يحتوي {name} على أكثر من {count} ملف"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name} أكبر من 500 ميغابايت بعد فك الضغط"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "يحتوي {name} على ملف خارج مجلده: {filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "لا يحتوي {name} على wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name} أكبر من 500 ميغابايت"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "لا يوجد {path}"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}: صورة (PNG أو JPEG)، أو مجلد أو ملف .zip يحتوي على wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "لا توجد خلفية باسم {name}"

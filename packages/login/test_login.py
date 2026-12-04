@@ -18,8 +18,8 @@ def test_login_screen_lists_homed_users(host):
     assert "MaximumUid=60513" in login_conf(host)
 
 
-def test_login_themes_font_is_installed(sh):
-    assert "Instrument Sans" in sh("fc-list : family").splitlines()
+def test_login_themes_font_is_the_interface_font(sh):
+    assert sh("fc-match -f '%{family[0]}' 'system\\-ui'").strip() == "IBM Plex Sans"
 
 
 def test_desktop_session_is_installed(host):

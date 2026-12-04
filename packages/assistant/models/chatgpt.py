@@ -29,6 +29,12 @@ import uuid
 
 import providers
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("assistant").gettext if Translator else str
+
 AUTH = os.environ.get("ASSISTANT_CHATGPT_AUTH", "https://auth.openai.com")
 RESOURCE = "https://api.openai.com/v1"
 SCOPE = "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct"
@@ -88,7 +94,7 @@ def post(path, fields):
         except ValueError:
             return {"error": f"http_{error.code}"}
     except (urllib.error.URLError, OSError, ValueError):
-        raise Failed("Couldn't reach OpenAI.") from None
+        raise Failed(_("Couldn't reach OpenAI.")) from None
 
 
 def configuration():
@@ -100,7 +106,7 @@ def configuration():
             raise ValueError("wrong issuer")
         return found
     except (OSError, ValueError, KeyError):
-        raise Failed("Couldn't verify OpenAI's sign-in configuration.") from None
+        raise Failed(_("Couldn't verify OpenAI's sign-in configuration.")) from None
 
 
 def identity(token, client_id, nonce):
@@ -119,7 +125,7 @@ def identity(token, client_id, nonce):
             raise ValueError("missing subject")
         return found
     except (jwt.PyJWTError, OSError, ValueError, KeyError):
-        raise Failed("OpenAI's sign-in identity couldn't be verified. Try signing in again.") from None
+        raise Failed(_("OpenAI's sign-in identity couldn't be verified. Try signing in again.")) from None
 
 
 class SignIn:
@@ -146,8 +152,8 @@ class SignIn:
                     self.send_error(404)
                     return
                 error = outer.callback(dict(urllib.parse.parse_qsl(parts.query)))
-                page = ("Signed in. You can close this page and go back to ShapeBit." if not error
-                        else f"Not signed in: {html.escape(error)} You can close this page.")  # fmt: skip
+                page = (_("Signed in. You can close this page and go back to ShapeBit.") if not error
+                        else _("Not signed in: {error} You can close this page.").format(error=html.escape(error)))  # fmt: skip
                 body = f"<!doctype html><meta charset=utf-8><title>ShapeBit</title><p style='font:16px sans-serif'>{page}</p>".encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -179,7 +185,7 @@ class SignIn:
         self.server.server_close()
         timer.cancel()
         if not self.ended:
-            self.end("The sign-in took too long, or was cancelled.")
+            self.end(_("The sign-in took too long, or was cancelled."))
 
     def cancel(self):
         threading.Thread(target=self.server.shutdown, daemon=True).start()
@@ -191,11 +197,11 @@ class SignIn:
     def callback(self, query):
         """The browser's return: the error for people, or None."""
         if query.get("state") != self.state:
-            return "The answer didn't belong to this sign-in."
+            return _("The answer didn't belong to this sign-in.")
         if self.ended:
             return None
         if query.get("error"):
-            error = "You declined." if query["error"] == "access_denied" else f"OpenAI answered {query['error']}."
+            error = _("You declined.") if query["error"] == "access_denied" else _("OpenAI answered {error}.").format(error=query["error"])
             self.end(error)
             return error
         issued = query.get("client_id") or self.client_id
@@ -207,12 +213,12 @@ class SignIn:
                 "grant_type": "authorization_code", "client_id": issued, "code": query.get("code", ""),
                 "code_verifier": self.verifier, "redirect_uri": self.redirect, "resource": RESOURCE})  # fmt: skip
             if "access_token" not in tokens:
-                raise Failed(f"OpenAI didn't sign you in ({tokens.get('error', 'no token')}).")
+                raise Failed(_("OpenAI didn't sign you in ({error}).").format(error=tokens.get('error', 'no token')))
             user = identity(tokens.get("id_token", ""), issued, self.nonce)
             if self.subject and user["sub"] != self.subject:
-                raise Failed("This installation is registered to a different OpenAI account. Sign in with the original account.")
+                raise Failed(_("This installation is registered to a different OpenAI account. Sign in with the original account."))
             if NEEDED not in (tokens.get("scope") or "").split():
-                raise Failed("Using your ChatGPT plan here wasn't allowed. Your plan may not include it.")
+                raise Failed(_("Using your ChatGPT plan here wasn't allowed. Your plan may not include it."))
             with LOCK:
                 save({"client_id": issued, "subject": user["sub"], "email": user.get("email", ""), "id_token": tokens["id_token"],
                       "access_token": tokens["access_token"], "refresh_token": tokens.get("refresh_token", ""),
@@ -230,18 +236,18 @@ def access_token():
     with LOCK:
         kept = record()
         if not kept or not kept.get("refresh_token"):
-            raise Failed("Sign in to ChatGPT in Settings > Assistant > Models.")
+            raise Failed(_("Sign in to ChatGPT in Settings > Assistant > Models."))
         if kept.get("expires_at", 0) - EARLY > time.time():
             return kept["access_token"]
         tokens = post("/api/accounts/oauth/token", {"grant_type": "refresh_token", "client_id": kept["client_id"],
                                                     "refresh_token": kept["refresh_token"], "resource": RESOURCE})  # fmt: skip
         if "access_token" not in tokens:
             if tokens.get("error") == "invalid_client":
-                raise Failed("OpenAI no longer knows this installation; sign in to ChatGPT again.")
+                raise Failed(_("OpenAI no longer knows this installation; sign in to ChatGPT again."))
             # The refresh token is used up, ended, or taken back: only signing in again helps.
             save({"client_id": kept["client_id"], "email": kept.get("email", ""),
                   **({"subject": kept["subject"]} if kept.get("subject") else {})})
-            raise Failed("The ChatGPT sign-in ended; sign in again in Settings > Assistant > Models.")
+            raise Failed(_("The ChatGPT sign-in ended; sign in again in Settings > Assistant > Models."))
         kept.update(access_token=tokens["access_token"], refresh_token=tokens.get("refresh_token") or kept["refresh_token"],
                     expires_at=time.time() + float(tokens.get("expires_in", 3600)))  # fmt: skip
         save(kept)
@@ -262,16 +268,16 @@ def sign_out():
                     endpoint = configuration()["revocation_endpoint"]
                     # Reject an unexpected origin before sending a refresh token.
                     if not endpoint.startswith(AUTH + "/"):
-                        raise Failed("Unexpected revocation endpoint.")
+                        raise Failed(_("Unexpected revocation endpoint."))
                     result = post(endpoint[len(AUTH):], {"token": kept["refresh_token"], "token_type_hint": "refresh_token",
                                                        "client_id": kept["client_id"]})  # fmt: skip
                     if result.get("error"):
-                        raise Failed("Revocation was refused.")
+                        raise Failed(_("Revocation was refused."))
                     break
                 except (Failed, KeyError):
                     if attempt == 0:
                         time.sleep(0.2)
                     else:
-                        warning = "Signed out on this computer. Remote revocation wasn't confirmed; disconnect ShapeBit in ChatGPT Settings."
+                        warning = _("Signed out on this computer. Remote revocation wasn't confirmed; disconnect ShapeBit in ChatGPT Settings.")
         save({"client_id": kept["client_id"], **({"subject": kept["subject"]} if kept.get("subject") else {})})
         return warning

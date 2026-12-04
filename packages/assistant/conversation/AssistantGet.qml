@@ -16,9 +16,9 @@ Column {
 
     Text {
         width: get.width
-        text: !get.extra ? (Assistant.model ? `${Assistant.model.name} can't be reached.` : "No model is set up for the assistant.")
-            : `The assistant runs on this computer, so nothing you ask leaves it. It needs its model, ${get.extra.credits?.[0]?.work ?? Assistant.model?.name ?? ""}, `
-              + `a download of ${Extras.sizeOf(get.extra)}.`
+        text: !get.extra ? (Assistant.model ? qsTr("%1 can't be reached.").arg(Assistant.model.name) : qsTr("No model is set up for the assistant."))
+            : qsTr("The assistant runs on this computer, so nothing you ask leaves it. It needs its model, %1, a download of %2.")
+                .arg(get.extra.credits?.[0]?.work ?? Assistant.model?.name ?? "").arg(Extras.sizeOf(get.extra))
         color: Theme.ink
         wrapMode: Text.Wrap
         lineHeight: 1.4
@@ -29,9 +29,9 @@ Column {
         visible: text !== ""
         text: !get.extra ? ""
             : get.progress?.state === "failed" ? get.progress.note
-            : get.progress ? `${get.progress.note}${get.progress.percent > 0 ? ` ${get.progress.percent}%` : "…"} · Settings > Downloads shows it too`
-            : !Extras.writable ? "An administrator can download it, in Settings > Assistant."
-            : get.extra.fits === false ? "This computer has little memory for it, so it may be slow." : ""
+            : get.progress ? qsTr("%1 · Settings > Downloads shows it too").arg(get.progress.note + (get.progress.percent > 0 ? ` ${get.progress.percent}%` : "…"))
+            : !Extras.writable ? qsTr("An administrator can download it, in Settings > Assistant.")
+            : get.extra.fits === false ? qsTr("This computer has little memory for it, so it may be slow.") : ""
         color: get.progress?.state === "failed" ? Theme.danger : Theme.inkFaint
         wrapMode: Text.Wrap
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
@@ -43,6 +43,8 @@ Column {
         color: Theme.veil(0.08)
 
         Rectangle {
+            // From the start: the right in a language written right to left.
+            anchors.left: parent.left
             width: parent.width * (get.progress?.percent ?? 0) / 100
             height: parent.height
             color: Theme.accent
@@ -50,7 +52,7 @@ Column {
     }
     DialogButton {
         visible: get.extra !== null && Extras.writable && (!get.progress || get.progress.state === "failed")
-        text: get.progress?.state === "failed" ? "Try again" : `Download · ${get.extra ? Extras.sizeOf(get.extra) : ""}`
+        text: get.progress?.state === "failed" ? qsTr("Try again") : qsTr("Download · %1").arg(get.extra ? Extras.sizeOf(get.extra) : "")
         strong: true
         onActivated: Assistant.getModel()
     }

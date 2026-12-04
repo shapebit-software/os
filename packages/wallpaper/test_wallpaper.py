@@ -68,3 +68,44 @@ def test_shell_and_login_screen_keep_the_choice_in_one_folder():
     assert 'readonly property string choices: "/var/lib/wallpaper"' in PRESETS
     tmpfiles = (HERE / "choices/wallpaper.tmpfiles").read_text()
     assert "d /var/lib/wallpaper 0755 root root" in tmpfiles
+
+
+def test_our_titles_and_the_words_of_our_states_are_in_the_catalogs():
+    # Manifests and file names hold them in English; the shell translates
+    # them (WallpaperSettings.titleOf), and shows a state by the words of its
+    # name but the season and the time.
+    import re
+
+    table = set(re.findall(r'QT_TRANSLATE_NOOP\("wallpaper", "([^"]+)"\)', (HERE / "shell/WallpaperSettings.qml").read_text()))
+
+    def title(stem):
+        return " ".join(word.capitalize() for word in re.split(r"[-_ ]+", stem))
+
+    backgrounds = HERE / "backgrounds"
+    wanted = {title(path.stem) for path in backgrounds.glob("*.png")}
+    for manifest in backgrounds.glob("*/wallpaper.json"):
+        values = json.loads(manifest.read_text())
+        wanted.add(values["title"])
+        states = values["states"]
+        if isinstance(states, list):
+            wanted |= {title(state["id"]) for state in states}
+        else:
+            seasons_and_times = r"-(spring|summer|autumn|winter|dry-season|wet-season)-(day|night)$"
+            wanted |= {title(re.sub(seasons_and_times, "", path.stem)) for path in manifest.parent.glob("*.png")}
+    assert wanted == table
+
+
+@pytest.mark.integration
+def test_a_file_the_build_does_not_read_does_not_stop_it(tmp_path):
+    """A regression: a document whose name has a space, left in a wallpaper's
+    folder, stopped every install, as Make cannot name it."""
+    import shutil
+    import subprocess
+    shutil.copy(HERE / "Makefile", tmp_path)
+    for name in ("pictures/build.py", "manifest/manifest.py", "backgrounds/seasons/wallpaper.json",
+                 "backgrounds/seasons/day.png", "backgrounds/seasons/a note.pdf"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).touch()
+    run = subprocess.run(["make", "-n", "-C", str(tmp_path), "build/backgrounds/backgrounds.json"],
+                         capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr

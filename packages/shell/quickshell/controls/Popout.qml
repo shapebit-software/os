@@ -72,6 +72,7 @@ PanelWindow {
             return Math.max(popout.margin, Math.min(length - popout.margin - size, at - size / 2));
         }
 
+        // By its item, where it is on the screen: not mirrored.
         x: popout.floating ? (popout.width - width) / 2
             : popout.centered ? clamp(popout.anchor.x + popout.anchor.width / 2, width, popout.width)
             : popout.edge === "Left" ? Shell.depth + popout.margin
@@ -100,6 +101,7 @@ PanelWindow {
             : Math.max(body.y + 10, Math.min(body.y + body.height - 10, popout.anchor.y + popout.anchor.height / 2))
 
         visible: popout.arrow && !popout.floating && !popout.centered
+        // At its item: not mirrored.
         x: centerX - width / 2
         y: centerY - height / 2
         width: 18
@@ -108,6 +110,7 @@ PanelWindow {
         clip: true
 
         Rectangle {
+            // The arrow's middle: not mirrored.
             x: 9 - width / 2
             y: -width / 2
             width: 12.7

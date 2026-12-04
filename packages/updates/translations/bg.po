@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Checking for updates…"
+msgstr "Проверка за актуализации…"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "Up to date · checked %1"
+msgstr "Актуално · проверено %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Up to date"
+msgstr "Актуално"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "Not checked on a metered connection · checked %1"
+msgstr "Не се проверява при таксувана връзка · проверено %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Not checked on a metered connection"
+msgstr "Не се проверява при таксувана връзка"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "%1 is ready · restart to install it"
+msgstr "%1 е готова · рестартирай, за да я инсталираш"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "The previous release starts at the next restart"
+msgstr "Предишното издание стартира при следващото рестартиране"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "The last check failed: %1"
+msgstr "Последната проверка не успя: %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "unknown error"
+msgstr "неизвестна грешка"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Checks automatically every few hours"
+msgstr "Проверява автоматично на всеки няколко часа"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "System update"
+msgstr "Актуализация на системата"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Update ready"
+msgstr "Актуализацията е готова"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "%1 installs when you restart or shut down."
+msgstr "%1 се инсталира, когато рестартираш или изключиш."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Updates"
+msgstr "Актуализации"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "System updates"
+msgstr "Актуализации на системата"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Checking…"
+msgstr "Проверка…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Check now"
+msgstr "Провери сега"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Previous release"
+msgstr "Предишно издание"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Still installed: start it at the next restart if this one has a problem; a later update comes back"
+msgstr "Още е инсталирано: стартирай го при следващото рестартиране, ако това има проблем; по-късна актуализация ще се върне"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Go back"
+msgstr "Върни се"

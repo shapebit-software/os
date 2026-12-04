@@ -8,8 +8,11 @@ import Themes
 import qs.services
 
 QtObject {
-    readonly property string font: "Instrument Sans"
-    readonly property string mono: "JetBrains Mono"
+    // The fonts' roles (packages/fonts), as fontconfig finds them when the
+    // shell starts; the fonts extension sets the families chosen in
+    // Settings, so that a change shows at once.
+    property string font: "system-ui"
+    property string mono: "monospace"
 
     // The appearance (Settings.appearance): "Light", "Dark", or "Automatic",
     // by how light the wallpaper is: lightWallpaper, which the wallpaper

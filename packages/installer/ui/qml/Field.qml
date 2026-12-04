@@ -51,7 +51,8 @@ ColumnLayout {
         }
         // T.TextField draws no placeholder by itself.
         Text {
-            x: input.leftPadding
+            anchors.left: parent.left
+            anchors.leftMargin: input.mirrored ? input.rightPadding : input.leftPadding
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === "" && input.preeditText === ""
             text: input.placeholderText

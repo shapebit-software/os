@@ -33,25 +33,25 @@ BarPanel {
             return [];
         const address = target.address;
         const rows = [{
-            label: target.lastIpcObject.fullscreen ? "End full screen" : "Full screen",
+            label: target.lastIpcObject.fullscreen ? qsTr("End full screen") : qsTr("Full screen"),
             keys: "Super+F",
             act: () => Compositor.toggleFullscreen(address),
         }];
         others.forEach((w, i) => {
             if (w !== workspace)
-                rows.push({ label: `Move to workspace ${i + 1}`, keys: `Super+Shift+${i + 1}`,
+                rows.push({ label: qsTr("Move to workspace %1").arg(i + 1), keys: `Super+Shift+${i + 1}`,
                     act: () => Compositor.moveWindow(address, w.id) });
         });
         if (others.length < 8)
-            rows.push({ label: "Move to a new workspace", keys: "",
+            rows.push({ label: qsTr("Move to a new workspace"), keys: "",
                 act: () => Compositor.moveWindow(address, Math.max(0, ...Hyprland.workspaces.values.map(w => w.id)) + 1) });
         for (const monitor of Hyprland.monitors.values)
             if (monitor !== workspace?.monitor)
-                rows.push({ label: `Move to screen ${monitor.name}`, keys: "",
+                rows.push({ label: qsTr("Move to screen %1").arg(monitor.name), keys: "",
                     act: () => Compositor.moveWindowToScreen(address, monitor.name) });
         if (menu.layouts.length > 1)
-            rows.push({ label: "Layout", keys: "", change: by => menu.changeLayout(by) });
-        rows.push({ label: "Close", keys: "Super+Q", act: () => Compositor.closeWindow(address) });
+            rows.push({ label: qsTr("Layout"), keys: "", change: by => menu.changeLayout(by) });
+        rows.push({ label: qsTr("Close"), keys: "Super+Q", act: () => Compositor.closeWindow(address) });
         return rows;
     }
     property int current
@@ -122,10 +122,11 @@ BarPanel {
                 focus: menu.current === index
                 Accessible.role: Accessible.MenuItem
                 Accessible.name: row.modelData.change ? `${row.modelData.label}: ${Layouts.all.find(l => l.id === menu.layout)?.name ?? ""}` : row.modelData.label
-                Accessible.description: row.modelData.change ? "Left and right change it" : row.modelData.keys ?? ""
+                Accessible.description: row.modelData.change ? qsTr("Left and right change it") : row.modelData.keys ?? ""
 
                 Text {
-                    x: 10
+                    anchors.left: parent.left
+                    anchors.leftMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.label
                     color: Theme.ink

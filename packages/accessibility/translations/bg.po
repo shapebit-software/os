@@ -1,0 +1,488 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Screen reader"
+msgstr "Екранен четец"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Zoom"
+msgstr "Мащабиране"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "On-screen keyboard"
+msgstr "Екранна клавиатура"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Large text"
+msgstr "Едър текст"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Increase contrast"
+msgstr "Увеличи контраста"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Reduce motion"
+msgstr "Намали движението"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Accessibility settings"
+msgstr "Настройки за достъпност"
+
+#, fuzzy
+msgctxt "Captions|"
+msgid "Live captions need the speech model, in Settings > Extras"
+msgstr "Субтитрите на живо изискват говорния модел от Настройки > Допълнения"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "On-screen keyboard"
+msgstr "Екранна клавиатура"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Previous candidates"
+msgstr "Предишни предложения"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "More candidates"
+msgstr "Още предложения"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Hide the keyboard"
+msgstr "Скрий клавиатурата"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "None"
+msgstr "Няма"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Grayscale"
+msgstr "Сиви тонове"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Inverted"
+msgstr "Обърнати"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (protanopia)"
+msgstr "Червено-зелено (протанопия)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (deuteranopia)"
+msgstr "Червено-зелено (деутеранопия)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Blue-yellow (tritanopia)"
+msgstr "Синьо-жълто (тританопия)"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 s"
+msgstr "%1 с"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 min"
+msgstr "%1 мин"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Accessibility"
+msgstr "Достъпност"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Screen reader"
+msgstr "Екранен четец"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom"
+msgstr "Мащабиране"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Increase contrast"
+msgstr "Увеличи контраста"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce motion"
+msgstr "Намали движението"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Default"
+msgstr "По подразбиране"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Large"
+msgstr "Голям"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Larger"
+msgstr "По-голям"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Seeing"
+msgstr "Зрение"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S"
+msgstr "Чете на глас каквото е на екрана и докъдето стига клавиатурата; Super+Alt+S"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less"
+msgstr "Увеличава около показалеца; Super+Alt+8, а Super+= или - за повече или по-малко"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom level"
+msgstr "Ниво на мащаба"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 times"
+msgstr "%1 пъти"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text size"
+msgstr "Размер на текста"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The desktop's text and applications'"
+msgstr "Текстът на работния плот и на приложенията"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointer size"
+msgstr "Размер на показалеца"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text and lines stand out more, in the desktop and in applications"
+msgstr "Текстът и линиите се открояват повече, на работния плот и в приложенията"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce transparency"
+msgstr "Намали прозрачността"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Panels and bars are solid, so nothing shows through them"
+msgstr "Панелите и лентите са плътни и нищо не прозира през тях"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "No animations; the wallpaper keeps still"
+msgstr "Без анимации; тапетът стои неподвижен"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Color filter"
+msgstr "Цветен филтър"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For color blindness, or to see the screen in shades of gray"
+msgstr "При цветна слепота или за да виждаш екрана в нюанси на сивото"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Hearing"
+msgstr "Слух"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mono audio"
+msgstr "Моно звук"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Both ears hear the same"
+msgstr "Двете уши чуват едно и също"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Flash the screen"
+msgstr "Примигване на екрана"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For a window's alert sound and a new notification"
+msgstr "При звуков сигнал от прозорец и при ново известие"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Live captions"
+msgstr "Субтитри на живо"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Captions of what the computer plays, made on this computer"
+msgstr "Субтитри на това, което компютърът възпроизвежда, създадени на този компютър"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Notifications stay"
+msgstr "Известията остават"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "How long a notification shows before it goes to the list"
+msgstr "Колко дълго се показва известието, преди да отиде в списъка"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Typing"
+msgstr "Писане"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "On-screen keyboard"
+msgstr "Екранна клавиатура"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Type with the pointer or by touch; Super+K"
+msgstr "Пиши с показалеца или с докосване; Super+K"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Sticky keys"
+msgstr "Залепващи клавиши"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again"
+msgstr "Shift, Ctrl, Alt или Super, натиснат веднъж, остава за следващия клавиш; два пъти — докато не го натиснеш отново"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys"
+msgstr "Бавни клавиши"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key counts only when held a moment, so a brushed key types nothing"
+msgstr "Клавишът се отчита само ако се задържи за момент, така че докосване не пише нищо"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys delay"
+msgstr "Забавяне на бавните клавиши"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 ms"
+msgstr "%1 мс"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys"
+msgstr "Отскачащи клавиши"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key pressed again right away counts once"
+msgstr "Клавиш, натиснат веднага отново, се отчита веднъж"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys delay"
+msgstr "Забавяне на отскачащите клавиши"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointing"
+msgstr "Посочване"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mouse keys"
+msgstr "Клавиши за мишката"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button"
+msgstr "Цифровата клавиатура мести показалеца; 5 щраква, + щраква двойно, а /, * и - избират бутона"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell click"
+msgstr "Щракване със задържане"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Resting the pointer clicks; move it to click again"
+msgstr "Задържането на показалеца щраква; премести го, за да щракнеш отново"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell time"
+msgstr "Време за задържане"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shortcuts"
+msgstr "Бързи превключватели"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Quick switches on the system bar"
+msgstr "Бързи превключватели в системната лента"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Turn these on and off from the bar, as from the login and lock screens"
+msgstr "Включвай и изключвай тези от лентата, както от екраните за вход и заключване"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Keyboard shortcuts"
+msgstr "Клавишни комбинации"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Всички комбинации, както на клавиатурата; също Super+/"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Show"
+msgstr "Покажи"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Backspace"
+msgstr "Backspace"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Enter"
+msgstr "Enter"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Space"
+msgstr "Интервал"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Tab"
+msgstr "Tab"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Escape"
+msgstr "Esc"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Left"
+msgstr "Наляво"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Right"
+msgstr "Надясно"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Up"
+msgstr "Нагоре"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Down"
+msgstr "Надолу"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Shift"
+msgstr "Shift"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Control"
+msgstr "Ctrl"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Alt"
+msgstr "Alt"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Super"
+msgstr "Super"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Letters"
+msgstr "Букви"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Numbers and symbols"
+msgstr "Цифри и символи"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Accented letters"
+msgstr "Букви с ударения"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Screen reader"
+msgstr "Екранен четец"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom"
+msgstr "Мащабиране"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom in"
+msgstr "Увеличи"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom out"
+msgstr "Намали"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "On-screen keyboard"
+msgstr "Екранна клавиатура"

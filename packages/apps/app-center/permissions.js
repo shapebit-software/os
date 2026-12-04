@@ -7,16 +7,16 @@
 // The kinds of permission by their table and object, as people read them;
 // notifications have their own row.
 var names = {
-    "background/background": "Running in the background",
-    "devices/camera": "Camera",
-    "devices/microphone": "Microphone",
-    "devices/speakers": "Speakers",
-    "location/location": "Location",
-    "screenshot/screenshot": "Screenshots",
-    "screencast/screencast": "Screen sharing",
-    "remote-desktop/remote-desktop": "Remote control",
-    "wallpaper/wallpaper": "Wallpaper",
-    "gnome/shortcuts-inhibitor": "Taking all keys",
+    "background/background": QT_TRANSLATE_NOOP("permissions", "Running in the background"),
+    "devices/camera": QT_TRANSLATE_NOOP("permissions", "Camera"),
+    "devices/microphone": QT_TRANSLATE_NOOP("permissions", "Microphone"),
+    "devices/speakers": QT_TRANSLATE_NOOP("permissions", "Speakers"),
+    "location/location": QT_TRANSLATE_NOOP("permissions", "Location"),
+    "screenshot/screenshot": QT_TRANSLATE_NOOP("permissions", "Screenshots"),
+    "screencast/screencast": QT_TRANSLATE_NOOP("permissions", "Screen sharing"),
+    "remote-desktop/remote-desktop": QT_TRANSLATE_NOOP("permissions", "Remote control"),
+    "wallpaper/wallpaper": QT_TRANSLATE_NOOP("permissions", "Wallpaper"),
+    "gnome/shortcuts-inhibitor": QT_TRANSLATE_NOOP("permissions", "Taking all keys"),
 };
 
 // [{ table, object, name, allowed }], allowed false when the permission says

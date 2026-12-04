@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        dictation.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # pw-record hears the microphone. The text goes in as the input method, which
 # needs no package; wtype types it only when the person asks, for applications
 # that do not say if they have a text field.
@@ -66,3 +68,4 @@ extension qs.dictation.
 %{_datadir}/desktop/compositor/shortcuts.d/dictation.lua
 %{_datadir}/desktop/shell/dictation/
 %{_datadir}/desktop/shell/extensions/dictation.qml
+%{_datadir}/desktop/translations/*/dictation.qm

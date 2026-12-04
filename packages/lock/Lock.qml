@@ -66,12 +66,12 @@ Singleton {
             if (result === PamResult.Success) {
                 screenLock.locked = false;
             } else {
-                screenLock.message = "Wrong password";
+                screenLock.message = qsTr("Wrong password");
                 screenLock.messageIsError = true;
             }
         }
         onError: error => {
-            screenLock.message = "Could not check the password";
+            screenLock.message = qsTr("Could not check the password");
             screenLock.messageIsError = true;
         }
     }

@@ -60,11 +60,11 @@ Column {
     function actions(entry: var): var {
         if (kind === "wifi") {
             return [
-                ...(entry.connected ? [["Disconnect", () => entry.disconnect()]]
-                    : [["Join", () => join(entry)]]),
-                ...(entry.known && Connectivity.saved[entry.name] ? [[Connectivity.metered(entry) ? "Unmark metered" : "Mark metered",
+                ...(entry.connected ? [[qsTr("Disconnect"), () => entry.disconnect()]]
+                    : [[qsTr("Join"), () => join(entry)]]),
+                ...(entry.known && Connectivity.saved[entry.name] ? [[Connectivity.metered(entry) ? qsTr("Unmark metered") : qsTr("Mark metered"),
                     () => Connectivity.setMetered(entry, !Connectivity.metered(entry))]] : []),
-                ...(entry.known ? [["Forget", () => entry.forget()]] : []),
+                ...(entry.known ? [[qsTr("Forget"), () => entry.forget()]] : []),
             ];
         }
         return [
@@ -91,6 +91,7 @@ Column {
         Column {
             id: list
 
+            // As wide as the list less its margins: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
@@ -119,9 +120,10 @@ Column {
                             color: Theme.lineSoft
                         }
                         Column {
-                            x: 16
+                            anchors.left: parent.left
+                            anchors.leftMargin: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            width: parent.width - x - actions.width - 32
+                            width: parent.width - 16 - actions.width - 32
 
                             Text {
                                 width: parent.width
@@ -178,7 +180,8 @@ Column {
                         height: 48
 
                         Rectangle {
-                            x: 16
+                            anchors.left: parent.left
+                            anchors.leftMargin: 16
                             anchors.verticalCenter: parent.verticalCenter
                             width: Math.min(320, parent.width - 120)
                             height: 32
@@ -208,22 +211,23 @@ Column {
 
                                 Text {
                                     visible: !password.text
-                                    text: "Password"
+                                    text: qsTr("Password")
                                     color: Theme.textMuted
                                     font: password.font
                                 }
                             }
                         }
                         Text {
-                            x: Math.min(320, parent.width - 120) + 32
+                            anchors.left: parent.left
+                            anchors.leftMargin: Math.min(320, parent.width - 120) + 32
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "Join"
+                            text: qsTr("Join")
                             color: Theme.accentText
                             opacity: password.text ? 1 : 0.45
                             font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
                             Press {
-                                name: "Join"
+                                name: qsTr("Join")
                                 onActivated: password.submit()
                             }
                             HoverHandler {
@@ -244,7 +248,7 @@ Column {
                 visible: page.entries.length === 0
                 width: list.width
                 padding: 16
-                text: page.kind === "wifi" ? "Looking for networks…" : "Looking for devices…"
+                text: page.kind === "wifi" ? qsTr("Looking for networks…") : qsTr("Looking for devices…")
                 color: Theme.textMuted
                 font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }

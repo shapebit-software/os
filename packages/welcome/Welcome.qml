@@ -40,9 +40,9 @@ PanelWindow {
     readonly property var choosing: Extensions.welcome([]).filter(s => s.shown !== false && (!s.online || wasOnline))
     readonly property var extensionSteps: choosing.filter(s => s.component)
     readonly property var allSteps: [...choosing,
-        ...(wasOnline && chosen ? [{ id: "install", title: "Installing",
-            text: Setup.ready ? "Everything is in." : "Installing what you chose. Back cancels it." }] : []),
-        { id: "around", title: "Getting around", text: "A few things to know about the desktop." }]
+        ...(wasOnline && chosen ? [{ id: "install", title: qsTr("Installing"),
+            text: Setup.ready ? qsTr("Everything is in.") : qsTr("Installing what you chose. Back cancels it.") }] : []),
+        { id: "around", title: qsTr("Getting around"), text: qsTr("A few things to know about the desktop.") }]
     readonly property list<string> steps: allSteps.map(s => s.id)
     property int stepIndex
     readonly property var current: allSteps[Math.min(stepIndex, allSteps.length - 1)]
@@ -240,7 +240,8 @@ PanelWindow {
 
                             Text {
                                 id: taskName
-                                x: 4
+                                anchors.left: parent.left
+                                anchors.leftMargin: 4
                                 width: parent.width * 0.45
                                 elide: Text.ElideRight
                                 text: task.modelData.label
@@ -253,13 +254,15 @@ PanelWindow {
                                 width: parent.width * 0.5
                                 horizontalAlignment: Text.AlignRight
                                 wrapMode: Text.Wrap
-                                text: ({ "": "Waiting", queued: "Waiting", done: "Done", failed: `Couldn't install: ${task.modelData.note}`,
+                                text: ({ "": qsTr("Waiting"), queued: qsTr("Waiting"), done: qsTr("Done"),
+                                    failed: qsTr("Couldn't install: %1").arg(task.modelData.note),
                                     installing: `${task.modelData.note}${task.modelData.percent > 0 ? ` ${task.modelData.percent}%` : "…"}` })[task.modelData.state]
                                 color: task.modelData.state === "failed" ? Theme.danger : Theme.inkFaint
                                 font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                             }
                         }
                         Rectangle {
+                            // As wide as the task less its margins: not mirrored.
                             x: 4
                             width: parent.width - 8
                             height: 4
@@ -267,6 +270,8 @@ PanelWindow {
                             color: Theme.veil(0.08)
 
                             Rectangle {
+                                // From the start: the right in a language written right to left.
+                                anchors.left: parent.left
                                 width: parent.width * (task.modelData.state === "done" ? 1 : task.modelData.percent / 100)
                                 height: parent.height
                                 radius: 2
@@ -285,10 +290,10 @@ PanelWindow {
 
                 Repeater {
                     model: [
-                        { keys: "Super", text: "Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there." },
-                        { keys: "Super+Alt+←/→", text: "Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one." },
-                        { keys: "Super+arrows", text: "Moves between windows; with Shift, the window goes along." },
-                        { keys: "Super+/", text: "Shows every keyboard shortcut." },
+                        { keys: "Super", text: qsTr("Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there.") },
+                        { keys: "Super+Alt+←/→", text: qsTr("Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one.") },
+                        { keys: "Super+arrows", text: qsTr("Moves between windows; with Shift, the window goes along.") },
+                        { keys: "Super+/", text: qsTr("Shows every keyboard shortcut.") },
                     ]
 
                     Row {
@@ -326,7 +331,7 @@ PanelWindow {
                     visible: Setup.working
                     width: parent.width
                     wrapMode: Text.Wrap
-                    text: "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
+                    text: qsTr("What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes.")
                     color: Theme.inkFaint
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
@@ -334,7 +339,7 @@ PanelWindow {
                     visible: Setup.failed && !Setup.working
                     width: parent.width
                     wrapMode: Text.Wrap
-                    text: "Some of what you chose couldn't be installed. Go back to try again."
+                    text: qsTr("Some of what you chose couldn't be installed. Go back to try again.")
                     color: Theme.danger
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
@@ -348,7 +353,7 @@ PanelWindow {
 
                 DialogButton {
                     visible: !window.last
-                    text: "Skip all"
+                    text: qsTr("Skip all")
                     onActivated: window.finish()
                 }
                 Row {
@@ -357,7 +362,7 @@ PanelWindow {
 
                     DialogButton {
                         visible: window.stepIndex > 0
-                        text: "Back"
+                        text: qsTr("Back")
                         onActivated: window.back()
                     }
                     // On the install step, Next waits for all of it, and
@@ -368,7 +373,7 @@ PanelWindow {
                         strong: true
                         enabled: retries || window.step !== "install" || Setup.ready
                         opacity: enabled ? 1 : 0.45
-                        text: retries ? "Try again" : window.last ? "Done" : "Next"
+                        text: retries ? qsTr("Try again") : window.last ? qsTr("Done") : qsTr("Next")
                         onActivated: {
                             if (retries)
                                 Setup.installAll();

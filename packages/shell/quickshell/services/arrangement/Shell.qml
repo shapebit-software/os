@@ -248,17 +248,39 @@ Singleton {
             return [];
         const rows = [];
         if (entry.needed !== undefined)
-            rows.push({ label: "Shows", detail: "Always, or only while it has something to show", kind: "choice",
-                options: ["Always", "When needed"], selected: record.show === "always" ? "Always" : "When needed",
+            rows.push({ label: qsTr("Shows"), detail: qsTr("Always, or only while it has something to show"), kind: "choice",
+                options: choices(["Always", "When needed"]), selected: record.show === "always" ? "Always" : "When needed",
                 select: o => save({ [item]: { show: o === "Always" ? "always" : "needed" } }) });
         if (Quickshell.screens.length > 1)
-            rows.push({ label: "Screens", detail: "On every screen, or only on the primary one", kind: "choice",
-                options: ["All screens", "Primary screen"], selected: record.screens === "primary" ? "Primary screen" : "All screens",
+            rows.push({ label: qsTr("Screens"), detail: qsTr("On every screen, or only on the primary one"), kind: "choice",
+                options: choices(["All screens", "Primary screen"]), selected: record.screens === "primary" ? "Primary screen" : "All screens",
                 select: o => save({ [item]: { screens: o === "Primary screen" ? "primary" : "all" } }) });
         return rows.concat(entry.options ?? []);
     }
 
     // A bar's sizes to choose from, by its style, in pixels across.
+    // The words the options of bars and items show, in the person's
+    // language, by the value they stand for.
+    readonly property var words: ({
+        Top: qsTr("Top"), Bottom: qsTr("Bottom"), Left: qsTr("Left"), Right: qsTr("Right"),
+        Small: qsTr("Small"), Normal: qsTr("Normal"), Large: qsTr("Large"),
+        None: qsTr("None"), Glass: qsTr("Glass"), Solid: qsTr("Solid"),
+        Wallpaper: qsTr("Wallpaper"), Theme: qsTr("Theme"), Light: qsTr("Light"), Dark: qsTr("Dark"),
+        Always: qsTr("Always"), "When needed": qsTr("When needed"),
+        "All screens": qsTr("All screens"), "Primary screen": qsTr("Primary screen"),
+        // The bars' names, as the shell's defaults give them.
+        "System bar": qsTr("System bar"), Dock: qsTr("Dock"),
+    })
+    // A bar's name, as shown.
+    function barLabel(name: string): string {
+        const label = bar(name).label ?? name;
+        return words[label] ?? label;
+    }
+    // Options of a choice, each [the word shown, the value].
+    function choices(values: var): var {
+        return values.map(v => [words[v] ?? v, v]);
+    }
+
     function sizesOf(name: string): var {
         return floats(name) ? { Small: 48, Normal: 60, Large: 72 } : { Small: 26, Normal: 30, Large: 36 };
     }
@@ -269,27 +291,27 @@ Singleton {
     // and glass light or dark by the wallpaper behind it, with the theme, or
     // always light or dark, in the light or the dark theme's colors.
     function colorsRow(name: string): var {
-        return { label: `${bar(name).label ?? name} colors`, detail: "Light or dark by the wallpaper behind it, with the theme, or always", kind: "choice",
-                 options: ["Wallpaper", "Theme", "Light", "Dark"], selected: bar(name).colors ?? "Wallpaper",
+        return { label: qsTr("%1 colors").arg(barLabel(name)), detail: qsTr("Light or dark by the wallpaper behind it, with the theme, or always"), kind: "choice",
+                 options: choices(["Wallpaper", "Theme", "Light", "Dark"]), selected: bar(name).colors ?? "Wallpaper",
                  select: o => setBar(name, { colors: o }),
                  changed: (bar(name).colors ?? "Wallpaper") !== "Wallpaper", reset: () => setBar(name, { colors: "Wallpaper" }) };
     }
 
     function barRows(name: string): var {
-        const label = bar(name).label ?? name;
+        const label = barLabel(name);
         const sizes = sizesOf(name);
         const size = Object.keys(sizes).find(k => sizes[k] === sizeOf(name)) ?? "Normal";
         return [
-            { label: label, detail: "The edge of the screen it stands on", kind: "choice",
-              options: edges, selected: edgeOf(name), select: o => place(name, o) },
-            { label: `${label} size`, detail: "How large its items are", kind: "choice",
-              options: Object.keys(sizes), selected: size, select: o => setBar(name, { size: sizes[o] }) },
-            ...(Quickshell.screens.length > 1 ? [{ label: `${label} screens`, detail: "On every screen, or only on the primary one",
-              kind: "choice", options: ["All screens", "Primary screen"],
+            { label: label, detail: qsTr("The edge of the screen it stands on"), kind: "choice",
+              options: choices(edges), selected: edgeOf(name), select: o => place(name, o) },
+            { label: qsTr("%1 size").arg(label), detail: qsTr("How large its items are"), kind: "choice",
+              options: choices(Object.keys(sizes)), selected: size, select: o => setBar(name, { size: sizes[o] }) },
+            ...(Quickshell.screens.length > 1 ? [{ label: qsTr("%1 screens").arg(label), detail: qsTr("On every screen, or only on the primary one"),
+              kind: "choice", options: choices(["All screens", "Primary screen"]),
               selected: bar(name).screens === "primary" ? "Primary screen" : "All screens",
               select: o => setBar(name, { screens: o === "Primary screen" ? "primary" : "all" }) }] : []),
-            ...(floats(name) ? [] : [{ label: `${label} background`, detail: "Fill behind its items", kind: "choice",
-              options: ["None", "Glass", "Solid"], selected: bar(name).fill ?? "None",
+            ...(floats(name) ? [] : [{ label: qsTr("%1 background").arg(label), detail: qsTr("Fill behind its items"), kind: "choice",
+              options: choices(["None", "Glass", "Solid"]), selected: bar(name).fill ?? "None",
               select: o => setBar(name, { fill: o }) }]),
         ];
     }

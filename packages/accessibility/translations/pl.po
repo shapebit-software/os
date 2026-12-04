@@ -1,0 +1,488 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Language: pl\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Screen reader"
+msgstr "Czytnik ekranu"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Zoom"
+msgstr "Powiększenie"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "On-screen keyboard"
+msgstr "Klawiatura ekranowa"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Large text"
+msgstr "Duży tekst"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Increase contrast"
+msgstr "Zwiększ kontrast"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Reduce motion"
+msgstr "Ogranicz ruch"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Accessibility settings"
+msgstr "Ustawienia ułatwień dostępu"
+
+#, fuzzy
+msgctxt "Captions|"
+msgid "Live captions need the speech model, in Settings > Extras"
+msgstr "Napisy na żywo wymagają modelu mowy z Ustawienia > Dodatki"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "On-screen keyboard"
+msgstr "Klawiatura ekranowa"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Previous candidates"
+msgstr "Poprzednie propozycje"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "More candidates"
+msgstr "Więcej propozycji"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Hide the keyboard"
+msgstr "Ukryj klawiaturę"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "None"
+msgstr "Brak"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Grayscale"
+msgstr "Skala szarości"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Inverted"
+msgstr "Odwrócone"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (protanopia)"
+msgstr "Czerwono-zielony (protanopia)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (deuteranopia)"
+msgstr "Czerwono-zielony (deuteranopia)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Blue-yellow (tritanopia)"
+msgstr "Niebiesko-żółty (tritanopia)"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 s"
+msgstr "%1 s"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 min"
+msgstr "%1 min"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Accessibility"
+msgstr "Ułatwienia dostępu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Screen reader"
+msgstr "Czytnik ekranu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom"
+msgstr "Powiększenie"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Increase contrast"
+msgstr "Zwiększ kontrast"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce motion"
+msgstr "Ogranicz ruch"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Default"
+msgstr "Domyślny"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Large"
+msgstr "Duży"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Larger"
+msgstr "Większy"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Seeing"
+msgstr "Widzenie"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S"
+msgstr "Czyta na głos to, co jest na ekranie i do czego sięga klawiatura; Super+Alt+S"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less"
+msgstr "Powiększa obszar wokół wskaźnika; Super+Alt+8, a Super+= lub - zmienia powiększenie"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom level"
+msgstr "Poziom powiększenia"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 times"
+msgstr "%1×"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text size"
+msgstr "Rozmiar tekstu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The desktop's text and applications'"
+msgstr "Tekst pulpitu i aplikacji"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointer size"
+msgstr "Rozmiar wskaźnika"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text and lines stand out more, in the desktop and in applications"
+msgstr "Tekst i linie bardziej się wyróżniają, na pulpicie i w aplikacjach"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce transparency"
+msgstr "Ogranicz przezroczystość"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Panels and bars are solid, so nothing shows through them"
+msgstr "Panele i paski są nieprzezroczyste, nic przez nie nie prześwituje"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "No animations; the wallpaper keeps still"
+msgstr "Bez animacji; tapeta stoi w miejscu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Color filter"
+msgstr "Filtr kolorów"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For color blindness, or to see the screen in shades of gray"
+msgstr "Przy daltonizmie albo żeby widzieć ekran w odcieniach szarości"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Hearing"
+msgstr "Słyszenie"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mono audio"
+msgstr "Dźwięk mono"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Both ears hear the same"
+msgstr "Oboje uszu słyszy to samo"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Flash the screen"
+msgstr "Mignij ekranem"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For a window's alert sound and a new notification"
+msgstr "Przy dźwięku alertu okna i nowym powiadomieniu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Live captions"
+msgstr "Napisy na żywo"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Captions of what the computer plays, made on this computer"
+msgstr "Napisy do tego, co odtwarza komputer, tworzone na tym komputerze"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Notifications stay"
+msgstr "Powiadomienia zostają"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "How long a notification shows before it goes to the list"
+msgstr "Jak długo powiadomienie jest widoczne, zanim trafi na listę"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Typing"
+msgstr "Pisanie"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "On-screen keyboard"
+msgstr "Klawiatura ekranowa"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Type with the pointer or by touch; Super+K"
+msgstr "Pisz wskaźnikiem lub dotykiem; Super+K"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Sticky keys"
+msgstr "Klawisze trwałe"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again"
+msgstr "Shift, Ctrl, Alt lub Super wciśnięty raz działa dla następnego klawisza; dwa razy — do ponownego wciśnięcia"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys"
+msgstr "Powolne klawisze"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key counts only when held a moment, so a brushed key types nothing"
+msgstr "Klawisz liczy się dopiero po chwili przytrzymania, więc muśnięcie niczego nie wpisze"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys delay"
+msgstr "Opóźnienie powolnych klawiszy"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys"
+msgstr "Klawisze odbicia"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key pressed again right away counts once"
+msgstr "Klawisz wciśnięty ponownie od razu liczy się raz"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys delay"
+msgstr "Opóźnienie klawiszy odbicia"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointing"
+msgstr "Wskazywanie"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mouse keys"
+msgstr "Klawisze myszy"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button"
+msgstr "Klawiatura numeryczna przesuwa wskaźnik; 5 klika, + klika dwukrotnie, a /, * i - wybierają przycisk"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell click"
+msgstr "Klikanie przytrzymaniem"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Resting the pointer clicks; move it to click again"
+msgstr "Zatrzymanie wskaźnika klika; przesuń go, żeby kliknąć ponownie"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell time"
+msgstr "Czas przytrzymania"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shortcuts"
+msgstr "Skróty"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Quick switches on the system bar"
+msgstr "Szybkie przełączniki na pasku systemowym"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Turn these on and off from the bar, as from the login and lock screens"
+msgstr "Włączaj i wyłączaj je z paska, tak jak na ekranach logowania i blokady"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Keyboard shortcuts"
+msgstr "Skróty klawiszowe"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Wszystkie skróty, jak na klawiaturze; także Super+/"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Show"
+msgstr "Pokaż"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Backspace"
+msgstr "Backspace"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Enter"
+msgstr "Enter"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Space"
+msgstr "Spacja"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Tab"
+msgstr "Tab"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Escape"
+msgstr "Esc"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Left"
+msgstr "W lewo"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Right"
+msgstr "W prawo"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Up"
+msgstr "W górę"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Down"
+msgstr "W dół"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Shift"
+msgstr "Shift"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Control"
+msgstr "Ctrl"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Alt"
+msgstr "Alt"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Super"
+msgstr "Super"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Letters"
+msgstr "Litery"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Numbers and symbols"
+msgstr "Cyfry i symbole"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Accented letters"
+msgstr "Litery z akcentami"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Screen reader"
+msgstr "Czytnik ekranu"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom"
+msgstr "Powiększenie"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom in"
+msgstr "Powiększ"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom out"
+msgstr "Pomniejsz"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "On-screen keyboard"
+msgstr "Klawiatura ekranowa"

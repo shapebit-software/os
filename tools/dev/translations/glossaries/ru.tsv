@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in ru, and its style (packages/language/README.md).
+# Address: ты (informal).
+# Buttons and menu items: the infinitive (Установить, Удалить).
+# Quotes: «ёлочки». Use ё where it belongs.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Настройки
+Workspace	рабочая область
+Window	окно
+App	приложение
+Extension	расширение
+Extras	дополнения
+Wallpaper	обои
+Theme	тема
+Appearance	оформление
+Dock	док
+Panel	панель
+Assistant	ассистент
+Model (AI)	модель
+Skill (of the assistant)	навык
+Downloads	загрузки
+Capture (screenshots and recordings)	захват
+Screenshot	снимок экрана
+Recording	запись
+Dictation	диктовка
+Accessibility	специальные возможности
+Screen reader	экранный диктор
+On-screen keyboard	экранная клавиатура
+Do Not Disturb	Не беспокоить
+Notification	уведомление
+Lock (the screen)	заблокировать
+Sign in	войти
+Sign out	выйти
+Restart	перезагрузить
+Shut down	выключить
+Update	обновление
+Install	установить
+Remove	удалить
+Password	пароль
+Recovery key	ключ восстановления
+Administrator	администратор
+Account	учётная запись
+Keyboard layout	раскладка клавиатуры
+Language & Region	Язык и регион
+Formats	форматы
+Device	устройство
+Disk	диск
+Your home (folder)	твоя домашняя папка
+Trash	корзина
+Clipboard	буфер обмена
+Permission	разрешение
+Default	по умолчанию
+Computer	компьютер
+Installer	установщик

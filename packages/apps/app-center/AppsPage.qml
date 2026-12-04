@@ -11,8 +11,8 @@ import qs.services
 Column {
     id: page
 
-    readonly property string allView: "All apps"
-    readonly property string installedView: "Installed"
+    readonly property string allView: "all"
+    readonly property string installedView: "installed"
     property string view: allView
     readonly property bool showsAll: view === allView
     readonly property var entries: showsAll ? Apps.found
@@ -53,7 +53,8 @@ Column {
             border.color: Theme.lineStrong
 
             Icon {
-                x: 12
+                anchors.left: parent.left
+                anchors.leftMargin: 12
                 anchors.verticalCenter: parent.verticalCenter
                 height: 13
                 color: Theme.textMuted
@@ -73,7 +74,7 @@ Column {
 
                 Text {
                     visible: !query.text
-                    text: "Search"
+                    text: qsTr("Search")
                     color: Theme.textMuted
                     font: query.font
                 }
@@ -83,7 +84,7 @@ Column {
             id: views
 
             anchors { right: defaults.left; rightMargin: 18; verticalCenter: parent.verticalCenter }
-            options: [page.allView, page.installedView]
+            options: [[qsTr("All apps"), page.allView], [qsTr("Installed"), page.installedView]]
             selected: page.view
             onPicked: value => page.view = value
         }
@@ -92,12 +93,12 @@ Column {
             id: defaults
 
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-            text: "Default apps"
+            text: qsTr("Default apps")
             color: defaultsHover.hovered ? Theme.textStrong : Theme.accentText
             font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
             Press {
-                name: "Default apps"
+                name: qsTr("Default apps")
                 onActivated: Extensions.openPage("default-apps")
             }
             HoverHandler {
@@ -180,7 +181,8 @@ Column {
                 }
 
                 IconImage {
-                    x: 14
+                    anchors.left: parent.left
+                    anchors.leftMargin: 14
                     y: 14
                     implicitSize: 48
                     asynchronous: true
@@ -188,9 +190,10 @@ Column {
                         : Quickshell.iconPath(card.modelData.id, "application-x-executable")
                 }
                 Column {
-                    x: 74
+                    anchors.left: parent.left
+                    anchors.leftMargin: 74
                     y: 12
-                    width: parent.width - x - 14
+                    width: parent.width - 74 - 14
                     spacing: 2
 
                     Text {
@@ -226,10 +229,10 @@ Column {
                         id: action
                         anchors.centerIn: parent
                         text: card.busy ? `${card.work.note}…`
-                            : card.modelData.builtIn ? "Built in"
-                            : card.canInstall ? "Install"
-                            : card.canRemove ? "Remove"
-                            : card.mine ? "Installed" : ""
+                            : card.modelData.builtIn ? qsTr("Built in")
+                            : card.canInstall ? qsTr("Install")
+                            : card.canRemove ? qsTr("Remove")
+                            : card.mine ? qsTr("Installed") : ""
                         color: parent.acts ? (card.canInstall ? Theme.textOnAccent : Theme.dangerInk) : Theme.textMuted
                         font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                     }
@@ -260,9 +263,9 @@ Column {
         width: page.width
         wrapMode: Text.Wrap
         text: page.problem ? page.problem
-            : waiting ? "Looking…"
-            : Apps.query ? `No apps match “${Apps.query}”`
-            : page.showsAll ? "No apps here" : "No apps installed"
+            : waiting ? qsTr("Looking…")
+            : Apps.query ? qsTr("No apps match “%1”").arg(Apps.query)
+            : page.showsAll ? qsTr("No apps here") : qsTr("No apps installed")
         color: page.problem ? Theme.dangerInk : Theme.textMuted
         font { family: Theme.font; pixelSize: Theme.fontSize(13) }
     }
@@ -270,7 +273,7 @@ Column {
     DialogButton {
         visible: page.showsAll && Apps.more
         anchors.horizontalCenter: parent.horizontalCenter
-        text: "Show more"
+        text: qsTr("Show more")
         onActivated: Apps.showMore()
     }
 }

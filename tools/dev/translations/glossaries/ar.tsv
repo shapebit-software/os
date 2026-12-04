@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in ar, and its style (packages/language/README.md).
+# Address: the second person singular, masculine as the neutral form.
+# Buttons and menu items: the verbal noun (تثبيت، إزالة).
+# Numbers: Western digits (0–9), as the formats choose.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) in Latin letters.
+english	translation
+Settings	الإعدادات
+Workspace	مساحة العمل
+Window	نافذة
+App	تطبيق
+Extension	امتداد
+Extras	الملحقات
+Wallpaper	خلفية الشاشة
+Theme	سمة
+Appearance	المظهر
+Dock	شريط التطبيقات
+Panel	لوحة
+Assistant	المساعد
+Model (AI)	نموذج
+Skill (of the assistant)	مهارة
+Downloads	التنزيلات
+Capture (screenshots and recordings)	الالتقاط
+Screenshot	لقطة شاشة
+Recording	تسجيل
+Dictation	الإملاء
+Accessibility	إمكانية الوصول
+Screen reader	قارئ الشاشة
+On-screen keyboard	لوحة المفاتيح على الشاشة
+Do Not Disturb	عدم الإزعاج
+Notification	إشعار
+Lock (the screen)	قفل
+Sign in	تسجيل الدخول
+Sign out	تسجيل الخروج
+Restart	إعادة التشغيل
+Shut down	إيقاف التشغيل
+Update	تحديث
+Install	تثبيت
+Remove	إزالة
+Password	كلمة المرور
+Recovery key	مفتاح الاسترداد
+Administrator	المسؤول
+Account	الحساب
+Keyboard layout	تخطيط لوحة المفاتيح
+Language & Region	اللغة والمنطقة
+Formats	التنسيقات
+Device	جهاز
+Disk	قرص
+Your home (folder)	مجلدك الشخصي
+Trash	المهملات
+Clipboard	الحافظة
+Permission	إذن
+Default	افتراضي
+Computer	الحاسوب
+Installer	المثبّت

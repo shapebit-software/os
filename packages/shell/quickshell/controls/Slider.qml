@@ -21,7 +21,8 @@ Item {
     activeFocusOnTab: true
 
     function report(x: real) {
-        moved(Math.max(0, Math.min(1, x / width)));
+        const along = LayoutMirroring.enabled ? width - x : x;
+        moved(Math.max(0, Math.min(1, along / width)));
     }
 
     function step(by: real) {
@@ -32,9 +33,10 @@ Item {
     Accessible.name: name
     Accessible.onIncreaseAction: step(stepSize)
     Accessible.onDecreaseAction: step(-stepSize)
-    Keys.onRightPressed: step(stepSize)
+    // Toward the end, which is the left where the windows mirror.
+    Keys.onRightPressed: step(LayoutMirroring.enabled ? -stepSize : stepSize)
     Keys.onUpPressed: step(stepSize)
-    Keys.onLeftPressed: step(-stepSize)
+    Keys.onLeftPressed: step(LayoutMirroring.enabled ? stepSize : -stepSize)
     Keys.onDownPressed: step(-stepSize)
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Home || event.key === Qt.Key_End) {
@@ -48,14 +50,20 @@ Item {
         radius: 2
         color: Theme.veil(0.07)
     }
+    // Filled from the start: the right, where the windows mirror.
     Rectangle {
+        id: fill
+
+        x: Mirror.x(fill, 0)
         width: parent.width * Math.min(1, slider.value)
         height: parent.height
         radius: 2
         color: Theme.accent
     }
     Rectangle {
-        x: parent.width * Math.min(1, slider.value) - width / 2
+        id: knob
+
+        x: Mirror.x(knob, parent.width * Math.min(1, slider.value) - width / 2)
         y: -6
         width: 16
         height: 16

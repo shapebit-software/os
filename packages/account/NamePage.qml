@@ -36,21 +36,21 @@ Column {
                 return;
             page.busy = false;
             password.text = "";
-            page.message = ok ? "Name changed" : Users.error.startsWith("Password incorrect") ? "The password is wrong" : Users.error;
+            page.message = ok ? qsTr("Name changed") : Users.error.startsWith("Password incorrect") ? qsTr("The password is wrong") : Users.error;
         }
     }
 
     AccountField {
         id: name
         busy: page.busy
-        placeholder: "Name"
+        placeholder: qsTr("Name")
         next: password
     }
     AccountField {
         id: password
         password: true
         busy: page.busy
-        placeholder: "Your password"
+        placeholder: qsTr("Your password")
         onDone: {
             if (page.ready)
                 page.change();
@@ -59,12 +59,12 @@ Column {
     Text {
         height: 16
         text: page.busy ? "Changing…" : page.message
-        color: page.message && page.message !== "Name changed" ? Theme.dangerInk : Theme.textBody
+        color: page.message && page.message !== qsTr("Name changed") ? Theme.dangerInk : Theme.textBody
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     DialogButton {
         strong: true
-        text: "Change name"
+        text: qsTr("Change name")
         opacity: page.ready ? 1 : 0.5
         onActivated: {
             if (page.ready)

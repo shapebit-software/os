@@ -40,6 +40,7 @@ BarButton {
     }
     Rectangle {
         visible: (button.entry?.badge ?? "") !== ""
+        // On the button's corner, as a badge is in every language: not mirrored.
         x: button.width - width - 3
         y: 3
         width: Math.max(14, badge.width + 6)

@@ -1,0 +1,183 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Input language"
+msgstr "Език за въвеждане"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language & Region"
+msgstr "Език и регион"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language"
+msgstr "Език"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Yours; the shell changes at once, apps from the next sign-in"
+msgstr "Твоят; работният плот се сменя веднага, приложенията от следващото вписване"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As the login screen"
+msgstr "Като екрана за вход"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Formats"
+msgstr "Формати"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1; apps follow from the next sign-in"
+msgstr "%1; приложенията следват от следващото вписване"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As your language"
+msgstr "Като езика ти"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Login screen and new people"
+msgstr "Екран за вход и нови хора"
+
+#, fuzzy
+msgctxt "language|"
+msgid "The language for the whole computer, from the next sign-in; needs an administrator"
+msgstr "Езикът за целия компютър, от следващото вписване; нужен е администратор"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboards"
+msgstr "Клавиатури"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Manage"
+msgstr "Управление"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1 · switch with Super+Space"
+msgstr "%1 · превключване със Super+Интервал"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Switching"
+msgstr "Превключване"
+
+#, fuzzy
+msgctxt "language|"
+msgid "One keyboard for every window, or each window keeps the one it had"
+msgstr "Една клавиатура за всички прозорци или всеки прозорец пази своята"
+
+#, fuzzy
+msgctxt "language|"
+msgid "All windows"
+msgstr "Всички прозорци"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Each window"
+msgstr "Всеки прозорец"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Typing"
+msgstr "Писане"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat delay"
+msgstr "Забавяне на повторението"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "A held key repeats after %1 s"
+msgstr "Задържан клавиш се повтаря след %1 s"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat speed"
+msgstr "Скорост на повторението"
+
+#, fuzzy
+msgctxt "language|"
+msgid "%L1 characters a second"
+msgstr "%L1 знака в секунда"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Special characters key"
+msgstr "Клавиш за специални знаци"
+
+#, fuzzy
+msgctxt "language|"
+msgid "A key for characters that the layout lacks: the key, then ' and e, types é"
+msgstr "Клавиш за знаци, които липсват в подредбата: клавишът, после ' и e, дава é"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+msgstr "Десен Alt, после ' и e, дава é; вече не въвежда собствените знаци на подредбата, като ą"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1, then ' and e, types é"
+msgstr "%1, после ' и e, дава é"
+
+#, fuzzy
+msgctxt "language|no key"
+msgid "None"
+msgstr "Няма"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard shortcuts"
+msgstr "Клавишни комбинации"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Всички комбинации, както на клавиатурата; също Super+/"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Show"
+msgstr "Показване"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Chinese (Pinyin)"
+msgstr "Китайски (пинин)"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Remove"
+msgstr "Премахване"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add a keyboard"
+msgstr "Добавяне на клавиатура"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add"
+msgstr "Добавяне"

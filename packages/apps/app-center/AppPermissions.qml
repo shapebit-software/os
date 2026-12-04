@@ -39,7 +39,7 @@ Column {
     }
 
     Text {
-        text: "Permissions"
+        text: qsTr("Permissions")
         color: Theme.textStrong
         font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
     }
@@ -53,6 +53,7 @@ Column {
         Column {
             id: list
 
+            // As wide as the list less its margins: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
@@ -76,9 +77,10 @@ Column {
                     color: Theme.lineSoft
                 }
                 Column {
-                    x: 16
+                    anchors.left: parent.left
+                    anchors.leftMargin: 16
                     anchors.verticalCenter: parent.verticalCenter
-                    width: parent.width - x - buttons.width - 32
+                    width: parent.width - 16 - buttons.width - 32
 
                     Text {
                         width: parent.width
@@ -126,8 +128,8 @@ Column {
             Entry {
                 visible: card.autostart
                 first: true
-                title: "Starts at sign-in"
-                detail: "It asked to, and runs in the background from then on"
+                title: qsTr("Starts at sign-in")
+                detail: qsTr("It asked to, and runs in the background from then on")
                 actions: [["Stop", () => card.run(["rm", "-f", "--", card.autostartFile])]]
             }
             Repeater {
@@ -138,13 +140,13 @@ Column {
                     required property int index
 
                     first: index === 0 && !card.autostart
-                    title: modelData.name
-                    detail: modelData.allowed ? "Allowed" : "Not allowed"
+                    title: qsTranslate("permissions", modelData.name)
+                    detail: modelData.allowed ? qsTr("Allowed") : qsTr("Not allowed")
                     actions: [
-                        ...(card.answered.includes(modelData.table) ? [[modelData.allowed ? "Don't allow" : "Allow",
+                        ...(card.answered.includes(modelData.table) ? [[modelData.allowed ? qsTr("Don't allow") : qsTr("Allow"),
                             () => card.run(["flatpak", "permission-set", modelData.table, modelData.object, card.appId,
                                             modelData.allowed ? "no" : "yes"])]] : []),
-                        ["Forget", () => card.run(["flatpak", "permission-remove", modelData.table, modelData.object, card.appId])],
+                        [qsTr("Forget"), () => card.run(["flatpak", "permission-remove", modelData.table, modelData.object, card.appId])],
                     ]
                 }
             }

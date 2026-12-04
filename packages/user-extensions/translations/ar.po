@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "the network"
+msgstr "الشبكة"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "a window of its own"
+msgstr "نافذة خاصة به"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder, to change it"
+msgstr "مجلد %1 الخاص بك، لتغييره"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder"
+msgstr "مجلد %1 الخاص بك"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "Cannot start"
+msgstr "يتعذّر البدء"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for more: %1. Turn it on to allow."
+msgstr "يطلب المزيد: %1. فعّله للسماح."
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Has %1"
+msgstr "لديه %1"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for %1"
+msgstr "يطلب %1"

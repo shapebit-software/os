@@ -30,7 +30,8 @@ a set of roles: `[window]`, `[popover]`, and `[bar]`, the bars and what
 else the shell draws over the wallpaper. A role is a color by name, from the theme's
 colors or the palette, or hex, or either at an opacity,
 `{ color = "grey0", alpha = 0.12 }`. The schema lists the roles; `Roles.qml`
-says what each is for.
+says what each is for. The built-in themes' titles are in English, and the
+shell translates them (`ThemeSettings.titleOf`); one's own keep theirs.
 
 ## How it is read
 

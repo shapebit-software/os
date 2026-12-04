@@ -12,6 +12,9 @@ userunit := $(systemd)/user
 libexec  := $(usr)/libexec/desktop
 data     := $(share)/desktop
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -57,3 +60,12 @@ install: ## Install into DESTDIR
 # Screen sharing: Hyprland's portal asks the share picker.
 	install -Dm644 screen-sharing/xdph.conf $(data)/portal/hypr/xdph.conf
 	install -Dm644 screen-sharing/xdph.service.conf $(userunit)/xdg-desktop-portal-hyprland.service.d/10-picker.conf
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/portal.qm; done
+	# Its helpers' words in each language, compiled (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/locale/$$l/LC_MESSAGES; \
+	  msgfmt --use-fuzzy -o $(data)/locale/$$l/LC_MESSAGES/portal.mo $$po; done

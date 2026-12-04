@@ -9,11 +9,17 @@ Vendor:         ShapeBit
 Source0:        portal.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # The portal backend and the share picker run on GObject.
 Requires:       python3-gobject
 # Hyprland's portal, which portals.conf picks for global shortcuts and screen
 # sharing; it asks the share picker what to share (xdph.conf).
 Requires:       xdg-desktop-portal-hyprland
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
 
 %description
 The shell's portal backend, which xdg-desktop-portal asks for everything an
@@ -53,8 +59,10 @@ questions that applications ask, the shell extension qs.portal.
 %{_datadir}/desktop/portal/
 %{_datadir}/xdg-desktop-portal/portals/shell.portal
 %{_datadir}/xdg-desktop-portal/shapebit-portals.conf
+%{_datadir}/desktop/locale/*/LC_MESSAGES/portal.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/portal/
 %{_datadir}/desktop/shell/extensions/portal.qml
+%{_datadir}/desktop/translations/*/portal.qm

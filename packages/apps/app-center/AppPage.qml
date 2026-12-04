@@ -42,6 +42,7 @@ Column {
         height: 56
 
         IconImage {
+            anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             implicitSize: 56
             asynchronous: true
@@ -49,9 +50,10 @@ Column {
                 : Quickshell.iconPath(page.app.id ?? "", "application-x-executable")
         }
         Column {
-            x: 72
+            anchors.left: parent.left
+            anchors.leftMargin: 72
             anchors.verticalCenter: parent.verticalCenter
-            width: parent.width - x - actions.width - 16
+            width: parent.width - 72 - actions.width - 16
             spacing: 3
 
             Text {
@@ -90,19 +92,19 @@ Column {
             }
             Text {
                 visible: !page.busy && (page.app.builtIn === true || (page.mine !== null && !page.mine.removable))
-                text: page.app.builtIn ? "Built in" : "For everyone"
+                text: page.app.builtIn ? qsTr("Built in") : qsTr("For everyone")
                 color: Theme.textMuted
                 font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
             DialogButton {
                 visible: !page.busy && page.mine !== null && page.mine.removable && !page.confirming
-                text: "Remove"
+                text: qsTr("Remove")
                 onActivated: page.confirming = true
             }
             DialogButton {
                 visible: !page.busy && page.mine === null && Apps.listed && Apps.installedError === ""
                 strong: true
-                text: "Install"
+                text: qsTr("Install")
                 onActivated: Apps.install(page.app.id)
             }
         }
@@ -112,7 +114,8 @@ Column {
         visible: page.work?.error !== undefined
         width: page.width
         wrapMode: Text.Wrap
-        text: `Couldn't ${page.work?.action ?? "do that"}: ${page.work?.error ?? ""}`
+        text: (page.work?.action === "remove" ? qsTr("Couldn't remove it: %1") : qsTr("Couldn't install it: %1"))
+            .arg(page.work?.error ?? "")
         color: Theme.dangerInk
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
@@ -128,6 +131,7 @@ Column {
         Column {
             id: asking
 
+            // As wide as the box less its margins: not mirrored.
             x: 16
             y: 14
             width: parent.width - 32
@@ -136,7 +140,7 @@ Column {
             Text {
                 width: parent.width
                 wrapMode: Text.Wrap
-                text: `Remove ${page.app.name ?? "this app"}?`
+                text: qsTr("Remove %1?").arg(page.app.name ?? qsTr("this app"))
                     + (page.mine?.browser ? " It's your default browser, so links won't open until you choose another." : "")
                 color: Theme.textStrong
                 font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
@@ -154,7 +158,7 @@ Column {
                 }
                 Text {
                     anchors { left: dataSwitch.right; leftMargin: 10; verticalCenter: parent.verticalCenter }
-                    text: "Also delete its data and settings"
+                    text: qsTr("Also delete its data and settings")
                     color: Theme.textBody
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }
@@ -163,12 +167,12 @@ Column {
                     spacing: 8
 
                     DialogButton {
-                        text: "Cancel"
+                        text: qsTr("Cancel")
                         onActivated: page.confirming = false
                     }
                     DialogButton {
                         strong: true
-                        text: "Remove"
+                        text: qsTr("Remove")
                         onActivated: {
                             Apps.remove(page.app.id, page.deleteData);
                             page.confirming = false;
@@ -232,15 +236,16 @@ Column {
         Column {
             id: facts
 
+            // As wide as the list less its margins: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
 
             Repeater {
                 model: [
-                    ["Can reach", page.shownPermissions()],
-                    ...(page.app.license ? [["License", page.app.license]] : []),
-                    ...(page.app.homepage ? [["Website", page.app.homepage]] : []),
+                    [qsTr("Can reach"), page.shownPermissions()],
+                    ...(page.app.license ? [[qsTr("License"), page.app.license]] : []),
+                    ...(page.app.homepage ? [[qsTr("Website"), page.app.homepage]] : []),
                 ]
 
                 Item {
@@ -259,7 +264,8 @@ Column {
                         color: Theme.lineSoft
                     }
                     Text {
-                        x: 16
+                        anchors.left: parent.left
+                        anchors.leftMargin: 16
                         y: 12
                         text: fact.modelData[0]
                         color: Theme.textStrong
@@ -268,9 +274,10 @@ Column {
                     Text {
                         id: value
 
-                        x: 120
+                        anchors.left: parent.left
+                        anchors.leftMargin: 120
                         y: 12
-                        width: parent.width - x - 16
+                        width: parent.width - 120 - 16
                         wrapMode: Text.Wrap
                         text: fact.modelData[1]
                         color: Theme.textBody
@@ -290,17 +297,18 @@ Column {
         border.color: Theme.line
 
         Column {
-            x: 17
+            anchors.left: parent.left
+            anchors.leftMargin: 17
             anchors.verticalCenter: parent.verticalCenter
             spacing: 3
 
             Text {
-                text: "Notifications"
+                text: qsTr("Notifications")
                 color: Theme.textStrong
                 font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
             }
             Text {
-                text: "Banners, only the notifications' panel, or none"
+                text: qsTr("Banners, only the notifications' panel, or none")
                 color: Theme.textMuted
                 font { family: Theme.font; pixelSize: Theme.fontSize(11) }
             }
@@ -323,9 +331,9 @@ Column {
     function shownPermissions(): string {
         const permissions = app.permissions;
         if (permissions === undefined)
-            return "Checking…";
+            return qsTr("Checking…");
         if (permissions === null)
-            return "Couldn't be checked";
-        return permissions.length ? permissions.join(", ") : "Nothing beyond its own window";
+            return qsTr("Couldn't be checked");
+        return permissions.length ? permissions.join(", ") : qsTr("Nothing beyond its own window");
     }
 }

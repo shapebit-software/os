@@ -44,7 +44,7 @@ BarPanel {
                     id: name
                     width: parent.width - percent.width - 8
                     elide: Text.ElideRight
-                    text: "Built-in display"
+                    text: qsTr("Built-in display")
                     color: Theme.inkSoft
                     font { family: Theme.font; pixelSize: Theme.fontSize(12) }
                 }

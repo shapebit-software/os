@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "about|"
+msgid "About"
+msgstr "حول"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Device name"
+msgstr "اسم الجهاز"
+
+#, fuzzy
+msgctxt "about|"
+msgid "As other devices see it, such as over Bluetooth; needs an administrator"
+msgstr "كما تراه الأجهزة الأخرى، مثل عبر Bluetooth؛ يتطلب مسؤولًا"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Model"
+msgstr "الطراز"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Processor"
+msgstr "المعالج"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Memory"
+msgstr "الذاكرة"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Graphics"
+msgstr "الرسوميات"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Storage"
+msgstr "التخزين"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 free of %2"
+msgstr "%1 متاحة من %2"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Show"
+msgstr "إظهار"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System"
+msgstr "النظام"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy details"
+msgstr "نسخ التفاصيل"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The device, its parts, and the system, as text, for a bug report"
+msgstr "الجهاز وأجزاؤه والنظام كنص، لتقرير خطأ"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy"
+msgstr "نسخ"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Security"
+msgstr "الأمان"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Secure Boot"
+msgstr "الإقلاع الآمن"
+
+#, fuzzy
+msgctxt "about|"
+msgid "On: the computer starts only signed systems"
+msgstr "مفعّل: لا يشغّل الحاسوب إلا الأنظمة الموقّعة"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
+msgstr "معطّل: فعّله في إعدادات البرنامج الثابت، حتى لا يعمل شيء آخر مكان ShapeBit"
+
+#, fuzzy
+msgctxt "about|"
+msgid "This computer has none"
+msgstr "هذا الحاسوب لا يملكه"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System files"
+msgstr "ملفات النظام"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Sealed: every file of the system is checked against the signed image as it is read"
+msgstr "مختوم: يُتحقق من كل ملف في النظام مقابل الصورة الموقّعة عند قراءته"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not sealed: this build's files are not checked"
+msgstr "غير مختوم: لا يُتحقق من ملفات هذا الإصدار"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Your home"
+msgstr "مجلدك الشخصي"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Encrypted with your password: while you are signed out, no one can read it"
+msgstr "مشفّر بكلمة مرورك: لا يستطيع أحد قراءته ما دمت قد سجّلت الخروج"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not encrypted"
+msgstr "غير مشفّر"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Free"
+msgstr "متاح"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 of %2 on this computer's disk"
+msgstr "%1 من %2 على قرص هذا الحاسوب"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Apps"
+msgstr "التطبيقات"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1; parts no app uses go with the daily updates"
+msgstr "%1؛ الأجزاء التي لا يستخدمها أي تطبيق تُزال مع التحديثات اليومية"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Manage"
+msgstr "إدارة"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Extras"
+msgstr "الملحقات"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1, such as the assistant's models, for everyone on this computer"
+msgstr "%1، مثل نماذج المساعد، لكل من يستخدم هذا الحاسوب"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Trash"
+msgstr "المهملات"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Empty"
+msgstr "إفراغ"

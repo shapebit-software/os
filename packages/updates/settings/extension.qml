@@ -3,6 +3,7 @@
 // QML as the module qs.updates beside it: Settings > Updates, the running
 // system and its updates, and for the system menu, whether one waits for the
 // restart.
+pragma Translator: "updates"
 import QtQuick
 import qs.updates
 import qs.services
@@ -11,13 +12,13 @@ Extension {
     name: "updates"
     api: 2
     sections: [
-        { id: "updates", name: "Updates", icon: "M13 8a5 5 0 1 1-1.5-3.6M11.8 1.8v2.8H9", group: "system", after: "downloads", rows: [
-            { label: "System updates", detail: OsUpdate.stateText,
-              value: OsUpdate.checking ? "Checking…" : "Check now",
+        { id: "updates", name: qsTr("Updates"), icon: "M13 8a5 5 0 1 1-1.5-3.6M11.8 1.8v2.8H9", group: "system", after: "downloads", rows: [
+            { label: qsTr("System updates"), detail: OsUpdate.stateText,
+              value: OsUpdate.checking ? qsTr("Checking…") : qsTr("Check now"),
               open: () => OsUpdate.checking || OsUpdate.checkNow() },
-            ...(OsUpdate.previous ? [{ label: "Previous release",
-              detail: "Still installed: start it at the next restart if this one has a problem; a later update comes back",
-              value: "Go back", open: () => OsUpdate.goBack() }] : []),
+            ...(OsUpdate.previous ? [{ label: qsTr("Previous release"),
+              detail: qsTr("Still installed: start it at the next restart if this one has a problem; a later update comes back"),
+              value: qsTr("Go back"), open: () => OsUpdate.goBack() }] : []),
         ] },
     ]
     provides: ({ "update-ready": () => OsUpdate.ready })

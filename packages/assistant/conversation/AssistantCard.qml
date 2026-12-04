@@ -14,13 +14,13 @@ Rectangle {
     readonly property string phase: message.state ?? "running"
     readonly property bool proposed: phase === "proposed"
     readonly property string heading: ({
-        proposed: message.risk === "confirm" ? "Confirm" : "Proposed action",
-        running: "Working",
-        done: message.risk === "read" || message.risk === "see" ? "Checked" : "Applied",
-        failed: "Failed",
-        declined: "Not done",
-        cancelled: "Stopped",
-        undone: "Undone",
+        proposed: message.risk === "confirm" ? qsTr("Confirm") : qsTr("Proposed action"),
+        running: qsTr("Working"),
+        done: message.risk === "read" || message.risk === "see" ? qsTr("Checked") : qsTr("Applied"),
+        failed: qsTr("Failed"),
+        declined: qsTr("Not done"),
+        cancelled: qsTr("Stopped"),
+        undone: qsTr("Undone"),
     })[phase] ?? phase
 
     width: parent?.width ?? 300
@@ -75,13 +75,13 @@ Rectangle {
             spacing: 5
 
             CardButton {
-                text: card.message.risk === "confirm" ? card.message.title : "Apply"
+                text: card.message.risk === "confirm" ? card.message.title : qsTr("Apply")
                 strong: true
                 onActivated: Assistant.answer(card.message.id, "apply")
             }
             CardButton {
                 visible: card.message.risk === "change" || card.message.risk === "see"
-                text: "Always allow"
+                text: qsTr("Always allow")
                 tip: Assistant.groups[card.message.group] ?? ""
                 onActivated: Assistant.answer(card.message.id, "always")
             }
@@ -96,20 +96,21 @@ Rectangle {
             height: 30
 
             Text {
-                x: 10
+                anchors.left: parent.left
+                anchors.leftMargin: 10
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Applied"
+                text: qsTr("Applied")
                 color: Theme.inkFaint
                 font { family: Theme.font; pixelSize: Theme.fontSize(11) }
             }
             Text {
                 anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-                text: "Undo"
+                text: qsTr("Undo")
                 color: Theme.accentText
                 font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
 
                 Press {
-                    name: "Undo"
+                    name: qsTr("Undo")
                     onActivated: Assistant.undo(card.message.id)
                 }
                 HoverHandler {

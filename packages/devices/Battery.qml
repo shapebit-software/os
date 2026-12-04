@@ -22,9 +22,9 @@ Singleton {
     readonly property bool full: device?.state === UPowerDeviceState.FullyCharged
     readonly property bool low: percent <= 10 && !charging && !full
     // As the tooltip says it, such as "2 h 15 min left".
-    readonly property string timeText: full ? "Fully charged"
-        : charging ? ((device?.timeToFull ?? 0) > 0 ? `${duration(device.timeToFull)} until full` : "Charging")
-        : (device?.timeToEmpty ?? 0) > 0 ? `${duration(device.timeToEmpty)} left` : ""
+    readonly property string timeText: full ? qsTr("Fully charged")
+        : charging ? ((device?.timeToFull ?? 0) > 0 ? qsTr("%1 until full").arg(duration(device.timeToFull)) : qsTr("Charging"))
+        : (device?.timeToEmpty ?? 0) > 0 ? qsTr("%1 left").arg(duration(device.timeToEmpty)) : ""
 
     // The bolt drawn inside the icon while charging, on a grid 6 wide and 10
     // high.
@@ -32,10 +32,10 @@ Singleton {
 
     // The profiles that this computer offers, in order.
     readonly property var profiles: [
-        { profile: PowerProfile.PowerSaver, name: "Power Saver", detail: "Longer battery life" },
-        { profile: PowerProfile.Balanced, name: "Balanced", detail: "Speed and battery life" },
+        { profile: PowerProfile.PowerSaver, name: qsTr("Power Saver"), detail: qsTr("Longer battery life") },
+        { profile: PowerProfile.Balanced, name: qsTr("Balanced"), detail: qsTr("Speed and battery life") },
         ...PowerProfiles.hasPerformanceProfile
-            ? [{ profile: PowerProfile.Performance, name: "Performance", detail: "Fastest, uses more power" }] : [],
+            ? [{ profile: PowerProfile.Performance, name: qsTr("Performance"), detail: qsTr("Fastest, uses more power") }] : [],
     ]
     readonly property int profile: PowerProfiles.profile
 
@@ -46,7 +46,7 @@ Singleton {
     function duration(seconds: real): string {
         const minutes = Math.round(seconds / 60);
         const hours = Math.floor(minutes / 60);
-        return hours ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
+        return hours ? qsTr("%1 h %2 min").arg(hours).arg(minutes % 60) : qsTr("%1 min").arg(minutes);
     }
 
     // The batteries that can stop charging early, at UPower's threshold,

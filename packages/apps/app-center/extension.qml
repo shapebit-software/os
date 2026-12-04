@@ -5,6 +5,7 @@
 // install, and remove apps, and each app's details, which the Apps panel
 // opens too; and Welcome's steps that pick the default browser and the
 // recommended apps.
+pragma Translator: "apps"
 import QtQuick
 import qs.apps
 import qs.services
@@ -13,37 +14,37 @@ Extension {
     name: "apps"
     api: 2
     items: ({
-        apps: { label: "Apps", component: button, panel: panel,
+        apps: { label: qsTr("Apps"), component: button, panel: panel,
             icon: "M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z",
             place: { bar: "dock", align: "start", order: 10 } },
     })
     shortcuts: ({ "apps": screen => Shell.request("apps", screen) })
     sections: [
         // Its page is its own (AppsPage.qml); the row is for the search.
-        { id: "apps", name: "Apps", icon: "M2.4 2.4h4.4v4.4H2.4zM9.2 2.4h4.4v4.4H9.2zM2.4 9.2h4.4v4.4H2.4zM9.2 9.2h4.4v4.4H9.2z",
+        { id: "apps", name: qsTr("Apps"), icon: "M2.4 2.4h4.4v4.4H2.4zM9.2 2.4h4.4v4.4H9.2zM2.4 9.2h4.4v4.4H2.4zM9.2 9.2h4.4v4.4H9.2z",
           group: "system", before: "downloads", component: store, wide: true, rows: [
-            { label: "Apps", detail: "Find, install, and remove apps", value: "Open", open: () => Extensions.openSection("apps") },
-            { label: "Default apps", detail: "The apps that open links, email, music, videos, photos, and PDFs",
-              value: "Change", open: () => Extensions.openPage("default-apps") },
+            { label: qsTr("Apps"), detail: qsTr("Find, install, and remove apps"), value: qsTr("Open"), open: () => Extensions.openSection("apps") },
+            { label: qsTr("Default apps"), detail: qsTr("The apps that open links, email, music, videos, photos, and PDFs"),
+              value: qsTr("Change"), open: () => Extensions.openPage("default-apps") },
         ] },
     ]
     pages: ({
-        "app": { title: "App details", section: "apps", component: details },
+        "app": { title: qsTr("App details"), section: "apps", component: details },
         // Only the kinds that more than one installed app opens.
-        "default-apps": { title: "Default apps", section: "apps", rows: DefaultApps.choices.length
-            ? DefaultApps.choices.map(k => ({ label: k.name, detail: k.detail, kind: "select",
+        "default-apps": { title: qsTr("Default apps"), section: "apps", rows: DefaultApps.choices.length
+            ? DefaultApps.choices.map(k => ({ label: qsTranslate("defaults", k.name), detail: qsTranslate("defaults", k.detail), kind: "select",
                 options: k.apps.map(id => [DefaultApps.nameOf(id), id]), selected: k.current,
                 select: id => DefaultApps.set(k, id) }))
-            : [{ label: "Nothing to choose", detail: "Each kind of file and link has only one app that opens it", kind: "info" }] },
+            : [{ label: qsTr("Nothing to choose"), detail: qsTr("Each kind of file and link has only one app that opens it"), kind: "info" }] },
     })
     // The apps' daily updates (flatpak/app-update.timer), in Settings > Updates.
-    rows: ({ updates: [{ label: "Apps", detail: "Updated automatically every day", kind: "info" }] })
+    rows: ({ updates: [{ label: qsTr("Apps"), detail: qsTr("Updated automatically every day"), kind: "info" }] })
     welcome: [
-        { id: "browser", order: 10, online: true, title: "Choose a browser",
-          text: "It's installed for you and opens your links. You can change it later.",
+        { id: "browser", order: 10, online: true, title: qsTr("Choose a browser"),
+          text: qsTr("It's installed for you and opens your links. You can change it later."),
           component: browsers, choices: Recommended.browserChoices, reset: () => Recommended.reset() },
-        { id: "apps", order: 20, online: true, title: "Recommended apps",
-          text: "These are installed for you. Turn off any you don't want.",
+        { id: "apps", order: 20, online: true, title: qsTr("Recommended apps"),
+          text: qsTr("These are installed for you. Turn off any you don't want."),
           component: recommended, choices: Recommended.appChoices },
     ]
     // An app's details, from the Apps panel, asking first if to remove it with

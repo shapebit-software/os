@@ -16,6 +16,9 @@ PLUGIN_DEPS := hyprland pixman-1 libdrm sdbus-c++ xkbcommon
 # The plugin's sources, installed as the plugin they build (conformance).
 BUILD_ONLY := keys/plugin.cpp keys/monitor.cpp keys/aids.cpp keys/monitor.hpp keys/aids.hpp
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help build install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -40,6 +43,12 @@ install: build ## Install into DESTDIR
 	install -Dm644 -t $(data)/shell/accessibility $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
 	install -Dm644 defaults.json $(data)/shell/accessibility/defaults.json
 	install -Dm644 shell/extension.qml $(data)/shell/extensions/accessibility.qml
+	install -Dm755 on-screen-keyboard/on-screen-keyboard $(usr)/libexec/desktop/on-screen-keyboard
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/accessibility.qm; done
 
 # Its QML (shell, the module qs.accessibility) is linted against the shell's
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:

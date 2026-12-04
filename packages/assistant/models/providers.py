@@ -15,6 +15,12 @@ import os
 import subprocess
 import urllib.parse
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("assistant").gettext if Translator else str
+
 
 def url_of(provider, default):
     """The API's base; tests point it at a made-up server."""
@@ -54,10 +60,10 @@ def keep(provider, label, value):
         done = subprocess.run(["secret-tool", "store", f"--label={label}", "assistant-provider", provider],
                               input=value, capture_output=True, text=True, timeout=10)  # fmt: skip
     except (OSError, subprocess.TimeoutExpired) as error:
-        raise Failed(f"The keyring couldn't keep it: {error}.") from None
+        raise Failed(_("The keyring couldn't keep it: {error}.").format(error=error)) from None
     if done.returncode != 0:
         reason = (done.stderr or "").strip().splitlines()[-1:] or ["no keyring answered"]
-        raise Failed(f"The keyring couldn't keep it: {reason[0]}.")
+        raise Failed(_("The keyring couldn't keep it: {error}.").format(error=reason[0]))
 
 
 def forget(provider):
@@ -89,17 +95,17 @@ def get(url, extra):
         reply = connection.getresponse()
         body = reply.read(4_000_000)
     except OSError as error:
-        raise Failed(f"Couldn't reach the provider: {error}.") from None
+        raise Failed(_("Couldn't reach the provider: {error}.").format(error=error)) from None
     finally:
         connection.close()
     if reply.status in (401, 403):
-        raise Failed("The provider refused the key, or the sign-in.")
+        raise Failed(_("The provider refused the key, or the sign-in."))
     if reply.status != 200:
-        raise Failed(f"The provider answered {reply.status}.")
+        raise Failed(_("The provider answered {status}.").format(status=reply.status))
     try:
         return json.loads(body)
     except ValueError:
-        raise Failed("The provider's answer couldn't be read.") from None
+        raise Failed(_("The provider's answer couldn't be read.")) from None
 
 
 def list_models(provider, credential):

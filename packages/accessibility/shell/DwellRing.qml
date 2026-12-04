@@ -1,11 +1,13 @@
 // The time a dwell click has left, as a ring filling around the pointer on
 // the screen it rests on (Accessibility.dwell); it takes no input.
+// Around the pointer, on the screen: not mirrored.
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 import qs.services
 import qs.accessibility
+import qs.controls
 
 PanelWindow {
     id: ring
@@ -46,5 +48,9 @@ PanelWindow {
                 sweepAngle: 360 * Accessibility.dwell
             }
         }
+    }
+
+    NotMirrored {
+        item: ring.contentItem
     }
 }

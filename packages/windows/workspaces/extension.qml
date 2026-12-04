@@ -6,6 +6,7 @@
 // screen, on every screen; the layout and window menus; their shortcuts;
 // and Settings > Windows.
 pragma ComponentBehavior: Bound
+pragma Translator: "windows"
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -32,7 +33,7 @@ Extension {
     name: "windows"
     api: 2
     items: ({
-        workspaces: { label: "Workspaces", kind: "widget", component: workspaces, sample: squares,
+        workspaces: { label: qsTr("Workspaces"), kind: "widget", component: workspaces, sample: squares,
             place: { bar: "dock", align: "start", order: 20 } },
     })
     surfaces: [tabs, resizer, switcher, fullscreenExit]
@@ -46,16 +47,17 @@ Extension {
         "switch-done": () => Switcher.done(),
     })
     sections: [
-        { id: "windows", name: "Windows", group: "desktop", after: "bars",
+        { id: "windows", name: qsTr("Windows"), group: "desktop", after: "bars",
           icon: "M1.8 2.8h7v10.4h-7zM10.4 2.8h3.8v4.4h-3.8zM10.4 8.8h3.8v4.4h-3.8z", rows: [
-            { label: "Corners", detail: "Shape of tiled windows", kind: "choice",
-              options: ["Straight", "Rounded"], selected: Settings.windowCorners,
+            { label: qsTr("Corners"), detail: qsTr("Shape of tiled windows"), kind: "choice",
+              options: [[qsTr("Straight"), "Straight"], [qsTr("Rounded"), "Rounded"]], selected: Settings.windowCorners,
               select: o => Settings.windowCorners = o },
-            { label: "Decoration", detail: "Edge treatment around windows", kind: "choice",
-              options: ["None", "Hairline", "Shadow", "Soft"], selected: Settings.windowDecoration,
+            { label: qsTr("Decoration"), detail: qsTr("Edge treatment around windows"), kind: "choice",
+              options: [[qsTr("None", "decoration"), "None"], [qsTr("Hairline"), "Hairline"], [qsTr("Shadow"), "Shadow"], [qsTr("Soft"), "Soft"]],
+              selected: Settings.windowDecoration,
               select: o => Settings.windowDecoration = o },
-            { label: "Gaps", detail: "Space between tiled windows", kind: "gaps" },
-            { label: "Default layout", detail: "Used for new workspaces", kind: "select",
+            { label: qsTr("Gaps"), detail: qsTr("Space between tiled windows"), kind: "gaps" },
+            { label: qsTr("Default layout"), detail: qsTr("Used for new workspaces"), kind: "select",
               options: ["columns", "tabs", "rows"].map(id => [Layouts.byId(id).name, id]),
               selected: WindowsSettings.defaultLayout, select: o => WindowsSettings.defaultLayout = o },
         ] },

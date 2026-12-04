@@ -12,6 +12,9 @@ userunit := $(systemd)/user
 # The desktop's programs and data, apart from the system's.
 libexec  := $(usr)/libexec/desktop
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -55,3 +58,8 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(data)/shell/dictation $(filter-out overlay/extension.qml overlay/tst_%,$(wildcard overlay/*.qml)) overlay/qmldir
 	install -Dm644 overlay/extension.qml $(data)/shell/extensions/dictation.qml
 	install -Dm644 defaults.json $(data)/shell/dictation/defaults.json
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/dictation.qm; done

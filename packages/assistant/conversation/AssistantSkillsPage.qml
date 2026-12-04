@@ -19,7 +19,7 @@ Column {
     property string shown
 
     // The temperatures offered: the model's own, or one of these.
-    readonly property var temperatures: [["Model's own", null], ["Exact · 0.2", 0.2], ["Balanced · 0.5", 0.5], ["Creative · 0.8", 0.8]]
+    readonly property var temperatures: [[qsTr("Model's own"), null], [qsTr("Exact · 0.2"), 0.2], [qsTr("Balanced · 0.5"), 0.5], [qsTr("Creative · 0.8"), 0.8]]
 
     function edit(skill: var) {
         Assistant.skillError = "";
@@ -38,10 +38,10 @@ Column {
 
     function riskOf(tool: var): string {
         if (tool.risk === "read")
-            return "Runs at once";
+            return qsTr("Runs at once");
         if (tool.risk === "confirm")
-            return "Asks every time";
-        return Assistant.grants.includes(tool.group) ? "Allowed without asking" : "Asks first, until allowed";
+            return qsTr("Asks every time");
+        return Assistant.grants.includes(tool.group) ? qsTr("Allowed without asking") : qsTr("Asks first, until allowed");
     }
 
     spacing: 12
@@ -85,6 +85,7 @@ Column {
 
         Column {
             id: column
+            // As wide as the list less its margins: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
@@ -137,18 +138,17 @@ Column {
     Text {
         width: page.width
         wrapMode: Text.Wrap
-        text: "Skills are instructions the assistant reads when a request needs them, such as how to write a longer "
-            + "text. A skill can also set the temperature: low for exact actions, higher for writing."
+        text: qsTr("Skills are instructions the assistant reads when a request needs them, such as how to write a longer text. A skill can also set the temperature: low for exact actions, higher for writing.")
         color: Theme.textMuted
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
 
     Heading {
-        text: "Skills"
+        text: qsTr("Skills")
 
         DialogButton {
             visible: page.draft === null
-            text: "New skill"
+            text: qsTr("New skill")
             onActivated: page.edit(null)
         }
     }
@@ -165,12 +165,12 @@ Column {
             Field {
                 id: nameField
                 width: parent.width - 32
-                hint: "Name, such as meeting-notes"
+                hint: qsTr("Name, such as meeting-notes")
             }
             Field {
                 id: descriptionField
                 width: parent.width - 32
-                hint: "When to use it, such as: Sum up a meeting's notes into decisions and tasks."
+                hint: qsTr("When to use it, such as: Sum up a meeting's notes into decisions and tasks.")
             }
             SettingsChoice {
                 options: page.temperatures
@@ -200,7 +200,7 @@ Column {
 
                         Text {
                             visible: !instructionsEdit.text
-                            text: "The instructions: what to do, step by step, and how the answer should look."
+                            text: qsTr("The instructions: what to do, step by step, and how the answer should look.")
                             color: Theme.textMuted
                             font: instructionsEdit.font
                         }
@@ -219,12 +219,12 @@ Column {
                 spacing: 8
 
                 DialogButton {
-                    text: "Save"
+                    text: qsTr("Save")
                     strong: true
                     onActivated: page.save()
                 }
                 DialogButton {
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     onActivated: page.draft = null
                 }
             }
@@ -253,7 +253,8 @@ Column {
                 }
                 Column {
                     id: about
-                    x: 16
+                    anchors.left: parent.left
+                    anchors.leftMargin: 16
                     y: 12
                     width: parent.width - 32 - actions.width - 16
                     spacing: 3
@@ -268,8 +269,8 @@ Column {
                     Text {
                         width: parent.width
                         wrapMode: Text.Wrap
-                        text: [skill.modelData.description, skill.modelData.own ? "Yours" : "System's, read only",
-                               skill.modelData.temperature !== null ? `temperature ${skill.modelData.temperature}` : ""]
+                        text: [skill.modelData.description, skill.modelData.own ? qsTr("Yours") : qsTr("System's, read only"),
+                               skill.modelData.temperature !== null ? qsTr("temperature %1").arg(skill.modelData.temperature) : ""]
                             .filter(t => t).join(" · ")
                         color: Theme.textMuted
                         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
@@ -295,12 +296,12 @@ Column {
                     }
                     Link {
                         visible: skill.modelData.own
-                        text: "Edit"
+                        text: qsTr("Edit")
                         onTapped: page.edit(skill.modelData)
                     }
                     Link {
                         visible: skill.modelData.own
-                        text: "Delete"
+                        text: qsTr("Delete")
                         color: Theme.dangerInk
                         onTapped: Assistant.deleteSkill(skill.modelData.name)
                     }
@@ -310,7 +311,7 @@ Column {
     }
 
     Heading {
-        text: "Tools"
+        text: qsTr("Tools")
     }
 
     List {
@@ -334,7 +335,8 @@ Column {
                 }
                 Column {
                     id: texts
-                    x: 16
+                    anchors.left: parent.left
+                    anchors.leftMargin: 16
                     y: 12
                     width: parent.width - 32 - risk.width - 16
                     spacing: 3

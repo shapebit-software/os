@@ -1,15 +1,20 @@
 // The on-screen keyboard (Settings > Accessibility, Super+K), along the
 // bottom of the screen that had the keyboard when it opened, the windows
 // moved up above it. It never takes the keyboard itself, so what a key types
-// goes to the window that has it, through wtype (keyboard.js). Shift, Ctrl,
+// goes to the window that has it, through wtype (keyboard.js), or, while an
+// input method such as pinyin is active, through Fcitx5, whose candidates it
+// shows in a strip above the keys. Its letters are the active layout's
+// (the helper, on-screen-keyboard/, through Keyboard of qs.language). Shift, Ctrl,
 // and Alt hold for the next key, as sticky keys do; Shift pressed twice holds
 // until pressed again. Each key is a button, so a dwell click, a touch, or a
 // screen reader presses it as well as the pointer.
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import qs.controls
+import qs.language
 import qs.services
 import qs.accessibility
 import "keyboard.js" as Keys
@@ -24,7 +29,16 @@ PanelWindow {
     property string layer: "letters"
     property var mods: ({ shift: false, ctrl: false, alt: false, logo: false })
     property bool shiftLock
-    readonly property real unit: Math.min(64, (modelData.width - 24) / 13)
+    // The letter rows of the active layout, and what Fcitx5 composes, from
+    // the helper.
+    property var rows: []
+    property string preedit
+    property var candidates: []
+    property bool hasPrev
+    property bool hasNext
+    readonly property var layers: Keys.withLetters(rows)
+    readonly property real unit: Math.min(64, (modelData.width - 24) / Keys.widest(layers[layer]))
+    readonly property bool composing: preedit !== "" || candidates.length > 0
 
     screen: modelData
     visible: AccessibilitySettings.onScreenKeyboard && openOn === modelData.name
@@ -33,7 +47,7 @@ PanelWindow {
     WlrLayershell.namespace: "keyboard"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     anchors { bottom: true; left: true; right: true }
-    implicitHeight: rows.height + 20
+    implicitHeight: keys.height + 20
     exclusiveZone: implicitHeight
 
     Connections {
@@ -62,10 +76,53 @@ PanelWindow {
             mods = Object.assign({}, mods, { [k.mod]: !mods[k.mod] });
             return;
         }
-        const command = Keys.command(k, mods);
-        if (command)
+        const fcitx = Keyboard.inputMethod && helper.running ? Keys.fcitxKey(k, mods) : null;
+        const command = fcitx ? null : Keys.command(k, mods);
+        if (fcitx)
+            helper.write(fcitx + "\n");
+        else if (command)
             Quickshell.execDetached(command);
         mods = { shift: shiftLock, ctrl: false, alt: false, logo: false };
+    }
+
+    // The helper runs while the keyboard shows.
+    Process {
+        id: helper
+
+        command: ["/usr/libexec/desktop/on-screen-keyboard"]
+        running: board.visible
+        stdinEnabled: true
+        stdout: SplitParser {
+            onRead: line => board.heard(JSON.parse(line))
+        }
+        onRunningChanged: {
+            if (running) {
+                write(`layout ${Keyboard.currentLayout}\nshow\n`);
+            } else {
+                board.preedit = "";
+                board.candidates = [];
+            }
+        }
+    }
+    Connections {
+        target: Keyboard
+
+        function onCurrentLayoutChanged() {
+            if (helper.running)
+                helper.write(`layout ${Keyboard.currentLayout}\n`);
+        }
+    }
+
+    function heard(message: var) {
+        if (message.rows !== undefined)
+            rows = message.rows;
+        if (message.preedit !== undefined)
+            preedit = message.preedit;
+        if (message.candidates !== undefined) {
+            candidates = message.candidates;
+            hasPrev = message.hasPrev;
+            hasNext = message.hasNext;
+        }
     }
 
     Rectangle {
@@ -74,18 +131,64 @@ PanelWindow {
         border.color: Theme.line
 
         Accessible.role: Accessible.Grouping
-        Accessible.name: "On-screen keyboard"
+        Accessible.name: qsTr("On-screen keyboard")
     }
 
     Column {
-        id: rows
+        id: keys
 
         anchors.horizontalCenter: parent.horizontalCenter
         y: 10
         spacing: 6
 
+        // What the input method is composing, and its candidates: a touch,
+        // a dwell click, or the screen reader picks one.
+        Row {
+            visible: board.composing
+            anchors.horizontalCenter: parent.horizontalCenter
+            height: board.unit * 0.7
+            spacing: 6
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: board.preedit
+                color: Theme.textBody
+                font { family: Theme.font; pixelSize: Theme.fontSize(16) }
+            }
+            Repeater {
+                model: board.hasPrev ? ["‹"] : []
+
+                CandidateButton {
+                    required property string modelData
+                    text: modelData
+                    name: qsTr("Previous candidates")
+                    onActivated: helper.write("prev\n")
+                }
+            }
+            Repeater {
+                model: board.candidates
+
+                CandidateButton {
+                    required property string modelData
+                    required property int index
+                    text: modelData
+                    onActivated: helper.write(`select ${index}\n`)
+                }
+            }
+            Repeater {
+                model: board.hasNext ? ["›"] : []
+
+                CandidateButton {
+                    required property string modelData
+                    text: modelData
+                    name: qsTr("More candidates")
+                    onActivated: helper.write("next\n")
+                }
+            }
+        }
+
         Repeater {
-            model: Keys.layers[board.layer]
+            model: board.layers[board.layer]
 
             Row {
                 id: line
@@ -127,7 +230,7 @@ PanelWindow {
                             color: Theme.textOnAccent
                         }
                         Press {
-                            name: Keys.spoken(cap.k, board.mods.shift)
+                            name: qsTranslate("keyboard", Keys.spoken(cap.k, board.mods.shift))
                             checkable: cap.k.mod !== ""
                             checked: cap.held
                             onActivated: board.press(cap.k)
@@ -159,7 +262,7 @@ PanelWindow {
             strokes: "M1 1l6 6M7 1l-6 6"
         }
         Press {
-            name: "Hide the keyboard"
+            name: qsTr("Hide the keyboard")
             onActivated: AccessibilitySettings.onScreenKeyboard = false
         }
         HoverHandler {

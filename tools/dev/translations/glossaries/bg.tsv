@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in bg, and its style (packages/language/README.md).
+# Address: ти (informal).
+# Buttons and menu items: the imperative (Инсталирай, Премахни).
+# Quotes: „…“.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Настройки
+Workspace	работно пространство
+Window	прозорец
+App	приложение
+Extension	разширение
+Extras	допълнения
+Wallpaper	тапет
+Theme	тема
+Appearance	външен вид
+Dock	док
+Panel	панел
+Assistant	асистент
+Model (AI)	модел
+Skill (of the assistant)	умение
+Downloads	изтегляния
+Capture (screenshots and recordings)	заснемане
+Screenshot	екранна снимка
+Recording	запис
+Dictation	диктовка
+Accessibility	достъпност
+Screen reader	екранен четец
+On-screen keyboard	екранна клавиатура
+Do Not Disturb	Не безпокойте
+Notification	известие
+Lock (the screen)	заключи
+Sign in	влез
+Sign out	излез
+Restart	рестартирай
+Shut down	изключи
+Update	актуализация
+Install	инсталирай
+Remove	премахни
+Password	парола
+Recovery key	ключ за възстановяване
+Administrator	администратор
+Account	акаунт
+Keyboard layout	клавиатурна подредба
+Language & Region	Език и регион
+Formats	формати
+Device	устройство
+Disk	диск
+Your home (folder)	твоята домашна папка
+Trash	кошче
+Clipboard	клипборд
+Permission	разрешение
+Default	по подразбиране
+Computer	компютър
+Installer	инсталатор

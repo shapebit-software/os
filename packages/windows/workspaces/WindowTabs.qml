@@ -3,6 +3,7 @@
 // window; Accordion a folded strip beside it for each other window, with its
 // icon and name. A click on a tab or a strip shows that window.
 // Windows cover the surface, which sits under them.
+// Over the windows, where they are on the screen: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
@@ -10,6 +11,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Widgets
 import qs.services
+import qs.controls
 
 PanelWindow {
     id: surface
@@ -168,5 +170,9 @@ PanelWindow {
                 }
             }
         }
+    }
+
+    NotMirrored {
+        item: surface.contentItem
     }
 }

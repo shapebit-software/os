@@ -18,6 +18,16 @@ set -a
 for file in /usr/lib/environment.d/*.conf; do . "$file"; done
 set +a
 
+# Hidden (simulate.py --headless): the compositor's window is on Mutter with
+# no screen, on a bus of its own, its virtual monitor SIMULATOR_HEADLESS in
+# size, such as 1600x900.
+if [ -n "${SIMULATOR_HEADLESS:-}" ]; then
+  dbus-run-session -- mutter --headless --wayland --no-x11 --virtual-monitor "$SIMULATOR_HEADLESS" \
+    --wayland-display=hidden-display >"$XDG_RUNTIME_DIR/mutter.log" 2>&1 &
+  until [ -S "$XDG_RUNTIME_DIR/hidden-display" ]; do sleep 0.2; done
+  export WAYLAND_DISPLAY=hidden-display
+fi
+
 DBUS_SESSION_BUS_ADDRESS=$(dbus-daemon --session --fork --print-address)
 DBUS_SYSTEM_BUS_ADDRESS=$(dbus-daemon --config-file="$here/system-bus.conf" --fork --print-address)
 export DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS
@@ -41,7 +51,7 @@ export HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY
 # Its display is its window, which has no size in millimetres, so "auto"
 # doubles its scale: the window's own pixels instead, whatever size it takes.
 # Settings > Display still changes it, as on a computer.
-hyprctl dispatch 'function() hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 }) end' >/dev/null
+hyprctl dispatch "function() hl.monitor({ output = \"\", mode = \"${SIMULATOR_HEADLESS:-preferred}\", position = \"auto\", scale = 1 }) end" >/dev/null
 
 # A unit's commands of KEY, as a shell runs them: systemd's prefixes off, its
 # $$ as $, and %h as the home folder.

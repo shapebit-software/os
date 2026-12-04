@@ -13,6 +13,9 @@ data     := $(usr)/share/desktop
 CARGO_TARGET_DIR ?= target
 export CARGO_TARGET_DIR
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install build lock test test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -25,6 +28,11 @@ install: build ## Install into DESTDIR
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
 	install -Dm644 -t $(data)/shell/network $(filter-out connections/extension.qml connections/tst_%,$(wildcard connections/*.qml connections/*.js)) connections/qmldir
 	install -Dm644 connections/extension.qml $(data)/shell/extensions/network.qml
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/network.qm; done
 
 # Its QML (connections, the module qs.network) is linted against the shell's
 # modules, which qmllint looks up in a folder named qs, as Quickshell does:

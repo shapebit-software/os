@@ -69,11 +69,15 @@ Popout {
                                 Row {
                                     id: picture
 
+                                    // The windows where the layout puts them
+                                    // on the screen: not mirrored.
                                     x: 3
                                     y: 3
                                     width: parent.width - 6
                                     height: parent.height - 6
                                     spacing: 3
+                                    LayoutMirroring.enabled: false
+                                    LayoutMirroring.childrenInherit: true
 
                                     Repeater {
                                         model: choice.picture

@@ -23,8 +23,9 @@ def test_lists_what_the_image_packages_run_on():
 
 
 def test_leaves_out_the_installer_which_is_only_on_the_medium():
-    assert "cmake" not in requires("--build")
-    assert "cmake" in requires("--build", "installer/installer.spec")
+    # The installer alone builds with Ninja; CMake builds language's module too.
+    assert "ninja-build" not in requires("--build")
+    assert "ninja-build" in requires("--build", "installer/installer.spec")
 
 
 def test_leaves_out_what_only_the_development_image_has():

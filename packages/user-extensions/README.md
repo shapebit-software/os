@@ -10,7 +10,9 @@ shows of it, and hears, as lines on its input, what the person did there.
 [extension-host](src/main.rs), a user service, runs each one that is on in
 bubblewrap, within a systemd scope's limits ([sandbox.rs](src/sandbox.rs)),
 checks what it says ([protocol.rs](src/protocol.rs)), and is all the shell
-hears of it; [bridge](bridge/) (`qs.userextensions`, a shell extension, which
+hears of it. The sandbox passes the person's language (`LANG`, and
+`LC_MESSAGES` and `LANGUAGE` when set), so an extension translates its own
+words; [bridge](bridge/) (`qs.userextensions`, a shell extension, which
 the shell listens for the host with) draws it as ordinary items, panels, and
 Settings rows. The shell itself does not change.
 

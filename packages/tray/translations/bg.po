@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "TrayMenu|"
+msgid "Back"
+msgstr "Назад"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Background apps"
+msgstr "Приложения във фонов режим"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Icons"
+msgstr "Икони"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side, or stacked until the pointer is on them"
+msgstr "Една до друга или на купчина, докато показалецът не мине над тях"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side"
+msgstr "Една до друга"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Stacked"
+msgstr "На купчина"

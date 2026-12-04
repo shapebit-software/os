@@ -16,9 +16,17 @@ Singleton {
     id: settings
 
     // The screen Settings is open on, by name, and its section; with none,
-    // the first.
-    property string openOn
-    property string section
+    // the first. Both outlive a reload of the shell, as a change of language
+    // makes (packages/language/shell/Locales.qml).
+    property alias openOn: open.openOn
+    property alias section: open.section
+    PersistentProperties {
+        id: open
+        reloadableId: "settingsOpen"
+
+        property string openOn
+        property string section
+    }
 
     function open(screen: string, section: string) {
         settings.section = section;

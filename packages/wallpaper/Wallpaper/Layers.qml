@@ -7,6 +7,7 @@
 // animated one plays while `moving`. With motion `reduced`, they keep
 // still, and step without gliding. Backdrop.qml shows them on the wallpaper
 // itself.
+// A picture, the sun's path across the sky: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import "adaptive.js" as Adaptive
@@ -22,6 +23,8 @@ Item {
     property bool moving
     property bool reduced
 
+    LayoutMirroring.enabled: false
+    LayoutMirroring.childrenInherit: true
     Repeater {
         model: layers.list
 

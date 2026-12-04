@@ -1,6 +1,7 @@
 // The handles that resize the tiles of the workspace on one screen, as in
 // the demo: in the space between two columns or two cells, lighter under the
 // pointer; dragged, they move the line between them (Compositor.splits).
+// The lines are where they are on the screen: not mirrored.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQml.Models
@@ -8,6 +9,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.services
+import qs.controls
 
 PanelWindow {
     id: resizer
@@ -101,5 +103,9 @@ PanelWindow {
                 }
             }
         }
+    }
+
+    NotMirrored {
+        item: resizer.contentItem
     }
 }

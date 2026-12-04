@@ -1,8 +1,8 @@
 // A bar of one screen, by its record (Shell.qml): a band along its edge with
 // the bar's fill behind its items, such as the system bar, or one that
 // floats a gap off its edge with each item on glass of its own, such as the
-// dock. Its items align at its start, the left or top, its center, or its
-// end, the right or bottom, each in order. On a bar deep enough, two
+// dock. Its items align at its start, the left or top (the right in a
+// language written right to left), its center, or its end, each in order. On a bar deep enough, two
 // half-size buttons share a slot, one above the other across the bar.
 //
 // The keyboard reaches the bars with Super+B (Shell.focusBars): the arrows,
@@ -160,6 +160,7 @@ PanelWindow {
     // blurs, a solid color, or none.
     Rectangle {
         id: fill
+        // By the screen's edge, as below: not mirrored.
         x: window.edge === "Right" ? window.width - width : 0
         y: window.edge === "Bottom" ? window.height - height : 0
         width: window.vertical ? window.depth : window.width
@@ -193,16 +194,20 @@ PanelWindow {
 
         readonly property real inset: window.dock ? Theme.gap : (window.depth - window.size) / 2
 
+        // By the screen's edge: not mirrored.
         x: window.edge === "Right" ? window.width - inset - width : window.vertical ? inset : 0
         y: window.edge === "Bottom" ? window.height - inset - height : !window.vertical ? inset : 0
         width: window.vertical ? window.size : window.width
         height: window.vertical ? window.height : window.size
 
         Accessible.role: Accessible.ToolBar
-        Accessible.name: Shell.bar(window.name).label ?? window.name
+        Accessible.name: Shell.barLabel(window.name)
         Keys.onPressed: event => {
-            const forward = [Qt.Key_Right, Qt.Key_Down, Qt.Key_Tab];
-            const back = [Qt.Key_Left, Qt.Key_Up, Qt.Key_Backtab];
+            // The arrows go the way they point: from right to left, forward
+            // in a language written so.
+            const mirrored = content.LayoutMirroring.enabled && !window.vertical;
+            const forward = [mirrored ? Qt.Key_Left : Qt.Key_Right, Qt.Key_Down, Qt.Key_Tab];
+            const back = [mirrored ? Qt.Key_Right : Qt.Key_Left, Qt.Key_Up, Qt.Key_Backtab];
             if (forward.includes(event.key))
                 window.step(1);
             else if (back.includes(event.key))
@@ -230,8 +235,10 @@ PanelWindow {
                 flow: window.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
                 rowSpacing: window.dock ? 4 : 2
                 columnSpacing: window.dock ? 4 : 2
-                x: window.vertical ? 0 : modelData === "start" ? margin
-                    : modelData === "end" ? content.width - margin - width : (content.width - width) / 2
+                // Along a bar across the screen, the start is the right in a
+                // language written right to left; down one, the top.
+                x: window.vertical ? 0 : Mirror.x(aligned, modelData === "start" ? margin
+                    : modelData === "end" ? content.width - margin - width : (content.width - width) / 2)
                 y: !window.vertical ? 0 : modelData === "start" ? margin
                     : modelData === "end" ? content.height - margin - height : (content.height - height) / 2
 
@@ -266,6 +273,7 @@ PanelWindow {
     // windows take the pointer.
     Item {
         id: reachArea
+        // By the screen's edge: not mirrored.
         x: window.edge === "Left" ? content.x + content.width : window.edge === "Right" ? content.x - width : 0
         y: window.edge === "Top" ? content.y + content.height : window.edge === "Bottom" ? content.y - height : 0
         width: window.vertical ? Theme.gap : window.width

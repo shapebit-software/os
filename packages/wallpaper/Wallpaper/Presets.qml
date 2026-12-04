@@ -26,7 +26,7 @@ QtObject {
     readonly property string choices: "/var/lib/wallpaper"
     // Ours, for the attribution of the index's: the repository wallpapers'
     // one license.
-    readonly property string credit: "ShapeBit wallpapers · CC BY-SA 4.0"
+    readonly property string credit: qsTr("ShapeBit wallpapers · %1").arg("CC BY-SA 4.0")
 
     // A file of the index, such as "four-seasons/europe-winter-day.jpg", or
     // a person's own picture, by its path from /, as a URL; only a file in

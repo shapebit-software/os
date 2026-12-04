@@ -16,6 +16,8 @@ Item {
         color: Theme.lineSoft
     }
     Rectangle {
+        // From the start: the right in a language written right to left.
+        anchors.left: parent.left
         width: parent.width * Math.max(0, Math.min(1, progress.row?.data?.value ?? 0))
         height: parent.height
         radius: height / 2

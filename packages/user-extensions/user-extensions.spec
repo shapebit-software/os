@@ -17,6 +17,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        user-extensions.tar.gz
 BuildRequires:  cargo-rpm-macros
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # %%{python3_sitelib}, where the SDK goes.
 BuildRequires:  python3-rpm-macros
 BuildRequires:  cargo
@@ -61,6 +63,8 @@ ln -sf ../extension-host.service %{buildroot}%{_userunitdir}/graphical-session.t
 install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/userextensions bridge/*.qml bridge/*.js bridge/qmldir
 rm %{buildroot}%{_datadir}/desktop/shell/userextensions/extension.qml %{buildroot}%{_datadir}/desktop/shell/userextensions/tst_*.qml
 install -Dm644 bridge/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/user-extensions.qml
+for po in translations/*.po; do l=$(basename $po .po); install -d %{buildroot}%{_datadir}/desktop/translations/$l
+  lrelease-qt6 -silent $po -qm %{buildroot}%{_datadir}/desktop/translations/$l/user-extensions.qm; done
 install -Dm644 -t %{buildroot}%{python3_sitelib} sdk/desktop_extension.py
 install -Dm644 -t %{buildroot}%{_datadir}/desktop/extension-example example/manifest.json
 install -Dm755 -t %{buildroot}%{_datadir}/desktop/extension-example example/counter.py
@@ -87,5 +91,6 @@ done <cargo-vendor.txt
 %{_userunitdir}/graphical-session.target.wants/extension-host.service
 %{_datadir}/desktop/shell/userextensions/
 %{_datadir}/desktop/shell/extensions/user-extensions.qml
+%{_datadir}/desktop/translations/*/user-extensions.qm
 %{_datadir}/desktop/extension-example/
 %pycached %{python3_sitelib}/desktop_extension.py

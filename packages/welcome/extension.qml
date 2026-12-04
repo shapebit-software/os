@@ -4,6 +4,7 @@
 // extensions add (Extension.welcome), which opens with the session until it
 // is done, its row in Settings > Account, and its reminder, which waits for
 // the network from the start. It provides `welcome`, which opens it.
+pragma Translator: "welcome"
 import QtQuick
 import qs.services
 import qs.welcome
@@ -17,7 +18,7 @@ Extension {
     surfaces: [dialog]
     provides: ({ welcome: () => WelcomeSettings.open("") })
     rows: ({ account: [
-        { label: "Welcome", detail: "The network, the browser, and the ways around", value: "Open",
+        { label: qsTr("Welcome"), detail: qsTr("The network, the browser, and the ways around"), value: qsTr("Open"),
           open: () => {
               const screen = Settings.openOn;
               Settings.openOn = "";

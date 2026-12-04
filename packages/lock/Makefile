@@ -8,6 +8,9 @@ usr      := $(DESTDIR)$(PREFIX)
 share    := $(usr)/share
 data     := $(share)/desktop
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -46,3 +49,8 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(data)/shell/lock $(filter-out extension.qml tst_%,$(wildcard *.qml *.js)) qmldir
 	install -Dm644 extension.qml $(data)/shell/extensions/lock.qml
 	install -Dm644 defaults.json $(data)/shell/lock/defaults.json
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/lock.qm; done

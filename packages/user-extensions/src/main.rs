@@ -45,6 +45,9 @@ struct Paths {
     runtime: PathBuf,
     wayland: String,
     lang: String,
+    /// The person's language, when it differs from LANG's (environment.d).
+    messages: String,
+    language: String,
     /// Whether extensions run in their sandbox; only tests run them bare.
     sandboxed: bool,
     /// The host's own unit, which their scopes are bound to, when systemd
@@ -80,6 +83,8 @@ impl Paths {
             runtime,
             wayland,
             lang: var("LANG").unwrap_or_else(|| "C.UTF-8".into()),
+            messages: var("LC_MESSAGES").unwrap_or_default(),
+            language: var("LANGUAGE").unwrap_or_default(),
             sandboxed: var("EXTENSION_SANDBOX").as_deref() != Some("none"),
             unit: var("INVOCATION_ID").map(|_| "extension-host.service".into()),
             hurry: if var("EXTENSION_HOST_FAST").is_some() { 100 } else { 1 },
@@ -147,6 +152,8 @@ impl Host {
                 runtime: &paths.runtime,
                 wayland: &paths.wayland,
                 lang: &paths.lang,
+                messages: &paths.messages,
+                language: &paths.language,
             };
             sandbox::command(&extension.manifest, &data, &session, paths.unit.as_deref())
         } else {

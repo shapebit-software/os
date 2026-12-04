@@ -18,6 +18,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("assistant").gettext if Translator else str
+
 # The most text of a page the model gets, in characters: its context holds
 # 8192 tokens, with the conversation.
 MOST_TEXT = 6000
@@ -40,7 +46,7 @@ def public(host):
     try:
         found = {info[4][0] for info in socket.getaddrinfo(host, None)}
     except (socket.gaierror, UnicodeError):
-        raise Failed(f"{host} wasn't found.") from None
+        raise Failed(_("{host} wasn't found.").format(host=host)) from None
     addresses = [ipaddress.ip_address(address.split("%")[0]) for address in found]
     return all(a.is_global or LOCAL and a.is_loopback for a in addresses)
 
@@ -49,9 +55,9 @@ def checked(url):
     """The URL, if it is one the assistant may reach."""
     parts = urllib.parse.urlsplit(url.strip())
     if parts.scheme not in ("http", "https") or not parts.hostname:
-        raise Failed("Only web addresses, http or https, can be read.")
+        raise Failed(_("Only web addresses, http or https, can be read."))
     if not public(parts.hostname):
-        raise Failed(f"{parts.hostname} is on this computer or the local network, which the assistant doesn't reach.")
+        raise Failed(_("{hostname} is on this computer or the local network, which the assistant doesn't reach.").format(hostname=parts.hostname))
     return parts.geturl()
 
 
@@ -68,12 +74,12 @@ def fetch(url, accept="text/html,text/plain;q=0.9"):
         with opener.open(request, timeout=TIMEOUT) as reply:
             kind = reply.headers.get_content_type()
             if not kind.startswith("text/") and kind not in ("application/xhtml+xml", "application/json"):
-                raise Failed(f"That address is a file ({kind}), not a page to read.")
+                raise Failed(_("That address is a file ({kind}), not a page to read.").format(kind=kind))
             data = reply.read(MOST_BYTES)
             charset = reply.headers.get_content_charset()
             final = reply.geturl()
     except urllib.error.HTTPError as error:
-        raise Failed(f"The site answered {error.code} {error.reason}.") from None
+        raise Failed(_("The site answered {code} {reason}.").format(code=error.code, reason=error.reason)) from None
     except (urllib.error.URLError, OSError) as error:
         reason = getattr(error, "reason", error)
         raise Failed(reason.args[0] if isinstance(reason, Failed) else f"The site couldn't be reached: {reason}.") from None
@@ -198,8 +204,8 @@ def read_page(url):
     parser.close()
     text = parser.text()
     if len(text) < 200 and parser.scripts:
-        raise Failed("This page shows its content with JavaScript, which the assistant doesn't run. "
-                     "The person's browser can open it (open_url).")  # fmt: skip
+        raise Failed(_("This page shows its content with JavaScript, which the assistant doesn't run. "
+                       "The person's browser can open it (open_url)."))  # fmt: skip
     title = " ".join(parser.title.split())
     return f"{title}\n{final}\n\n{cut(text)}" if title else f"{final}\n\n{cut(text)}"
 
@@ -221,7 +227,7 @@ def search_wikipedia(query, most=3):
         try:
             pages = json.loads(fetch(url, "application/json")[2]).get("query", {}).get("pages", [])
         except ValueError:
-            raise Failed("Wikipedia's answer couldn't be read.") from None
+            raise Failed(_("Wikipedia's answer couldn't be read.")) from None
         if pages:
             pages.sort(key=lambda p: p.get("index", 0))
             return "\n\n".join(f"# {p['title']}\n{p.get('fullurl', '')}\n{cut(p.get('extract', '').strip(), MOST_TEXT // most)}"

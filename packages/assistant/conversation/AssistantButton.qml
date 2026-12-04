@@ -37,6 +37,7 @@ Rectangle {
     Rectangle {
         visible: hover.hovered && button.tip !== ""
         z: 10
+        // Toward the screen's middle, as the button is placed: not mirrored.
         x: button.tipLeft ? 0 : button.width - width
         y: button.tipAbove ? -height - 4 : button.height + 4
         width: tipLabel.width + 14

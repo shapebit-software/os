@@ -25,11 +25,33 @@ configuration, then the session's units, those that
 
 | File | What it is |
 | --- | --- |
-| `simulate.py` | `make simulate`: the container, the tree, then the session. |
+| `simulate.py` | `make simulate`: the container, the tree, then the session; or hidden, for the shots. |
+| `shots.py` | `make shots`: pictures of the surfaces in each language, from the hidden simulator. |
 | `session.sh` | The session in the container: the buses, the fakes, the compositor, and the units. |
 | `fakes.py` | The fake system services of a scenario. |
 | `system-bus.conf` | The fakes' bus, in place of the system bus. |
 | `scenarios/` | The scenarios, one per file, by name. |
+
+## Hidden, and its pictures
+
+`sbd shots` takes pictures of the shell's surfaces, the desktop, each Settings
+section, and each panel, in each language, as
+`build/simulator/shots/LANG/NAME.png`: to see a change in a language written
+right to left without a window ([language](../../../packages/language/README.md)).
+It runs the same session hidden, in a container of its own,
+`shapebit-simulator-headless`, with a home of its own,
+`build/simulator/headless/home`, on Mutter with no screen in place of this
+computer's display, and drives the shell through its IPC
+(`qs ipc call shell ...`, [shell.qml](../../../packages/shell/quickshell/shell.qml)).
+
+```sh
+sbd shots                                  # every surface, in English and Arabic
+sbd shots SHOTS="settings panel-sound"     # some, by name or its start
+sbd shots LANGUAGES="ar fr" KEEP=1         # other languages; keep it running
+```
+
+Kept, `sbd sync MACHINE=simulator SIMULATOR=shapebit-simulator-headless`
+updates it, and the next `sbd shots` starts it afresh.
 
 ## Scenarios
 

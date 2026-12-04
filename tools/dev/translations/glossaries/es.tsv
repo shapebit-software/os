@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in es, and its style (packages/language/README.md).
+# Address: tú (informal).
+# Buttons and menu items: the infinitive (Instalar, Quitar).
+# Neutral Spanish, understood in Spain and Latin America: ordenador/computadora → «equipo».
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Ajustes
+Workspace	espacio de trabajo
+Window	ventana
+App	aplicación
+Extension	extensión
+Extras	complementos
+Wallpaper	fondo de pantalla
+Theme	tema
+Appearance	apariencia
+Dock	dock
+Panel	panel
+Assistant	asistente
+Model (AI)	modelo
+Skill (of the assistant)	habilidad
+Downloads	descargas
+Capture (screenshots and recordings)	captura
+Screenshot	captura de pantalla
+Recording	grabación
+Dictation	dictado
+Accessibility	accesibilidad
+Screen reader	lector de pantalla
+On-screen keyboard	teclado en pantalla
+Do Not Disturb	No molestar
+Notification	notificación
+Lock (the screen)	bloquear
+Sign in	iniciar sesión
+Sign out	cerrar sesión
+Restart	reiniciar
+Shut down	apagar
+Update	actualización
+Install	instalar
+Remove	quitar
+Password	contraseña
+Recovery key	clave de recuperación
+Administrator	administrador
+Account	cuenta
+Keyboard layout	distribución de teclado
+Language & Region	Idioma y región
+Formats	formatos
+Device	dispositivo
+Disk	disco
+Your home (folder)	tu carpeta personal
+Trash	papelera
+Clipboard	portapapeles
+Permission	permiso
+Default	predeterminado
+Computer	equipo
+Installer	instalador

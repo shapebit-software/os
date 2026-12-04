@@ -8,6 +8,9 @@ usr      := $(DESTDIR)$(PREFIX)
 share    := $(usr)/share
 data     := $(share)/desktop
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -46,3 +49,8 @@ install: ## Install into DESTDIR
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
 	install -Dm644 -t $(data)/shell/about $(filter-out settings/extension.qml settings/tst_%,$(wildcard settings/*.qml settings/*.js)) settings/qmldir
 	install -Dm644 settings/extension.qml $(data)/shell/extensions/about.qml
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/about.qm; done

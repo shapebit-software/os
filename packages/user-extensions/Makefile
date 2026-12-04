@@ -16,6 +16,9 @@ python   := $(DESTDIR)$(shell python3 -c 'import sysconfig; print(sysconfig.get_
 CARGO_TARGET_DIR ?= target
 export CARGO_TARGET_DIR
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install build lock test test-unit test-integration
 .DEFAULT_GOAL := help
 
@@ -71,3 +74,8 @@ install: build ## Install into DESTDIR
 	install -Dm644 -t $(python) sdk/desktop_extension.py
 	install -Dm644 -t $(data)/extension-example example/manifest.json
 	install -Dm755 -t $(data)/extension-example example/counter.py
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(data)/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/user-extensions.qm; done

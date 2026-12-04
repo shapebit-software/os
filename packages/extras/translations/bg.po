@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "Инсталирано"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "Администратор може да изтегли това"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "Премахни"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "Опитай отново"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "Изтегли"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "Изтегляния по избор"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "Те работят на този компютър. Изключи тези, които не искаш, и ги вземи по-късно в Настройки > Асистент."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "Изтегляне"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "Връзката прекъсна. Опитай отново, за да продължиш."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "Изтеглянето беше повредено. Опитай отново."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "В изтеглянето липсват файлове."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "Няма достатъчно свободно място на диска."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "Разархивиране"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "Няма допълнение {name}."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "Само администратор може да направи това."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "Вече тече друго изтегляне."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "Няма връзка. Провери мрежата и опитай отново."

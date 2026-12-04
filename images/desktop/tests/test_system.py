@@ -46,7 +46,7 @@ def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(
     # spec's %license); the configuration-only ones are under MIT.
     for package in ("shapebit-shell", "shapebit-updates"):
         assert f"/usr/share/licenses/{package}/GPL-3.0-or-later.txt" in sh(f"rpm -qL {package}").split()
-    assert "GPL-3.0-or-later" not in sh("rpm -qL shapebit-font")
+    assert "GPL-3.0-or-later" not in sh("rpm -qL shapebit-fonts")
     # shapebit-identity replaces Fedora's identity packages, whose files name
     # Fedora, a trademark (packages/identity/identity.spec), and keeps their
     # paths, the release dnf reads, and the dist macros.

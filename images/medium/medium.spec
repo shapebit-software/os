@@ -25,7 +25,7 @@ Requires:       shapebit-identity = %{version}-%{release}
 Requires:       shapebit-themes = %{version}-%{release}
 # The installer's backdrop, the QML module Wallpaper (installer.spec).
 Requires:       shapebit-wallpaper = %{version}-%{release}
-Requires:       shapebit-font = %{version}-%{release}
+Requires:       shapebit-fonts = %{version}-%{release}
 Requires:       shapebit-network = %{version}-%{release}
 Requires:       shapebit-homes = %{version}-%{release}
 Requires:       shapebit-repositories = %{version}-%{release}

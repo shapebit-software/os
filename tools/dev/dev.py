@@ -25,9 +25,11 @@ COMMANDS = {
     "conformance": ("conformance", "check that a package keeps to what every package keeps to"),
     "external": ("external", "list, build, check, and publish the external packages"),
     "changed": ("changed", "the packages that a change touches, for CI"),
+    "translations": ("translations", "write the packages' catalogs, show how much is translated, check them"),
     "machine": ("machine", "install, boot, reach, and update the test machines"),
     "sync": ("sync", "lay this tree over a running ShapeBit's /usr, or take it away"),
-    "simulate": ("simulate", "run the tree's desktop in a window, on fake system services"),
+    "simulate": ("simulate", "run the tree's desktop in a window, on fake system services; or hidden"),
+    "shots": ("shots", "pictures of the desktop's surfaces in each language, from the hidden simulator"),
     "e2e": ("e2e", "run the end-to-end tests with openQA, or make a needle"),
     "setup": ("setup", "prepare this computer for developing ShapeBit, after setup/install.sh (make setup)"),
 }

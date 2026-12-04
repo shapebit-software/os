@@ -49,6 +49,7 @@ Step {
         Column {
             id: disks
             objectName: "disks"
+            // As wide as the list less its margins: not mirrored.
             x: 1
             y: 1
             width: parent.width - 2
@@ -108,7 +109,7 @@ Step {
                             Mono {
                                 font.pixelSize: 9
                                 text: entry.modelData.eligible
-                                    ? entry.modelData.id + " · " + entry.modelData.path : entry.modelData.reason
+                                    ? entry.modelData.id + " · " + entry.modelData.path : qsTranslate("Disks", entry.modelData.reason)
                             }
                         }
                         Mono {
@@ -136,6 +137,7 @@ Step {
 
         RowLayout {
             id: confirmation
+            // As wide as the box less its margins: not mirrored.
             x: 15
             y: 14
             width: parent.width - 30

@@ -9,6 +9,12 @@ Vendor:         ShapeBit
 Source0:        downloads.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
 
 %description
 The one queue of apps, browsers, and extras that the desktop downloads
@@ -38,8 +44,10 @@ extension qs.downloads.
 %{_userunitdir}/downloads.service
 %{_userunitdir}/graphical-session.target.wants/
 %{_libexecdir}/desktop/
+%{_datadir}/desktop/locale/*/LC_MESSAGES/downloads.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/downloads/
 %{_datadir}/desktop/shell/extensions/downloads.qml
+%{_datadir}/desktop/translations/*/downloads.qm

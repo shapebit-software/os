@@ -26,7 +26,7 @@ Singleton {
     // the application names one.
     property string lastFolder: home
     // Home, then the person's folders (xdg-user-dirs), by path and name.
-    property list<var> places: [{ path: home, name: "Home" }]
+    property list<var> places: [{ path: home, name: qsTr("Home") }]
 
     property Socket asker: null
 

@@ -34,6 +34,13 @@ var filters = {
     "Red-green (deuteranopia)": "deuteranopia",
     "Blue-yellow (tritanopia)": "tritanopia",
 };
+// The names as people read them, for lupdate; Settings translates them.
+QT_TRANSLATE_NOOP("filters", "None");
+QT_TRANSLATE_NOOP("filters", "Grayscale");
+QT_TRANSLATE_NOOP("filters", "Inverted");
+QT_TRANSLATE_NOOP("filters", "Red-green (protanopia)");
+QT_TRANSLATE_NOOP("filters", "Red-green (deuteranopia)");
+QT_TRANSLATE_NOOP("filters", "Blue-yellow (tritanopia)");
 
 function filterPath(folder, name) {
     var file = filters[name] || "";
@@ -81,5 +88,5 @@ function compositorEvent(data) {
 
 // Seconds as Settings says them.
 function seconds(s) {
-    return s < 60 ? s + " s" : (s / 60) + " min";
+    return s < 60 ? qsTranslate("accessibility", "%1 s").arg(s) : qsTranslate("accessibility", "%1 min").arg(s / 60);
 }

@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Recording %1 · click to stop"
+msgstr "جارٍ تسجيل %1 · انقر للإيقاف"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Skipping the recording's silences"
+msgstr "تخطّي فترات الصمت في التسجيل"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen with %1"
+msgstr "مشاركة الشاشة مع %1"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen"
+msgstr "مشاركة الشاشة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Screenshot"
+msgstr "لقطة شاشة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Screen recording"
+msgstr "تسجيل الشاشة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Voice recording"
+msgstr "تسجيل صوتي"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Camera recording"
+msgstr "تسجيل الكاميرا"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Click a window to share"
+msgstr "انقر على نافذة لمشاركتها"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Click a window"
+msgstr "انقر على نافذة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Drag to select an area to share"
+msgstr "اسحب لتحديد منطقة لمشاركتها"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Drag to select an area"
+msgstr "اسحب لتحديد منطقة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Your voice, without its silences"
+msgstr "صوتك، دون فترات الصمت"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Your voice"
+msgstr "صوتك"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "No camera found"
+msgstr "لم يُعثر على كاميرا"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Selection"
+msgstr "التحديد"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Window"
+msgstr "النافذة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Screen"
+msgstr "الشاشة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Share"
+msgstr "مشاركة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Timer"
+msgstr "المؤقّت"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Edit before saving"
+msgstr "التحرير قبل الحفظ"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Record the microphone"
+msgstr "تسجيل الميكروفون"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Show the camera in a bubble"
+msgstr "إظهار الكاميرا في فقاعة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Skip silence"
+msgstr "تخطّي الصمت"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Let the app share it again without asking"
+msgstr "السماح للتطبيق بمشاركتها مجددًا دون سؤال"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Move"
+msgstr "نقل"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Arrow"
+msgstr "سهم"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Highlight"
+msgstr "تمييز"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Pixelate"
+msgstr "تمويه بالبكسلات"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Number"
+msgstr "رقم"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Text"
+msgstr "نص"
+
+#, fuzzy, qt-format
+msgctxt "CaptureOverlay|"
+msgid "Pen %1"
+msgstr "قلم %1"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Delete"
+msgstr "حذف"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Undo"
+msgstr "تراجع"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Redo"
+msgstr "إعادة"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Copy"
+msgstr "نسخ"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Save"
+msgstr "حفظ"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Start recording"
+msgstr "بدء التسجيل"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Take screenshot"
+msgstr "التقاط لقطة شاشة"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Capture"
+msgstr "الالتقاط"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots & Recording"
+msgstr "لقطات الشاشة والتسجيل"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots"
+msgstr "لقطات الشاشة"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Save to"
+msgstr "الحفظ في"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots in Pictures"
+msgstr "لقطات الشاشة في الصور"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Pictures"
+msgstr "الصور"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Downloads"
+msgstr "التنزيلات"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Also copy"
+msgstr "النسخ أيضًا"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "A saved screenshot is in the clipboard too, to paste at once"
+msgstr "تكون لقطة الشاشة المحفوظة في الحافظة أيضًا، للصقها فورًا"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Mark up first"
+msgstr "التعليق أولًا"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Draw arrows, boxes, and text on it before it is saved"
+msgstr "ارسم أسهمًا ومربعات ونصًا عليها قبل حفظها"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Recordings"
+msgstr "التسجيلات"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in screen recordings"
+msgstr "الميكروفون في تسجيلات الشاشة"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Your voice over what the screen shows"
+msgstr "صوتك مع ما تعرضه الشاشة"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Camera in screen recordings"
+msgstr "الكاميرا في تسجيلات الشاشة"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "You, in a bubble in a corner"
+msgstr "أنت، في فقاعة في الزاوية"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in camera recordings"
+msgstr "الميكروفون في تسجيلات الكاميرا"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sound with the camera's picture"
+msgstr "الصوت مع صورة الكاميرا"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Skip silence"
+msgstr "تخطّي الصمت"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Voice and camera recordings lose their silences once they end"
+msgstr "تفقد التسجيلات الصوتية وتسجيلات الكاميرا فترات صمتها عند انتهائها"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sharing"
+msgstr "المشاركة"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Remember what is shared"
+msgstr "تذكّر ما تتم مشاركته"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "An app may share the same screen or window again without asking"
+msgstr "يمكن للتطبيق مشاركة الشاشة أو النافذة نفسها مجددًا دون سؤال"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture"
+msgstr "الالتقاط"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture window"
+msgstr "التقاط النافذة"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture screen"
+msgstr "التقاط الشاشة"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Record"
+msgstr "تسجيل"

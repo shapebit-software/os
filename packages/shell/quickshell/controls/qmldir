@@ -8,6 +8,8 @@ FocusRing FocusRing.qml
 Glass Glass.qml
 Icon Icon.qml
 ImagePicker ImagePicker.qml
+singleton Mirror Mirror.qml
+NotMirrored NotMirrored.qml
 PillChoice PillChoice.qml
 Popout Popout.qml
 PopoverFrame PopoverFrame.qml

@@ -12,12 +12,12 @@ BarPanel {
 
     readonly property var s: AccessibilitySettings
     readonly property var switches: [
-        ["Screen reader", s.screenReader, v => s.screenReader = v],
-        ["Zoom", s.zoom, v => s.zoom = v],
-        ["On-screen keyboard", s.onScreenKeyboard, v => s.onScreenKeyboard = v],
-        ["Large text", Settings.textSize !== "Default", v => Settings.textSize = v ? "Large" : "Default"],
-        ["Increase contrast", Settings.increaseContrast, v => Settings.increaseContrast = v],
-        ["Reduce motion", Settings.reduceMotion, v => Settings.reduceMotion = v],
+        [qsTr("Screen reader"), s.screenReader, v => s.screenReader = v],
+        [qsTr("Zoom"), s.zoom, v => s.zoom = v],
+        [qsTr("On-screen keyboard"), s.onScreenKeyboard, v => s.onScreenKeyboard = v],
+        [qsTr("Large text"), Settings.textSize !== "Default", v => Settings.textSize = v ? "Large" : "Default"],
+        [qsTr("Increase contrast"), Settings.increaseContrast, v => Settings.increaseContrast = v],
+        [qsTr("Reduce motion"), Settings.reduceMotion, v => Settings.reduceMotion = v],
     ]
 
     panelWidth: 248
@@ -38,7 +38,8 @@ BarPanel {
             color: rowHover.hovered ? Theme.veil(0.07) : "transparent"
 
             Text {
-                x: 10
+                anchors.left: parent.left
+                anchors.leftMargin: 10
                 anchors.verticalCenter: parent.verticalCenter
                 text: row.entry[0]
                 color: Theme.ink
@@ -57,15 +58,16 @@ BarPanel {
     }
 
     Text {
-        x: 10
+        anchors.left: parent.left
+        anchors.leftMargin: 10
         topPadding: 6
         bottomPadding: 4
-        text: "Accessibility settings"
+        text: qsTr("Accessibility settings")
         color: Theme.accentText
         font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
 
         Press {
-            name: "Accessibility settings"
+            name: qsTr("Accessibility settings")
             onActivated: Settings.open(panel.screenName, "accessibility")
         }
     }

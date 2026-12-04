@@ -42,7 +42,7 @@ Singleton {
             if (job.kind !== "app")
                 continue;
             if (job.state === "queued")
-                byId[job.target] = { action: job.action, note: "Waiting" };
+                byId[job.target] = { action: job.action, note: qsTr("Waiting") };
             else if (job.state === "running")
                 byId[job.target] = { action: job.action, note: job.percent > 0 ? `${job.note} ${job.percent}%` : job.note };
             else if (job.state === "failed")
@@ -50,7 +50,7 @@ Singleton {
         }
         for (const key of Downloads.pending) {
             if (key.startsWith("app:"))
-                byId[key.slice("app:".length)] = { action: "install", note: "Waiting" };
+                byId[key.slice("app:".length)] = { action: "install", note: qsTr("Waiting") };
         }
         return byId;
     }
@@ -151,7 +151,7 @@ Singleton {
         command: [apps.helper("app-catalog"), "installed"]
         stdout: StdioCollector {
             onStreamFinished: {
-                const answer = JSON.parse(text || `{"error": "Apps couldn't be listed"}`);
+                const answer = JSON.parse(text || JSON.stringify({ error: qsTr("Apps couldn't be listed") }));
                 apps.installed = answer.apps ?? [];
                 apps.installedError = answer.error ?? "";
                 apps.listed = true;
@@ -164,7 +164,7 @@ Singleton {
         command: [apps.helper("app-catalog"), "refresh"]
         stdout: StdioCollector {
             onStreamFinished: {
-                const answer = JSON.parse(text || `{"error": "The list of apps couldn't be updated"}`);
+                const answer = JSON.parse(text || JSON.stringify({ error: qsTr("The list of apps couldn't be updated") }));
                 // An older download still answers searches (find).
                 apps.findError = answer.error ?? "";
             }
@@ -181,7 +181,7 @@ Singleton {
 
         stdout: StdioCollector {
             onStreamFinished: {
-                const answer = JSON.parse(text || `{"error": "The search stopped"}`);
+                const answer = JSON.parse(text || JSON.stringify({ error: qsTr("The search stopped") }));
                 apps.found = answer.apps ?? [];
                 apps.more = answer.more ?? false;
                 if (answer.error)

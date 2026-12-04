@@ -15,13 +15,13 @@ Column {
     id: reply
 
     property int textSize: 12
-    property string placeholder: Assistant.conversation ? "Reply…" : "Ask anything"
+    property string placeholder: Assistant.conversation ? qsTr("Reply…") : qsTr("Ask anything")
     // Under way in this conversation.
     readonly property bool working: Assistant.busy && Assistant.messages.some(m => ["thinking", "starting", "answering"].includes(m.state)
         || m.state === "proposed" || m.state === "running")
     readonly property var told: Assistant.context
     readonly property var chips: [
-        ...(told.selection ? [{ name: "selection", text: `Selected text · ${told.selection.length} characters` }] : []),
+        ...(told.selection ? [{ name: "selection", text: qsTr("Selected text · %1 characters").arg(told.selection.length) }] : []),
         ...(told.app || told.title ? [{ name: "window", text: [told.app, told.title].filter(w => w).join(" · ") }] : []),
     ]
     signal escaped
@@ -58,7 +58,8 @@ Column {
 
                 Text {
                     id: chipText
-                    x: 7
+                    anchors.left: parent.left
+                    anchors.leftMargin: 7
                     width: parent.width - 30
                     anchors.verticalCenter: parent.verticalCenter
                     text: chip.modelData.text
@@ -154,17 +155,17 @@ Column {
         spacing: 6
 
         Text {
-            text: "Using ChatGPT plan"
+            text: qsTr("Using ChatGPT plan")
             color: Theme.inkFaint
             font { family: Theme.font; pixelSize: Theme.fontSize(11) }
         }
         Text {
-            text: "Manage usage"
+            text: qsTr("Manage usage")
             color: Theme.accentText
             font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
 
             Press {
-                name: "Manage usage"
+                name: qsTr("Manage usage")
                 onActivated: Qt.openUrlExternally(Assistant.providers.chatgpt?.usage ?? "https://chatgpt.com/settings/usage")
             }
             HoverHandler {

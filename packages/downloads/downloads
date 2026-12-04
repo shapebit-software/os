@@ -28,6 +28,12 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("downloads").gettext if Translator else str
+
 HELPERS = {name: Path(os.environ.get(f"DOWNLOADS_{name.upper().replace('-', '_')}", Path("/usr/libexec/desktop") / name))
            for name in ("app-install", "app-remove", "extra")}
 STATE_DIR = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "desktop"
@@ -112,7 +118,7 @@ def add(kind, action, target, name, delete_data):
             return 0
         jobs = [j for j in jobs if j["key"] != key]
         jobs.append({"key": key, "kind": kind, "action": action, "target": target, "name": name, "state": "queued",
-                     "note": "Waiting", "percent": 0, "error": "", "added": int(time.time() * 1000),
+                     "note": _("Waiting"), "percent": 0, "error": "", "added": int(time.time() * 1000),
                      "deleteData": delete_data, "cancel": False})  # fmt: skip
         write(jobs)
     start_worker()
@@ -148,7 +154,7 @@ def take(worker):
         if job is None:
             fcntl.flock(worker, fcntl.LOCK_UN)
             return None
-        job.update(state="running", note="Starting", percent=0, error="", cancel=False)
+        job.update(state="running", note=_("Starting"), percent=0, error="", cancel=False)
         write(jobs)
         return job
 
@@ -171,7 +177,7 @@ def watch(key, helper):
     ended = {}
     buffer = b""
     while True:
-        ready, _, _ = select.select([helper.stdout], [], [], POLL)
+        ready, writable, failed = select.select([helper.stdout], [], [], POLL)
         if ready:
             chunk = os.read(helper.stdout.fileno(), 65536)
             if not chunk:
@@ -196,7 +202,7 @@ def watch(key, helper):
             update(key, state="cancelled", note="", cancel=False)
             return
     helper.wait()
-    update(key, **(ended or {"state": "failed", "error": "It stopped before it finished.", "note": ""}))
+    update(key, **(ended or {"state": "failed", "error": _("It stopped before it finished."), "note": ""}))
 
 
 def run():
@@ -212,7 +218,7 @@ def run():
             jobs = read()
             for job in jobs:
                 if job["state"] == "running":
-                    job.update(state="cancelled" if job.get("cancel") else "queued", note="Waiting", cancel=False)
+                    job.update(state="cancelled" if job.get("cancel") else "queued", note=_("Waiting"), cancel=False)
             write(jobs)
         # Stopped, as when the session ends, the job and its helper end
         # together; it starts again next time.

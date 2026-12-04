@@ -176,7 +176,7 @@ PanelWindow {
                 Text {
                     width: 200
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "Keyboard shortcuts"
+                    text: qsTr("Keyboard shortcuts")
                     color: Theme.ink
                     font { family: Theme.font; pixelSize: Theme.fontSize(16); weight: Font.DemiBold }
                 }
@@ -197,7 +197,7 @@ PanelWindow {
                         Text {
                             id: chipText
                             anchors.centerIn: parent
-                            text: chip.modelData || "No modifier"
+                            text: chip.modelData || qsTr("No modifier")
                             color: chip.chosen ? Theme.textOnAccent : Theme.ink
                             font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
                         }
@@ -206,7 +206,7 @@ PanelWindow {
                             cursorShape: Qt.PointingHandCursor
                         }
                         Press {
-                            name: chip.modelData || "No modifier"
+                            name: chip.modelData || qsTr("No modifier")
                             checkable: true
                             checked: chip.chosen
                             onActivated: window.choose(chip.modelData)
@@ -238,8 +238,8 @@ PanelWindow {
                 readonly property var shortcut: window.hovered ? window.shortcutOf(window.hovered) : null
 
                 height: 18
-                text: shortcut ? `${[...shortcut.mods, window.hovered.label].join("+")}  —  ${shortcut.description}`
-                    : "Hold modifiers, or choose them above, to see what the keys do with them."
+                text: shortcut ? `${[...shortcut.mods, window.hovered.label].join("+")}  —  ${qsTranslate("shortcuts", shortcut.description)}`
+                    : qsTr("Hold modifiers, or choose them above, to see what the keys do with them.")
                 color: shortcut ? Theme.ink : Theme.inkFaint
                 font { family: Theme.font; pixelSize: Theme.fontSize(13) }
             }
@@ -273,6 +273,8 @@ PanelWindow {
                     border.color: Theme.accent
 
                     Text {
+                        // A key of the keyboard, whose layout is the same in
+                        // every language: not mirrored.
                         x: 6
                         y: 4
                         text: cap.modelData.label
@@ -280,11 +282,12 @@ PanelWindow {
                         font { family: Theme.mono; pixelSize: Theme.fontSize(10); weight: Font.DemiBold }
                     }
                     Text {
+                        // As wide as the key less its margins: not mirrored.
                         x: 5
                         width: parent.width - 10
                         anchors { bottom: parent.bottom; bottomMargin: 4 }
                         visible: cap.shortcut !== null
-                        text: cap.shortcut?.description ?? ""
+                        text: cap.shortcut ? qsTranslate("shortcuts", cap.shortcut.description) : ""
                         wrapMode: Text.Wrap
                         maximumLineCount: 3
                         elide: Text.ElideRight

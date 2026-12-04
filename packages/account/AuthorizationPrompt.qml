@@ -62,7 +62,7 @@ PanelWindow {
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: "Authentication required"
+            text: qsTr("Authentication required")
             color: Theme.text
             font { family: Theme.font; pixelSize: Theme.fontSize(18); weight: Font.DemiBold }
         }
@@ -108,9 +108,9 @@ PanelWindow {
                 Text {
                     visible: !password.text
                     // polkit asks "Password:"; another administrator's is named.
-                    text: !password.enabled ? "Checking…"
-                        : Authorization.ownPassword || !Authorization.identity ? "Password"
-                        : `Password for ${Authorization.identity.displayName || Authorization.identity.string}`
+                    text: !password.enabled ? qsTr("Checking…")
+                        : Authorization.ownPassword || !Authorization.identity ? qsTr("Password")
+                        : qsTr("Password for %1").arg(Authorization.identity.displayName || Authorization.identity.string)
                     color: Theme.text
                     opacity: 0.6
                     font { family: Theme.font; pixelSize: Theme.fontSize(13) }
@@ -121,7 +121,7 @@ PanelWindow {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             height: 16
-            text: Authorization.failed ? "Wrong password" : Authorization.flow?.supplementaryMessage ?? ""
+            text: Authorization.failed ? qsTr("Wrong password") : Authorization.flow?.supplementaryMessage ?? ""
             color: Authorization.failed || Authorization.flow?.supplementaryIsError ? Theme.danger : Theme.text
             font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }
@@ -135,13 +135,13 @@ PanelWindow {
 
             Text {
                 anchors.centerIn: parent
-                text: "Cancel"
+                text: qsTr("Cancel")
                 color: Theme.text
                 font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
             }
 
             Press {
-                name: "Cancel"
+                name: qsTr("Cancel")
                 onActivated: Authorization.cancel()
             }
             HoverHandler {

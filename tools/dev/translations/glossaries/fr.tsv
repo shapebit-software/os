@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in fr, and its style (packages/language/README.md).
+# Address: tu (informal).
+# Buttons and menu items: the infinitive (Installer, Supprimer).
+# Typography: a non-breaking space before : ; ? ! and inside « ».
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Paramètres
+Workspace	espace de travail
+Window	fenêtre
+App	application
+Extension	extension
+Extras	compléments
+Wallpaper	fond d'écran
+Theme	thème
+Appearance	apparence
+Dock	dock
+Panel	panneau
+Assistant	assistant
+Model (AI)	modèle
+Skill (of the assistant)	compétence
+Downloads	téléchargements
+Capture (screenshots and recordings)	capture
+Screenshot	capture d'écran
+Recording	enregistrement
+Dictation	dictée
+Accessibility	accessibilité
+Screen reader	lecteur d'écran
+On-screen keyboard	clavier visuel
+Do Not Disturb	Ne pas déranger
+Notification	notification
+Lock (the screen)	verrouiller
+Sign in	se connecter
+Sign out	se déconnecter
+Restart	redémarrer
+Shut down	éteindre
+Update	mise à jour
+Install	installer
+Remove	supprimer
+Password	mot de passe
+Recovery key	clé de récupération
+Administrator	administrateur
+Account	compte
+Keyboard layout	disposition du clavier
+Language & Region	Langue et région
+Formats	formats
+Device	appareil
+Disk	disque
+Your home (folder)	ton dossier personnel
+Trash	corbeille
+Clipboard	presse-papiers
+Permission	autorisation
+Default	par défaut
+Computer	ordinateur
+Installer	programme d'installation

@@ -3,7 +3,8 @@
 ## General Guidelines
 
 - Always be as precise and concise as possible, without sacrificing completeness or clarity.
-- Keep repository content in English.
+- Keep repository content in English; only the OS's catalogs (`translations/*.po`) hold other languages. The website and the documentation stay English.
+- A translation an AI writes is a draft: mark it `#, fuzzy`. Never change or delete a translation without that flag: a person reviewed it.
 - Prioritize pragmatic, maintainable code that balances simplicity with flexibility, avoiding both over-engineering and fragile shortcuts unless specific requirements demand otherwise.
 - Do not credit AI tools, such as Claude or ChatGPT, in commit messages, pull
   requests, or code comments: no `Co-Authored-By` lines or "Generated with" notes.

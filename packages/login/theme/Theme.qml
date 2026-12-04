@@ -12,7 +12,7 @@ QtObject {
     // "Large text" in the accessibility menu scales every size.
     property real unit: 1
 
-    readonly property string font: "Instrument Sans"
+    readonly property string font: "system-ui"
     readonly property color text: glass.textStrong
     readonly property color muted: glass.textMuted
     readonly property color faint: glass.textFaint

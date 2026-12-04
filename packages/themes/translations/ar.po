@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ThemeSettings|"
+msgid "Could not add it"
+msgstr "تعذّرت الإضافة"
+
+#, fuzzy
+msgctxt "ThemeTile|"
+msgid "Delete"
+msgstr "حذف"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1, sure?"
+msgstr "حذف %1، هل أنت متأكد؟"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1"
+msgstr "حذف %1"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add a theme"
+msgstr "إضافة سمة"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add"
+msgstr "إضافة"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Themes"
+msgstr "السمات"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Adding…"
+msgstr "جارٍ الإضافة…"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Light"
+msgstr "فاتحة"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Dark"
+msgstr "داكنة"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Your own"
+msgstr "الخاصة بك"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "A theme is a .toml file of colors; one of a theme's kind, light or dark, goes with the others of its kind."
+msgstr "السمة ملف .toml من الألوان؛ وتنضم السمة من نوع ما، فاتحة أو داكنة، إلى غيرها من نوعها."
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Light theme"
+msgstr "السمة الفاتحة"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is light"
+msgstr "النوافذ المنبثقة واللوحات والنوافذ عندما تكون السمة فاتحة"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Dark theme"
+msgstr "السمة الداكنة"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is dark"
+msgstr "النوافذ المنبثقة واللوحات والنوافذ عندما تكون السمة داكنة"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Themes"
+msgstr "السمات"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light"
+msgstr "ShapeBit فاتح"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark"
+msgstr "ShapeBit داكن"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Night"
+msgstr "ShapeBit ليلي"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light, more contrast"
+msgstr "ShapeBit فاتح، تباين أعلى"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark, more contrast"
+msgstr "ShapeBit داكن، تباين أعلى"
+
+#, fuzzy
+msgid "A theme is a .toml file"
+msgstr "السمة ملف .toml"
+
+#, fuzzy, python-brace-format
+msgid "{name} cannot be read"
+msgstr "تتعذّر قراءة {name}"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than a theme can be ({size} KB)"
+msgstr "{name} أكبر مما يمكن أن تكون عليه السمة ({size} كيلوبايت)"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is named as ShapeBit's own themes are: rename the file"
+msgstr "اسم {ident} مثل أسماء سمات ShapeBit الخاصة: أعد تسمية الملف"
+
+#, fuzzy, python-brace-format
+msgid "A theme of the system is named {ident}: rename the file"
+msgstr "هناك سمة للنظام باسم {ident}: أعد تسمية الملف"
+
+#, fuzzy, python-brace-format
+msgid "Its text would be hard to read: {problems}"
+msgstr "سيكون نصها صعب القراءة: {problems}"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is not one of your themes"
+msgstr "{ident} ليست من سماتك"

@@ -19,6 +19,12 @@ import re
 import subprocess
 import sys
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("licenses").gettext if Translator else str
+
 ROOT = pathlib.Path("/usr/share/licenses")
 # Whether the RPM database's texts count too; the unit tests leave it out.
 FROM_RPMS = True
@@ -99,7 +105,7 @@ def read(name):
     """The text of NAME, one of listing()'s paths and nothing else."""
     path = sources().get(name)
     if path is None:
-        raise ValueError("Choose a packaged license file.")
+        raise ValueError(_("Choose a packaged license file."))
     data = path.read_bytes()
     if path.suffix == ".gz":
         data = gzip.decompress(data)

@@ -27,8 +27,13 @@ from testkit import machines as machine
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
-# The simulator's container (simulator/simulate.py).
+# The simulator's container (simulator/simulate.py); SIMULATOR names another,
+# such as the hidden one that takes the shots.
 SIMULATOR = "shapebit-simulator"
+
+
+def simulator():
+    return os.environ.get("SIMULATOR") or SIMULATOR
 
 
 def stage(directory):
@@ -81,7 +86,7 @@ def command(script):
                 "--security-opt", "label=disable", os.environ["DEV_IMAGE"],
                 "nsenter", "--target", "1", "--all", "bash", "-c", script]
     if target == "simulator":
-        return [*shlex.split(os.environ["ENGINE"]), "exec", "-i", SIMULATOR, "bash", "-c", script]
+        return [*shlex.split(os.environ["ENGINE"]), "exec", "-i", simulator(), "bash", "-c", script]
     sys.exit(f"error: MACHINE={target}: expected vm, local, or simulator")
 
 

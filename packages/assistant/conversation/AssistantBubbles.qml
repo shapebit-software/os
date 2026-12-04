@@ -117,9 +117,10 @@ Popout {
 
                         Text {
                             id: chosen
-                            x: 8
+                            anchors.left: parent.left
+                            anchors.leftMargin: 8
                             anchors.verticalCenter: parent.verticalCenter
-                            text: Assistant.model?.name ?? "No model"
+                            text: Assistant.model?.name ?? qsTr("No model")
                             color: Theme.inkSoft
                             font { family: Theme.font; pixelSize: Theme.fontSize(11); weight: Font.Medium }
                         }
@@ -144,7 +145,7 @@ Popout {
 
                         AssistantButton {
                             visible: Assistant.conversation !== null
-                            tip: "New conversation"
+                            tip: qsTr("New conversation")
                             tipAbove: true
                             strokes: "M8 3.5v9M3.5 8h9"
                             onActivated: {
@@ -153,7 +154,7 @@ Popout {
                             }
                         }
                         AssistantButton {
-                            tip: "Open in panel"
+                            tip: qsTr("Open in panel")
                             tipAbove: true
                             strokes: "M2.5 2.5h11v11h-11zM10 2.5v11"
                             onActivated: Assistant.openPanel(panel.screenName)

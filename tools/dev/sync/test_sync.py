@@ -32,13 +32,14 @@ def test_the_archive_lists_what_each_feature_requires(tmp_path):
     # So that apply.sh also refreshes the shell when Themes changes.
     (tmp_path / "shell/usr/share").mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(sync.archive(tmp_path))) as tar:
-        assert tar.extractfile("shell/requires").read() == b"themes\n"
+        assert tar.extractfile("shell/requires").read() == b"themes\nlanguage\nfonts\n"
 
 
 def test_a_feature_requires_what_its_spec_requires():
-    assert sync.requires("shell") == ["themes"]
+    assert sync.requires("shell") == ["themes", "language", "fonts"]
     assert "shell" in sync.requires("assistant")
-    assert sync.requires("themes") == []
+    # Its shell subpackage requires the shell, and language, for theme-import's words.
+    assert sync.requires("themes") == ["language", "shell"]
 
 
 def test_the_vm_is_reached_over_ssh_as_root(monkeypatch, tmp_path):

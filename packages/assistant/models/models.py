@@ -39,6 +39,12 @@ import urllib.parse
 import chatgpt
 import providers
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("assistant").gettext if Translator else str
+
 HERE = pathlib.Path(__file__).resolve().parent
 VENDOR = pathlib.Path(os.environ.get("ASSISTANT_MODELS", HERE.parent / "inference" / "models.json"))
 if not VENDOR.exists():
@@ -122,7 +128,7 @@ def describe(entry):
 def _key(entry):
     """The credential an online model is asked with, or None."""
     if entry.get("provider") and entry["provider"] not in providers.PROVIDERS:
-        raise Unavailable("This provider is not supported.")
+        raise Unavailable(_("This provider is not supported."))
     if entry.get("provider") == "chatgpt":
         try:
             return chatgpt.access_token()
@@ -131,7 +137,7 @@ def _key(entry):
     if entry.get("provider") in providers.PROVIDERS:
         found = providers.secret(entry["provider"])
         if not found:
-            raise Unavailable(f"{entry.get('name', entry['id'])} needs its API key; add it again in Settings > Assistant > Models.")
+            raise Unavailable(_("{model} needs its API key; add it again in Settings > Assistant > Models.").format(model=entry.get('name', entry['id'])))
         return found
     if not entry.get("key"):
         return None
@@ -141,7 +147,7 @@ def _key(entry):
     except (OSError, subprocess.TimeoutExpired):
         found = None
     if not found or found.returncode != 0 or not found.stdout.strip():
-        raise Unavailable(f"{entry.get('name', entry['id'])} needs an API key, and none is saved.")
+        raise Unavailable(_("{model} needs an API key, and none is saved.").format(model=entry.get('name', entry['id'])))
     return found.stdout.strip()
 
 
@@ -235,13 +241,13 @@ class Chat:
                 if str(code).startswith(("subscription_sharing", "chatpass")):
                     raise Unavailable(plan_error(str(code), detail))
                 if reply.status in (401, 403):
-                    raise Unavailable(f"{self.entry.get('name')} refused the API key, or the sign-in.")
-                raise Unavailable(f"{self.entry.get('name')} answered with an error: {str(detail)[:200]}")
+                    raise Unavailable(_("{model} refused the API key, or the sign-in.").format(model=self.entry.get('name')))
+                raise Unavailable(_("{model} answered with an error: {error}").format(model=self.entry.get("name"), error=str(detail)[:200]))
             if not local or time.monotonic() > deadline:
                 if self.stopped:
                     raise Cancelled()
-                raise Unavailable(f"Couldn't reach {self.entry.get('name')}." if reply is None else
-                                  f"{self.entry.get('name')} didn't start in time.")  # fmt: skip
+                raise Unavailable((_("Couldn't reach {model}.") if reply is None else
+                                   _("{model} didn't start in time.")).format(model=self.entry.get("name")))  # fmt: skip
             if not told:
                 on_status("starting")
                 told = True
@@ -280,7 +286,7 @@ class Chat:
         except (OSError, http.client.HTTPException):
             if self.stopped:
                 raise Cancelled() from None
-            raise Unavailable(f"The connection to {self.entry.get('name')} was lost.") from None
+            raise Unavailable(_("The connection to {model} was lost.").format(model=self.entry.get('name'))) from None
         finally:
             self.connection.close()
         if self.stopped:
@@ -302,7 +308,7 @@ def plan_error(code, detail):
     if code in ("subscription_sharing_usage_unavailable", "subscription_sharing_user_unavailable"):
         return "ChatGPT can't answer on your plan right now; try again in a moment."
     if code in ("subscription_sharing_invalid_user", "chatpass_v2_scope_not_authorized", "chatpass_v2_invalid_authorization_context"):
-        return "Sign in to ChatGPT again in Settings > Assistant > Models."
+        return _("Sign in to ChatGPT again in Settings > Assistant > Models.")
     return f"ChatGPT refused: {detail or code}"[:240]
 
 
@@ -343,7 +349,7 @@ def build_anthropic(entry, messages, tools, options):
                 if kind == "text" and value:
                     blocks.append({"type": "text", "text": value})
                 elif kind == "image":
-                    media, _, data = value.removeprefix("data:").partition(";base64,")
+                    media, separator, data = value.removeprefix("data:").partition(";base64,")
                     blocks.append({"type": "image", "source": {"type": "base64", "media_type": media, "data": data}})
             add("user", blocks)
         elif message["role"] == "assistant":
@@ -407,7 +413,7 @@ class ReadChat:
         self.text, self.calls = [], {}
 
     def failed(self, message):
-        raise Unavailable(f"{self.name} failed: {str(message)[:200]}")
+        raise Unavailable(_("{name} failed: {error}").format(name=self.name, error=str(message)[:200]))
 
     def feed(self, chunk):
         if "error" in chunk:
@@ -455,7 +461,7 @@ class ReadAnthropic(ReadChat):
 
     def check(self):
         if not self.ended:
-            raise Unavailable(f"The connection to {self.name} was lost.")
+            raise Unavailable(_("The connection to {name} was lost.").format(name=self.name))
 
 
 class ReadResponses(ReadChat):
@@ -483,7 +489,7 @@ class ReadResponses(ReadChat):
 
     def check(self):
         if not self.ended:
-            raise Unavailable(f"The connection to {self.name} was lost.")
+            raise Unavailable(_("The connection to {name} was lost.").format(name=self.name))
 
 
 READ = {"chat": ReadChat, "anthropic": ReadAnthropic, "responses": ReadResponses}

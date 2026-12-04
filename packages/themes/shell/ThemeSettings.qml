@@ -24,6 +24,21 @@ Singleton {
     // Why the last one was not added or removed.
     signal refused(string why)
 
+    // ShapeBit's own themes' titles, which their files hold in English, for
+    // the catalogs.
+    readonly property var builtinTitles: [
+        QT_TRANSLATE_NOOP("themes", "ShapeBit Light"),
+        QT_TRANSLATE_NOOP("themes", "ShapeBit Dark"),
+        QT_TRANSLATE_NOOP("themes", "ShapeBit Night"),
+        QT_TRANSLATE_NOOP("themes", "ShapeBit Light, more contrast"),
+        QT_TRANSLATE_NOOP("themes", "ShapeBit Dark, more contrast"),
+    ]
+    // What a theme is called in the person's language: ShapeBit's own, whose
+    // names no one else's take (theme-import), translated; others as named.
+    function titleOf(theme: var): string {
+        return theme?.id?.startsWith("shapebit-") ? qsTranslate("themes", theme.title) : theme?.title ?? "";
+    }
+
     function refresh() {
         lister.running = true;
     }

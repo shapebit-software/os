@@ -38,5 +38,4 @@ Its license texts come in the same change:
   goes when Fedora ships the notice; if its source RPM lacks it too, the text
   is committed unchanged in `notices/<package>/`, with its origin in
   `notices.py`.
-- **A fixed text**, such as the font's, is committed unchanged in the feature
-  that installs it, such as `packages/font/OFL.txt`.
+- **A fixed text** is committed unchanged in the feature that installs it.

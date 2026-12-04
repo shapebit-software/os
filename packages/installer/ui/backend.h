@@ -6,6 +6,7 @@
 #include "installerinterface.h"
 
 #include <QObject>
+#include <QTranslator>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -43,6 +44,9 @@ public:
     Q_INVOKABLE bool connectNetwork(const QString &ssid, const QString &password);
     // A locale's language in that language, for example "Deutsch (DE)".
     Q_INVOKABLE static QString languageName(const QString &locale);
+    // Shows the interface in a locale's language, at once; in English
+    // if it has no catalog.
+    Q_INVOKABLE void setLanguage(const QString &locale);
     // Sends the plan and the password, then starts the installation of
     // plan.disk. This is the destructive confirmation. Returns false, with
     // error set, if the backend refuses.
@@ -72,4 +76,5 @@ private:
     QVariantList m_disks;
     QVariantList m_networks;
     QString m_error;
+    QTranslator m_translator;
 };

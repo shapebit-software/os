@@ -5,12 +5,12 @@
 // The kinds Settings > Apps > Default apps offers, each by the MIME types it
 // sets; the first is the one read.
 var kinds = [
-    { name: "Browser", detail: "Web pages and links", types: ["x-scheme-handler/https", "x-scheme-handler/http", "text/html"] },
-    { name: "Email", detail: "Email addresses that you click", types: ["x-scheme-handler/mailto"] },
-    { name: "Music", detail: "Songs and other sound", types: ["audio/mpeg", "audio/flac", "audio/ogg", "audio/x-wav", "audio/mp4"] },
-    { name: "Videos", detail: "Films and clips", types: ["video/mp4", "video/x-matroska", "video/webm", "video/quicktime"] },
-    { name: "Photos", detail: "Pictures", types: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/heic"] },
-    { name: "PDF", detail: "Documents to read and print", types: ["application/pdf"] },
+    { name: QT_TRANSLATE_NOOP("defaults", "Browser"), detail: QT_TRANSLATE_NOOP("defaults", "Web pages and links"), types: ["x-scheme-handler/https", "x-scheme-handler/http", "text/html"] },
+    { name: QT_TRANSLATE_NOOP("defaults", "Email"), detail: QT_TRANSLATE_NOOP("defaults", "Email addresses that you click"), types: ["x-scheme-handler/mailto"] },
+    { name: QT_TRANSLATE_NOOP("defaults", "Music"), detail: QT_TRANSLATE_NOOP("defaults", "Songs and other sound"), types: ["audio/mpeg", "audio/flac", "audio/ogg", "audio/x-wav", "audio/mp4"] },
+    { name: QT_TRANSLATE_NOOP("defaults", "Videos"), detail: QT_TRANSLATE_NOOP("defaults", "Films and clips"), types: ["video/mp4", "video/x-matroska", "video/webm", "video/quicktime"] },
+    { name: QT_TRANSLATE_NOOP("defaults", "Photos"), detail: QT_TRANSLATE_NOOP("defaults", "Pictures"), types: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/heic"] },
+    { name: QT_TRANSLATE_NOOP("defaults", "PDF"), detail: QT_TRANSLATE_NOOP("defaults", "Documents to read and print"), types: ["application/pdf"] },
 ];
 
 // `gio mime` of each type, run with LC_ALL=C: "--- TYPE", then "Default

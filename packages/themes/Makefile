@@ -10,6 +10,9 @@ envdir  := $(DESTDIR)$(PREFIX)/lib/environment.d
 libexec := $(DESTDIR)$(PREFIX)/libexec/desktop
 shell   := $(DESTDIR)$(PREFIX)/share/desktop/shell
 
+# Its catalogs, installed compiled (packages/language/README.md).
+CONVERTED := translations/*.po
+
 .PHONY: help install values test-unit test-integration lint
 .DEFAULT_GOAL := help
 
@@ -30,6 +33,15 @@ install: ## Install into DESTDIR
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
 	install -Dm644 -t $(shell)/themes $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
 	install -Dm644 shell/extension.qml $(shell)/extensions/themes.qml
+	# Its words in each language, compiled, drafts included
+	# (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(DESTDIR)$(PREFIX)/share/desktop/translations/$$l; \
+	  lrelease-qt6 -silent $$po -qm $(DESTDIR)$(PREFIX)/share/desktop/translations/$$l/themes.qm; done
+	# Its helpers' words in each language, compiled (packages/language/README.md).
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  install -d $(DESTDIR)$(PREFIX)/share/desktop/locale/$$l/LC_MESSAGES; \
+	  msgfmt --use-fuzzy -o $(DESTDIR)$(PREFIX)/share/desktop/locale/$$l/LC_MESSAGES/themes.mo $$po; done
 
 values: ## Resolve the palette and the built-in themes into their JSON (palette.json, builtin/*.json)
 	python3 format/resolve.py

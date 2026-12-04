@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        lock.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 # Its user interface, in the shell (extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(lock)
@@ -16,7 +18,7 @@ Requires:       shapebit-themes = %{version}-%{release}
 # The person's name and picture (qs.account), the time (qs.clock), the input language (qs.language), the notifications (qs.notifications), and the wallpaper (qs.wallpaper) on the lock screen.
 Requires:       shapebit-account = %{version}-%{release}
 Requires:       shapebit-clock = %{version}-%{release}
-Requires:       shapebit-language = %{version}-%{release}
+Requires:       shapebit-language-shell = %{version}-%{release}
 Requires:       shapebit-notifications = %{version}-%{release}
 Requires:       shapebit-wallpaper-shell = %{version}-%{release}
 # Idle time, the lock screen, and sleep (Idle.qml).

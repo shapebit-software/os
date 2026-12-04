@@ -1,0 +1,183 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Input language"
+msgstr "输入语言"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language & Region"
+msgstr "语言和地区"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language"
+msgstr "语言"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Yours; the shell changes at once, apps from the next sign-in"
+msgstr "你的语言；桌面立即更改，应用在下次登录时更改"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As the login screen"
+msgstr "与登录界面相同"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Formats"
+msgstr "格式"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1; apps follow from the next sign-in"
+msgstr "%1；应用在下次登录时跟随"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As your language"
+msgstr "与你的语言相同"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Login screen and new people"
+msgstr "登录界面和新用户"
+
+#, fuzzy
+msgctxt "language|"
+msgid "The language for the whole computer, from the next sign-in; needs an administrator"
+msgstr "整台电脑的语言，下次登录时生效；需要管理员"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard"
+msgstr "键盘"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboards"
+msgstr "键盘"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Manage"
+msgstr "管理"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1 · switch with Super+Space"
+msgstr "%1 · 用 Super+空格 切换"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Switching"
+msgstr "切换方式"
+
+#, fuzzy
+msgctxt "language|"
+msgid "One keyboard for every window, or each window keeps the one it had"
+msgstr "所有窗口使用同一键盘，或每个窗口保留各自的键盘"
+
+#, fuzzy
+msgctxt "language|"
+msgid "All windows"
+msgstr "所有窗口"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Each window"
+msgstr "每个窗口"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Typing"
+msgstr "输入"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat delay"
+msgstr "重复延迟"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "A held key repeats after %1 s"
+msgstr "按住按键 %1 秒后开始重复"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat speed"
+msgstr "重复速度"
+
+#, fuzzy
+msgctxt "language|"
+msgid "%L1 characters a second"
+msgstr "每秒 %L1 个字符"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Special characters key"
+msgstr "特殊字符键"
+
+#, fuzzy
+msgctxt "language|"
+msgid "A key for characters that the layout lacks: the key, then ' and e, types é"
+msgstr "用于输入布局中没有的字符：按此键，再按 ' 和 e，输入 é"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+msgstr "右 Alt，再按 ' 和 e，输入 é；它将不再输入布局自身的字符，例如 ą"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1, then ' and e, types é"
+msgstr "%1，再按 ' 和 e，输入 é"
+
+#, fuzzy
+msgctxt "language|no key"
+msgid "None"
+msgstr "无"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "所有快捷键，按键盘排列；也可按 Super+/"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Show"
+msgstr "显示"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Chinese (Pinyin)"
+msgstr "中文（拼音）"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Remove"
+msgstr "移除"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add a keyboard"
+msgstr "添加键盘"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add"
+msgstr "添加"

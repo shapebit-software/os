@@ -29,6 +29,12 @@ import tarfile
 import urllib.error
 import urllib.request
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("extras").gettext if Translator else str
+
 CATALOG = os.environ.get("EXTRAS_CATALOG", "/usr/share/desktop/extras.json")
 PLACE = pathlib.Path(os.environ.get("EXTRAS_DIR", "/var/lib/extras"))
 TIMEOUT = 30
@@ -109,13 +115,13 @@ def fetch(item, path, done, total):
                 while chunk := reply.read(CHUNK):
                     file.write(chunk)
                     have += len(chunk)
-                    say(step="Downloading", percent=int(100 * (done + have) / total))
+                    say(step=_("Downloading"), percent=int(100 * (done + have) / total))
         # A connection that ended early keeps what came, for the next try.
         if have < item["bytes"]:
-            raise Failed("The connection was lost. Try again to go on.")
+            raise Failed(_("The connection was lost. Try again to go on."))
     if hash_of(path) != item["sha256"]:
         path.unlink()
-        raise Failed("The download was damaged. Try again.")
+        raise Failed(_("The download was damaged. Try again."))
 
 
 def unpack(archive, names, into):
@@ -127,7 +133,7 @@ def unpack(archive, names, into):
                 with tar.extractfile(member) as source, open(into / wanted.pop(member.name), "wb") as target:
                     shutil.copyfileobj(source, target, CHUNK)
     if wanted:
-        raise Failed("The download is missing files.")
+        raise Failed(_("The download is missing files."))
 
 
 def install(extra):
@@ -139,12 +145,12 @@ def install(extra):
     total = download_bytes(extra)
     room = shutil.disk_usage(PLACE).free
     if room < total + extra["unpacked"] - sum(path.stat().st_size for path in partial.iterdir() if path.is_file()):
-        raise Failed("There is not enough free disk space.")
+        raise Failed(_("There is not enough free disk space."))
     done = 0
     for number, item in enumerate(extra["downloads"]):
         fetch(item, partial / f"download-{number}", done, total)
         done += item["bytes"]
-    say(step="Unpacking", percent=100)
+    say(step=_("Unpacking"), percent=100)
     ready = PLACE / f".ready-{extra['id']}"
     shutil.rmtree(ready, ignore_errors=True)
     ready.mkdir()
@@ -185,22 +191,22 @@ def main():
         return 2
     extra = next((extra for extra in catalog() if extra["id"] == args[1]), None)
     if extra is None:
-        say(error=f"There is no extra {args[1]}.")
+        say(error=_("There is no extra {name}.").format(name=args[1]))
         return 1
     try:
         if not os.access(PLACE, os.W_OK):
-            raise Failed("Only an administrator can do this.")
+            raise Failed(_("Only an administrator can do this."))
         with open(PLACE / ".lock", "a", encoding="utf-8") as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
-                raise Failed("Another download is under way.") from None
+                raise Failed(_("Another download is under way.")) from None
             (install if args[0] == "install" else remove)(extra)
     except Failed as error:
         say(error=str(error))
         return 1
     except (urllib.error.URLError, http.client.HTTPException):
-        say(error="Couldn't connect. Check the network and try again.")
+        say(error=_("Couldn't connect. Check the network and try again."))
         return 1
     except OSError as error:
         say(error=error.strerror or str(error))

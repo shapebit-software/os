@@ -3,6 +3,7 @@ singleton Accessibility Accessibility.qml
 singleton AccessibilitySettings AccessibilitySettings.qml
 AccessibilityButton AccessibilityButton.qml
 AccessibilityPanel AccessibilityPanel.qml
+CandidateButton CandidateButton.qml
 Captions Captions.qml
 DwellRing DwellRing.qml
 Flash Flash.qml

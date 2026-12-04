@@ -22,7 +22,9 @@ and whether it starts at sign-in ([AppPermissions](app-center/AppPermissions.qml
   belong to the shell, not to an app.
 - **Everything else is a Flatpak**, installed per person. Welcome's
   recommended apps ([guide](../../guide/Apps.md)) are on by default.
-- **Searches run locally**, on the catalogue Flatpak downloads.
+- **Searches run locally**, on the catalogue Flatpak downloads. An app's
+  name, summary, description, and keywords show in the person's language
+  where Flathub has them in it; its English name still finds it.
 - **Browsers** come from Flathub, but Chromium from Fedora's Flatpak
   ([fedora.filter](fedora.filter)). Chrome is Flathub's package, which
   downloads Google's build and checks it.

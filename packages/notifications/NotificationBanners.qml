@@ -49,6 +49,7 @@ PanelWindow {
 
     Column {
         id: column
+        // By the screen's edge: not mirrored.
         x: window.atLeft ? window.along : 0
         y: window.atTop ? window.across : 0
         width: 360
@@ -91,12 +92,12 @@ PanelWindow {
 
             Text {
                 anchors.centerIn: parent
-                text: `+${Notifications.moreBanners} more`
+                text: qsTr("+%1 more").arg(Notifications.moreBanners)
                 color: Theme.inkSoft
                 font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
             }
             Press {
-                name: `${Notifications.moreBanners} more notifications`
+                name: qsTr("%n more notification(s)", "", Notifications.moreBanners)
                 onActivated: Shell.request("notifications", window.modelData?.name ?? "")
             }
             HoverHandler {

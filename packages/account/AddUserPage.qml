@@ -20,7 +20,7 @@ Column {
 
     function submit() {
         if (password.text !== repeated.text) {
-            message = "The passwords differ";
+            message = qsTr("The passwords differ");
             return;
         }
         busy = true;
@@ -51,21 +51,21 @@ Column {
             if (ok)
                 Extensions.openSection("users");
             else
-                page.message = Users.error.startsWith("Password too weak: ") ? "Too weak: " + Users.error.slice(19) : Users.error;
+                page.message = Users.error.startsWith("Password too weak: ") ? qsTr("Too weak: %1").arg(Users.error.slice(19)) : Users.error;
         }
     }
 
     Text {
         width: 320
         wrapMode: Text.Wrap
-        text: `Their home will have ${Users.size(Users.room)}, encrypted with their password.`
+        text: qsTr("Their home will have %1, encrypted with their password.").arg(Users.size(Users.room))
         color: Theme.textMuted
         font { family: Theme.font; pixelSize: Theme.fontSize(12) }
     }
     AccountField {
         id: name
         busy: page.busy
-        placeholder: "Name, such as Anna Nowak"
+        placeholder: qsTr("Name, such as Anna Nowak")
         next: user
         onTextChanged: {
             if (!page.userTyped)
@@ -75,7 +75,7 @@ Column {
     AccountField {
         id: user
         busy: page.busy
-        placeholder: "User name, to sign in with"
+        placeholder: qsTr("User name, to sign in with")
         next: password
         onTextChanged: page.userTyped = text !== Users.userName(name.text)
     }
@@ -88,14 +88,14 @@ Column {
         id: password
         password: true
         busy: page.busy
-        placeholder: "Their password"
+        placeholder: qsTr("Their password")
         next: repeated
     }
     AccountField {
         id: repeated
         password: true
         busy: page.busy
-        placeholder: "Their password again"
+        placeholder: qsTr("Their password again")
         onDone: {
             if (page.ready)
                 page.submit();
@@ -109,7 +109,7 @@ Column {
     }
     DialogButton {
         strong: true
-        text: "Add"
+        text: qsTr("Add")
         opacity: page.ready ? 1 : 0.5
         onActivated: {
             if (page.ready)

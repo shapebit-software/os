@@ -70,6 +70,7 @@ Column {
 
                 Text {
                     id: asked
+                    // As wide as the bubble less its margins: not mirrored.
                     x: 11
                     y: 8
                     width: parent.width - 22
@@ -83,15 +84,16 @@ Column {
                 Text {
                     id: tag
 
-                    readonly property string words: [item.told.selection ? "selected text" : "", item.told.app ?? ""].filter(w => w).join(" · ")
+                    readonly property string words: [item.told.selection ? qsTr("selected text") : "", item.told.app ?? ""].filter(w => w).join(" · ")
 
                     visible: words !== ""
+                    // As wide as the bubble less its margins: not mirrored.
                     x: 11
                     anchors.top: asked.bottom
                     width: parent.width - 22
                     height: visible ? implicitHeight + 4 : 0
                     topPadding: 4
-                    text: `${item.message.spoken ? "Said, with " : "With "}${words}`
+                    text: (item.message.spoken ? qsTr("Said, with %1") : qsTr("With %1")).arg(words)
                     color: Theme.inkSoft
                     elide: Text.ElideRight
                     font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
@@ -99,7 +101,7 @@ Column {
                 Text {
                     visible: item.message.state === "queued"
                     anchors { right: parent.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                    text: "Waiting"
+                    text: qsTr("Waiting")
                     color: Theme.inkFaint
                     font { family: Theme.mono; pixelSize: Theme.fontSize(10) }
                 }
@@ -109,6 +111,7 @@ Column {
                 id: said
 
                 visible: item.message.role === "assistant"
+                // As wide as the message less its margins: not mirrored.
                 x: item.pad
                 y: item.pad
                 width: parent.width - 2 * item.pad
@@ -141,10 +144,10 @@ Column {
                     width: parent.width
                     visible: text !== ""
                     readonly property string phase: item.message.state ?? ""
-                    text: phase === "starting" ? "Starting the model…"
-                        : phase === "thinking" ? "Thinking…"
-                        : phase === "stopped" ? "Stopped"
-                        : phase === "failed" ? item.message.error ?? "Failed" : ""
+                    text: phase === "starting" ? qsTr("Starting the model…")
+                        : phase === "thinking" ? qsTr("Thinking…")
+                        : phase === "stopped" ? qsTr("Stopped")
+                        : phase === "failed" ? item.message.error ?? qsTr("Failed") : ""
                     color: phase === "failed" ? Theme.danger : Theme.inkFaint
                     wrapMode: Text.Wrap
                     font { family: Theme.font; pixelSize: list.textSize - 1; italic: phase !== "failed" }
@@ -154,6 +157,7 @@ Column {
             AssistantCard {
                 id: card
                 visible: item.message.role === "action"
+                // As wide as the message less its margins: not mirrored.
                 x: item.pad
                 y: item.pad
                 width: parent.width - 2 * item.pad

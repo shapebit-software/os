@@ -7,6 +7,7 @@ pragma ComponentBehavior: Bound
 import QtQml
 import Quickshell
 import Quickshell.Io
+import Translations
 import qs.bar
 import qs.dialogs
 import qs.services
@@ -19,6 +20,9 @@ ShellRoot {
 
     // Keyboard shortcuts reach the shell from the start.
     readonly property string shortcuts: Shortcuts.listOn
+    // The shell's words in the person's language from the start: the catalogs
+    // load as Translations is first read (packages/language/README.md).
+    readonly property string language: Translations.language
 
     // What extensions show on every screen (Extensions.qml): each surface,
     // made for each screen.
@@ -87,12 +91,27 @@ ShellRoot {
 
     // qs ipc call shell reload: reads every file again, also the modules it
     // imports from elsewhere, such as Themes, keeping the windows; how
-    // shell.service reloads (make sync).
+    // shell.service reloads (make sync). panel NAME and settings SECTION open
+    // a panel or Settings on the focused screen, as a shortcut does, and an
+    // empty name closes it: for scripts, such as the simulator's shots
+    // (tools/dev/simulator).
     IpcHandler {
         target: "shell"
 
         function reload(): void {
             Quickshell.reload(false);
+        }
+        function panel(name: string): void {
+            if (name)
+                Shell.request(name, Shortcuts.focused);
+            else
+                Shell.close();
+        }
+        function settings(section: string): void {
+            if (section)
+                Settings.open(Shortcuts.focused, section);
+            else
+                Settings.openOn = "";
         }
     }
 }

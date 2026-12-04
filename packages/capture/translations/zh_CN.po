@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Recording %1 · click to stop"
+msgstr "正在录制 %1 · 点击停止"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Skipping the recording's silences"
+msgstr "正在跳过录音中的静音"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen with %1"
+msgstr "正在与 %1 共享屏幕"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen"
+msgstr "正在共享屏幕"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Screenshot"
+msgstr "截图"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Screen recording"
+msgstr "屏幕录制"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Voice recording"
+msgstr "录音"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Camera recording"
+msgstr "摄像头录制"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Click a window to share"
+msgstr "点击要共享的窗口"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Click a window"
+msgstr "点击一个窗口"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Drag to select an area to share"
+msgstr "拖动以选择要共享的区域"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Drag to select an area"
+msgstr "拖动以选择区域"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Your voice, without its silences"
+msgstr "你的声音，去掉静音"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Your voice"
+msgstr "你的声音"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "No camera found"
+msgstr "未找到摄像头"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Selection"
+msgstr "选区"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Window"
+msgstr "窗口"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Screen"
+msgstr "屏幕"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Share"
+msgstr "共享"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Timer"
+msgstr "计时器"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Edit before saving"
+msgstr "保存前编辑"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Record the microphone"
+msgstr "录制麦克风"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Show the camera in a bubble"
+msgstr "在气泡中显示摄像头画面"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Skip silence"
+msgstr "跳过静音"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Let the app share it again without asking"
+msgstr "允许该应用以后无需询问即可再次共享"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Move"
+msgstr "移动"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Arrow"
+msgstr "箭头"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Highlight"
+msgstr "高亮"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Pixelate"
+msgstr "马赛克"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Number"
+msgstr "编号"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Text"
+msgstr "文字"
+
+#, fuzzy, qt-format
+msgctxt "CaptureOverlay|"
+msgid "Pen %1"
+msgstr "画笔 %1"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Delete"
+msgstr "删除"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Undo"
+msgstr "撤销"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Redo"
+msgstr "重做"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Copy"
+msgstr "复制"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Save"
+msgstr "保存"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Start recording"
+msgstr "开始录制"
+
+#, fuzzy
+msgctxt "CaptureOverlay|"
+msgid "Take screenshot"
+msgstr "截图"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Capture"
+msgstr "捕获"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots & Recording"
+msgstr "截图和录制"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots"
+msgstr "截图"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Save to"
+msgstr "保存到"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots in Pictures"
+msgstr "截图保存在“图片”中"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Pictures"
+msgstr "图片"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Downloads"
+msgstr "下载"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Also copy"
+msgstr "同时复制"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "A saved screenshot is in the clipboard too, to paste at once"
+msgstr "保存的截图也会放到剪贴板，可以立即粘贴"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Mark up first"
+msgstr "先标注"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Draw arrows, boxes, and text on it before it is saved"
+msgstr "在保存前在上面绘制箭头、方框和文字"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Recordings"
+msgstr "录制"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in screen recordings"
+msgstr "屏幕录制中的麦克风"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Your voice over what the screen shows"
+msgstr "你的声音配合屏幕画面"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Camera in screen recordings"
+msgstr "屏幕录制中的摄像头"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "You, in a bubble in a corner"
+msgstr "你出现在角落的气泡中"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in camera recordings"
+msgstr "摄像头录制中的麦克风"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sound with the camera's picture"
+msgstr "与摄像头画面同步的声音"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Skip silence"
+msgstr "跳过静音"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Voice and camera recordings lose their silences once they end"
+msgstr "录音和摄像头录制结束后会去掉其中的静音"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sharing"
+msgstr "共享"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Remember what is shared"
+msgstr "记住共享的内容"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "An app may share the same screen or window again without asking"
+msgstr "应用可以无需询问再次共享同一屏幕或窗口"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture"
+msgstr "捕获"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture window"
+msgstr "捕获窗口"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture screen"
+msgstr "捕获屏幕"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Record"
+msgstr "录制"

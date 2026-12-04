@@ -106,6 +106,7 @@ Singleton {
         const [w, h] = display.transform % 2 ? [height, width] : [width, height];
         const dx = Math.round(w / scale - display.w), dy = Math.round(h / scale - display.h);
         const places = arranged.filter(d => d !== display).map(d => ({ name: d.name,
+            // Where the displays are on the desk: not mirrored.
             x: d.x >= display.x + display.w ? d.x + dx : d.x,
             y: d.y >= display.y + display.h ? d.y + dy : d.y }));
         place([...places, { name: display.name, x: display.x, y: display.y }]);
@@ -216,7 +217,7 @@ Singleton {
             onStreamFinished: {
                 const monitors = JSON.parse(text).filter(m => !m.disabled);
                 const named = id => monitors.find(m => String(m.id) === String(id))?.name ?? "";
-                const labels = monitors.map(m => /^(eDP|LVDS|DSI)-/.test(m.name) ? "Built-in display"
+                const labels = monitors.map(m => /^(eDP|LVDS|DSI)-/.test(m.name) ? qsTr("Built-in display")
                     : `${m.make} ${m.model}`.trim() || m.description || m.name);
                 displays.all = monitors.map((m, i) => {
                     const turned = m.transform % 2 === 1;

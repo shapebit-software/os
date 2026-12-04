@@ -366,3 +366,10 @@ TestCase {
                             env={**os.environ, "QML_XHR_ALLOW_FILE_READ": "1", "XDG_DATA_HOME": str(tmp_path / "data")},
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_shapebits_own_titles_are_in_the_catalogs():
+    # Their files hold them in English; the shell translates them (ThemeSettings.titleOf).
+    table = set(re.findall(r'QT_TRANSLATE_NOOP\("themes", "([^"]+)"\)', (HERE / "shell/ThemeSettings.qml").read_text()))
+    titles = {json.loads(path.read_text())["title"] for path in (HERE / "builtin").glob("*.json")}
+    assert titles == table

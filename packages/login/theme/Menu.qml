@@ -27,6 +27,7 @@ Rectangle {
 
     Column {
         id: column
+        // The menu is as wide as it and its border: not mirrored.
         x: 1
         y: 1
 
@@ -57,14 +58,16 @@ Rectangle {
                 Avatar {
                     id: avatar
                     visible: row.modelData.initials !== undefined
-                    x: 10 * Theme.unit
+                    anchors.left: parent.left
+                    anchors.leftMargin: 10 * Theme.unit
                     anchors.verticalCenter: parent.verticalCenter
                     size: 24 * Theme.unit
                     initials: row.modelData.initials ?? ""
                 }
                 Text {
                     id: label
-                    x: (avatar.visible ? 44 : 14) * Theme.unit
+                    anchors.left: parent.left
+                    anchors.leftMargin: (avatar.visible ? 44 : 14) * Theme.unit
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.text
                     color: Theme.text

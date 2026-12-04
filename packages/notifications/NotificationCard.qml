@@ -50,7 +50,8 @@ Rectangle {
 
     IconImage {
         id: icon
-        x: 12
+        anchors.left: parent.left
+        anchors.leftMargin: 12
         y: 12
         implicitSize: 28
         visible: card.iconSource !== ""
@@ -60,9 +61,9 @@ Rectangle {
     Column {
         id: text
 
-        x: icon.visible ? icon.x + icon.width + 10 : 14
+        x: Mirror.x(text, icon.visible ? 12 + icon.width + 10 : 14)
         y: 10
-        width: card.width - x - 34
+        width: card.width - (icon.visible ? 12 + icon.width + 10 : 14) - 34
         spacing: 2
 
         Text {
@@ -191,7 +192,7 @@ Rectangle {
         }
         // The click is the cross's, not the card's.
         Press {
-            name: "Dismiss"
+            name: qsTr("Dismiss")
             onActivated: card.notification?.dismiss()
         }
         HoverHandler {

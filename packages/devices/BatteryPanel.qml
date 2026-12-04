@@ -29,7 +29,8 @@ BarPanel {
                 color: chosen ? Theme.accentSoft : Theme.veil(optionHover.hovered ? 0.1 : 0.05)
 
                 Column {
-                    x: 12
+                    anchors.left: parent.left
+                    anchors.leftMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 2
 

@@ -26,6 +26,12 @@ import os
 import pathlib
 import re
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("assistant").gettext if Translator else str
+
 HERE = pathlib.Path(__file__).resolve().parent
 VENDOR = pathlib.Path(os.environ.get("ASSISTANT_SKILLS", HERE.parent / "skills"))
 if not VENDOR.is_dir():
@@ -45,7 +51,7 @@ def parse(text):
         return None
     header = {}
     for line in match.group(1).splitlines():
-        key, _, value = line.partition(":")
+        key, separator, value = line.partition(":")
         header[key.strip()] = value.strip()
     skill = {"name": header.get("name", ""), "description": header.get("description", ""),
              "temperature": None, "instructions": match.group(2).strip()}  # fmt: skip
@@ -90,17 +96,17 @@ def save(name, description, temperature, instructions, previous=None):
     description = " ".join(str(description).split())
     found = load()
     if not NAME.fullmatch(name):
-        raise ValueError("A name is up to 40 small letters, digits, and dashes, such as meeting-notes.")
+        raise ValueError(_("A name is up to 40 small letters, digits, and dashes, such as meeting-notes."))
     if name in found and not found[name]["own"]:
-        raise ValueError(f"{name} is a skill of the system's; choose another name.")
+        raise ValueError(_("{name} is a skill of the system's; choose another name.").format(name=name))
     if name in found and name != previous:
-        raise ValueError(f"You have a skill called {name} already.")
+        raise ValueError(_("You have a skill called {name} already.").format(name=name))
     if temperature is not None and (isinstance(temperature, bool) or not isinstance(temperature, (int, float))):
-        raise ValueError("The temperature is a number.")
+        raise ValueError(_("The temperature is a number."))
     skill = parse(render({"name": name, "description": description, "temperature": temperature,
                           "instructions": str(instructions)}))  # fmt: skip
     if skill is None:
-        raise ValueError("A skill needs a description, instructions, and a temperature from 0 to 2, if any.")
+        raise ValueError(_("A skill needs a description, instructions, and a temperature from 0 to 2, if any."))
     directory = own_dir()
     directory.mkdir(parents=True, exist_ok=True)
     partial = directory / f".{name}.partial"
@@ -117,5 +123,5 @@ def save(name, description, temperature, instructions, previous=None):
 def delete(name):
     skill = load().get(name)
     if not skill or not skill["own"]:
-        raise ValueError(f"You have no skill called {name}.")
+        raise ValueError(_("You have no skill called {name}.").format(name=name))
     skill["path"].unlink(missing_ok=True)

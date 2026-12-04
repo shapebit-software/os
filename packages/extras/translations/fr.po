@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "Installée"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "Un administrateur peut le télécharger"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "Retirer"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "Réessayer"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "Télécharger"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "Téléchargements facultatifs"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "Ils fonctionnent sur cet ordinateur. Désactive ceux dont tu ne veux pas, et obtiens-les plus tard dans Paramètres > Assistant."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "Téléchargement"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "La connexion a été perdue. Réessaie pour continuer."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "Le téléchargement était endommagé. Réessaie."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "Il manque des fichiers au téléchargement."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "L'espace disque libre est insuffisant."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "Décompression"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "Il n'existe pas de complément {name}."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "Seul un administrateur peut faire cela."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "Un autre téléchargement est en cours."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "Connexion impossible. Vérifie le réseau et réessaie."

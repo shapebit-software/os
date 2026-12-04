@@ -20,6 +20,7 @@ Step {
         Mono {
             id: message
             objectName: "error"
+            // As wide as the box less its margins: not mirrored.
             x: 15
             y: 15
             width: parent.width - 30

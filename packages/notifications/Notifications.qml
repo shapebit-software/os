@@ -136,8 +136,8 @@ Singleton {
     onQuietChanged: {
         if (quiet || held === 0)
             return;
-        post("Notifications", "", held === 1 ? "1 new notification" : `${held} new notifications`,
-            "Held back while Do Not Disturb was on or the screen was shared.", "notifications", true);
+        post(qsTr("Notifications"), "", qsTr("%n new notification(s)", "", held),
+            qsTr("Held back while Do Not Disturb was on or the screen was shared."), "notifications", true);
         held = 0;
     }
 

@@ -47,6 +47,7 @@ PanelWindow {
             return Math.max(pill.margin, Math.min(length - pill.margin - size, at - size / 2));
         }
 
+        // By its item, where it is on the screen: not mirrored.
         x: edge === "Left" ? depth + pill.margin
             : edge === "Right" ? pill.width - depth - pill.margin - width
             : edge === "" ? pill.width - width - pill.margin - 14
@@ -76,6 +77,7 @@ PanelWindow {
 
         visible: frame.placed
         opacity: frame.opacity
+        // At its item: not mirrored.
         x: centerX - width / 2
         y: centerY - height / 2
         width: 18
@@ -84,6 +86,7 @@ PanelWindow {
         clip: true
 
         Rectangle {
+            // The arrow's middle: not mirrored.
             x: 9 - width / 2
             y: -width / 2
             width: 12.7

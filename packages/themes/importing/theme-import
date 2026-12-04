@@ -27,6 +27,12 @@ for place in (HERE.parent / "format", pathlib.Path("/usr/libexec/desktop/themes"
         break
 import resolve  # noqa: E402
 
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("themes").gettext if Translator else str
+
 # How large a theme may be: a few kilobytes is plenty.
 LIMIT = 64 * 1024
 # The names of ShapeBit's own themes, which nobody else's takes.
@@ -68,18 +74,18 @@ def write(path, text):
 def add(source):
     source = pathlib.Path(source)
     if source.suffix.lower() != ".toml":
-        raise Refused("A theme is a .toml file")
+        raise Refused(_("A theme is a .toml file"))
     try:
         size = source.stat().st_size
     except OSError:
-        raise Refused(f"{source.name} cannot be read") from None
+        raise Refused(_("{name} cannot be read").format(name=source.name)) from None
     if size > LIMIT:
-        raise Refused(f"{source.name} is larger than a theme can be ({LIMIT // 1024} KB)")
+        raise Refused(_("{name} is larger than a theme can be ({size} KB)").format(name=source.name, size=LIMIT // 1024))
     ident = id_of(source.stem)
     if ident.startswith(RESERVED):
-        raise Refused(f"{ident} is named as ShapeBit's own themes are: rename the file")
+        raise Refused(_("{ident} is named as ShapeBit's own themes are: rename the file").format(ident=ident))
     if (resolve.SYSTEM / f"{ident}.json").is_file():
-        raise Refused(f"A theme of the system is named {ident}: rename the file")
+        raise Refused(_("A theme of the system is named {ident}: rename the file").format(ident=ident))
     with tempfile.TemporaryDirectory() as scratch:
         # Resolved under its id, as it will be kept.
         copy = pathlib.Path(scratch) / f"{ident}.toml"
@@ -90,7 +96,7 @@ def add(source):
             raise Refused(str(error)) from None
         problems = resolve.unreadable(resolved)
         if problems:
-            raise Refused("Its text would be hard to read: " + "; ".join(problems[:2]))
+            raise Refused(_("Its text would be hard to read: {problems}").format(problems="; ".join(problems[:2])))
         folder = mine()
         folder.mkdir(parents=True, exist_ok=True)
         write(folder / f"{ident}.toml", copy.read_text())
@@ -101,7 +107,7 @@ def add(source):
 def remove(ident):
     folder = mine()
     if not (folder / f"{ident}.json").is_file():
-        raise Refused(f"{ident} is not one of your themes")
+        raise Refused(_("{ident} is not one of your themes").format(ident=ident))
     for suffix in (".json", ".toml"):
         (folder / f"{ident}{suffix}").unlink(missing_ok=True)
     return {"id": ident}

@@ -19,6 +19,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        network.tar.gz
 BuildRequires:  cargo-rpm-macros
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
 BuildRequires:  cargo
 BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
@@ -69,6 +71,8 @@ install -Dm755 target/rpm/connection-agent %{buildroot}%{_libexecdir}/desktop/co
 # What it shows in the shell, as the Makefile installs it.
 install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/network $(ls connections/*.qml connections/*.js | grep -v '/tst_') connections/qmldir
 install -Dm644 connections/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/network.qml
+for po in translations/*.po; do l=$(basename $po .po); install -d %{buildroot}%{_datadir}/desktop/translations/$l
+  lrelease-qt6 -silent $po -qm %{buildroot}%{_datadir}/desktop/translations/$l/network.qm; done
 # Each crate's license texts, which their licenses require to ship with the
 # program, from Fedora's registry, in crates/, which %files lists as license
 # texts: rpm puts them, with the crates' list, in the package's own folder.
@@ -92,3 +96,4 @@ done <cargo-vendor.txt
 %license LICENSES/GPL-3.0-or-later.txt
 %{_datadir}/desktop/shell/network/
 %{_datadir}/desktop/shell/extensions/network.qml
+%{_datadir}/desktop/translations/*/network.qm

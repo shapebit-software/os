@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus Quick QuickControls2 Test)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus Quick QuickControls2 Test LinguistTools)
 qt_standard_project_setup(REQUIRES 6.8)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(xkbcommon REQUIRED IMPORTED_TARGET xkbcommon)

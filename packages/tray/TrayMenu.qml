@@ -68,14 +68,16 @@ BarPanel {
         opacity: enabled ? 1 : 0.45
 
         IconImage {
-            x: 8
+            anchors.left: parent.left
+            anchors.leftMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             visible: row.icon !== "" && !row.checked
             implicitSize: 16
             source: row.icon
         }
         Icon {
-            x: 8
+            anchors.left: parent.left
+            anchors.leftMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             visible: row.checked || row.back
             height: 14
@@ -83,13 +85,15 @@ BarPanel {
             capStyle: ShapePath.RoundCap
             color: row.back ? Theme.inkSoft : Theme.accentText
             strokes: row.back ? "M9.6 3.6L5.2 8l4.4 4.4" : "M3.5 8.4l3 3 6-6.6"
+            directional: row.back
         }
         Text {
             id: label
 
-            x: menu.marks || menu.path.length > 0 ? 32 : 10
+            anchors.left: parent.left
+            anchors.leftMargin: menu.marks || menu.path.length > 0 ? 32 : 10
             anchors.verticalCenter: parent.verticalCenter
-            width: parent.width - x - (row.submenu ? 26 : 10)
+            width: parent.width - anchors.leftMargin - (row.submenu ? 26 : 10)
             elide: Text.ElideRight
             color: row.back ? Theme.inkSoft : Theme.ink
             font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
@@ -101,6 +105,7 @@ BarPanel {
             strokeWidth: 1.6
             color: Theme.inkFaint
             strokes: "M6.4 3.6L10.8 8l-4.4 4.4"
+            directional: true
         }
 
         Press {
@@ -116,7 +121,7 @@ BarPanel {
     MenuRow {
         visible: menu.path.length > 0
         back: true
-        text: "Back"
+        text: qsTr("Back")
         onPicked: menu.path = menu.path.slice(0, -1)
     }
 
@@ -138,6 +143,7 @@ BarPanel {
                     height: 9
 
                     Rectangle {
+                        // As wide as the menu less its margins: not mirrored.
                         x: 8
                         y: 4
                         width: parent.width - 16

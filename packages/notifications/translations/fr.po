@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "+%1 de plus"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "%n autre notification"
+msgstr[1] "%n autres notifications"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "Ignorer"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "Notifications"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "%n nouvelle notification"
+msgstr[1] "%n nouvelles notifications"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "Retenues pendant que Ne pas déranger était actif ou que l'écran était partagé."
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "Téléchargements"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "Téléchargements : %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "Aucune notification"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "Effacer %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "groupe"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "Afficher moins"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "%1 de plus"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "Tout effacer"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "Notifications"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "Ne pas déranger"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "Retient les bannières, sauf les critiques ; elles restent dans les notifications"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "Actif jusqu'à %1"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "Actif jusqu'à désactivation"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "Reste actif"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "Ne pas déranger se désactive tout seul après la durée choisie"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "Cloche"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "Toujours dans sa barre, ou seulement quand il y a des notifications ou des téléchargements, ou que Ne pas déranger est actif"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "Toujours"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "Avec des notifications"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "Ses notifications sont supprimées"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "Pas de bannières ; conservées dans les notifications"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "Bannières, et conservées dans les notifications"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "Applications"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "Chaque application s'affiche ici dès qu'elle a envoyé une notification"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "Bannières"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "Centre uniquement"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "Désactivé"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "Pendant 1 heure"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "Jusqu'à demain"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "Jusqu'à désactivation"

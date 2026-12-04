@@ -36,13 +36,13 @@ ButtonPill {
         if (phase === "thinking")
             return { kind: "", text: "" };
         if (last?.role === "assistant" && last.state === "failed")
-            return { kind: "error", text: last.error ?? "It failed." };
+            return { kind: "error", text: last.error ?? qsTr("It failed.") };
         if (last?.role === "assistant" && last.text)
             return { kind: "answer", text: last.text };
         if (last?.role === "action" && last.state === "failed")
             return { kind: "error", text: last.error ?? `${last.title} failed.` };
         if (!voice && last?.role === "action" && last.state === "done")
-            return { kind: "notice", text: `${last.title}: done` };
+            return { kind: "notice", text: qsTr("%1: done").arg(last.title) };
         return { kind: "", text: "" };
     }
 
@@ -96,7 +96,7 @@ ButtonPill {
                 anchors.verticalCenter: parent.verticalCenter
                 readonly property bool spoken: pill.voice && pill.waiting?.risk === "change"
                 width: parent.width - (spoken ? 0 : buttons.width + 6)
-                text: spoken ? `${pill.waiting?.title ?? ""}? Say yes or no.` : `${pill.waiting?.title ?? ""}?`
+                text: (spoken ? qsTr("%1? Say yes or no.") : qsTr("%1?")).arg(pill.waiting?.title ?? "")
                 color: Theme.ink
                 elide: Text.ElideRight
                 font { family: Theme.font; pixelSize: Theme.fontSize(12); weight: Font.Medium }
@@ -108,12 +108,12 @@ ButtonPill {
                 spacing: 4
 
                 PillChoice {
-                    text: "Go ahead"
+                    text: qsTr("Go ahead")
                     strong: true
                     onActivated: Assistant.answer(pill.waiting.id, "apply")
                 }
                 PillChoice {
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     onActivated: Assistant.answer(pill.waiting.id, "decline")
                 }
             }
