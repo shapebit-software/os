@@ -3,7 +3,7 @@ Name:           shapebit-shell
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
 Summary:        The shell: the frame that extensions add to, with its bars and Settings
-License:        GPL-3.0-or-later AND MIT
+License:        GPL-3.0-or-later AND MIT AND CC-BY-SA-4.0
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        shell.tar.gz
@@ -33,8 +33,11 @@ shortcuts, and the settings' store. See README.md.
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
+%license LICENSES/CC-BY-SA-4.0.txt
 %{_userunitdir}/graphical-session.target.wants/
 %{_bindir}/desktop-extensions
 %{_userunitdir}/shell.service
 %{_userunitdir}/shell-safe.service
 %{_datadir}/desktop/
+%{_datadir}/applications/settings.desktop
+%{_datadir}/icons/hicolor/scalable/apps/settings.svg

@@ -90,7 +90,7 @@ BarPanel {
                 Press {
                     name: qsTr("Downloads: %1").arg(job.modelData.name ?? "")
                     onActivated: {
-                        Settings.open(panel.screenName, "downloads");
+                        Settings.open("downloads");
                         Shell.close();
                     }
                 }

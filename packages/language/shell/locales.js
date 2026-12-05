@@ -42,18 +42,24 @@ function catalog(locale, languages) {
 }
 
 // The shell's catalog for a language, locale, after the one before, and
-// whether the shell reloads for it, as Translations reads language.conf as
-// it starts: words worked out before the switch, and the layout's direction,
-// are all new then. The first known is the one the shell started in; a
-// locale not known yet, empty, is the system's: before any catalog is known,
-// the settings still loading, nothing changes; after one, it is unknown,
-// which Translations works out as it starts again.
+// whether the shell reloads for it: only for a change of the layout's
+// direction, which every window is laid out in as it is made, and Arabic's
+// way of writing numbers and dates; words switch in place. The first known
+// is the one the shell started in; a locale not known yet, empty, is the
+// system's: before any catalog is known, the settings still loading,
+// nothing changes; after one, it is unknown, which Translations works out
+// as it starts again, as it reads language.conf.
 var unknown = "system";
 function nextCatalog(before, locale, languages) {
     if (!locale)
         return before ? { catalog: unknown, reloads: before !== unknown } : { catalog: "", reloads: false };
     const chosen = catalog(locale, languages);
-    return { catalog: chosen, reloads: before !== "" && before !== chosen };
+    const changed = before !== "" && before !== chosen;
+    return { catalog: chosen, reloads: changed && (before === unknown || rightToLeft(before) !== rightToLeft(chosen)) };
+}
+
+function rightToLeft(catalog) {
+    return Qt.locale(catalog).textDirection === Qt.RightToLeft;
 }
 
 // The UTF-8 locales installed, as glibc's `locale -a` lists them, named as

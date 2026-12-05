@@ -76,4 +76,12 @@ TestCase {
         compare(Locales.nextCatalog("pl", "", languages), { catalog: Locales.unknown, reloads: true });
         compare(Locales.nextCatalog(Locales.unknown, "", languages), { catalog: Locales.unknown, reloads: false });
     }
+
+    function test_words_switch_in_place_and_only_a_new_direction_reloads() {
+        const languages = ["en", "ar", "pl", "zh_CN"];
+        compare(Locales.nextCatalog("en", "pl_PL.UTF-8", languages), { catalog: "pl", reloads: false });
+        compare(Locales.nextCatalog("pl", "zh_CN.UTF-8", languages), { catalog: "zh_CN", reloads: false });
+        compare(Locales.nextCatalog("zh_CN", "ar_EG.UTF-8", languages), { catalog: "ar", reloads: true });
+        compare(Locales.nextCatalog(Locales.unknown, "pl_PL.UTF-8", languages), { catalog: "pl", reloads: true });
+    }
 }

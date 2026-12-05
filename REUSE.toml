@@ -109,9 +109,9 @@ path = ["packages/splash/plymouth/watermark.png", "packages/installer/ui/images/
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LicenseRef-Brand"
 
-# Artwork: the wallpapers.
+# Artwork: the wallpapers, and Settings' icon.
 [[annotations]]
-path = "packages/wallpaper/backgrounds/**"
+path = ["packages/wallpaper/backgrounds/**", "packages/shell/settings.svg"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 

@@ -94,7 +94,7 @@ Singleton {
             else if (target === "notifications")
                 Shell.request("notifications", focused);
             else if (target.startsWith("settings:"))
-                Settings.open(focused, target.slice(9));
+                Settings.open(target.slice(9));
             notification.dismiss();
             return;
         }

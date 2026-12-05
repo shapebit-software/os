@@ -43,6 +43,10 @@ Translations::Translations(QQmlEngine *engine, QObject *parent)
     QCoreApplication::instance()->installEventFilter(this);
     m_language = fromEnvironment(languages());
     load();
+    // And again once what is being created now is: a singleton worked out
+    // before this one, such as one that the first bar reads, while it is
+    // made, keeps the words of then otherwise.
+    QMetaObject::invokeMethod(this, [this] { m_engine->retranslate(); }, Qt::QueuedConnection);
 }
 
 Translations::~Translations()
@@ -212,10 +216,6 @@ void Translations::load()
     }
     m_engine->setUiLanguage(m_language);
     m_engine->retranslate();
-    // And again once what is being created now is: a singleton worked out
-    // before this one, such as one that the first bar reads, while it is
-    // made, keeps the words of then otherwise.
-    QMetaObject::invokeMethod(this, [this] { m_engine->retranslate(); }, Qt::QueuedConnection);
     if (qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         QGuiApplication::setLayoutDirection(rightToLeft() ? Qt::RightToLeft : Qt::LeftToRight);
         for (QWindow *window : QGuiApplication::allWindows())

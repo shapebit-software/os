@@ -2,7 +2,8 @@
 // which its package installs as the shell's extensions/language.qml, with
 // its QML as the module qs.language beside it: the input language on the
 // bars, with its panel; Settings > Language & Region, where the clock adds
-// the time's rows; and Settings > Keyboard, with its keyboards' page.
+// the time's rows; Settings > Keyboard, with its keyboards' page; and the
+// cover while the shell reloads for a language (LanguageCover.qml).
 // Strings are looked up by the name it is installed as (tools/dev/translations).
 pragma Translator: "language"
 import QtQuick
@@ -12,6 +13,7 @@ import qs.services
 Extension {
     name: "language"
     api: 2
+    surfaces: [cover]
     items: ({
         language: { label: qsTr("Input language"), sample: Keyboard.code || "EN", component: button, panel: panel,
             place: { bar: "system", align: "end", order: 50 } },
@@ -24,7 +26,7 @@ Extension {
               selected: Locales.language && Locales.choiceOf(Locales.language),
               select: l => LanguageSettings.language = l },
             { label: qsTr("Formats"), detail: qsTr("%1; apps follow from the next sign-in").arg(Locales.preview()), kind: "select",
-              options: [[qsTr("As your language"), ""], ...Locales.installed.map(l => [Locales.nameOf(l), l]).sort((a, b) => a[0].localeCompare(b[0]))],
+              options: [[qsTr("As your language"), ""], ...Locales.formatChoices],
               selected: Locales.formats, select: l => LanguageSettings.formats = l },
             { label: qsTr("Login screen and new people"), detail: qsTr("The language for the whole computer, from the next sign-in; needs an administrator"),
               kind: "select", options: Locales.languages.map(l => [Locales.languageName(l), l]),
@@ -49,7 +51,7 @@ Extension {
               // The keys by the names on them; none, in words.
               options: Keyboard.specialKeys.map(k => [k === "None" ? qsTr("None", "no key") : k, k]), selected: Keyboard.specialKey, select: k => LanguageSettings.specialKey = k },
             { label: qsTr("Keyboard shortcuts"), detail: qsTr("Every shortcut, as on the keyboard; also Super+/"), value: qsTr("Show"),
-              open: () => { Settings.openOn = ""; Shortcuts.run("help"); } },
+              open: () => Shortcuts.run("help") },
         ] },
     ]
     pages: ({
@@ -59,4 +61,5 @@ Extension {
     property Component button: Component { LanguageButton {} }
     property Component panel: Component { LanguagePanel { name: "language" } }
     property Component keyboards: Component { KeyboardsPage {} }
+    property Component cover: Component { LanguageCover {} }
 }

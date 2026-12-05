@@ -1,27 +1,23 @@
-// Settings, over the windows of the screen it was opened on and between its
-// bars, inset like a window so the desktop shows around it: sections
-// in groups on the left with a search across all of them, and the open
-// section's settings on the right (SettingsRow.qml). Some settings lead to a
-// page of their own, such as choosing a picture. Escape, the close button, or
-// a click beside it closes it; on a page, Escape goes back. Tab goes from the
-// search to the sections, where the arrows go between them, and on to the
-// open section's settings, which scroll to the one that has the keyboard.
+// Settings, a window of its own, which the compositor tiles and focuses as
+// any other: sections in groups on the left with a search across all of
+// them, and the open section's settings on the right (SettingsRow.qml).
+// Some settings lead to a page of their own, such as choosing a picture.
+// Closed, it is only hidden, and opens again where it was (Settings.qml).
+// The close button closes it; Escape goes back from a page and clears the
+// search. Tab goes from the search to the sections, where the arrows go
+// between them, and on to the open section's settings, which scroll to the
+// one that has the keyboard.
 pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Effects
 import Quickshell
-import Quickshell.Hyprland
-import Quickshell.Wayland
 import qs.controls
 import qs.services
 
-PanelWindow {
+FloatingWindow {
     id: window
 
-    required property ShellScreen modelData
-
     // The open page, or none, such as "wallpaper" or an extension's.
-    property string page
+    readonly property string page: Settings.page
 
     // The shell's own sections: { id, name, icon, rows }, rows as in
     // SettingsRow.qml. Extensions add theirs (Extensions.qml), and rows to
@@ -126,10 +122,6 @@ PanelWindow {
     onSectionsChanged: keep()
     readonly property var pageRows: Extensions.pageRows(ownPageRows)
     readonly property var pages: Extensions.pages(ownPages)
-    // What shows behind Settings: the wallpaper, if an extension provides
-    // it, as a Component.
-    readonly property var backdrop: Extensions.provided("backdrop")
-
     Component.onCompleted: {
         keep();
         Extensions.check({
@@ -148,553 +140,450 @@ PanelWindow {
             .filter(r => r.kind !== "heading" && (r.label + " " + (r.detail ?? "")).toLowerCase().includes(query))
         : page ? pageRows[page] ?? [] : section.own || section.component ? [] : section.rows
 
-    function close() {
-        Settings.openOn = "";
-    }
-
-    // A web page or a folder, in its application; Settings closes, as it covers
-    // the windows.
-    function openLink(url: string) {
-        Settings.openLink(url);
-    }
-
-    // An extension's row opens one of its pages (Extensions.openPage).
-    Connections {
-        target: Extensions
-
-        function onPageAsked(id: string) {
-            window.page = id;
-        }
-
-        function onSectionAsked(id: string) {
-            window.show(id);
-        }
-    }
+    // Going to a section or a page ends a search.
+    readonly property string place: Settings.section + "/" + page
+    onPlaceChanged: search.text = ""
 
     function show(id: string) {
         search.text = "";
-        page = "";
+        Settings.page = "";
         Settings.section = id;
     }
 
-    screen: modelData
-    visible: Settings.openOn === (modelData?.name ?? "")
-    // Over everything, even a fullscreen window. The bars show through,
-    // dimmed, and stay in use: only the space between them takes input.
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "settings"
-    // It covers the windows, so taking the keyboard holds back nothing.
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
-    exclusionMode: ExclusionMode.Ignore
-    anchors { top: true; bottom: true; left: true; right: true }
-    color: "transparent"
-    mask: Region { item: workArea }
+    // A narrow tile, such as one of three side by side, has only the
+    // sections' icons, and no search, so that the settings keep their room.
+    readonly property bool compact: width < 720
 
-    // Something else wanted: a panel off the bars, which would open under
-    // Settings, or a new window, such as an app from the dock.
-    Connections {
-        target: Shell
+    title: qsTr("Settings")
+    implicitWidth: 1000
+    implicitHeight: 700
+    minimumSize: Qt.size(640, 420)
+    color: Theme.background
+    visible: Settings.shown
 
-        function onPanelChanged() {
-            if (Shell.panel)
-                window.close();
-        }
-    }
-    Connections {
-        target: Hyprland
-
-        function onRawEvent(event: HyprlandEvent) {
-            if (event.name === "openwindow")
-                window.close();
-        }
-    }
-
+    // Closed by the compositor too, such as with Super+Q; the search starts
+    // empty each time.
     onVisibleChanged: {
         search.text = "";
-        page = "";
-        if (visible) {
-            opening.restart();
-            // An extension's section of its own takes the focus itself.
-            if (!section.component || page)
-                search.forceActiveFocus();
+        if (!visible) {
+            Settings.shown = false;
+            return;
         }
+        // An extension's section of its own takes the focus itself.
+        if (!compact && (!section.component || page))
+            search.forceActiveFocus();
+    }
+    Binding {
+        target: Settings
+        property: "openOn"
+        value: window.visible ? window.screen?.name ?? "" : ""
     }
 
     Shortcut {
         sequence: "Escape"
-        onActivated: window.page ? window.page = "" : window.close()
-    }
-
-    // How far the bars on an edge of this screen reach into it.
-    function reserved(edge: string): real {
-        return Shell.bars.filter(b => b.modelData === window.modelData && b.edge === edge)
-            .reduce((sum, b) => sum + b.depth, 0);
-    }
-
-    // The space between the bars, where windows are. Settings shows the
-    // wallpaper there rather than the windows: the empty desktop, which the
-    // bars stand on too.
-    Item {
-        id: workArea
-
-        // The screen's: not mirrored.
-        x: window.reserved("Left")
-        y: window.reserved("Top")
-        width: window.width - x - window.reserved("Right")
-        height: window.height - y - window.reserved("Bottom")
-        clip: true
-
-        Rectangle {
-            anchors.fill: parent
-            visible: !window.backdrop
-            color: Theme.night
-        }
-        Loader {
-            // The screen's: not mirrored.
-            x: -workArea.x
-            y: -workArea.y
-            width: window.width
-            height: window.height
-            sourceComponent: window.backdrop
+        onActivated: {
+            if (search.text)
+                search.text = "";
+            else
+                Settings.page = "";
         }
     }
 
-    // A click beside the card closes Settings, as outside a panel.
-    // Pointer only: Escape or the close button closes Settings too.
-    MouseArea {
-        anchors.fill: workArea
-        onClicked: window.close()
-    }
-
-    RectangularShadow {
-        anchors.fill: card
-        radius: card.radius
-        offset.y: 6
-        blur: 24
-        color: Theme.shadow(0.16)
-    }
-
-    // Settings itself, inset so the desktop shows around it, at least as far
-    // as windows are apart and far enough not to look like one of them; in
-    // the corners of the windows.
+    // The sections.
     Rectangle {
-        id: card
+        id: sidebar
 
-        anchors.fill: workArea
-        anchors.margins: Math.max(Theme.gap, 16)
-        radius: Theme.rounded ? 9 : 0
-        color: Theme.background
-        border.color: Theme.line
-        transformOrigin: Item.Center
+        // At the start: the right, where the windows mirror.
+        anchors.left: parent.left
+        width: window.compact ? 56 : 228
+        height: parent.height
+        color: Theme.surfaceSunken
 
-        // It grows out of the desktop when it opens.
-        ParallelAnimation {
-            id: opening
-
-            NumberAnimation { target: card; property: "opacity"; from: 0; to: 1; duration: Theme.duration(150); easing.type: Easing.OutCubic }
-            NumberAnimation { target: card; property: "scale"; from: 0.98; to: 1; duration: Theme.duration(150); easing.type: Easing.OutCubic }
-        }
-
-        // Clicks on the card stay on it.
-        // Pointer only: it only keeps clicks on the card from closing Settings.
-        MouseArea {
-            anchors.fill: parent
-        }
-
-        // The sections.
         Rectangle {
-            id: sidebar
+            anchors.right: parent.right
+            width: 1
+            height: parent.height
+            color: Theme.line
+        }
 
-            // At the start: the right, where the windows mirror.
+        Column {
+            id: heading
+
+            visible: !window.compact
             anchors.left: parent.left
-            anchors.leftMargin: 1
-            y: 1
-            width: 228
-            height: parent.height - 2
-            readonly property real corner: Math.max(card.radius - 1, 0)
-            topLeftRadius: LayoutMirroring.enabled ? 0 : corner
-            bottomLeftRadius: topLeftRadius
-            topRightRadius: LayoutMirroring.enabled ? corner : 0
-            bottomRightRadius: topRightRadius
-            color: Theme.surfaceSunken
+            anchors.leftMargin: 10
+            y: 18
+            width: parent.width - 20
+            spacing: 14
+
+            Text {
+                anchors.left: parent.left
+                anchors.leftMargin: 8
+                text: qsTr("Settings")
+                color: Theme.textStrong
+                font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
+            }
 
             Rectangle {
-                anchors.right: parent.right
-                width: 1
-                height: parent.height
-                color: Theme.line
+                anchors.left: parent.left
+                anchors.leftMargin: 2
+                width: parent.width - 4
+                height: 30
+                color: Theme.surface
+                border.color: Theme.lineStrong
+
+                Icon {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 10
+                    anchors.verticalCenter: parent.verticalCenter
+                    height: 12
+                    color: Theme.textMuted
+                    strokeWidth: 1.5
+                    strokes: "M2.4 7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0zM10.4 10.4L14 14"
+                }
+                TextInput {
+                    id: search
+
+                    Accessible.role: Accessible.EditableText
+                    Accessible.name: qsTr("Find a setting")
+                    activeFocusOnTab: true
+
+                    anchors { left: parent.left; right: parent.right; leftMargin: 30; rightMargin: 10 }
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: Theme.textStrong
+                    selectionColor: Theme.accent
+                    font { family: Theme.font; pixelSize: Theme.fontSize(12) }
+                    // At the start, as the windows mirror.
+                    horizontalAlignment: TextInput.AlignLeft
+                    clip: true
+
+                    Text {
+                        visible: !search.text
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        text: qsTr("Find a setting")
+                        color: Theme.textMuted
+                        font: search.font
+                    }
+                }
+            }
+
+        }
+
+        // The groups, which scroll when the screen is too short for them.
+        Flickable {
+            anchors.left: parent.left
+            anchors.leftMargin: 10
+            y: heading.visible ? heading.y + heading.height + 14 : 18
+            width: parent.width - 20
+            height: parent.height - y
+            contentHeight: groupList.height + 18
+            boundsBehavior: Flickable.StopAtBounds
+            clip: true
+
+            Column {
+                id: groupList
+
+                width: parent.width
+                spacing: 14
+
+                Repeater {
+                    model: window.sidebarGroups
+
+                    Column {
+                        id: group
+
+                        required property var modelData
+                        required property int index
+
+                        width: parent.width
+                        topPadding: index > 0 ? 14 : 0
+                        spacing: 2
+
+                        Rectangle {
+                            visible: group.index > 0
+                            y: 0
+                            width: parent.width
+                            height: 1
+                            color: Theme.line
+                        }
+
+                        Repeater {
+                            model: group.modelData
+
+                            Rectangle {
+                                id: entry
+
+                                required property string modelData
+                                readonly property var section: window.sections.find(s => s.id === modelData)
+                                readonly property bool current: !window.query && Settings.section === modelData
+
+                                width: group.width
+                                height: 36
+                                color: current ? Theme.surface : entryHover.hovered ? Theme.hoverStrong : "transparent"
+                                activeFocusOnTab: true
+                                Accessible.role: Accessible.PageTab
+                                Accessible.name: entry.section.name
+                                Accessible.checkable: true
+                                Accessible.checked: entry.current
+                                Accessible.onPressAction: window.show(entry.modelData)
+                                Keys.onSpacePressed: window.show(entry.modelData)
+                                Keys.onReturnPressed: window.show(entry.modelData)
+                                Keys.onEnterPressed: window.show(entry.modelData)
+                                Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus()
+                                Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus()
+
+                                FocusRing {
+                                    outset: -1
+                                }
+
+                                Icon {
+                                    anchors.left: parent.left
+                                    anchors.leftMargin: 10
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    height: 15
+                                    color: entry.current ? Theme.textStrong : Theme.textBody
+                                    strokes: entry.section.icon
+                                }
+                                Text {
+                                    visible: !window.compact
+                                    anchors.left: parent.left
+                                    anchors.leftMargin: 35
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: entry.section.name
+                                    color: entry.current ? Theme.textStrong : Theme.textBody
+                                    font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: entry.current ? Font.DemiBold : Font.Normal }
+                                }
+
+                                TapHandler {
+                                    onTapped: window.show(entry.modelData)
+                                }
+                                HoverHandler {
+                                    id: entryHover
+                                    cursorShape: Qt.PointingHandCursor
+                                }
+                                // Narrow, its name beside it, toward the settings.
+                                Tooltip {
+                                    target: entry
+                                    edge: entry.LayoutMirroring.enabled ? "Right" : "Left"
+                                    hovered: window.compact && entryHover.hovered
+                                    text: entry.section.name
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // The open section, or page.
+    Item {
+        anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
+
+        Rectangle {
+            anchors.right: parent.right
+            anchors.rightMargin: 14
+            y: 14
+            width: 30
+            height: 30
+            color: closeHover.hovered ? Theme.hover : "transparent"
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Close Settings")
+            Accessible.onPressAction: Settings.close()
+            Keys.onSpacePressed: Settings.close()
+            Keys.onReturnPressed: Settings.close()
+
+            FocusRing {}
+
+            Icon {
+                anchors.centerIn: parent
+                height: 10
+                gridWidth: 8
+                gridHeight: 8
+                strokeWidth: 1.3
+                color: Theme.textBody
+                strokes: "M1 1l6 6M7 1l-6 6"
+            }
+
+            TapHandler {
+                onTapped: Settings.close()
+            }
+            HoverHandler {
+                id: closeHover
+                cursorShape: Qt.PointingHandCursor
+            }
+        }
+
+        Flickable {
+            id: settingsContent
+            anchors.left: parent.left
+            anchors.leftMargin: 36
+            y: 62
+            // A wide section, such as Apps, has room for more.
+            width: Math.min(window.section.wide && !window.query ? 980 : 620, parent.width - 72)
+            height: parent.height - y
+            contentHeight: content.height + 36
+            clip: true
+
+            // The setting that has the keyboard stays in view.
+            readonly property Item focused: Window.activeFocusItem
+            onFocusedChanged: {
+                if (!focused || !content.contains(content.mapFromItem(focused, 0, 0)))
+                    return;
+                const top = focused.mapToItem(content, 0, 0).y;
+                if (top < contentY)
+                    contentY = Math.max(0, top - 16);
+                else if (top + focused.height > contentY + height)
+                    contentY = Math.min(contentHeight - height, top + focused.height - height + 16);
             }
 
             Column {
-                id: heading
+                id: content
 
-                anchors.left: parent.left
-                anchors.leftMargin: 10
-                y: 18
-                width: parent.width - 20
-                spacing: 14
+                width: parent.width
+                spacing: 16
 
-                Text {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 8
-                    text: qsTr("Settings")
-                    color: Theme.textStrong
-                    font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
+                // A page: the way back, and its title.
+                Row {
+                    visible: window.page !== "" && !window.query
+                    spacing: 10
+
+                    Rectangle {
+                        width: 26
+                        height: 26
+                        anchors.verticalCenter: parent.verticalCenter
+                        color: backHover.hovered ? Theme.hover : "transparent"
+                        activeFocusOnTab: window.page !== ""
+                        Accessible.role: Accessible.Button
+                        Accessible.name: qsTr("Back")
+                        Accessible.onPressAction: Settings.page = ""
+                        Keys.onSpacePressed: Settings.page = ""
+                        Keys.onReturnPressed: Settings.page = ""
+
+                        FocusRing {}
+
+                        Icon {
+                            anchors.centerIn: parent
+                            height: 10
+                            gridWidth: 10
+                            gridHeight: 10
+                            strokeWidth: 1.4
+                            color: Theme.textBody
+                            strokes: "M6.5 2l-3 3 3 3"
+                            directional: true
+                        }
+                        TapHandler {
+                            onTapped: Settings.page = ""
+                        }
+                        HoverHandler {
+                            id: backHover
+                            cursorShape: Qt.PointingHandCursor
+                        }
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: window.pages[window.page]?.[0] ?? ""
+                        color: Theme.textStrong
+                        font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
+                    }
+                }
+
+                // Extensions' sections of their own (Extensions.qml).
+                Repeater {
+                    model: window.ownComponents
+
+                    Loader {
+                        id: ownSection
+
+                        required property string modelData
+
+                        // Once shown, it stays as it was, as Settings does.
+                        property bool shown
+
+                        visible: window.page === "" && !window.query && window.section.id === modelData
+                        active: visible || shown
+                        onLoaded: shown = true
+                        width: parent.width
+                        sourceComponent: window.sections.find(s => s.id === ownSection.modelData)?.component ?? null
+
+                        // One that goes to another list or text shows it from the top.
+                        Connections {
+                            target: ownSection.item
+                            ignoreUnknownSignals: true
+
+                            function onNavigated() {
+                                settingsContent.contentY = 0;
+                            }
+                        }
+                    }
+                }
+
+                // Extensions' pages of their own (Extensions.qml).
+                Repeater {
+                    model: Extensions.pageComponents
+
+                    Loader {
+                        required property var modelData
+
+                        visible: window.page === modelData.id && !window.query
+                        active: visible
+                        width: parent.width
+                        sourceComponent: modelData.component
+                    }
                 }
 
                 Rectangle {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 2
-                    width: parent.width - 4
-                    height: 30
-                    color: Theme.surface
-                    border.color: Theme.lineStrong
-
-                    Icon {
-                        anchors.left: parent.left
-                        anchors.leftMargin: 10
-                        anchors.verticalCenter: parent.verticalCenter
-                        height: 12
-                        color: Theme.textMuted
-                        strokeWidth: 1.5
-                        strokes: "M2.4 7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0zM10.4 10.4L14 14"
-                    }
-                    TextInput {
-                        id: search
-
-                        Accessible.role: Accessible.EditableText
-                        Accessible.name: qsTr("Find a setting")
-                        activeFocusOnTab: true
-
-                        anchors { left: parent.left; right: parent.right; leftMargin: 30; rightMargin: 10 }
-                        anchors.verticalCenter: parent.verticalCenter
-                        color: Theme.textStrong
-                        selectionColor: Theme.accent
-                        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
-                        // At the start, as the windows mirror.
-                        horizontalAlignment: TextInput.AlignLeft
-                        clip: true
-                        onTextChanged: {
-                            if (text)
-                                window.page = "";
-                        }
-
-                        Text {
-                            visible: !search.text
-                            width: parent.width
-                            horizontalAlignment: Text.AlignLeft
-                            text: qsTr("Find a setting")
-                            color: Theme.textMuted
-                            font: search.font
-                        }
-                    }
-                }
-
-            }
-
-            // The groups, which scroll when the screen is too short for them.
-            Flickable {
-                anchors.left: parent.left
-                anchors.leftMargin: 10
-                y: heading.y + heading.height + 14
-                width: parent.width - 20
-                height: parent.height - y
-                contentHeight: groupList.height + 18
-                boundsBehavior: Flickable.StopAtBounds
-                clip: true
-
-                Column {
-                    id: groupList
-
+                    visible: (window.query || window.page === "" || window.pageRows[window.page] !== undefined) && window.rows.length > 0
                     width: parent.width
-                    spacing: 14
+                    height: list.height + 2
+                    color: Theme.surface
+                    border.color: Theme.line
 
-                    Repeater {
-                        model: window.sidebarGroups
+                    Column {
+                        id: list
 
-                        Column {
-                            id: group
+                        anchors.left: parent.left
+                        anchors.leftMargin: 1
+                        y: 1
+                        width: parent.width - 2
 
-                            required property var modelData
-                            required property int index
+                        // Rows are made again only when their number changes;
+                        // their values change often, such as the volume.
+                        Repeater {
+                            model: window.rows.length
 
-                            width: parent.width
-                            topPadding: index > 0 ? 14 : 0
-                            spacing: 2
+                            Column {
+                                id: row
 
-                            Rectangle {
-                                visible: group.index > 0
-                                y: 0
-                                width: parent.width
-                                height: 1
-                                color: Theme.line
-                            }
+                                required property int index
 
-                            Repeater {
-                                model: group.modelData
+                                width: list.width
 
                                 Rectangle {
-                                    id: entry
-
-                                    required property string modelData
-                                    readonly property var section: window.sections.find(s => s.id === modelData)
-                                    readonly property bool current: !window.query && Settings.section === modelData
-
-                                    width: group.width
-                                    height: 36
-                                    color: current ? Theme.surface : entryHover.hovered ? Theme.hoverStrong : "transparent"
-                                    activeFocusOnTab: true
-                                    Accessible.role: Accessible.PageTab
-                                    Accessible.name: entry.section.name
-                                    Accessible.checkable: true
-                                    Accessible.checked: entry.current
-                                    Accessible.onPressAction: window.show(entry.modelData)
-                                    Keys.onSpacePressed: window.show(entry.modelData)
-                                    Keys.onReturnPressed: window.show(entry.modelData)
-                                    Keys.onEnterPressed: window.show(entry.modelData)
-                                    Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus()
-                                    Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus()
-
-                                    FocusRing {
-                                        outset: -1
-                                    }
-
-                                    Icon {
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 10
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        height: 15
-                                        color: entry.current ? Theme.textStrong : Theme.textBody
-                                        strokes: entry.section.icon
-                                    }
-                                    Text {
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 35
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: entry.section.name
-                                        color: entry.current ? Theme.textStrong : Theme.textBody
-                                        font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: entry.current ? Font.DemiBold : Font.Normal }
-                                    }
-
-                                    TapHandler {
-                                        onTapped: window.show(entry.modelData)
-                                    }
-                                    HoverHandler {
-                                        id: entryHover
-                                        cursorShape: Qt.PointingHandCursor
-                                    }
+                                    visible: row.index > 0
+                                    width: parent.width
+                                    height: 1
+                                    color: Theme.lineSoft
+                                }
+                                SettingsRow {
+                                    width: parent.width
+                                    height: implicitHeight
+                                    modelData: window.rows[row.index] ?? {}
                                 }
                             }
                         }
                     }
                 }
-            }
-        }
 
-        // The open section, or page.
-        Item {
-            anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
-
-            Rectangle {
-                anchors.right: parent.right
-                anchors.rightMargin: 14
-                y: 14
-                width: 30
-                height: 30
-                color: closeHover.hovered ? Theme.hover : "transparent"
-                activeFocusOnTab: true
-                Accessible.role: Accessible.Button
-                Accessible.name: qsTr("Close Settings")
-                Accessible.onPressAction: window.close()
-                Keys.onSpacePressed: window.close()
-                Keys.onReturnPressed: window.close()
-
-                FocusRing {}
-
-                Icon {
-                    anchors.centerIn: parent
-                    height: 10
-                    gridWidth: 8
-                    gridHeight: 8
-                    strokeWidth: 1.3
-                    color: Theme.textBody
-                    strokes: "M1 1l6 6M7 1l-6 6"
-                }
-
-                TapHandler {
-                    onTapped: window.close()
-                }
-                HoverHandler {
-                    id: closeHover
-                    cursorShape: Qt.PointingHandCursor
-                }
-            }
-
-            Flickable {
-                id: settingsContent
-                anchors.left: parent.left
-                anchors.leftMargin: 36
-                y: 62
-                // A wide section, such as Apps, has room for more.
-                width: Math.min(window.section.wide && !window.query ? 980 : 620, parent.width - 72)
-                height: parent.height - y
-                contentHeight: content.height + 36
-                clip: true
-
-                // The setting that has the keyboard stays in view.
-                readonly property Item focused: Window.activeFocusItem
-                onFocusedChanged: {
-                    if (!focused || !content.contains(content.mapFromItem(focused, 0, 0)))
-                        return;
-                    const top = focused.mapToItem(content, 0, 0).y;
-                    if (top < contentY)
-                        contentY = Math.max(0, top - 16);
-                    else if (top + focused.height > contentY + height)
-                        contentY = Math.min(contentHeight - height, top + focused.height - height + 16);
-                }
-
-                Column {
-                    id: content
-
+                Text {
+                    visible: window.query !== "" && window.rows.length === 0
                     width: parent.width
-                    spacing: 16
-
-                    // A page: the way back, and its title.
-                    Row {
-                        visible: window.page !== ""
-                        spacing: 10
-
-                        Rectangle {
-                            width: 26
-                            height: 26
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: backHover.hovered ? Theme.hover : "transparent"
-                            activeFocusOnTab: window.page !== ""
-                            Accessible.role: Accessible.Button
-                            Accessible.name: qsTr("Back")
-                            Accessible.onPressAction: window.page = ""
-                            Keys.onSpacePressed: window.page = ""
-                            Keys.onReturnPressed: window.page = ""
-
-                            FocusRing {}
-
-                            Icon {
-                                anchors.centerIn: parent
-                                height: 10
-                                gridWidth: 10
-                                gridHeight: 10
-                                strokeWidth: 1.4
-                                color: Theme.textBody
-                                strokes: "M6.5 2l-3 3 3 3"
-                                directional: true
-                            }
-                            TapHandler {
-                                onTapped: window.page = ""
-                            }
-                            HoverHandler {
-                                id: backHover
-                                cursorShape: Qt.PointingHandCursor
-                            }
-                        }
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: window.pages[window.page]?.[0] ?? ""
-                            color: Theme.textStrong
-                            font { family: Theme.font; pixelSize: Theme.fontSize(15); weight: Font.DemiBold }
-                        }
-                    }
-
-                    // Extensions' sections of their own (Extensions.qml).
-                    Repeater {
-                        model: window.ownComponents
-
-                        Loader {
-                            id: ownSection
-
-                            required property string modelData
-
-                            visible: window.page === "" && !window.query && window.section.id === modelData
-                            active: visible
-                            width: parent.width
-                            sourceComponent: window.sections.find(s => s.id === ownSection.modelData)?.component ?? null
-
-                            // One that goes to another list or text shows it from the top.
-                            Connections {
-                                target: ownSection.item
-                                ignoreUnknownSignals: true
-
-                                function onNavigated() {
-                                    settingsContent.contentY = 0;
-                                }
-                            }
-                        }
-                    }
-
-                    // Extensions' pages of their own (Extensions.qml).
-                    Repeater {
-                        model: Extensions.pageComponents
-
-                        Loader {
-                            required property var modelData
-
-                            visible: window.page === modelData.id
-                            active: visible
-                            width: parent.width
-                            sourceComponent: modelData.component
-                        }
-                    }
-
-                    Rectangle {
-                        visible: (window.page === "" || window.pageRows[window.page] !== undefined) && window.rows.length > 0
-                        width: parent.width
-                        height: list.height + 2
-                        color: Theme.surface
-                        border.color: Theme.line
-
-                        Column {
-                            id: list
-
-                            anchors.left: parent.left
-                            anchors.leftMargin: 1
-                            y: 1
-                            width: parent.width - 2
-
-                            // Rows are made again only when their number changes;
-                            // their values change often, such as the volume.
-                            Repeater {
-                                model: window.rows.length
-
-                                Column {
-                                    id: row
-
-                                    required property int index
-
-                                    width: list.width
-
-                                    Rectangle {
-                                        visible: row.index > 0
-                                        width: parent.width
-                                        height: 1
-                                        color: Theme.lineSoft
-                                    }
-                                    SettingsRow {
-                                        width: parent.width
-                                        height: implicitHeight
-                                        modelData: window.rows[row.index] ?? {}
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    Text {
-                        visible: window.page === "" && window.query !== "" && window.rows.length === 0
-                        width: parent.width
-                        horizontalAlignment: Text.AlignLeft
-                        text: qsTr("No settings match “%1”").arg(search.text.trim())
-                        color: Theme.textMuted
-                        font { family: Theme.font; pixelSize: Theme.fontSize(13) }
-                    }
+                    horizontalAlignment: Text.AlignLeft
+                    text: qsTr("No settings match “%1”").arg(search.text.trim())
+                    color: Theme.textMuted
+                    font { family: Theme.font; pixelSize: Theme.fontSize(13) }
                 }
             }
         }

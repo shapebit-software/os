@@ -54,3 +54,9 @@ install: ## Install into DESTDIR
 	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
 	  install -d $(data)/translations/$$l; \
 	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/shell.qm; done
+	# Settings among the applications, named in each language as its window is.
+	install -Dm644 settings.desktop $(share)/applications/settings.desktop
+	install -Dm644 settings.svg $(share)/icons/hicolor/scalable/apps/settings.svg
+	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	  name=$$(grep -A2 '^msgctxt "SettingsWindow|"$$' $$po | grep -A1 '^msgid "Settings"$$' | sed -n 's/^msgstr "\(.*\)"$$/\1/p'); \
+	  test -z "$$name" || echo "Name[$$l]=$$name" >>$(share)/applications/settings.desktop; done

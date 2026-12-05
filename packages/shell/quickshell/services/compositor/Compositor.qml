@@ -41,6 +41,16 @@ Singleton {
         return JSON.stringify(text).replace(/\\u([0-9a-fA-F]{4})/g, "\\u{$1}");
     }
 
+    // A window's application, by its class, looked up again when the
+    // applications change, since the first lookup can come before they are
+    // read. Settings, the shell's window, has Quickshell's class, which
+    // settings.desktop names.
+    function appOf(window: HyprlandToplevel): DesktopEntry {
+        void DesktopEntries.applications.values;
+        const cls = window?.lastIpcObject.class ?? "";
+        return cls === "org.quickshell" ? DesktopEntries.byId("settings") : cls ? DesktopEntries.heuristicLookup(cls) : null;
+    }
+
     function focusWorkspace(id: int) {
         dispatch(`hl.dsp.focus({ workspace = ${id} })`);
     }

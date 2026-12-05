@@ -103,8 +103,9 @@ add or remove them, in Welcome or **Settings > Assistant**.
 
 ## Settings
 
-Settings (Super+I) has only what works, in four groups, with a search
-across them:
+Settings (Super+I, the system menu, or Apps) is a window like any other: keep
+it beside the apps you work in, and it reopens where you left it. It has only
+what works, in four groups, with a search across them:
 
 - **Personal**: Account, Assistant, and Language & Region (the language,
   formats, and time).

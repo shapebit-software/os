@@ -29,7 +29,7 @@ PANELS = ["apps", "notifications", "sound", "brightness", "battery", "microphone
 # Each surface: the shell's IPC calls (shell.qml) that show it, and those that
 # close it.
 SURFACES = {"desktop": ([], [])}
-SURFACES |= {f"settings-{s}": ([("settings", s)], [("settings", "")]) for s in SECTIONS}
+SURFACES |= {f"settings-{s}": ([("settings", s)], [("closeSettings",)]) for s in SECTIONS}
 SURFACES |= {f"panel-{p}": ([("panel", p)], [("panel", "")]) for p in PANELS}
 
 
@@ -107,12 +107,12 @@ def main(argv):
             time.sleep(3)
             for name in surfaces:
                 show, close = SURFACES[name]
-                for function, argument in show:
-                    call(home, function, argument)
+                for function, *arguments in show:
+                    call(home, function, *arguments)
                 time.sleep(1.5)
                 shoot(home, out / language / f"{name}.png")
-                for function, argument in close:
-                    call(home, function, argument)
+                for function, *arguments in close:
+                    call(home, function, *arguments)
                 time.sleep(0.3)
             print(f"{language}: {len(surfaces)} in {out / language}")
     finally:

@@ -39,10 +39,17 @@ folder `bg_BG`, then `bg`; a language without catalogs is English. The Python
 helpers read it the same way. `Translations.language` sets it, and
 `Translations.languages` lists those there are catalogs of.
 
-A change of language in Settings reloads the shell once `language.conf` is
-written ([locales.js](shell/locales.js), `nextCatalog`): words worked out
-before the switch, and the layout's direction, are all new then. Settings
-stays open across it.
+A change of language in Settings switches the shell's words in place: the
+module loads the catalogs and retranslates every `qsTr` once. Only a change
+of the layout's direction, to or from Arabic, reloads the shell, once
+`language.conf` is written ([locales.js](shell/locales.js), `nextCatalog`),
+since every window is laid out in its direction as it is made. A cover hides
+the reload ([LanguageCover.qml](shell/LanguageCover.qml)) until the new shell
+has settled. Settings stays open across it.
+
+A word worked out outside a binding, such as in a handler or kept in a
+property set once, stays in the language it was worked out in until the
+shell starts again: keep `qsTr` in bindings.
 
 ## Languages written right to left
 

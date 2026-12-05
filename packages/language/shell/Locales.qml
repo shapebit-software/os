@@ -27,6 +27,9 @@ Singleton {
     // The person's language, a locale such as "bg_BG.UTF-8", or empty as the
     // system's.
     readonly property string language: LanguageSettings.language
+    // Every installed locale by its own name, sorted, as Settings offers
+    // them for the formats: made once, as glibc's langpacks bring hundreds.
+    readonly property var formatChoices: installed.map(l => [nameOf(l), l]).sort((a, b) => a[0].localeCompare(b[0]))
     // The person's formats, or else their language, or the system's, as Qt
     // names it, such as "pl_PL", for what the shell shows.
     readonly property string formats: LanguageSettings.formats
@@ -49,20 +52,47 @@ Singleton {
     }
     // The shell's words switch at once; with no language of the person's
     // own, to the system's, once it is known, as the session started with
-    // it (packages/language). A change after that reloads the shell once
-    // language.conf is written (locales.js).
+    // it (packages/language). A change of the layout's direction reloads the
+    // shell once language.conf is written (locales.js), behind a cover
+    // (LanguageCover.qml): `switching` is the locale switched to until the
+    // new shell has settled.
     property string catalog
     property bool reloads
+    property alias switching: kept.switching
+    PersistentProperties {
+        id: kept
+        reloadableId: "languageSwitch"
+
+        property string switching
+    }
     function applyLanguage() {
         write(languageWriter, "language.conf", Logic.languageEnvironment(language));
         const next = Logic.nextCatalog(catalog, language || system, Translations.languages);
         reloads = next.reloads;
         catalog = next.catalog;
-        if (next.catalog && next.catalog !== Logic.unknown)
+        if (reloads)
+            switching = language || system || "en";
+        else if (next.catalog && next.catalog !== Logic.unknown)
             Translations.language = next.catalog;
     }
     onFormatsChanged: applyFormats()
     onLanguageChanged: applyLanguage()
+    Component.onCompleted: {
+        if (switching)
+            settled.start();
+    }
+    // The cover is drawn before the shell reloads, and lifts a moment
+    // after the new one has started.
+    Timer {
+        id: reload
+        interval: 200
+        onTriggered: Quickshell.reload(false)
+    }
+    Timer {
+        id: settled
+        interval: 800
+        onTriggered: locales.switching = ""
+    }
 
     // A file of systemd's environment.d, which the session's programs start
     // with; its folder may not be there yet.
@@ -78,7 +108,7 @@ Singleton {
         id: languageWriter
         onRunningChanged: {
             if (!running && locales.reloads)
-                Quickshell.reload(false);
+                reload.start();
         }
     }
 
@@ -105,7 +135,12 @@ Singleton {
     }
 
     Connections {
+        id: opening
         target: Settings
+
+        // As Settings opens, and as this is made with it open, such as after
+        // a reload.
+        Component.onCompleted: opening.onOpenOnChanged()
 
         function onOpenOnChanged() {
             if (!Settings.openOn)

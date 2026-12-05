@@ -68,7 +68,7 @@ BarPanel {
 
         Press {
             name: qsTr("Accessibility settings")
-            onActivated: Settings.open(panel.screenName, "accessibility")
+            onActivated: Settings.open("accessibility")
         }
     }
 }

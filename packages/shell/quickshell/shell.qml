@@ -63,11 +63,7 @@ ShellRoot {
 
         HotCorner {}
     }
-    Variants {
-        model: Quickshell.screens
-
-        SettingsWindow {}
-    }
+    SettingsWindow {}
     Variants {
         model: Quickshell.screens
 
@@ -91,10 +87,11 @@ ShellRoot {
 
     // qs ipc call shell reload: reads every file again, also the modules it
     // imports from elsewhere, such as Themes, keeping the windows; how
-    // shell.service reloads (make sync). panel NAME and settings SECTION open
-    // a panel or Settings on the focused screen, as a shortcut does, and an
-    // empty name closes it: for scripts, such as the simulator's shots
-    // (tools/dev/simulator).
+    // shell.service reloads (make sync). panel NAME opens a panel on the
+    // focused screen, as a shortcut does, and an empty name closes it;
+    // settings SECTION opens Settings there, or with "" where it was, and
+    // closeSettings closes it: for scripts, such as the simulator's shots
+    // (tools/dev/simulator), and Settings' entry among the applications.
     IpcHandler {
         target: "shell"
 
@@ -108,10 +105,10 @@ ShellRoot {
                 Shell.close();
         }
         function settings(section: string): void {
-            if (section)
-                Settings.open(Shortcuts.focused, section);
-            else
-                Settings.openOn = "";
+            Settings.open(section);
+        }
+        function closeSettings(): void {
+            Settings.close();
         }
     }
 }

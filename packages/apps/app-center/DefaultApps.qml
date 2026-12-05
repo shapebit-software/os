@@ -30,7 +30,12 @@ Singleton {
 
     // Read again as Settings opens, since apps come and go.
     Connections {
+        id: opening
         target: Settings
+
+        // As Settings opens, and as this is made with it open, such as after
+        // a reload.
+        Component.onCompleted: opening.onOpenOnChanged()
 
         function onOpenOnChanged() {
             if (Settings.openOn)

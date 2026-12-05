@@ -1,4 +1,4 @@
-// The fonts installed, read again whenever Settings opens and after one is
+// The fonts installed, read as Settings first opens and after one is
 // added, and the person's choices, written as fontconfig rules in their
 // fontconfig folder (fonts.js), which apps follow as they start, and GTK
 // through its settings, which name the roles (packages/fonts); the shell's
@@ -106,10 +106,15 @@ Singleton {
     }
 
     Connections {
+        id: opening
         target: Settings
 
+        // As Settings opens, and as this is made with it open, such as after
+        // a reload.
+        Component.onCompleted: opening.onOpenOnChanged()
+
         function onOpenOnChanged() {
-            if (Settings.openOn)
+            if (Settings.openOn && !fonts.families.length)
                 lister.running = true;
         }
     }

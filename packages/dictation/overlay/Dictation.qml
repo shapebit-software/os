@@ -154,7 +154,7 @@ Singleton {
             state = "idle";
             if (notice === "Needs a download") {
                 notice = "";
-                Settings.open(Shortcuts.focused, "assistant");
+                Settings.open("assistant");
             } else {
                 notice = "Needs a download";
             }
@@ -162,7 +162,7 @@ Singleton {
             state = "idle";
             if (notice === "No microphone") {
                 notice = "";
-                Settings.open(Shortcuts.focused, "sound");
+                Settings.open("sound");
             } else {
                 notice = "No microphone";
             }

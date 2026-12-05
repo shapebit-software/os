@@ -69,17 +69,10 @@ Extension {
             { label: qsTr("Refresh rate"), detail: display?.label ?? "", kind: "select",
               options: [...new Set(modes.filter(m => m.size === size).map(m => m.rate))].map(r => [`${r} Hz`, r]),
               selected: rate, select: r => Displays.setMode(display.name, `${size}@${r}`) },
-            // Settings goes along to the display mirrored, since its own
-            // screen goes away.
             ...(Displays.all.length > 1 && display ? [{ label: qsTr("Mirror"), kind: "select",
               detail: qsTr("Show on %1 what another display shows").arg(display.label),
               options: [["Off", ""], ...Displays.arranged.filter(d => d.name !== display.name).map(d => [d.label, d.name])],
-              selected: display.mirrorOf, select: n => {
-                  const name = display.name;
-                  Displays.setMirror(name, n);
-                  if (n && Settings.openOn === name)
-                      Settings.openOn = n;
-              } }] : []),
+              selected: display.mirrorOf, select: n => Displays.setMirror(display.name, n) }] : []),
         ] },
         // A computer without a touchpad has only a mouse, and its section says so.
         { id: "mouse", name: Pointer.touchpads.length ? qsTr("Mouse & Touchpad") : qsTr("Mouse"), group: "devices", after: "display",
@@ -127,7 +120,12 @@ Extension {
     // As Settings opens: the display of its screen again, and any mouse or
     // touchpad that came since.
     property Connections opening: Connections {
+        id: opening
         target: Settings
+
+        // As Settings opens, and as this is made with it open, such as after
+        // a reload.
+        Component.onCompleted: opening.onOpenOnChanged()
 
         function onOpenOnChanged() {
             devices.displayName = "";

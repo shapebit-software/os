@@ -117,6 +117,14 @@ the extensions' alone. A row that differs from its default has a Reset of its
 own. A file of an earlier shape is brought up to date once (`legacy`,
 `migrate`).
 
+Settings is a window, not a layer over the desktop
+([SettingsWindow](quickshell/settings/SettingsWindow.qml)): the compositor
+tiles and focuses it as any other, and nothing closes it but the person.
+It has Quickshell's application id, `org.quickshell`, which
+`Compositor.appOf` takes for [settings.desktop](settings.desktop): its name
+and icon in the dock and the window switcher, and its entry in Apps. Closed, it is only hidden, and `Settings.open("")`
+opens it where it was; a caller that means a place passes its section.
+
 Workaround for Qt 6.11: its QML engine's count of unmanaged memory can wrap
 below zero, and it then collects garbage at almost every allocation, which
 froze the shell for seconds. [shell.qml](quickshell/shell.qml) holds 16 MB of

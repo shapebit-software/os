@@ -93,11 +93,7 @@ PanelWindow {
                     required property HyprlandToplevel modelData
                     required property int index
                     readonly property bool picked: Switcher.index === index
-                    readonly property DesktopEntry entry: {
-                        void DesktopEntries.applications.values;
-                        const cls = modelData.lastIpcObject.class;
-                        return cls ? DesktopEntries.heuristicLookup(cls) : null;
-                    }
+                    readonly property DesktopEntry entry: Compositor.appOf(modelData)
 
                     width: 124
                     height: 118

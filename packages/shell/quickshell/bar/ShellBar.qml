@@ -66,10 +66,10 @@ PanelWindow {
         Shell.toggle(panel, at.screen, at.rect, at.edge, at.depth);
     }
 
-    // Whether this bar has the keyboard: not while a panel or Settings,
-    // which take it, is open, nor on the lock screen.
+    // Whether this bar has the keyboard: not while a panel, which takes it,
+    // is open, nor on the lock screen.
     readonly property bool keyboard: Shell.keyboardScreen === (modelData?.name ?? "") && Shell.keyboardBar === name
-        && !Shell.panel && !Settings.openOn && !(Extensions.provided("lock")?.locked ?? false)
+        && !Shell.panel && !(Extensions.provided("lock")?.locked ?? false)
     // The item that last had the keyboard here, which has it again.
     property Item lastFocused: null
 

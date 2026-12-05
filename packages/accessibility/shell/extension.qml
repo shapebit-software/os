@@ -104,7 +104,7 @@ Extension {
             toggle(qsTr("Quick switches on the system bar"), qsTr("Turn these on and off from the bar, as from the login and lock screens"),
                 !!Shell.find("accessibility")?.bar, v => v ? Shell.show("accessibility") : Shell.move("accessibility", "", "", -1)),
             { label: qsTr("Keyboard shortcuts"), detail: qsTr("Every shortcut, as on the keyboard; also Super+/"), value: qsTr("Show"),
-              open: () => { Settings.openOn = ""; Shortcuts.run("help"); } },
+              open: () => Shortcuts.run("help") },
         ] },
     ]
 

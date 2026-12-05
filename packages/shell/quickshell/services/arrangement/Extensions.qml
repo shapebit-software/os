@@ -48,15 +48,12 @@ Singleton {
 
     // Settings shows a page of an extension's, such as from a row of its section,
     // or a section.
-    signal pageAsked(string id)
-    signal sectionAsked(string id)
-
     function openPage(id) {
-        pageAsked(id);
+        Settings.page = id;
     }
 
     function openSection(id) {
-        sectionAsked(id);
+        Settings.open(id);
     }
 
     // A click on a bar off any of its buttons, which extensions hear.

@@ -19,11 +19,7 @@ Extension {
     provides: ({ welcome: () => WelcomeSettings.open("") })
     rows: ({ account: [
         { label: qsTr("Welcome"), detail: qsTr("The network, the browser, and the ways around"), value: qsTr("Open"),
-          open: () => {
-              const screen = Settings.openOn;
-              Settings.openOn = "";
-              WelcomeSettings.open(screen);
-          } },
+          open: () => WelcomeSettings.open(Settings.openOn) },
     ] })
 
     property Component dialog: Component { Welcome {} }

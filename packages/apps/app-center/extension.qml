@@ -52,7 +52,7 @@ Extension {
     provides: ({ "app-details": (screen, app) => {
         Apps.open();
         Apps.show(app);
-        Settings.open(screen, "apps");
+        Settings.open("apps");
         Extensions.openPage("app");
     } })
 

@@ -37,17 +37,11 @@ PanelWindow {
     readonly property real areaWidth: width - reserved[0] - reserved[2] - 2 * Theme.gap
     readonly property real areaHeight: height - reserved[1] - reserved[3] - 2 * Theme.gap
 
-    // A window's application, looked up again when the applications change.
-    function entryOf(window: HyprlandToplevel): DesktopEntry {
-        void DesktopEntries.applications.values;
-        const cls = window?.lastIpcObject.class;
-        return cls ? DesktopEntries.heuristicLookup(cls) : null;
-    }
     function nameOf(window: HyprlandToplevel): string {
-        return entryOf(window)?.name ?? window?.title ?? "";
+        return Compositor.appOf(window)?.name ?? window?.title ?? "";
     }
     function iconOf(window: HyprlandToplevel): string {
-        return Quickshell.iconPath(entryOf(window)?.icon ?? "", "application-x-executable");
+        return Quickshell.iconPath(Compositor.appOf(window)?.icon ?? "", "application-x-executable");
     }
 
     screen: modelData

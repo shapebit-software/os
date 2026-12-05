@@ -215,12 +215,7 @@ Item {
                     readonly property var ipc: modelData.lastIpcObject
                     readonly property int rank: map.order.indexOf(modelData)
                     readonly property rect area: map.preview[rank] ?? map.placeOf(modelData)
-                    // Looked up again when the applications change, since the
-                    // first lookup can come before they are read.
-                    readonly property DesktopEntry entry: {
-                        void DesktopEntries.applications.values;
-                        return ipc.class ? DesktopEntries.heuristicLookup(ipc.class) : null;
-                    }
+                    readonly property DesktopEntry entry: Compositor.appOf(modelData)
                     readonly property string iconSource: Quickshell.iconPath(entry?.icon ?? "", "application-x-executable")
 
                     visible: ipc.at !== undefined

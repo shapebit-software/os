@@ -35,10 +35,7 @@ Singleton {
             return;
         switch (name) {
         case "settings":
-            if (Settings.openOn === focused)
-                Settings.openOn = "";
-            else
-                Settings.open(focused, Settings.section);
+            Settings.toggle();
             break;
         case "bars":
             Shell.focusBars(focused);

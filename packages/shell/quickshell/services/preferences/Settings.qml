@@ -1,13 +1,14 @@
 // The shell's settings, its defaults with the person's changes over them,
-// kept in ~/.config/desktop/shell.json (SettingsFile.qml), and whether the
-// Settings surface is open: the bars, where the items are, the accent, the
-// appearance, the windows' corners, edges, and the space between them, and
-// how the quick actions open. Extensions keep their own (Extension.qml). The
-// shell applies them to itself through Theme, to the compositor when they
-// load and change, and the appearance to applications.
+// kept in ~/.config/desktop/shell.json (SettingsFile.qml): the bars, where
+// the items are, the accent, the appearance, the windows' corners, edges,
+// and the space between them, and how the quick actions open; and where the
+// Settings window is. Extensions keep their own (Extension.qml). The shell
+// applies them to itself through Theme, to the compositor when they load
+// and change, and the appearance to applications.
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import "../arrangement/bars.js" as Bars
 import qs.services
@@ -15,28 +16,52 @@ import qs.services
 Singleton {
     id: settings
 
-    // The screen Settings is open on, by name, and its section; with none,
-    // the first. Both outlive a reload of the shell, as a change of language
-    // makes (packages/language/shell/Locales.qml).
-    property alias openOn: open.openOn
-    property alias section: open.section
+    // Whether Settings is open, its section, with none the first, and its
+    // page, or none: where it opens again. They outlive a reload of the
+    // shell. And the screen it is on, by name, or "" while it is closed,
+    // which SettingsWindow.qml says.
+    property alias shown: kept.shown
+    property alias section: kept.section
+    property alias page: kept.page
+    property string openOn
     PersistentProperties {
-        id: open
+        id: kept
         reloadableId: "settingsOpen"
 
-        property string openOn
+        property bool shown
         property string section
+        property string page
     }
 
-    function open(screen: string, section: string) {
-        settings.section = section;
-        openOn = screen;
+    // Settings is a window, the shell's only one, which the compositor
+    // places and focuses as any other.
+    readonly property HyprlandToplevel window: Hyprland.toplevels.values.find(t => t.wayland?.appId === "org.quickshell") ?? null
+    readonly property bool active: window !== null && Hyprland.activeToplevel === window
+
+    // Opens Settings at a section, or with "" where it was; open already,
+    // it comes to the front.
+    function open(section: string) {
+        if (section) {
+            settings.section = section;
+            page = "";
+        }
+        if (shown && window)
+            Compositor.focusWindow(window.address);
+        shown = true;
+    }
+    function close() {
+        shown = false;
+    }
+    // As Super+I: closes it if it is in front, or else brings it there.
+    function toggle() {
+        if (active)
+            close();
+        else
+            settings.open("");
     }
 
-    // A web page or a folder, in its application; Settings closes, as it
-    // covers the windows.
+    // A web page or a folder, in its application.
     function openLink(url: string) {
-        openOn = "";
         Qt.openUrlExternally(url);
     }
 

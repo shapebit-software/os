@@ -54,11 +54,6 @@ BarPanel {
         Quickshell.execDetached(["systemctl", action]);
     }
 
-    function openSettings(section: string) {
-        dismissed();
-        Settings.open(screenName, section);
-    }
-
     panelWidth: 252
     onDismissed: confirming = ""
 
@@ -125,7 +120,10 @@ BarPanel {
 
             Press {
                 name: qsTr("Settings")
-                onActivated: panel.openSettings("account")
+                onActivated: {
+                    panel.dismissed();
+                    Settings.open("");
+                }
             }
             HoverHandler {
                 id: settingsHover
