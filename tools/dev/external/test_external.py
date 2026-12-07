@@ -16,7 +16,7 @@ PACKAGES = list(discovery.recipes(PACKAGES_DIR.iterdir()))
 
 def test_external_packages_are_discovered():
     assert {p.name for p in PACKAGES} == {"ibm-plex-sans-sc-fonts", "ibm-plex-sans-jp-fonts", "ibm-plex-sans-kr-fonts", "llama-server",
-                                             "sherpa-onnx"}
+                                             "sherpa-onnx", "python-securesystemslib", "python-tuf"}
 
 
 def test_nested_spec_requires_sources(tmp_path):

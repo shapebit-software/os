@@ -10,6 +10,12 @@ Vendor:         ShapeBit
 Source0:        updates.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# os-update checks the update metadata that names the release with The Update
+# Framework's client, and its signatures with cryptography (both ShapeBit's
+# own builds: python-tuf/, python-securesystemslib/).
+Requires:       python3-tuf
+Requires:       python3-securesystemslib
+Requires:       python3-cryptography
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 
