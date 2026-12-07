@@ -19,7 +19,7 @@ ROOT = RELEASE.parent
 # release/'s parts, which import each other by name, each in a folder of its
 # own; and the build's own description of an image archive (images/build/outputs.py):
 # the build comes before the release, so the release may read it, not the reverse.
-PARTS = ("images", "images/desktop", "registry", "sources", "sbom")
+PARTS = ("images", "images/desktop", "registry", "sources", "sbom", "metadata")
 for path in (*(RELEASE / part for part in PARTS), ROOT / "images" / "build"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
@@ -172,8 +172,14 @@ def titles(ref):
     return {layer.get("annotations", {}).get(TITLE) for layer in json.loads(done.stdout).get("layers", [])}
 
 
+def manifest(ref):
+    """The manifest that REF names in a registry, as bytes; None if it is missing."""
+    done = subprocess.run(["skopeo", "inspect", "--raw", f"docker://{ref}"], capture_output=True)
+    return done.stdout if done.returncode == 0 else None
+
+
 def registry_digest(ref):
     """The digest of what REF names in a registry: its manifest's SHA-256, for
     artifacts too, which `skopeo inspect` cannot read; None if it is missing."""
-    done = subprocess.run(["skopeo", "inspect", "--raw", f"docker://{ref}"], capture_output=True)
-    return "sha256:" + hashlib.sha256(done.stdout).hexdigest() if done.returncode == 0 else None
+    raw = manifest(ref)
+    return "sha256:" + hashlib.sha256(raw).hexdigest() if raw is not None else None

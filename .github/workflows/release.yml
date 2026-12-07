@@ -2,8 +2,11 @@
 # tested (release/release.py promote): copies what its record names, by digest,
 # unchanged, to the public desktop:<version>, -sources and -sbom, signs the image
 # with the release image key, checks the signature as computers do, moves
-# desktop:latest to it, and publishes the release. With "Undo", instead moves
-# desktop:latest back to the release before, and marks the last release withdrawn.
+# desktop:latest to it, names it in the update metadata, which computers follow
+# (release/README.md#update-metadata), and publishes the release. With "Undo",
+# instead moves desktop:latest and the metadata back to the release before, and
+# marks the last release withdrawn. "Minimum" is the oldest release computers
+# may go back to; empty, it stays.
 # Runs only by hand, in the environment "Release", which can require a
 # person's approval (Settings > Environments); only its first job has the
 # image key, and only while it promotes. If a step fails, running the workflow
@@ -18,6 +21,10 @@ on:
         description: Undo the last release instead
         type: boolean
         default: false
+      minimum:
+        description: Oldest release computers may go back to (empty keeps it)
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -30,6 +37,8 @@ concurrency:
 env:
   GH_REPO: ${{ github.repository }}
   GH_TOKEN: ${{ github.token }}
+  ENGINE: docker
+  MINIMUM: ${{ inputs.minimum }}
 
 # Named, the shell runs with -o pipefail, so that a failing command piped to
 # tee fails its step; unnamed, it runs with -e alone.
@@ -48,6 +57,9 @@ jobs:
 
       - name: Undo the last release
         if: inputs.undo
+        env:
+          UPDATE_TARGETS_KEY: ${{ secrets.UPDATE_TARGETS_KEY }}
+          UPDATE_ONLINE_KEY: ${{ secrets.UPDATE_ONLINE_KEY }}
         run: release/release.py undo
 
       # release/README.md#signing: the image key is a file only while promote runs.
@@ -55,6 +67,8 @@ jobs:
         if: ${{ !inputs.undo }}
         env:
           IMAGE_KEY: ${{ secrets.RELEASE_IMAGE_KEY }}
+          UPDATE_TARGETS_KEY: ${{ secrets.UPDATE_TARGETS_KEY }}
+          UPDATE_ONLINE_KEY: ${{ secrets.UPDATE_ONLINE_KEY }}
         run: |
           if [ -z "$IMAGE_KEY" ]; then echo "::error::RELEASE_IMAGE_KEY is not set"; exit 1; fi
           install -m 600 /dev/null "$RUNNER_TEMP/image.key"

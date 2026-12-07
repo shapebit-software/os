@@ -5,4 +5,4 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), *(str(HERE / part) for part in ("registry", "images", "images/desktop", "sources", "sbom"))]
+sys.path[:0] = [str(HERE), *(str(HERE / part) for part in ("registry", "images", "images/desktop", "sources", "sbom", "metadata"))]

@@ -1,0 +1,195 @@
+"""The update metadata (README.md#update-metadata): The Update Framework's
+signed files that name the release computers install, desktop:latest, by its
+digest, with its version and the oldest release that may still run. The root
+key signs root.json, offline; the targets key signs targets.json, as a release
+is promoted or undone; the online key signs snapshot.json and timestamp.json,
+which expire within days, so that a computer notices when nobody re-signs
+them, as when someone hides a newer release. Runs where python-tuf is
+installed (release.py runs it in a container of METADATA_IMAGE); this file
+knows only the files in a folder, not where they are published.
+
+Usage: metadata.py root ROOT_KEY TARGETS_PUBLIC ONLINE_PUBLIC DIR
+           a new root.json, signed with ROOT_KEY, asking its passphrase, as 1.root.json in DIR
+       metadata.py name DIR TARGETS_KEY ONLINE_KEY DIGEST LENGTH VERSION [MINIMUM] [--undo]
+           name a release in DIR's files and sign them; --undo allows an older one
+       metadata.py refresh DIR ONLINE_KEY
+           re-sign DIR's snapshot.json and timestamp.json, which expire
+       metadata.py check URL ROOT
+           fetch the files at URL and check them, as computers do, from ROOT; print the release"""
+
+import datetime
+import getpass
+import json
+import pathlib
+import sys
+import tempfile
+
+from cryptography.hazmat.primitives import serialization
+from securesystemslib.signer import CryptoSigner, SSlibKey
+from tuf.api.metadata import MetaFile, Metadata, Root, Snapshot, TargetFile, Targets, Timestamp
+from tuf.api.serialization.json import JSONSerializer
+from tuf.ngclient import Updater
+
+# The one target: the release that computers follow, named as its tag is.
+TARGET = "desktop:latest"
+# How long each file stays valid. The daily job re-signs snapshot and
+# timestamp; root and targets are re-signed by a person and at each release.
+EXPIRY = {"root": 365, "targets": 365, "snapshot": 7, "timestamp": 7}
+SERIALIZER = JSONSerializer(compact=False)
+
+
+def now():
+    return datetime.datetime.now(datetime.UTC).replace(microsecond=0)
+
+
+def expires(role, at):
+    return at + datetime.timedelta(days=EXPIRY[role])
+
+
+def public_key(pem):
+    return SSlibKey.from_crypto(serialization.load_pem_public_key(pem))
+
+
+def signer(pem, password=None):
+    return CryptoSigner(serialization.load_pem_private_key(pem, password))
+
+
+def new_root(root_public, targets_public, online_public, at):
+    """Root version 1: which key signs each file, one signature each. File
+    names carry no versions (consistent_snapshot off), so that the published
+    files keep fixed names; only root's do, as clients ask for N.root.json."""
+    root = Root(expires=expires("root", at), consistent_snapshot=False)
+    for role, key in (("root", root_public), ("targets", targets_public),
+                      ("snapshot", online_public), ("timestamp", online_public)):
+        root.add_key(key, role)
+    return Metadata(root)
+
+
+def load(path, kind):
+    metadata = Metadata.from_file(str(path))
+    if not isinstance(metadata.signed, kind):
+        raise ValueError(f"{path} is not {kind.type} metadata")
+    return metadata
+
+
+def release_of(targets):
+    """The release that targets.json names: digest, version, minimum; None
+    before the first."""
+    target = targets.targets.get(TARGET)
+    if target is None:
+        return None
+    custom = target.unrecognized_fields.get("custom", {})
+    return {"digest": "sha256:" + target.hashes["sha256"], "length": target.length,
+            "version": custom.get("version", ""), "minimum": custom.get("minimum", "")}
+
+
+def newer(version, than):
+    """Whether VERSION, such as 202612071200, comes after THAN."""
+    return len(version) == len(than) and version > than if version.isdigit() and than.isdigit() else False
+
+
+def name(directory, targets_signer, online_signer, digest, length, version, minimum=None, undo=False, at=None):
+    """Name the release DIGEST in DIRECTORY's files: targets.json, then
+    snapshot.json and timestamp.json, each a version on, signed. A release
+    must be newer than the one named, unless it is an undo, which goes back,
+    or the same release again, as when a release is run again after a failure;
+    MINIMUM, the oldest release that may still run, stays unless given, and
+    is never above the release: an undo lowers it to the release it goes
+    back to."""
+    directory, at = pathlib.Path(directory), at or now()
+    algorithm, _, hexdigest = digest.partition(":")
+    if algorithm != "sha256" or len(hexdigest) != 64:
+        raise ValueError(f"not a sha256 digest: {digest}")
+    path = directory / "targets.json"
+    targets = next_version(path, Targets, at)
+    current = release_of(targets.signed)
+    again = current and (current["digest"], current["version"]) == (digest, version)
+    if current and not undo and not again and not newer(version, current["version"]):
+        raise ValueError(f"{version} is not newer than the release named, {current['version']}")
+    kept = (current and current["minimum"]) or version
+    if not minimum:
+        # An undo goes back below a minimum that the withdrawn release raised.
+        minimum = version if undo and newer(kept, version) else kept
+    if newer(minimum, version):
+        raise ValueError(f"the minimum {minimum} is newer than the release {version}")
+    targets.signed.targets[TARGET] = TargetFile(
+        int(length), {"sha256": hexdigest}, TARGET,
+        unrecognized_fields={"custom": {"version": version, "minimum": minimum}})
+    sign(targets, targets_signer, path)
+    refresh(directory, online_signer, at)
+
+
+def refresh(directory, online_signer, at=None):
+    """snapshot.json, naming targets.json's version, and timestamp.json,
+    naming snapshot's, each a version on, signed and valid for days again."""
+    directory, at = pathlib.Path(directory), at or now()
+    targets = load(directory / "targets.json", Targets)
+    path = directory / "snapshot.json"
+    snapshot = next_version(path, Snapshot, at)
+    snapshot.signed.meta["targets.json"] = MetaFile(targets.signed.version)
+    sign(snapshot, online_signer, path)
+    path = directory / "timestamp.json"
+    timestamp = next_version(path, Timestamp, at)
+    timestamp.signed.snapshot_meta = MetaFile(snapshot.signed.version)
+    sign(timestamp, online_signer, path)
+
+
+def next_version(path, kind, at):
+    """The metadata at PATH, a version on, or its first version; valid again
+    for its time from AT."""
+    if path.exists():
+        metadata = load(path, kind)
+        metadata.signed.version += 1
+    else:
+        metadata = Metadata(kind())
+    metadata.signed.expires = expires(kind.type, at)
+    return metadata
+
+
+def sign(metadata, with_signer, path):
+    metadata.signatures.clear()
+    metadata.sign(with_signer)
+    metadata.to_file(str(path), SERIALIZER)
+
+
+def check(url, root, fetcher=None):
+    """The release that the files at URL name, checked as computers check
+    them: from ROOT, each signature, version and expiry; fails otherwise."""
+    with tempfile.TemporaryDirectory() as work:
+        updater = Updater(work, url.rstrip("/") + "/", fetcher=fetcher, bootstrap=pathlib.Path(root).read_bytes())
+        updater.refresh()
+        target = updater.get_targetinfo(TARGET)
+        if target is None:
+            raise ValueError(f"{url} names no {TARGET}")
+        custom = target.unrecognized_fields.get("custom", {})
+        return {"digest": "sha256:" + target.hashes["sha256"], "version": custom.get("version", ""),
+                "minimum": custom.get("minimum", "")}
+
+
+def main(command=None, *args):
+    read = lambda path: pathlib.Path(path).read_bytes()  # noqa: E731
+    if command == "root" and len(args) == 4:
+        root_key, targets_public, online_public, directory = args
+        password = getpass.getpass(f"Passphrase of {root_key}: ").encode()
+        root_signer = signer(read(root_key), password)
+        metadata = new_root(root_signer.public_key, public_key(read(targets_public)),
+                            public_key(read(online_public)), now())
+        sign(metadata, root_signer, pathlib.Path(directory) / "1.root.json")
+    elif command == "name" and len(args) in (6, 7, 8):
+        undo = args[-1] == "--undo"
+        rest = args[:-1] if undo else args
+        if len(rest) not in (6, 7):
+            sys.exit(__doc__)
+        directory, targets_key, online_key, digest, length, version, *minimum = rest
+        name(directory, signer(read(targets_key)), signer(read(online_key)), digest, length, version,
+             minimum[0] if minimum else None, undo)
+    elif command == "refresh" and len(args) == 2:
+        refresh(args[0], signer(read(args[1])))
+    elif command == "check" and len(args) == 2:
+        print(json.dumps(check(*args)))
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

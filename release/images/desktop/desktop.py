@@ -3,8 +3,9 @@ build that the update test moves on to, its sources, and its SBOM, pushed to
 desktop/candidate, and, once its tests pass, its draft release, with notes,
 packages, and a record that names each part by digest; then the channel
 computers update from, desktop:latest: promote the draft's candidate to it, signed
-with the release image key and checked as computers check it; undo the last
-release; and prune what nobody may download any more."""
+with the release image key and checked as computers check it, and named in the
+update metadata, which computers install from; undo the last release; and
+prune what nobody may download any more."""
 
 import contextlib
 import json
@@ -17,6 +18,7 @@ from registry import (CANDIDATES, DESKTOP, INSTALLED_KEY, REVISION_LABEL, TRUST,
                       copy, engine, exists, image_label, log, push_sources, release_record, releases, run,
                       stdout_to_stderr)
 import outputs
+import publish
 import registry
 import sbom
 import sources
@@ -262,6 +264,7 @@ def promote(key):
     if released != digest:
         sys.exit(f"error: {DESKTOP}:{version} is {released}, not the tested {digest}")
     copy(f"docker://{DESKTOP}:{version}", f"docker://{DESKTOP}:latest")
+    publish.name(digest, len(registry.manifest(f"{DESKTOP}@{digest}")), version, os.environ.get("MINIMUM"))
     run("gh", "release", "edit", version, "--draft=false", "--latest", "--target", record["revision"])
     log(f"Released {version} ({digest})")
 
@@ -283,6 +286,9 @@ def undo():
         run("gh", "release", "edit", latest, "--title", latest + WITHDRAWN, "--notes",
             f"**Withdrawn:** installed systems went back to {previous}.\n\n{title['body']}")
     copy(f"docker://{DESKTOP}:{previous}", f"docker://{DESKTOP}:latest")
+    digest = registry.registry_digest(f"{DESKTOP}:{previous}")
+    publish.name(digest, len(registry.manifest(f"{DESKTOP}@{digest}")), previous, os.environ.get("MINIMUM"),
+                 undo=True)
     run("gh", "release", "edit", previous, "--latest")
 
 

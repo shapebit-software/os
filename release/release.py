@@ -6,6 +6,8 @@ images/desktop/desktop.py, images/medium.py, and what they share in registry/reg
 command line.
 
 Usage, for developers and image builds:
+  release.py metadata-root ROOT_KEY TARGETS_PUBLIC ONLINE_PUBLIC
+                                                 the first root of the update metadata, once, by a person
   release.py pull-medium REF MEDIUM           a published medium, with its record, checked
   release.py sbom IMAGE DIR                      IMAGE's SBOM, in SPDX, into DIR
 
@@ -17,8 +19,11 @@ Usage, in the workflows (.github/workflows):
       replace the draft release with this tested candidate's, with its record
   release.py promote KEY
       release the draft's candidate: copy it, its sources and its SBOM to desktop,
-      sign the image with KEY, the sigstore private key, and move latest to it
-  release.py undo                                move latest back to the release before
+      sign the image with KEY, the sigstore private key, move latest to it, and
+      name it in the update metadata, with UPDATE_TARGETS_KEY and UPDATE_ONLINE_KEY;
+      MINIMUM, if set, is the oldest release that may still run
+  release.py undo                                move latest back to the release before, and name it
+  release.py refresh                             re-sign the update metadata that expires, with UPDATE_ONLINE_KEY
   release.py prune                               delete what nobody may download any more
   release.py latest ARCHIVE SOURCES              desktop:latest, by digest, into ARCHIVE, with its
                                                  sources; print DESKTOP_IMAGE= and VERSION=, for GITHUB_ENV
@@ -32,9 +37,10 @@ import pathlib
 import sys
 
 # Its parts, each in a folder of its own, which import each other by name.
-sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent / part) for part in ("registry", "images", "images/desktop", "sbom")]
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent / part) for part in ("registry", "images", "images/desktop", "sbom", "metadata")]
 import desktop  # noqa: E402
 import medium  # noqa: E402
+import publish  # noqa: E402
 import sbom  # noqa: E402
 
 # Each command, with its arguments, and its optional flag.
@@ -45,6 +51,8 @@ COMMANDS = {
     "draft": (2, "--bootstrap", desktop.draft),
     "promote": (1, None, desktop.promote),
     "undo": (0, None, desktop.undo),
+    "refresh": (0, None, publish.refresh),
+    "metadata-root": (3, None, publish.root),
     "prune": (0, "--dry-run", desktop.prune),
     "latest": (2, None, medium.latest),
     "medium": (4, None, medium.push),
