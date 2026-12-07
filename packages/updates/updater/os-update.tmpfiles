@@ -2,3 +2,6 @@
 # session (desktop updates/settings/OsUpdate.qml): there before the first check.
 d /run/os-update 0755 root root -
 f /run/os-update/status.json 0644 root root - {}
+# What os-update learned: the update metadata it trusts, the versions of
+# releases, and the release last named.
+d /var/lib/os-update 0700 root root -

@@ -16,13 +16,16 @@ BuildRequires:  make
 Requires:       python3-tuf
 Requires:       python3-securesystemslib
 Requires:       python3-cryptography
+# The image's version label, when it follows a tag instead.
+Requires:       skopeo
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 
 %description
 os-update checks for and stages system updates with bootc, on a timer and
-when the person asks; the system accepts only updates signed with ShapeBit's
-release image key.
+when the person asks: the release that ShapeBit's signed update metadata
+names; the system accepts only images signed with ShapeBit's release image
+key.
 
 %package shell
 Summary:        Updates in the shell: Settings > Updates
@@ -58,6 +61,7 @@ restart into a new version, the shell extension qs.updates.
 %{_libexecdir}/os-update
 %{_datadir}/containers/registries.d/shapebit-os.yaml
 %{_datadir}/pki/containers/
+%{_datadir}/os-update/
 %{_datadir}/polkit-1/rules.d/50-os-update.rules
 
 %files shell

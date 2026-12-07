@@ -54,6 +54,10 @@ install: ## Install into DESTDIR
 	install -Dm644 updater/os-update.tmpfiles $(usr)/lib/tmpfiles.d/os-update.conf
 	install -Dm644 updater/os-update.rules $(share)/polkit-1/rules.d/50-os-update.rules
 	install -Dm644 trust/release-image.pub $(share)/pki/containers/shapebit-os.pub
+	# The update metadata's first root, which os-update trusts; until
+	# release.py metadata-root writes it, os-update follows the tag (README.md).
+	install -d $(share)/os-update
+	$(if $(wildcard trust/root.json),install -Dm644 trust/root.json $(share)/os-update/root.json)
 	install -Dm644 trust/shapebit-os.yaml $(share)/containers/registries.d/shapebit-os.yaml
 	install -Dm644 trust/policy.json $(DESTDIR)/etc/containers/policy.json
 # What it shows in the shell: its QML, the module qs.updates, in the shell's

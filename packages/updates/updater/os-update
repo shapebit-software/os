@@ -1,58 +1,317 @@
-#!/usr/bin/env bash
-# Downloads and stages the image that the system follows (bootc status shows
-# it; the installer sets ghcr.io/shapebit-software/desktop:latest). The next restart
-# or shutdown installs it; this never restarts. Or goes back: the release
-# before this one, which stays installed, starts at the next restart (bootc
-# rollback). Writes the state for the shell to /run/os-update/status.json
-# (made at boot, os-update.conf; written in place, so the shell's watch on it
-# holds): checking, current, skipped (a metered connection), ready (with the
-# version), back (the previous release starts next), or failed (with the
-# reason); and whether a previous release is there to go back to.
-# Usage: os-update auto|now|rollback (os-update@.service, auto skipping
-# metered connections; os-rollback.service)
-set -euo pipefail
-dir=/run/os-update
+#!/usr/bin/python3
+"""Downloads and stages the release that the system follows; the next restart
+or shutdown installs it; this never restarts. Or goes back: the release before
+this one, which stays installed, starts at the next restart (bootc rollback).
 
-status() {
-  local previous=false
-  bootc status --format=json >"$dir/bootc.json" 2>/dev/null &&
-    previous=$(jq '.status.rollback != null' "$dir/bootc.json") || true
-  jq -n --arg state "$1" --arg version "${2-}" --arg error "${3-}" --argjson previous "$previous" \
-    '{state: $state, version: $version, error: $error, previous: $previous, checked: (now | todate)}' >"$dir/status.json"
+The release: on ShapeBit's image, the one that the signed update metadata
+names (desktop:latest at updates.shapebit.software, checked with The Update
+Framework from the root the image ships, README.md#update-metadata), by
+digest, an older one after an Undo included; a staged release that it no
+longer names is dropped. On another image, as a developer's registry, or
+without a shipped root: whatever the followed tag names (bootc upgrade).
+
+Writes the state for the shell to /run/os-update/status.json (made at boot,
+os-update.tmpfiles; written in place, so the shell's watch on it holds):
+checking, current, skipped (a metered connection), ready (with the version),
+back (the previous release starts next), or failed (with the reason); and
+whether going back is possible: a previous release is there, and the metadata
+allows it: not below its minimum, nor newer than the release it names.
+
+/etc/os-update.conf (TOML) may set image, metadata and root, for tests.
+Usage: os-update auto|now|rollback (os-update@.service, auto skipping
+metered connections; os-rollback.service)"""
+
+import fcntl
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import time
+import tomllib
+
+RUN = pathlib.Path("/run/os-update")
+STATE = pathlib.Path("/var/lib/os-update")
+CONFIG = pathlib.Path("/etc/os-update.conf")
+DEFAULTS = {
+    "image": "ghcr.io/shapebit-software/desktop",
+    "metadata": "https://updates.shapebit.software/",
+    "root": "/usr/share/os-update/root.json",
 }
+TARGET = "desktop:latest"
+# systemd-boot's variable naming the partition it started from: the ESP.
+LOADER_PARTITION = pathlib.Path("/sys/firmware/efi/efivars/LoaderDevicePartUUID-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f")
 
-# One run at a time, whether the timer or Check now started it.
-exec 9>"$dir/lock"
-flock 9
-trap 'status failed "" "$(tail -n 1 "$dir/log" 2>/dev/null)"' ERR
 
-if [[ $1 == rollback ]]; then
-  bootc rollback >"$dir/log" 2>&1
-  status back
-  exit 0
-fi
+def config(path=CONFIG):
+    settings = dict(DEFAULTS)
+    if path.exists():
+        settings.update(tomllib.loads(path.read_text()))
+    return settings
 
-# NetworkManager's Metered: 1 yes, 3 guessed yes.
-metered=$(busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager \
-  org.freedesktop.NetworkManager Metered | cut -d ' ' -f 2)
-if [[ $1 == auto && $metered =~ ^[13]$ ]]; then
-  status skipped
-  exit 0
-fi
 
-status checking
-bootc upgrade --quiet >"$dir/log" 2>&1
-bootc status --format=json >"$dir/bootc.json"
-digest=$(jq -r '.status.staged.image.imageDigest // ""' "$dir/bootc.json")
-if [[ -z $digest ]]; then
-  status current
-  exit 0
-fi
-# bootc's composefs backend does not report the version, so it comes from the
-# image's label, by the digest that was staged. The update is ready whether or
-# not that lookup works; without it, the digest stands in, since the shell
-# announces each version once.
-ref=$(jq -r '.status.staged.image.image.image' "$dir/bootc.json")
-version=$(skopeo inspect --no-tags "docker://${ref%:*}@$digest" \
-  --format '{{index .Labels "org.opencontainers.image.version"}}') || version=${digest:7:12}
-status ready "$version"
+def repository(ref):
+    """REF without its tag or digest."""
+    name = ref.split("@", 1)[0]
+    head, _, tail = name.rpartition("/")
+    return f"{head}/{tail.split(':', 1)[0]}" if head else tail.split(":", 1)[0]
+
+
+def newer(version, than):
+    """Whether VERSION, such as 202612071200, comes after THAN
+    (release/metadata/metadata.py)."""
+    return len(version) == len(than) and version > than if version.isdigit() and than.isdigit() else False
+
+
+def at_least(version, than):
+    return version == than or newer(version, than)
+
+
+def may_go_back(version, target):
+    """Whether the release of VERSION may start again, by what TARGET, the
+    release the metadata names, allows: not below its minimum, nor newer
+    than it, which a withdrawn release is."""
+    if target is None:
+        return True
+    if not version:
+        return False
+    return (not target["minimum"] or at_least(version, target["minimum"])) and at_least(target["version"], version)
+
+
+def os_release_version(path=pathlib.Path("/usr/lib/os-release")):
+    for line in path.read_text().splitlines():
+        if line.startswith("IMAGE_VERSION="):
+            return line.split("=", 1)[1].strip().strip('"')
+    return ""
+
+
+class Records:
+    """What this computer learned, kept in STATE: the versions of releases,
+    by digest, and the release the metadata last named."""
+
+    def __init__(self, directory=STATE):
+        self.directory = pathlib.Path(directory)
+
+    def _read(self, name, default):
+        path = self.directory / name
+        return json.loads(path.read_text()) if path.exists() else default
+
+    def _write(self, name, value):
+        self.directory.mkdir(parents=True, exist_ok=True)
+        path = self.directory / name
+        path.with_suffix(".new").write_text(json.dumps(value, indent=2) + "\n")
+        path.with_suffix(".new").replace(path)
+
+    def version(self, digest):
+        return self._read("versions.json", {}).get(digest, "")
+
+    def remember(self, digest, version):
+        versions = self._read("versions.json", {})
+        if digest and version and versions.get(digest) != version:
+            self._write("versions.json", {**versions, digest: version})
+
+    @property
+    def target(self):
+        return self._read("target.json", None)
+
+    @target.setter
+    def target(self, value):
+        self._write("target.json", value)
+
+
+class Bootc:
+    """The system's releases, through bootc; what commands print goes to LOG."""
+
+    def __init__(self, log):
+        self.log = log
+
+    def run(self, *command, capture=False):
+        done = subprocess.run(command, check=True, text=True,
+                              stdout=subprocess.PIPE if capture else self.log, stderr=self.log)
+        return done.stdout
+
+    def status(self):
+        status = json.loads(self.run("bootc", "status", "--format=json", capture=True)).get("status", {})
+        entry = lambda name: (status.get(name) or {}).get("image") or {}
+        return {
+            **{name: entry(name).get("imageDigest") for name in ("booted", "staged", "rollback")},
+            "image": (entry("booted").get("image") or {}).get("image", ""),
+            "staged_image": (entry("staged").get("image") or {}).get("image", ""),
+            "queued": bool(status.get("rollbackQueued")),
+        }
+
+    def upgrade(self):
+        self.run("bootc", "upgrade", "--quiet")
+
+    def switch(self, ref):
+        self.run("bootc", "switch", "--quiet", ref)
+
+    def rollback(self):
+        self.run("bootc", "rollback")
+
+    def drop_staged(self):
+        """Drop the staged release, keeping the booted one first: the first
+        rollback discards it and queues the previous release, the second
+        takes that back."""
+        self.rollback()
+        self.rollback()
+
+    def free_esp(self):
+        """Remove the boot images (UKIs) of releases that no boot entry
+        names, as one dropped leaves: the ESP holds three, so that a new
+        release could not be staged. Only while nothing is staged, as a staged
+        release's image has no entry yet."""
+        if not LOADER_PARTITION.exists():
+            return
+        uuid = LOADER_PARTITION.read_bytes()[4:].decode("utf-16-le").rstrip("\0").lower()
+        with tempfile.TemporaryDirectory(dir=RUN) as esp:
+            self.run("mount", f"/dev/disk/by-partuuid/{uuid}", esp)
+            try:
+                for path in unreferenced(pathlib.Path(esp)):
+                    print(f"Removing {path.name}, which no boot entry names", file=self.log, flush=True)
+                    path.unlink()
+            finally:
+                self.run("umount", esp)
+
+
+def unreferenced(esp):
+    """bootc's boot images on ESP that no boot entry names; none if there is
+    no entry at all, which is not a state to clean."""
+    named = {pathlib.PurePosixPath(line.split(None, 1)[1].strip()).name
+             for entry in (esp / "loader/entries").glob("*.conf")
+             for line in entry.read_text().splitlines() if line.startswith("uki ") and len(line.split()) > 1}
+    if not named:
+        return []
+    return sorted(path for path in (esp / "EFI/Linux/bootc").glob("bootc_composefs-*.efi") if path.name not in named)
+
+
+def fetch_target(settings, directory=STATE / "metadata", fetcher=None):
+    """The release the update metadata names: digest, version, minimum;
+    checked from the shipped root the first time, then from the one kept."""
+    from tuf.ngclient import Updater
+
+    directory = pathlib.Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    bootstrap = None if (directory / "root.json").exists() else pathlib.Path(settings["root"]).read_bytes()
+    updater = Updater(str(directory), settings["metadata"].rstrip("/") + "/", fetcher=fetcher, bootstrap=bootstrap)
+    updater.refresh()
+    target = updater.get_targetinfo(TARGET)
+    if target is None or "sha256" not in target.hashes:
+        raise RuntimeError(f"The update metadata names no {TARGET}")
+    custom = target.unrecognized_fields.get("custom", {})
+    return {"digest": "sha256:" + target.hashes["sha256"], "version": custom.get("version", ""),
+            "minimum": custom.get("minimum", "")}
+
+
+def follow(bootc, image, target):
+    """Make the release TARGET names the one the next restart starts, as
+    STATE and VERSION: current if it runs, ready if it starts next."""
+    status = bootc.status()
+    if status["queued"]:
+        # Going back is queued, by the person or for an earlier release
+        # that the metadata names; the restart settles it.
+        return ("ready", target["version"]) if status["rollback"] == target["digest"] else ("back", "")
+    if status["staged"] and status["staged"] != target["digest"]:
+        bootc.drop_staged()
+        status = bootc.status()
+    if status["booted"] == target["digest"]:
+        return "current", ""
+    if status["staged"] == target["digest"]:
+        return "ready", target["version"]
+    if status["rollback"] == target["digest"]:
+        bootc.rollback()
+    else:
+        bootc.free_esp()
+        bootc.switch(f"{image}@{target['digest']}")
+    return "ready", target["version"]
+
+
+def upgrade(bootc):
+    """Whatever the followed tag names, as STATE and VERSION."""
+    bootc.upgrade()
+    status = bootc.status()
+    if not status["staged"]:
+        return "current", ""
+    # bootc's composefs backend does not report the version, so it comes from
+    # the image's label; without it, the digest stands in, since the shell
+    # announces each version once.
+    ref = f"{repository(status['staged_image'])}@{status['staged']}"
+    done = subprocess.run(["skopeo", "inspect", "--no-tags", f"docker://{ref}",
+                           "--format", '{{index .Labels "org.opencontainers.image.version"}}'],
+                          text=True, capture_output=True)
+    return "ready", done.stdout.strip() if done.returncode == 0 and done.stdout.strip() else status["staged"][7:19]
+
+
+class Status:
+    def __init__(self, bootc, records, path=RUN / "status.json"):
+        self.bootc, self.records, self.path = bootc, records, path
+
+    def previous(self):
+        try:
+            status = self.bootc.status()
+        except (subprocess.CalledProcessError, ValueError):
+            return False
+        return bool(status["rollback"]) and may_go_back(self.records.version(status["rollback"]), self.records.target)
+
+    def write(self, state, version="", error=""):
+        checked = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        record = {"state": state, "version": version, "error": error, "previous": self.previous(), "checked": checked}
+        with open(self.path, "w") as file:
+            json.dump(record, file)
+
+
+def metered():
+    """NetworkManager's Metered: 1 yes, 3 guessed yes."""
+    done = subprocess.run(["busctl", "get-property", "org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager",
+                           "org.freedesktop.NetworkManager", "Metered"], text=True, capture_output=True)
+    return done.returncode == 0 and done.stdout.split()[-1:] in (["1"], ["3"])
+
+
+def last_line(path):
+    lines = path.read_text(errors="replace").strip().splitlines() if path.exists() else []
+    return lines[-1] if lines else ""
+
+
+def main(command):
+    if command not in ("auto", "now", "rollback"):
+        sys.exit("usage: os-update auto|now|rollback")
+    RUN.mkdir(exist_ok=True)
+    # One run at a time, whether the timer or Check now started it.
+    lock = open(RUN / "lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    settings, records = config(), Records()
+    with open(RUN / "log", "w") as log:
+        bootc = Bootc(log)
+        status = Status(bootc, records)
+        try:
+            booted = bootc.status()
+            records.remember(booted["booted"], os_release_version())
+            if command == "rollback":
+                if not status.previous():
+                    status.write("failed", error="The previous release may no longer run")
+                    return 1
+                bootc.rollback()
+                status.write("back")
+                return 0
+            if command == "auto" and metered():
+                status.write("skipped")
+                return 0
+            status.write("checking")
+            if repository(booted["image"]) == settings["image"] and pathlib.Path(settings["root"]).exists():
+                target = fetch_target(settings)
+                records.target = target
+                records.remember(target["digest"], target["version"])
+                state, version = follow(bootc, settings["image"], target)
+            else:
+                state, version = upgrade(bootc)
+            status.write(state, version)
+            return 0
+        except Exception as error:
+            log.flush()
+            reason = last_line(RUN / "log") if isinstance(error, subprocess.CalledProcessError) else str(error)
+            status.write("failed", error=reason or str(error))
+            return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:2] or [""]))

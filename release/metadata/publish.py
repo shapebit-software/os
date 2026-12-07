@@ -91,12 +91,11 @@ def check(attempts=3, delay=10):
     moments to be served."""
     build_image()
     for attempt in range(1, attempts + 1):
-        with tempfile.TemporaryDirectory() as work:
-            done = run(*engine(), "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}",
-                       "-v", f"{RELEASE / 'metadata'}:/metadata:ro,z",
-                       "-v", f"{TRUSTED_ROOT}:/files/root.json:ro,z", IMAGE,
-                       "python3", "/metadata/metadata.py", "check", URL, "/files/root.json",
-                       capture=True, check=attempt == attempts)
+        done = run(*engine(), "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}",
+                   "-v", f"{RELEASE / 'metadata'}:/metadata:ro,z",
+                   "-v", f"{TRUSTED_ROOT}:/files/root.json:ro,z", IMAGE,
+                   "python3", "/metadata/metadata.py", "check", URL, "/files/root.json",
+                   capture=True, check=attempt == attempts)
         if done.returncode == 0:
             release = json.loads(done.stdout)
             log(f"Computers find {release['version']} ({release['digest']}), minimum {release['minimum']}")
