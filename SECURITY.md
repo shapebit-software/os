@@ -13,5 +13,5 @@ you, unless you prefer otherwise.
 
 ## Supported versions
 
-Only the current release, `ghcr.io/shapebit-software/desktop:stable`, gets security
+Only the current release, `ghcr.io/shapebit-software/desktop:latest`, gets security
 fixes.

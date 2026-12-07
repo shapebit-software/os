@@ -1,10 +1,10 @@
 # Builds the installer medium once a month, or when started by hand, from the
-# released desktop:stable, pinned by digest; its version is that OS version, and
+# released desktop:latest, pinned by digest; its version is that OS version, and
 # there is one medium per OS version. Pushes the medium and its sources to the
 # private medium:<version>, which the test jobs pull, and tests the medium fully.
 # Then, once a person approves it in the environment "Installer", uploads it to
 # the download server with the upload key, which checks it against its record
-# and publishes it (shapebit-software/infra), and moves medium:stable,
+# and publishes it (shapebit-software/infra), and moves medium:latest,
 # which Candidate installs, to it. A build that fails or is not approved stays
 # only as medium:<version>. To fix an installer bug: merge the fix, run
 # Candidate and Release, then run this. Only the build job has the release
@@ -21,7 +21,7 @@ permissions:
   packages: read
 
 # Not os-releases: this one waits for approval, and must not hold up Candidate
-# and Release meanwhile. It pins desktop:stable by digest when it starts.
+# and Release meanwhile. It pins desktop:latest by digest when it starts.
 concurrency:
   group: medium
   cancel-in-progress: false
@@ -65,7 +65,7 @@ jobs:
       # The payload, and its sources; the build starts from the same image, DESKTOP_IMAGE.
       - name: Pull the released system and its sources
         id: system
-        run: release/release.py stable build/desktop.tar "$RUNNER_TEMP/os-sources" | tee -a "$GITHUB_OUTPUT" "$GITHUB_ENV"
+        run: release/release.py latest build/desktop.tar "$RUNNER_TEMP/os-sources" | tee -a "$GITHUB_OUTPUT" "$GITHUB_ENV"
 
       - uses: ./.github/actions/release-keys
         with:
@@ -149,5 +149,5 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/upload-key"
 
-      - name: Move medium:stable to it
-        run: skopeo copy -q --preserve-digests "docker://$MEDIA:$VERSION" "docker://$MEDIA:stable"
+      - name: Move medium:latest to it
+        run: skopeo copy -q --preserve-digests "docker://$MEDIA:$VERSION" "docker://$MEDIA:latest"

@@ -2,7 +2,7 @@
 build that the update test moves on to, its sources, and its SBOM, pushed to
 desktop/candidate, and, once its tests pass, its draft release, with notes,
 packages, and a record that names each part by digest; then the channel
-computers update from, desktop:stable: promote the draft's candidate to it, signed
+computers update from, desktop:latest: promote the draft's candidate to it, signed
 with the release image key and checked as computers check it; undo the last
 release; and prune what nobody may download any more."""
 
@@ -24,7 +24,7 @@ import sources
 
 def commits_since(revision):
     """The commits since REVISION, for the notes; all of them when there is no
-    REVISION, as for a stable image from before the revision label, or when it
+    REVISION, as for a released image from before the revision label, or when it
     is no longer in the history, which started again on 2026-11-23."""
     if revision and run("git", "cat-file", "-e", f"{revision}^{{commit}}", check=False).returncode == 0:
         return run("git", "log", "--oneline", f"{revision}..HEAD", capture=True)
@@ -71,7 +71,7 @@ def package_changes(old, new):
 
 
 def notes(digest, sources_ref, commit, commits, old_packages, new_packages, bootstrap=False):
-    """A release's notes: what it is, and what changed since stable. GitHub's
+    """A release's notes: what it is, and what changed since the latest release. GitHub's
     generated notes list pull requests, and most commits here have none."""
     changes = package_changes(read_packages(old_packages), read_packages(new_packages))
     return "\n".join([
@@ -81,11 +81,11 @@ def notes(digest, sources_ref, commit, commits, old_packages, new_packages, boot
         f"- Sources: `{sources_ref}`",
         f"- Commit: `{commit}`",
         "",
-        "## Commits since stable",
+        "## Commits since the latest release",
         "```",
         commits.strip() or "None",
         "```",
-        "## Packages changed since stable",
+        "## Packages changed since the latest release",
         *(changes or ["None"]),
         "",
     ])  # fmt: skip
@@ -111,12 +111,12 @@ def push_candidate(version, image, image_archive, update_archive):
         sys.exit(f"error: {CANDIDATES}:{version} is {pushed}, not the build's {digest}")
     copy(f"oci-archive:{update_archive}", f"docker://{CANDIDATES}:{version}-update")
     work = pathlib.Path(image_archive).parent
-    stable = image_label(f"{DESKTOP}:stable", VERSION_LABEL) if exists(f"{DESKTOP}:stable") else ""
+    latest = image_label(f"{DESKTOP}:latest", VERSION_LABEL) if exists(f"{DESKTOP}:latest") else ""
     names = sources.collect(image, work / "sources")
-    if stable:
-        before = registry.titles(f"{DESKTOP}:{stable}-sources") or set()
+    if latest:
+        before = registry.titles(f"{DESKTOP}:{latest}-sources") or set()
         new = [name for name in names if name not in before]
-        log("\n  ".join([f"{len(new)} source RPMs new since {stable}:", *new]))
+        log("\n  ".join([f"{len(new)} source RPMs new since {latest}:", *new]))
     push_sources(work / "sources", f"{CANDIDATES}:{version}-sources", f"ShapeBit {version}: sources")
     sbom.generate(image, work / "sbom")
     registry.push(f"{CANDIDATES}:{version}-sbom", sbom.TYPE, f"ShapeBit {version}: SBOM", [work / "sbom" / sbom.FILE])
@@ -136,11 +136,11 @@ def draft(version, digest, bootstrap=False):
     trust = {name: run(*engine(), "run", "--rm", "--network", "none", "--entrypoint", "cat", candidate_ref, path,
                        capture=True) for name, path in TRUST.items()}  # fmt: skip
     new = packages(candidate_ref)
-    old, stable = "", None
-    if exists(f"{DESKTOP}:stable"):
-        old = packages(f"{DESKTOP}:stable")
-        stable = image_label(f"{DESKTOP}:stable", REVISION_LABEL)
-    commits = commits_since(stable)
+    old, latest = "", None
+    if exists(f"{DESKTOP}:latest"):
+        old = packages(f"{DESKTOP}:latest")
+        latest = image_label(f"{DESKTOP}:latest", REVISION_LABEL)
+    commits = commits_since(latest)
     record = candidate_record(version, revision, digest, registry.registry_digest(f"{CANDIDATES}:{version}-sources"),
                               registry.registry_digest(f"{CANDIDATES}:{version}-sbom"), trust)
     text = notes(digest, f"{DESKTOP}:{version}-sources", revision, commits, old, new, bootstrap)
@@ -170,7 +170,7 @@ def latest_release(releases):
 
 
 def previous_release(releases, version):
-    """The release that stable goes back to from VERSION: the newest one before
+    """The release that latest goes back to from VERSION: the newest one before
     it that was not withdrawn."""
     return max((r["tagName"] for r in releases if not r["isDraft"] and r["tagName"] < version
                 and not r["name"].endswith(WITHDRAWN)), default=None)
@@ -235,7 +235,7 @@ def verify(ref, policy, registries_d, work):
 
 def promote(key):
     """The draft's candidate, unchanged, as the release desktop:<version>, signed with
-    KEY, then desktop:stable, which computers update from. The sources and the SBOM
+    KEY, then desktop:latest, which computers update from. The sources and the SBOM
     go first, so that they are public before the image is. Promotion never
     re-signs boot files: a development build can never become a release."""
     version = draft_version(releases())
@@ -261,13 +261,13 @@ def promote(key):
                    capture=True).strip()
     if released != digest:
         sys.exit(f"error: {DESKTOP}:{version} is {released}, not the tested {digest}")
-    copy(f"docker://{DESKTOP}:{version}", f"docker://{DESKTOP}:stable")
+    copy(f"docker://{DESKTOP}:{version}", f"docker://{DESKTOP}:latest")
     run("gh", "release", "edit", version, "--draft=false", "--latest", "--target", record["revision"])
     log(f"Released {version} ({digest})")
 
 
 def undo():
-    """stable back to the release before the latest, which is marked withdrawn,
+    """latest back to the release before it, which is marked withdrawn,
     and computers take it as their next update. Withdrawn first: until the
     previous release is the latest, a repeat of this still finds the withdrawn
     one, so running it again finishes the job."""
@@ -282,20 +282,20 @@ def undo():
     if not title["name"].endswith(WITHDRAWN):
         run("gh", "release", "edit", latest, "--title", latest + WITHDRAWN, "--notes",
             f"**Withdrawn:** installed systems went back to {previous}.\n\n{title['body']}")
-    copy(f"docker://{DESKTOP}:{previous}", f"docker://{DESKTOP}:stable")
+    copy(f"docker://{DESKTOP}:{previous}", f"docker://{DESKTOP}:latest")
     run("gh", "release", "edit", previous, "--latest")
 
 
 def prune(dry_run=False):
-    """Every version of os but stable's and the release before it (Undo's
+    """Every version of desktop but latest's and the release before it (Undo's
     target), each with its sources, SBOM and signature. Moving a tag deletes
     nothing, and a version stays downloadable by its digest until it is
     deleted. Deleting needs this repository's Admin role on the package;
     deleted versions can be restored for 30 days."""
-    stable = image_label(f"{DESKTOP}:stable", VERSION_LABEL)
-    previous = previous_release(releases(), stable)
-    keep = ["stable"]
-    for version in filter(None, (stable, previous)):
+    latest = image_label(f"{DESKTOP}:latest", VERSION_LABEL)
+    previous = previous_release(releases(), latest)
+    keep = ["latest"]
+    for version in filter(None, (latest, previous)):
         if version == previous and not exists(f"{DESKTOP}:{version}"):
             continue
         keep += [version, f"{version}-sources"]

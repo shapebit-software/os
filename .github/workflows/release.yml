@@ -2,12 +2,12 @@
 # tested (release/release.py promote): copies what its record names, by digest,
 # unchanged, to the public desktop:<version>, -sources and -sbom, signs the image
 # with the release image key, checks the signature as computers do, moves
-# desktop:stable to it, and publishes the release. With "Undo", instead moves
-# desktop:stable back to the release before, and marks the last release withdrawn.
+# desktop:latest to it, and publishes the release. With "Undo", instead moves
+# desktop:latest back to the release before, and marks the last release withdrawn.
 # Runs only by hand, in the environment "Release", which can require a
 # person's approval (Settings > Environments); only its first job has the
 # image key, and only while it promotes. If a step fails, running the workflow
-# again finishes the job. Then it deletes the versions of os that are no longer
+# again finishes the job. Then it deletes the versions of desktop that are no longer
 # needed (release.py prune).
 name: Release
 
@@ -75,5 +75,5 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/runner
-      - name: Delete the versions of os that are no longer needed
+      - name: Delete the versions of desktop that are no longer needed
         run: release/release.py prune

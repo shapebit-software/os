@@ -228,7 +228,7 @@ def recorded(file, key):
 
 def checks_medium(medium):
     """Whether `make disk` checks MEDIUM: only one built from this tree's commit.
-    A published medium, such as the stable one the update test installs, was
+    A published medium, such as the latest one the update test installs, was
     checked by its own release; this tree's checks may expect what it predates."""
     return recorded(medium, "revision") == setting("IMAGE_REVISION")
 

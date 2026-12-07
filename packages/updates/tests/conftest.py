@@ -1,6 +1,6 @@
 """The update test (README.md). Two builds go to the local registry under
 their own tags: next (--next), newer than the installed one (in Candidate,
-the candidate, and the installed one is stable), and next2 (--next2), newer
+the candidate, and the installed one is the latest release), and next2 (--next2), newer
 still. Moving the tag that the system follows (DEV_UPDATE_REF's) to one of
 them is what publishing a build does."""
 

@@ -50,7 +50,7 @@ def test_notes_name_the_build_and_its_changes():
 def test_notes_say_when_nothing_changed():
     notes = desktop.notes(DIGEST, SOURCES, "abc123", "", "a 1-1\n", "a 1-1\n")
     assert "```\nNone\n```" in notes
-    assert notes.endswith("## Packages changed since stable\nNone\n")
+    assert notes.endswith("## Packages changed since the latest release\nNone\n")
 
 
 def test_notes_of_a_bootstrap_say_that_no_update_tested_it():
@@ -87,7 +87,7 @@ def test_notes_list_the_commits_since_stables(tmp_path, monkeypatch):
 
 
 def test_notes_list_every_commit_when_stables_is_gone_or_unknown(tmp_path, monkeypatch):
-    # The history started again on 2026-11-23; the stable image names a commit
+    # The history started again on 2026-11-23; the latest release names a commit
     # from before.
     git_history(tmp_path, "first", "second")
     monkeypatch.chdir(tmp_path)

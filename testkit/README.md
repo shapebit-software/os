@@ -118,7 +118,7 @@ their needles.
 it boots the medium in QEMU with an empty disk of `DISK_SIZE`, runs the
 medium's tests, and installs through `installerctl`, the command-line client
 of the installer's D-Bus interface. It tests only a medium built from the
-tree's commit: a published one, such as the stable medium that the update
+tree's commit: a published one, such as the latest medium that the update
 test installs, was tested by its own release. It never builds a disk any
 other way. `make medium-vm` opens the same machine in a window.
 
@@ -153,7 +153,7 @@ bootc switch 10.0.2.2:5000/shapebit-desktop:dev
 ```
 
 **Real hardware.** A medium built locally is signed with the development
-keys; later updates from `stable` would need the release keys enrolled too.
+keys; later updates from `latest` would need the release keys enrolled too.
 Write `build/medium.img` to a USB drive of at least 8 GB with `dd`, and
 install as the [guide](../guide/Install.md) says. To run the system
 tests on it, log in on a console (Ctrl+Alt+F3), connect to the network, allow
@@ -167,9 +167,9 @@ installation.
 | Workflow | Starts | Does |
 | --- | --- | --- |
 | Verification | Every push and pull request | Lint, validation, and the unit and integration tests of the packages the change touches ([changed.py](../tools/dev/changed/changed.py)), then, when the image's inputs change, the image's system tests with a throwaway key; each stage only if the one before passed |
-| Candidate | Weekly (Monday, UTC), or by hand | Builds the image without a cache, signed with the release keys, with its sources and SBOM; installs `stable` with `medium:stable`, updates it to the candidate, runs the system tests and openQA's desktop modules (`FLOW=update`); if all pass, drafts the release |
-| Release | By hand | Copies the candidate to `desktop:<version>`, signs it, and moves `desktop:stable` to it, or undoes the last release; then prunes ([release](../release/README.md)) |
-| Medium | Monthly (the 1st, UTC), or by hand | Builds the installer from `desktop:stable`, runs the system tests and openQA in full (`FLOW=install`), and after approval publishes it |
+| Candidate | Weekly (Monday, UTC), or by hand | Builds the image without a cache, signed with the release keys, with its sources and SBOM; installs `latest` with `medium:latest`, updates it to the candidate, runs the system tests and openQA's desktop modules (`FLOW=update`); if all pass, drafts the release |
+| Release | By hand | Copies the candidate to `desktop:<version>`, signs it, and moves `desktop:latest` to it, or undoes the last release; then prunes ([release](../release/README.md)) |
+| Medium | Monthly (the 1st, UTC), or by hand | Builds the installer from `desktop:latest`, runs the system tests and openQA in full (`FLOW=install`), and after approval publishes it |
 
 A change touches the packages with changed files, and those that depend on
 them: whose specs require them, or whose tests read their files. Every

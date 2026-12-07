@@ -20,11 +20,11 @@ MEDIUM_FILE, RECORD_FILE = "shapebit-medium.img.xz", "shapebit-medium.img.json"
 SOURCES_TAR = "shapebit-medium-sources.tar"
 
 
-def stable(image_archive, sources_dir):
+def latest(image_archive, sources_dir):
     """The released OS that a medium carries, pinned by digest so that a
     release meanwhile cannot change what is built; there is one medium per
     OS version. Its sources save downloading most of the medium's."""
-    image = f"{DESKTOP}@{registry.registry_digest(f'{DESKTOP}:stable')}"
+    image = f"{DESKTOP}@{registry.registry_digest(f'{DESKTOP}:latest')}"
     version = image_label(image, VERSION_LABEL)
     if exists(f"{MEDIA}:{version}"):
         sys.exit(f"error: {MEDIA}:{version} exists: there is one medium per OS version; release a new one first")

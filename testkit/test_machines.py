@@ -106,7 +106,7 @@ def test_a_record_value_comes_from_the_file_beside(build):
 
 
 def test_only_a_medium_of_this_commit_is_checked(build, monkeypatch):
-    # The update test installs the stable medium, which an older commit built.
+    # The update test installs the latest medium, which an older commit built.
     monkeypatch.setenv("IMAGE_REVISION", "abc")
     (build / "medium.img.json").write_text(json.dumps({"revision": "abc"}))
     assert machines.checks_medium(build / "medium.img")

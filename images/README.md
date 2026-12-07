@@ -29,7 +29,7 @@ fedora-bootc
 | [build/](build/) | What every image's build shares: [rpms.sh](build/rpms.sh) builds ShapeBit's packages from their folders, with the rpmlint findings that are accepted ([rpmlint.toml](build/rpmlint.toml)); [outputs.py](build/outputs.py) says what an image archive is (its digest, its labels) and records a medium made from one, which the tests ([testkit](../testkit/README.md)) and [release/](../release/README.md) read. |
 
 CI tags the sealed OS `desktop/candidate:<version>`; once its tests pass,
-Release copies it, unchanged, to `desktop:<version>` and `desktop:stable`
+Release copies it, unchanged, to `desktop:<version>` and `desktop:latest`
 ([release](../release/README.md)). How the built OS is tested is in
 [`testkit/`](../testkit/README.md); the development image's own scripts are
 in [`tools/`](../tools/README.md). The commands are in the

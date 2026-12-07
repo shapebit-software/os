@@ -17,10 +17,10 @@ Usage, in the workflows (.github/workflows):
       replace the draft release with this tested candidate's, with its record
   release.py promote KEY
       release the draft's candidate: copy it, its sources and its SBOM to desktop,
-      sign the image with KEY, the sigstore private key, and move stable to it
-  release.py undo                                move stable back to the release before
+      sign the image with KEY, the sigstore private key, and move latest to it
+  release.py undo                                move latest back to the release before
   release.py prune                               delete what nobody may download any more
-  release.py stable ARCHIVE SOURCES              desktop:stable, by digest, into ARCHIVE, with its
+  release.py latest ARCHIVE SOURCES              desktop:latest, by digest, into ARCHIVE, with its
                                                  sources; print DESKTOP_IMAGE= and VERSION=, for GITHUB_ENV
   release.py medium VERSION MEDIUM_IMAGE MEDIUM OS_SOURCES
       push a built medium and its sources to medium
@@ -46,7 +46,7 @@ COMMANDS = {
     "promote": (1, None, desktop.promote),
     "undo": (0, None, desktop.undo),
     "prune": (0, "--dry-run", desktop.prune),
-    "stable": (2, None, medium.stable),
+    "latest": (2, None, medium.latest),
     "medium": (4, None, medium.push),
     "medium-files": (2, None, medium.files),
 }

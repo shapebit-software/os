@@ -1,4 +1,4 @@
-"""desktop.py, the stable channel: what promote, undo and prune decide, on made-up
+"""desktop.py, the latest release: what promote, undo and prune decide, on made-up
 releases and package versions, without registries or GitHub."""
 
 import json
@@ -42,16 +42,16 @@ def test_a_signature_is_beside_the_image_it_signs():
 
 
 VERSIONS = [
-    {"id": 1, "name": "sha256:new", "tags": ["stable", "202611120300"]},
+    {"id": 1, "name": "sha256:new", "tags": ["latest", "202611120300"]},
     {"id": 2, "name": "sha256:new-src", "tags": ["202611120300-sources"]},
     {"id": 3, "name": "sha256:prev", "tags": ["202611051112", "candidate"]},
     {"id": 4, "name": "sha256:prev-src", "tags": ["202611051112-sources"]},
-    {"id": 5, "name": "sha256:old", "tags": ["202611031907", "stable-previous"]},
+    {"id": 5, "name": "sha256:old", "tags": ["202611031907"]},
     {"id": 6, "name": "sha256:loose", "tags": []},
     {"id": 7, "name": "sha256:child", "tags": []},
     {"id": 8, "name": "sha256:sig", "tags": ["sha256-new.sig"]},
 ]
-KEEP = ["stable", "202611120300", "202611120300-sources", "202611051112", "202611051112-sources", "sha256-new.sig"]
+KEEP = ["latest", "202611120300", "202611120300-sources", "202611051112", "202611051112-sources", "sha256-new.sig"]
 
 
 def test_prune_keeps_the_tagged_versions_and_deletes_the_rest_untagged_too():

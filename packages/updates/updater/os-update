@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Downloads and stages the image that the system follows (bootc status shows
-# it; the installer sets ghcr.io/shapebit-software/desktop:stable). The next restart
+# it; the installer sets ghcr.io/shapebit-software/desktop:latest). The next restart
 # or shutdown installs it; this never restarts. Or goes back: the release
 # before this one, which stays installed, starts at the next restart (bootc
 # rollback). Writes the state for the shell to /run/os-update/status.json

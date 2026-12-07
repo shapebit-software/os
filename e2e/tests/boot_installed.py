@@ -1,6 +1,6 @@
 """The first boot of the installed system: the splash shows the logo, not boot
 messages; the TPM unlocks it with no prompt; and the login screen appears.
-The update flow boots the stable release, whose screens its own release
+The update flow boots the latest release, whose screens its own release
 tested: there, only the state underneath counts."""
 
 import json

@@ -15,7 +15,7 @@ the jobs that only release run it on the runner, without the development image.
 | Path | What it is |
 | --- | --- |
 | `release.py` | The command line that the workflows call; only that. |
-| [images/desktop/](images/desktop/desktop.py) | The desktop, in order: a candidate pushed to `desktop/candidate` with its sources and SBOM, then its draft release, notes, and record; then `desktop:stable`, which computers update from: promote (sign, verify as computers do), undo, prune. |
+| [images/desktop/](images/desktop/desktop.py) | The desktop, in order: a candidate pushed to `desktop/candidate` with its sources and SBOM, then its draft release, notes, and record; then `desktop:latest`, which computers update from: promote (sign, verify as computers do), undo, prune. |
 | [images/medium.py](images/medium.py) | The installer medium: the desktop it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
 | [registry/](registry/registry.py) | What they share: the GHCR packages, the trust files, commands, skopeo copies, OCI artifacts of plain files, pushed and pulled with [ORAS](https://oras.land) from its pinned image, registry digests, GitHub's releases. |
 | [keys.sh](keys.sh) | Makes the release image key once ([Signing](#signing)). |
@@ -28,20 +28,20 @@ ShapeBit is a rolling release. A version is the time its build started, in
 UTC, such as `202610301530`, recorded as `IMAGE_VERSION` in
 `/usr/lib/os-release` and in the image label
 `org.opencontainers.image.version`; local builds are `dev`. Installed systems
-update from `ghcr.io/shapebit-software/desktop:stable`, which the installer
+update from `ghcr.io/shapebit-software/desktop:latest`, which the installer
 records.
 
 | Package on GHCR | Visibility | Tags | Holds |
 | --- | --- | --- | --- |
-| `desktop` | Public | `stable`, `<version>`, `-sources`, `-sbom` | Released images; computers update from `stable` |
+| `desktop` | Public | `latest`, `<version>`, `-sources`, `-sbom` | Released images only; computers update from `latest` |
 | `desktop/candidate` | Private | `<version>`, `-sources`, `-update` | Images under test, and the build the update test moves on to |
-| `medium` | Private | `<version>`, `-sources`, `stable` | Installer media as OCI artifacts; `stable` is the one on the download site |
+| `medium` | Private | `<version>`, `-sources`, `latest` | Released installer media as OCI artifacts; `latest` is the one on the download site |
 | `foundation` | Private | `<commit>`, `latest` | The foundation that CI builds on ([images](../images/README.md#foundation)) |
 | `development` | Private | `<commit>`, `latest` | The development image that CI and developers work in |
 
 The private packages give this repository's Actions write access (Package
 settings > Manage Actions access). Each Release deletes the versions of `desktop`
-other than `stable`'s and the one before, with their sources, SBOMs and
+other than `latest`'s and the one before, with their sources, SBOMs and
 signatures (`release.py prune`).
 
 ## Steps
@@ -49,7 +49,7 @@ signatures (`release.py prune`).
 1. **Build.** Weekly or by hand, a fresh build picks up Fedora's updates and
    is signed with the release keys ([images](../images/README.md#keys)).
 2. **Test** on the path installed computers take: the published installer
-   installs `stable`, which updates to the candidate
+   installs `latest`, which updates to the candidate
    ([Testing](../README.md#testing)). Only a build that passes everything
    gets a draft release: its notes, its packages, and its record
    (`record.json`), which names the image, its sources and its SBOM by digest,
@@ -59,15 +59,15 @@ signatures (`release.py prune`).
 4. **Release.** A person starts Release, which copies what the record names,
    unchanged, to its version, signs the image with the release image key,
    checks the signature as computers do, with the policy and key from the
-   record, moves `stable` to it, and publishes
+   record, moves `latest` to it, and publishes
    the notes. Computers accept updates only with that signature
    ([packages/updates](../packages/updates/README.md#signed-updates)).
    Promotion never re-signs boot files.
-5. **Undo, if needed.** `stable` moves back to the release before, which is
+5. **Undo, if needed.** `latest` moves back to the release before, which is
    marked **withdrawn**, and computers take it as their next update. A
    withdrawn build can't be released again.
 
-One installer is built per release, monthly, from `stable`, tested in full,
+One installer is built per release, monthly, from `latest`, tested in full,
 and published after approval to
 [download.shapebit.software](https://download.shapebit.software/shapebit-medium.img.xz).
 To fix the installer, a new release comes first.
