@@ -12,6 +12,7 @@ import contextlib
 import json
 import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 import time
@@ -92,33 +93,43 @@ def check(attempts=3, delay=10):
     moments to be served."""
     build_image()
     for attempt in range(1, attempts + 1):
-        done = run(*engine(), "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}",
-                   "-v", f"{RELEASE / 'metadata'}:/metadata:ro,z",
-                   "-v", f"{TRUSTED_ROOT}:/files/root.json:ro,z", IMAGE,
-                   "python3", "/metadata/metadata.py", "check", URL, "/files/root.json",
-                   capture=True, check=attempt == attempts)
+        done = subprocess.run([*engine(), "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}",
+                               "-v", f"{RELEASE / 'metadata'}:/metadata:ro,z",
+                               "-v", f"{TRUSTED_ROOT}:/files/root.json:ro,z", IMAGE,
+                               "python3", "/metadata/metadata.py", "check", URL, "/files/root.json"],
+                              text=True, stdout=subprocess.PIPE)
         if done.returncode == 0:
             release = json.loads(done.stdout)
             log(f"Computers find {release['version']} ({release['digest']}), minimum {release['minimum']}")
             return release
+        if attempt == attempts:
+            sys.exit(f"error: computers would not find a release at {URL}")
         time.sleep(delay)
+
+
+def published():
+    """Whether the release update-metadata exists."""
+    return subprocess.run(["gh", "release", "view", TAG], capture_output=True).returncode == 0
 
 
 def root(root_key, release_public, renewal_public):
     """The first root.json: signed with ROOT_KEY, which asks its passphrase,
     trusting the release and renewal keys; written for the image to ship, to
     commit, and published as 1.root.json in the release update-metadata,
-    which this makes."""
-    if TRUSTED_ROOT.exists():
-        sys.exit(f"error: {TRUSTED_ROOT} exists; a new root is version 2, signed by both roots")
-    build_image()
+    which this makes. Run again, it publishes the root it wrote, unchanged:
+    a new root is version 2, signed by both roots."""
     with tempfile.TemporaryDirectory() as work:
-        metadata(work, "root", f"/files/{pathlib.Path(root_key).name}", f"/files/{pathlib.Path(release_public).name}",
-                 f"/files/{pathlib.Path(renewal_public).name}", "/work",
-                 files=(root_key, release_public, renewal_public), interactive=sys.stdin.isatty())
         first = pathlib.Path(work) / "1.root.json"
-        TRUSTED_ROOT.write_bytes(first.read_bytes())
-        if run("gh", "release", "view", TAG, check=False, capture=True).returncode == 0:
+        if TRUSTED_ROOT.exists():
+            log(f"Publishing {TRUSTED_ROOT.relative_to(ROOT)}, which exists, unchanged")
+            first.write_bytes(TRUSTED_ROOT.read_bytes())
+        else:
+            build_image()
+            metadata(work, "root", f"/files/{pathlib.Path(root_key).name}",
+                     f"/files/{pathlib.Path(release_public).name}", f"/files/{pathlib.Path(renewal_public).name}",
+                     "/work", files=(root_key, release_public, renewal_public), interactive=sys.stdin.isatty())
+            TRUSTED_ROOT.write_bytes(first.read_bytes())
+        if published():
             upload(work, ["1.root.json"])
         else:
             run("gh", "release", "create", TAG, "--prerelease", "--latest=false", "--title", TITLE,
