@@ -167,6 +167,11 @@ clean: ## Remove build outputs, or only those of STAGE, a folder of build/ (STAG
 # only the host's make gives the development image those (dev container --desktop).
 DESKTOP_GOALS := vm medium-vm simulate devices
 
+# The keys need only openssl, so this runs where make runs, without an image.
+release-key: ## Generate the missing release keys once, in KEYS_DIR outside build/; store them safely
+	KEYS_DIR=$(abspath $(KEYS_DIR)) SIGNING_KEY=release images/seal/keys.sh --release
+	KEYS_DIR=$(abspath $(KEYS_DIR)) release/keys.sh
+
 ifndef IN_DEV_IMAGE
 # On the host: the development image, then every other goal in it, all in one
 # run of make there; the VMs' windows on the host session's display, and
@@ -198,7 +203,7 @@ enter: development ## Open a shell in the development image
 setup: ## Prepare this computer: what it lacks, the sbd launcher, the engine, the VM devices' rule, the development image
 	$(if $(filter environment command,$(firstword $(origin ENGINE))),,env -u ENGINE) tools/dev/setup/install.sh $(if $(YES),--yes)
 
-GOALS := $(filter-out help help-all foundation development enter setup clean,$(MAKECMDGOALS))
+GOALS := $(filter-out help help-all foundation development enter setup clean release-key,$(MAKECMDGOALS))
 ifneq ($(GOALS),)
 .PHONY: $(GOALS)
 $(firstword $(GOALS)): development
@@ -427,10 +432,6 @@ test-system-update: $(call need,disk update-builds) ## On a disposable clone: up
 
 test-e2e: ## Run the end-to-end tests of the built medium itself, with openQA (FLOW=install|update)
 	$(DEV) e2e $(FLOW) $(if $(filter update,$(FLOW)),$(UPDATE_ARCHIVE))
-
-release-key: ## Generate the missing release keys once, in KEYS_DIR outside build/; store them safely
-	images/seal/keys.sh --release
-	release/keys.sh
 
 # The signing keys.
 $(KEYS) &:
