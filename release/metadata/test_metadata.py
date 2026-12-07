@@ -32,20 +32,20 @@ class Folder(FetcherInterface):
 
 @pytest.fixture
 def keys():
-    return {role: CryptoSigner.generate_ed25519() for role in ("root", "targets", "online")}
+    return {role: CryptoSigner.generate_ed25519() for role in ("root", "release", "renewal")}
 
 
 @pytest.fixture
 def published(tmp_path, keys):
     """A folder with root.json version 1, as metadata.py root makes it."""
-    root = metadata.new_root(keys["root"].public_key, keys["targets"].public_key, keys["online"].public_key,
+    root = metadata.new_root(keys["root"].public_key, keys["release"].public_key, keys["renewal"].public_key,
                              metadata.now())
     metadata.sign(root, keys["root"], tmp_path / "1.root.json")
     return tmp_path
 
 
 def name(directory, keys, digest=DIGEST, version="202612071200", minimum=None, undo=False, at=None):
-    metadata.name(directory, keys["targets"], keys["online"], digest, 1834, version, minimum, undo, at)
+    metadata.name(directory, keys["release"], keys["renewal"], digest, 1834, version, minimum, undo, at)
 
 
 def check(directory):
@@ -108,12 +108,12 @@ def test_refreshing_keeps_the_release_valid_for_days_more(published, keys):
     name(published, keys, at=week_ago)
     with pytest.raises(exceptions.ExpiredMetadataError):
         check(published)
-    metadata.refresh(published, keys["online"])
+    metadata.refresh(published, keys["renewal"])
     assert check(published)["digest"] == DIGEST
 
 
 def test_a_release_named_with_another_key_is_refused(published, keys):
-    name(published, {**keys, "targets": CryptoSigner.generate_ed25519()})
+    name(published, {**keys, "release": CryptoSigner.generate_ed25519()})
     with pytest.raises(exceptions.UnsignedMetadataError):
         check(published)
 

@@ -6,7 +6,7 @@ images/desktop/desktop.py, images/medium.py, and what they share in registry/reg
 command line.
 
 Usage, for developers and image builds:
-  release.py metadata-root ROOT_KEY TARGETS_PUBLIC ONLINE_PUBLIC
+  release.py metadata-root ROOT_KEY RELEASE_PUBLIC RENEWAL_PUBLIC
                                                  the first root of the update metadata, once, by a person
   release.py pull-medium REF MEDIUM           a published medium, with its record, checked
   release.py sbom IMAGE DIR                      IMAGE's SBOM, in SPDX, into DIR
@@ -17,13 +17,13 @@ Usage, in the workflows (.github/workflows):
       moves on to, its sources and its SBOM; print its digest=, for GITHUB_OUTPUT
   release.py draft VERSION DIGEST [--bootstrap]
       replace the draft release with this tested candidate's, with its record
-  release.py promote KEY
+  release.py promote
       release the draft's candidate: copy it, its sources and its SBOM to desktop,
-      sign the image with KEY, the sigstore private key, move latest to it, and
-      name it in the update metadata, with UPDATE_TARGETS_KEY and UPDATE_ONLINE_KEY;
-      MINIMUM, if set, is the oldest release that may still run
+      move latest to it, and name it in the update metadata, with RELEASE_KEY and
+      RENEWAL_KEY; MINIMUM, if set, is the oldest release that may still run
   release.py undo                                move latest back to the release before, and name it
-  release.py refresh                             re-sign the update metadata that expires, with UPDATE_ONLINE_KEY
+                                                 (RELEASE_KEY, RENEWAL_KEY, MINIMUM)
+  release.py refresh                             re-sign the update metadata that expires, with RENEWAL_KEY
   release.py prune                               delete what nobody may download any more
   release.py latest ARCHIVE SOURCES              desktop:latest, by digest, into ARCHIVE, with its
                                                  sources; print DESKTOP_IMAGE= and VERSION=, for GITHUB_ENV
@@ -49,7 +49,7 @@ COMMANDS = {
     "sbom": (2, None, sbom.generate),
     "candidate": (4, None, desktop.candidate),
     "draft": (2, "--bootstrap", desktop.draft),
-    "promote": (1, None, desktop.promote),
+    "promote": (0, None, desktop.promote),
     "undo": (0, None, desktop.undo),
     "refresh": (0, None, publish.refresh),
     "metadata-root": (3, None, publish.root),

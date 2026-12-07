@@ -1,6 +1,6 @@
 # Updates
 
-os-update, its timer, who may run it, and which updates the system accepts:
+os-update, its timer, who may run it, and the update metadata's root it trusts:
 the package `shapebit-updates`.
 
 `os-update.timer` runs `os-update`
@@ -19,20 +19,6 @@ and which the metadata may refuse,
 and the previous release starts at the next restart. The TPM unlocks the new release without
 re-enrollment ([packages/boot](../boot/README.md)).
 
-## Signed updates
-
-The system accepts an image from `ghcr.io/shapebit-software/desktop` only with a
-sigstore signature by ShapeBit's release image key, whatever starts the
-download: `policy.json`, which containers read from `/etc/containers/` before
-containers-common's in `/usr` (there are no drop-ins), requires it, with the
-key's public half, `release-image.pub`, installed as
-`/usr/share/pki/containers/shapebit-os.pub`. The signatures are beside the
-images in the registry (`shapebit-os.yaml`). The Release workflow signs each
-release as it copies it to `desktop` ([release](../../release/README.md)); every
-build trusts the release key, since only releases are ever on GHCR. Other
-sources, such as the installer's payload and the local registry of the
-update test, are not checked: their images come from the machine itself.
-
 ## Update metadata
 
 On ShapeBit's image, os-update installs the release that the signed update
@@ -40,9 +26,12 @@ metadata names: the target `desktop:latest` at
 `https://updates.shapebit.software/`
 ([release](../../release/README.md#update-metadata)), checked with The Update
 Framework's client from the root that the image ships
-(`/usr/share/os-update/root.json`, from `trust/root.json`), then from the one
-it keeps in `/var/lib/os-update/metadata/`. Expired or failing metadata is
-the state `failed`, with the reason, until the next check.
+(`/usr/share/os-update/root.json`, from `updater/root.json`), then from the one
+it keeps in `/var/lib/os-update/metadata/`. Expired or failing metadata, or
+no root, is the state `failed`, with the reason, until the next check. The
+digest pins the image's content, so the image carries no signature of its
+own; the installer's payload and the update test's registry come from the
+machine itself.
 
 - It stages that release by digest (`bootc switch <image>@<digest>`), an
   older one after an Undo included; one that is the previous release starts
@@ -62,8 +51,8 @@ the state `failed`, with the reason, until the next check.
 - Going back that is queued, by the person or for an Undo, is left to the
   restart.
 
-On another image, such as a developer's registry, or without a shipped root,
-it follows the tag as before (`bootc upgrade`). `/etc/os-update.conf` (TOML:
+On another image, such as a developer's registry, it follows the tag
+(`bootc upgrade`). `/etc/os-update.conf` (TOML:
 `image`, `metadata`, `root`) changes all three, as the update test does.
 
 ## Planned: trial boot

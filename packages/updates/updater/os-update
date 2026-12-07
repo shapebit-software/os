@@ -7,8 +7,9 @@ The release: on ShapeBit's image, the one that the signed update metadata
 names (desktop:latest at updates.shapebit.software, checked with The Update
 Framework from the root the image ships, README.md#update-metadata), by
 digest, an older one after an Undo included; a staged release that it no
-longer names is dropped. On another image, as a developer's registry, or
-without a shipped root: whatever the followed tag names (bootc upgrade).
+longer names is dropped. Without the root, it installs nothing from ShapeBit's
+image. On another image, as a developer's registry: whatever the followed tag
+names (bootc upgrade).
 
 Writes the state for the shell to /run/os-update/status.json (made at boot,
 os-update.tmpfiles; written in place, so the shell's watch on it holds):
@@ -297,7 +298,9 @@ def main(command):
                 status.write("skipped")
                 return 0
             status.write("checking")
-            if repository(booted["image"]) == settings["image"] and pathlib.Path(settings["root"]).exists():
+            if repository(booted["image"]) == settings["image"]:
+                if not pathlib.Path(settings["root"]).exists():
+                    raise RuntimeError(f"No update metadata root at {settings['root']}")
                 target = fetch_target(settings)
                 records.target = target
                 records.remember(target["digest"], target["version"])

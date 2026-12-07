@@ -2,19 +2,17 @@
 build that the update test moves on to, its sources, and its SBOM, pushed to
 desktop/candidate, and, once its tests pass, its draft release, with notes,
 packages, and a record that names each part by digest; then the channel
-computers update from, desktop:latest: promote the draft's candidate to it, signed
-with the release image key and checked as computers check it, and named in the
-update metadata, which computers install from; undo the last release; and
-prune what nobody may download any more."""
+computers update from, desktop:latest: promote the draft's candidate to it and
+name it in the update metadata, which computers install from; undo the last
+release; and prune what nobody may download any more."""
 
-import contextlib
 import json
 import os
 import pathlib
 import sys
 import tempfile
 
-from registry import (CANDIDATES, DESKTOP, INSTALLED_KEY, REVISION_LABEL, TRUST, VERSION_LABEL, WITHDRAWN,
+from registry import (CANDIDATES, DESKTOP, INSTALLED_ROOT, REVISION_LABEL, VERSION_LABEL, WITHDRAWN,
                       copy, engine, exists, image_label, log, push_sources, release_record, releases, run,
                       stdout_to_stderr)
 import outputs
@@ -33,17 +31,15 @@ def commits_since(revision):
     return run("git", "log", "--oneline", "HEAD", capture=True)
 
 
-def candidate_record(version, revision, digest, sources_digest, sbom_digest, trust):
+def candidate_record(version, revision, digest, sources_digest, sbom_digest):
     """What a candidate is, as the draft release keeps it and promote copies it:
-    each part by digest, so that what was tested is what is released; and the
-    contents of its TRUST files, which promote checks the signature with."""
+    each part by digest, so that what was tested is what is released."""
     return {
         "version": version,
         "revision": revision,
         "image": f"{CANDIDATES}@{digest}",
         "sources": f"{CANDIDATES}@{sources_digest}",
         "sbom": f"{CANDIDATES}@{sbom_digest}" if sbom_digest else None,
-        "trust": trust,
     }
 
 
@@ -128,15 +124,18 @@ def push_candidate(version, image, image_archive, update_archive):
 def draft(version, digest, bootstrap=False):
     """The draft release of a candidate whose tests passed, which promote
     releases: its notes, its packages, and its record. Only the latest
-    candidate can be released, so only it keeps a draft."""
+    candidate can be released, so only it keeps a draft; and only one that
+    ships the update metadata's root, without which its computers could never
+    update again."""
     def packages(ref):
         return "".join(sorted(run(*engine(), "run", "--rm", "--network", "none", "--entrypoint", "rpm", ref,
                                   "-qa", "--qf", "%{NAME} %{VERSION}-%{RELEASE}\n", capture=True).splitlines(True)))
 
     candidate_ref = f"{CANDIDATES}@{digest}"
     revision = image_label(candidate_ref, REVISION_LABEL)
-    trust = {name: run(*engine(), "run", "--rm", "--network", "none", "--entrypoint", "cat", candidate_ref, path,
-                       capture=True) for name, path in TRUST.items()}  # fmt: skip
+    if run(*engine(), "run", "--rm", "--network", "none", "--entrypoint", "test", candidate_ref, "-s", INSTALLED_ROOT,
+           check=False).returncode != 0:
+        sys.exit(f"error: the candidate has no {INSTALLED_ROOT}: make it (release.py metadata-root), and build again")
     new = packages(candidate_ref)
     old, latest = "", None
     if exists(f"{DESKTOP}:latest"):
@@ -144,7 +143,7 @@ def draft(version, digest, bootstrap=False):
         latest = image_label(f"{DESKTOP}:latest", REVISION_LABEL)
     commits = commits_since(latest)
     record = candidate_record(version, revision, digest, registry.registry_digest(f"{CANDIDATES}:{version}-sources"),
-                              registry.registry_digest(f"{CANDIDATES}:{version}-sbom"), trust)
+                              registry.registry_digest(f"{CANDIDATES}:{version}-sbom"))
     text = notes(digest, f"{DESKTOP}:{version}-sources", revision, commits, old, new, bootstrap)
     with tempfile.TemporaryDirectory() as work:
         work = pathlib.Path(work)
@@ -178,12 +177,6 @@ def previous_release(releases, version):
                 and not r["name"].endswith(WITHDRAWN)), default=None)
 
 
-def signature_tag(digest):
-    """Where a sigstore signature of the image DIGEST is, beside it, as
-    use-sigstore-attachments puts it (packages/updates/trust/shapebit-os.yaml)."""
-    return digest.replace(":", "-") + ".sig"
-
-
 def to_delete(versions, keep_tags, children):
     """The versions of a GHCR package to delete: those without a tag to keep,
     unless a kept index refers to them, as GHCR lists an index's manifests as
@@ -204,61 +197,23 @@ def to_delete(versions, keep_tags, children):
     return [v for v in versions if v["name"] not in kept]
 
 
-def verification_policy(policy, public_key):
-    """The policy that computers check updates with, with the key at public_key
-    instead of where the image installs it."""
-    text = json.dumps(policy)
-    if INSTALLED_KEY not in text:
-        raise ValueError(f"the policy has no key at {INSTALLED_KEY}")
-    return json.loads(text.replace(INSTALLED_KEY, str(public_key)))
-
-
-@contextlib.contextmanager
-def trusted(trust, work):
-    """The candidate's TRUST files in WORK: the policy, naming the key where it
-    lies here, and registries.d; yields their paths."""
-    work = pathlib.Path(work)
-    key = work / "release-image.pub"
-    key.write_text(trust["key"])
-    (work / "registries.d").mkdir()
-    (work / "registries.d" / pathlib.PurePosixPath(TRUST["registries"]).name).write_text(trust["registries"])
-    policy = work / "policy.json"
-    policy.write_text(json.dumps(verification_policy(json.loads(trust["policy"]), key)))
-    yield policy, work / "registries.d"
-
-
-def verify(ref, policy, registries_d, work):
-    """Fail unless computers would accept REF: copy it as they do, with their
-    POLICY, which requires the release image key's signature. The policy is
-    checked before the copy; a layout cannot keep the signatures themselves."""
-    run("skopeo", "--policy", policy, "--registries.d", registries_d, "copy", "-q", "--remove-signatures",
-        f"docker://{ref}", f"oci:{work}/image")
-
-
-def promote(key):
-    """The draft's candidate, unchanged, as the release desktop:<version>, signed with
-    KEY, then desktop:latest, which computers update from. The sources and the SBOM
-    go first, so that they are public before the image is. Promotion never
-    re-signs boot files: a development build can never become a release."""
+def promote():
+    """The draft's candidate, unchanged, as the release desktop:<version>, then
+    desktop:latest, named in the update metadata, which computers install from.
+    The sources and the SBOM go first, so that they are public before the image
+    is. Promotion never re-signs boot files: a development build can never
+    become a release."""
     version = draft_version(releases())
     if not version:
         sys.exit("error: there is no draft release; run Candidate")
     record = release_record(version)
-    if "trust" not in record:
-        sys.exit("error: the draft has no trust files; run Candidate again")
     digest = record["image"].split("@", 1)[1]
     if not exists(record["image"]):
         sys.exit(f"error: {record['image']} no longer exists")
     copy(f"docker://{record['sources']}", f"docker://{DESKTOP}:{version}-sources")
     if record["sbom"]:
         copy(f"docker://{record['sbom']}", f"docker://{DESKTOP}:{version}-sbom")
-    with (tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as work,
-          trusted(record["trust"], work) as (policy, registries_d),
-          tempfile.NamedTemporaryFile(dir=work) as passphrase):
-        copy(f"docker://{record['image']}", f"docker://{DESKTOP}:{version}",
-             "--sign-by-sigstore-private-key", key, "--sign-passphrase-file", passphrase.name,
-             "--registries.d", str(registries_d))
-        verify(f"{DESKTOP}:{version}", policy, registries_d, work)
+    copy(f"docker://{record['image']}", f"docker://{DESKTOP}:{version}")
     released = run("skopeo", "inspect", "--format", "{{.Digest}}", f"docker://{DESKTOP}:{version}",
                    capture=True).strip()
     if released != digest:
@@ -294,7 +249,7 @@ def undo():
 
 def prune(dry_run=False):
     """Every version of desktop but latest's and the release before it (Undo's
-    target), each with its sources, SBOM and signature. Moving a tag deletes
+    target), each with its sources and SBOM. Moving a tag deletes
     nothing, and a version stays downloadable by its digest until it is
     deleted. Deleting needs this repository's Admin role on the package;
     deleted versions can be restored for 30 days."""
@@ -305,10 +260,9 @@ def prune(dry_run=False):
         if version == previous and not exists(f"{DESKTOP}:{version}"):
             continue
         keep += [version, f"{version}-sources"]
-        # Releases from before SBOMs and signatures have none.
-        for optional in (f"{version}-sbom", signature_tag(registry.registry_digest(f"{DESKTOP}:{version}"))):
-            if exists(f"{DESKTOP}:{optional}"):
-                keep.append(optional)
+        # Releases from before SBOMs have none.
+        if exists(f"{DESKTOP}:{version}-sbom"):
+            keep.append(f"{version}-sbom")
     _, org, package = DESKTOP.split("/", 2)
     path = f"/orgs/{org}/packages/container/{package.replace('/', '%2F')}/versions"
     lines = run("gh", "api", "--paginate", path, "--jq", ".[] | {id, name, tags: .metadata.container.tags}",

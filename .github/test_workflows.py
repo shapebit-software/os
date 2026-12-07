@@ -1,6 +1,7 @@
 """GitHub workflows and actions: third-party actions are pinned to a commit SHA
-(.github/dependabot.yml), the release keys are present only for signing builds,
-and the image key only while a release is promoted (images/README.md#keys, release/README.md#signing)."""
+(.github/dependabot.yml), the release keys that seal builds are present only
+for signing builds, and the update metadata's only where releases are named
+(images/README.md#keys, release/README.md#signing)."""
 
 import pathlib
 import re
@@ -37,7 +38,7 @@ def test_release_keys_are_on_the_runner_only_for_signing_builds():
     for path in GITHUB.glob("workflows/*.yml"):
         lines = [line.strip() for line in path.read_text().splitlines()]
         for number, line in enumerate(lines):
-            if "secrets.RELEASE_" in line and "RELEASE_IMAGE_KEY" not in line:
+            if re.search(r"secrets\.RELEASE_(SECUREBOOT|PCR)_KEY", line):
                 near = lines[max(number - 3, 0):number]
                 assert any(n.endswith(RESTORE) for n in near), f"{path.name}:{number + 1}: {line}"
             if not line.endswith(RESTORE):
@@ -53,15 +54,14 @@ def test_release_keys_are_on_the_runner_only_for_signing_builds():
     assert restored >= 2
 
 
-def test_the_image_key_is_a_file_only_while_a_release_is_promoted():
-    uses = [(path.name, line) for path in GITHUB.glob("workflows/*.yml")
-            for line in path.read_text().splitlines() if "RELEASE_IMAGE_KEY" in line and "secrets." in line]
-    assert [name for name, _ in uses] == ["release.yml"]
-    workflow = (GITHUB / "workflows/release.yml").read_text()
-    step = workflow[workflow.index("secrets.RELEASE_IMAGE_KEY"):]
-    step = step[:step.index("\n\n")]
-    assert """trap 'rm -f "$RUNNER_TEMP/image.key"' EXIT""" in step
-    assert step.rstrip().endswith('release/release.py promote "$RUNNER_TEMP/image.key"')
+def test_the_update_metadata_keys_are_only_where_releases_are_named():
+    # The release key names what computers install: only Release, which a
+    # person starts. The renewal key only re-signs, also daily, on its own.
+    uses = {}
+    for path in GITHUB.glob("workflows/*.yml"):
+        for name in re.findall(r"secrets\.(RELEASE_KEY|RENEWAL_KEY)\b", path.read_text()):
+            uses.setdefault(name, set()).add(path.name)
+    assert uses == {"RELEASE_KEY": {"release.yml"}, "RENEWAL_KEY": {"release.yml", "update-metadata.yml"}}
 
 
 def test_steps_fail_when_a_piped_command_fails():

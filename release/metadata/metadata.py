@@ -1,18 +1,18 @@
 """The update metadata (README.md#update-metadata): The Update Framework's
 signed files that name the release computers install, desktop:latest, by its
 digest, with its version and the oldest release that may still run. The root
-key signs root.json, offline; the targets key signs targets.json, as a release
-is promoted or undone; the online key signs snapshot.json and timestamp.json,
+key signs root.json, offline; the release key signs targets.json, as a release
+is promoted or undone; the renewal key signs snapshot.json and timestamp.json,
 which expire within days, so that a computer notices when nobody re-signs
 them, as when someone hides a newer release. Runs where python-tuf is
 installed (release.py runs it in a container of METADATA_IMAGE); this file
 knows only the files in a folder, not where they are published.
 
-Usage: metadata.py root ROOT_KEY TARGETS_PUBLIC ONLINE_PUBLIC DIR
+Usage: metadata.py root ROOT_KEY RELEASE_PUBLIC RENEWAL_PUBLIC DIR
            a new root.json, signed with ROOT_KEY, asking its passphrase, as 1.root.json in DIR
-       metadata.py name DIR TARGETS_KEY ONLINE_KEY DIGEST LENGTH VERSION [MINIMUM] [--undo]
+       metadata.py name DIR RELEASE_KEY RENEWAL_KEY DIGEST LENGTH VERSION [MINIMUM] [--undo]
            name a release in DIR's files and sign them; --undo allows an older one
-       metadata.py refresh DIR ONLINE_KEY
+       metadata.py refresh DIR RENEWAL_KEY
            re-sign DIR's snapshot.json and timestamp.json, which expire
        metadata.py check URL ROOT
            fetch the files at URL and check them, as computers do, from ROOT; print the release"""
@@ -54,13 +54,13 @@ def signer(pem, password=None):
     return CryptoSigner(serialization.load_pem_private_key(pem, password))
 
 
-def new_root(root_public, targets_public, online_public, at):
+def new_root(root_public, release_public, renewal_public, at):
     """Root version 1: which key signs each file, one signature each. File
     names carry no versions (consistent_snapshot off), so that the published
     files keep fixed names; only root's do, as clients ask for N.root.json."""
     root = Root(expires=expires("root", at), consistent_snapshot=False)
-    for role, key in (("root", root_public), ("targets", targets_public),
-                      ("snapshot", online_public), ("timestamp", online_public)):
+    for role, key in (("root", root_public), ("targets", release_public),
+                      ("snapshot", renewal_public), ("timestamp", renewal_public)):
         root.add_key(key, role)
     return Metadata(root)
 
@@ -88,7 +88,7 @@ def newer(version, than):
     return len(version) == len(than) and version > than if version.isdigit() and than.isdigit() else False
 
 
-def name(directory, targets_signer, online_signer, digest, length, version, minimum=None, undo=False, at=None):
+def name(directory, release_signer, renewal_signer, digest, length, version, minimum=None, undo=False, at=None):
     """Name the release DIGEST in DIRECTORY's files: targets.json, then
     snapshot.json and timestamp.json, each a version on, signed. A release
     must be newer than the one named, unless it is an undo, which goes back,
@@ -115,11 +115,11 @@ def name(directory, targets_signer, online_signer, digest, length, version, mini
     targets.signed.targets[TARGET] = TargetFile(
         int(length), {"sha256": hexdigest}, TARGET,
         unrecognized_fields={"custom": {"version": version, "minimum": minimum}})
-    sign(targets, targets_signer, path)
-    refresh(directory, online_signer, at)
+    sign(targets, release_signer, path)
+    refresh(directory, renewal_signer, at)
 
 
-def refresh(directory, online_signer, at=None):
+def refresh(directory, renewal_signer, at=None):
     """snapshot.json, naming targets.json's version, and timestamp.json,
     naming snapshot's, each a version on, signed and valid for days again."""
     directory, at = pathlib.Path(directory), at or now()
@@ -127,11 +127,11 @@ def refresh(directory, online_signer, at=None):
     path = directory / "snapshot.json"
     snapshot = next_version(path, Snapshot, at)
     snapshot.signed.meta["targets.json"] = MetaFile(targets.signed.version)
-    sign(snapshot, online_signer, path)
+    sign(snapshot, renewal_signer, path)
     path = directory / "timestamp.json"
     timestamp = next_version(path, Timestamp, at)
     timestamp.signed.snapshot_meta = MetaFile(snapshot.signed.version)
-    sign(timestamp, online_signer, path)
+    sign(timestamp, renewal_signer, path)
 
 
 def next_version(path, kind, at):
@@ -169,19 +169,19 @@ def check(url, root, fetcher=None):
 def main(command=None, *args):
     read = lambda path: pathlib.Path(path).read_bytes()  # noqa: E731
     if command == "root" and len(args) == 4:
-        root_key, targets_public, online_public, directory = args
+        root_key, release_public, renewal_public, directory = args
         password = getpass.getpass(f"Passphrase of {root_key}: ").encode()
         root_signer = signer(read(root_key), password)
-        metadata = new_root(root_signer.public_key, public_key(read(targets_public)),
-                            public_key(read(online_public)), now())
+        metadata = new_root(root_signer.public_key, public_key(read(release_public)),
+                            public_key(read(renewal_public)), now())
         sign(metadata, root_signer, pathlib.Path(directory) / "1.root.json")
     elif command == "name" and len(args) in (6, 7, 8):
         undo = args[-1] == "--undo"
         rest = args[:-1] if undo else args
         if len(rest) not in (6, 7):
             sys.exit(__doc__)
-        directory, targets_key, online_key, digest, length, version, *minimum = rest
-        name(directory, signer(read(targets_key)), signer(read(online_key)), digest, length, version,
+        directory, release_key, renewal_key, digest, length, version, *minimum = rest
+        name(directory, signer(read(release_key)), signer(read(renewal_key)), digest, length, version,
              minimum[0] if minimum else None, undo)
     elif command == "refresh" and len(args) == 2:
         refresh(args[0], signer(read(args[1])))

@@ -24,8 +24,7 @@ BuildRequires:  qt6-linguist
 %description
 os-update checks for and stages system updates with bootc, on a timer and
 when the person asks: the release that ShapeBit's signed update metadata
-names; the system accepts only images signed with ShapeBit's release image
-key.
+names, by digest.
 
 %package shell
 Summary:        Updates in the shell: Settings > Updates
@@ -52,15 +51,12 @@ restart into a new version, the shell extension qs.updates.
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%config(noreplace) %{_sysconfdir}/containers/policy.json
 %{_prefix}/lib/systemd/system-preset/50-os-update.preset
 %{_unitdir}/os-update.timer
 %{_unitdir}/os-update@.service
 %{_unitdir}/os-rollback.service
 %{_prefix}/lib/tmpfiles.d/os-update.conf
 %{_libexecdir}/os-update
-%{_datadir}/containers/registries.d/shapebit-os.yaml
-%{_datadir}/pki/containers/
 %{_datadir}/os-update/
 %{_datadir}/polkit-1/rules.d/50-os-update.rules
 

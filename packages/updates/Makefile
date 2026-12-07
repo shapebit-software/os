@@ -44,22 +44,16 @@ lint: ## Lint this package's QML
 	  $(filter-out settings/tst_%,$(wildcard settings/*.qml)); \
 	status=$$?; rm -r $$lint; exit $$status
 
-# The signature policy is the one file in /etc: containers read
-# /etc/containers/policy.json instead of containers-common's in /usr, and it has
-# no drop-ins (README.md).
 install: ## Install into DESTDIR
 	install -Dm755 updater/os-update $(usr)/libexec/os-update
 	install -Dm644 -t $(systemd)/system updater/os-update@.service updater/os-rollback.service updater/os-update.timer
 	install -Dm644 updater/os-update.preset $(systemd)/system-preset/50-os-update.preset
 	install -Dm644 updater/os-update.tmpfiles $(usr)/lib/tmpfiles.d/os-update.conf
 	install -Dm644 updater/os-update.rules $(share)/polkit-1/rules.d/50-os-update.rules
-	install -Dm644 trust/release-image.pub $(share)/pki/containers/shapebit-os.pub
-	# The update metadata's first root, which os-update trusts; until
-	# release.py metadata-root writes it, os-update follows the tag (README.md).
+	# The update metadata's first root, which os-update trusts (README.md);
+	# release.py metadata-root writes it, and Candidate drafts no release without it.
 	install -d $(share)/os-update
-	$(if $(wildcard trust/root.json),install -Dm644 trust/root.json $(share)/os-update/root.json)
-	install -Dm644 trust/shapebit-os.yaml $(share)/containers/registries.d/shapebit-os.yaml
-	install -Dm644 trust/policy.json $(DESTDIR)/etc/containers/policy.json
+	$(if $(wildcard updater/root.json),install -Dm644 updater/root.json $(share)/os-update/root.json)
 # What it shows in the shell: its QML, the module qs.updates, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
 	install -Dm644 -t $(data)/shell/updates $(filter-out settings/extension.qml settings/tst_%,$(wildcard settings/*.qml)) settings/qmldir

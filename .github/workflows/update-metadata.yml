@@ -1,7 +1,7 @@
 # Re-signs the update metadata's snapshot.json and timestamp.json, which
 # expire in 7 days, so that computers keep trusting the release they follow
 # (release/README.md#update-metadata). Daily, and by hand; in the environment
-# "Update metadata", which holds only the online key.
+# "Update metadata", which holds only the renewal key.
 name: Update metadata
 
 on:
@@ -35,5 +35,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Re-sign snapshot and timestamp
         env:
-          UPDATE_ONLINE_KEY: ${{ secrets.UPDATE_ONLINE_KEY }}
+          RENEWAL_KEY: ${{ secrets.RENEWAL_KEY }}
         run: release/release.py refresh

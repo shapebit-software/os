@@ -221,14 +221,11 @@ def test_no_secure_boot_keys_to_enroll(host):
     assert not host.file("/usr/lib/bootc/install/secureboot-keys").exists
 
 
-def test_updates_are_accepted_only_with_the_release_image_keys_signature(host):
-    # Whatever downloads them (packages/updates/README.md): containers read
-    # /etc's policy before containers-common's.
-    policy = json.loads(host.file("/etc/containers/policy.json").content_string)
-    assert policy["transports"]["docker"]["ghcr.io/shapebit-software/desktop"] == [{
-        "type": "sigstoreSigned", "keyPath": "/usr/share/pki/containers/shapebit-os.pub",
-        "signedIdentity": {"type": "matchRepository"},
-    }]  # fmt: skip
-    assert host.file("/usr/share/pki/containers/shapebit-os.pub").content_string.startswith("-----BEGIN PUBLIC KEY")
-    registries = host.file("/usr/share/containers/registries.d/shapebit-os.yaml").content_string
-    assert "use-sigstore-attachments: true" in registries
+def test_updates_are_checked_with_the_update_metadatas_root(host):
+    # os-update installs from ShapeBit's image only what the metadata that
+    # this root trusts names (packages/updates/README.md#update-metadata).
+    root = json.loads(host.file("/usr/share/os-update/root.json").content_string)
+    assert root["signed"]["_type"] == "root"
+    # No signature is required of its images any more, which would refuse them.
+    policy = host.file("/etc/containers/policy.json")
+    assert "shapebit-software" not in (policy.content_string if policy.exists else "")

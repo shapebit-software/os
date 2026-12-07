@@ -1,7 +1,6 @@
 """desktop.py, a candidate: a candidate's record, and its notes, on made-up
 packages and package versions."""
 
-import json
 import subprocess
 
 import desktop
@@ -10,14 +9,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 DIGEST = "sha256:aaa"
-# A candidate's trust files, as the draft keeps them.
-TRUST = {
-    "policy": json.dumps({"default": [{"type": "insecureAcceptAnything"}], "transports": {"docker": {
-        "ghcr.io/shapebit-software/desktop": [{"type": "sigstoreSigned", "keyPath": "/usr/share/pki/containers/shapebit-os.pub",
-                                          "signedIdentity": {"type": "matchRepository"}}]}}}),
-    "key": "-----BEGIN PUBLIC KEY-----\nkey\n-----END PUBLIC KEY-----\n",
-    "registries": "docker:\n  ghcr.io/shapebit-software/desktop:\n    use-sigstore-attachments: true\n",
-}
 SOURCES = "ghcr.io/shapebit-software/desktop:1-sources"
 
 
@@ -59,14 +50,13 @@ def test_notes_of_a_bootstrap_say_that_no_update_tested_it():
 
 
 def test_a_candidate_is_recorded_by_digest():
-    record = desktop.candidate_record("202611180300", "abc123", "sha256:img", "sha256:src", None, TRUST)
+    record = desktop.candidate_record("202611180300", "abc123", "sha256:img", "sha256:src", None)
     assert record == {
         "version": "202611180300",
         "revision": "abc123",
         "image": "ghcr.io/shapebit-software/desktop/candidate@sha256:img",
         "sources": "ghcr.io/shapebit-software/desktop/candidate@sha256:src",
         "sbom": None,
-        "trust": TRUST,
     }
 
 

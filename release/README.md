@@ -15,11 +15,11 @@ the jobs that only release run it on the runner, without the development image.
 | Path | What it is |
 | --- | --- |
 | `release.py` | The command line that the workflows call; only that. |
-| [images/desktop/](images/desktop/desktop.py) | The desktop, in order: a candidate pushed to `desktop/candidate` with its sources and SBOM, then its draft release, notes, and record; then `desktop:latest`, which computers update from: promote (sign, verify as computers do, name in the update metadata), undo, prune. |
+| [images/desktop/](images/desktop/desktop.py) | The desktop, in order: a candidate pushed to `desktop/candidate` with its sources and SBOM, then its draft release, notes, and record; then `desktop:latest`, which computers update from: promote (name in the update metadata), undo, prune. |
 | [metadata/](metadata/metadata.py) | The update metadata, which names the release computers install ([Update metadata](#update-metadata)): signing in a container with The Update Framework ([metadata.py](metadata/metadata.py)), publishing ([publish.py](metadata/publish.py)). |
 | [images/medium.py](images/medium.py) | The installer medium: the desktop it carries, pushing it with its sources, the download server's files, pulling one for the tests. |
 | [registry/](registry/registry.py) | What they share: the GHCR packages, the trust files, commands, skopeo copies, OCI artifacts of plain files, pushed and pulled with [ORAS](https://oras.land) from its pinned image, registry digests, GitHub's releases. |
-| [keys.sh](keys.sh) | Makes the release keys once ([Signing](#signing)). |
+| [keys.sh](keys.sh) | Makes the update metadata's keys once ([Signing](#signing)). |
 | [sources/](sources/README.md) | The source RPMs of each build, which the licenses ask for. |
 | [sbom/](sbom/README.md) | The software bill of materials of each build, for license reviews and security scanners. |
 
@@ -54,17 +54,15 @@ signatures (`release.py prune`).
    installs `latest`, which updates to the candidate
    ([Testing](../README.md#testing)). Only a build that passes everything
    gets a draft release: its notes, its packages, and its record
-   (`record.json`), which names the image, its sources and its SBOM by digest,
-   and keeps the signature policy, key, and `registries.d` that the image ships.
+   (`record.json`), which names the image, its sources and its SBOM by digest;
+   only if the image ships the update metadata's root.
 3. **Try.** A person reads the notes and can try the candidate on a real
    computer.
 4. **Release.** A person starts Release, which copies what the record names,
-   unchanged, to its version, signs the image with the release image key,
-   checks the signature as computers do, with the policy and key from the
-   record, moves `latest` to it, names it in the update metadata, and
-   publishes the notes. Computers accept updates only with that signature
-   ([packages/updates](../packages/updates/README.md#signed-updates)).
-   Promotion never re-signs boot files.
+   unchanged, to its version, moves `latest` to it, names it in the update
+   metadata, which computers install from
+   ([packages/updates](../packages/updates/README.md#update-metadata)), and
+   publishes the notes. Promotion never re-signs boot files.
 5. **Undo, if needed.** `latest` and the update metadata move back to the
    release before; the last one is marked **withdrawn**. Computers take the
    release before as their next update, drop the withdrawn one if it is
@@ -84,31 +82,27 @@ repository of its own, built with [AetherPak](https://github.com/aetherpak/actio
 
 ## Signing
 
-A release is signed, as it is promoted, with its own key; the boot files were
-signed when the build was sealed ([images](../images/README.md#keys)).
+A release is named, as it is promoted, in the update metadata, signed with
+its own keys; the boot files were signed when the build was sealed
+([images](../images/README.md#keys)). The image itself carries no signature
+of its own: computers install it by the digest that the metadata names, which
+pins its content.
 
-- **The release image key** (`release-image.key`, sigstore, made by
-  `make release-key` with no passphrase, [keys.sh](keys.sh)) signs each release's image as the
-  Release workflow promotes it; computers accept updates only with its
-  signature ([packages/updates](../packages/updates/README.md#signed-updates)).
-  It is the secret `RELEASE_IMAGE_KEY` of the environment **Release**, a file
-  on the runner only while `release.py promote` runs
-  ([test_workflows.py](../.github/test_workflows.py)); its public half,
-  `packages/updates/trust/release-image.pub`, is committed, and every build trusts it.
-  If it leaks, its holder can offer updates that computers accept, but only
-  from `ghcr.io/shapebit-software/desktop`, and they boot only if Secure Boot's key
-  signed them too. To replace it: release a build that trusts both keys,
-  then one that trusts the new key only.
-- **The update metadata's keys** (Ed25519, made by `make release-key`): the
-  root key, `update-root.key`, encrypted with a passphrase, signs only
-  `root.json`, which says which keys sign the rest; it stays offline, with
-  its passphrase kept apart. The targets key, the secret `UPDATE_TARGETS_KEY`
-  of **Release**, signs the release that Promote and Undo name. The online
-  key, `UPDATE_ONLINE_KEY`, in **Release** and in **Update metadata**, signs
-  `snapshot.json` and `timestamp.json`; if it leaks, its holder can keep
-  computers on a release, never give them another. The release image key
-  can't stand in: skopeo writes it in sigstore's format, which The Update
-  Framework's library doesn't read.
+The update metadata's keys, Ed25519, made by `make release-key`
+([keys.sh](keys.sh)), each a file on the runner only while metadata.py signs
+([test_workflows.py](../.github/test_workflows.py)):
+
+- **The root key**, `release-root.key`, encrypted with a passphrase, signs
+  only `root.json`, which says which keys sign the rest. It stays offline,
+  with its passphrase kept apart.
+- **The release key**, the secret `RELEASE_KEY` of **Release**, signs
+  `targets.json`: the release that Promote and Undo name. If it leaks, its
+  holder can name any image in `ghcr.io/shapebit-software/desktop`, which
+  pushing there also takes, and it boots only if Secure Boot's key signed it.
+- **The renewal key**, `RENEWAL_KEY`, in **Release** and in **Update
+  metadata**, signs `snapshot.json` and `timestamp.json`, which say the
+  metadata is current. If it leaks, its holder can keep computers on a
+  release, never give them another.
 - Promotion never re-signs boot files, so a development build can never become
   a release. Whoever can approve a release can ship code to every computer.
 
@@ -126,9 +120,9 @@ go back to: `{length, hashes: {sha256}, custom: {version, minimum}}`.
 | File | Signed by | Expires | Signed again by |
 | --- | --- | --- | --- |
 | `root.json` | The root key | 1 year | A person |
-| `targets.json` | The targets key | 1 year | Promote and Undo |
-| `snapshot.json` | The online key | 7 days | The daily Update metadata workflow, Promote, Undo |
-| `timestamp.json` | The online key | 7 days | The same |
+| `targets.json` | The release key | 1 year | Promote and Undo |
+| `snapshot.json` | The renewal key | 7 days | The daily Update metadata workflow, Promote, Undo |
+| `timestamp.json` | The renewal key | 7 days | The same |
 
 They are the assets of the GitHub release `update-metadata` (a pre-release,
 never Latest), uploaded targets first and timestamp last, and checked after
@@ -145,15 +139,15 @@ own, signed with a test key
 Once, before the first Release that names a release:
 
 1. `make release-key` makes the three keys in `KEYS_DIR`.
-2. Their secrets: `UPDATE_TARGETS_KEY` and `UPDATE_ONLINE_KEY` in the
-   environment **Release**, `UPDATE_ONLINE_KEY` in a new environment **Update
-   metadata** (the contents of `update-*.key`).
-3. `release/release.py metadata-root KEYS_DIR/update-root.key
-   KEYS_DIR/update-targets.pub KEYS_DIR/update-online.pub`, with `GH_REPO`,
-   `GH_TOKEN` and `ENGINE`, signs the first root, makes the release
-   `update-metadata`, and writes `packages/updates/trust/root.json`, to
-   commit: builds from then on ship it, and their os-update follows the
-   metadata; until then it follows the tag.
+2. Their secrets: `RELEASE_KEY` and `RENEWAL_KEY` in the environment
+   **Release**, `RENEWAL_KEY` in a new environment **Update metadata**
+   (`main` only, no reviewers), each the contents of its `.key` file.
+3. `release/release.py metadata-root KEYS_DIR/release-root.key
+   KEYS_DIR/release.pub KEYS_DIR/renewal.pub`, with `GH_REPO`, `GH_TOKEN`
+   and `ENGINE`, signs the first root, makes the release `update-metadata`,
+   and writes `packages/updates/updater/root.json`, to commit. Builds ship
+   it; Candidate drafts no release without it, as computers without it
+   could never update.
 
 A new root (version 2, signed by the old root key and the new one, to replace
 a key or before a year runs out) isn't automated yet.

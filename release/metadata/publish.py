@@ -3,8 +3,9 @@ the GitHub release update-metadata, which computers fetch through
 updates.shapebit.software, a redirect to it. Each step downloads the files,
 signs new ones in a container of IMAGE with metadata.py, uploads them,
 targets first and timestamp last, and checks them through updates.shapebit.software
-as computers do, from the root that the image ships. The targets and online
-keys come from the environment, UPDATE_TARGETS_KEY and UPDATE_ONLINE_KEY, and
+as computers do, from the root that the image ships. The release key, which
+signs targets.json, and the renewal key, which signs snapshot.json and
+timestamp.json, come from the environment, RELEASE_KEY and RENEWAL_KEY, and
 are files only while metadata.py signs."""
 
 import contextlib
@@ -24,13 +25,13 @@ NOTES = ("The signed files that name the release computers install (release/READ
          "fetched through https://updates.shapebit.software/. Not a release of ShapeBit.")
 # What computers trust, as the image ships it: the first root.json, which
 # metadata-root writes, to commit.
-TRUSTED_ROOT = ROOT / "packages/updates/trust/root.json"
+TRUSTED_ROOT = ROOT / "packages/updates/updater/root.json"
 IMAGE = "localhost/shapebit-metadata"
 # The order they are uploaded in: a computer that fetches meanwhile finds an
 # older timestamp, which names files it can still check, or a mixed set,
 # which it refuses and fetches again at its next check.
 SIGNED = ("targets.json", "snapshot.json", "timestamp.json")
-KEYS = {"targets": "UPDATE_TARGETS_KEY", "online": "UPDATE_ONLINE_KEY"}
+KEYS = {"release": "RELEASE_KEY", "renewal": "RENEWAL_KEY"}
 
 
 def fedora_version():
@@ -103,18 +104,18 @@ def check(attempts=3, delay=10):
         time.sleep(delay)
 
 
-def root(root_key, targets_public, online_public):
+def root(root_key, release_public, renewal_public):
     """The first root.json: signed with ROOT_KEY, which asks its passphrase,
-    trusting the targets and online keys; written for the image to ship, to
+    trusting the release and renewal keys; written for the image to ship, to
     commit, and published as 1.root.json in the release update-metadata,
     which this makes."""
     if TRUSTED_ROOT.exists():
         sys.exit(f"error: {TRUSTED_ROOT} exists; a new root is version 2, signed by both roots")
     build_image()
     with tempfile.TemporaryDirectory() as work:
-        metadata(work, "root", f"/files/{pathlib.Path(root_key).name}", f"/files/{pathlib.Path(targets_public).name}",
-                 f"/files/{pathlib.Path(online_public).name}", "/work",
-                 files=(root_key, targets_public, online_public), interactive=sys.stdin.isatty())
+        metadata(work, "root", f"/files/{pathlib.Path(root_key).name}", f"/files/{pathlib.Path(release_public).name}",
+                 f"/files/{pathlib.Path(renewal_public).name}", "/work",
+                 files=(root_key, release_public, renewal_public), interactive=sys.stdin.isatty())
         first = pathlib.Path(work) / "1.root.json"
         TRUSTED_ROOT.write_bytes(first.read_bytes())
         if run("gh", "release", "view", TAG, check=False, capture=True).returncode == 0:
@@ -128,11 +129,11 @@ def root(root_key, targets_public, online_public):
 def name(digest, length, version, minimum=None, undo=False):
     """Name the release DIGEST, of VERSION, for computers to install."""
     build_image()
-    with keys("targets", "online") as paths, tempfile.TemporaryDirectory() as work:
+    with keys("release", "renewal") as paths, tempfile.TemporaryDirectory() as work:
         download(work)
-        metadata(work, "name", "/work", "/files/targets.key", "/files/online.key", digest, str(length), version,
+        metadata(work, "name", "/work", "/files/release.key", "/files/renewal.key", digest, str(length), version,
                  *([minimum] if minimum else []), *(["--undo"] if undo else []),
-                 files=(paths["targets"], paths["online"]))
+                 files=(paths["release"], paths["renewal"]))
         upload(work, SIGNED)
     check()
 
@@ -141,11 +142,11 @@ def refresh():
     """snapshot.json and timestamp.json, re-signed, valid for days again:
     the daily job. Nothing to do before the first release is named."""
     build_image()
-    with keys("online") as paths, tempfile.TemporaryDirectory() as work:
+    with keys("renewal") as paths, tempfile.TemporaryDirectory() as work:
         download(work)
         if not (pathlib.Path(work) / "targets.json").exists():
             log("No release is named yet; nothing to refresh")
             return
-        metadata(work, "refresh", "/work", "/files/online.key", files=(paths["online"],))
+        metadata(work, "refresh", "/work", "/files/renewal.key", files=(paths["renewal"],))
         upload(work, SIGNED[1:])
     check()

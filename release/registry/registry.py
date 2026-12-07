@@ -1,5 +1,5 @@
 """What every step of a release shares (README.md): the packages on GHCR,
-the trust files that computers check updates with, running commands, copying
+the update metadata's root that the image ships, running commands, copying
 images with skopeo, OCI artifacts of plain files, which ORAS pushes and pulls
 from its image, pinned by digest, registry digests, and GitHub's releases.
 ENGINE runs containers of images."""
@@ -32,13 +32,9 @@ MEDIA = "ghcr.io/shapebit-software/medium"
 VERSION_LABEL = "org.opencontainers.image.version"
 REVISION_LABEL = "org.opencontainers.image.revision"
 WITHDRAWN = " (withdrawn)"
-# What computers check updates with (packages/updates), as the candidate ships
-# it: the policy, the release image key's public half, whose private half signs
-# at promotion, and where signatures are. The draft keeps their contents, read
-# from the candidate, so that promotion checks with what the tested image trusts.
-INSTALLED_KEY = "/usr/share/pki/containers/shapebit-os.pub"
-TRUST = {"policy": "/etc/containers/policy.json", "key": INSTALLED_KEY,
-         "registries": "/usr/share/containers/registries.d/shapebit-os.yaml"}  # fmt: skip
+# The update metadata's root that the image ships, which os-update checks the
+# release it installs with (packages/updates/README.md#update-metadata).
+INSTALLED_ROOT = "/usr/share/os-update/root.json"
 
 
 def log(*args):
