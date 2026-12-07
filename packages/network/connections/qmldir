@@ -1,0 +1,9 @@
+module qs.network
+ConnectionItem ConnectionItem.qml
+ConnectionsPage ConnectionsPage.qml
+singleton Connectivity Connectivity.qml
+NetworkBarButton NetworkBarButton.qml
+NetworkPanel NetworkPanel.qml
+NetworkStep NetworkStep.qml
+SignalBars SignalBars.qml
+WifiList WifiList.qml

@@ -1,0 +1,3 @@
+module qs.dialogs
+SafeModeNotice SafeModeNotice.qml
+ShortcutsWindow ShortcutsWindow.qml

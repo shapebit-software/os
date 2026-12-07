@@ -1,0 +1,7 @@
+module qs.userextensions
+DataItem DataItem.qml
+DataPanel DataPanel.qml
+ImageRow ImageRow.qml
+ListRow ListRow.qml
+ProgressRow ProgressRow.qml
+singleton UserExtensions UserExtensions.qml

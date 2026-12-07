@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Wrong password"
+msgstr "비밀번호가 틀렸어요"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Could not check the password"
+msgstr "비밀번호를 확인할 수 없어요"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Power"
+msgstr "전원"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Suspend"
+msgstr "절전"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Restart"
+msgstr "다시 시작"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Shut down"
+msgstr "시스템 종료"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Accessibility"
+msgstr "손쉬운 사용"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Large text"
+msgstr "큰 텍스트"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Hide password"
+msgstr "비밀번호 숨기기"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Show password"
+msgstr "비밀번호 보기"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Unlock"
+msgstr "잠금 해제"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 min"
+msgstr "1분"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "2 min"
+msgstr "2분"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "5 min"
+msgstr "5분"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "10 min"
+msgstr "10분"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "15 min"
+msgstr "15분"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "30 min"
+msgstr "30분"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 hour"
+msgstr "1시간"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Never"
+msgstr "안 함"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Lock automatically"
+msgstr "자동으로 잠금"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the screen has been idle"
+msgstr "화면이 유휴 상태가 된 후"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "When idle"
+msgstr "유휴 상태일 때"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Turn screen off"
+msgstr "화면 끄기"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend when plugged in"
+msgstr "전원 연결 시 절전"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend"
+msgstr "절전"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the computer has been idle; it locks first"
+msgstr "컴퓨터가 유휴 상태가 된 후. 먼저 잠겨요"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend on battery"
+msgstr "배터리 사용 시 절전"

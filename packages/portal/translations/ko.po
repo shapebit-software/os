@@ -1,0 +1,144 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "홈"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "파일 저장"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "파일 열기"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "파일"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "여기에는 폴더가 없어요"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "여기에는 아무것도 없어요"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "이름"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "이미 있어요"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n개 선택됨"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "취소"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "이것을 열 수 있는 앱이 없어요."
+
+#, fuzzy
+msgid "An application"
+msgstr "앱"
+
+#, fuzzy
+msgid "Open with"
+msgstr "다음으로 열기"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "‘{filename}’ 열 앱"
+
+#, fuzzy
+msgid "Open"
+msgstr "열기"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "취소"
+
+#, fuzzy
+msgid "Allow"
+msgstr "허용"
+
+#, fuzzy
+msgid "Deny"
+msgstr "거부"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "내 정보를 공유할까요?"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "{app}에서 이름과 사진을 요청해요."
+
+#, fuzzy
+msgid "Share"
+msgstr "공유"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app}이(가) 백그라운드에서 실행 중이에요"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "열린 창이 없어요. 계속 실행하거나 종료할 수 있어요."
+
+#, fuzzy
+msgid "Quit"
+msgstr "종료"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "앱에 추가할까요?"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app}이(가) 앱에 실행기를 추가해요."
+
+#, fuzzy
+msgid "Name"
+msgstr "이름"
+
+#, fuzzy
+msgid "Add"
+msgstr "추가"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "배경화면으로 설정할까요?"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "{app}이(가) 배경화면을 설정해요."
+
+#, fuzzy
+msgid "Set"
+msgstr "설정"

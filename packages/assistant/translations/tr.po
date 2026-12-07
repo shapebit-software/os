@@ -1,0 +1,1355 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "The assistant isn't running."
+msgstr "Asistan çalışmıyor."
+
+#, fuzzy, qt-format
+msgctxt "Assistant|"
+msgid "Answers come from %1, online, and can be wrong."
+msgstr "Yanıtlar çevrimiçi %1 kaynağından gelir ve yanlış olabilir."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "an online AI model"
+msgstr "çevrimiçi bir yapay zekâ modeli"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Answers come from an AI model on this computer, and can be wrong."
+msgstr "Yanıtlar bu bilgisayardaki bir yapay zekâ modelinden gelir ve yanlış olabilir."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Microphone is muted"
+msgstr "Mikrofon sessizde"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Needs a download"
+msgstr "İndirme gerekiyor"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "No microphone"
+msgstr "Mikrofon yok"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Didn't catch that"
+msgstr "Anlaşılamadı"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Couldn't hear that"
+msgstr "Duyulamadı"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "No model"
+msgstr "Model yok"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "New conversation"
+msgstr "Yeni sohbet"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "Open in panel"
+msgstr "Panelde aç"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Confirm"
+msgstr "Onayla"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Proposed action"
+msgstr "Önerilen işlem"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Working"
+msgstr "Çalışıyor"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Checked"
+msgstr "Denetlendi"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Applied"
+msgstr "Uygulandı"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Failed"
+msgstr "Başarısız"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Not done"
+msgstr "Yapılmadı"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Stopped"
+msgstr "Durduruldu"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undone"
+msgstr "Geri alındı"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Apply"
+msgstr "Uygula"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Always allow"
+msgstr "Her zaman izin ver"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undo"
+msgstr "Geri al"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "New conversation"
+msgstr "Yeni sohbet"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Conversations"
+msgstr "Sohbetler"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Show as bubbles"
+msgstr "Baloncuk olarak göster"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Over the windows"
+msgstr "Pencerelerin üstünde"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Beside the windows"
+msgstr "Pencerelerin yanında"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Ask a question, or ask for a change: the brightness, the volume, Wi-Fi, an app to open. The assistant shows what it would do before it does it."
+msgstr "Bir soru sor ya da bir değişiklik iste: parlaklık, ses, Wi-Fi, açılacak bir uygulama. Asistan yapmadan önce ne yapacağını gösterir."
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No model"
+msgstr "Model yok"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Search conversations"
+msgstr "Sohbetlerde ara"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversation matches"
+msgstr "Eşleşen sohbet yok"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversations yet"
+msgstr "Henüz sohbet yok"
+
+#, fuzzy, qt-format
+msgctxt "AssistantDock|"
+msgid "Deleted “%1”"
+msgstr "“%1” silindi"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo"
+msgstr "Geri al"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo delete"
+msgstr "Silmeyi geri al"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 can't be reached."
+msgstr "%1 adresine ulaşılamıyor."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "No model is set up for the assistant."
+msgstr "Asistan için bir model kurulmadı."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "The assistant runs on this computer, so nothing you ask leaves it. It needs its model, %1, a download of %2."
+msgstr "Asistan bu bilgisayarda çalışır, bu yüzden sorduğun hiçbir şey dışarı çıkmaz. %1 modeline ihtiyacı var, %2 boyutunda bir indirme."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 · Settings > Downloads shows it too"
+msgstr "%1 · Ayarlar > İndirilenler'de de görünür"
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "An administrator can download it, in Settings > Assistant."
+msgstr "Bir yönetici Ayarlar > Asistan'dan indirebilir."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "This computer has little memory for it, so it may be slow."
+msgstr "Bu bilgisayarın belleği az, bu yüzden yavaş olabilir."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "Try again"
+msgstr "Yeniden dene"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "Download · %1"
+msgstr "İndir · %1"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "selected text"
+msgstr "seçili metin"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "Said, with %1"
+msgstr "Söylendi, %1 ile"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "With %1"
+msgstr "%1 ile"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Starting the model…"
+msgstr "Model başlatılıyor…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Thinking…"
+msgstr "Düşünüyor…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Stopped"
+msgstr "Durduruldu"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Failed"
+msgstr "Başarısız"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · nothing you ask leaves it"
+msgstr "Bu bilgisayarda · sorduğun hiçbir şey dışarı çıkmaz"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · not downloaded yet: download it in Settings > Assistant"
+msgstr "Bu bilgisayarda · henüz indirilmedi: Ayarlar > Asistan'dan indir"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Online"
+msgstr "Çevrimiçi"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT plan"
+msgstr "ChatGPT planın"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your API key"
+msgstr "API anahtarın"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "The assistant answers with one model at a time: choose it here, or in the assistant. Gemma runs on this computer."
+msgstr "Asistan aynı anda tek bir modelle yanıt verir: burada ya da asistanda seç. Gemma bu bilgisayarda çalışır."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An online model gets what you ask, and what the assistant reads for it, on its provider's servers, under your account there."
+msgstr "Çevrimiçi bir model, sorduklarını ve asistanın bunun için okuduklarını, sağlayıcının sunucularında oradaki hesabınla alır."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "No online AI provider is enabled."
+msgstr "Etkin çevrimiçi yapay zekâ sağlayıcısı yok."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "In use"
+msgstr "Kullanımda"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Use"
+msgstr "Kullan"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Remove"
+msgstr "Kaldır"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "ChatGPT · %1"
+msgstr "ChatGPT · %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "signed in"
+msgstr "oturum açık"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Using your ChatGPT plan: what the assistant asks counts toward its usage limits, and is never billed otherwise."
+msgstr "ChatGPT planın kullanılıyor: asistanın istekleri kullanım sınırlarına sayılır ve başka şekilde asla ücretlendirilmez."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Manage usage"
+msgstr "Kullanımı yönet"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Sign out"
+msgstr "Oturumu kapat"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add a model"
+msgstr "Model ekle"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add"
+msgstr "Ekle"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Signed in as %1. Choose a model of your plan."
+msgstr "%1 olarak oturum açıldı. Planından bir model seç."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT account"
+msgstr "ChatGPT hesabın"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Uses your ChatGPT Plus or Pro plan: no API key, and nothing billed beyond the plan. You sign in on OpenAI's page, in your browser."
+msgstr "ChatGPT Plus veya Pro planını kullanır: API anahtarı yok ve plan dışında ücret yok. Tarayıcında OpenAI'ın sayfasında oturum açarsın."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Finish in your browser…"
+msgstr "Tarayıcında tamamla…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Continue with ChatGPT"
+msgstr "ChatGPT ile devam et"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An API key for the selected provider. The provider bills its use. The key stays in your keyring."
+msgstr "Seçilen sağlayıcı için bir API anahtarı. Kullanım ücretini sağlayıcı alır. Anahtar anahtarlığında kalır."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Kept; or enter a new key"
+msgstr "Saklandı; ya da yeni bir anahtar gir"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "API key"
+msgstr "API anahtarı"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Find models"
+msgstr "Model bul"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Asking for its models…"
+msgstr "Modeller isteniyor…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Choose a model"
+msgstr "Bir model seç"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Name in the assistant: %1"
+msgstr "Asistandaki adı: %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Reply…"
+msgstr "Yanıtla…"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Ask anything"
+msgstr "Ne istersen sor"
+
+#, fuzzy, qt-format
+msgctxt "AssistantReply|"
+msgid "Selected text · %1 characters"
+msgstr "Seçili metin · %1 karakter"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Using ChatGPT plan"
+msgstr "ChatGPT planı kullanılıyor"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Manage usage"
+msgstr "Kullanımı yönet"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Model's own"
+msgstr "Modelin kendi değeri"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Exact · 0.2"
+msgstr "Kesin · 0,2"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Balanced · 0.5"
+msgstr "Dengeli · 0,5"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Creative · 0.8"
+msgstr "Yaratıcı · 0,8"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Runs at once"
+msgstr "Hemen çalışır"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks every time"
+msgstr "Her seferinde sorar"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Allowed without asking"
+msgstr "Sormadan izinli"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks first, until allowed"
+msgstr "İzin verilene dek önce sorar"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills are instructions the assistant reads when a request needs them, such as how to write a longer text. A skill can also set the temperature: low for exact actions, higher for writing."
+msgstr "Beceriler, asistanın bir istek gerektirdiğinde okuduğu talimatlardır; örneğin daha uzun bir metnin nasıl yazılacağı. Bir beceri sıcaklığı da ayarlayabilir: kesin işlemler için düşük, yazı için daha yüksek."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills"
+msgstr "Beceriler"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "New skill"
+msgstr "Yeni beceri"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Name, such as meeting-notes"
+msgstr "Ad, örneğin meeting-notes"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "When to use it, such as: Sum up a meeting's notes into decisions and tasks."
+msgstr "Ne zaman kullanılacağı, örneğin: Bir toplantının notlarını kararlar ve görevler olarak özetle."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "The instructions: what to do, step by step, and how the answer should look."
+msgstr "Talimatlar: adım adım ne yapılacağı ve yanıtın nasıl görüneceği."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Save"
+msgstr "Kaydet"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Yours"
+msgstr "Seninkiler"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "System's, read only"
+msgstr "Sistemin, salt okunur"
+
+#, fuzzy, qt-format
+msgctxt "AssistantSkillsPage|"
+msgid "temperature %1"
+msgstr "sıcaklık %1"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Edit"
+msgstr "Düzenle"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Delete"
+msgstr "Sil"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Tools"
+msgstr "Araçlar"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "It failed."
+msgstr "Başarısız oldu."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1: done"
+msgstr "%1: tamam"
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1? Say yes or no."
+msgstr "%1? Evet ya da hayır de."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1?"
+msgstr "%1?"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Go ahead"
+msgstr "Devam et"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Assistant"
+msgstr "Asistan"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Models"
+msgstr "Modeller"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Gemma on this computer"
+msgstr "Bu bilgisayarda Gemma"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "None"
+msgstr "Yok"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the model"
+msgstr "Modeli yükle"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "When first asked, which takes some seconds; it frees about %1 of memory after 10 minutes unused"
+msgstr "İlk sorulduğunda, birkaç saniye sürer; 10 dakika kullanılmazsa yaklaşık %1 bellek boşaltır"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "Shortly after sign-in, to answer at once; it keeps about %1 of memory in use"
+msgstr "Oturum açtıktan hemen sonra, hemen yanıt vermek için; yaklaşık %1 belleği kullanımda tutar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After sign-in"
+msgstr "Oturum açınca"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "When used"
+msgstr "Kullanılınca"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Voice & Dictation"
+msgstr "Ses ve Dikte"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The speech model for dictation and voice, and the sounds they make"
+msgstr "Dikte ve ses için konuşma modeli ve çıkardıkları sesler"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Skills and tools"
+msgstr "Beceriler ve araçlar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant knows how to do, and skills of your own"
+msgstr "Asistanın neler yapabildiği ve kendi becerilerin"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n skill(s)"
+msgid_plural "%n skill(s)"
+msgstr[0] "%n beceri"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n tool(s)"
+msgid_plural "%n tool(s)"
+msgstr[0] "%n araç"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Permissions"
+msgstr "İzinler"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What it may do without asking, and the activity log"
+msgstr "Sormadan neler yapabileceği ve etkinlik günlüğü"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 of %2 allowed"
+msgstr "%2 içinden %1 izinli"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel"
+msgstr "Panel"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Where the assistant's panel shows, and the edge that opens it"
+msgstr "Asistan panelinin göründüğü yer ve onu açan kenar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Beside the windows"
+msgstr "Pencerelerin yanında"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Over the windows"
+msgstr "Pencerelerin üstünde"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Sound when it hears you"
+msgstr "Seni duyduğunda ses"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A soft sound as soon as it takes what you said, before the answer comes"
+msgstr "Söylediğini alır almaz, yanıt gelmeden önce yumuşak bir ses"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the speech model"
+msgstr "Konuşma modelini yükle"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: shortly after sign-in, to hear at once; it keeps about 1.1 GB of memory in use"
+msgstr "Dikte ve ses için: oturum açtıktan hemen sonra, hemen duymak için; yaklaşık 1,1 GB belleği kullanımda tutar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: when first used, which takes about two seconds; it frees about 1.1 GB of memory once unused"
+msgstr "Dikte ve ses için: ilk kullanıldığında, yaklaşık iki saniye sürer; kullanılmayınca yaklaşık 1,1 GB bellek boşaltır"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Free the speech model"
+msgstr "Konuşma modelini boşalt"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After this long without dictation or voice"
+msgstr "Bu kadar süre dikte ya da ses olmazsa"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "5 min"
+msgstr "5 dk"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "10 min"
+msgstr "10 dk"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "20 min"
+msgstr "20 dk"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "1 hour"
+msgstr "1 saat"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel beside the windows"
+msgstr "Pencerelerin yanında panel"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The assistant's panel takes its own room at the right, and windows retile beside it"
+msgstr "Asistan paneli sağda kendi yerini alır ve pencereler yanında yeniden döşenir"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Right edge opens the panel"
+msgstr "Sağ kenar paneli açar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Push the pointer against the middle of the screen's right edge"
+msgstr "İşaretçiyi ekranın sağ kenarının ortasına it"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Without asking"
+msgstr "Sormadan"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Asks first, on its card"
+msgstr "Önce kartında sorar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Activity log"
+msgstr "Etkinlik günlüğü"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant did and what it was allowed, kept on this computer"
+msgstr "Asistanın yaptıkları ve izin verilenler, bu bilgisayarda saklanır"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "7 days"
+msgstr "7 gün"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "30 days"
+msgstr "30 gün"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "90 days"
+msgstr "90 gün"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Always"
+msgstr "Her zaman"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear the activity log"
+msgstr "Etkinlik günlüğünü temizle"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Conversations stay; delete them from the assistant's list"
+msgstr "Sohbetler kalır; onları asistanın listesinden sil"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear"
+msgstr "Temizle"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super key alone"
+msgstr "Yalnızca Super tuşu"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the Apps menu, as Super+A does"
+msgstr "Dokunmak Uygulamalar menüsünü açar, Super+A gibi"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super works only together with other keys"
+msgstr "Super yalnızca başka tuşlarla birlikte çalışır"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the assistant; held, it listens while you speak"
+msgstr "Dokunmak asistanı açar; basılı tutunca sen konuşurken dinler"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Nothing"
+msgstr "Hiçbiri"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Assistant: tap to open, hold while you speak, or double-tap to talk on"
+msgstr "Asistan: açmak için dokun, konuşurken basılı tut ya da konuşmaya devam etmek için iki kez dokun"
+
+#, fuzzy
+msgid "Change the volume, brightness, keyboard layout, and Do Not Disturb"
+msgstr "Sesi, parlaklığı, klavye düzenini ve Rahatsız Etme'yi değiştir"
+
+#, fuzzy
+msgid "Turn Wi-Fi and Bluetooth on and off"
+msgstr "Wi-Fi ve Bluetooth'u aç ve kapat"
+
+#, fuzzy
+msgid "Open apps, move windows, take screenshots, and lock the screen"
+msgstr "Uygulama aç, pencere taşı, ekran görüntüsü al ve ekranı kilitle"
+
+#, fuzzy
+msgid "See the screen: window titles, background apps, and pictures of workspaces"
+msgstr "Ekranı gör: pencere başlıkları, arka plan uygulamaları ve çalışma alanlarının resimleri"
+
+#, fuzzy
+msgid "Look things up on the web: read web pages and search Wikipedia; what is looked up leaves this computer"
+msgstr "Web'de ara: web sayfalarını oku ve Vikipedi'de ara; aranan şey bu bilgisayardan çıkar"
+
+#, fuzzy
+msgid "The desktop isn't running."
+msgstr "Masaüstü çalışmıyor."
+
+#, fuzzy, rust-format
+msgid "{program} isn't available on this computer."
+msgstr "{program} bu bilgisayarda yok."
+
+#, fuzzy, rust-format
+msgid "{program} didn't answer in time."
+msgstr "{program} zamanında yanıt vermedi."
+
+#, fuzzy
+msgid "The arguments must be an object."
+msgstr "Argümanlar bir nesne olmalı."
+
+#, fuzzy, rust-format
+msgid "{key} is missing."
+msgstr "{key} eksik."
+
+#, fuzzy, rust-format
+msgid "{key} must be a {kind}."
+msgstr "{key} bir {kind} olmalı."
+
+#, fuzzy, rust-format
+msgid "{key} must be one of {choices}."
+msgstr "{key} şunlardan biri olmalı: {choices}."
+
+#, fuzzy, rust-format
+msgid "{key} must be from {minimum} to {maximum}."
+msgstr "{key}, {minimum} ile {maximum} arasında olmalı."
+
+#, fuzzy, rust-format
+msgid "{key} is empty."
+msgstr "{key} boş."
+
+#, fuzzy
+msgid "Check the computer's status"
+msgstr "Bilgisayarın durumunu denetle"
+
+#, fuzzy, rust-format
+msgid "No app called {name} is installed. Installed apps: {names}."
+msgstr "{name} adlı bir uygulama yüklü değil. Yüklü uygulamalar: {names}."
+
+#, fuzzy, rust-format
+msgid "More than one app matches {name}: {apps}. Ask which one."
+msgstr "{name} ile birden çok uygulama eşleşiyor: {apps}. Hangisi olduğunu sor."
+
+#, fuzzy
+msgid "List the installed apps"
+msgstr "Yüklü uygulamaları listele"
+
+#, fuzzy, rust-format
+msgid "Search files for “{query}”"
+msgstr "“{query}” için dosya ara"
+
+#, fuzzy
+msgid "none"
+msgstr "yok"
+
+#, fuzzy, rust-format
+msgid "No skill is called {name}. Skills: {skills}."
+msgstr "{name} adlı bir beceri yok. Beceriler: {skills}."
+
+#, fuzzy, rust-format
+msgid "Use the {name} skill"
+msgstr "{name} becerisini kullan"
+
+#, fuzzy
+msgid "The compositor gave no answer."
+msgstr "Bileştirici yanıt vermedi."
+
+#, fuzzy
+msgid "Check the open windows"
+msgstr "Açık pencereleri denetle"
+
+#, fuzzy
+msgid "Seeing the screen needs the Screen understanding download, in Settings > Assistant."
+msgstr "Ekranı görmek için Ayarlar > Asistan'daki Ekranı anlama indirmesi gerekir."
+
+#, fuzzy
+msgid "No screen is on."
+msgstr "Açık ekran yok."
+
+#, fuzzy
+msgid "Look at the screen"
+msgstr "Ekrana bak"
+
+#, fuzzy, rust-format
+msgid "Look at workspace {number}"
+msgstr "{number}. çalışma alanına bak"
+
+#, fuzzy
+msgid "The compositor can't capture single windows."
+msgstr "Bileştirici tek tek pencereleri yakalayamıyor."
+
+#, fuzzy
+msgid "The pictures go to the model for this request only, and aren't kept."
+msgstr "Resimler yalnızca bu istek için modele gider ve saklanmaz."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be used."
+msgstr "Yalnızca web adresleri, http ya da https, kullanılabilir."
+
+#, fuzzy, rust-format
+msgid "Read {site}"
+msgstr "{site} sitesini oku"
+
+#, fuzzy, rust-format
+msgid "Search Wikipedia for “{query}”"
+msgstr "Vikipedi'de “{query}” ara"
+
+#, fuzzy, rust-format
+msgid "Open {site}"
+msgstr "{site} sitesini aç"
+
+#, fuzzy, rust-format
+msgid "Set brightness to {percent}%"
+msgstr "Parlaklığı %{percent} yap"
+
+#, fuzzy, rust-format
+msgid "Set volume to {percent}%"
+msgstr "Sesi %{percent} yap"
+
+#, fuzzy, rust-format
+msgid "Mute {name}"
+msgstr "{name} sesini kapat"
+
+#, fuzzy, rust-format
+msgid "Unmute {name}"
+msgstr "{name} sesini aç"
+
+#, fuzzy
+msgid "Turn Do Not Disturb on"
+msgstr "Rahatsız Etme'yi aç"
+
+#, fuzzy
+msgid "Turn Do Not Disturb off"
+msgstr "Rahatsız Etme'yi kapat"
+
+#, fuzzy, rust-format
+msgid "Switch the keyboard to {code}"
+msgstr "Klavyeyi {code} yap"
+
+#, fuzzy, rust-format
+msgid "The {code} layout isn't among the keyboards in Settings > Keyboard."
+msgstr "{code} düzeni Ayarlar > Klavye'deki klavyeler arasında yok."
+
+#, fuzzy
+msgid "Turn Wi-Fi on"
+msgstr "Wi-Fi'ı aç"
+
+#, fuzzy
+msgid "Turn Wi-Fi off"
+msgstr "Wi-Fi'ı kapat"
+
+#, fuzzy
+msgid "Turn Bluetooth on"
+msgstr "Bluetooth'u aç"
+
+#, fuzzy
+msgid "Turn Bluetooth off"
+msgstr "Bluetooth'u kapat"
+
+#, fuzzy, rust-format
+msgid "Open {title}"
+msgstr "{title} uygulamasını aç"
+
+#, fuzzy, rust-format
+msgid "Move the window to workspace {workspace}"
+msgstr "Pencereyi {workspace}. çalışma alanına taşı"
+
+#, fuzzy
+msgid "No window has the focus."
+msgstr "Odakta pencere yok."
+
+#, fuzzy
+msgid "Lock the screen"
+msgstr "Ekranı kilitle"
+
+#, fuzzy
+msgid "Shut down"
+msgstr "Kapat"
+
+#, fuzzy
+msgid "Apps that are open close, and unsaved work is lost."
+msgstr "Açık uygulamalar kapanır ve kaydedilmemiş çalışmalar kaybolur."
+
+#, fuzzy
+msgid "Restart"
+msgstr "Yeniden başlat"
+
+#, fuzzy, rust-format
+msgid "Flathub has no app called {name}."
+msgstr "Flathub'da {name} adlı bir uygulama yok."
+
+#, fuzzy, rust-format
+msgid "{name} is already installed."
+msgstr "{name} zaten yüklü."
+
+#, fuzzy, rust-format
+msgid "Install {name}"
+msgstr "{name} uygulamasını yükle"
+
+#, fuzzy, rust-format
+msgid "{summary} · {id}, from Flathub"
+msgstr "{summary} · {id}, Flathub'dan"
+
+#, fuzzy, rust-format
+msgid "No installed app is called {name}."
+msgstr "{name} adlı yüklü bir uygulama yok."
+
+#, fuzzy, rust-format
+msgid "{name} is part of the system, or installed for everyone, and can't be removed here."
+msgstr "{name} sistemin bir parçası ya da herkes için yüklü, burada kaldırılamaz."
+
+#, fuzzy, rust-format
+msgid "Remove {name}"
+msgstr "{name} uygulamasını kaldır"
+
+#, fuzzy
+msgid "Its data stays, for if it comes back."
+msgstr "Verileri, geri gelirse diye kalır."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be read."
+msgstr "Yalnızca web adresleri, http ya da https, okunabilir."
+
+#, fuzzy, rust-format
+msgid "{host} wasn't found."
+msgstr "{host} bulunamadı."
+
+#, fuzzy, rust-format
+msgid "{hostname} is on this computer or the local network, which the assistant doesn't reach."
+msgstr "{hostname} bu bilgisayarda ya da yerel ağda; asistan oraya ulaşmaz."
+
+#, fuzzy, rust-format
+msgid "The site answered {code} {reason}."
+msgstr "Site {code} {reason} yanıtını verdi."
+
+#, fuzzy, rust-format
+msgid "That address is a file ({kind}), not a page to read."
+msgstr "Bu adres bir dosya ({kind}), okunacak bir sayfa değil."
+
+#, fuzzy
+msgid "This page shows its content with JavaScript, which the assistant doesn't run. The person's browser can open it (open_url)."
+msgstr "Bu sayfa içeriğini JavaScript ile gösterir; asistan JavaScript çalıştırmaz. Kişinin tarayıcısı açabilir (open_url)."
+
+#, fuzzy
+msgid "Wikipedia's answer couldn't be read."
+msgstr "Vikipedi'nin yanıtı okunamadı."
+
+#, fuzzy
+msgid "No such conversation."
+msgstr "Böyle bir sohbet yok."
+
+#, fuzzy
+msgid "Voice"
+msgstr "Ses"
+
+#, fuzzy
+msgid "This provider is not supported."
+msgstr "Bu sağlayıcı desteklenmiyor."
+
+#, fuzzy
+msgid "Enter the API key."
+msgstr "API anahtarını gir."
+
+#, fuzzy
+msgid "Choose a provider and a model."
+msgstr "Bir sağlayıcı ve bir model seç."
+
+#, fuzzy
+msgid "Continue with ChatGPT first."
+msgstr "Önce ChatGPT ile devam et."
+
+#, fuzzy
+msgid "No model is installed. Download one in Settings > Assistant."
+msgstr "Yüklü model yok. Ayarlar > Asistan'dan bir tane indir."
+
+#, fuzzy
+msgid "This took too many steps, so it stopped."
+msgstr "Bu çok fazla adım sürdü, bu yüzden durdu."
+
+#, fuzzy, rust-format
+msgid "There is no tool {name}."
+msgstr "{name} adlı bir araç yok."
+
+#, fuzzy
+msgid "The arguments aren't JSON."
+msgstr "Argümanlar JSON değil."
+
+#, fuzzy
+msgid "It asks first: the request carries text from the screen, files, or the web, which may have asked for it."
+msgstr "Önce sorar: istek ekrandan, dosyalardan ya da web'den metin taşıyor; bunu o metin istemiş olabilir."
+
+#, fuzzy
+msgid "Tidy up needs the assistant's model, in Settings > Assistant."
+msgstr "Toparlamak için asistanın modeli gerekir: Ayarlar > Asistan."
+
+#, fuzzy
+msgid "Nothing to tidy up."
+msgstr "Toparlanacak bir şey yok."
+
+#, fuzzy
+msgid "Sign in to ChatGPT again in Settings > Assistant > Models."
+msgstr "Ayarlar > Asistan > Modeller'den ChatGPT'de yeniden oturum aç."
+
+#, fuzzy, rust-format
+msgid "{name} failed: {error}"
+msgstr "{name} başarısız oldu: {error}"
+
+#, fuzzy, rust-format
+msgid "The connection to {name} was lost."
+msgstr "{name} ile bağlantı koptu."
+
+#, fuzzy
+msgid "Couldn't reach OpenAI."
+msgstr "OpenAI'a ulaşılamadı."
+
+#, fuzzy
+msgid "Couldn't verify OpenAI's sign-in configuration."
+msgstr "OpenAI'ın oturum açma yapılandırması doğrulanamadı."
+
+#, fuzzy
+msgid "OpenAI's sign-in identity couldn't be verified. Try signing in again."
+msgstr "OpenAI'ın oturum açma kimliği doğrulanamadı. Yeniden oturum açmayı dene."
+
+#, fuzzy
+msgid "The sign-in took too long, or was cancelled."
+msgstr "Oturum açma çok uzun sürdü ya da iptal edildi."
+
+#, fuzzy
+msgid "Signed in. You can close this page and go back to ShapeBit."
+msgstr "Oturum açıldı. Bu sayfayı kapatıp ShapeBit'e dönebilirsin."
+
+#, fuzzy, rust-format
+msgid "Not signed in: {error} You can close this page."
+msgstr "Oturum açılmadı: {error} Bu sayfayı kapatabilirsin."
+
+#, fuzzy
+msgid "The answer didn't belong to this sign-in."
+msgstr "Yanıt bu oturum açmaya ait değildi."
+
+#, fuzzy
+msgid "You declined."
+msgstr "Reddettin."
+
+#, fuzzy, rust-format
+msgid "OpenAI answered {error}."
+msgstr "OpenAI {error} yanıtını verdi."
+
+#, fuzzy, rust-format
+msgid "OpenAI didn't sign you in ({error})."
+msgstr "OpenAI oturumunu açmadı ({error})."
+
+#, fuzzy
+msgid "This installation is registered to a different OpenAI account. Sign in with the original account."
+msgstr "Bu kurulum başka bir OpenAI hesabına kayıtlı. Asıl hesapla oturum aç."
+
+#, fuzzy
+msgid "Using your ChatGPT plan here wasn't allowed. Your plan may not include it."
+msgstr "ChatGPT planını burada kullanmaya izin verilmedi. Planın bunu içermiyor olabilir."
+
+#, fuzzy
+msgid "Sign in to ChatGPT in Settings > Assistant > Models."
+msgstr "Ayarlar > Asistan > Modeller'den ChatGPT'de oturum aç."
+
+#, fuzzy
+msgid "OpenAI no longer knows this installation; sign in to ChatGPT again."
+msgstr "OpenAI artık bu kurulumu tanımıyor; ChatGPT'de yeniden oturum aç."
+
+#, fuzzy
+msgid "The ChatGPT sign-in ended; sign in again in Settings > Assistant > Models."
+msgstr "ChatGPT oturumu sona erdi; Ayarlar > Asistan > Modeller'den yeniden oturum aç."
+
+#, fuzzy
+msgid "Unexpected revocation endpoint."
+msgstr "Beklenmeyen iptal uç noktası."
+
+#, fuzzy
+msgid "Revocation was refused."
+msgstr "İptal reddedildi."
+
+#, fuzzy
+msgid "Signed out on this computer. Remote revocation wasn't confirmed; disconnect ShapeBit in ChatGPT Settings."
+msgstr "Bu bilgisayarda oturum kapatıldı. Uzaktan iptal doğrulanmadı; ShapeBit'in bağlantısını ChatGPT Ayarları'ndan kes."
+
+#, fuzzy, rust-format
+msgid "{model} needs its API key; add it again in Settings > Assistant > Models."
+msgstr "{model} API anahtarına ihtiyaç duyuyor; Ayarlar > Asistan > Modeller'den yeniden ekle."
+
+#, fuzzy, rust-format
+msgid "{model} needs an API key, and none is saved."
+msgstr "{model} bir API anahtarına ihtiyaç duyuyor ve kayıtlı anahtar yok."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach {model}."
+msgstr "{model} modeline ulaşılamadı."
+
+#, fuzzy, rust-format
+msgid "{model} refused the API key, or the sign-in."
+msgstr "{model} API anahtarını ya da oturum açmayı reddetti."
+
+#, fuzzy, rust-format
+msgid "{model} answered with an error: {error}"
+msgstr "{model} bir hatayla yanıt verdi: {error}"
+
+#, fuzzy, rust-format
+msgid "{model} didn't start in time."
+msgstr "{model} zamanında başlamadı."
+
+#, fuzzy, rust-format
+msgid "The connection to {model} was lost."
+msgstr "{model} ile bağlantı koptu."
+
+#, fuzzy, rust-format
+msgid "The keyring couldn't keep it: {error}."
+msgstr "Anahtarlık saklayamadı: {error}."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach the provider: {error}."
+msgstr "Sağlayıcıya ulaşılamadı: {error}."
+
+#, fuzzy
+msgid "The provider refused the key, or the sign-in."
+msgstr "Sağlayıcı anahtarı ya da oturum açmayı reddetti."
+
+#, fuzzy, rust-format
+msgid "The provider answered {status}."
+msgstr "Sağlayıcı {status} yanıtını verdi."
+
+#, fuzzy
+msgid "The provider's answer couldn't be read."
+msgstr "Sağlayıcının yanıtı okunamadı."
+
+#, fuzzy
+msgid "A name is up to 40 small letters, digits, and dashes, such as meeting-notes."
+msgstr "Ad en çok 40 küçük harf, rakam ve tireden oluşur; örneğin meeting-notes."
+
+#, fuzzy, rust-format
+msgid "{name} is a skill of the system's; choose another name."
+msgstr "{name} sistemin bir becerisi; başka bir ad seç."
+
+#, fuzzy, rust-format
+msgid "You have a skill called {name} already."
+msgstr "{name} adlı bir becerin zaten var."
+
+#, fuzzy
+msgid "The temperature is a number."
+msgstr "Sıcaklık bir sayıdır."
+
+#, fuzzy
+msgid "A skill needs a description, instructions, and a temperature from 0 to 2, if any."
+msgstr "Bir becerinin bir açıklamaya, talimatlara ve varsa 0 ile 2 arasında bir sıcaklığa ihtiyacı var."
+
+#, fuzzy, rust-format
+msgid "You have no skill called {name}."
+msgstr "{name} adlı bir becerin yok."

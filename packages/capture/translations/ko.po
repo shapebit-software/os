@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Recording %1 · click to stop"
+msgstr "녹화 중 %1 · 클릭하여 중지"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Skipping the recording's silences"
+msgstr "녹음의 무음 구간을 건너뛰는 중"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen with %1"
+msgstr "%1과(와) 화면 공유 중"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen"
+msgstr "화면 공유 중"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Capture"
+msgstr "캡처"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots & Recording"
+msgstr "스크린샷 및 녹화"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots"
+msgstr "스크린샷"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Save to"
+msgstr "저장 위치"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots in Pictures"
+msgstr "스크린샷은 사진 폴더에"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Pictures"
+msgstr "그림"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Downloads"
+msgstr "다운로드"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Also copy"
+msgstr "복사도 하기"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "A saved screenshot is in the clipboard too, to paste at once"
+msgstr "저장한 스크린샷이 클립보드에도 들어가 바로 붙여 넣을 수 있어요"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Mark up first"
+msgstr "먼저 표시하기"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Draw arrows, boxes, and text on it before it is saved"
+msgstr "저장하기 전에 화살표, 상자, 텍스트를 그려요"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Recordings"
+msgstr "녹화 및 녹음"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in screen recordings"
+msgstr "화면 녹화 시 마이크"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Your voice over what the screen shows"
+msgstr "화면에 보이는 것 위에 내 목소리"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Camera in screen recordings"
+msgstr "화면 녹화 시 카메라"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "You, in a bubble in a corner"
+msgstr "모서리의 말풍선에 내 모습"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in camera recordings"
+msgstr "카메라 녹화 시 마이크"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sound with the camera's picture"
+msgstr "카메라 화면과 함께 소리"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Skip silence"
+msgstr "무음 건너뛰기"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Voice and camera recordings lose their silences once they end"
+msgstr "음성 녹음과 카메라 녹화는 끝나면 무음 구간이 빠져요"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sharing"
+msgstr "공유"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Remember what is shared"
+msgstr "공유한 것 기억"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "An app may share the same screen or window again without asking"
+msgstr "앱이 묻지 않고 같은 화면이나 창을 다시 공유할 수 있어요"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture"
+msgstr "캡처"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture window"
+msgstr "창 캡처"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture screen"
+msgstr "화면 캡처"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Record"
+msgstr "녹화"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Move"
+msgstr "이동"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Arrow"
+msgstr "화살표"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Highlight"
+msgstr "강조"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Pixelate"
+msgstr "픽셀화"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Number"
+msgstr "번호"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Text"
+msgstr "텍스트"
+
+#, fuzzy, qt-format
+msgctxt "CaptureMarkupBar|"
+msgid "Pen %1"
+msgstr "펜 %1"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Delete"
+msgstr "삭제"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Undo"
+msgstr "실행 취소"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Redo"
+msgstr "다시 실행"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Copy"
+msgstr "복사"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Share"
+msgstr "공유"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Save"
+msgstr "저장"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screenshot"
+msgstr "스크린샷"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen recording"
+msgstr "화면 녹화"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Voice recording"
+msgstr "음성 녹음"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Camera recording"
+msgstr "카메라 녹화"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Selection"
+msgstr "선택 영역"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Window"
+msgstr "창"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen"
+msgstr "화면"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Share"
+msgstr "공유"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Timer"
+msgstr "타이머"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Edit before saving"
+msgstr "저장 전에 편집"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Record the microphone"
+msgstr "마이크 녹음"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Show the camera in a bubble"
+msgstr "카메라를 말풍선으로 표시"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Skip silence"
+msgstr "무음 건너뛰기"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Let the app share it again without asking"
+msgstr "앱이 묻지 않고 다시 공유하도록 허용"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Start recording"
+msgstr "녹화 시작"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Take screenshot"
+msgstr "스크린샷 찍기"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice, without its silences"
+msgstr "무음 구간 없이 내 목소리"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice"
+msgstr "내 목소리"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "No camera found"
+msgstr "카메라를 찾을 수 없어요"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window to share"
+msgstr "공유할 창을 클릭하세요"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window"
+msgstr "창을 클릭하세요"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area to share"
+msgstr "드래그하여 공유할 영역을 선택하세요"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area"
+msgstr "드래그하여 영역을 선택하세요"
+
+#, fuzzy
+msgctxt "CaptureWindow|"
+msgid "Cancel"
+msgstr "취소"

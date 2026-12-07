@@ -1,0 +1,5 @@
+/build/
+__pycache__/
+.vscode/
+/.devcontainer/.env
+/local.mk

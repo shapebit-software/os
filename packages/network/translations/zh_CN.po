@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Disconnect"
+msgstr "断开连接"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Join"
+msgstr "加入"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Unmark metered"
+msgstr "取消标记为按流量计费"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Mark metered"
+msgstr "标记为按流量计费"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Forget"
+msgstr "忘记"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for networks…"
+msgstr "正在查找网络…"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for devices…"
+msgstr "正在查找设备…"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Off"
+msgstr "关闭"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Not connected"
+msgstr "未连接"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "On"
+msgstr "已开启"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Sign in to the network"
+msgstr "登录到网络"
+
+#, fuzzy, qt-format
+msgctxt "NetworkPanel|"
+msgid "%1 asks you to sign in on its page"
+msgstr "%1 要求你在其页面上登录"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "This network"
+msgstr "此网络"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Ethernet"
+msgstr "以太网"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Connected"
+msgstr "已连接"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Disconnected"
+msgstr "已断开"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Looking for devices…"
+msgstr "正在查找设备…"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "No network devices"
+msgstr "没有网络设备"
+
+#, fuzzy
+msgctxt "NetworkStep|"
+msgid "This computer has no Wi-Fi. Plug in a network cable to connect."
+msgstr "这台电脑没有 Wi-Fi。请插入网线以连接。"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Join"
+msgstr "加入"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Looking for networks…"
+msgstr "正在查找网络…"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi & Network"
+msgstr "Wi-Fi 和网络"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Ethernet"
+msgstr "以太网"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wired connection"
+msgstr "有线连接"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi networks"
+msgstr "Wi-Fi 网络"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join, disconnect, or forget networks"
+msgstr "加入、断开或忘记网络"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Manage"
+msgstr "管理"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth devices"
+msgstr "蓝牙设备"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Pair, connect, or forget devices"
+msgstr "配对、连接或忘记设备"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Network"
+msgstr "网络"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Connect to the internet"
+msgstr "连接到互联网"
+
+#, fuzzy
+msgctxt "network|"
+msgid "You're connected."
+msgstr "你已连接。"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join a Wi-Fi network to install a browser. You can do it later from the network panel."
+msgstr "加入 Wi-Fi 网络以安装浏览器。你也可以稍后在网络面板中进行。"

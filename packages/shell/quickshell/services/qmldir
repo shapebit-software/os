@@ -1,0 +1,9 @@
+module qs.services
+singleton Compositor compositor/Compositor.qml
+Extension arrangement/Extension.qml
+singleton Extensions arrangement/Extensions.qml
+singleton Settings preferences/Settings.qml
+SettingsFile preferences/SettingsFile.qml
+singleton Shell arrangement/Shell.qml
+singleton Shortcuts compositor/Shortcuts.qml
+singleton Theme preferences/Theme.qml

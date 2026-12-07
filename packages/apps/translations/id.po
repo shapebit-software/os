@@ -1,0 +1,643 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Built in"
+msgstr "Bawaan"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "For everyone"
+msgstr "Untuk semua orang"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Remove"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Install"
+msgstr "Pasang"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't remove it: %1"
+msgstr "Tidak bisa menghapusnya: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't install it: %1"
+msgstr "Tidak bisa memasangnya: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Remove %1?"
+msgstr "Hapus %1?"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "this app"
+msgstr "aplikasi ini"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Also delete its data and settings"
+msgstr "Hapus juga data dan pengaturannya"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Can reach"
+msgstr "Dapat menjangkau"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "License"
+msgstr "Lisensi"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Website"
+msgstr "Situs web"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Notifications"
+msgstr "Notifikasi"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Banners, only the notifications' panel, or none"
+msgstr "Banner, hanya panel notifikasi, atau tidak ada"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Checking…"
+msgstr "Memeriksa…"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Couldn't be checked"
+msgstr "Tidak bisa diperiksa"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Nothing beyond its own window"
+msgstr "Tidak ada selain jendelanya sendiri"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Permissions"
+msgstr "Izin"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Starts at sign-in"
+msgstr "Dimulai saat masuk"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "It asked to, and runs in the background from then on"
+msgstr "Aplikasi memintanya, dan sejak itu berjalan di latar belakang"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allowed"
+msgstr "Diizinkan"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Not allowed"
+msgstr "Tidak diizinkan"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Don't allow"
+msgstr "Jangan izinkan"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allow"
+msgstr "Izinkan"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Forget"
+msgstr "Lupakan"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Waiting"
+msgstr "Menunggu"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Apps couldn't be listed"
+msgstr "Aplikasi tidak bisa ditampilkan"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The list of apps couldn't be downloaded"
+msgstr "Daftar aplikasi tidak dapat diunduh"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The search stopped"
+msgstr "Pencarian berhenti"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All"
+msgstr "Semua"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Games"
+msgstr "Permainan"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Graphics"
+msgstr "Grafis"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Internet"
+msgstr "Internet"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Media"
+msgstr "Media"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Office"
+msgstr "Perkantoran"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Development"
+msgstr "Pengembangan"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Education"
+msgstr "Pendidikan"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Science"
+msgstr "Sains"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "System"
+msgstr "Sistem"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Utilities"
+msgstr "Utilitas"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Search"
+msgstr "Cari"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All apps"
+msgstr "Semua aplikasi"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Installed"
+msgstr "Terpasang"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Default apps"
+msgstr "Aplikasi bawaan"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Built in"
+msgstr "Bawaan"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Install"
+msgstr "Pasang"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Remove"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Getting the list of apps…"
+msgstr "Mengambil daftar aplikasi…"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Looking…"
+msgstr "Mencari…"
+
+#, fuzzy, qt-format
+msgctxt "AppsPage|"
+msgid "No apps match “%1”"
+msgstr "Tidak ada aplikasi yang cocok dengan “%1”"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps here"
+msgstr "Tidak ada aplikasi di sini"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps installed"
+msgstr "Tidak ada aplikasi terpasang"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Show more"
+msgstr "Tampilkan lebih banyak"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Search apps"
+msgstr "Cari aplikasi"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Previous page"
+msgstr "Halaman sebelumnya"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Next page"
+msgstr "Halaman berikutnya"
+
+#, fuzzy, qt-format
+msgctxt "AppsPanel|"
+msgid "No apps match “%1”"
+msgstr "Tidak ada aplikasi yang cocok dengan “%1”"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Google, on Flathub · Google's terms apply"
+msgstr "Dari Google, di Flathub · berlaku ketentuan Google"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Fedora"
+msgstr "Dari Fedora"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Mozilla, on Flathub"
+msgstr "Dari Mozilla, di Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From GNOME, on Flathub"
+msgstr "Dari GNOME, di Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Text Editor"
+msgstr "Penyunting Teks"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Plain text and code"
+msgstr "Teks biasa dan kode"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Image Viewer"
+msgstr "Penampil Gambar"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Document Viewer"
+msgstr "Penampil Dokumen"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "PDF and other documents"
+msgstr "PDF dan dokumen lain"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Video Player"
+msgstr "Pemutar Video"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Audio Player"
+msgstr "Pemutar Audio"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Calculator"
+msgstr "Kalkulator"
+
+#, fuzzy
+msgctxt "RecommendedBrowsers|"
+msgid "Installed · your default browser"
+msgstr "Terpasang · peramban bawaanmu"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Browser"
+msgstr "Peramban"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Web pages and links"
+msgstr "Halaman web dan tautan"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email"
+msgstr "Email"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email addresses that you click"
+msgstr "Alamat email yang kamu klik"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Music"
+msgstr "Musik"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Songs and other sound"
+msgstr "Lagu dan suara lain"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Videos"
+msgstr "Video"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Films and clips"
+msgstr "Film dan klip"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Photos"
+msgstr "Foto"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Pictures"
+msgstr "Gambar"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "PDF"
+msgstr "PDF"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Documents to read and print"
+msgstr "Dokumen untuk dibaca dan dicetak"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Apps"
+msgstr "Aplikasi"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Find, install, and remove apps"
+msgstr "Temukan, pasang, dan hapus aplikasi"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Open"
+msgstr "Buka"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Default apps"
+msgstr "Aplikasi bawaan"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "The apps that open links, email, music, videos, photos, and PDFs"
+msgstr "Aplikasi yang membuka tautan, email, musik, video, foto, dan PDF"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Change"
+msgstr "Ubah"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "App details"
+msgstr "Detail aplikasi"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Nothing to choose"
+msgstr "Tidak ada yang bisa dipilih"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Each kind of file and link has only one app that opens it"
+msgstr "Setiap jenis berkas dan tautan hanya punya satu aplikasi yang membukanya"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Updated automatically every day"
+msgstr "Diperbarui otomatis setiap hari"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Choose a browser"
+msgstr "Pilih peramban"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "It's installed for you and opens your links. You can change it later."
+msgstr "Peramban dipasang untukmu dan membuka tautanmu. Kamu bisa mengubahnya nanti."
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Recommended apps"
+msgstr "Aplikasi yang disarankan"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "These are installed for you. Turn off any you don't want."
+msgstr "Aplikasi ini dipasang untukmu. Matikan yang tidak kamu inginkan."
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Running in the background"
+msgstr "Berjalan di latar belakang"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Camera"
+msgstr "Kamera"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Speakers"
+msgstr "Speaker"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Location"
+msgstr "Lokasi"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screenshots"
+msgstr "Tangkapan layar"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screen sharing"
+msgstr "Berbagi layar"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Remote control"
+msgstr "Kendali jarak jauh"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Wallpaper"
+msgstr "Wallpaper"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Taking all keys"
+msgstr "Mengambil semua tombol"
+
+#, fuzzy
+msgid "Files"
+msgstr "Berkas"
+
+#, fuzzy
+msgid "Browse and organize your files"
+msgstr "Jelajahi dan atur berkasmu"
+
+#, fuzzy
+msgid "Terminal"
+msgstr "Terminal"
+
+#, fuzzy
+msgid "Use the command line"
+msgstr "Gunakan baris perintah"
+
+#, fuzzy
+msgid "Network"
+msgstr "Jaringan"
+
+#, fuzzy
+msgid "Older display system (X11)"
+msgstr "Sistem tampilan lama (X11)"
+
+#, fuzzy
+msgid "Sound and microphone"
+msgstr "Suara dan mikrofon"
+
+#, fuzzy
+msgid "System services"
+msgstr "Layanan sistem"
+
+#, fuzzy
+msgid "Other apps' services"
+msgstr "Layanan aplikasi lain"
+
+#, fuzzy
+msgid "SSH keys"
+msgstr "Kunci SSH"
+
+#, fuzzy
+msgid "Printers"
+msgstr "Printer"
+
+#, fuzzy
+msgid "All devices, including cameras"
+msgstr "Semua perangkat, termasuk kamera"
+
+#, fuzzy
+msgid "Virtual machines"
+msgstr "Mesin virtual"
+
+#, fuzzy
+msgid "All your files"
+msgstr "Semua berkasmu"
+
+#, fuzzy
+msgid "The system's files"
+msgstr "Berkas sistem"
+
+#, fuzzy
+msgid "The system's settings"
+msgstr "Pengaturan sistem"
+
+#, fuzzy
+msgid "Your home folder"
+msgstr "Folder rumahmu"
+
+#, fuzzy
+msgid "The list of apps isn't available yet"
+msgstr "Daftar aplikasi belum tersedia"
+
+#, fuzzy
+msgid "Some of your folders"
+msgstr "Beberapa foldermu"
+
+#, fuzzy
+msgid "Installing"
+msgstr "Memasang"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Memasang aplikasi ({number} dari {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Memperbarui aplikasi"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Menghapus yang tidak dipakai aplikasi mana pun"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Menjadikannya peramban bawaan"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Menghapus"

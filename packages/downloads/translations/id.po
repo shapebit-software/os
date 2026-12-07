@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Waiting"
+msgstr "Menunggu"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Removed"
+msgstr "Dihapus"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Done"
+msgstr "Selesai"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Failed"
+msgstr "Gagal"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download · removing"
+msgstr "Unduhan opsional · menghapus"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download"
+msgstr "Unduhan opsional"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Browser"
+msgstr "Peramban"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Every app"
+msgstr "Semua aplikasi"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App · removing"
+msgstr "Aplikasi · menghapus"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App"
+msgstr "Aplikasi"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "It goes on if you close Settings, and after you sign in again."
+msgstr "Tetap berjalan jika kamu menutup Pengaturan, dan setelah kamu masuk lagi."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "What the desktop downloads and installs shows here."
+msgstr "Apa yang diunduh dan dipasang desktop tampil di sini."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Clear finished"
+msgstr "Hapus yang selesai"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Nothing is downloading or installing."
+msgstr "Tidak ada yang sedang diunduh atau dipasang."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Try again"
+msgstr "Coba lagi"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Downloads"
+msgstr "Unduhan"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "What is downloading and installing: apps, browsers, and optional downloads"
+msgstr "Apa yang sedang diunduh dan dipasang: aplikasi, peramban, dan unduhan opsional"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Open"
+msgstr "Buka"
+
+#, fuzzy
+msgid "Waiting"
+msgstr "Menunggu"
+
+#, fuzzy
+msgid "Starting"
+msgstr "Memulai"
+
+#, fuzzy
+msgid "It stopped before it finished."
+msgstr "Berhenti sebelum selesai."

@@ -1,0 +1,18 @@
+# The shell in safe mode, once the shell has failed again and again
+# (shell.service's OnFailure): only the extensions it needs load
+# (Extensions.qml), and it says so. Starting the shell again, as a new
+# session does, ends it.
+[Unit]
+Description=Shell, in safe mode
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+Conflicts=shell.service
+
+[Service]
+Environment=SHELL_SAFE_MODE=1
+ExecStart=/usr/bin/qs --path /usr/share/desktop/shell
+Restart=on-failure
+WatchdogSec=20
+NotifyAccess=all
+Slice=session-graphical.slice

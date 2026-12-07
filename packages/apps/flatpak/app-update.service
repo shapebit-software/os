@@ -1,0 +1,21 @@
+# Refreshes Flathub's list of apps, for Settings > Apps (app-catalog refresh),
+# so that the page never waits for it; then updates the person's apps, Chrome
+# included, from the remotes they came from,
+# and removes the runtimes that no app uses any more: a job in the downloads
+# queue (downloads/downloads), so that it never runs alongside an install,
+# and Settings > Downloads shows it. Not on a metered connection, as
+# NetworkManager says (Metered: 1 yes, 3 guessed yes), which a network is in
+# Settings > Wi-Fi & Network; the next day, or the next session, tries again.
+[Unit]
+Description=Update apps
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# A stalled download of the list doesn't hold the unit forever.
+TimeoutStartSec=15min
+ExecCondition=/bin/sh -c '! busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Metered | grep -qE " [13]$"'
+# A list that couldn't be refreshed doesn't hold up the updates.
+ExecStart=-/usr/libexec/desktop/app-catalog refresh
+ExecStart=/usr/libexec/desktop/downloads add update install apps "App updates"

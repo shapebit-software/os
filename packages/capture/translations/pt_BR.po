@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Recording %1 · click to stop"
+msgstr "Gravando %1 · clique para parar"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Skipping the recording's silences"
+msgstr "Pulando os silêncios da gravação"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen with %1"
+msgstr "Compartilhando a tela com %1"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen"
+msgstr "Compartilhando a tela"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Capture"
+msgstr "Captura"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots & Recording"
+msgstr "Capturas de tela e gravação"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots"
+msgstr "Capturas de tela"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Save to"
+msgstr "Salvar em"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots in Pictures"
+msgstr "Capturas de tela em Imagens"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Pictures"
+msgstr "Imagens"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Downloads"
+msgstr "Downloads"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Also copy"
+msgstr "Também copiar"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "A saved screenshot is in the clipboard too, to paste at once"
+msgstr "Uma captura de tela salva também vai para a área de transferência, para colar na hora"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Mark up first"
+msgstr "Marcar antes"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Draw arrows, boxes, and text on it before it is saved"
+msgstr "Desenhe setas, caixas e texto antes de salvar"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Recordings"
+msgstr "Gravações"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in screen recordings"
+msgstr "Microfone nas gravações de tela"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Your voice over what the screen shows"
+msgstr "Sua voz sobre o que a tela mostra"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Camera in screen recordings"
+msgstr "Câmera nas gravações de tela"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "You, in a bubble in a corner"
+msgstr "Você, em uma bolha no canto"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in camera recordings"
+msgstr "Microfone nas gravações de câmera"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sound with the camera's picture"
+msgstr "Som com a imagem da câmera"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Skip silence"
+msgstr "Pular silêncio"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Voice and camera recordings lose their silences once they end"
+msgstr "Gravações de voz e de câmera perdem os silêncios quando terminam"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sharing"
+msgstr "Compartilhamento"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Remember what is shared"
+msgstr "Lembrar o que é compartilhado"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "An app may share the same screen or window again without asking"
+msgstr "Um aplicativo pode compartilhar a mesma tela ou janela de novo sem perguntar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture"
+msgstr "Captura"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture window"
+msgstr "Capturar janela"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture screen"
+msgstr "Capturar tela"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Record"
+msgstr "Gravar"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Move"
+msgstr "Mover"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Arrow"
+msgstr "Seta"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Highlight"
+msgstr "Destaque"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Pixelate"
+msgstr "Pixelizar"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Number"
+msgstr "Número"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Text"
+msgstr "Texto"
+
+#, fuzzy, qt-format
+msgctxt "CaptureMarkupBar|"
+msgid "Pen %1"
+msgstr "Caneta %1"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Delete"
+msgstr "Excluir"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Undo"
+msgstr "Desfazer"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Redo"
+msgstr "Refazer"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Copy"
+msgstr "Copiar"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Share"
+msgstr "Compartilhar"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Save"
+msgstr "Salvar"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screenshot"
+msgstr "Captura de tela"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen recording"
+msgstr "Gravação de tela"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Voice recording"
+msgstr "Gravação de voz"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Camera recording"
+msgstr "Gravação de câmera"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Selection"
+msgstr "Seleção"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Window"
+msgstr "Janela"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen"
+msgstr "Tela"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Share"
+msgstr "Compartilhar"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Timer"
+msgstr "Temporizador"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Edit before saving"
+msgstr "Editar antes de salvar"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Record the microphone"
+msgstr "Gravar o microfone"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Show the camera in a bubble"
+msgstr "Mostrar a câmera em uma bolha"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Skip silence"
+msgstr "Pular silêncio"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Let the app share it again without asking"
+msgstr "Deixar o aplicativo compartilhar de novo sem perguntar"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Start recording"
+msgstr "Iniciar gravação"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Take screenshot"
+msgstr "Fazer captura de tela"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice, without its silences"
+msgstr "Sua voz, sem os silêncios"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice"
+msgstr "Sua voz"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "No camera found"
+msgstr "Nenhuma câmera encontrada"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window to share"
+msgstr "Clique em uma janela para compartilhar"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window"
+msgstr "Clique em uma janela"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area to share"
+msgstr "Arraste para selecionar uma área para compartilhar"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area"
+msgstr "Arraste para selecionar uma área"
+
+#, fuzzy
+msgctxt "CaptureWindow|"
+msgid "Cancel"
+msgstr "Cancelar"

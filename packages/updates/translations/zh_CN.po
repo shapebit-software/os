@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Checking for updates…"
+msgstr "正在检查更新…"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "Up to date · checked %1"
+msgstr "已是最新 · 检查于 %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Up to date"
+msgstr "已是最新"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "Not checked on a metered connection · checked %1"
+msgstr "按流量计费的连接上不检查 · 检查于 %1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Not checked on a metered connection"
+msgstr "按流量计费的连接上不检查"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "%1 is ready · restart to install it"
+msgstr "%1 已就绪 · 重新启动以安装"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "The previous release starts at the next restart"
+msgstr "上一个版本将在下次重新启动时启动"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "The last check failed: %1"
+msgstr "上次检查失败：%1"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "unknown error"
+msgstr "未知错误"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Checks automatically every few hours"
+msgstr "每隔几小时自动检查"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "System update"
+msgstr "系统更新"
+
+#, fuzzy
+msgctxt "OsUpdate|"
+msgid "Update ready"
+msgstr "更新已就绪"
+
+#, fuzzy, qt-format
+msgctxt "OsUpdate|"
+msgid "%1 installs when you restart or shut down."
+msgstr "%1 会在你重新启动或关机时安装。"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Updates"
+msgstr "更新"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "System updates"
+msgstr "系统更新"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Checking…"
+msgstr "正在检查…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Check now"
+msgstr "立即检查"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Previous release"
+msgstr "上一个版本"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Still installed: start it at the next restart if this one has a problem; a later update comes back"
+msgstr "仍已安装：如果当前版本有问题，可在下次重新启动时启动它；之后的更新会回来"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Go back"
+msgstr "返回"

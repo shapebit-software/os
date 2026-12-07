@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download · click to get it"
+msgstr "O ditado requer um download · clique para obtê-lo"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "No microphone · click for Sound settings"
+msgstr "Sem microfone · clique para as configurações de som"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Microphone is muted · click to unmute and dictate"
+msgstr "O microfone está mudo · clique para ativar e ditar"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "It could not be written down"
+msgstr "Não foi possível transcrever"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Inserted"
+msgstr "Inserido"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Copied"
+msgstr "Copiado"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Writing it down"
+msgstr "Transcrevendo"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Can't hear you"
+msgstr "Não consigo ouvir você"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Still listening"
+msgstr "Ainda ouvindo"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating to copy"
+msgstr "Ditando para copiar"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating"
+msgstr "Ditando"
+
+#, fuzzy, qt-format
+msgctxt "Dictation|"
+msgid "%1 %2 · click to stop"
+msgstr "%1 %2 · clique para parar"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download"
+msgstr "O ditado requer um download"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictate into this app · right click to only copy"
+msgstr "Ditar neste aplicativo · clique direito para só copiar"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Nothing dictated to tidy up"
+msgstr "Nada ditado para organizar"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied and copied: the text was no longer where it was dictated"
+msgstr "Organizado e copiado: o texto não estava mais onde foi ditado"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied up"
+msgstr "Organizado"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidying up…"
+msgstr "Organizando…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Writing it in…"
+msgstr "Escrevendo…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidy up"
+msgstr "Organizar"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation sounds"
+msgstr "Sons do ditado"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "A soft sound when dictation starts and stops"
+msgstr "Um som suave quando o ditado começa e termina"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation"
+msgstr "Ditado"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate"
+msgstr "Ditar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate, only to copy"
+msgstr "Ditar, só para copiar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Tidy up dictation"
+msgstr "Organizar o ditado"

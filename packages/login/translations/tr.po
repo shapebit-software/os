@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "No desktop session is installed"
+msgstr "Yüklü masaüstü oturumu yok"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Large text"
+msgstr "Büyük metin"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Recovery key"
+msgstr "Kurtarma anahtarı"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Type your recovery key, then choose a new password in Settings > Account."
+msgstr "Kurtarma anahtarını yaz, sonra Ayarlar > Hesap bölümünden yeni bir parola seç."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Use your password"
+msgstr "Parolanı kullan"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Forgot your password?"
+
+msgstr "Parolanı mı unuttun?"

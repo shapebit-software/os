@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: de\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Previous"
+msgstr "Zurück"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Pause"
+msgstr "Pause"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Play"
+msgstr "Abspielen"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Next"
+msgstr "Weiter"
+
+#, fuzzy
+msgctxt "VolumePanel|"
+msgid "Unmute"
+msgstr "Ton an"
+
+#, fuzzy
+msgctxt "VolumePanel|"
+msgid "Mute"
+msgstr "Stumm"
+
+#, fuzzy
+msgctxt "VolumePanel|"
+msgid "No device"
+msgstr "Kein Gerät"
+
+#, fuzzy, qt-format
+msgctxt "VolumePanel|"
+msgid "Unmute %1"
+msgstr "Ton von %1 an"
+
+#, fuzzy, qt-format
+msgctxt "VolumePanel|"
+msgid "Mute %1"
+msgstr "%1 stummschalten"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Sound"
+msgstr "Ton"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Output"
+msgstr "Ausgabe"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Device"
+msgstr "Gerät"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "What plays the sound"
+msgstr "Was den Ton wiedergibt"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Volume"
+msgstr "Lautstärke"
+
+#, fuzzy, qt-format
+msgctxt "sound|"
+msgid "%1 · %2%"
+msgstr "%1 · %2 %"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "No device"
+msgstr "Kein Gerät"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Input"
+msgstr "Eingabe"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "What hears you"
+msgstr "Was dich hört"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Level"
+msgstr "Pegel"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Speak to see how loud it hears you"
+msgstr "Sprich, um zu sehen, wie laut es dich hört"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Devices"
+msgstr "Geräte"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "How it works"
+msgstr "So funktioniert es"

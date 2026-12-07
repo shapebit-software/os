@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Language: ru\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Welcome"
+msgstr "Приветствие"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Finish setting up"
+msgstr "Заверши настройку"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Now that you're online, choose a browser and apps."
+msgstr "Теперь, когда ты в сети, выбери браузер и приложения."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing"
+msgstr "Установка"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Everything is in."
+msgstr "Всё установлено."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing what you chose. Back cancels it."
+msgstr "Устанавливается то, что ты выбрал. «Назад» отменяет установку."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Getting around"
+msgstr "Как здесь всё устроено"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "A few things to know about the desktop."
+msgstr "Несколько вещей, которые стоит знать о рабочем столе."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Waiting"
+msgstr "Ожидание"
+
+#, fuzzy, qt-format
+msgctxt "Welcome|"
+msgid "Couldn't install: %1"
+msgstr "Не удалось установить: %1"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there."
+msgstr "Открывает «Приложения», как и кнопка «Приложения» на доке. Перетащи приложение на карту рабочей области, чтобы открыть его там."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one."
+msgstr "Переходит на предыдущую или следующую рабочую область. Перетащи окно на «+» на доке, чтобы создать новую."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Moves between windows; with Shift, the window goes along."
+msgstr "Переключает окна; с Shift окно перемещается вместе с тобой."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Shows every keyboard shortcut."
+msgstr "Показывает все сочетания клавиш."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
+msgstr "Выбранное всё ещё устанавливается и продолжит, даже если это закрыть. Настройки > Загрузки показывают ход."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Some of what you chose couldn't be installed. Go back to try again."
+msgstr "Часть выбранного установить не удалось. Вернись, чтобы попробовать снова."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Skip all"
+msgstr "Пропустить всё"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Back"
+msgstr "Назад"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Try again"
+msgstr "Повторить"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Done"
+msgstr "Готово"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Next"
+msgstr "Далее"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Welcome"
+msgstr "Приветствие"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "The network, the browser, and the ways around"
+msgstr "Сеть, браузер и как всё устроено"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Open"
+msgstr "Открыть"

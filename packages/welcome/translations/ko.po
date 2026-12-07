@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Welcome"
+msgstr "환영"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Finish setting up"
+msgstr "설정 마치기"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Now that you're online, choose a browser and apps."
+msgstr "이제 온라인이니 브라우저와 앱을 고르세요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing"
+msgstr "설치 중"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Everything is in."
+msgstr "모두 준비됐어요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing what you chose. Back cancels it."
+msgstr "고른 항목을 설치하는 중이에요. 뒤로 가면 취소돼요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Getting around"
+msgstr "둘러보기"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "A few things to know about the desktop."
+msgstr "데스크톱에 대해 알아 두면 좋은 몇 가지예요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Waiting"
+msgstr "대기 중"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Done"
+msgstr "완료"
+
+#, fuzzy, qt-format
+msgctxt "Welcome|"
+msgid "Couldn't install: %1"
+msgstr "설치할 수 없어요: %1"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there."
+msgstr "독의 앱 버튼처럼 앱을 열어요. 앱을 작업 공간 지도로 끌면 그곳에서 열려요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one."
+msgstr "이전 또는 다음 작업 공간으로 가요. 창을 독의 ‘+’로 끌면 새 작업 공간이 생겨요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Moves between windows; with Shift, the window goes along."
+msgstr "창 사이를 이동해요. Shift를 누르면 창도 함께 옮겨져요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Shows every keyboard shortcut."
+msgstr "모든 키보드 바로 가기를 보여 줘요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
+msgstr "고른 항목이 아직 설치 중이며, 이 창을 닫아도 계속돼요. 설정 > 다운로드에서 진행 상황을 볼 수 있어요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Some of what you chose couldn't be installed. Go back to try again."
+msgstr "고른 항목 중 일부를 설치할 수 없었어요. 뒤로 가서 다시 시도하세요."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Skip all"
+msgstr "모두 건너뛰기"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Back"
+msgstr "뒤로"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Try again"
+msgstr "다시 시도"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Next"
+msgstr "다음"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Welcome"
+msgstr "환영"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "The network, the browser, and the ways around"
+msgstr "네트워크, 브라우저, 사용법"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Open"
+msgstr "열기"

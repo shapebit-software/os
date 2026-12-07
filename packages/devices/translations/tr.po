@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "Tamamen dolu"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "Dolmasına %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "%1 kaldı"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "Güç Tasarrufu"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "Daha uzun pil ömrü"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "Dengeli"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "Hız ve pil ömrü"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "Performans"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "En hızlı, daha çok güç kullanır"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1 sa %2 dk"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1 dk"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%%1"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "Yerleşik ekran"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "Birincil"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "Ayrıca %1 üzerinde"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "Yerleşik ekran"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "Yatay"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "Dikey"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "Yatay, baş aşağı"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "Dikey, baş aşağı"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "Parlaklık"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "Pil"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "Yüzde"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "Pil simgesinin içinde"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "Ekran"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "Yerleşim"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "Ekranları durdukları yere sürükle; aşağıda değiştirmek için birine tıkla"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "Birincil ekran"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "Oturumun ilk çalışma alanı ve işaretçiyle başladığı yer"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "Aşağıdaki ayarların değiştirdiği"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "Ölçek"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "Metin ve arayüz boyutu"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "Döndürme"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "Ekranın duruşu"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "Yenileme hızı"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "Yansıt"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "Başka bir ekranın gösterdiğini %1 üzerinde göster"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "Fare ve Dokunmatik Yüzey"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "Fare"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "Birincil düğme"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "Tıklayan düğme; diğeri menüleri açar"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "Dokunmatik yüzey"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "Fare takılıyken"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "Dokunmatik yüzey açık kalır ya da fare çıkarılana dek kapanır"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "Tıklamak için dokun"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "Dokunmatik yüzeye dokunmak tıklar"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "Dokunmatik yüzeyde doğal kaydırma"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "İçerik parmaklarla birlikte hareket eder"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "Dokunmatik yüzey hızı"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "İşaretçinin ne kadar hızlı hareket ettiği"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "Farede doğal kaydırma"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "İçerik tekerlekle birlikte hareket eder"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "Fare hızı"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "Güç"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "Güç modu"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "Güç düğmesi"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "Sistem menüsünü gösterir; kilit ekranında askıya alır"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "Bilgisayarı askıya alır"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "Bilgisayarı hemen kapatır"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "Sistem menüsü"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "Askıya al"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "Kapat"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "Şarjı sınırla"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "Pilin daha çok yıl dayanması için yaklaşık %80'de şarjı durdurur"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "Güç düğmesi"

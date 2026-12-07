@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "مشحونة بالكامل"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "%1 حتى الامتلاء"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "جارٍ الشحن"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "متبقٍّ %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "توفير الطاقة"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "عمر أطول للبطارية"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "متوازن"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "السرعة وعمر البطارية"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "الأداء"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "الأسرع، يستهلك طاقة أكثر"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1 س %2 د"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1 د"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "الشاشة المدمجة"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "الرئيسية"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "أيضًا على %1"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "الشاشة المدمجة"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "أفقي"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "عمودي"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "أفقي، مقلوب"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "عمودي، مقلوب"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "السطوع"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "البطارية"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "النسبة المئوية"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "داخل أيقونة البطارية"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "الشاشة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "الترتيب"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "اسحب الشاشات إلى أماكنها الفعلية؛ انقر على إحداها لتغييرها أدناه"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "الشاشة الرئيسية"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "حيث تبدأ الجلسة، مع مساحة العمل الأولى والمؤشر"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "الشاشة التي تغيّرها الإعدادات أدناه"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "الدقة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "المقياس"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "حجم النص والواجهة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "التدوير"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "وضعية الشاشة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "معدل التحديث"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "نسخ مطابق"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "إظهار ما تعرضه شاشة أخرى على %1"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "الفأرة ولوحة اللمس"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "الفأرة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "الزر الأساسي"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "الزر الذي ينقر؛ والآخر يفتح القوائم"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "لوحة اللمس"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "أثناء توصيل فأرة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "تبقى لوحة اللمس مفعّلة، أو تتعطل حتى تُفصل الفأرة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "النقر باللمس"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "لمسة على لوحة اللمس تنقر"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "التمرير الطبيعي في لوحة اللمس"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "يتحرك المحتوى مع الأصابع"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "سرعة لوحة اللمس"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "سرعة حركة المؤشر"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "التمرير الطبيعي في الفأرة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "يتحرك المحتوى مع العجلة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "سرعة الفأرة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "الطاقة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "وضع الطاقة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "زر الطاقة"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "يُظهر قائمة النظام؛ وعلى شاشة القفل يعلّق الحاسوب"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "يعلّق الحاسوب"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "يوقف تشغيل الحاسوب فورًا"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "قائمة النظام"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "تعليق"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "إيقاف التشغيل"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "تحديد الشحن"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "يوقف الشحن عند نحو 80%، لتدوم البطارية سنوات أكثر"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "زر الطاقة"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%1٪"

@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Disconnect"
+msgstr "Putuskan"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Join"
+msgstr "Gabung"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Unmark metered"
+msgstr "Hapus tanda terukur"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Mark metered"
+msgstr "Tandai sebagai terukur"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Forget"
+msgstr "Lupakan"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Password"
+msgstr "Kata sandi"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for networks…"
+msgstr "Mencari jaringan…"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for devices…"
+msgstr "Mencari perangkat…"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Off"
+msgstr "Mati"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Not connected"
+msgstr "Tidak terhubung"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "On"
+msgstr "Aktif"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Sign in to the network"
+msgstr "Masuk ke jaringan"
+
+#, fuzzy, qt-format
+msgctxt "NetworkPanel|"
+msgid "%1 asks you to sign in on its page"
+msgstr "%1 memintamu masuk di halamannya"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "This network"
+msgstr "Jaringan ini"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Connected"
+msgstr "Terhubung"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Disconnected"
+msgstr "Terputus"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Looking for devices…"
+msgstr "Mencari perangkat…"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "No network devices"
+msgstr "Tidak ada perangkat jaringan"
+
+#, fuzzy
+msgctxt "NetworkStep|"
+msgid "This computer has no Wi-Fi. Plug in a network cable to connect."
+msgstr "Komputer ini tidak punya Wi-Fi. Colokkan kabel jaringan untuk terhubung."
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Password"
+msgstr "Kata sandi"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Join"
+msgstr "Gabung"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Looking for networks…"
+msgstr "Mencari jaringan…"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi & Network"
+msgstr "Wi-Fi & Jaringan"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wired connection"
+msgstr "Koneksi kabel"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi networks"
+msgstr "Jaringan Wi-Fi"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join, disconnect, or forget networks"
+msgstr "Gabung, putuskan, atau lupakan jaringan"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Manage"
+msgstr "Kelola"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth devices"
+msgstr "Perangkat Bluetooth"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Pair, connect, or forget devices"
+msgstr "Pasangkan, sambungkan, atau lupakan perangkat"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Network"
+msgstr "Jaringan"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Connect to the internet"
+msgstr "Sambungkan ke internet"
+
+#, fuzzy
+msgctxt "network|"
+msgid "You're connected."
+msgstr "Kamu sudah terhubung."
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join a Wi-Fi network to install a browser. You can do it later from the network panel."
+msgstr "Gabung ke jaringan Wi-Fi untuk memasang peramban. Kamu bisa melakukannya nanti dari panel jaringan."

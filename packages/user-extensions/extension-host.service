@@ -1,0 +1,14 @@
+# The host of the person's own extensions (src/main.rs), with the session:
+# it runs those that are on, each in its own scope, which stops with it.
+[Unit]
+Description=User extensions
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/desktop/extension-host
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

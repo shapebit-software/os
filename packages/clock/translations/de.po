@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: de\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Clock"
+msgstr "Uhr"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Weekday"
+msgstr "Wochentag"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the date"
+msgstr "Vor dem Datum"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Date"
+msgstr "Datum"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the time"
+msgstr "Vor der Uhrzeit"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Seconds"
+msgstr "Sekunden"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "In the time"
+msgstr "In der Uhrzeit"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time zone"
+msgstr "Zeitzone"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "For the whole computer; needs an administrator"
+msgstr "Für den ganzen Computer; erfordert einen Administrator"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Set time automatically"
+msgstr "Uhrzeit automatisch einstellen"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "From the network"
+msgstr "Aus dem Netzwerk"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time format"
+msgstr "Zeitformat"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Shown in the top bar and lock screen"
+msgstr "In der oberen Leiste und auf dem Sperrbildschirm angezeigt"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "12-hour"
+msgstr "12 Stunden"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "24-hour"
+msgstr "24 Stunden"

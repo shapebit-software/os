@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "No desktop session is installed"
+msgstr "Не е инсталирана сесия на работен плот"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Large text"
+msgstr "Едър текст"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Recovery key"
+msgstr "Ключ за възстановяване"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Type your recovery key, then choose a new password in Settings > Account."
+msgstr "Въведи ключа си за възстановяване, след това избери нова парола в Настройки > Акаунт."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Use your password"
+msgstr "Използвай паролата си"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Forgot your password?"
+
+msgstr "Забрави паролата си?"

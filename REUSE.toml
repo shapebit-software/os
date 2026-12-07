@@ -1,0 +1,124 @@
+# The license of every file in this repository, in the REUSE format
+# (https://reuse.software): the texts are in LICENSES/, and `make validate`
+# checks with `reuse lint` that every file has one. When several annotations
+# match a file, the last one counts, so the default comes first.
+#
+# Each own package's License tag names the licenses of the files it installs
+# (tools/dev/conformance/conformance.py).
+version = 1
+SPDX-PackageName = "ShapeBit OS"
+SPDX-PackageSupplier = "Marcin Syngajewski"
+SPDX-PackageDownloadLocation = "https://github.com/shapebit-software/os"
+
+# Everything else: programs, such as the shell, the system, and updates.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "Marcin Syngajewski"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Code that other programs embed: the QML modules Themes and Translations,
+# and the helper for writing a user extension.
+[[annotations]]
+path = ["packages/themes/**", "packages/language/Translations/**", "packages/language/test_language.py", "packages/user-extensions/sdk/**"]
+SPDX-FileCopyrightText = "Marcin Syngajewski"
+SPDX-License-Identifier = "LGPL-3.0-or-later"
+
+# Documentation: the guide and the READMEs, with the guide's screenshots.
+[[annotations]]
+path = ["**/*.md", "guide/**"]
+SPDX-FileCopyrightText = "Marcin Syngajewski"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Configuration and snippets that people copy: each package's system settings
+# and its settings by default (defaults.json), the compositor's configuration,
+# the boot splash's theme, the Fedora remote's filter, keys, and the
+# assistant's built-in skills.
+[[annotations]]
+path = [
+  "packages/apps/flatpak/app-update.*",
+  "packages/apps/flatpak/flathub.flatpakrepo",
+  "packages/apps/shapebit-mimeapps.list",
+  "packages/assistant/daemon/assistant.service",
+  "packages/assistant/daemon/assistant.socket",
+  "packages/assistant/inference/*.service",
+  "packages/assistant/inference/*.socket",
+  "packages/boot/kargs/**",
+  "packages/boot/setup-root-conf.toml",
+  "packages/speech/engine/*.service",
+  "packages/speech/engine/*.socket",
+  "packages/clipboard/clipboard.service",
+  "packages/downloads/downloads.service",
+  "packages/user-extensions/extension-host.service",
+  "packages/user-extensions/example/**",
+  "packages/extras/extra/extras.tmpfiles",
+  "packages/homes/*.conf",
+  "packages/homes/sizes/home-sizes.*",
+  "packages/homes/sizes/user-sizes.conf",
+  "packages/identity/os-release",
+  "packages/identity/issue*",
+  "packages/identity/macros.dist",
+  "packages/identity/dnf-defaults.conf",
+  "packages/installer/**/*.service",
+  "packages/installer/backend/dbus-policy.conf",
+  "packages/installer/ui/sysusers.conf",
+  "packages/installer/units.preset",
+  "packages/login/login.conf",
+  "packages/login/geoclue.tmpfiles",
+  "packages/portal/backend/portal.dbus.service",
+  "packages/portal/backend/shell.portal",
+  "packages/portal/**/*.conf",
+  "packages/repositories/*.repo",
+  "packages/repositories/*.conf",
+  "packages/shell/shell.service",
+  "packages/shell/shell-safe.service",
+  "packages/splash/30-splash.toml",
+  "packages/splash/sddm-splash.conf",
+  "packages/updates/updater/os-update.*",
+  "packages/updates/updater/os-update@.service",
+  "packages/updates/updater/os-rollback.service",
+  "packages/updates/trust/**",
+  "packages/wallpaper/choices/*.conf",
+  "packages/wallpaper/choices/*.tmpfiles",
+  "packages/windows/compositor/**",
+  "packages/windows/session/**",
+  "packages/windows/Makefile",
+  "packages/windows/windows.spec",
+  "packages/login/compositor.lua",
+  "packages/accessibility/compositor.lua",
+  "packages/accessibility/login.lua",
+  "packages/accessibility/screen-reader.service",
+  "packages/accessibility/filters/*.frag",
+  "packages/*/shortcuts.lua",
+  "packages/*/defaults.json",
+  "packages/*/shell/defaults.json",
+  "packages/splash/plymouth/boot.plymouth",
+  "packages/apps/fedora.filter",
+  "packages/fonts/52-desktop-fonts.conf",
+  "packages/fonts/*.gschema.override",
+  "packages/input-methods/input-methods.service",
+  "packages/input-methods/environment.conf",
+  "packages/input-methods/fcitx5.conf",
+  "packages/**/*.asc",
+  "packages/**/*.pub",
+  "packages/assistant/skills/*.md",
+]
+SPDX-FileCopyrightText = "Marcin Syngajewski"
+SPDX-License-Identifier = "MIT"
+
+# Brand artwork: the logo and wordmark, which no open license covers.
+[[annotations]]
+path = ["packages/splash/plymouth/watermark.png", "packages/installer/ui/images/*.png"]
+SPDX-FileCopyrightText = "Marcin Syngajewski"
+SPDX-License-Identifier = "LicenseRef-Brand"
+
+# Artwork: the wallpapers, and Settings' icon.
+[[annotations]]
+path = ["packages/wallpaper/backgrounds/**", "packages/shell/settings.svg"]
+SPDX-FileCopyrightText = "Marcin Syngajewski"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Others' work.
+[[annotations]]
+path = "packages/licenses/notices/shim-x64/COPYRIGHT"
+SPDX-FileCopyrightText = ["2012 Red Hat, Inc", "2009-2012 Intel Corporation"]
+SPDX-License-Identifier = "BSD-2-Clause"

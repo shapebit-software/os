@@ -1,0 +1,363 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "First name"
+msgstr "الاسم الأول"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Last name"
+msgstr "اسم العائلة"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Password"
+msgstr "كلمة المرور"
+
+#, fuzzy, qt-format
+msgctxt "AccountPage|"
+msgid "At least %1 characters"
+msgstr "%1 حرفًا على الأقل"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Weak: easy to guess"
+msgstr "ضعيفة: سهلة التخمين"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Good"
+msgstr "جيدة"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Strong"
+msgstr "قوية"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Confirm password"
+msgstr "تأكيد كلمة المرور"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "The passwords are different."
+msgstr "كلمتا المرور مختلفتان."
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Advanced"
+msgstr "متقدم"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Lowercase letters, digits, - and _"
+msgstr "حروف لاتينية صغيرة وأرقام و- و_"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "External %1"
+msgstr "%1 خارجي"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "Internal %1"
+msgstr "%1 داخلي"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Disk"
+msgstr "القرص"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Choose a disk"
+msgstr "اختر قرصًا"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Erase disk and install ShapeBit"
+msgstr "مسح القرص وتثبيت ShapeBit"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0."
+msgstr "يحتاج ShapeBit إلى جهاز يُقلع في وضع UEFI ويحتوي على TPM 2.0."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "No disks found."
+msgstr "لم يُعثر على أقراص."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "All data on the disk will be deleted. This can’t be undone."
+msgstr "ستُحذف كل البيانات على القرص. لا يمكن التراجع عن هذا."
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "I understand that all data on %1 (%2) will be deleted. This can’t be undone."
+msgstr "أفهم أن كل البيانات على %1 (%2) ستُحذف. لا يمكن التراجع عن هذا."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Look again"
+msgstr "البحث مجددًا"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "ShapeBit is installed"
+msgstr "تم تثبيت ShapeBit"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Remove the USB drive, then restart."
+msgstr "أزل محرك USB، ثم أعد التشغيل."
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Restart now"
+msgstr "إعادة التشغيل الآن"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installation failed"
+msgstr "فشل التثبيت"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installer is not ready"
+msgstr "المثبّت غير جاهز"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "If the disk was already erased, it has no usable system. Starting over erases it again."
+msgstr "إذا كان القرص قد مُسح بالفعل، فلا يوجد عليه نظام صالح للاستخدام. البدء من جديد يمسحه مرة أخرى."
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Start over"
+msgstr "البدء من جديد"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Try again"
+msgstr "المحاولة مجددًا"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Keyboard layout"
+msgstr "تخطيط لوحة المفاتيح"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Search keyboard layouts"
+msgstr "البحث في تخطيطات لوحة المفاتيح"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "No layout matches."
+msgstr "لا يوجد تخطيط مطابق."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Install ShapeBit"
+msgstr "تثبيت ShapeBit"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect to a network"
+msgstr "الاتصال بشبكة"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Continue"
+msgstr "متابعة"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Skip for now"
+msgstr "التخطي الآن"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connected"
+msgstr "متصل"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Open"
+msgstr "فتح"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Password"
+msgstr "كلمة المرور"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Others can see what you send over an open network."
+msgstr "يمكن للآخرين رؤية ما ترسله عبر شبكة مفتوحة."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect"
+msgstr "اتصال"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "No Wi-Fi networks found."
+msgstr "لم يُعثر على شبكات Wi-Fi."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Look again"
+msgstr "البحث مجددًا"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking this computer"
+msgstr "جارٍ فحص هذا الحاسوب"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Preparing; the disk is still untouched"
+msgstr "جارٍ التحضير؛ القرص لم يُمسّ بعد"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Erasing the disk and creating encrypted storage"
+msgstr "جارٍ مسح القرص وإنشاء تخزين مشفّر"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Writing the system"
+msgstr "جارٍ كتابة النظام"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Setting up the TPM, the recovery key, and your account"
+msgstr "جارٍ إعداد TPM ومفتاح الاسترداد وحسابك"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking the installation"
+msgstr "جارٍ التحقق من التثبيت"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Installing ShapeBit"
+msgstr "جارٍ تثبيت ShapeBit"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "This usually takes a few minutes. Keep the computer plugged in and turned on."
+msgstr "يستغرق هذا عادةً بضع دقائق. أبقِ الحاسوب موصولًا بالكهرباء وقيد التشغيل."
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Save your recovery key"
+msgstr "احفظ مفتاح الاسترداد"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If this computer ever can’t unlock its disk, only this key can."
+msgstr "إذا عجز هذا الحاسوب يومًا عن فتح قفل قرصه، فلن يفتحه إلا هذا المفتاح."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Finish"
+msgstr "إنهاء"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "اكتبه أو صوّره، واحفظه بعيدًا عن هذا الحاسوب. لن يظهر مرة أخرى، ولا يمكن استعادة مفتاح مفقود."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "I saved my recovery key"
+msgstr "حفظت مفتاح الاسترداد"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Continue"
+msgstr "متابعة"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Back"
+msgstr "رجوع"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Search city or region"
+msgstr "البحث عن مدينة أو منطقة"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "No city or region matches."
+msgstr "لا توجد مدينة أو منطقة مطابقة."
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "Get started"
+msgstr "لنبدأ"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "LANGUAGE"
+msgstr "اللغة"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "In use by the running system"
+msgstr "مستخدم من النظام العامل"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Read-only"
+msgstr "للقراءة فقط"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Reports no serial number"
+msgstr "لا يُبلغ عن رقم تسلسلي"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Smaller than 16 GiB"
+msgstr "أصغر من 16 غيبيبايت"
+
+#, fuzzy
+msgctxt "Backend|"
+msgid "The password could not be sent."
+msgstr "تعذّر إرسال كلمة المرور."

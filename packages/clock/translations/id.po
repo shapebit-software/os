@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Clock"
+msgstr "Jam"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Weekday"
+msgstr "Hari"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the date"
+msgstr "Sebelum tanggal"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Date"
+msgstr "Tanggal"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the time"
+msgstr "Sebelum waktu"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Seconds"
+msgstr "Detik"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "In the time"
+msgstr "Di waktu"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time zone"
+msgstr "Zona waktu"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "For the whole computer; needs an administrator"
+msgstr "Untuk seluruh komputer; perlu administrator"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Set time automatically"
+msgstr "Atur waktu otomatis"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "From the network"
+msgstr "Dari jaringan"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time format"
+msgstr "Format waktu"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Shown in the top bar and lock screen"
+msgstr "Ditampilkan di bilah atas dan layar kunci"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "12-hour"
+msgstr "12 jam"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "24-hour"
+msgstr "24 jam"

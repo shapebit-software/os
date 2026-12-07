@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Recording %1 · click to stop"
+msgstr "Запис %1 · щракни, за да спреш"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Skipping the recording's silences"
+msgstr "Пропускане на тишината в записа"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen with %1"
+msgstr "Споделяне на екрана с %1"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen"
+msgstr "Споделяне на екрана"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Capture"
+msgstr "Заснемане"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots & Recording"
+msgstr "Екранни снимки и запис"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots"
+msgstr "Екранни снимки"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Save to"
+msgstr "Запазване в"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots in Pictures"
+msgstr "Екранните снимки в Изображения"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Pictures"
+msgstr "Изображения"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Downloads"
+msgstr "Изтегляния"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Also copy"
+msgstr "Копирай и"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "A saved screenshot is in the clipboard too, to paste at once"
+msgstr "Запазената екранна снимка е и в клипборда, за да я поставиш веднага"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Mark up first"
+msgstr "Първо анотации"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Draw arrows, boxes, and text on it before it is saved"
+msgstr "Рисувай стрелки, рамки и текст върху нея, преди да се запази"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Recordings"
+msgstr "Записи"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in screen recordings"
+msgstr "Микрофон при запис на екрана"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Your voice over what the screen shows"
+msgstr "Гласът ти върху това, което показва екранът"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Camera in screen recordings"
+msgstr "Камера при запис на екрана"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "You, in a bubble in a corner"
+msgstr "Ти, в балонче в ъгъла"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in camera recordings"
+msgstr "Микрофон при запис от камерата"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sound with the camera's picture"
+msgstr "Звук с образа от камерата"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Skip silence"
+msgstr "Пропускай тишината"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Voice and camera recordings lose their silences once they end"
+msgstr "Гласовите записи и записите от камерата губят тишината си, щом приключат"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sharing"
+msgstr "Споделяне"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Remember what is shared"
+msgstr "Помни какво се споделя"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "An app may share the same screen or window again without asking"
+msgstr "Приложение може отново да сподели същия екран или прозорец без питане"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture"
+msgstr "Заснемане"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture window"
+msgstr "Заснеми прозорец"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture screen"
+msgstr "Заснеми екрана"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Record"
+msgstr "Запис"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Move"
+msgstr "Премести"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Arrow"
+msgstr "Стрелка"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Highlight"
+msgstr "Открояване"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Pixelate"
+msgstr "Пикселизиране"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Number"
+msgstr "Номер"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Text"
+msgstr "Текст"
+
+#, fuzzy, qt-format
+msgctxt "CaptureMarkupBar|"
+msgid "Pen %1"
+msgstr "Писалка %1"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Delete"
+msgstr "Изтрий"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Undo"
+msgstr "Отмени"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Redo"
+msgstr "Повтори"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Copy"
+msgstr "Копирай"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Share"
+msgstr "Сподели"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Save"
+msgstr "Запази"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screenshot"
+msgstr "Екранна снимка"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen recording"
+msgstr "Запис на екрана"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Voice recording"
+msgstr "Гласов запис"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Camera recording"
+msgstr "Запис от камерата"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Selection"
+msgstr "Избор"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Window"
+msgstr "Прозорец"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen"
+msgstr "Екран"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Share"
+msgstr "Сподели"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Timer"
+msgstr "Таймер"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Edit before saving"
+msgstr "Редактирай преди запазване"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Record the microphone"
+msgstr "Записвай микрофона"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Show the camera in a bubble"
+msgstr "Показвай камерата в балонче"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Skip silence"
+msgstr "Пропускай тишината"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Let the app share it again without asking"
+msgstr "Позволи на приложението да го споделя отново без питане"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Start recording"
+msgstr "Започни запис"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Take screenshot"
+msgstr "Направи екранна снимка"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice, without its silences"
+msgstr "Гласът ти, без тишината"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice"
+msgstr "Гласът ти"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "No camera found"
+msgstr "Няма намерена камера"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window to share"
+msgstr "Щракни върху прозорец, за да го споделиш"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window"
+msgstr "Щракни върху прозорец"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area to share"
+msgstr "Плъзни, за да избереш област за споделяне"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area"
+msgstr "Плъзни, за да избереш област"
+
+#, fuzzy
+msgctxt "CaptureWindow|"
+msgid "Cancel"
+msgstr "Отказ"

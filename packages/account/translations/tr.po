@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "Oturum kapatılsın mı?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "Oturumu kapat"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "Yeniden başlatılıp güncellensin mi?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "Yeniden başlatılsın mı?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "Yeniden başlat"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "Kapatılsın mı?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "Kapat"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "Ayarlar"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "Kilitle"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "Askıya al"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "Güncellemek için yeniden başlat"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "Açık uygulamalar kapanacak ve içlerindeki kaydedilmemiş çalışmalar kaybolabilir."
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "Parolalar farklı"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "Çok zayıf: %1"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their home will share the disk with the others, encrypted with their password."
+msgstr "Ev klasörü diski diğerleriyle paylaşacak ve kendi parolasıyla şifrelenecek."
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "Ad, örneğin Ayşe Yılmaz"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "Oturum açmak için kullanıcı adı"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "Onun parolası"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "Onun parolası tekrar"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "Ekle"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "Kimlik doğrulama gerekli"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "Parola"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "%1 için parola"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "Yanlış parola"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "Ad değiştirildi"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "Parola yanlış"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "Ad"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "Parolan"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "Adı değiştir"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "Yeni parolalar farklı"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed. Your recovery key changed too: keep the new one."
+msgstr "Parola değiştirildi. Kurtarma anahtarın da değişti: yenisini sakla."
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password or recovery key"
+msgstr "Geçerli parola ya da kurtarma anahtarı"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "Yeni parola"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "Yeni parola tekrar"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Changing…"
+msgstr "Değiştiriliyor…"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "Parolayı değiştir"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "Geçerli parola yanlış"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "Çok zayıf: %1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "Parola değiştirildi"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "Değiştir"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "Resmi değiştir"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "Sistem menüsü"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "Hesap"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "Resim"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "Kilit ekranında ve sistem menüsünde gösterilir"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "Ad"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · kilit ekranında ve sistem menüsünde gösterilir"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "Değiştir"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "Parola"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "Oturumun ve ev klasörünün kilidini açar"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Recovery key"
+msgstr "Kurtarma anahtarı"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a new key"
+msgstr "Yeni anahtar oluştur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a key"
+msgstr "Anahtar oluştur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Opens your home if you forget your password"
+msgstr "Parolanı unutursan ev klasörünü açar"
+
+#, fuzzy
+msgctxt "account|"
+msgid "None yet: if you forget your password, no one can open your home"
+msgstr "Henüz yok: parolanı unutursan ev klasörünü kimse açamaz"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "Kullanıcı ekle"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "Kendi parolasıyla şifreli, kendine ait bir ev klasörü"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "Ekle"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has too little free space for another home"
+msgstr "Diskte başka bir ev klasörü için yeterli boş alan yok"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a recovery key"
+msgstr "Kurtarma anahtarı oluştur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "You can also make it later, in Settings > Account."
+msgstr "Daha sonra Ayarlar > Hesap bölümünden de oluşturabilirsin."
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "Bir resim seç"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "Adı değiştir"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "Parolayı değiştir"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "Kullanıcı"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "Yönetici"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "Bilgisayarın bir taneye ihtiyacı var; önce başka birini oluştur"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "Hesap türü"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "Standart"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "Sistem güncellemelerini yükler ve bilgisayara ait olanı değiştirir"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "Bilgisayarı kullanır"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "%1 kullanıcısının ev klasörünü sil"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "Sil"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "Dosyaları, uygulamaları ve ayarları kalıcı olarak gider; bu geri alınamaz"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "Kaldır"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "Kullanıcıyı ve tüm dosyalarıyla ev klasörünü kaldırır"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "Olmadı"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Account"
+msgstr "Hesap"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Make a recovery key"
+msgstr "Kurtarma anahtarı oluştur"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It opens your home if you forget your password: without it, no one can."
+msgstr "Parolanı unutursan ev klasörünü açar: o olmadan kimse açamaz."
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "The password is wrong"
+msgstr "Parola yanlış"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKey|"
+msgid "Too weak: %1"
+msgstr "Çok zayıf: %1"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "No key was made"
+msgstr "Anahtar oluşturulmadı"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It could not be saved there"
+msgstr "Oraya kaydedilemedi"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
+msgstr "Bu anahtarı bu bilgisayarın dışında bir yerde sakla. Ona sahip olan herkes ev klasörünü açabilir."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "You have a recovery key. A new one replaces it: the old one stops working."
+msgstr "Bir kurtarma anahtarın var. Yenisi onun yerini alır: eskisi artık çalışmaz."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If you forget your password, a recovery key is the only way into your home: no one else can open it."
+msgstr "Parolanı unutursan ev klasörüne girmenin tek yolu kurtarma anahtarıdır: başka kimse onu açamaz."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Your password"
+msgstr "Parolan"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Making the key…"
+msgstr "Anahtar oluşturuluyor…"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a new key"
+msgstr "Yeni anahtar oluştur"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a key"
+msgstr "Anahtar oluştur"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "The key as a QR code"
+msgstr "QR kodu olarak anahtar"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Copy"
+msgstr "Kopyala"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKeyView|"
+msgid "Save to %1"
+msgstr "%1 üzerine kaydet"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Saved to the USB stick."
+msgstr "USB belleğe kaydedildi."
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Plug in a USB stick to save it there."
+msgstr "Oraya kaydetmek için bir USB bellek tak."

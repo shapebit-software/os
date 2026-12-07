@@ -1,0 +1,25 @@
+# The portal backend, Rust, on GLib's loop (gio), built offline with Fedora's
+# crates (.cargo/config.toml).
+[package]
+name = "portal"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "portal"
+path = "backend/main.rs"
+
+[dependencies]
+gio = "0.22"
+gio-unix = "0.22"
+glib = "0.22"
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

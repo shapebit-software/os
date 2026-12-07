@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "설치됨"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "관리자가 다운로드할 수 있어요"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "삭제"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "다시 시도"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "다운로드"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "선택 다운로드"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "이 항목은 이 컴퓨터에서 실행돼요. 원하지 않는 것은 끄고, 나중에 설정 > 어시스턴트에서 받을 수 있어요."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "다운로드 중"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "연결이 끊겼어요. 계속하려면 다시 시도하세요."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "다운로드가 손상됐어요. 다시 시도하세요."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "다운로드에 빠진 파일이 있어요."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "디스크 여유 공간이 부족해요."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "압축 푸는 중"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "{name} 추가 기능은 없어요."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "관리자만 할 수 있어요."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "다른 다운로드가 진행 중이에요."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "연결할 수 없어요. 네트워크를 확인하고 다시 시도하세요."

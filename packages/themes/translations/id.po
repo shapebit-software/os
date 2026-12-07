@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light"
+msgstr "ShapeBit Terang"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark"
+msgstr "ShapeBit Gelap"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Night"
+msgstr "ShapeBit Malam"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light, more contrast"
+msgstr "ShapeBit Terang, kontras lebih"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark, more contrast"
+msgstr "ShapeBit Gelap, kontras lebih"
+
+#, fuzzy
+msgctxt "ThemeSettings|"
+msgid "Could not add it"
+msgstr "Tidak bisa menambahkannya"
+
+#, fuzzy
+msgctxt "ThemeTile|"
+msgid "Delete"
+msgstr "Hapus"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1, sure?"
+msgstr "Hapus %1, yakin?"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1"
+msgstr "Hapus %1"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add a theme"
+msgstr "Tambah tema"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add"
+msgstr "Tambah"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Themes"
+msgstr "Tema"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Adding…"
+msgstr "Menambahkan…"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Light"
+msgstr "Terang"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Dark"
+msgstr "Gelap"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Your own"
+msgstr "Milikmu"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "A theme is a .toml file of colors; one of a theme's kind, light or dark, goes with the others of its kind."
+msgstr "Tema adalah berkas .toml berisi warna; tema dari satu jenis, terang atau gelap, cocok dengan tema lain sejenisnya."
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Light theme"
+msgstr "Tema terang"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is light"
+msgstr "Popover, panel, dan jendela saat tema terang"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Dark theme"
+msgstr "Tema gelap"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is dark"
+msgstr "Popover, panel, dan jendela saat tema gelap"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Themes"
+msgstr "Tema"
+
+#, fuzzy
+msgid "A theme is a .toml file"
+msgstr "Tema adalah berkas .toml"
+
+#, fuzzy, python-brace-format
+msgid "{name} cannot be read"
+msgstr "{name} tidak bisa dibaca"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than a theme can be ({size} KB)"
+msgstr "{name} lebih besar dari batas tema ({size} KB)"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is named as ShapeBit's own themes are: rename the file"
+msgstr "{ident} dinamai seperti tema milik ShapeBit: ganti nama berkas"
+
+#, fuzzy, python-brace-format
+msgid "A theme of the system is named {ident}: rename the file"
+msgstr "Tema sistem bernama {ident}: ganti nama berkas"
+
+#, fuzzy, python-brace-format
+msgid "Its text would be hard to read: {problems}"
+msgstr "Teksnya akan sulit dibaca: {problems}"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is not one of your themes"
+msgstr "{ident} bukan salah satu temamu"

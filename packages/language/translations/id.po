@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Remove"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add a keyboard"
+msgstr "Tambah keyboard"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add"
+msgstr "Tambah"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Input language"
+msgstr "Bahasa input"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language & Region"
+msgstr "Bahasa & Wilayah"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language"
+msgstr "Bahasa"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Yours; the shell changes at once, apps from the next sign-in"
+msgstr "Milikmu; shell langsung berubah, aplikasi mulai masuk berikutnya"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As the login screen"
+msgstr "Seperti layar masuk"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Formats"
+msgstr "Format"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1; apps follow from the next sign-in"
+msgstr "%1; aplikasi mengikuti mulai masuk berikutnya"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As your language"
+msgstr "Seperti bahasamu"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Login screen and new people"
+msgstr "Layar masuk dan pengguna baru"
+
+#, fuzzy
+msgctxt "language|"
+msgid "The language for the whole computer, from the next sign-in; needs an administrator"
+msgstr "Bahasa untuk seluruh komputer, mulai masuk berikutnya; perlu administrator"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard"
+msgstr "Keyboard"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboards"
+msgstr "Keyboard"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Manage"
+msgstr "Kelola"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1 · switch with Super+Space"
+msgstr "%1 · ganti dengan Super+Spasi"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Switching"
+msgstr "Peralihan"
+
+#, fuzzy
+msgctxt "language|"
+msgid "One keyboard for every window, or each window keeps the one it had"
+msgstr "Satu keyboard untuk semua jendela, atau setiap jendela menyimpan miliknya"
+
+#, fuzzy
+msgctxt "language|"
+msgid "All windows"
+msgstr "Semua jendela"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Each window"
+msgstr "Setiap jendela"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Typing"
+msgstr "Mengetik"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat delay"
+msgstr "Jeda pengulangan"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "A held key repeats after %1 s"
+msgstr "Tombol yang ditahan berulang setelah %1 dtk"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat speed"
+msgstr "Kecepatan pengulangan"
+
+#, fuzzy
+msgctxt "language|"
+msgid "%L1 characters a second"
+msgstr "%L1 karakter per detik"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Special characters key"
+msgstr "Tombol karakter khusus"
+
+#, fuzzy
+msgctxt "language|"
+msgid "A key for characters that the layout lacks: the key, then ' and e, types é"
+msgstr "Tombol untuk karakter yang tidak ada di tata letak: tombol itu, lalu ' dan e, mengetik é"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+msgstr "Alt kanan, lalu ' dan e, mengetik é; tombol ini tidak lagi mengetik karakter tata letak sendiri, seperti ą"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1, then ' and e, types é"
+msgstr "%1, lalu ' dan e, mengetik é"
+
+#, fuzzy
+msgctxt "language|no key"
+msgid "None"
+msgstr "Tidak ada"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard shortcuts"
+msgstr "Pintasan keyboard"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Semua pintasan, seperti di keyboard; juga Super+/"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Show"
+msgstr "Tampilkan"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Chinese (Pinyin)"
+msgstr "Tionghoa (Pinyin)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Japanese (Mozc)"
+msgstr "Jepang (Mozc)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Korean (Hangul)"
+msgstr "Korea (Hangul)"

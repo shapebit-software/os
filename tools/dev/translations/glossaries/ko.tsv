@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in ko, and its style (packages/language/README.md).
+# Address: polite (해요체); no 'you' where Korean leaves it out.
+# Buttons and menu items: the noun (설치, 삭제).
+# Typography: ‘ ’ and “ ” quotes.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	설정
+Workspace	작업 공간
+Window	창
+App	앱
+Extension	확장 기능
+Extras	추가 기능
+Wallpaper	배경화면
+Theme	테마
+Appearance	모양
+Dock	독
+Panel	패널
+Assistant	어시스턴트
+Model (AI)	모델
+Skill (of the assistant)	스킬
+Downloads	다운로드
+Capture (screenshots and recordings)	캡처
+Screenshot	스크린샷
+Recording	녹화
+Dictation	받아쓰기
+Accessibility	손쉬운 사용
+Screen reader	화면 낭독기
+On-screen keyboard	화상 키보드
+Do Not Disturb	방해 금지
+Notification	알림
+Lock (the screen)	잠금
+Sign in	로그인
+Sign out	로그아웃
+Restart	다시 시작
+Shut down	시스템 종료
+Update	업데이트
+Install	설치
+Remove	삭제
+Password	비밀번호
+Recovery key	복구 키
+Administrator	관리자
+Account	계정
+Keyboard layout	키보드 배열
+Language & Region	언어 및 지역
+Formats	형식
+Device	장치
+Disk	디스크
+Your home (folder)	홈 폴더
+Trash	휴지통
+Clipboard	클립보드
+Permission	권한
+Default	기본값
+Computer	컴퓨터
+Installer	설치 프로그램

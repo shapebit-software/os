@@ -1,0 +1,6 @@
+{
+  "timeFormat": "24-hour",
+  "weekday": true,
+  "date": true,
+  "seconds": false
+}

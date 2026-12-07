@@ -1,0 +1,66 @@
+# Packages
+
+Each feature has a top-level directory for its `shapebit-<folder>` package.
+The [image compositions](../images/README.md) say which packages each image
+holds.
+
+How the computer works, from power-on to apps, and the packages of each part:
+
+| Part | Packages |
+| --- | --- |
+| Starting | [boot](boot/README.md) (the boot chain), [splash](splash/), [identity](identity/) (os-release) |
+| The system | [repositories](repositories/README.md), [homes](homes/) (encrypted homes), [network](network/), [sound](sound/README.md), [speech](speech/README.md), [devices](devices/README.md), [updates](updates/README.md), [licenses](licenses/README.md) |
+| Its look | [colors](colors/README.md), [font](font/) |
+| Signing in and the session | [login](login/), [windows](windows/README.md) (the compositor), [portal](portal/), [lock](lock/README.md), [account](account/README.md), [clipboard](clipboard/README.md) |
+| The desktop | [shell](shell/README.md), the frame, and its extensions: [accessibility](accessibility/README.md), [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [clock](clock/README.md), [dictation](dictation/README.md), [downloads](downloads/README.md), [extras](extras/), [language](language/README.md), [notifications](notifications/README.md), [tray](tray/README.md), [wallpaper](wallpaper/README.md), [welcome](welcome/README.md), [user-extensions](user-extensions/README.md) (the person's own), and the extensions of the packages above |
+| Installing | [installer](installer/README.md), only on the medium |
+
+## Building a package
+
+Each package builds from its own source archive, with its spec and native
+build entry point at the root. The spec uses Fedora's macros and lists the
+installed paths in `%files`. [rpms.sh](../images/build/rpms.sh) packages the
+source and includes the license texts. Most packages use a plain Makefile
+with `install` under `DESTDIR` and `PREFIX`. The installer uses CMake.
+
+A package's root holds its metadata: its spec, its build entry point, its
+README, and what it adds to the compositor (`shortcuts.lua`). Each part of the
+feature has a folder of its own, named for what it does, with its code, data,
+and tests: the assistant's `daemon/`, `actions/`, `models/`, and `skills/`;
+capture's `camera/` and `silence/`; speech's `hearing/` and `engine/`.
+A package that is a single part, such as identity or sound, stays flat, and no
+folder holds a single file. The tests of the whole package, such as its system
+tests, sit at its root, or in its `tests/` when there are several
+([testing](../testkit/README.md#layout)).
+
+The [repository tools](../tools/README.md) check and test these packages.
+[conformance.py](../tools/dev/conformance/conformance.py) checks installation,
+licenses, units, and package dependencies. A Makefile can list source files
+used only for building in `BUILD_ONLY`, such as the wallpapers' build; files
+it installs in another form in `CONVERTED`, such as the wallpaper's PNGs,
+installed as JPEGs, whose licenses still count; and folders of others'
+license texts in `NOTICES`, which its License does not name.
+QML lint uses the checkout's module declarations in `qmldir` and falls back
+to the installed shell when running a package's lint target on its own.
+
+Tests find their package with `package_dir(__file__)`. Tests that need another
+package use `sibling(NAME, __file__)`, which skips when the other package is
+absent. See [testkit](../testkit/README.md) for discovery and levels.
+[The standalone test](../tools/dev/tests/test_standalone.py) builds and
+packages Themes from an isolated directory.
+
+A runtime piece that several features share, such as a QML module, is a
+package of its own that they require, as Themes is. What a package adds to the
+shell, a shell extension, provides `shell-extension(NAME)`. A package that is
+only that requires the shell; one with a part that works without the shell,
+such as a program, a service, or the compositor, puts what it adds to the
+shell in a subpackage, `NAME-shell`, which requires the rest, so that the part
+never requires the shell: the installer's medium holds network and licenses
+without it. Another package that imports the module requires `NAME-shell`
+(conformance.py).
+
+Software that Fedora lacks is packaged and published separately. Keep the
+recipe in the feature that needs it, with its spec, `sources`, and any
+patches together. Speech keeps its recipe at
+[`sherpa-onnx/`](speech/sherpa-onnx/). See
+[repositories](repositories/README.md) for publication.

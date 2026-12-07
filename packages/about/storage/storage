@@ -1,0 +1,66 @@
+#!/usr/bin/python3
+# What uses the computer's storage, for Settings > About > Storage
+# (settings/About.qml): the disk's size and what is free on it, the person's
+# home and how full it is, and what their apps, the computer's extras, and
+# their trash take. Prints it as JSON, in bytes: {"disk": {"total", "free"},
+# "home": {"total", "used"}, "apps", "extras", "trash"}. What it cannot read
+# counts as nothing.
+#
+# Usage: storage
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def place(name, default):
+    """A place to measure, which the tests set."""
+    return Path(os.environ.get(f"STORAGE_{name}", default))
+
+
+def taken(*roots):
+    """The bytes that files under the roots take on the disk, each file once:
+    Flatpak links one file into several places."""
+    seen, total = set(), 0
+    for root in roots:
+        for folder, folders, files in os.walk(root, onerror=lambda error: None):
+            for name in folders + files:
+                try:
+                    info = os.lstat(os.path.join(folder, name))
+                except OSError:
+                    continue
+                if (info.st_dev, info.st_ino) not in seen:
+                    seen.add((info.st_dev, info.st_ino))
+                    total += info.st_blocks * 512
+    return total
+
+
+def space(path):
+    """The size of the file system at a path, and what is free on it."""
+    try:
+        info = os.statvfs(path)
+    except OSError:
+        return 0, 0
+    return info.f_blocks * info.f_frsize, info.f_bavail * info.f_frsize
+
+
+def main(argv):
+    if argv:
+        print(__doc__.split("# Usage: ")[1].strip(), file=sys.stderr)
+        return 2
+    home = Path.home()
+    data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local" / "share")
+    disk_total, disk_free = space(place("DISK", "/var"))
+    home_total, home_free = space(home)
+    print(json.dumps({
+        "disk": {"total": disk_total, "free": disk_free},
+        "home": {"total": home_total, "used": home_total - home_free},
+        "apps": taken(data / "flatpak", place("SYSTEM_APPS", "/var/lib/flatpak")),
+        "extras": taken(place("EXTRAS", "/var/lib/extras")),
+        "trash": taken(data / "Trash"),
+    }))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

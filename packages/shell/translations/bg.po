@@ -1,0 +1,553 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "ImagePicker|"
+msgid "Back to %1"
+msgstr "Обратно към %1"
+
+#, fuzzy
+msgctxt "ImagePicker|"
+msgid "No pictures in this folder"
+msgstr "В тази папка няма изображения"
+
+#, fuzzy, qt-format
+msgctxt "SafeModeNotice|"
+msgid "Safe mode: the shell failed again and again, so only what it needs is on. Sign out and in, or run %1, to try again."
+msgstr "Безопасен режим: работният плот се срина отново и отново, затова е включено само необходимото. Излез и влез отново или изпълни %1, за да опиташ пак."
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "Keyboard shortcuts"
+msgstr "Клавишни комбинации"
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "No modifier"
+msgstr "Без модификатор"
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "Hold modifiers, or choose them above, to see what the keys do with them."
+msgstr "Задръж модификатори или ги избери отгоре, за да видиш какво правят клавишите с тях."
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Shows"
+msgstr "Показване"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Always, or only while it has something to show"
+msgstr "Винаги или само когато има какво да покаже"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Screens"
+msgstr "Екрани"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "On every screen, or only on the primary one"
+msgstr "На всеки екран или само на основния"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Top"
+msgstr "Горе"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Bottom"
+msgstr "Долу"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Left"
+msgstr "Наляво"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Right"
+msgstr "Надясно"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Small"
+msgstr "Малък"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Normal"
+msgstr "Нормален"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Large"
+msgstr "Голям"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "None"
+msgstr "Няма"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Glass"
+msgstr "Стъкло"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Solid"
+msgstr "Плътен"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Wallpaper"
+msgstr "Тапет"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Theme"
+msgstr "Тема"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Light"
+msgstr "Светла"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Dark"
+msgstr "Тъмна"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Always"
+msgstr "Винаги"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "When needed"
+msgstr "При нужда"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "All screens"
+msgstr "Всички екрани"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Primary screen"
+msgstr "Основен екран"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "System bar"
+msgstr "Системна лента"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Dock"
+msgstr "Док"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 colors"
+msgstr "%1: цветове"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Light or dark by the wallpaper behind it, with the theme, or always"
+msgstr "Светли или тъмни според тапета зад нея, според темата или винаги"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "The edge of the screen it stands on"
+msgstr "Краят на екрана, на който стои"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 size"
+msgstr "%1: размер"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "How large its items are"
+msgstr "Колко големи са елементите ѝ"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 screens"
+msgstr "%1: екрани"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 background"
+msgstr "%1: фон"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Fill behind its items"
+msgstr "Запълване зад елементите ѝ"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Tight"
+msgstr "Тесни"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Normal"
+msgstr "Нормален"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Wide"
+msgstr "Широки"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Custom"
+msgstr "Собствени"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Reset"
+msgstr "Нулирай"
+
+#, fuzzy, qt-format
+msgctxt "SettingsRow|"
+msgid "Reset %1"
+msgstr "Нулирай %1"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Smaller gaps"
+msgstr "По-малки разстояния"
+
+#, fuzzy, qt-format
+msgctxt "SettingsRow|"
+msgid "%1 px"
+msgstr "%1 px"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Larger gaps"
+msgstr "По-големи разстояния"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Custom accent hue"
+msgstr "Собствен нюанс на акцента"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Appearance"
+msgstr "Външен вид"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Accent color"
+msgstr "Цвят на акцента"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Focus, selection and toggles"
+msgstr "Фокус, избор и превключватели"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Theme"
+msgstr "Тема"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Popovers, panels, and windows: light or dark by how light the wallpaper is, or always"
+msgstr "Изскачащи прозорци, панели и прозорци: светли или тъмни според това колко светъл е тапетът, или винаги"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Automatic"
+msgstr "Автоматична"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Light"
+msgstr "Светла"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Dark"
+msgstr "Тъмна"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Bars"
+msgstr "Ленти"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Layout"
+msgstr "Подредба"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Drag an item to move it, or click it to reorder, resize, or hide it"
+msgstr "Плъзни елемент, за да го преместиш, или щракни върху него, за да го пренаредиш, преоразмериш или скриеш"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Quick actions"
+msgstr "Бързи действия"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Items that do something with a tap, such as the assistant: buttons on the bars, or a hot corner"
+msgstr "Елементи, които правят нещо с едно докосване, например асистентът: бутони в лентите или активен ъгъл"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Buttons"
+msgstr "Бутони"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Hot corner"
+msgstr "Активен ъгъл"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Extensions"
+msgstr "Разширения"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Needed by the shell"
+msgstr "Нужно на работния плот"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Off in safe mode"
+msgstr "Изключено в безопасен режим"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "About"
+msgstr "Относно"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Accessibility"
+msgstr "Достъпност"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Account"
+msgstr "Акаунт"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Apps"
+msgstr "Приложения"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Assistant"
+msgstr "Асистент"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Screenshots & Recording"
+msgstr "Екранни снимки и запис"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Clock"
+msgstr "Часовник"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Devices"
+msgstr "Устройства"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Dictation"
+msgstr "Диктовка"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Downloads"
+msgstr "Изтегляния"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Optional downloads"
+msgstr "Изтегляния по избор"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Fonts"
+msgstr "Шрифтове"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Language & Region"
+msgstr "Език и регион"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Licenses"
+msgstr "Лицензи"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Lock screen"
+msgstr "Заключен екран"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Network"
+msgstr "Мрежа"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Notifications"
+msgstr "Известия"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "App requests"
+msgstr "Заявки на приложения"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Sound"
+msgstr "Звук"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Themes"
+msgstr "Теми"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Tray"
+msgstr "Област за уведомяване"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Updates"
+msgstr "Актуализации"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Your extensions"
+msgstr "Твоите разширения"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Wallpaper"
+msgstr "Тапет"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Welcome"
+msgstr "Добре дошли"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Windows & Workspaces"
+msgstr "Прозорци и работни пространства"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Reset bars, appearance, and windows"
+msgstr "Нулирай лентите, външния вид и прозорците"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Back to their defaults; other settings, such as the assistant's, stay"
+msgstr "Връщат се към стойностите по подразбиране; другите настройки, например на асистента, остават"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Reset"
+msgstr "Нулирай"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Settings"
+msgstr "Настройки"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Find a setting"
+msgstr "Намери настройка"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Close Settings"
+msgstr "Затвори Настройки"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Back"
+msgstr "Назад"
+
+#, fuzzy, qt-format
+msgctxt "SettingsWindow|"
+msgid "No settings match “%1”"
+msgstr "Няма настройки, отговарящи на „%1“"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Click an item to move it, resize it, or hide it"
+msgstr "Щракни върху елемент, за да го преместиш, преоразмериш или скриеш"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move up"
+msgstr "Нагоре"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move left"
+msgstr "Наляво"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move down"
+msgstr "Надолу"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move right"
+msgstr "Надясно"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Full size"
+msgstr "Пълен размер"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Half size"
+msgstr "Половин размер"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Drag items here to hide them"
+msgstr "Плъзни елементи тук, за да ги скриеш"
+
+#, fuzzy
+msgctxt "BarPanel|"
+msgid "More in Settings"
+msgstr "Още в Настройки"

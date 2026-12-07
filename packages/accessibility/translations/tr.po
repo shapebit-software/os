@@ -1,0 +1,483 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Screen reader"
+msgstr "Ekran okuyucu"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Zoom"
+msgstr "Yakınlaştırma"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "On-screen keyboard"
+msgstr "Ekran klavyesi"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Large text"
+msgstr "Büyük metin"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Increase contrast"
+msgstr "Karşıtlığı artır"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Reduce motion"
+msgstr "Hareketi azalt"
+
+#, fuzzy
+msgctxt "Captions|"
+msgid "Live captions need the speech model, in Settings > Extras"
+msgstr "Canlı altyazılar konuşma modelini gerektirir: Ayarlar > Ekstralar"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "On-screen keyboard"
+msgstr "Ekran klavyesi"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Previous candidates"
+msgstr "Önceki adaylar"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "More candidates"
+msgstr "Diğer adaylar"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Hide the keyboard"
+msgstr "Klavyeyi gizle"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "None"
+msgstr "Yok"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Grayscale"
+msgstr "Gri tonlama"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Inverted"
+msgstr "Ters çevrilmiş"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (protanopia)"
+msgstr "Kırmızı-yeşil (protanopi)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (deuteranopia)"
+msgstr "Kırmızı-yeşil (döteranopi)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Blue-yellow (tritanopia)"
+msgstr "Mavi-sarı (tritanopi)"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 s"
+msgstr "%1 sn"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 min"
+msgstr "%1 dk"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Screen reader"
+msgstr "Ekran okuyucu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom"
+msgstr "Yakınlaştırma"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Increase contrast"
+msgstr "Karşıtlığı artır"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce motion"
+msgstr "Hareketi azalt"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Default"
+msgstr "Varsayılan"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Large"
+msgstr "Büyük"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Larger"
+msgstr "Daha büyük"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Seeing"
+msgstr "Görme"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S"
+msgstr "Ekrandakini ve klavyenin ulaştığını sesli okur; Super+Alt+S"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less"
+msgstr "İşaretçinin çevresini büyütür; Super+Alt+8, daha fazla ya da az için Super+= veya -"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom level"
+msgstr "Yakınlaştırma düzeyi"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 times"
+msgstr "%1 kat"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text size"
+msgstr "Metin boyutu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The desktop's text and applications'"
+msgstr "Masaüstünün ve uygulamaların metni"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointer size"
+msgstr "İşaretçi boyutu"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text and lines stand out more, in the desktop and in applications"
+msgstr "Metin ve çizgiler masaüstünde ve uygulamalarda daha çok öne çıkar"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce transparency"
+msgstr "Saydamlığı azalt"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Panels and bars are solid, so nothing shows through them"
+msgstr "Paneller ve çubuklar opak olur, arkalarından hiçbir şey görünmez"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "No animations; the wallpaper keeps still"
+msgstr "Animasyon yok; duvar kâğıdı durağan kalır"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Color filter"
+msgstr "Renk filtresi"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For color blindness, or to see the screen in shades of gray"
+msgstr "Renk körlüğü için ya da ekranı gri tonlarında görmek için"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Hearing"
+msgstr "İşitme"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mono audio"
+msgstr "Mono ses"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Both ears hear the same"
+msgstr "İki kulak da aynı şeyi duyar"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Flash the screen"
+msgstr "Ekranı yakıp söndür"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For a window's alert sound and a new notification"
+msgstr "Bir pencerenin uyarı sesi ve yeni bildirim için"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Live captions"
+msgstr "Canlı altyazılar"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Captions of what the computer plays, made on this computer"
+msgstr "Bilgisayarın çaldıklarının altyazıları, bu bilgisayarda üretilir"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Notifications stay"
+msgstr "Bildirimler kalır"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "How long a notification shows before it goes to the list"
+msgstr "Bir bildirimin listeye geçmeden önce ne kadar göründüğü"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Typing"
+msgstr "Yazma"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "On-screen keyboard"
+msgstr "Ekran klavyesi"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Type with the pointer or by touch; Super+K"
+msgstr "İşaretçiyle ya da dokunarak yaz; Super+K"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Sticky keys"
+msgstr "Yapışkan tuşlar"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again"
+msgstr "Shift, Ctrl, Alt veya Super bir kez basılınca sonraki tuşa kadar, iki kez basılınca yeniden basılana kadar basılı kalır"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys"
+msgstr "Yavaş tuşlar"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key counts only when held a moment, so a brushed key types nothing"
+msgstr "Bir tuş ancak bir an basılı tutulunca sayılır, böylece yanlışlıkla dokunulan tuş bir şey yazmaz"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys delay"
+msgstr "Yavaş tuş gecikmesi"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys"
+msgstr "Sıçrama tuşları"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key pressed again right away counts once"
+msgstr "Hemen yeniden basılan tuş bir kez sayılır"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys delay"
+msgstr "Sıçrama tuşu gecikmesi"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointing"
+msgstr "İşaretleme"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mouse keys"
+msgstr "Fare tuşları"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button"
+msgstr "Sayı tuşları işaretçiyi taşır; 5 tıklar, + çift tıklar, /, *, - düğmeyi seçer"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell click"
+msgstr "Bekleyerek tıklama"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Resting the pointer clicks; move it to click again"
+msgstr "İşaretçiyi bekletmek tıklar; yeniden tıklamak için hareket ettir"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell time"
+msgstr "Bekleme süresi"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shortcuts"
+msgstr "Kısayollar"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Quick switches on the system bar"
+msgstr "Sistem çubuğunda hızlı anahtarlar"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Turn these on and off from the bar, as from the login and lock screens"
+msgstr "Bunları giriş ve kilit ekranlarındaki gibi çubuktan aç ve kapat"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Keyboard shortcuts"
+msgstr "Klavye kısayolları"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Her kısayol, klavyedeki gibi; ayrıca Super+/"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Show"
+msgstr "Göster"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Backspace"
+msgstr "Geri al"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Enter"
+msgstr "Enter"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Space"
+msgstr "Boşluk"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Tab"
+msgstr "Sekme"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Escape"
+msgstr "Esc"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Left"
+msgstr "Sol"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Right"
+msgstr "Sağ"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Up"
+msgstr "Yukarı"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Down"
+msgstr "Aşağı"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Shift"
+msgstr "Shift"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Control"
+msgstr "Control"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Alt"
+msgstr "Alt"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Super"
+msgstr "Super"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Letters"
+msgstr "Harfler"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Numbers and symbols"
+msgstr "Sayılar ve simgeler"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Accented letters"
+msgstr "Aksanlı harfler"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Screen reader"
+msgstr "Ekran okuyucu"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom"
+msgstr "Yakınlaştırma"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom out"
+msgstr "Uzaklaştır"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "On-screen keyboard"
+msgstr "Ekran klavyesi"

@@ -1,0 +1,5 @@
+module qs.extras
+ExtraControl ExtraControl.qml
+singleton Extras Extras.qml
+ExtrasStep ExtrasStep.qml
+singleton Offered Offered.qml

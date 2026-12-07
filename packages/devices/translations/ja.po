@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "フル充電"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "満充電まで %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "充電中"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "残り %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "省電力"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "バッテリーが長持ち"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "バランス"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "速度とバッテリー持続時間"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "パフォーマンス"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "最速。電力を多く使います"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1 時間 %2 分"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1 分"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%1%"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "内蔵ディスプレイ"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "メイン"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "%1 にも表示"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "内蔵ディスプレイ"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "横向き"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "縦向き"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "横向き (上下反転)"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "縦向き (上下反転)"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "明るさ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "バッテリー"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "パーセント"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "バッテリーアイコンの中に"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "ディスプレイ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "配置"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "ディスプレイを実際の位置にドラッグし、クリックすると下で変更できます"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "メインディスプレイ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "セッションが始まる場所。最初のワークスペースとポインターがここに表示されます"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "下の設定で変更するディスプレイ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "解像度"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "拡大縮小"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "文字とインターフェースのサイズ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "回転"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "ディスプレイの向き"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "リフレッシュレート"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "ミラーリング"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "別のディスプレイの表示を %1 に表示"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "マウスとタッチパッド"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "マウス"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "主ボタン"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "クリックするボタン。もう一方はメニューを開きます"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "タッチパッド"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "マウス接続中"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "タッチパッドはオンのまま、またはマウスを外すまでオフになります"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "タップでクリック"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "タッチパッドをタップするとクリックします"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "タッチパッドのナチュラルスクロール"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "コンテンツが指と同じ方向に動きます"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "タッチパッドの速度"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "ポインターの移動の速さ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "マウスのナチュラルスクロール"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "コンテンツがホイールと同じ方向に動きます"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "マウスの速度"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "電源"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "電源モード"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "電源ボタン"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "システムメニューを表示します。ロック画面ではスリープします"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "コンピューターをスリープします"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "コンピューターをすぐに電源オフにします"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "システムメニュー"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "スリープ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "電源オフ"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "充電を制限"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "約 80% で充電を止め、バッテリーを長持ちさせます"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "電源ボタン"

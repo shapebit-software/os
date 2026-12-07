@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download · click to get it"
+msgstr "Dikte perlu diunduh · klik untuk mendapatkannya"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "No microphone · click for Sound settings"
+msgstr "Tidak ada mikrofon · klik untuk pengaturan Suara"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Microphone is muted · click to unmute and dictate"
+msgstr "Mikrofon dibisukan · klik untuk menyalakan dan mendikte"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "It could not be written down"
+msgstr "Tidak bisa dituliskan"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Inserted"
+msgstr "Disisipkan"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Copied"
+msgstr "Disalin"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Writing it down"
+msgstr "Menuliskan"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Can't hear you"
+msgstr "Tidak bisa mendengarmu"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Still listening"
+msgstr "Masih mendengarkan"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating to copy"
+msgstr "Mendikte untuk disalin"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating"
+msgstr "Mendikte"
+
+#, fuzzy, qt-format
+msgctxt "Dictation|"
+msgid "%1 %2 · click to stop"
+msgstr "%1 %2 · klik untuk berhenti"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download"
+msgstr "Dikte perlu diunduh"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictate into this app · right click to only copy"
+msgstr "Dikte ke aplikasi ini · klik kanan untuk hanya menyalin"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Nothing dictated to tidy up"
+msgstr "Tidak ada dikte untuk dirapikan"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied and copied: the text was no longer where it was dictated"
+msgstr "Dirapikan dan disalin: teks tidak lagi berada di tempat didikte"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied up"
+msgstr "Dirapikan"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidying up…"
+msgstr "Merapikan…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Writing it in…"
+msgstr "Menuliskan…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidy up"
+msgstr "Rapikan"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation sounds"
+msgstr "Bunyi dikte"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "A soft sound when dictation starts and stops"
+msgstr "Bunyi lembut saat dikte dimulai dan berhenti"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation"
+msgstr "Dikte"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate"
+msgstr "Dikte"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate, only to copy"
+msgstr "Dikte, hanya untuk disalin"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Tidy up dictation"
+msgstr "Rapikan dikte"

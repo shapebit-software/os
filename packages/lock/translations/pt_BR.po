@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Wrong password"
+msgstr "Senha incorreta"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Could not check the password"
+msgstr "Não foi possível verificar a senha"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Power"
+msgstr "Energia"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Suspend"
+msgstr "Suspender"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Restart"
+msgstr "Reiniciar"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Shut down"
+msgstr "Desligar"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Large text"
+msgstr "Texto grande"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Hide password"
+msgstr "Ocultar senha"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Show password"
+msgstr "Mostrar senha"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 min"
+msgstr "1 min"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "2 min"
+msgstr "2 min"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "5 min"
+msgstr "5 min"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "10 min"
+msgstr "10 min"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "15 min"
+msgstr "15 min"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "30 min"
+msgstr "30 min"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 hour"
+msgstr "1 hora"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Never"
+msgstr "Nunca"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Lock automatically"
+msgstr "Bloquear automaticamente"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the screen has been idle"
+msgstr "Depois que a tela ficar inativa"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "When idle"
+msgstr "Quando inativo"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Turn screen off"
+msgstr "Desligar a tela"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend when plugged in"
+msgstr "Suspender na tomada"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend"
+msgstr "Suspender"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the computer has been idle; it locks first"
+msgstr "Depois que o computador ficar inativo; ele bloqueia antes"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend on battery"
+msgstr "Suspender na bateria"

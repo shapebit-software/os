@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Recording %1 · click to stop"
+msgstr "Kaydediliyor %1 · durdurmak için tıkla"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Skipping the recording's silences"
+msgstr "Kaydın sessizlikleri atlanıyor"
+
+#, fuzzy, qt-format
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen with %1"
+msgstr "Ekran %1 ile paylaşılıyor"
+
+#, fuzzy
+msgctxt "CaptureBarButton|"
+msgid "Sharing the screen"
+msgstr "Ekran paylaşılıyor"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Capture"
+msgstr "Yakalama"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots & Recording"
+msgstr "Ekran Görüntüleri ve Kayıt"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots"
+msgstr "Ekran görüntüleri"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Save to"
+msgstr "Kaydedilecek yer"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Screenshots in Pictures"
+msgstr "Ekran görüntüleri Resimler'de"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Pictures"
+msgstr "Resimler"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Downloads"
+msgstr "İndirilenler"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Also copy"
+msgstr "Kopyala da"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "A saved screenshot is in the clipboard too, to paste at once"
+msgstr "Kaydedilen ekran görüntüsü panoya da gider, hemen yapıştırmak için"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Mark up first"
+msgstr "Önce işaretle"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Draw arrows, boxes, and text on it before it is saved"
+msgstr "Kaydedilmeden önce üstüne ok, kutu ve metin çiz"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Recordings"
+msgstr "Kayıtlar"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in screen recordings"
+msgstr "Ekran kayıtlarında mikrofon"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Your voice over what the screen shows"
+msgstr "Ekranın gösterdiklerinin üstüne sesin"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Camera in screen recordings"
+msgstr "Ekran kayıtlarında kamera"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "You, in a bubble in a corner"
+msgstr "Sen, köşede bir baloncukta"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Microphone in camera recordings"
+msgstr "Kamera kayıtlarında mikrofon"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sound with the camera's picture"
+msgstr "Kameranın görüntüsüyle birlikte ses"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Skip silence"
+msgstr "Sessizliği atla"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Voice and camera recordings lose their silences once they end"
+msgstr "Ses ve kamera kayıtları bitince sessizliklerini kaybeder"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Sharing"
+msgstr "Paylaşım"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "Remember what is shared"
+msgstr "Paylaşılanı hatırla"
+
+#, fuzzy
+msgctxt "capture|"
+msgid "An app may share the same screen or window again without asking"
+msgstr "Bir uygulama aynı ekranı ya da pencereyi sormadan yeniden paylaşabilir"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture"
+msgstr "Yakalama"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture window"
+msgstr "Pencereyi yakala"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Capture screen"
+msgstr "Ekranı yakala"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Record"
+msgstr "Kaydet"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Move"
+msgstr "Taşı"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Arrow"
+msgstr "Ok"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Highlight"
+msgstr "Vurgula"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Pixelate"
+msgstr "Pikselleştir"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Number"
+msgstr "Numara"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Text"
+msgstr "Metin"
+
+#, fuzzy, qt-format
+msgctxt "CaptureMarkupBar|"
+msgid "Pen %1"
+msgstr "Kalem %1"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Delete"
+msgstr "Sil"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Undo"
+msgstr "Geri al"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Redo"
+msgstr "Yinele"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Copy"
+msgstr "Kopyala"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Share"
+msgstr "Paylaş"
+
+#, fuzzy
+msgctxt "CaptureMarkupBar|"
+msgid "Save"
+msgstr "Kaydet"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screenshot"
+msgstr "Ekran görüntüsü"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen recording"
+msgstr "Ekran kaydı"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Voice recording"
+msgstr "Ses kaydı"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Camera recording"
+msgstr "Kamera kaydı"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Selection"
+msgstr "Seçim"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Window"
+msgstr "Pencere"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Screen"
+msgstr "Ekran"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Share"
+msgstr "Paylaş"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Edit before saving"
+msgstr "Kaydetmeden önce düzenle"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Record the microphone"
+msgstr "Mikrofonu kaydet"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Show the camera in a bubble"
+msgstr "Kamerayı bir baloncukta göster"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Skip silence"
+msgstr "Sessizliği atla"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Let the app share it again without asking"
+msgstr "Uygulamanın sormadan yeniden paylaşmasına izin ver"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Start recording"
+msgstr "Kaydı başlat"
+
+#, fuzzy
+msgctxt "CapturePanel|"
+msgid "Take screenshot"
+msgstr "Ekran görüntüsü al"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice, without its silences"
+msgstr "Sessizlikleri olmadan sesin"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "Your voice"
+msgstr "Sesin"
+
+#, fuzzy
+msgctxt "CapturePreview|"
+msgid "No camera found"
+msgstr "Kamera bulunamadı"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window to share"
+msgstr "Paylaşmak için bir pencereye tıkla"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Click a window"
+msgstr "Bir pencereye tıkla"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area to share"
+msgstr "Paylaşılacak alanı seçmek için sürükle"
+
+#, fuzzy
+msgctxt "CaptureSelection|"
+msgid "Drag to select an area"
+msgstr "Bir alan seçmek için sürükle"
+
+#, fuzzy
+msgctxt "CaptureWindow|"
+msgid "Cancel"
+msgstr "İptal"

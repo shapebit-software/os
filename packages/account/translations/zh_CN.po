@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "要退出登录吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "退出登录"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "要重新启动并更新吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "要重新启动吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "重新启动"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "要关机吗？"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "关机"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "设置"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "锁定"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "挂起"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "重新启动以更新"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "打开的应用将会关闭，其中未保存的工作可能会丢失。"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "两次输入的密码不一致"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "太弱：%1"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their home will share the disk with the others, encrypted with their password."
+msgstr "其主文件夹将与其他主文件夹共享磁盘，并用其密码加密。"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "姓名，例如 张伟"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "用户名，用于登录"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "对方的密码"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "再次输入对方的密码"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "添加"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "需要身份验证"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "正在检查…"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "%1 的密码"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "密码错误"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "姓名已更改"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "密码错误"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "姓名"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "你的密码"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "更改姓名"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "两次输入的新密码不一致"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed. Your recovery key changed too: keep the new one."
+msgstr "密码已更改。恢复密钥也已更改：请保管好新密钥。"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password or recovery key"
+msgstr "当前密码或恢复密钥"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "新密码"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "再次输入新密码"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Changing…"
+msgstr "正在更改…"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "更改密码"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "当前密码错误"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "太弱：%1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "密码已更改"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "更改"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "更改头像"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "系统菜单"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "账户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "头像"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "显示在锁屏界面和系统菜单中"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "姓名"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · 显示在锁屏界面和系统菜单中"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "更改"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "解锁会话和主文件夹"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Recovery key"
+msgstr "恢复密钥"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a new key"
+msgstr "生成新密钥"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a key"
+msgstr "生成密钥"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Opens your home if you forget your password"
+msgstr "忘记密码时可用它打开你的主文件夹"
+
+#, fuzzy
+msgctxt "account|"
+msgid "None yet: if you forget your password, no one can open your home"
+msgstr "还没有：如果忘记密码，任何人都无法打开你的主文件夹"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "用户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "添加用户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "拥有自己的主文件夹，用其密码加密"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "添加"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has too little free space for another home"
+msgstr "磁盘的可用空间不足，无法再添加主文件夹"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a recovery key"
+msgstr "生成恢复密钥"
+
+#, fuzzy
+msgctxt "account|"
+msgid "You can also make it later, in Settings > Account."
+msgstr "你也可以稍后在“设置 > 账户”中生成。"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "选择图片"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "更改姓名"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "更改密码"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "用户"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "管理员"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "电脑至少需要一位管理员；请先设置另一位"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "账户类型"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "标准"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "安装系统更新，并更改属于电脑的设置"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "使用电脑"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "删除 %1 的主文件夹"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "删除"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "对方的文件、应用和设置将永久删除；此操作无法撤销"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "移除"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "移除该用户及其主文件夹和所有文件"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "操作未成功"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Account"
+msgstr "账户"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Make a recovery key"
+msgstr "生成恢复密钥"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It opens your home if you forget your password: without it, no one can."
+msgstr "忘记密码时可用它打开你的主文件夹：没有它，谁都打不开。"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "The password is wrong"
+msgstr "密码错误"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKey|"
+msgid "Too weak: %1"
+msgstr "太弱：%1"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "No key was made"
+msgstr "未生成密钥"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It could not be saved there"
+msgstr "无法保存到那里"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
+msgstr "请把这个密钥保存在这台电脑以外的地方。任何拿到它的人都能打开你的主文件夹。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "You have a recovery key. A new one replaces it: the old one stops working."
+msgstr "你已有恢复密钥。新密钥会取代它：旧密钥将失效。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If you forget your password, a recovery key is the only way into your home: no one else can open it."
+msgstr "如果忘记密码，恢复密钥是进入你主文件夹的唯一途径：其他人都无法打开。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Your password"
+msgstr "你的密码"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Making the key…"
+msgstr "正在生成密钥…"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a new key"
+msgstr "生成新密钥"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a key"
+msgstr "生成密钥"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "The key as a QR code"
+msgstr "密钥的二维码"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Copy"
+msgstr "复制"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKeyView|"
+msgid "Save to %1"
+msgstr "保存到 %1"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Saved to the USB stick."
+msgstr "已保存到 U 盘。"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Plug in a USB stick to save it there."
+msgstr "插入 U 盘即可保存到那里。"

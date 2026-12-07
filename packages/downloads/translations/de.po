@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: de\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Waiting"
+msgstr "Wartet"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Removed"
+msgstr "Entfernt"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Done"
+msgstr "Fertig"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download · removing"
+msgstr "Optionaler Download · wird entfernt"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download"
+msgstr "Optionaler Download"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Browser"
+msgstr "Browser"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Every app"
+msgstr "Alle Apps"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App · removing"
+msgstr "App · wird entfernt"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App"
+msgstr "App"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "It goes on if you close Settings, and after you sign in again."
+msgstr "Es läuft weiter, wenn du die Einstellungen schließt, und nachdem du dich erneut anmeldest."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "What the desktop downloads and installs shows here."
+msgstr "Was der Desktop herunterlädt und installiert, erscheint hier."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Clear finished"
+msgstr "Abgeschlossene entfernen"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Nothing is downloading or installing."
+msgstr "Nichts wird heruntergeladen oder installiert."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Downloads"
+msgstr "Downloads"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "What is downloading and installing: apps, browsers, and optional downloads"
+msgstr "Was heruntergeladen und installiert wird: Apps, Browser und optionale Downloads"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Open"
+msgstr "Öffnen"
+
+#, fuzzy
+msgid "Waiting"
+msgstr "Wartet"
+
+#, fuzzy
+msgid "Starting"
+msgstr "Startet"
+
+#, fuzzy
+msgid "It stopped before it finished."
+msgstr "Es wurde vor dem Ende angehalten."

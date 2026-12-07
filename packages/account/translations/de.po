@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: de\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "Abmelden?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "Abmelden"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "Neu starten und aktualisieren?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "Neu starten?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "Neu starten"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "Ausschalten?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "Ausschalten"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "Einstellungen"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "Sperren"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "Bereitschaft"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "Zum Aktualisieren neu starten"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "Offene Apps werden geschlossen, und ungespeicherte Arbeit darin kann verloren gehen."
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "Die Passwörter stimmen nicht überein"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "Zu schwach: %1"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their home will share the disk with the others, encrypted with their password."
+msgstr "Der persönliche Ordner teilt sich den Datenträger mit den anderen und wird mit dem eigenen Passwort verschlüsselt."
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "Name, etwa Anna Nowak"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "Benutzername zum Anmelden"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "Das Passwort der Person"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "Das Passwort der Person wiederholen"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "Hinzufügen"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "Authentifizierung erforderlich"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "Wird geprüft …"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "Passwort"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "Passwort für %1"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "Falsches Passwort"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "Name geändert"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "Das Passwort ist falsch"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "Name"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "Dein Passwort"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "Name ändern"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "Die neuen Passwörter stimmen nicht überein"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed. Your recovery key changed too: keep the new one."
+msgstr "Passwort geändert. Dein Wiederherstellungsschlüssel hat sich auch geändert: Bewahre den neuen auf."
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password or recovery key"
+msgstr "Aktuelles Passwort oder Wiederherstellungsschlüssel"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "Neues Passwort"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "Neues Passwort wiederholen"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Changing…"
+msgstr "Wird geändert …"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "Passwort ändern"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "Das aktuelle Passwort ist falsch"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "Zu schwach: %1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "Passwort geändert"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "Ändern"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "Bild ändern"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "Systemmenü"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "Konto"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "Bild"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "Auf dem Sperrbildschirm und im Systemmenü angezeigt"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "Name"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · auf dem Sperrbildschirm und im Systemmenü angezeigt"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "Ändern"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "Passwort"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "Entsperrt die Sitzung und den persönlichen Ordner"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Recovery key"
+msgstr "Wiederherstellungsschlüssel"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a new key"
+msgstr "Neuen Schlüssel erstellen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a key"
+msgstr "Schlüssel erstellen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Opens your home if you forget your password"
+msgstr "Öffnet deinen persönlichen Ordner, wenn du dein Passwort vergisst"
+
+#, fuzzy
+msgctxt "account|"
+msgid "None yet: if you forget your password, no one can open your home"
+msgstr "Noch keiner: Wenn du dein Passwort vergisst, kann niemand deinen persönlichen Ordner öffnen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "Benutzer"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "Benutzer hinzufügen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "Ein eigener persönlicher Ordner, mit dem eigenen Passwort verschlüsselt"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "Hinzufügen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has too little free space for another home"
+msgstr "Auf dem Datenträger ist zu wenig Platz für einen weiteren persönlichen Ordner"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a recovery key"
+msgstr "Wiederherstellungsschlüssel erstellen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "You can also make it later, in Settings > Account."
+msgstr "Du kannst ihn auch später erstellen, unter Einstellungen > Konto."
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "Ein Bild wählen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "Name ändern"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "Passwort ändern"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "Benutzer"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "Administrator"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "Der Computer braucht einen; lege zuerst einen weiteren an"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "Kontotyp"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "Standard"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "Installiert die Systemaktualisierungen und ändert, was den Computer betrifft"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "Nutzt den Computer"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "Persönlichen Ordner von %1 löschen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "Löschen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "Die Dateien, Apps und Einstellungen sind endgültig weg; das lässt sich nicht rückgängig machen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "Entfernen"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "Entfernt die Person und ihren persönlichen Ordner mit allen Dateien"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "Das hat nicht geklappt"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Account"
+msgstr "Konto"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Make a recovery key"
+msgstr "Wiederherstellungsschlüssel erstellen"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It opens your home if you forget your password: without it, no one can."
+msgstr "Er öffnet deinen persönlichen Ordner, wenn du dein Passwort vergisst: ohne ihn kann es niemand."
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "The password is wrong"
+msgstr "Das Passwort ist falsch"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKey|"
+msgid "Too weak: %1"
+msgstr "Zu schwach: %1"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "No key was made"
+msgstr "Es wurde kein Schlüssel erstellt"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It could not be saved there"
+msgstr "Er konnte dort nicht gespeichert werden"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
+msgstr "Bewahre diesen Schlüssel nicht auf diesem Computer auf. Wer ihn hat, kann deinen persönlichen Ordner öffnen."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "You have a recovery key. A new one replaces it: the old one stops working."
+msgstr "Du hast einen Wiederherstellungsschlüssel. Ein neuer ersetzt ihn: Der alte funktioniert dann nicht mehr."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If you forget your password, a recovery key is the only way into your home: no one else can open it."
+msgstr "Wenn du dein Passwort vergisst, ist ein Wiederherstellungsschlüssel der einzige Weg in deinen persönlichen Ordner: Niemand sonst kann ihn öffnen."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Your password"
+msgstr "Dein Passwort"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Making the key…"
+msgstr "Schlüssel wird erstellt …"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a new key"
+msgstr "Neuen Schlüssel erstellen"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a key"
+msgstr "Schlüssel erstellen"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "The key as a QR code"
+msgstr "Der Schlüssel als QR-Code"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Copy"
+msgstr "Kopieren"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKeyView|"
+msgid "Save to %1"
+msgstr "Auf %1 speichern"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Saved to the USB stick."
+msgstr "Auf dem USB-Stick gespeichert."
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Plug in a USB stick to save it there."
+msgstr "Schließe einen USB-Stick an, um ihn dort zu speichern."

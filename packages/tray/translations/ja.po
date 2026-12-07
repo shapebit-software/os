@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "TrayMenu|"
+msgid "Back"
+msgstr "戻る"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Background apps"
+msgstr "バックグラウンドのアプリ"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Icons"
+msgstr "アイコン"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side, or stacked until the pointer is on them"
+msgstr "横に並べるか、ポインターを乗せるまで重ねます"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side"
+msgstr "横に並べる"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Stacked"
+msgstr "重ねる"

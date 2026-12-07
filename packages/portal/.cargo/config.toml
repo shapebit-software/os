@@ -1,0 +1,11 @@
+# Cargo builds offline, with Fedora's crates, which the spec's BuildRequires
+# install in Fedora's registry; in rpmbuild, %cargo_prep writes its own, to
+# the same effect.
+[source.crates-io]
+replace-with = "fedora"
+
+[source.fedora]
+directory = "/usr/share/cargo/registry"
+
+[net]
+offline = true

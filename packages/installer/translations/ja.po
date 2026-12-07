@@ -1,0 +1,363 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Create your account"
+msgstr "アカウントを作成"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "First name"
+msgstr "名"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Last name"
+msgstr "姓"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Password"
+msgstr "パスワード"
+
+#, fuzzy, qt-format
+msgctxt "AccountPage|"
+msgid "At least %1 characters"
+msgstr "%1 文字以上"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Weak: easy to guess"
+msgstr "弱い: 推測されやすい"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Good"
+msgstr "良い"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Strong"
+msgstr "強い"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Confirm password"
+msgstr "パスワードの確認"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "The passwords are different."
+msgstr "パスワードが一致しません。"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Advanced"
+msgstr "詳細設定"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "User name"
+msgstr "ユーザー名"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Lowercase letters, digits, - and _"
+msgstr "小文字、数字、- と _"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "External %1"
+msgstr "外付け %1"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "Internal %1"
+msgstr "内蔵 %1"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Disk"
+msgstr "ディスク"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Choose a disk"
+msgstr "ディスクを選択"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Erase disk and install ShapeBit"
+msgstr "ディスクを消去して ShapeBit をインストール"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0."
+msgstr "ShapeBit には、UEFI モードで起動し、TPM 2.0 を搭載したマシンが必要です。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "No disks found."
+msgstr "ディスクが見つかりません。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "All data on the disk will be deleted. This can’t be undone."
+msgstr "ディスクのデータはすべて削除されます。元に戻せません。"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "I understand that all data on %1 (%2) will be deleted. This can’t be undone."
+msgstr "%1 (%2) のデータがすべて削除されることを理解しました。元に戻せません。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Look again"
+msgstr "もう一度探す"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "ShapeBit is installed"
+msgstr "ShapeBit をインストールしました"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Remove the USB drive, then restart."
+msgstr "USB ドライブを取り外してから再起動してください。"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installation failed"
+msgstr "インストールに失敗しました"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installer is not ready"
+msgstr "インストーラーの準備ができていません"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "If the disk was already erased, it has no usable system. Starting over erases it again."
+msgstr "ディスクがすでに消去されている場合、使えるシステムはありません。最初からやり直すと、再び消去されます。"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Start over"
+msgstr "最初からやり直す"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Try again"
+msgstr "再試行"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Keyboard layout"
+msgstr "キーボードレイアウト"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Search keyboard layouts"
+msgstr "キーボードレイアウトを検索"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "No layout matches."
+msgstr "一致するレイアウトはありません。"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Install ShapeBit"
+msgstr "ShapeBit をインストール"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect to a network"
+msgstr "ネットワークに接続"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Continue"
+msgstr "続ける"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Skip for now"
+msgstr "今はスキップ"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connected"
+msgstr "接続済み"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Open"
+msgstr "開く"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Password"
+msgstr "パスワード"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Others can see what you send over an open network."
+msgstr "オープンなネットワークでは、送信した内容を他の人が見られます。"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect"
+msgstr "接続"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "No Wi-Fi networks found."
+msgstr "Wi-Fi ネットワークが見つかりません。"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Look again"
+msgstr "もう一度探す"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking this computer"
+msgstr "このコンピューターを確認中"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Preparing; the disk is still untouched"
+msgstr "準備中。ディスクはまだ変更されていません"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Erasing the disk and creating encrypted storage"
+msgstr "ディスクを消去し、暗号化されたストレージを作成中"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Writing the system"
+msgstr "システムを書き込み中"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Setting up the TPM, the recovery key, and your account"
+msgstr "TPM、回復キー、アカウントを設定中"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking the installation"
+msgstr "インストールを確認中"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Installing ShapeBit"
+msgstr "ShapeBit をインストール中"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "This usually takes a few minutes. Keep the computer plugged in and turned on."
+msgstr "通常は数分かかります。コンピューターは電源につないだまま、オンのままにしてください。"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Save your recovery key"
+msgstr "回復キーを保存"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If this computer ever can’t unlock its disk, only this key can."
+msgstr "このコンピューターがディスクのロックを解除できなくなったときは、このキーだけが解除できます。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Finish"
+msgstr "完了"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "書き留めるか写真に撮り、このコンピューターから離れた場所に保管してください。再表示されず、なくしたキーは復元できません。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "I saved my recovery key"
+msgstr "回復キーを保存しました"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Continue"
+msgstr "続ける"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Back"
+msgstr "戻る"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Time zone"
+msgstr "タイムゾーン"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Search city or region"
+msgstr "都市または地域を検索"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "No city or region matches."
+msgstr "一致する都市または地域はありません。"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "Get started"
+msgstr "始める"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "LANGUAGE"
+msgstr "言語"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "In use by the running system"
+msgstr "実行中のシステムが使用中"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Read-only"
+msgstr "読み取り専用"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Reports no serial number"
+msgstr "シリアル番号を報告しません"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Smaller than 16 GiB"
+msgstr "16 GiB 未満"
+
+#, fuzzy
+msgctxt "Backend|"
+msgid "The password could not be sent."
+msgstr "パスワードを送信できませんでした。"

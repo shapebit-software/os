@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "Terisi penuh"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "%1 hingga penuh"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "Mengisi daya"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "Tersisa %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "Penghemat Daya"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "Baterai lebih awet"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "Seimbang"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "Kecepatan dan daya tahan baterai"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "Performa"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "Tercepat, memakai lebih banyak daya"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1 j %2 mnt"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1 mnt"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%1%"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "Layar bawaan"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "Utama"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "Juga di %1"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "Layar bawaan"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "Lanskap"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "Potret"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "Lanskap, terbalik"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "Potret, terbalik"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "Kecerahan"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "Baterai"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "Persentase"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "Di dalam ikon baterai"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "Layar"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "Susunan"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "Seret layar ke posisinya; klik salah satu untuk mengubahnya di bawah"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "Layar utama"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "Tempat sesi dimulai, dengan ruang kerja pertama dan penunjuk"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "Yang diubah oleh pengaturan di bawah"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "Resolusi"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "Skala"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "Ukuran teks dan antarmuka"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "Rotasi"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "Bagaimana posisi layar"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "Laju penyegaran"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "Cerminkan"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "Tampilkan di %1 apa yang ditampilkan layar lain"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "Mouse & Touchpad"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "Mouse"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "Tombol utama"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "Tombol untuk mengklik; yang lain membuka menu"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "Touchpad"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "Saat mouse dicolokkan"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "Touchpad tetap menyala, atau mati sampai mouse dilepas"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "Ketuk untuk klik"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "Ketukan di touchpad mengklik"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "Gulir alami touchpad"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "Konten bergerak mengikuti jari"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "Kecepatan touchpad"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "Seberapa cepat penunjuk bergerak"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "Gulir alami mouse"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "Konten bergerak mengikuti roda"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "Kecepatan mouse"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "Daya"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "Mode daya"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "Tombol daya"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "Menampilkan menu sistem; di layar kunci, menidurkan"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "Menidurkan komputer"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "Langsung mematikan komputer"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "Menu sistem"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "Tidur"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "Matikan"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "Batasi pengisian daya"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "Berhenti mengisi daya di sekitar 80%, agar baterai awet lebih lama"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "Tombol daya"

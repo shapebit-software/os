@@ -1,0 +1,43 @@
+# The shell: the frame that extensions add to, with its bars and Settings.
+Name:           shapebit-shell
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
+Summary:        The shell: the frame that extensions add to, with its bars and Settings
+License:        GPL-3.0-or-later AND MIT AND CC-BY-SA-4.0
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        shell.tar.gz
+BuildArch:      noarch
+BuildRequires:  make
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
+# The shell, its colors (the QML module Themes), and its words in the
+# person's language (the QML module Translations).
+Requires:       quickshell
+Requires:       shapebit-themes = %{version}-%{release}
+Requires:       shapebit-language = %{version}-%{release}
+# The fonts its roles, system-ui and monospace, name.
+Requires:       shapebit-fonts = %{version}-%{release}
+
+%description
+The Quickshell shell, the frame that extensions add to: the bars with
+their items and panels, the hot corner, Settings, the list of keyboard
+shortcuts, and the settings' store. See README.md.
+
+%prep
+%autosetup -n shell
+
+%install
+%make_install
+
+%files
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
+%license LICENSES/CC-BY-SA-4.0.txt
+%{_userunitdir}/graphical-session.target.wants/
+%{_bindir}/desktop-extensions
+%{_userunitdir}/shell.service
+%{_userunitdir}/shell-safe.service
+%{_datadir}/desktop/
+%{_datadir}/applications/settings.desktop
+%{_datadir}/icons/hicolor/scalable/apps/settings.svg

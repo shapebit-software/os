@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "+%1 lagi"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "%n notifikasi lagi"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "Tutup"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "Notifikasi"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "%n notifikasi baru"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "Ditahan selama Jangan Ganggu aktif atau layar sedang dibagikan."
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Do Not Disturb"
+msgstr "Jangan Ganggu"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "Unduhan"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "Unduhan: %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "Tidak ada notifikasi"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "Hapus %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "grup"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "Tampilkan lebih sedikit"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "%1 lagi"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "Hapus semua"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "Notifikasi"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "Jangan Ganggu"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "Menahan banner, kecuali yang penting; banner tetap ada di notifikasi"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "Aktif hingga %1"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "Aktif hingga dimatikan"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "Tetap aktif"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "Jangan Ganggu mati sendiri setelah waktu yang dipilih"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "Lonceng"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "Selalu di bilahnya, atau hanya saat ada notifikasi atau unduhan, atau Jangan Ganggu aktif"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "Selalu"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "Dengan notifikasi"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "Notifikasinya dibuang"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "Tanpa banner; disimpan di notifikasi"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "Banner, dan disimpan di notifikasi"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "Aplikasi"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "Setiap aplikasi tampil di sini setelah mengirim notifikasi"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "Banner"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "Hanya pusat"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "Mati"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "Selama 1 jam"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "Sampai besok"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "Sampai dimatikan"

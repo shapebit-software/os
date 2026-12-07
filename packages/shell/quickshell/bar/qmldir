@@ -1,0 +1,5 @@
+module qs.bar
+HotCorner HotCorner.qml
+Panels Panels.qml
+ShellBar ShellBar.qml
+ShellItem ShellItem.qml

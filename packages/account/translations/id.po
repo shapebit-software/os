@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "Keluar?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "Keluar"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "Mulai ulang dan perbarui?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "Mulai ulang?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "Mulai ulang"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "Matikan?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "Matikan"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "Pengaturan"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "Kunci"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "Tidur"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "Mulai ulang untuk memperbarui"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "Aplikasi yang terbuka akan ditutup, dan pekerjaan yang belum disimpan bisa hilang."
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "Kata sandi berbeda"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "Terlalu lemah: %1"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their home will share the disk with the others, encrypted with their password."
+msgstr "Folder rumahnya akan berbagi disk dengan yang lain, dienkripsi dengan kata sandinya."
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "Nama, misalnya Anna Nowak"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "Nama pengguna, untuk masuk"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "Kata sandinya"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "Kata sandinya lagi"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "Tambah"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "Autentikasi diperlukan"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "Memeriksa…"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "Kata sandi"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "Kata sandi untuk %1"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "Kata sandi salah"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "Nama diubah"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "Kata sandi salah"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "Nama"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "Kata sandimu"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "Ubah nama"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "Kata sandi baru berbeda"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed. Your recovery key changed too: keep the new one."
+msgstr "Kata sandi diubah. Kunci pemulihanmu juga berubah: simpan yang baru."
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password or recovery key"
+msgstr "Kata sandi saat ini atau kunci pemulihan"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "Kata sandi baru"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "Kata sandi baru lagi"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Changing…"
+msgstr "Mengubah…"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "Ubah kata sandi"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "Kata sandi saat ini salah"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "Terlalu lemah: %1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "Kata sandi diubah"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "Ubah"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "Ubah gambar"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "Menu sistem"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "Akun"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "Gambar"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "Ditampilkan di layar kunci dan menu sistem"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "Nama"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · ditampilkan di layar kunci dan menu sistem"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "Ubah"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "Kata sandi"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "Membuka kunci sesi dan folder rumah"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Recovery key"
+msgstr "Kunci pemulihan"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a new key"
+msgstr "Buat kunci baru"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a key"
+msgstr "Buat kunci"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Opens your home if you forget your password"
+msgstr "Membuka folder rumahmu jika kamu lupa kata sandi"
+
+#, fuzzy
+msgctxt "account|"
+msgid "None yet: if you forget your password, no one can open your home"
+msgstr "Belum ada: jika kamu lupa kata sandi, tidak ada yang bisa membuka folder rumahmu"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "Pengguna"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "Tambah pengguna"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "Folder rumah sendiri, dienkripsi dengan kata sandinya"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "Tambah"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has too little free space for another home"
+msgstr "Disk tidak punya cukup ruang kosong untuk folder rumah lain"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a recovery key"
+msgstr "Buat kunci pemulihan"
+
+#, fuzzy
+msgctxt "account|"
+msgid "You can also make it later, in Settings > Account."
+msgstr "Kamu juga bisa membuatnya nanti, di Pengaturan > Akun."
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "Pilih gambar"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "Ubah nama"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "Ubah kata sandi"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "Pengguna"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "Administrator"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "Komputer membutuhkan satu; buat yang lain dulu"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "Jenis akun"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "Standar"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "Memasang pembaruan sistem dan mengubah hal milik komputer"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "Menggunakan komputer"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "Hapus folder rumah %1"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "File, aplikasi, dan pengaturannya hilang selamanya; ini tidak bisa dibatalkan"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "Menghapus pengguna dan folder rumahnya, beserta semua berkasnya"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "Tidak berhasil"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Account"
+msgstr "Akun"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Make a recovery key"
+msgstr "Buat kunci pemulihan"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It opens your home if you forget your password: without it, no one can."
+msgstr "Kunci ini membuka folder rumahmu jika kamu lupa kata sandi: tanpanya, tidak ada yang bisa."
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "The password is wrong"
+msgstr "Kata sandi salah"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKey|"
+msgid "Too weak: %1"
+msgstr "Terlalu lemah: %1"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "No key was made"
+msgstr "Tidak ada kunci yang dibuat"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It could not be saved there"
+msgstr "Tidak bisa disimpan di sana"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
+msgstr "Simpan kunci ini di tempat selain komputer ini. Siapa pun yang memilikinya bisa membuka folder rumahmu."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "You have a recovery key. A new one replaces it: the old one stops working."
+msgstr "Kamu sudah punya kunci pemulihan. Kunci baru akan menggantikannya: kunci lama tidak berlaku lagi."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If you forget your password, a recovery key is the only way into your home: no one else can open it."
+msgstr "Jika kamu lupa kata sandi, kunci pemulihan adalah satu-satunya cara masuk ke folder rumahmu: tidak ada orang lain yang bisa membukanya."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Your password"
+msgstr "Kata sandimu"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Making the key…"
+msgstr "Membuat kunci…"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a new key"
+msgstr "Buat kunci baru"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a key"
+msgstr "Buat kunci"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "The key as a QR code"
+msgstr "Kunci sebagai kode QR"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Copy"
+msgstr "Salin"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKeyView|"
+msgid "Save to %1"
+msgstr "Simpan ke %1"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Saved to the USB stick."
+msgstr "Tersimpan di flashdisk."
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Plug in a USB stick to save it there."
+msgstr "Colokkan flashdisk untuk menyimpannya di sana."

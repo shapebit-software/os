@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download · click to get it"
+msgstr "听写需要下载 · 点击获取"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "No microphone · click for Sound settings"
+msgstr "没有麦克风 · 点击打开声音设置"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Microphone is muted · click to unmute and dictate"
+msgstr "麦克风已静音 · 点击取消静音并听写"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "It could not be written down"
+msgstr "无法转写"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Inserted"
+msgstr "已插入"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Copied"
+msgstr "已复制"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Writing it down"
+msgstr "正在转写"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Can't hear you"
+msgstr "听不到你"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Still listening"
+msgstr "仍在聆听"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating to copy"
+msgstr "听写以复制"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating"
+msgstr "正在听写"
+
+#, fuzzy, qt-format
+msgctxt "Dictation|"
+msgid "%1 %2 · click to stop"
+msgstr "%1 %2 · 点击停止"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download"
+msgstr "听写需要下载"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictate into this app · right click to only copy"
+msgstr "听写到此应用 · 右键单击仅复制"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Nothing dictated to tidy up"
+msgstr "没有可整理的听写内容"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied and copied: the text was no longer where it was dictated"
+msgstr "已整理并复制：文本已不在听写时的位置"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied up"
+msgstr "已整理"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidying up…"
+msgstr "正在整理…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Writing it in…"
+msgstr "正在写入…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidy up"
+msgstr "整理"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation sounds"
+msgstr "听写提示音"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "A soft sound when dictation starts and stops"
+msgstr "听写开始和停止时发出轻柔的提示音"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation"
+msgstr "听写"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate"
+msgstr "听写"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate, only to copy"
+msgstr "听写，仅复制"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Tidy up dictation"
+msgstr "整理听写"

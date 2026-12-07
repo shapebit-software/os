@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Remove"
+msgstr "Rimuovi"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add a keyboard"
+msgstr "Aggiungi una tastiera"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add"
+msgstr "Aggiungi"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Input language"
+msgstr "Lingua di input"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language & Region"
+msgstr "Lingua e area geografica"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language"
+msgstr "Lingua"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Yours; the shell changes at once, apps from the next sign-in"
+msgstr "La tua; la shell cambia subito, le app dal prossimo accesso"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As the login screen"
+msgstr "Come la schermata di accesso"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Formats"
+msgstr "Formati"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1; apps follow from the next sign-in"
+msgstr "%1; le app si adeguano dal prossimo accesso"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As your language"
+msgstr "Come la tua lingua"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Login screen and new people"
+msgstr "Schermata di accesso e nuovi utenti"
+
+#, fuzzy
+msgctxt "language|"
+msgid "The language for the whole computer, from the next sign-in; needs an administrator"
+msgstr "La lingua di tutto il computer, dal prossimo accesso; serve un amministratore"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard"
+msgstr "Tastiera"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboards"
+msgstr "Tastiere"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Manage"
+msgstr "Gestisci"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1 · switch with Super+Space"
+msgstr "%1 · cambia con Super+Spazio"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Switching"
+msgstr "Cambio"
+
+#, fuzzy
+msgctxt "language|"
+msgid "One keyboard for every window, or each window keeps the one it had"
+msgstr "Una tastiera per tutte le finestre, o ogni finestra mantiene la sua"
+
+#, fuzzy
+msgctxt "language|"
+msgid "All windows"
+msgstr "Tutte le finestre"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Each window"
+msgstr "Ogni finestra"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Typing"
+msgstr "Digitazione"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat delay"
+msgstr "Ritardo di ripetizione"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "A held key repeats after %1 s"
+msgstr "Un tasto tenuto premuto si ripete dopo %1 s"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat speed"
+msgstr "Velocità di ripetizione"
+
+#, fuzzy
+msgctxt "language|"
+msgid "%L1 characters a second"
+msgstr "%L1 caratteri al secondo"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Special characters key"
+msgstr "Tasto per caratteri speciali"
+
+#, fuzzy
+msgctxt "language|"
+msgid "A key for characters that the layout lacks: the key, then ' and e, types é"
+msgstr "Un tasto per i caratteri che mancano al layout: il tasto, poi ' ed e, scrive é"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+msgstr "Alt destro, poi ' ed e, scrive é; non scrive più i caratteri propri del layout, come ą"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1, then ' and e, types é"
+msgstr "%1, poi ' ed e, scrive é"
+
+#, fuzzy
+msgctxt "language|no key"
+msgid "None"
+msgstr "Nessuno"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard shortcuts"
+msgstr "Scorciatoie da tastiera"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Tutte le scorciatoie, come sulla tastiera; anche Super+/"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Show"
+msgstr "Mostra"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Chinese (Pinyin)"
+msgstr "Cinese (Pinyin)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Japanese (Mozc)"
+msgstr "Giapponese (Mozc)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Korean (Hangul)"
+msgstr "Coreano (Hangul)"

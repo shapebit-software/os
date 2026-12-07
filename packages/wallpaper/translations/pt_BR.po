@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "Papéis de parede do ShapeBit · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "Papel de parede: %1"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "Quatro Estações"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "Vale"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "Seixos"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "Fita"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "África"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "Ásia"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "Austrália"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "Deserto"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "Europa"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "Norte"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "América do Norte"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "América do Sul"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "Trópicos"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "Noite"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "Crepúsculo"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "Sol baixo"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "Sol alto"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "Não foi possível adicioná-la"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "Excluir"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "Excluir %1, tem certeza?"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "Excluir %1"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "Adicionar um papel de parede"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "Adicionar"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "Imagens e papéis de parede"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "Adicionando…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "Adaptável"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "Imagens"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "Todos os papéis de parede"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "Variável"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "Papel de parede"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "Papéis de parede"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name} é maior que 50 MB"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name} não é uma imagem que possa ser mostrada"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "{name} tem mais de {count} arquivos"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name} tem mais de 500 MB descompactado"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "{name} tem um arquivo fora da sua pasta: {filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "{name} não tem wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name} é maior que 500 MB"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "não existe {path}"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}: uma imagem (PNG ou JPEG), ou uma pasta ou .zip com um wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "não existe o papel de parede {name}"

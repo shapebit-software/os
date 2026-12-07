@@ -1,0 +1,10 @@
+# Shares the disk again as the system and the homes fill it.
+[Unit]
+Description=Share the disk between the signed-in homes, now and then
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=2min
+
+[Install]
+WantedBy=timers.target

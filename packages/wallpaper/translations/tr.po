@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "ShapeBit duvar kâğıtları · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "Duvar kâğıdı: %1"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "Dört Mevsim"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "Vadi"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "Çakıllar"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "Kurdele"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "Afrika"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "Asya"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "Avustralya"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "Çöl"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "Avrupa"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "Kuzey"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "Kuzey Amerika"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "Güney Amerika"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "Tropikler"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "Gece"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "Alacakaranlık"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "Alçak Güneş"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "Yüksek Güneş"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "Eklenemedi"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "Sil"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "%1 silinsin mi, emin misin?"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "%1 sil"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "Duvar kâğıdı ekle"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "Ekle"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "Resimler ve duvar kâğıtları"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "Ekleniyor…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "Uyarlanabilir"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "Resimler"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "Tüm duvar kâğıtları"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "Değişen"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "Duvar kâğıdı"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "Duvar kâğıtları"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name} 50 MB'tan büyük"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name} gösterilebilecek bir resim değil"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "{name} içinde {count} dosyadan fazlası var"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name} açıldığında 500 MB'tan büyük"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "{name} klasörünün dışında bir dosya içeriyor: {filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "{name} içinde wallpaper.json yok"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name} 500 MB'tan büyük"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "{path} yok"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}: bir resim (PNG ya da JPEG) veya wallpaper.json içeren bir klasör ya da .zip"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "{name} adlı duvar kâğıdı yok"

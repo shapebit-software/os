@@ -1,0 +1,21 @@
+# Fcitx5, the input methods: every key typed into a text field passes through
+# it, and pinyin, Mozc, and Hangul turn it into Chinese, Japanese, and Korean.
+# Started with the session; the shell tells it which keyboard is active
+# (packages/language/shell/Keyboard.qml).
+[Unit]
+Description=Input methods
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.fcitx.Fcitx5
+# Its settings are ShapeBit's, under /usr, as the system's files are
+# (fcitx5.conf); an administrator's in /etc/xdg/fcitx5 come first. Set on its
+# command line, so that whatever runs the command, such as the simulator
+# (tools/dev/simulator), sets them too.
+ExecStart=/usr/bin/env XDG_CONFIG_DIRS=/etc/xdg:/usr/share/desktop/input-methods /usr/bin/fcitx5 --replace
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

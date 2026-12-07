@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "the network"
+msgstr "a rede"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "a window of its own"
+msgstr "uma janela própria"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder, to change it"
+msgstr "sua pasta %1, para alterá-la"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder"
+msgstr "sua pasta %1"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "Cannot start"
+msgstr "Não é possível iniciar"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for more: %1. Turn it on to allow."
+msgstr "Pede mais: %1. Ative para permitir."
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Has %1"
+msgstr "Tem %1"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for %1"
+msgstr "Pede %1"

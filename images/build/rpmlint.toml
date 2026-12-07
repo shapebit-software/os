@@ -1,0 +1,30 @@
+# rpmlint's findings that ShapeBit's own packages accept, each with the reason;
+# every other finding fails the image build (images/desktop/Containerfile). See
+# rpmlint's own documentation for each name.
+Filters = [
+    # Our packages are built from the repository at the image's version; git
+    # is their changelog, as their release notes are made from it.
+    'no-changelogname-tag',
+    # ShapeBit's own license is not on Fedora's list of licenses.
+    'invalid-license',
+    # The images' compositions only require packages; they install nothing.
+    'shapebit-desktop.noarch: E: no-binary',
+    'shapebit-desktop.noarch: W: no-documentation',
+    'shapebit-medium.noarch: E: no-binary',
+    'shapebit-medium.noarch: W: no-documentation',
+    # Summaries and descriptions name programs and formats, such as Flathub,
+    # TOML, bootc, and Hyprland, which no dictionary knows.
+    'spelling-error',
+    # Each crate the connection agent is built from ships its own license
+    # texts, which their licenses require, though many crates' are the same.
+    'shapebit-network.x86_64: E: files-duplicated-waste',
+    # Qt finds QML modules only in its own folder, which is under /usr/lib64;
+    # the module itself is text, the same on every architecture.
+    'shapebit-themes.noarch: E: noarch-with-lib64',
+    'shapebit-wallpaper.noarch: E: noarch-with-lib64',
+    # glib2 is required for its programs, gio and gsettings, not its library.
+    'E: explicit-lib-dependency glib2',
+    # The on-screen keyboard's helper loads libxkbcommon through ctypes,
+    # which RPM's automatic dependencies cannot see.
+    'shapebit-accessibility-shell.noarch: E: explicit-lib-dependency libxkbcommon',
+]

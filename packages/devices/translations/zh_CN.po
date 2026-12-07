@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "已充满"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "还需 %1 充满"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "正在充电"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "剩余 %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "省电"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "更长的电池续航"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "均衡"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "兼顾速度和电池续航"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "性能"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "最快，耗电更多"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1 小时 %2 分钟"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1 分钟"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "内置显示器"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "主显示器"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "也显示在 %1 上"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "内置显示器"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "横向"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "纵向"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "横向，上下颠倒"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "纵向，上下颠倒"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "亮度"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "电池"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "百分比"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "在电池图标内"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "显示器"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "排列"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "把显示器拖到它们实际摆放的位置；点击一个可在下方更改它"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "主显示器"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "会话开始的位置，包括第一个工作区和指针"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "下方设置所更改的显示器"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "分辨率"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "缩放"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "文字和界面的大小"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "旋转"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "显示器的摆放方向"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "刷新率"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "镜像"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "在 %1 上显示另一台显示器的内容"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "鼠标和触摸板"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "鼠标"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "主按键"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "用于点击的按键；另一个打开菜单"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "触摸板"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "插入鼠标时"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "触摸板保持开启，或在鼠标拔出前关闭"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "轻触点击"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "在触摸板上轻触即点击"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "触摸板自然滚动"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "内容跟随手指移动"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "触摸板速度"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "指针移动的速度"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "鼠标自然滚动"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "内容跟随滚轮移动"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "鼠标速度"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "电源"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "电源模式"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "电源按钮"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "显示系统菜单；在锁屏界面上则挂起"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "挂起电脑"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "立即关闭电脑"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "系统菜单"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "挂起"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "关机"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "限制充电"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "在约 80% 时停止充电，让电池用更多年"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "电源按钮"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%1%"

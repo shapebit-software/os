@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in id, and its style (packages/language/README.md).
+# Address: kamu (informal); no honorific.
+# Buttons and menu items: the bare verb (Pasang, Hapus).
+# Typography: “ ” quotes.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Pengaturan
+Workspace	ruang kerja
+Window	jendela
+App	aplikasi
+Extension	ekstensi
+Extras	tambahan
+Wallpaper	wallpaper
+Theme	tema
+Appearance	tampilan
+Dock	dock
+Panel	panel
+Assistant	asisten
+Model (AI)	model
+Skill (of the assistant)	keahlian
+Downloads	unduhan
+Capture (screenshots and recordings)	tangkapan
+Screenshot	tangkapan layar
+Recording	rekaman
+Dictation	dikte
+Accessibility	aksesibilitas
+Screen reader	pembaca layar
+On-screen keyboard	keyboard layar
+Do Not Disturb	Jangan Ganggu
+Notification	notifikasi
+Lock (the screen)	kunci
+Sign in	masuk
+Sign out	keluar
+Restart	mulai ulang
+Shut down	matikan
+Update	pembaruan
+Install	pasang
+Remove	hapus
+Password	kata sandi
+Recovery key	kunci pemulihan
+Administrator	administrator
+Account	akun
+Keyboard layout	tata letak keyboard
+Language & Region	Bahasa & Wilayah
+Formats	format
+Device	perangkat
+Disk	disk
+Your home (folder)	folder rumahmu
+Trash	tempat sampah
+Clipboard	papan klip
+Permission	izin
+Default	bawaan
+Computer	komputer
+Installer	penginstal

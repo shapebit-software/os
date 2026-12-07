@@ -1,0 +1,179 @@
+# check=skip=InvalidDefaultArgInFrom
+# The desktop: ShapeBit's own packages, built here from the same commit and
+# installed on the foundation, FOUNDATION, which was built from Fedora's BASE.
+# It is unsealed: images/seal adds its signed UKI. Signing needs the key as
+# build secrets signing.key and signing.crt, and KEYS_ID, which changes with
+# it; only signed binaries and public keys reach the image. The license texts
+# are the context license-texts.
+# Built with packages/ as the context: a folder with a spec is a package
+# (packages/README.md); images/ is the context images, mounted at /run/images.
+ARG BASE
+ARG FOUNDATION
+
+# Fedora's bootc image, which the check of what the packages own compares with.
+FROM ${BASE} AS base
+
+# ShapeBit's own packages, at the image's version and commit, with every time
+# in them the commit's (SOURCE_DATE_EPOCH): the same commit gives the same
+# packages. systemd-boot is signed here, with the certificate that the person
+# enrolls; the key is a build secret, and only the signed binary and the
+# certificate enter the boot package. shapebit-identity replaces Fedora's
+# identity packages (packages/identity). rpmlint checks every package for packaging mistakes;
+# images/build/rpmlint.toml says which of its findings are accepted, and why.
+# shapebit-licenses is built last (the licenses stage), once everything its
+# reads is installed. A spec at the top of a feature folder is ShapeBit's own;
+# an external package (a folder with a sources file, below a feature) is in
+# the foundation, from ShapeBit's repository. The installer is only on the
+# medium.
+FROM ${FOUNDATION} AS packages-build
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
+    dnf -y install rpm-build rpmlint sbsigntools openssl \
+      $(cd /src && PACKAGES=/src /run/images/foundation/requires.sh --build $(ls */*.spec | grep -v '^installer/')) && \
+    # The headers of the Hyprland the foundation has, exactly, for the
+    # accessibility plugin (packages/accessibility/accessibility.spec).
+    dnf -y install --enablerepo=hyprland "hyprland-devel-$(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)"
+ARG IMAGE_VERSION
+ARG IMAGE_REVISION
+ARG SOURCE_DATE_EPOCH
+ARG KEYS_ID
+RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    --mount=type=bind,from=license-texts,target=/run/licenses \
+    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt <<'EOF'
+set -euo pipefail
+export PACKAGES=/src LICENSES=/run/licenses
+mkdir /tmp/signed
+sbsign --key /run/secrets/signing.key --cert /run/secrets/signing.crt \
+  --output /tmp/signed/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
+openssl x509 -in /run/secrets/signing.crt -outform DER -out /tmp/signed/enroll-this-key.cer
+/run/images/build/rpms.sh /out --define "signed_dir /tmp/signed" \
+  --define "hyprland_version $(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)" \
+  --define "systemd_boot $(rpm -q --qf '%{VERSION}-%{RELEASE}' systemd-boot-unsigned)" \
+  $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/') /run/images/desktop/desktop.spec
+rpmlint --config /run/images/build/rpmlint.toml /out/*.rpm
+EOF
+
+# A package built away from this tree, with nothing of ShapeBit's installed:
+# what shows that a standard package could live in a repository of its own.
+# Homes, copied alone with the texts of the licenses its spec names, as a repository of its own
+# keeps it, installs with its Makefile and builds its RPM from its folder as a
+# tarball, with rpm-build alone. The os stage depends on it, so every OS build
+# proves it; tools/dev's test_standalone.py does the same with Themes, with its
+# unit tests too, in make test-integration.
+FROM ${FOUNDATION} AS standalone
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    dnf -y install --setopt=install_weak_deps=False rpm-build make
+ARG IMAGE_VERSION
+RUN --mount=type=bind,target=/src --mount=type=bind,from=license-texts,target=/run/licenses <<'EOF'
+set -euo pipefail
+mkdir -p /tmp/alone /tmp/rpm/SOURCES
+cp -r /src/homes /tmp/alone/homes
+mkdir /tmp/alone/homes/LICENSES
+cp $(sed -n 's|^%license LICENSES/|/run/licenses/|p' /src/homes/homes.spec) /tmp/alone/homes/LICENSES/
+cd /tmp/alone/homes
+make install DESTDIR=/tmp/root
+tar -C /tmp/alone -czf /tmp/rpm/SOURCES/homes.tar.gz homes
+rpmbuild -bb --quiet --define "_topdir /tmp/rpm" --define "image_version $IMAGE_VERSION" homes.spec
+touch /standalone
+EOF
+
+# What under /usr no RPM has as it is in the base image (images/desktop/owned.py):
+# the one the foundation was built from, before it installed anything.
+FROM base AS base-packaged
+RUN --mount=type=bind,from=images,source=desktop/owned.py,target=/run/owned.py \
+    mkdir /out && python3 /run/owned.py list >/out/base
+
+# The foundation has what the packages run on: their specs' Requires, each with
+# the reason for it there (the foundation stage).
+FROM ${FOUNDATION} AS system
+
+LABEL org.opencontainers.image.title="ShapeBit OS" \
+      org.opencontainers.image.url="https://shapebit.software" \
+      org.opencontainers.image.source="https://github.com/shapebit-software/os"
+
+# ShapeBit's own packages, which need nothing the image lacks; shapebit-identity
+# replaces Fedora's identity package. They are built in this build, so they
+# carry no signature. shapebit-desktop, which requires them all (desktop.spec),
+# comes last, with shapebit-licenses, which holds the collected license notices.
+RUN --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
+    dnf -y install --disablerepo='*' --nogpgcheck --allowerasing $(ls /run/packages/*.rpm | \
+      grep -v -e '/shapebit-desktop-') && \
+    rm -rf /var/log/dnf5.log /var/lib/dnf /var/cache/ldconfig /run/dnf
+
+# The boot splash (Plymouth): ShapeBit's theme, packages/splash, with the
+# spinner theme's images, is the default in the distribution defaults. The
+# initramfs, rebuilt below, carries it.
+RUN sed -i 's/^Theme=.*/Theme=boot/' /usr/share/plymouth/plymouthd.defaults && \
+    test "$(plymouth-set-default-theme)" = boot
+
+# os-update.timer checks for system updates (packages/updates).
+# The base image's own timers are masked: rpm-ostree-countme reports to
+# Fedora that this computer exists, and bootc-fetch-apply-updates installs
+# updates and restarts by itself, which os-update does instead. Both now skip
+# themselves, since they need /run/ostree-booted, which a composefs system
+# lacks; masking keeps them off if that changes. bootc enables its timer in
+# /usr, which a preset cannot undo.
+RUN systemctl set-default graphical.target && systemctl preset os-update.timer && \
+    systemctl mask rpm-ostree-countme.timer bootc-fetch-apply-updates.timer
+
+# Logins for systemd-homed users need pam_systemd_home. authselect's checksum
+# in /var is dropped, as in the base image; the configuration lives in /etc.
+# authselect's stack ignores pam_systemd_home's other failures and lets
+# pam_unix accept the password, so a home that cannot open, for lack of disk
+# space say, still signs in to a session without one, which ends at once. The
+# login screen asks pam_systemd_home first and stops on any failure; users that
+# systemd-homed does not manage pass on to authselect's stack.
+RUN authselect enable-feature with-systemd-homed && rm -r /var/lib/authselect && \
+    sed -i '/^auth .*pam_selinux_permit\.so/a auth        [success=ok user_unknown=ignore default=die] pam_systemd_home.so' \
+      /etc/pam.d/sddm && \
+    grep -q '^auth .*default=die\] pam_systemd_home\.so' /etc/pam.d/sddm
+
+# The initramfs must carry /usr/lib/composefs/setup-root-conf.toml and
+# ShapeBit's os-release, so it is rebuilt after the packages are in place.
+RUN kernel=$(basename /usr/lib/modules/*) && \
+    dracut --force "/usr/lib/modules/$kernel/initramfs.img" "$kernel"
+
+# The notices that some installed RPMs lack, from their exact source RPMs, as
+# part of shapebit-licenses (packages/licenses), at the image's version: built on the
+# installed system, whose packages it reads. Source RPMs stay in this stage's
+# cache; rpm-build is never part of the image. Its BuildRequires come from the
+# spec.
+FROM system AS licenses
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    dnf -y install rpm-build \
+      $(PACKAGES=/src /run/images/foundation/requires.sh --build licenses/licenses.spec)
+ARG IMAGE_VERSION
+ARG IMAGE_REVISION
+ARG SOURCE_DATE_EPOCH
+RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    --mount=type=cache,target=/var/cache/licenses,sharing=locked --mount=type=bind,from=license-texts,target=/run/licenses \
+    PACKAGES=/src LICENSES=/run/licenses /run/images/build/rpms.sh /out --define "cache /var/cache/licenses" \
+      --define "notices_licenses $(python3 /src/licenses/notices/collect.py --licenses)" /src/licenses/licenses.spec
+
+FROM system AS desktop
+# shapebit-licenses, with the collected notices, and shapebit-desktop, which requires every package: rpm
+# refuses it if one is missing. The standalone stage's mark makes every OS build
+# build it too, and nothing of it enters the image.
+RUN --mount=type=bind,from=licenses,source=/out,target=/run/notices \
+    --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
+    --mount=type=bind,from=standalone,source=/standalone,target=/run/standalone \
+    rpm -i --nosignature /run/notices/*.rpm /run/packages/shapebit-desktop-*.rpm
+# The windows' settings defaults (window-buttons.gschema.override) apply once
+# the schemas are compiled again.
+RUN glib-compile-schemas /usr/share/glib-2.0/schemas
+# Identifies this build, the commit it is made from, and where its sources
+# are published once it is released (release/README.md), as os-release does
+# from the release package.
+ARG IMAGE_VERSION
+ARG IMAGE_REVISION
+LABEL org.opencontainers.image.version="$IMAGE_VERSION" \
+      org.opencontainers.image.revision="$IMAGE_REVISION" \
+      software.shapebit.sources="ghcr.io/shapebit-software/desktop:$IMAGE_VERSION-sources"
+# Every file this build adds to /usr belongs to a package, as the package has
+# it, so that its license, sources and SBOM entry come with it (images/desktop/owned.py).
+RUN --mount=type=bind,from=images,source=desktop/owned.py,target=/run/owned.py \
+    --mount=type=bind,from=base-packaged,source=/out/base,target=/run/base \
+    python3 /run/owned.py check /run/base
+RUN bootc container lint

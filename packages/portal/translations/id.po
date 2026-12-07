@@ -1,0 +1,144 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "Rumah"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "Simpan Berkas"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "Buka Berkas"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "Berkas"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "Tidak ada folder di sini"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "Tidak ada apa-apa di sini"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "Nama"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "Sudah ada"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n dipilih"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "Tidak ada aplikasi yang bisa membuka ini."
+
+#, fuzzy
+msgid "An application"
+msgstr "Sebuah aplikasi"
+
+#, fuzzy
+msgid "Open with"
+msgstr "Buka dengan"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "Buka “{filename}” dengan"
+
+#, fuzzy
+msgid "Open"
+msgstr "Buka"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgid "Allow"
+msgstr "Izinkan"
+
+#, fuzzy
+msgid "Deny"
+msgstr "Tolak"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "Bagikan detailmu?"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "{app} meminta nama dan gambarmu."
+
+#, fuzzy
+msgid "Share"
+msgstr "Bagikan"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app} berjalan di latar belakang"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "Aplikasi tidak punya jendela yang terbuka. Aplikasi bisa terus berjalan, atau keluar."
+
+#, fuzzy
+msgid "Quit"
+msgstr "Keluar"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "Tambahkan ke Aplikasi?"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app} menambahkan peluncur ke Aplikasi."
+
+#, fuzzy
+msgid "Name"
+msgstr "Nama"
+
+#, fuzzy
+msgid "Add"
+msgstr "Tambah"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "Jadikan wallpaper?"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "{app} mengatur wallpaper."
+
+#, fuzzy
+msgid "Set"
+msgstr "Atur"

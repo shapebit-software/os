@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Disconnect"
+msgstr "切断"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Join"
+msgstr "接続"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Unmark metered"
+msgstr "従量制を解除"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Mark metered"
+msgstr "従量制に設定"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Forget"
+msgstr "削除"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Password"
+msgstr "パスワード"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for networks…"
+msgstr "ネットワークを検索中…"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for devices…"
+msgstr "デバイスを検索中…"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Off"
+msgstr "オフ"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Not connected"
+msgstr "未接続"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "On"
+msgstr "オン"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Sign in to the network"
+msgstr "ネットワークにサインイン"
+
+#, fuzzy, qt-format
+msgctxt "NetworkPanel|"
+msgid "%1 asks you to sign in on its page"
+msgstr "%1 のページでサインインする必要があります"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "This network"
+msgstr "このネットワーク"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Ethernet"
+msgstr "イーサネット"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Connected"
+msgstr "接続済み"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Disconnected"
+msgstr "切断"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Looking for devices…"
+msgstr "デバイスを検索中…"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "No network devices"
+msgstr "ネットワークデバイスがありません"
+
+#, fuzzy
+msgctxt "NetworkStep|"
+msgid "This computer has no Wi-Fi. Plug in a network cable to connect."
+msgstr "このコンピューターには Wi-Fi がありません。接続するにはネットワークケーブルを差し込んでください。"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Password"
+msgstr "パスワード"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Join"
+msgstr "接続"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Looking for networks…"
+msgstr "ネットワークを検索中…"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi & Network"
+msgstr "Wi-Fi とネットワーク"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Ethernet"
+msgstr "イーサネット"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wired connection"
+msgstr "有線接続"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi networks"
+msgstr "Wi-Fi ネットワーク"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join, disconnect, or forget networks"
+msgstr "ネットワークへの接続、切断、削除"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Manage"
+msgstr "管理"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth devices"
+msgstr "Bluetooth デバイス"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Pair, connect, or forget devices"
+msgstr "デバイスのペアリング、接続、削除"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Network"
+msgstr "ネットワーク"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Connect to the internet"
+msgstr "インターネットに接続"
+
+#, fuzzy
+msgctxt "network|"
+msgid "You're connected."
+msgstr "接続しました。"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join a Wi-Fi network to install a browser. You can do it later from the network panel."
+msgstr "ブラウザーをインストールするには Wi-Fi ネットワークに接続してください。あとでネットワークパネルから接続することもできます。"

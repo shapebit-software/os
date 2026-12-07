@@ -1,0 +1,154 @@
+#!/usr/bin/python3
+"""The person's own themes, in their folder, $XDG_DATA_HOME/desktop/themes
+(~/.local/share/desktop/themes): each one's TOML, as added, and its JSON,
+resolved, which the shell reads (Themes.named). Each is checked as the
+system's are (resolve.py), and refused where its main text would not read.
+Settings > Desktop > Themes runs it, as the person. It prints one line of
+JSON: { "id": ID } of the one added or removed, { "themes": [...] } of
+those to choose from, or { "error": WHAT }.
+
+Usage: theme-import add PATH
+       theme-import remove ID
+       theme-import list"""
+
+import json
+import os
+import pathlib
+import re
+import shutil
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+# Beside it in the source tree; installed, in its own folder.
+for place in (HERE.parent / "format", pathlib.Path("/usr/libexec/desktop/themes")):
+    if (place / "resolve.py").is_file():
+        sys.path.insert(0, str(place))
+        break
+import resolve  # noqa: E402
+
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("themes").gettext if Translator else str
+
+# How large a theme may be: a few kilobytes is plenty.
+LIMIT = 64 * 1024
+# The names of ShapeBit's own themes, which nobody else's takes.
+RESERVED = "shapebit-"
+# Not offered to choose from: the night glass of the lock screen, and the
+# themes with more contrast, which Settings > Accessibility > Increase
+# contrast puts in place of the chosen ones.
+UNOFFERED = {"shapebit-night", "shapebit-contrast-light", "shapebit-contrast-dark"}
+
+
+class Refused(Exception):
+    pass
+
+
+def mine():
+    """The person's folder of themes."""
+    data = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    return pathlib.Path(data) / "desktop" / "themes"
+
+
+def folders():
+    """Where the themes that a theme extends are, by name: the person's, the
+    system's, which packages add, and ShapeBit's."""
+    return (mine(), resolve.SYSTEM, resolve.BUILTIN)
+
+
+def id_of(stem):
+    """A theme's id, from its file's name: lowercase words joined by hyphens."""
+    return re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-") or "theme"
+
+
+def write(path, text):
+    """Writes a file whole: a stopped write leaves the old one."""
+    part = path.with_name(path.name + ".part")
+    part.write_text(text)
+    part.replace(path)
+
+
+def add(source):
+    source = pathlib.Path(source)
+    if source.suffix.lower() != ".toml":
+        raise Refused(_("A theme is a .toml file"))
+    try:
+        size = source.stat().st_size
+    except OSError:
+        raise Refused(_("{name} cannot be read").format(name=source.name)) from None
+    if size > LIMIT:
+        raise Refused(_("{name} is larger than a theme can be ({size} KB)").format(name=source.name, size=LIMIT // 1024))
+    ident = id_of(source.stem)
+    if ident.startswith(RESERVED):
+        raise Refused(_("{ident} is named as ShapeBit's own themes are: rename the file").format(ident=ident))
+    if (resolve.SYSTEM / f"{ident}.json").is_file():
+        raise Refused(_("A theme of the system is named {ident}: rename the file").format(ident=ident))
+    with tempfile.TemporaryDirectory() as scratch:
+        # Resolved under its id, as it will be kept.
+        copy = pathlib.Path(scratch) / f"{ident}.toml"
+        shutil.copyfile(source, copy)
+        try:
+            resolved = resolve.theme(copy, folders())
+        except resolve.Invalid as error:
+            raise Refused(str(error)) from None
+        problems = resolve.unreadable(resolved)
+        if problems:
+            raise Refused(_("Its text would be hard to read: {problems}").format(problems="; ".join(problems[:2])))
+        folder = mine()
+        folder.mkdir(parents=True, exist_ok=True)
+        write(folder / f"{ident}.toml", copy.read_text())
+        write(folder / f"{ident}.json", resolve.text(resolved))
+    return {"id": ident}
+
+
+def remove(ident):
+    folder = mine()
+    if not (folder / f"{ident}.json").is_file():
+        raise Refused(_("{ident} is not one of your themes").format(ident=ident))
+    for suffix in (".json", ".toml"):
+        (folder / f"{ident}{suffix}").unlink(missing_ok=True)
+    return {"id": ident}
+
+
+def listed():
+    """The themes to choose from: ShapeBit's, the system's, then the person's,
+    each by title; and where each is from."""
+    found = {}
+    for origin, folder in (("shapebit", resolve.BUILTIN), ("system", resolve.SYSTEM), ("mine", mine())):
+        for path in sorted(folder.glob("*.json")):
+            if path.stem in UNOFFERED or path.name == "palette.json":
+                continue
+            try:
+                theme = json.loads(path.read_text())
+            except (OSError, ValueError):
+                continue
+            if isinstance(theme, dict) and theme.get("kind") in ("light", "dark"):
+                found.setdefault(path.stem, {"id": path.stem, "title": theme.get("title", path.stem),
+                                             "kind": theme["kind"], "origin": origin})
+    order = {"shapebit": 0, "system": 1, "mine": 2}
+    return {"themes": sorted(found.values(), key=lambda t: (order[t["origin"]], t["title"].lower()))}
+
+
+def main(args):
+    if len(args) == 2 and args[0] == "add":
+        action = lambda: add(args[1])
+    elif len(args) == 2 and args[0] == "remove":
+        action = lambda: remove(args[1])
+    elif args == ["list"]:
+        action = listed
+    else:
+        print(__doc__, file=sys.stderr)
+        return 2
+    try:
+        print(json.dumps(action()))
+        return 0
+    except (Refused, OSError) as error:
+        print(json.dumps({"error": str(error)}))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

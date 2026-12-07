@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Wrong password"
+msgstr "パスワードが違います"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Could not check the password"
+msgstr "パスワードを確認できませんでした"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Power"
+msgstr "電源"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Suspend"
+msgstr "スリープ"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Restart"
+msgstr "再起動"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Shut down"
+msgstr "シャットダウン"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Large text"
+msgstr "大きな文字"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Hide password"
+msgstr "パスワードを隠す"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Show password"
+msgstr "パスワードを表示"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Unlock"
+msgstr "ロック解除"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 min"
+msgstr "1 分"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "2 min"
+msgstr "2 分"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "5 min"
+msgstr "5 分"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "10 min"
+msgstr "10 分"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "15 min"
+msgstr "15 分"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "30 min"
+msgstr "30 分"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 hour"
+msgstr "1 時間"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Never"
+msgstr "しない"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Lock automatically"
+msgstr "自動でロック"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the screen has been idle"
+msgstr "画面が操作されなくなってから"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "When idle"
+msgstr "操作がないとき"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Turn screen off"
+msgstr "画面をオフにする"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend when plugged in"
+msgstr "電源接続時にスリープ"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend"
+msgstr "スリープ"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the computer has been idle; it locks first"
+msgstr "コンピューターが操作されなくなってから。先にロックします"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend on battery"
+msgstr "バッテリー駆動時にスリープ"

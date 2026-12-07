@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "ShapeBit の壁紙 · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "壁紙: %1"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "四季"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "谷"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "小石"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "リボン"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "アフリカ"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "アジア"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "オーストラリア"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "砂漠"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "ヨーロッパ"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "北"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "北アメリカ"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "南アメリカ"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "熱帯"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "夜"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "薄明"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "低い太陽"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "高い太陽"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "追加できませんでした"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "削除"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "%1 を削除します。よろしいですか?"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "%1 を削除"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "壁紙を追加"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "追加"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "画像と壁紙"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "追加中…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "アダプティブ"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "画像"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "すべての壁紙"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "変化する"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "壁紙"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "壁紙"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name} は 50 MB を超えています"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name} は表示できる画像ではありません"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "{name} には {count} 個を超えるファイルがあります"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name} は展開すると 500 MB を超えます"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "{name} にはフォルダー外のファイルがあります: {filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "{name} に wallpaper.json がありません"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name} は 500 MB を超えています"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "{path} がありません"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}: 画像 (PNG または JPEG)、または wallpaper.json を含むフォルダーか .zip"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "壁紙 {name} はありません"

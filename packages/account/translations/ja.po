@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "サインアウトしますか?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "サインアウト"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "再起動してアップデートしますか?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "再起動しますか?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "再起動"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "シャットダウンしますか?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "シャットダウン"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "設定"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "ロック"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "スリープ"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "再起動してアップデート"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "開いているアプリは終了し、保存していない作業は失われることがあります。"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "パスワードが一致しません"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "弱すぎます: %1"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their home will share the disk with the others, encrypted with their password."
+msgstr "本人のホームフォルダーはほかのホームフォルダーとディスクを共有し、本人のパスワードで暗号化されます。"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "名前 (例: 山田 花子)"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "サインインに使うユーザー名"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "本人のパスワード"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "本人のパスワード (確認)"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "追加"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "認証が必要です"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "確認中…"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "パスワード"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "%1 のパスワード"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "パスワードが違います"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "名前を変更しました"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "パスワードが違います"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "名前"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "パスワード"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "名前を変更"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "新しいパスワードが一致しません"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed. Your recovery key changed too: keep the new one."
+msgstr "パスワードを変更しました。回復キーも変わりました。新しいキーを保管してください。"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password or recovery key"
+msgstr "現在のパスワードまたは回復キー"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "新しいパスワード"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "新しいパスワード (確認)"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Changing…"
+msgstr "変更中…"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "パスワードを変更"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "現在のパスワードが違います"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "弱すぎます: %1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "パスワードを変更しました"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "変更"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "画像を変更"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "システムメニュー"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "アカウント"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "画像"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "ロック画面とシステムメニューに表示されます"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "名前"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · ロック画面とシステムメニューに表示されます"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "変更"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "パスワード"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "セッションとホームフォルダーのロックを解除します"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Recovery key"
+msgstr "回復キー"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a new key"
+msgstr "新しいキーを作成"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a key"
+msgstr "キーを作成"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Opens your home if you forget your password"
+msgstr "パスワードを忘れたときにホームフォルダーを開けます"
+
+#, fuzzy
+msgctxt "account|"
+msgid "None yet: if you forget your password, no one can open your home"
+msgstr "まだありません：パスワードを忘れると、だれもホームフォルダーを開けません"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "ユーザー"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "ユーザーを追加"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "本人専用のホームフォルダー。本人のパスワードで暗号化されます"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "追加"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has too little free space for another home"
+msgstr "ディスクにもう1つのホームフォルダーを作る空き容量がありません"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a recovery key"
+msgstr "回復キーを作成"
+
+#, fuzzy
+msgctxt "account|"
+msgid "You can also make it later, in Settings > Account."
+msgstr "あとから［設定］>［アカウント］でも作成できます。"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "画像を選択"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "名前を変更"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "パスワードを変更"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "ユーザー"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "管理者"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "コンピューターには 1 人必要です。先に別の管理者を作成してください"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "アカウントの種類"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "標準"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "システムのアップデートをインストールし、コンピューター全体の設定を変更します"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "コンピューターを使います"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "%1 のホームフォルダーを削除"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "削除"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "本人のファイル、アプリ、設定は完全に削除されます。元に戻せません"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "削除"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "ユーザーとホームフォルダーを、すべてのファイルごと削除します"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "うまくいきませんでした"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Account"
+msgstr "アカウント"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Make a recovery key"
+msgstr "回復キーを作成"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It opens your home if you forget your password: without it, no one can."
+msgstr "パスワードを忘れたときにホームフォルダーを開けます。これがないと、だれも開けません。"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "The password is wrong"
+msgstr "パスワードが違います"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKey|"
+msgid "Too weak: %1"
+msgstr "弱すぎます: %1"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "No key was made"
+msgstr "キーは作成されませんでした"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It could not be saved there"
+msgstr "そこに保存できませんでした"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
+msgstr "このキーはこのコンピューター以外の場所に保管してください。キーを持っている人はだれでもホームフォルダーを開けます。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "You have a recovery key. A new one replaces it: the old one stops working."
+msgstr "回復キーはすでにあります。新しいキーを作ると置き換わり、古いキーは使えなくなります。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If you forget your password, a recovery key is the only way into your home: no one else can open it."
+msgstr "パスワードを忘れた場合、回復キーがホームフォルダーに入る唯一の方法です。ほかのだれも開けません。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Your password"
+msgstr "パスワード"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Making the key…"
+msgstr "キーを作成しています…"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a new key"
+msgstr "新しいキーを作成"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a key"
+msgstr "キーを作成"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "The key as a QR code"
+msgstr "QR コードで表したキー"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Copy"
+msgstr "コピー"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKeyView|"
+msgid "Save to %1"
+msgstr "%1 に保存"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Saved to the USB stick."
+msgstr "USB メモリーに保存しました。"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Plug in a USB stick to save it there."
+msgstr "USB メモリーを差し込むと、そこに保存できます。"

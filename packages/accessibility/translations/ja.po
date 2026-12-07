@@ -1,0 +1,483 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Screen reader"
+msgstr "スクリーンリーダー"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Zoom"
+msgstr "ズーム"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "On-screen keyboard"
+msgstr "スクリーンキーボード"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Large text"
+msgstr "大きな文字"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Increase contrast"
+msgstr "コントラストを上げる"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Reduce motion"
+msgstr "視差効果を減らす"
+
+#, fuzzy
+msgctxt "Captions|"
+msgid "Live captions need the speech model, in Settings > Extras"
+msgstr "ライブキャプションには音声モデルが必要です (設定 > 追加機能)"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "On-screen keyboard"
+msgstr "スクリーンキーボード"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Previous candidates"
+msgstr "前の候補"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "More candidates"
+msgstr "次の候補"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Hide the keyboard"
+msgstr "キーボードを隠す"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "None"
+msgstr "なし"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Grayscale"
+msgstr "グレースケール"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Inverted"
+msgstr "反転"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (protanopia)"
+msgstr "赤緑 (1 型色覚)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (deuteranopia)"
+msgstr "赤緑 (2 型色覚)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Blue-yellow (tritanopia)"
+msgstr "青黄 (3 型色覚)"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 s"
+msgstr "%1 秒"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 min"
+msgstr "%1 分"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Screen reader"
+msgstr "スクリーンリーダー"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom"
+msgstr "ズーム"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Increase contrast"
+msgstr "コントラストを上げる"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce motion"
+msgstr "視差効果を減らす"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Default"
+msgstr "デフォルト"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Large"
+msgstr "大"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Larger"
+msgstr "特大"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Seeing"
+msgstr "視覚"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S"
+msgstr "画面の内容とキーボードで移動した先を読み上げます。Super+Alt+S"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less"
+msgstr "ポインターの周りを拡大します。Super+Alt+8、拡大・縮小は Super+= か -"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom level"
+msgstr "拡大率"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 times"
+msgstr "%1 倍"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text size"
+msgstr "文字サイズ"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The desktop's text and applications'"
+msgstr "デスクトップとアプリの文字"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointer size"
+msgstr "ポインターのサイズ"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text and lines stand out more, in the desktop and in applications"
+msgstr "デスクトップとアプリで、文字と線がより目立ちます"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce transparency"
+msgstr "透明度を下げる"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Panels and bars are solid, so nothing shows through them"
+msgstr "パネルとバーが不透明になり、背後が透けません"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "No animations; the wallpaper keeps still"
+msgstr "アニメーションなし。壁紙も動きません"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Color filter"
+msgstr "カラーフィルター"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For color blindness, or to see the screen in shades of gray"
+msgstr "色覚障害向け、または画面をグレーで表示します"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Hearing"
+msgstr "聴覚"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mono audio"
+msgstr "モノラルオーディオ"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Both ears hear the same"
+msgstr "両耳に同じ音を出します"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Flash the screen"
+msgstr "画面をフラッシュ"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For a window's alert sound and a new notification"
+msgstr "ウィンドウの警告音と新しい通知のとき"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Live captions"
+msgstr "ライブキャプション"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Captions of what the computer plays, made on this computer"
+msgstr "コンピューターで再生中の音声の字幕。このコンピューター上で作成されます"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Notifications stay"
+msgstr "通知の表示時間"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "How long a notification shows before it goes to the list"
+msgstr "通知が一覧に移るまで表示される時間"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Typing"
+msgstr "入力"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "On-screen keyboard"
+msgstr "スクリーンキーボード"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Type with the pointer or by touch; Super+K"
+msgstr "ポインターやタッチで入力します。Super+K"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Sticky keys"
+msgstr "固定キー"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again"
+msgstr "Shift、Ctrl、Alt、Super を 1 回押すと次のキーまで、2 回押すともう一度押すまで有効になります"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys"
+msgstr "スローキー"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key counts only when held a moment, so a brushed key types nothing"
+msgstr "キーは少し押し続けたときだけ入力されるので、軽く触れても何も入力されません"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys delay"
+msgstr "スローキーの遅延"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 ms"
+msgstr "%1 ミリ秒"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys"
+msgstr "バウンスキー"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key pressed again right away counts once"
+msgstr "すぐにもう一度押したキーは 1 回と数えます"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys delay"
+msgstr "バウンスキーの遅延"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointing"
+msgstr "ポインター操作"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mouse keys"
+msgstr "マウスキー"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button"
+msgstr "テンキーでポインターを動かします。5 でクリック、+ でダブルクリック、/ * - でボタンを選びます"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell click"
+msgstr "ドウェルクリック"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Resting the pointer clicks; move it to click again"
+msgstr "ポインターを止めるとクリックします。もう一度クリックするには動かしてください"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell time"
+msgstr "待機時間"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Quick switches on the system bar"
+msgstr "システムバーのクイック切り替え"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Turn these on and off from the bar, as from the login and lock screens"
+msgstr "ログイン画面やロック画面と同じように、バーからオン・オフします"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "すべてのショートカットをキーボード上に表示します。Super+/ でも開きます"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Show"
+msgstr "表示"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Backspace"
+msgstr "Backspace"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Enter"
+msgstr "Enter"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Space"
+msgstr "スペース"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Tab"
+msgstr "Tab"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Escape"
+msgstr "Esc"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Left"
+msgstr "左"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Right"
+msgstr "右"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Up"
+msgstr "上"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Down"
+msgstr "下"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Shift"
+msgstr "Shift"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Control"
+msgstr "Control"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Alt"
+msgstr "Alt"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Super"
+msgstr "Super"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Letters"
+msgstr "文字"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Numbers and symbols"
+msgstr "数字と記号"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Accented letters"
+msgstr "アクセント付き文字"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Screen reader"
+msgstr "スクリーンリーダー"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom"
+msgstr "ズーム"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom in"
+msgstr "拡大"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom out"
+msgstr "縮小"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "On-screen keyboard"
+msgstr "スクリーンキーボード"

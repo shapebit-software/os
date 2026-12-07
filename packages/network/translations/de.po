@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: de\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Disconnect"
+msgstr "Trennen"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Join"
+msgstr "Beitreten"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Unmark metered"
+msgstr "Nicht mehr als getaktet markieren"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Mark metered"
+msgstr "Als getaktet markieren"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Forget"
+msgstr "Vergessen"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Password"
+msgstr "Passwort"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for networks…"
+msgstr "Netzwerke werden gesucht …"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for devices…"
+msgstr "Geräte werden gesucht …"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Off"
+msgstr "Aus"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "On"
+msgstr "An"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Sign in to the network"
+msgstr "Im Netzwerk anmelden"
+
+#, fuzzy, qt-format
+msgctxt "NetworkPanel|"
+msgid "%1 asks you to sign in on its page"
+msgstr "%1 bittet dich, dich auf seiner Seite anzumelden"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "This network"
+msgstr "Dieses Netzwerk"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Connected"
+msgstr "Verbunden"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Disconnected"
+msgstr "Getrennt"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Looking for devices…"
+msgstr "Geräte werden gesucht …"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "No network devices"
+msgstr "Keine Netzwerkgeräte"
+
+#, fuzzy
+msgctxt "NetworkStep|"
+msgid "This computer has no Wi-Fi. Plug in a network cable to connect."
+msgstr "Dieser Computer hat kein WLAN. Stecke ein Netzwerkkabel ein, um dich zu verbinden."
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Password"
+msgstr "Passwort"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Join"
+msgstr "Beitreten"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Looking for networks…"
+msgstr "Netzwerke werden gesucht …"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi & Network"
+msgstr "WLAN und Netzwerk"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wired connection"
+msgstr "Kabelverbindung"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi networks"
+msgstr "WLAN-Netzwerke"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join, disconnect, or forget networks"
+msgstr "Netzwerken beitreten, sie trennen oder vergessen"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Manage"
+msgstr "Verwalten"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth devices"
+msgstr "Bluetooth-Geräte"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Pair, connect, or forget devices"
+msgstr "Geräte koppeln, verbinden oder vergessen"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Network"
+msgstr "Netzwerk"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Connect to the internet"
+msgstr "Mit dem Internet verbinden"
+
+#, fuzzy
+msgctxt "network|"
+msgid "You're connected."
+msgstr "Du bist verbunden."
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join a Wi-Fi network to install a browser. You can do it later from the network panel."
+msgstr "Tritt einem WLAN bei, um einen Browser zu installieren. Du kannst das später im Netzwerk-Panel tun."

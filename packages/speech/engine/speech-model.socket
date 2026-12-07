@@ -1,0 +1,11 @@
+# Where hear (hearing/) reaches the speech engine (speech-engine --serve), which
+# starts with the first recording and keeps Parakeet loaded for the next ones.
+[Unit]
+Description=Speech model
+
+[Socket]
+ListenStream=%t/speech-model.sock
+SocketMode=0600
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "The license list could not be read."
+msgstr "라이선스 목록을 읽을 수 없어요."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "This license file could not be read."
+msgstr "이 라이선스 파일을 읽을 수 없어요."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Licenses and notices for the system and its supported model downloads."
+msgstr "시스템과 지원되는 모델 다운로드의 라이선스 및 고지."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Component files"
+msgstr "구성 요소 파일"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "All components"
+msgstr "모든 구성 요소"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Sources"
+msgstr "소스"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a notice"
+msgstr "고지 찾기"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a component"
+msgstr "구성 요소 찾기"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses"
+msgstr "라이선스"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses and notices"
+msgstr "라이선스 및 고지"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read the installed materials for each component"
+msgstr "각 구성 요소의 설치된 자료 읽기"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read"
+msgstr "읽기"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Sources"
+msgstr "소스"
+
+#, fuzzy, qt-format
+msgctxt "licenses|"
+msgid "Each version's sources are published next to it: %1"
+msgstr "각 버전의 소스는 함께 공개돼요: %1"
+
+#, fuzzy
+msgid "Choose a packaged license file."
+msgstr "패키지에 포함된 라이선스 파일을 고르세요."

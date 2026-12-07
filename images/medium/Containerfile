@@ -1,0 +1,80 @@
+# check=skip=InvalidDefaultArgInFrom
+# The installer medium: the sealed desktop, OS, with the installer and the
+# desktop to install, then sealed in the same way (images/seal). The payload is
+# the context payload; the license texts are the context license-texts.
+# Built with packages/ as the context: a folder with a spec is a package
+# (packages/README.md); images/ is the context images, mounted at /run/images.
+ARG OS
+
+# The ShapeBit system plus the installer and the system to install. It is built
+# from the sealed system, OS, and then sealed in the same way
+# (images/seal/seal.sh), which replaces the OS's UKI with one whose composefs
+# digest also covers the payload. So the released desktop:<version> is both the
+# payload and the base, and no unsealed image needs to be kept. The build
+# context `payload` is the directory with the sealed system archive, image.tar,
+# which is OS.
+# The installer's package (packages/installer/installer.spec), at the image's
+# version and commit, which the OS's os-release records (images/build/rpms.sh);
+# its BuildRequires come from the spec.
+FROM ${OS} AS installer-build
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    --mount=type=bind,target=/src \
+    dnf -y install rpm-build rpmlint dnf5-plugins && \
+    dnf -y builddep \
+      --define "image_version 0" /src/installer/installer.spec
+ARG SOURCE_DATE_EPOCH
+RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    --mount=type=bind,from=license-texts,target=/run/licenses \
+    . /usr/lib/os-release && export IMAGE_VERSION IMAGE_REVISION PACKAGES=/src LICENSES=/run/licenses && \
+    /run/images/build/rpms.sh /out /src/installer/installer.spec /run/images/medium/medium.spec && \
+    rpmlint --config /run/images/build/rpmlint.toml /out/*.rpm
+
+FROM ${OS} AS medium
+# The installer and the medium's composition (medium.spec), with their Requires. They are built in this build,
+# so it carries no signature; the repositories' packages are still checked.
+# dnf's cache is a build cache, never in the image; the rest of its state in
+# /var and /run is removed, since bootc ignores it on install.
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    --mount=type=bind,from=installer-build,source=/out,target=/run/packages \
+    dnf -y install --setopt=localpkg_gpgcheck=0 /run/packages/*.rpm && \
+    rm -rf /var/log/dnf5.log /var/lib/dnf /var/cache/ldconfig /run/dnf
+# Of ShapeBit's packages, only those that shapebit-medium needs stay, so that
+# the medium fits its drive beside the payload: the desktop, its apps and
+# models' runtime, and the login screen go, with what only they require. A new
+# package stays off the medium unless medium.spec, or a package it needs,
+# requires it. The license texts of everything stay, since the payload holds it
+# all. A package's config() requirement is on itself.
+RUN keep=shapebit-medium next=shapebit-medium && \
+    while [ -n "$next" ]; do \
+      next=$(rpm -q --requires $next | sed -n 's/^\(shapebit-[^ ]*\).*/\1/p' | sort -u | grep -vxF "$keep" || :); \
+      keep=$(printf '%s\n' $keep $next | sort -u); \
+    done && \
+    cp -a /usr/share/licenses /tmp/licenses && \
+    drop=$(rpm -qa --qf '%{NAME}\n' 'shapebit-*' | grep -vxF "$keep") && \
+    needs=$(rpm -q --requires $drop | grep -v -e '^shapebit-' -e '^rpmlib(' -e '^config(' -e '^/' | cut -d ' ' -f 1 | sort -u) && \
+    needs=$(rpm -q --qf '%{NAME}\n' --whatprovides $needs | sort -u) && \
+    dnf -y -q --disablerepo='*' remove $drop && \
+    dnf -y -q --disablerepo='*' mark dependency $needs && \
+    dnf -y -q --disablerepo='*' autoremove && \
+    cp -an /tmp/licenses/. /usr/share/licenses/ && \
+    rm -rf /tmp/licenses /var/log/dnf5.log /var/lib/dnf /var/cache/ldconfig /run/dnf
+# The units are enabled by the preset that the installer ships, which also
+# holds on the first boot, when systemd applies presets again.
+RUN systemctl set-default graphical.target && \
+    systemctl preset installer-backend.service installer.service
+
+# What the installer installs, and where the installed system updates from. An
+# OCI layout, not the archive: bootc would unpack an archive into /var/tmp first,
+# which the medium has no room for, and fs-verity misreads a file of about 4 GB.
+# skopeo flattens Docker's nested index, which bootc cannot read in a layout.
+RUN --mount=type=bind,from=payload,target=/payload \
+    mkdir -p /usr/share/installer && \
+    skopeo copy -q --preserve-digests oci-archive:/payload/desktop.tar oci:/usr/share/installer/image
+# The medium's sources, the installer's and those of the system it carries,
+# are published beside it (release/images/medium.py), not with the system's.
+LABEL software.shapebit.sources="https://download.shapebit.software/shapebit-medium-sources.tar"
+ARG UPDATE_REF
+RUN test -n "$UPDATE_REF" && \
+    printf '[Payload]\nSource=oci:/usr/share/installer/image\nUpdateRef=%s\n' "$UPDATE_REF" \
+      >/usr/share/installer/installer.conf
+RUN bootc container lint

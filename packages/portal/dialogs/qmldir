@@ -1,0 +1,6 @@
+module qs.portal
+singleton FileChooser FileChooser.qml
+FileChooserDialog FileChooserDialog.qml
+singleton Portal Portal.qml
+singleton Question Question.qml
+QuestionDialog QuestionDialog.qml

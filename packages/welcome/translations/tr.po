@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Welcome"
+msgstr "Hoş geldin"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Finish setting up"
+msgstr "Kurulumu bitir"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Now that you're online, choose a browser and apps."
+msgstr "Artık çevrimiçisin; bir tarayıcı ve uygulamalar seç."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing"
+msgstr "Yükleniyor"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Everything is in."
+msgstr "Her şey yerinde."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing what you chose. Back cancels it."
+msgstr "Seçtiklerin yükleniyor. Geri, iptal eder."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Getting around"
+msgstr "Etrafta gezinmek"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "A few things to know about the desktop."
+msgstr "Masaüstü hakkında bilinmesi gereken birkaç şey."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Done"
+msgstr "Bitti"
+
+#, fuzzy, qt-format
+msgctxt "Welcome|"
+msgid "Couldn't install: %1"
+msgstr "Yüklenemedi: %1"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there."
+msgstr "Dock'taki Uygulamalar düğmesi gibi Uygulamalar'ı açar. Orada açmak için bir uygulamayı çalışma alanı haritasına sürükle."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one."
+msgstr "Önceki ya da sonraki çalışma alanına gider. Yeni bir tane için bir pencereyi dock'taki “+” üzerine sürükle."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Moves between windows; with Shift, the window goes along."
+msgstr "Pencereler arasında geçiş yapar; Shift ile pencere de birlikte gider."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Shows every keyboard shortcut."
+msgstr "Tüm klavye kısayollarını gösterir."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
+msgstr "Seçtiklerin hâlâ yükleniyor ve bunu kapatsan da sürer. Ayarlar > İndirilenler nasıl gittiğini gösterir."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Some of what you chose couldn't be installed. Go back to try again."
+msgstr "Seçtiklerinin bir kısmı yüklenemedi. Yeniden denemek için geri dön."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Skip all"
+msgstr "Tümünü atla"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Back"
+msgstr "Geri"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Try again"
+msgstr "Yeniden dene"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Next"
+msgstr "Sonraki"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Welcome"
+msgstr "Hoş geldin"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "The network, the browser, and the ways around"
+msgstr "Ağ, tarayıcı ve gezinme yolları"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Open"
+msgstr "Aç"

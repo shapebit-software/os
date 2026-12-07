@@ -1,0 +1,72 @@
+# ShapeBit Light: the light appearance's windows, popovers, and bars.
+# Colors are named in palette.toml.
+version = 1
+title = "ShapeBit Light"
+kind = "light"
+
+# The windows, such as Settings.
+[window]
+background = "grey50"
+surface = "grey0"
+surfaceSunken = "grey150"
+fill = "grey100"
+hover = "grey150"
+hoverStrong = "grey200"
+line = "grey300"
+lineSoft = "grey150"
+lineStrong = "grey350"
+lineHover = "grey450"
+disabled = "grey400"
+textStrong = "grey900"
+textBody = "grey700"
+textSoft = "grey650"
+textMuted = "grey600"
+textFaint = "grey550"
+danger = "red700"
+dangerFill = "red600"
+textOnAccent = "grey25"
+
+# The popovers, the panels that open from the bars, as in the demo: light
+# glass from top to bottom (glassTop, glassBottom) with a thin ring (line),
+# text in a dark violet, a violet veil for tiles, fields, and what is under
+# the pointer (veil, at the opacity used), and the light along the top edge
+# (sheen). A panel of its own on it, such as capture's, is surface, with
+# tracks in fill, behind a scrim; and shadow, under popovers, pills, and
+# handles.
+[popover]
+glassTop = { color = "lavender50", alpha = 0.95 }
+glassBottom = { color = "lavender100", alpha = 0.93 }
+line = { color = "inkVeil", alpha = 0.14 }
+hover = "lavender50"
+surface = "lavender150"
+fill = "lavender250"
+disabled = "lavender500"
+textStrong = "ink"
+textBody = "inkSoft"
+textMuted = "inkMuted"
+textFaint = "inkFaint"
+veil = "inkVeil"
+sheen = "grey0"
+shade = "inkShadow"
+scrim = "inkDeep"
+shadow = "inkShadow"
+
+# The bars, the dock's buttons, and what else the shell draws over the
+# wallpaper: dark marks straight on a light wallpaper, and the dock's
+# buttons on light glass, surface, when the bars follow the appearance.
+# textStrong and textBody are the bright and the plain marks; fill, what is
+# lit, such as a button whose panel is open; sheen, the dock buttons' glass,
+# and shade, their shadow, each at the opacity used; line, the ring around
+# the glass, which over a light wallpaper sets it apart. A bar with a fill of
+# its own is barSolid, or barGlass, which the compositor blurs what shows
+# through.
+[bar]
+textStrong = "inkDeep"
+textBody = "ink"
+fill = { color = "inkVeil", alpha = 0.1 }
+line = { color = "inkVeil", alpha = 0.14 }
+sheen = "grey0"
+shade = "inkShadow"
+surface = { color = "lavender50", alpha = 0.92 }
+barSolid = "lavender100"
+barGlass = { color = "lavender50", alpha = 0.75 }

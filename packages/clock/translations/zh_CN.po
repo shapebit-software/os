@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Clock"
+msgstr "时钟"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Weekday"
+msgstr "星期"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the date"
+msgstr "在日期前"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Date"
+msgstr "日期"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the time"
+msgstr "在时间前"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Seconds"
+msgstr "秒"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "In the time"
+msgstr "在时间中"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time zone"
+msgstr "时区"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "For the whole computer; needs an administrator"
+msgstr "作用于整台电脑；需要管理员"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Set time automatically"
+msgstr "自动设置时间"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "From the network"
+msgstr "从网络获取"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time format"
+msgstr "时间格式"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Shown in the top bar and lock screen"
+msgstr "显示在顶栏和锁屏界面"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "12-hour"
+msgstr "12 小时制"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "24-hour"
+msgstr "24 小时制"

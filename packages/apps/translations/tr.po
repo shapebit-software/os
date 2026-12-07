@@ -1,0 +1,643 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Built in"
+msgstr "Yerleşik"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "For everyone"
+msgstr "Herkes için"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Remove"
+msgstr "Kaldır"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Install"
+msgstr "Yükle"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't remove it: %1"
+msgstr "Kaldırılamadı: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't install it: %1"
+msgstr "Yüklenemedi: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Remove %1?"
+msgstr "%1 kaldırılsın mı?"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "this app"
+msgstr "bu uygulama"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Also delete its data and settings"
+msgstr "Verilerini ve ayarlarını da sil"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Can reach"
+msgstr "Erişebildikleri"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "License"
+msgstr "Lisans"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Website"
+msgstr "Web sitesi"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Banners, only the notifications' panel, or none"
+msgstr "Afişler, yalnızca bildirim paneli ya da hiçbiri"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Couldn't be checked"
+msgstr "Denetlenemedi"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Nothing beyond its own window"
+msgstr "Kendi penceresinden başka hiçbir şey"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Permissions"
+msgstr "İzinler"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Starts at sign-in"
+msgstr "Oturum açılınca başlar"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "It asked to, and runs in the background from then on"
+msgstr "İstedi ve o andan itibaren arka planda çalışıyor"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allowed"
+msgstr "İzin verildi"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Not allowed"
+msgstr "İzin verilmedi"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Don't allow"
+msgstr "İzin verme"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allow"
+msgstr "İzin ver"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Forget"
+msgstr "Unut"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Apps couldn't be listed"
+msgstr "Uygulamalar listelenemedi"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The list of apps couldn't be downloaded"
+msgstr "Uygulama listesi indirilemedi"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The search stopped"
+msgstr "Arama durdu"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All"
+msgstr "Tümü"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Games"
+msgstr "Oyunlar"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Graphics"
+msgstr "Grafik"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Internet"
+msgstr "İnternet"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Media"
+msgstr "Medya"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Office"
+msgstr "Ofis"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Development"
+msgstr "Geliştirme"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Education"
+msgstr "Eğitim"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Science"
+msgstr "Bilim"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "System"
+msgstr "Sistem"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Utilities"
+msgstr "Araçlar"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Search"
+msgstr "Ara"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All apps"
+msgstr "Tüm uygulamalar"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Installed"
+msgstr "Yüklü"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Default apps"
+msgstr "Varsayılan uygulamalar"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Built in"
+msgstr "Yerleşik"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Install"
+msgstr "Yükle"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Remove"
+msgstr "Kaldır"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Getting the list of apps…"
+msgstr "Uygulama listesi alınıyor…"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Looking…"
+msgstr "Aranıyor…"
+
+#, fuzzy, qt-format
+msgctxt "AppsPage|"
+msgid "No apps match “%1”"
+msgstr "“%1” ile eşleşen uygulama yok"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps here"
+msgstr "Burada uygulama yok"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps installed"
+msgstr "Yüklü uygulama yok"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Show more"
+msgstr "Daha fazla göster"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Search apps"
+msgstr "Uygulama ara"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Previous page"
+msgstr "Önceki sayfa"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Next page"
+msgstr "Sonraki sayfa"
+
+#, fuzzy, qt-format
+msgctxt "AppsPanel|"
+msgid "No apps match “%1”"
+msgstr "“%1” ile eşleşen uygulama yok"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Google, on Flathub · Google's terms apply"
+msgstr "Google'dan, Flathub'da · Google'ın koşulları geçerlidir"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Fedora"
+msgstr "Fedora'dan"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Mozilla, on Flathub"
+msgstr "Mozilla'dan, Flathub'da"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From GNOME, on Flathub"
+msgstr "GNOME'dan, Flathub'da"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Text Editor"
+msgstr "Metin Düzenleyici"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Plain text and code"
+msgstr "Düz metin ve kod"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Image Viewer"
+msgstr "Resim Görüntüleyici"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Document Viewer"
+msgstr "Belge Görüntüleyici"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "PDF and other documents"
+msgstr "PDF ve diğer belgeler"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Video Player"
+msgstr "Video Oynatıcı"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Audio Player"
+msgstr "Ses Oynatıcı"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Calculator"
+msgstr "Hesap Makinesi"
+
+#, fuzzy
+msgctxt "RecommendedBrowsers|"
+msgid "Installed · your default browser"
+msgstr "Yüklü · varsayılan tarayıcın"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Browser"
+msgstr "Tarayıcı"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Web pages and links"
+msgstr "Web sayfaları ve bağlantılar"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email"
+msgstr "E-posta"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email addresses that you click"
+msgstr "Tıkladığın e-posta adresleri"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Music"
+msgstr "Müzik"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Songs and other sound"
+msgstr "Şarkılar ve diğer sesler"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Videos"
+msgstr "Videolar"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Films and clips"
+msgstr "Filmler ve klipler"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Photos"
+msgstr "Fotoğraflar"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Pictures"
+msgstr "Resimler"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "PDF"
+msgstr "PDF"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Documents to read and print"
+msgstr "Okunacak ve yazdırılacak belgeler"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Find, install, and remove apps"
+msgstr "Uygulama bul, yükle ve kaldır"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Open"
+msgstr "Aç"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Default apps"
+msgstr "Varsayılan uygulamalar"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "The apps that open links, email, music, videos, photos, and PDFs"
+msgstr "Bağlantıları, e-postaları, müziği, videoları, fotoğrafları ve PDF'leri açan uygulamalar"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Change"
+msgstr "Değiştir"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "App details"
+msgstr "Uygulama ayrıntıları"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Nothing to choose"
+msgstr "Seçilecek bir şey yok"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Each kind of file and link has only one app that opens it"
+msgstr "Her dosya ve bağlantı türünü açan yalnızca bir uygulama var"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Updated automatically every day"
+msgstr "Her gün otomatik güncellenir"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Choose a browser"
+msgstr "Bir tarayıcı seç"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "It's installed for you and opens your links. You can change it later."
+msgstr "Senin için yüklenir ve bağlantılarını açar. Sonra değiştirebilirsin."
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Recommended apps"
+msgstr "Önerilen uygulamalar"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "These are installed for you. Turn off any you don't want."
+msgstr "Bunlar senin için yüklenir. İstemediklerini kapat."
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Running in the background"
+msgstr "Arka planda çalışma"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Camera"
+msgstr "Kamera"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Speakers"
+msgstr "Hoparlörler"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Location"
+msgstr "Konum"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screenshots"
+msgstr "Ekran görüntüleri"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screen sharing"
+msgstr "Ekran paylaşımı"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Remote control"
+msgstr "Uzaktan denetim"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Wallpaper"
+msgstr "Duvar kâğıdı"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Taking all keys"
+msgstr "Tüm tuşları alma"
+
+#, fuzzy
+msgid "Files"
+msgstr "Dosyalar"
+
+#, fuzzy
+msgid "Browse and organize your files"
+msgstr "Dosyalarına göz at ve düzenle"
+
+#, fuzzy
+msgid "Terminal"
+msgstr "Uçbirim"
+
+#, fuzzy
+msgid "Use the command line"
+msgstr "Komut satırını kullan"
+
+#, fuzzy
+msgid "Network"
+msgstr "Ağ"
+
+#, fuzzy
+msgid "Older display system (X11)"
+msgstr "Eski görüntü sistemi (X11)"
+
+#, fuzzy
+msgid "Sound and microphone"
+msgstr "Ses ve mikrofon"
+
+#, fuzzy
+msgid "System services"
+msgstr "Sistem hizmetleri"
+
+#, fuzzy
+msgid "Other apps' services"
+msgstr "Diğer uygulamaların hizmetleri"
+
+#, fuzzy
+msgid "SSH keys"
+msgstr "SSH anahtarları"
+
+#, fuzzy
+msgid "Printers"
+msgstr "Yazıcılar"
+
+#, fuzzy
+msgid "All devices, including cameras"
+msgstr "Kameralar dahil tüm aygıtlar"
+
+#, fuzzy
+msgid "Virtual machines"
+msgstr "Sanal makineler"
+
+#, fuzzy
+msgid "All your files"
+msgstr "Tüm dosyaların"
+
+#, fuzzy
+msgid "The system's files"
+msgstr "Sistemin dosyaları"
+
+#, fuzzy
+msgid "The system's settings"
+msgstr "Sistemin ayarları"
+
+#, fuzzy
+msgid "Your home folder"
+msgstr "Ev klasörün"
+
+#, fuzzy
+msgid "The list of apps isn't available yet"
+msgstr "Uygulama listesi henüz hazır değil"
+
+#, fuzzy
+msgid "Some of your folders"
+msgstr "Bazı klasörlerin"
+
+#, fuzzy
+msgid "Installing"
+msgstr "Yükleniyor"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Uygulamalar yükleniyor ({count} içinden {number})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Uygulamalar güncelleniyor"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Hiçbir uygulamanın kullanmadığı şeyler kaldırılıyor"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Varsayılan tarayıcı yapılıyor"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Kaldırılıyor"

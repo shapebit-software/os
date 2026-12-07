@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light"
+msgstr "ShapeBit Açık"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark"
+msgstr "ShapeBit Koyu"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Night"
+msgstr "ShapeBit Gece"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light, more contrast"
+msgstr "ShapeBit Açık, daha fazla karşıtlık"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark, more contrast"
+msgstr "ShapeBit Koyu, daha fazla karşıtlık"
+
+#, fuzzy
+msgctxt "ThemeSettings|"
+msgid "Could not add it"
+msgstr "Eklenemedi"
+
+#, fuzzy
+msgctxt "ThemeTile|"
+msgid "Delete"
+msgstr "Sil"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1, sure?"
+msgstr "%1 silinsin mi, emin misin?"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1"
+msgstr "%1 sil"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add a theme"
+msgstr "Tema ekle"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add"
+msgstr "Ekle"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Themes"
+msgstr "Temalar"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Adding…"
+msgstr "Ekleniyor…"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Light"
+msgstr "Açık"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Dark"
+msgstr "Koyu"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Your own"
+msgstr "Seninkiler"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "A theme is a .toml file of colors; one of a theme's kind, light or dark, goes with the others of its kind."
+msgstr "Tema, renklerden oluşan bir .toml dosyasıdır; açık ya da koyu bir tür tema, kendi türünün diğerleriyle uyar."
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Light theme"
+msgstr "Açık tema"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is light"
+msgstr "Tema açıkken açılır pencereler, paneller ve pencereler"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Dark theme"
+msgstr "Koyu tema"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is dark"
+msgstr "Tema koyuyken açılır pencereler, paneller ve pencereler"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Themes"
+msgstr "Temalar"
+
+#, fuzzy
+msgid "A theme is a .toml file"
+msgstr "Tema bir .toml dosyasıdır"
+
+#, fuzzy, python-brace-format
+msgid "{name} cannot be read"
+msgstr "{name} okunamıyor"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than a theme can be ({size} KB)"
+msgstr "{name} bir temanın olabileceğinden büyük ({size} KB)"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is named as ShapeBit's own themes are: rename the file"
+msgstr "{ident}, ShapeBit'in kendi temaları gibi adlandırılmış: dosyayı yeniden adlandır"
+
+#, fuzzy, python-brace-format
+msgid "A theme of the system is named {ident}: rename the file"
+msgstr "Sistemin bir temasının adı {ident}: dosyayı yeniden adlandır"
+
+#, fuzzy, python-brace-format
+msgid "Its text would be hard to read: {problems}"
+msgstr "Metni okumak zor olur: {problems}"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is not one of your themes"
+msgstr "{ident} temalarından biri değil"

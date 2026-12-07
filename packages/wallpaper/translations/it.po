@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "Sfondi di ShapeBit · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "Sfondo: %1"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "Quattro stagioni"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "Valle"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "Ciottoli"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "Nastro"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "Africa"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "Asia"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "Australia"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "Deserto"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "Europa"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "Nord"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "Nord America"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "Sud America"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "Tropici"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "Notte"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "Crepuscolo"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "Sole basso"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "Sole alto"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "Impossibile aggiungerlo"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "Elimina"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "Eliminare %1, sicuro?"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "Elimina %1"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "Aggiungi uno sfondo"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "Aggiungi"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "Immagini e sfondi"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "Aggiunta…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "Adattivo"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "Immagini"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "Tutti gli sfondi"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "Variabile"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "Sfondo"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "Sfondi"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name} è più grande di 50 MB"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name} non è un'immagine visualizzabile"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "{name} ha più di {count} file"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name} supera i 500 MB una volta estratto"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "{name} ha un file fuori dalla sua cartella: {filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "{name} non ha un wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name} è più grande di 500 MB"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "{path} non esiste"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}: un'immagine (PNG o JPEG), o una cartella o .zip con un wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "non esiste lo sfondo {name}"

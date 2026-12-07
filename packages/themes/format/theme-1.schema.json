@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shapebit-software/os/main/packages/themes/format/theme-1.schema.json",
+  "title": "Theme",
+  "description": "A theme of the desktop's colors, version 1, as a TOML file (README.md). A theme may leave out any role: it takes those of the theme it extends, or else ShapeBit's of its kind.",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "kind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "kind": {
+      "enum": [
+        "light",
+        "dark"
+      ],
+      "description": "Which appearance the theme is for."
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "The theme, by its file's name without .toml, whose roles this one takes where it sets none."
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "colors": {
+      "type": "object",
+      "description": "The theme's own colors by name, beside the palette's.",
+      "propertyNames": {
+        "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/color"
+      }
+    },
+    "window": {
+      "$ref": "#/$defs/roles",
+      "description": "The windows, such as Settings."
+    },
+    "popover": {
+      "$ref": "#/$defs/roles",
+      "description": "The popovers, the panels that open from the bars."
+    },
+    "bar": {
+      "$ref": "#/$defs/roles",
+      "description": "The bars, the dock's buttons, and what else the shell draws over the wallpaper: on a wallpaper of the theme's kind, and the dock's buttons on the theme's own glass where a bar takes the theme's colors."
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "color": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hex"
+        },
+        {
+          "type": "object",
+          "required": [
+            "oklch"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "oklch": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.5
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        }
+      ]
+    },
+    "value": {
+      "description": "A color: hex, a name from the palette or the theme's colors, or either at an opacity.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "color",
+            "alpha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alpha": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      ]
+    },
+    "roles": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "background",
+          "surface",
+          "surfaceSunken",
+          "fill",
+          "hover",
+          "hoverStrong",
+          "line",
+          "lineSoft",
+          "lineStrong",
+          "lineHover",
+          "disabled",
+          "textStrong",
+          "textBright",
+          "textBody",
+          "textSoft",
+          "textMuted",
+          "textFaint",
+          "danger",
+          "dangerFill",
+          "textOnAccent",
+          "sheen",
+          "shade",
+          "scrim",
+          "shadow",
+          "hud",
+          "blackout",
+          "glassTop",
+          "glassBottom",
+          "veil",
+          "barSolid",
+          "barGlass",
+          "mapLight",
+          "mapMid",
+          "mapDim",
+          "mapGlow"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      }
+    }
+  }
+}

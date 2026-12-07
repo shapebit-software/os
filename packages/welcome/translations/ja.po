@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Welcome"
+msgstr "ようこそ"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Finish setting up"
+msgstr "セットアップを完了"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Now that you're online, choose a browser and apps."
+msgstr "オンラインになったので、ブラウザーとアプリを選んでください。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing"
+msgstr "インストール中"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Everything is in."
+msgstr "すべて揃いました。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing what you chose. Back cancels it."
+msgstr "選んだものをインストール中です。「戻る」でキャンセルします。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Getting around"
+msgstr "使い方"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "A few things to know about the desktop."
+msgstr "デスクトップについて知っておきたいこと。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Waiting"
+msgstr "待機中"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Done"
+msgstr "完了"
+
+#, fuzzy, qt-format
+msgctxt "Welcome|"
+msgid "Couldn't install: %1"
+msgstr "インストールできませんでした: %1"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there."
+msgstr "ドックの「アプリ」ボタンと同じく、アプリを開きます。アプリをワークスペースのマップにドラッグすると、そこで開きます。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one."
+msgstr "前後のワークスペースに移動します。ウィンドウをドックの「+」にドラッグすると新しいワークスペースを作ります。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Moves between windows; with Shift, the window goes along."
+msgstr "ウィンドウ間を移動します。Shift を押すとウィンドウも一緒に移動します。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Shows every keyboard shortcut."
+msgstr "すべてのキーボードショートカットを表示します。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
+msgstr "選んだものはまだインストール中で、これを閉じても続きます。進行状況は 設定 > ダウンロード で確認できます。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Some of what you chose couldn't be installed. Go back to try again."
+msgstr "選んだものの一部をインストールできませんでした。戻ってもう一度試してください。"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Skip all"
+msgstr "すべてスキップ"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Back"
+msgstr "戻る"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Try again"
+msgstr "再試行"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Next"
+msgstr "次へ"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Welcome"
+msgstr "ようこそ"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "The network, the browser, and the ways around"
+msgstr "ネットワーク、ブラウザー、基本操作"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Open"
+msgstr "開く"

@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download · click to get it"
+msgstr "Dikte için indirme gerekiyor · almak için tıkla"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "No microphone · click for Sound settings"
+msgstr "Mikrofon yok · Ses ayarları için tıkla"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Microphone is muted · click to unmute and dictate"
+msgstr "Mikrofon sessizde · sesi açıp dikte etmek için tıkla"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "It could not be written down"
+msgstr "Yazıya dökülemedi"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Inserted"
+msgstr "Eklendi"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Writing it down"
+msgstr "Yazıya dökülüyor"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Can't hear you"
+msgstr "Seni duyamıyorum"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Still listening"
+msgstr "Hâlâ dinliyor"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating to copy"
+msgstr "Kopyalamak için dikte ediliyor"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating"
+msgstr "Dikte ediliyor"
+
+#, fuzzy, qt-format
+msgctxt "Dictation|"
+msgid "%1 %2 · click to stop"
+msgstr "%1 %2 · durdurmak için tıkla"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download"
+msgstr "Dikte için indirme gerekiyor"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictate into this app · right click to only copy"
+msgstr "Bu uygulamaya dikte et · yalnızca kopyalamak için sağ tıkla"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Nothing dictated to tidy up"
+msgstr "Toparlanacak dikte yok"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied and copied: the text was no longer where it was dictated"
+msgstr "Toparlandı ve kopyalandı: metin artık dikte edildiği yerde değildi"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied up"
+msgstr "Toparlandı"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidying up…"
+msgstr "Toparlanıyor…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Writing it in…"
+msgstr "Yazılıyor…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidy up"
+msgstr "Toparla"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation sounds"
+msgstr "Dikte sesleri"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "A soft sound when dictation starts and stops"
+msgstr "Dikte başlayıp durduğunda yumuşak bir ses"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation"
+msgstr "Dikte"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate"
+msgstr "Dikte et"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate, only to copy"
+msgstr "Dikte et, yalnızca kopyalamak için"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Tidy up dictation"
+msgstr "Dikteyi toparla"

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Settings' icon (settings.desktop): the system menu's gear, white on the brand's violet. -->
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="#5b2fd6"/>
+  <g transform="translate(8 8) scale(3)" fill="none" stroke="#ffffff">
+    <path stroke-width="1.4" d="M3.4 8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0zM6.2 8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0z"/>
+    <path stroke-width="2.2" d="M12.6 8L14.3 8M11.25 11.25L12.45 12.45M8 12.6L8 14.3M4.75 11.25L3.55 12.45M3.4 8L1.7 8M4.75 4.75L3.55 3.55M8 3.4L8 1.7M11.25 4.75L12.45 3.55"/>
+  </g>
+</svg>

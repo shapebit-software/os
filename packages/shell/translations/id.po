@@ -1,0 +1,553 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "BarPanel|"
+msgid "More in Settings"
+msgstr "Lainnya di Pengaturan"
+
+#, fuzzy, qt-format
+msgctxt "ImagePicker|"
+msgid "Back to %1"
+msgstr "Kembali ke %1"
+
+#, fuzzy
+msgctxt "ImagePicker|"
+msgid "No pictures in this folder"
+msgstr "Tidak ada gambar di folder ini"
+
+#, fuzzy, qt-format
+msgctxt "SafeModeNotice|"
+msgid "Safe mode: the shell failed again and again, so only what it needs is on. Sign out and in, or run %1, to try again."
+msgstr "Mode aman: shell gagal berulang kali, jadi hanya yang dibutuhkan yang aktif. Keluar lalu masuk lagi, atau jalankan %1, untuk mencoba lagi."
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "Keyboard shortcuts"
+msgstr "Pintasan keyboard"
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "No modifier"
+msgstr "Tanpa pengubah"
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "Hold modifiers, or choose them above, to see what the keys do with them."
+msgstr "Tahan tombol pengubah, atau pilih di atas, untuk melihat apa yang dilakukan tombol dengannya."
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Shows"
+msgstr "Tampil"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Always, or only while it has something to show"
+msgstr "Selalu, atau hanya saat ada yang ditampilkan"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Screens"
+msgstr "Layar"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "On every screen, or only on the primary one"
+msgstr "Di semua layar, atau hanya di layar utama"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Top"
+msgstr "Atas"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Bottom"
+msgstr "Bawah"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Left"
+msgstr "Kiri"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Right"
+msgstr "Kanan"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Small"
+msgstr "Kecil"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Normal"
+msgstr "Normal"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Large"
+msgstr "Besar"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "None"
+msgstr "Tidak ada"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Glass"
+msgstr "Kaca"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Solid"
+msgstr "Padat"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Wallpaper"
+msgstr "Wallpaper"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Theme"
+msgstr "Tema"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Light"
+msgstr "Terang"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Dark"
+msgstr "Gelap"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Always"
+msgstr "Selalu"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "When needed"
+msgstr "Saat diperlukan"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "All screens"
+msgstr "Semua layar"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Primary screen"
+msgstr "Layar utama"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "System bar"
+msgstr "Bilah sistem"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Dock"
+msgstr "Dock"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 colors"
+msgstr "Warna %1"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Light or dark by the wallpaper behind it, with the theme, or always"
+msgstr "Terang atau gelap menurut wallpaper di belakangnya, mengikuti tema, atau selalu"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "The edge of the screen it stands on"
+msgstr "Tepi layar tempatnya berada"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 size"
+msgstr "Ukuran %1"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "How large its items are"
+msgstr "Seberapa besar itemnya"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 screens"
+msgstr "Layar %1"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 background"
+msgstr "Latar %1"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Fill behind its items"
+msgstr "Isi di belakang itemnya"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Tight"
+msgstr "Rapat"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Normal"
+msgstr "Normal"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Wide"
+msgstr "Lebar"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Custom"
+msgstr "Khusus"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Reset"
+msgstr "Atur ulang"
+
+#, fuzzy, qt-format
+msgctxt "SettingsRow|"
+msgid "Reset %1"
+msgstr "Atur ulang %1"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Smaller gaps"
+msgstr "Celah lebih kecil"
+
+#, fuzzy, qt-format
+msgctxt "SettingsRow|"
+msgid "%1 px"
+msgstr "%1 px"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Larger gaps"
+msgstr "Celah lebih besar"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Custom accent hue"
+msgstr "Rona aksen khusus"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Appearance"
+msgstr "Tampilan"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Accent color"
+msgstr "Warna aksen"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Focus, selection and toggles"
+msgstr "Fokus, pilihan, dan sakelar"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Theme"
+msgstr "Tema"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Popovers, panels, and windows: light or dark by how light the wallpaper is, or always"
+msgstr "Popover, panel, dan jendela: terang atau gelap menurut seberapa terang wallpaper, atau selalu"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Automatic"
+msgstr "Otomatis"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Light"
+msgstr "Terang"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Dark"
+msgstr "Gelap"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Bars"
+msgstr "Bilah"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Layout"
+msgstr "Tata letak"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Drag an item to move it, or click it to reorder, resize, or hide it"
+msgstr "Seret item untuk memindahkannya, atau klik untuk mengurutkan ulang, mengubah ukuran, atau menyembunyikannya"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Quick actions"
+msgstr "Tindakan cepat"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Items that do something with a tap, such as the assistant: buttons on the bars, or a hot corner"
+msgstr "Item yang melakukan sesuatu dengan sekali ketuk, seperti asisten: tombol di bilah, atau sudut aktif"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Buttons"
+msgstr "Tombol"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Hot corner"
+msgstr "Sudut aktif"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Extensions"
+msgstr "Ekstensi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Needed by the shell"
+msgstr "Dibutuhkan oleh shell"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Off in safe mode"
+msgstr "Mati dalam mode aman"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "About"
+msgstr "Tentang"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Accessibility"
+msgstr "Aksesibilitas"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Account"
+msgstr "Akun"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Apps"
+msgstr "Aplikasi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Assistant"
+msgstr "Asisten"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Screenshots & Recording"
+msgstr "Tangkapan Layar & Rekaman"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Clock"
+msgstr "Jam"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Devices"
+msgstr "Perangkat"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Dictation"
+msgstr "Dikte"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Downloads"
+msgstr "Unduhan"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Optional downloads"
+msgstr "Unduhan opsional"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Fonts"
+msgstr "Font"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Language & Region"
+msgstr "Bahasa & Wilayah"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Licenses"
+msgstr "Lisensi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Lock screen"
+msgstr "Layar kunci"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Network"
+msgstr "Jaringan"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Notifications"
+msgstr "Notifikasi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "App requests"
+msgstr "Permintaan aplikasi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Sound"
+msgstr "Suara"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Themes"
+msgstr "Tema"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Tray"
+msgstr "Baki"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Updates"
+msgstr "Pembaruan"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Your extensions"
+msgstr "Ekstensimu"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Wallpaper"
+msgstr "Wallpaper"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Welcome"
+msgstr "Selamat Datang"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Windows & Workspaces"
+msgstr "Jendela & Ruang Kerja"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Reset bars, appearance, and windows"
+msgstr "Atur ulang bilah, tampilan, dan jendela"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Back to their defaults; other settings, such as the assistant's, stay"
+msgstr "Kembali ke bawaannya; pengaturan lain, seperti milik asisten, tetap"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Reset"
+msgstr "Atur ulang"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Settings"
+msgstr "Pengaturan"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Find a setting"
+msgstr "Cari pengaturan"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Close Settings"
+msgstr "Tutup Pengaturan"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Back"
+msgstr "Kembali"
+
+#, fuzzy, qt-format
+msgctxt "SettingsWindow|"
+msgid "No settings match “%1”"
+msgstr "Tidak ada pengaturan yang cocok dengan “%1”"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Click an item to move it, resize it, or hide it"
+msgstr "Klik item untuk memindahkan, mengubah ukuran, atau menyembunyikannya"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move up"
+msgstr "Pindah ke atas"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move left"
+msgstr "Pindah ke kiri"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move down"
+msgstr "Pindah ke bawah"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move right"
+msgstr "Pindah ke kanan"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Full size"
+msgstr "Ukuran penuh"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Half size"
+msgstr "Setengah ukuran"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Drag items here to hide them"
+msgstr "Seret item ke sini untuk menyembunyikannya"

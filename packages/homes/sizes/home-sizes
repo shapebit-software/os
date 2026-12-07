@@ -1,0 +1,166 @@
+#!/usr/bin/python3
+# Shares the disk between the homes of the people signed in, and keeps the
+# system its reserve: the room for logs, apps, and staging an update. A home
+# can only be resized while it is open, so:
+#   - while signed in, each home gets an equal share of what the reserve and
+#     the other homes leave (balance: home-sizes.timer, and at each sign-in);
+#   - as its owner signs out, a home shrinks to what it uses (leave:
+#     user@.service), so that the next sign-in, which grows it back to its last
+#     size, doesn't take room that others have since been given;
+#   - signed out, systemd-homed keeps it at its minimum (auto-resize-mode).
+# systemd-homed's own sharing turns itself off after its first pass (systemd
+# 262), so every home is created without it, and this resizes them.
+# Usage: home-sizes balance     resize the signed-in homes
+#        home-sizes leave UID   shrink UID's home to what it uses
+#        home-sizes room        print the room a new home can have, in bytes
+#        home-sizes state       print what the homes can still be given, in
+#                               bytes, and how low that is, as JSON:
+#                               {"left": N, "level": "ok|low|critical|full"}
+import json
+import os
+import pwd
+import subprocess
+import sys
+from pathlib import Path
+
+GIB = 1024**3
+MIB = 1024**2
+HOMES = Path("/home")
+# The room a signed-in home always keeps beyond what it uses.
+HEADROOM = 1 * GIB
+# The least room a new home is made with (Settings > Users).
+MINIMUM = 8 * GIB
+# A home is resized only for a change of this much, or of 5% of its size.
+STEP = 256 * MIB
+
+
+def reserve(total, system):
+    """The room the system keeps free on a disk of TOTAL bytes whose system
+    uses SYSTEM: its steady growth and twice its size to stage an update, at
+    least 64 GiB, but never more than half of what the system leaves, as the
+    installer sizes the first home (installer/backend/disks.cpp)."""
+    steady = 24 * GIB + min(max(total // 50, 4 * GIB), 16 * GIB)
+    full = max(64 * GIB, steady + max(16 * GIB, 2 * system))
+    return max(0, min(full - system, (total - 2 * system) // 2))
+
+
+def plan(free, homes, kept):
+    """The new sizes of the signed-in HOMES (dicts of name, size, usage, and
+    floor, in bytes), given FREE bytes free on the disk and KEPT bytes that must
+    stay free: shrinks first, so that the growth after them has the room."""
+    if not homes:
+        return []
+    pool = free - kept + sum(home["size"] - home["usage"] for home in homes)
+    share = max(pool, 0) // len(homes)
+    changes = []
+    for home in homes:
+        target = max(home["floor"], home["usage"] + max(share, HEADROOM)) // MIB * MIB
+        if abs(target - home["size"]) >= max(STEP, home["size"] // 20):
+            changes.append((home["name"], target))
+    sizes = {home["name"]: home["size"] for home in homes}
+    return sorted(changes, key=lambda change: change[1] - sizes[change[0]])
+
+
+def leaving(home):
+    """The size of HOME as its owner signs out: what it uses and its headroom,
+    or None to leave it as it is."""
+    target = max(home["floor"], home["usage"] + HEADROOM) // MIB * MIB
+    return target if home["size"] - target >= STEP else None
+
+
+def room(free, homes, kept):
+    """The room a new home can have: what the reserve leaves, with what the
+    signed-in homes can give up; 0 when that is less than MINIMUM."""
+    left = free - kept + sum(max(0, home["size"] - home["usage"] - HEADROOM) for home in homes)
+    return left // GIB * GIB if left >= MINIMUM else 0
+
+
+def level(left, capacity):
+    """How low LEFT bytes are, of the CAPACITY that homes can have at most:
+    low below 16 GiB or a tenth of it, critical below 8 GiB, and full when a
+    home has less than its headroom to grow into."""
+    if left < HEADROOM:
+        return "full"
+    if left < 8 * GIB:
+        return "critical"
+    return "low" if left < max(16 * GIB, capacity // 10) else "ok"
+
+
+def homes():
+    """Every home, signed in or not, from systemd-homed: name, state, size,
+    usage, floor, and its image."""
+    found = []
+    listing = subprocess.run(["homectl", "list", "--json=short"], capture_output=True, text=True, check=True)
+    for entry in json.loads(listing.stdout or "[]"):
+        record = json.loads(subprocess.run(["homectl", "inspect", "--json=short", entry["name"]],
+                                           capture_output=True, text=True, check=True).stdout)
+        status = next(iter(record.get("status", {}).values()), {})
+        binding = next(iter(record.get("binding", {}).values()), {})
+        found.append({"name": entry["name"], "state": status.get("state", ""),
+                      "size": status.get("diskSize", 0), "usage": status.get("diskUsage", 0),
+                      "floor": status.get("diskFloor", 0), "image": binding.get("imagePath", "")})
+    return found
+
+
+def disk(found):
+    """The disk's free bytes, the bytes the system must keep free, the reserve
+    less what it already uses, which isn't the homes' images; and what homes
+    can have at most."""
+    stats = os.statvfs(HOMES)
+    total, free = stats.f_blocks * stats.f_frsize, stats.f_bavail * stats.f_frsize
+    images = 0
+    for home in found:
+        try:
+            images += os.stat(home["image"]).st_blocks * 512
+        except OSError:
+            pass
+    system = max(0, total - free - images)
+    kept = reserve(total, system)
+    return free, kept, total - system - kept
+
+
+def signed_in(found):
+    return [home for home in found if home["state"] == "active" and home["usage"]]
+
+
+def resize(name, size):
+    done = subprocess.run(["homectl", "--no-ask-password", "resize", name, str(size)],
+                          capture_output=True, text=True, timeout=300)
+    if done.returncode == 0:
+        print(f"{name}: {size // MIB} MiB")
+    else:
+        print(f"{name}: not resized to {size // MIB} MiB: {done.stderr.strip()}", file=sys.stderr)
+
+
+def main(argv):
+    if argv[1:2] == ["balance"]:
+        found = homes()
+        free, kept, _ = disk(found)
+        for name, size in plan(free, signed_in(found), kept):
+            resize(name, size)
+    elif argv[1:2] == ["leave"] and len(argv) == 3:
+        try:
+            name = pwd.getpwuid(int(argv[2])).pw_name
+        except KeyError:
+            return 0
+        for home in signed_in(homes()):
+            if home["name"] == name and (size := leaving(home)) is not None:
+                resize(name, size)
+    elif argv[1:2] == ["room"]:
+        found = homes()
+        free, kept, _ = disk(found)
+        print(room(free, signed_in(found), kept))
+    elif argv[1:2] == ["state"]:
+        found = homes()
+        free, kept, capacity = disk(found)
+        active = signed_in(found)
+        left = free - kept + sum(max(0, home["size"] - home["usage"]) for home in active)
+        print(json.dumps({"left": max(0, left), "level": level(left, capacity)}))
+    else:
+        print("usage: home-sizes balance | leave UID | room | state", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

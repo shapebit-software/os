@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "Wallpaper ShapeBit · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "Wallpaper: %1"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "Empat Musim"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "Lembah"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "Kerikil"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "Pita"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "Afrika"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "Asia"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "Australia"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "Gurun"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "Eropa"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "Utara"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "Amerika Utara"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "Amerika Selatan"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "Tropis"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "Malam"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "Senja"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "Matahari Rendah"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "Matahari Tinggi"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "Tidak bisa menambahkannya"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "Hapus"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "Hapus %1, yakin?"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "Hapus %1"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "Tambah wallpaper"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "Tambah"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "Gambar dan wallpaper"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "Menambahkan…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "Adaptif"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "Gambar"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "Semua wallpaper"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "Berubah-ubah"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "Wallpaper"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "Wallpaper"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name} lebih besar dari 50 MB"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name} bukan gambar yang bisa ditampilkan"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "{name} memiliki lebih dari {count} berkas"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name} lebih besar dari 500 MB setelah dibongkar"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "{name} memiliki berkas di luar foldernya: {filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "{name} tidak memiliki wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name} lebih besar dari 500 MB"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "tidak ada {path}"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}: gambar (PNG atau JPEG), atau folder atau .zip dengan wallpaper.json"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "tidak ada wallpaper {name}"

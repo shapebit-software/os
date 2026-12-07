@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Waiting"
+msgstr "Изчакване"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Removed"
+msgstr "Премахнато"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Done"
+msgstr "Готово"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Failed"
+msgstr "Неуспешно"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download · removing"
+msgstr "Изтегляне по избор · премахване"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download"
+msgstr "Изтегляне по избор"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Browser"
+msgstr "Браузър"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Every app"
+msgstr "Всички приложения"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App · removing"
+msgstr "Приложение · премахване"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App"
+msgstr "Приложение"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "It goes on if you close Settings, and after you sign in again."
+msgstr "Продължава, ако затвориш Настройки, и след като се впишеш отново."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "What the desktop downloads and installs shows here."
+msgstr "Тук се показва какво работният плот изтегля и инсталира."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Clear finished"
+msgstr "Изчисти завършените"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Nothing is downloading or installing."
+msgstr "Нищо не се изтегля и не се инсталира."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Cancel"
+msgstr "Отказ"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Try again"
+msgstr "Опитай отново"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Downloads"
+msgstr "Изтегляния"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "What is downloading and installing: apps, browsers, and optional downloads"
+msgstr "Какво се изтегля и инсталира: приложения, браузъри и изтегляния по избор"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Open"
+msgstr "Отваряне"
+
+#, fuzzy
+msgid "Waiting"
+msgstr "Изчакване"
+
+#, fuzzy
+msgid "Starting"
+msgstr "Стартиране"
+
+#, fuzzy
+msgid "It stopped before it finished."
+msgstr "Спря, преди да завърши."

@@ -1,0 +1,25 @@
+module qs.controls
+BarButton BarButton.qml
+BarItem BarItem.qml
+BarPanel BarPanel.qml
+ButtonPill ButtonPill.qml
+DialogButton DialogButton.qml
+FocusRing FocusRing.qml
+Glass Glass.qml
+Icon Icon.qml
+ImagePicker ImagePicker.qml
+singleton Mirror Mirror.qml
+NotMirrored NotMirrored.qml
+PillChoice PillChoice.qml
+Popout Popout.qml
+PopoverFrame PopoverFrame.qml
+Press Press.qml
+SettingsChoice SettingsChoice.qml
+SettingsField SettingsField.qml
+SettingsLink SettingsLink.qml
+SettingsList SettingsList.qml
+SettingsSelect SettingsSelect.qml
+Slider Slider.qml
+SoundBars SoundBars.qml
+Switch Switch.qml
+Tooltip Tooltip.qml

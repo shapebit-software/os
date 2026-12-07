@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Language: ru\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "about|"
+msgid "About"
+msgstr "О системе"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Device name"
+msgstr "Имя устройства"
+
+#, fuzzy
+msgctxt "about|"
+msgid "As other devices see it, such as over Bluetooth; needs an administrator"
+msgstr "Как его видят другие устройства, например по Bluetooth; нужен администратор"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Model"
+msgstr "Модель"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Processor"
+msgstr "Процессор"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Memory"
+msgstr "Память"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Graphics"
+msgstr "Графика"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Storage"
+msgstr "Хранилище"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is full"
+msgstr "Диск заполнен"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Files can't be saved until you empty the trash or remove what you don't need."
+msgstr "Файлы нельзя сохранить, пока ты не очистишь корзину или не удалишь ненужное."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is almost full"
+msgstr "Диск почти заполнен"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "Only %1 left. Empty the trash or remove what you don't need."
+msgstr "Осталось всего %1. Очисти корзину или удали ненужное."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is getting full"
+msgstr "Диск заполняется"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 left. Empty the trash or remove what you don't need."
+msgstr "Осталось %1. Очисти корзину или удали ненужное."
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 free of %2"
+msgstr "Свободно %1 из %2"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Show"
+msgstr "Показать"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System"
+msgstr "Система"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy details"
+msgstr "Скопировать сведения"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The device, its parts, and the system, as text, for a bug report"
+msgstr "Устройство, его компоненты и система в виде текста для отчёта об ошибке"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy"
+msgstr "Скопировать"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Security"
+msgstr "Безопасность"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Secure Boot"
+msgstr "Безопасная загрузка"
+
+#, fuzzy
+msgctxt "about|"
+msgid "On: the computer starts only signed systems"
+msgstr "Включена: компьютер запускает только подписанные системы"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
+msgstr "Выключена: включи её в настройках прошивки, чтобы вместо ShapeBit не запустилось ничто другое"
+
+#, fuzzy
+msgctxt "about|"
+msgid "This computer has none"
+msgstr "На этом компьютере её нет"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System files"
+msgstr "Системные файлы"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Sealed: every file of the system is checked against the signed image as it is read"
+msgstr "Запечатаны: каждый файл системы при чтении сверяется с подписанным образом"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not sealed: this build's files are not checked"
+msgstr "Не запечатаны: файлы этой сборки не проверяются"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Your home"
+msgstr "Твоя домашняя папка"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Encrypted with your password: while you are signed out, no one can read it"
+msgstr "Зашифрована твоим паролем: пока ты не вошёл, никто не может её прочитать"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not encrypted"
+msgstr "Не зашифрована"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Free"
+msgstr "Свободно"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 of %2 on this computer's disk"
+msgstr "%1 из %2 на диске этого компьютера"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Apps"
+msgstr "Приложения"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1; parts no app uses go with the daily updates"
+msgstr "%1; части, которые не использует ни одно приложение, удаляются с ежедневными обновлениями"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Manage"
+msgstr "Управлять"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Extras"
+msgstr "Дополнения"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1, such as the assistant's models, for everyone on this computer"
+msgstr "%1, например модели ассистента, для всех на этом компьютере"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Trash"
+msgstr "Корзина"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Empty"
+msgstr "Очистить"

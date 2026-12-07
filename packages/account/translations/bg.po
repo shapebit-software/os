@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out?"
+msgstr "Да изляза ли?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Log out"
+msgstr "Излез"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart and update?"
+msgstr "Да рестартирам ли и да актуализирам?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart?"
+msgstr "Да рестартирам ли?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart"
+msgstr "Рестартирай"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down?"
+msgstr "Да изключа ли?"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Shut down"
+msgstr "Изключи"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Settings"
+msgstr "Настройки"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Lock"
+msgstr "Заключи"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Suspend"
+msgstr "Приспи"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Restart to update"
+msgstr "Рестартирай, за да актуализираш"
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Open apps will close, and unsaved work in them may be lost."
+msgstr "Отворените приложения ще се затворят и незапазената работа в тях може да се загуби."
+
+#, fuzzy
+msgctxt "AccountPanel|"
+msgid "Cancel"
+msgstr "Отказ"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "The passwords differ"
+msgstr "Паролите се различават"
+
+#, fuzzy, qt-format
+msgctxt "AddUserPage|"
+msgid "Too weak: %1"
+msgstr "Твърде слаба: %1"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their home will share the disk with the others, encrypted with their password."
+msgstr "Домашната му папка ще дели диска с останалите и ще бъде шифрована с паролата му."
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Name, such as Anna Nowak"
+msgstr "Име, например Мария Иванова"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "User name, to sign in with"
+msgstr "Потребителско име за вход"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password"
+msgstr "Паролата му"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Their password again"
+msgstr "Паролата му отново"
+
+#, fuzzy
+msgctxt "AddUserPage|"
+msgid "Add"
+msgstr "Добави"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Authentication required"
+msgstr "Нужно е удостоверяване"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Checking…"
+msgstr "Проверка…"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Password"
+msgstr "Парола"
+
+#, fuzzy, qt-format
+msgctxt "AuthorizationPrompt|"
+msgid "Password for %1"
+msgstr "Парола за %1"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Wrong password"
+msgstr "Грешна парола"
+
+#, fuzzy
+msgctxt "AuthorizationPrompt|"
+msgid "Cancel"
+msgstr "Отказ"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name changed"
+msgstr "Името е сменено"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "The password is wrong"
+msgstr "Паролата е грешна"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Name"
+msgstr "Име"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Your password"
+msgstr "Твоята парола"
+
+#, fuzzy
+msgctxt "NamePage|"
+msgid "Change name"
+msgstr "Смени името"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The new passwords differ"
+msgstr "Новите пароли се различават"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed. Your recovery key changed too: keep the new one."
+msgstr "Паролата е сменена. Ключът ти за възстановяване също се смени: запази новия."
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Current password or recovery key"
+msgstr "Текуща парола или ключ за възстановяване"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password"
+msgstr "Нова парола"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "New password again"
+msgstr "Новата парола отново"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Changing…"
+msgstr "Сменяне…"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Change password"
+msgstr "Смени паролата"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "The current password is wrong"
+msgstr "Текущата парола е грешна"
+
+#, fuzzy, qt-format
+msgctxt "PasswordPage|"
+msgid "Too weak: %1"
+msgstr "Твърде слаба: %1"
+
+#, fuzzy
+msgctxt "PasswordPage|"
+msgid "Password changed"
+msgstr "Паролата е сменена"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change"
+msgstr "Смени"
+
+#, fuzzy
+msgctxt "PictureControl|"
+msgid "Change picture"
+msgstr "Смени снимката"
+
+#, fuzzy
+msgctxt "account|"
+msgid "System menu"
+msgstr "Системно меню"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account"
+msgstr "Акаунт"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Picture"
+msgstr "Снимка"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Shown on the lock screen and in the system menu"
+msgstr "Показва се на заключения екран и в системното меню"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Name"
+msgstr "Име"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "%1 · shown on the lock screen and in the system menu"
+msgstr "%1 · показва се на заключения екран и в системното меню"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change"
+msgstr "Смени"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Password"
+msgstr "Парола"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Unlocks the session and the home"
+msgstr "Отключва сесията и домашната папка"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Recovery key"
+msgstr "Ключ за възстановяване"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a new key"
+msgstr "Създай нов ключ"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a key"
+msgstr "Създай ключ"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Opens your home if you forget your password"
+msgstr "Отваря домашната ти папка, ако забравиш паролата си"
+
+#, fuzzy
+msgctxt "account|"
+msgid "None yet: if you forget your password, no one can open your home"
+msgstr "Още нямаш: ако забравиш паролата си, никой не може да отвори домашната ти папка"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Users"
+msgstr "Потребители"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add a user"
+msgstr "Добави потребител"
+
+#, fuzzy
+msgctxt "account|"
+msgid "A home of their own, encrypted with their password"
+msgstr "Собствена домашна папка, шифрована с паролата му"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Add"
+msgstr "Добави"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The disk has too little free space for another home"
+msgstr "На диска няма достатъчно свободно място за още една домашна папка"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Make a recovery key"
+msgstr "Създай ключ за възстановяване"
+
+#, fuzzy
+msgctxt "account|"
+msgid "You can also make it later, in Settings > Account."
+msgstr "Можеш да го създадеш и по-късно, в Настройки > Акаунт."
+
+#, fuzzy
+msgctxt "account|"
+msgid "Choose a picture"
+msgstr "Избери снимка"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change name"
+msgstr "Смени името"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Change password"
+msgstr "Смени паролата"
+
+#, fuzzy
+msgctxt "account|"
+msgid "User"
+msgstr "Потребител"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Administrator"
+msgstr "Администратор"
+
+#, fuzzy
+msgctxt "account|"
+msgid "The computer needs one; make another first"
+msgstr "Компютърът се нуждае от поне един; първо назначи друг"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Account type"
+msgstr "Тип акаунт"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Standard"
+msgstr "Стандартен"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Installs the system's updates and changes what is the computer's"
+msgstr "Инсталира актуализациите на системата и променя това, което е на компютъра"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Uses the computer"
+msgstr "Използва компютъра"
+
+#, fuzzy, qt-format
+msgctxt "account|"
+msgid "Delete %1's home"
+msgstr "Изтрий домашната папка на %1"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Delete"
+msgstr "Изтрий"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Their files, apps, and settings go for good; this cannot be undone"
+msgstr "Файловете, приложенията и настройките му изчезват завинаги; това не може да се отмени"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Remove"
+msgstr "Премахни"
+
+#, fuzzy
+msgctxt "account|"
+msgid "Removes them and their home, with all their files"
+msgstr "Премахва потребителя и домашната му папка с всичките му файлове"
+
+#, fuzzy
+msgctxt "account|"
+msgid "It did not work"
+msgstr "Не се получи"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Account"
+msgstr "Акаунт"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "Make a recovery key"
+msgstr "Създай ключ за възстановяване"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It opens your home if you forget your password: without it, no one can."
+msgstr "Отваря домашната ти папка, ако забравиш паролата си: без него никой не може."
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "The password is wrong"
+msgstr "Паролата е грешна"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKey|"
+msgid "Too weak: %1"
+msgstr "Твърде слаба: %1"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "No key was made"
+msgstr "Не беше създаден ключ"
+
+#, fuzzy
+msgctxt "RecoveryKey|"
+msgid "It could not be saved there"
+msgstr "Не можа да бъде запазен там"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
+msgstr "Пази този ключ някъде извън този компютър. Всеки, който го има, може да отвори домашната ти папка."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "You have a recovery key. A new one replaces it: the old one stops working."
+msgstr "Имаш ключ за възстановяване. Новият го заменя: старият спира да работи."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If you forget your password, a recovery key is the only way into your home: no one else can open it."
+msgstr "Ако забравиш паролата си, ключът за възстановяване е единственият начин да влезеш в домашната си папка: никой друг не може да я отвори."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Your password"
+msgstr "Твоята парола"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Making the key…"
+msgstr "Създаване на ключа…"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a new key"
+msgstr "Създай нов ключ"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Make a key"
+msgstr "Създай ключ"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "The key as a QR code"
+msgstr "Ключът като QR код"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Copy"
+msgstr "Копирай"
+
+#, fuzzy, qt-format
+msgctxt "RecoveryKeyView|"
+msgid "Save to %1"
+msgstr "Запази на %1"
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Saved to the USB stick."
+msgstr "Запазен на USB паметта."
+
+#, fuzzy
+msgctxt "RecoveryKeyView|"
+msgid "Plug in a USB stick to save it there."
+msgstr "Включи USB памет, за да го запазиш там."

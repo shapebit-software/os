@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light"
+msgstr "ShapeBit Chiaro"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark"
+msgstr "ShapeBit Scuro"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Night"
+msgstr "ShapeBit Notte"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light, more contrast"
+msgstr "ShapeBit Chiaro, più contrasto"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark, more contrast"
+msgstr "ShapeBit Scuro, più contrasto"
+
+#, fuzzy
+msgctxt "ThemeSettings|"
+msgid "Could not add it"
+msgstr "Impossibile aggiungerlo"
+
+#, fuzzy
+msgctxt "ThemeTile|"
+msgid "Delete"
+msgstr "Elimina"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1, sure?"
+msgstr "Eliminare %1, sicuro?"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1"
+msgstr "Elimina %1"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add a theme"
+msgstr "Aggiungi un tema"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add"
+msgstr "Aggiungi"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Themes"
+msgstr "Temi"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Adding…"
+msgstr "Aggiunta…"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Light"
+msgstr "Chiaro"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Dark"
+msgstr "Scuro"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Your own"
+msgstr "I tuoi"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "A theme is a .toml file of colors; one of a theme's kind, light or dark, goes with the others of its kind."
+msgstr "Un tema è un file .toml di colori; un tema di un tipo, chiaro o scuro, si abbina agli altri dello stesso tipo."
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Light theme"
+msgstr "Tema chiaro"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is light"
+msgstr "Popover, pannelli e finestre quando il tema è chiaro"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Dark theme"
+msgstr "Tema scuro"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is dark"
+msgstr "Popover, pannelli e finestre quando il tema è scuro"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Themes"
+msgstr "Temi"
+
+#, fuzzy
+msgid "A theme is a .toml file"
+msgstr "Un tema è un file .toml"
+
+#, fuzzy, python-brace-format
+msgid "{name} cannot be read"
+msgstr "Impossibile leggere {name}"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than a theme can be ({size} KB)"
+msgstr "{name} è più grande di quanto possa essere un tema ({size} KB)"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is named as ShapeBit's own themes are: rename the file"
+msgstr "{ident} ha un nome come i temi di ShapeBit: rinomina il file"
+
+#, fuzzy, python-brace-format
+msgid "A theme of the system is named {ident}: rename the file"
+msgstr "Un tema di sistema si chiama {ident}: rinomina il file"
+
+#, fuzzy, python-brace-format
+msgid "Its text would be hard to read: {problems}"
+msgstr "Il testo sarebbe difficile da leggere: {problems}"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is not one of your themes"
+msgstr "{ident} non è uno dei tuoi temi"

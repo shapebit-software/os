@@ -1,0 +1,1355 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "The assistant isn't running."
+msgstr "어시스턴트가 실행되고 있지 않아요."
+
+#, fuzzy, qt-format
+msgctxt "Assistant|"
+msgid "Answers come from %1, online, and can be wrong."
+msgstr "답변은 온라인의 %1에서 오며, 틀릴 수 있어요."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "an online AI model"
+msgstr "온라인 AI 모델"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Answers come from an AI model on this computer, and can be wrong."
+msgstr "답변은 이 컴퓨터의 AI 모델에서 오며, 틀릴 수 있어요."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Microphone is muted"
+msgstr "마이크가 음소거되어 있어요"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Needs a download"
+msgstr "다운로드가 필요해요"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "No microphone"
+msgstr "마이크 없음"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Didn't catch that"
+msgstr "알아듣지 못했어요"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Couldn't hear that"
+msgstr "들리지 않았어요"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "No model"
+msgstr "모델 없음"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "New conversation"
+msgstr "새 대화"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "Open in panel"
+msgstr "패널에서 열기"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Confirm"
+msgstr "확인"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Proposed action"
+msgstr "제안된 작업"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Working"
+msgstr "작업 중"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Checked"
+msgstr "확인됨"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Applied"
+msgstr "적용됨"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Failed"
+msgstr "실패"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Not done"
+msgstr "수행 안 됨"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Stopped"
+msgstr "중지됨"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undone"
+msgstr "실행 취소됨"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Apply"
+msgstr "적용"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Always allow"
+msgstr "항상 허용"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undo"
+msgstr "실행 취소"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "New conversation"
+msgstr "새 대화"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Conversations"
+msgstr "대화"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Show as bubbles"
+msgstr "말풍선으로 보기"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Over the windows"
+msgstr "창 위에"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Beside the windows"
+msgstr "창 옆에"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Ask a question, or ask for a change: the brightness, the volume, Wi-Fi, an app to open. The assistant shows what it would do before it does it."
+msgstr "질문하거나 밝기, 볼륨, Wi-Fi, 열 앱 같은 변경을 요청하세요. 어시스턴트는 실행하기 전에 무엇을 할지 보여 줘요."
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No model"
+msgstr "모델 없음"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Search conversations"
+msgstr "대화 검색"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversation matches"
+msgstr "맞는 대화가 없어요"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversations yet"
+msgstr "아직 대화가 없어요"
+
+#, fuzzy, qt-format
+msgctxt "AssistantDock|"
+msgid "Deleted “%1”"
+msgstr "‘%1’을(를) 삭제했어요"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo"
+msgstr "실행 취소"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo delete"
+msgstr "삭제 취소"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 can't be reached."
+msgstr "%1에 연결할 수 없어요."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "No model is set up for the assistant."
+msgstr "어시스턴트용 모델이 설정되지 않았어요."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "The assistant runs on this computer, so nothing you ask leaves it. It needs its model, %1, a download of %2."
+msgstr "어시스턴트는 이 컴퓨터에서 실행되므로 질문한 내용이 밖으로 나가지 않아요. 모델 %1(다운로드 %2)이 필요해요."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 · Settings > Downloads shows it too"
+msgstr "%1 · 설정 > 다운로드에서도 볼 수 있어요"
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "An administrator can download it, in Settings > Assistant."
+msgstr "관리자가 설정 > 어시스턴트에서 다운로드할 수 있어요."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "This computer has little memory for it, so it may be slow."
+msgstr "이 컴퓨터는 메모리가 적어서 느릴 수 있어요."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "Try again"
+msgstr "다시 시도"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "Download · %1"
+msgstr "다운로드 · %1"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "selected text"
+msgstr "선택한 텍스트"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "Said, with %1"
+msgstr "말함, %1 포함"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "With %1"
+msgstr "%1 포함"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Waiting"
+msgstr "대기 중"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Starting the model…"
+msgstr "모델 시작 중…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Thinking…"
+msgstr "생각 중…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Stopped"
+msgstr "중지됨"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Failed"
+msgstr "실패"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · nothing you ask leaves it"
+msgstr "이 컴퓨터에서 · 질문이 밖으로 나가지 않아요"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · not downloaded yet: download it in Settings > Assistant"
+msgstr "이 컴퓨터에서 · 아직 다운로드 안 됨: 설정 > 어시스턴트에서 다운로드하세요"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Online"
+msgstr "온라인"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT plan"
+msgstr "ChatGPT 요금제"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your API key"
+msgstr "API 키"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "The assistant answers with one model at a time: choose it here, or in the assistant. Gemma runs on this computer."
+msgstr "어시스턴트는 한 번에 한 모델로 답해요. 여기나 어시스턴트에서 고르세요. Gemma는 이 컴퓨터에서 실행돼요."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An online model gets what you ask, and what the assistant reads for it, on its provider's servers, under your account there."
+msgstr "온라인 모델은 질문과 이를 위해 어시스턴트가 읽은 내용을 제공업체 서버의 내 계정으로 받아요."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "No online AI provider is enabled."
+msgstr "활성화된 온라인 AI 제공업체가 없어요."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "In use"
+msgstr "사용 중"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Use"
+msgstr "사용"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Remove"
+msgstr "삭제"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "ChatGPT · %1"
+msgstr "ChatGPT · %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "signed in"
+msgstr "로그인됨"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Using your ChatGPT plan: what the assistant asks counts toward its usage limits, and is never billed otherwise."
+msgstr "ChatGPT 요금제 사용: 어시스턴트의 요청은 요금제 사용 한도에 포함되며, 따로 청구되지 않아요."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Manage usage"
+msgstr "사용량 관리"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Sign out"
+msgstr "로그아웃"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add a model"
+msgstr "모델 추가"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add"
+msgstr "추가"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Signed in as %1. Choose a model of your plan."
+msgstr "%1(으)로 로그인했어요. 요금제의 모델을 고르세요."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT account"
+msgstr "ChatGPT 계정"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Uses your ChatGPT Plus or Pro plan: no API key, and nothing billed beyond the plan. You sign in on OpenAI's page, in your browser."
+msgstr "ChatGPT Plus 또는 Pro 요금제를 사용해요. API 키가 필요 없고 요금제 외에는 청구되지 않아요. 브라우저에서 OpenAI 페이지로 로그인해요."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Finish in your browser…"
+msgstr "브라우저에서 완료하세요…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Continue with ChatGPT"
+msgstr "ChatGPT로 계속"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An API key for the selected provider. The provider bills its use. The key stays in your keyring."
+msgstr "선택한 제공업체의 API 키예요. 사용 요금은 제공업체가 청구해요. 키는 키링에 보관돼요."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Kept; or enter a new key"
+msgstr "보관됨. 또는 새 키 입력"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "API key"
+msgstr "API 키"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Find models"
+msgstr "모델 찾기"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Asking for its models…"
+msgstr "모델을 요청하는 중…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Choose a model"
+msgstr "모델 선택"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Name in the assistant: %1"
+msgstr "어시스턴트에서의 이름: %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Cancel"
+msgstr "취소"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Reply…"
+msgstr "답장…"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Ask anything"
+msgstr "무엇이든 물어보세요"
+
+#, fuzzy, qt-format
+msgctxt "AssistantReply|"
+msgid "Selected text · %1 characters"
+msgstr "선택한 텍스트 · %1자"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Using ChatGPT plan"
+msgstr "ChatGPT 요금제 사용 중"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Manage usage"
+msgstr "사용량 관리"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Model's own"
+msgstr "모델 기본값"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Exact · 0.2"
+msgstr "정확 · 0.2"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Balanced · 0.5"
+msgstr "균형 · 0.5"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Creative · 0.8"
+msgstr "창의적 · 0.8"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Runs at once"
+msgstr "바로 실행"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks every time"
+msgstr "매번 확인"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Allowed without asking"
+msgstr "확인 없이 허용"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks first, until allowed"
+msgstr "허용될 때까지 먼저 확인"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills are instructions the assistant reads when a request needs them, such as how to write a longer text. A skill can also set the temperature: low for exact actions, higher for writing."
+msgstr "스킬은 긴 글 쓰는 법처럼 요청에 필요할 때 어시스턴트가 읽는 지침이에요. 스킬은 온도도 정할 수 있어요. 정확한 작업에는 낮게, 글쓰기에는 높게요."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills"
+msgstr "스킬"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "New skill"
+msgstr "새 스킬"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Name, such as meeting-notes"
+msgstr "이름 (예: meeting-notes)"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "When to use it, such as: Sum up a meeting's notes into decisions and tasks."
+msgstr "사용할 때 (예: 회의 메모를 결정 사항과 할 일로 요약)"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "The instructions: what to do, step by step, and how the answer should look."
+msgstr "지침: 무엇을 단계별로 할지, 답이 어떤 모습이어야 할지."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Save"
+msgstr "저장"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Cancel"
+msgstr "취소"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Yours"
+msgstr "내 스킬"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "System's, read only"
+msgstr "시스템, 읽기 전용"
+
+#, fuzzy, qt-format
+msgctxt "AssistantSkillsPage|"
+msgid "temperature %1"
+msgstr "온도 %1"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Edit"
+msgstr "편집"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Delete"
+msgstr "삭제"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Tools"
+msgstr "도구"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "It failed."
+msgstr "실패했어요."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1: done"
+msgstr "%1: 완료"
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1? Say yes or no."
+msgstr "%1? 예 또는 아니요로 말하세요."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1?"
+msgstr "%1?"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Go ahead"
+msgstr "진행"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Cancel"
+msgstr "취소"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Assistant"
+msgstr "어시스턴트"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Models"
+msgstr "모델"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Gemma on this computer"
+msgstr "이 컴퓨터의 Gemma"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "None"
+msgstr "없음"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the model"
+msgstr "모델 불러오기"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "When first asked, which takes some seconds; it frees about %1 of memory after 10 minutes unused"
+msgstr "처음 물어볼 때. 몇 초 걸려요. 10분 동안 쓰지 않으면 메모리 약 %1을 비워요"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "Shortly after sign-in, to answer at once; it keeps about %1 of memory in use"
+msgstr "로그인 직후. 바로 답할 수 있어요. 메모리 약 %1을 계속 사용해요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After sign-in"
+msgstr "로그인 후"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "When used"
+msgstr "사용할 때"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Voice & Dictation"
+msgstr "음성 및 받아쓰기"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The speech model for dictation and voice, and the sounds they make"
+msgstr "받아쓰기와 음성용 음성 모델, 그리고 그 소리"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Skills and tools"
+msgstr "스킬과 도구"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant knows how to do, and skills of your own"
+msgstr "어시스턴트가 할 수 있는 일과 내 스킬"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n skill(s)"
+msgid_plural "%n skill(s)"
+msgstr[0] "스킬 %n개"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n tool(s)"
+msgid_plural "%n tool(s)"
+msgstr[0] "도구 %n개"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Permissions"
+msgstr "권한"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What it may do without asking, and the activity log"
+msgstr "확인 없이 할 수 있는 일과 활동 기록"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 of %2 allowed"
+msgstr "%2개 중 %1개 허용"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel"
+msgstr "패널"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Where the assistant's panel shows, and the edge that opens it"
+msgstr "어시스턴트 패널이 나타나는 곳과 패널을 여는 가장자리"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Beside the windows"
+msgstr "창 옆에"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Over the windows"
+msgstr "창 위에"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Sound when it hears you"
+msgstr "들었을 때 소리"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A soft sound as soon as it takes what you said, before the answer comes"
+msgstr "말한 내용을 받는 즉시, 답이 오기 전에 부드러운 소리가 나요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the speech model"
+msgstr "음성 모델 불러오기"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: shortly after sign-in, to hear at once; it keeps about 1.1 GB of memory in use"
+msgstr "받아쓰기와 음성용: 로그인 직후, 바로 들을 수 있어요. 메모리 약 1.1GB를 계속 사용해요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: when first used, which takes about two seconds; it frees about 1.1 GB of memory once unused"
+msgstr "받아쓰기와 음성용: 처음 쓸 때, 약 2초 걸려요. 쓰지 않으면 메모리 약 1.1GB를 비워요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Free the speech model"
+msgstr "음성 모델 비우기"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After this long without dictation or voice"
+msgstr "받아쓰기나 음성 없이 이 시간이 지나면"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "5 min"
+msgstr "5분"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "10 min"
+msgstr "10분"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "20 min"
+msgstr "20분"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "1 hour"
+msgstr "1시간"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel beside the windows"
+msgstr "창 옆 패널"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The assistant's panel takes its own room at the right, and windows retile beside it"
+msgstr "어시스턴트 패널이 오른쪽에 자기 공간을 차지하고, 창은 그 옆에 다시 배치돼요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Right edge opens the panel"
+msgstr "오른쪽 가장자리로 패널 열기"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Push the pointer against the middle of the screen's right edge"
+msgstr "포인터를 화면 오른쪽 가장자리 가운데로 밀어요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Without asking"
+msgstr "확인 없이"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Asks first, on its card"
+msgstr "카드에서 먼저 확인"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Activity log"
+msgstr "활동 기록"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant did and what it was allowed, kept on this computer"
+msgstr "어시스턴트가 한 일과 허용된 일로, 이 컴퓨터에 보관돼요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "7 days"
+msgstr "7일"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "30 days"
+msgstr "30일"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "90 days"
+msgstr "90일"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Always"
+msgstr "항상"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear the activity log"
+msgstr "활동 기록 지우기"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Conversations stay; delete them from the assistant's list"
+msgstr "대화는 남아요. 어시스턴트 목록에서 삭제하세요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear"
+msgstr "지우기"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super key alone"
+msgstr "Super 키만"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the Apps menu, as Super+A does"
+msgstr "탭하면 앱 메뉴가 열려요 (Super+A와 같음)"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super works only together with other keys"
+msgstr "Super는 다른 키와 함께일 때만 작동해요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the assistant; held, it listens while you speak"
+msgstr "탭하면 어시스턴트가 열리고, 누르고 있으면 말하는 동안 들어요"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Apps"
+msgstr "앱"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Nothing"
+msgstr "없음"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Assistant: tap to open, hold while you speak, or double-tap to talk on"
+msgstr "어시스턴트: 탭하여 열기, 말하는 동안 누르기, 두 번 탭하여 계속 말하기"
+
+#, fuzzy
+msgid "Change the volume, brightness, keyboard layout, and Do Not Disturb"
+msgstr "볼륨, 밝기, 키보드 배열, 방해 금지 변경"
+
+#, fuzzy
+msgid "Turn Wi-Fi and Bluetooth on and off"
+msgstr "Wi-Fi와 Bluetooth 켜기·끄기"
+
+#, fuzzy
+msgid "Open apps, move windows, take screenshots, and lock the screen"
+msgstr "앱 열기, 창 이동, 스크린샷 찍기, 화면 잠금"
+
+#, fuzzy
+msgid "See the screen: window titles, background apps, and pictures of workspaces"
+msgstr "화면 보기: 창 제목, 백그라운드 앱, 작업 공간 그림"
+
+#, fuzzy
+msgid "Look things up on the web: read web pages and search Wikipedia; what is looked up leaves this computer"
+msgstr "웹에서 찾기: 웹 페이지를 읽고 위키백과를 검색해요. 찾는 내용은 이 컴퓨터 밖으로 나가요"
+
+#, fuzzy
+msgid "The desktop isn't running."
+msgstr "데스크톱이 실행되고 있지 않아요."
+
+#, fuzzy, rust-format
+msgid "{program} isn't available on this computer."
+msgstr "이 컴퓨터에는 {program}이(가) 없어요."
+
+#, fuzzy, rust-format
+msgid "{program} didn't answer in time."
+msgstr "{program}이(가) 제시간에 응답하지 않았어요."
+
+#, fuzzy
+msgid "The arguments must be an object."
+msgstr "인수는 객체여야 해요."
+
+#, fuzzy, rust-format
+msgid "{key} is missing."
+msgstr "{key}이(가) 없어요."
+
+#, fuzzy, rust-format
+msgid "{key} must be a {kind}."
+msgstr "{key}은(는) {kind}여야 해요."
+
+#, fuzzy, rust-format
+msgid "{key} must be one of {choices}."
+msgstr "{key}은(는) {choices} 중 하나여야 해요."
+
+#, fuzzy, rust-format
+msgid "{key} must be from {minimum} to {maximum}."
+msgstr "{key}은(는) {minimum}에서 {maximum} 사이여야 해요."
+
+#, fuzzy, rust-format
+msgid "{key} is empty."
+msgstr "{key}이(가) 비어 있어요."
+
+#, fuzzy
+msgid "Check the computer's status"
+msgstr "컴퓨터 상태 확인"
+
+#, fuzzy, rust-format
+msgid "No app called {name} is installed. Installed apps: {names}."
+msgstr "{name}(이)라는 앱은 설치되어 있지 않아요. 설치된 앱: {names}."
+
+#, fuzzy, rust-format
+msgid "More than one app matches {name}: {apps}. Ask which one."
+msgstr "{name}에 맞는 앱이 여러 개예요: {apps}. 어느 것인지 물어보세요."
+
+#, fuzzy
+msgid "List the installed apps"
+msgstr "설치된 앱 목록 보기"
+
+#, fuzzy, rust-format
+msgid "Search files for “{query}”"
+msgstr "‘{query}’ 파일 검색"
+
+#, fuzzy
+msgid "none"
+msgstr "없음"
+
+#, fuzzy, rust-format
+msgid "No skill is called {name}. Skills: {skills}."
+msgstr "{name}(이)라는 스킬은 없어요. 스킬: {skills}."
+
+#, fuzzy, rust-format
+msgid "Use the {name} skill"
+msgstr "{name} 스킬 사용"
+
+#, fuzzy
+msgid "The compositor gave no answer."
+msgstr "컴포지터가 응답하지 않았어요."
+
+#, fuzzy
+msgid "Check the open windows"
+msgstr "열린 창 확인"
+
+#, fuzzy
+msgid "Seeing the screen needs the Screen understanding download, in Settings > Assistant."
+msgstr "화면을 보려면 설정 > 어시스턴트에서 ‘화면 이해’를 다운로드해야 해요."
+
+#, fuzzy
+msgid "No screen is on."
+msgstr "켜진 화면이 없어요."
+
+#, fuzzy
+msgid "Look at the screen"
+msgstr "화면 보기"
+
+#, fuzzy, rust-format
+msgid "Look at workspace {number}"
+msgstr "작업 공간 {number} 보기"
+
+#, fuzzy
+msgid "The compositor can't capture single windows."
+msgstr "컴포지터는 창 하나만 캡처할 수 없어요."
+
+#, fuzzy
+msgid "The pictures go to the model for this request only, and aren't kept."
+msgstr "그림은 이 요청에만 모델로 보내지고 보관되지 않아요."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be used."
+msgstr "웹 주소(http 또는 https)만 쓸 수 있어요."
+
+#, fuzzy, rust-format
+msgid "Read {site}"
+msgstr "{site} 읽기"
+
+#, fuzzy, rust-format
+msgid "Search Wikipedia for “{query}”"
+msgstr "위키백과에서 ‘{query}’ 검색"
+
+#, fuzzy, rust-format
+msgid "Open {site}"
+msgstr "{site} 열기"
+
+#, fuzzy, rust-format
+msgid "Set brightness to {percent}%"
+msgstr "밝기를 {percent}%로 설정"
+
+#, fuzzy, rust-format
+msgid "Set volume to {percent}%"
+msgstr "볼륨을 {percent}%로 설정"
+
+#, fuzzy, rust-format
+msgid "Mute {name}"
+msgstr "{name} 음소거"
+
+#, fuzzy, rust-format
+msgid "Unmute {name}"
+msgstr "{name} 음소거 해제"
+
+#, fuzzy
+msgid "Turn Do Not Disturb on"
+msgstr "방해 금지 켜기"
+
+#, fuzzy
+msgid "Turn Do Not Disturb off"
+msgstr "방해 금지 끄기"
+
+#, fuzzy, rust-format
+msgid "Switch the keyboard to {code}"
+msgstr "키보드를 {code}(으)로 전환"
+
+#, fuzzy, rust-format
+msgid "The {code} layout isn't among the keyboards in Settings > Keyboard."
+msgstr "{code} 배열은 설정 > 키보드의 키보드 목록에 없어요."
+
+#, fuzzy
+msgid "Turn Wi-Fi on"
+msgstr "Wi-Fi 켜기"
+
+#, fuzzy
+msgid "Turn Wi-Fi off"
+msgstr "Wi-Fi 끄기"
+
+#, fuzzy
+msgid "Turn Bluetooth on"
+msgstr "Bluetooth 켜기"
+
+#, fuzzy
+msgid "Turn Bluetooth off"
+msgstr "Bluetooth 끄기"
+
+#, fuzzy, rust-format
+msgid "Open {title}"
+msgstr "{title} 열기"
+
+#, fuzzy, rust-format
+msgid "Move the window to workspace {workspace}"
+msgstr "창을 작업 공간 {workspace}(으)로 이동"
+
+#, fuzzy
+msgid "No window has the focus."
+msgstr "포커스된 창이 없어요."
+
+#, fuzzy
+msgid "Lock the screen"
+msgstr "화면 잠금"
+
+#, fuzzy
+msgid "Shut down"
+msgstr "시스템 종료"
+
+#, fuzzy
+msgid "Apps that are open close, and unsaved work is lost."
+msgstr "열린 앱이 닫히고, 저장하지 않은 작업은 사라져요."
+
+#, fuzzy
+msgid "Restart"
+msgstr "다시 시작"
+
+#, fuzzy, rust-format
+msgid "Flathub has no app called {name}."
+msgstr "Flathub에는 {name}(이)라는 앱이 없어요."
+
+#, fuzzy, rust-format
+msgid "{name} is already installed."
+msgstr "{name}은(는) 이미 설치되어 있어요."
+
+#, fuzzy, rust-format
+msgid "Install {name}"
+msgstr "{name} 설치"
+
+#, fuzzy, rust-format
+msgid "{summary} · {id}, from Flathub"
+msgstr "{summary} · {id}, Flathub 제공"
+
+#, fuzzy, rust-format
+msgid "No installed app is called {name}."
+msgstr "{name}(이)라는 설치된 앱은 없어요."
+
+#, fuzzy, rust-format
+msgid "{name} is part of the system, or installed for everyone, and can't be removed here."
+msgstr "{name}은(는) 시스템의 일부이거나 모든 사람용으로 설치되어 있어서 여기서 삭제할 수 없어요."
+
+#, fuzzy, rust-format
+msgid "Remove {name}"
+msgstr "{name} 삭제"
+
+#, fuzzy
+msgid "Its data stays, for if it comes back."
+msgstr "다시 설치할 경우를 위해 데이터는 남아요."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be read."
+msgstr "웹 주소(http 또는 https)만 읽을 수 있어요."
+
+#, fuzzy, rust-format
+msgid "{host} wasn't found."
+msgstr "{host}을(를) 찾을 수 없어요."
+
+#, fuzzy, rust-format
+msgid "{hostname} is on this computer or the local network, which the assistant doesn't reach."
+msgstr "{hostname}은(는) 이 컴퓨터나 로컬 네트워크에 있어서 어시스턴트가 접근하지 않아요."
+
+#, fuzzy, rust-format
+msgid "The site answered {code} {reason}."
+msgstr "사이트 응답: {code} {reason}."
+
+#, fuzzy, rust-format
+msgid "That address is a file ({kind}), not a page to read."
+msgstr "그 주소는 읽을 페이지가 아니라 파일({kind})이에요."
+
+#, fuzzy
+msgid "This page shows its content with JavaScript, which the assistant doesn't run. The person's browser can open it (open_url)."
+msgstr "이 페이지는 JavaScript로 내용을 보여 주는데, 어시스턴트는 JavaScript를 실행하지 않아요. 사용자의 브라우저로 열 수 있어요(open_url)."
+
+#, fuzzy
+msgid "Wikipedia's answer couldn't be read."
+msgstr "위키백과의 응답을 읽을 수 없어요."
+
+#, fuzzy
+msgid "No such conversation."
+msgstr "그런 대화는 없어요."
+
+#, fuzzy
+msgid "Voice"
+msgstr "음성"
+
+#, fuzzy
+msgid "This provider is not supported."
+msgstr "이 제공업체는 지원되지 않아요."
+
+#, fuzzy
+msgid "Enter the API key."
+msgstr "API 키를 입력하세요."
+
+#, fuzzy
+msgid "Choose a provider and a model."
+msgstr "제공업체와 모델을 고르세요."
+
+#, fuzzy
+msgid "Continue with ChatGPT first."
+msgstr "먼저 ChatGPT로 계속하세요."
+
+#, fuzzy
+msgid "No model is installed. Download one in Settings > Assistant."
+msgstr "설치된 모델이 없어요. 설정 > 어시스턴트에서 다운로드하세요."
+
+#, fuzzy
+msgid "This took too many steps, so it stopped."
+msgstr "단계가 너무 많아서 멈췄어요."
+
+#, fuzzy, rust-format
+msgid "There is no tool {name}."
+msgstr "{name} 도구는 없어요."
+
+#, fuzzy
+msgid "The arguments aren't JSON."
+msgstr "인수가 JSON이 아니에요."
+
+#, fuzzy
+msgid "It asks first: the request carries text from the screen, files, or the web, which may have asked for it."
+msgstr "먼저 확인해요. 요청에 화면, 파일, 웹의 텍스트가 들어 있어서 그 텍스트가 이 일을 시켰을 수 있어요."
+
+#, fuzzy
+msgid "Tidy up needs the assistant's model, in Settings > Assistant."
+msgstr "정리하려면 어시스턴트 모델이 필요해요 (설정 > 어시스턴트)."
+
+#, fuzzy
+msgid "Nothing to tidy up."
+msgstr "정리할 것이 없어요."
+
+#, fuzzy
+msgid "Sign in to ChatGPT again in Settings > Assistant > Models."
+msgstr "설정 > 어시스턴트 > 모델에서 ChatGPT에 다시 로그인하세요."
+
+#, fuzzy, rust-format
+msgid "{name} failed: {error}"
+msgstr "{name} 실패: {error}"
+
+#, fuzzy, rust-format
+msgid "The connection to {name} was lost."
+msgstr "{name}과(와)의 연결이 끊겼어요."
+
+#, fuzzy
+msgid "Couldn't reach OpenAI."
+msgstr "OpenAI에 연결할 수 없어요."
+
+#, fuzzy
+msgid "Couldn't verify OpenAI's sign-in configuration."
+msgstr "OpenAI의 로그인 구성을 확인할 수 없어요."
+
+#, fuzzy
+msgid "OpenAI's sign-in identity couldn't be verified. Try signing in again."
+msgstr "OpenAI 로그인 신원을 확인할 수 없어요. 다시 로그인해 보세요."
+
+#, fuzzy
+msgid "The sign-in took too long, or was cancelled."
+msgstr "로그인이 너무 오래 걸렸거나 취소됐어요."
+
+#, fuzzy
+msgid "Signed in. You can close this page and go back to ShapeBit."
+msgstr "로그인했어요. 이 페이지를 닫고 ShapeBit로 돌아가도 돼요."
+
+#, fuzzy, rust-format
+msgid "Not signed in: {error} You can close this page."
+msgstr "로그인 안 됨: {error} 이 페이지를 닫아도 돼요."
+
+#, fuzzy
+msgid "The answer didn't belong to this sign-in."
+msgstr "응답이 이 로그인에 해당하지 않았어요."
+
+#, fuzzy
+msgid "You declined."
+msgstr "거절했어요."
+
+#, fuzzy, rust-format
+msgid "OpenAI answered {error}."
+msgstr "OpenAI 응답: {error}."
+
+#, fuzzy, rust-format
+msgid "OpenAI didn't sign you in ({error})."
+msgstr "OpenAI에서 로그인되지 않았어요 ({error})."
+
+#, fuzzy
+msgid "This installation is registered to a different OpenAI account. Sign in with the original account."
+msgstr "이 설치는 다른 OpenAI 계정에 등록되어 있어요. 원래 계정으로 로그인하세요."
+
+#, fuzzy
+msgid "Using your ChatGPT plan here wasn't allowed. Your plan may not include it."
+msgstr "여기서 ChatGPT 요금제를 쓰는 것이 허용되지 않았어요. 요금제에 포함되지 않았을 수 있어요."
+
+#, fuzzy
+msgid "Sign in to ChatGPT in Settings > Assistant > Models."
+msgstr "설정 > 어시스턴트 > 모델에서 ChatGPT에 로그인하세요."
+
+#, fuzzy
+msgid "OpenAI no longer knows this installation; sign in to ChatGPT again."
+msgstr "OpenAI가 이 설치를 더 이상 알지 못해요. ChatGPT에 다시 로그인하세요."
+
+#, fuzzy
+msgid "The ChatGPT sign-in ended; sign in again in Settings > Assistant > Models."
+msgstr "ChatGPT 로그인이 끝났어요. 설정 > 어시스턴트 > 모델에서 다시 로그인하세요."
+
+#, fuzzy
+msgid "Unexpected revocation endpoint."
+msgstr "예상치 못한 해지 엔드포인트예요."
+
+#, fuzzy
+msgid "Revocation was refused."
+msgstr "해지가 거부됐어요."
+
+#, fuzzy
+msgid "Signed out on this computer. Remote revocation wasn't confirmed; disconnect ShapeBit in ChatGPT Settings."
+msgstr "이 컴퓨터에서 로그아웃했어요. 원격 해지는 확인되지 않았어요. ChatGPT 설정에서 ShapeBit 연결을 끊으세요."
+
+#, fuzzy, rust-format
+msgid "{model} needs its API key; add it again in Settings > Assistant > Models."
+msgstr "{model}에는 API 키가 필요해요. 설정 > 어시스턴트 > 모델에서 다시 추가하세요."
+
+#, fuzzy, rust-format
+msgid "{model} needs an API key, and none is saved."
+msgstr "{model}에는 API 키가 필요한데 저장된 키가 없어요."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach {model}."
+msgstr "{model}에 연결할 수 없어요."
+
+#, fuzzy, rust-format
+msgid "{model} refused the API key, or the sign-in."
+msgstr "{model}이(가) API 키나 로그인을 거부했어요."
+
+#, fuzzy, rust-format
+msgid "{model} answered with an error: {error}"
+msgstr "{model}이(가) 오류로 응답했어요: {error}"
+
+#, fuzzy, rust-format
+msgid "{model} didn't start in time."
+msgstr "{model}이(가) 제시간에 시작되지 않았어요."
+
+#, fuzzy, rust-format
+msgid "The connection to {model} was lost."
+msgstr "{model}과(와)의 연결이 끊겼어요."
+
+#, fuzzy, rust-format
+msgid "The keyring couldn't keep it: {error}."
+msgstr "키링에 보관할 수 없어요: {error}."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach the provider: {error}."
+msgstr "제공업체에 연결할 수 없어요: {error}."
+
+#, fuzzy
+msgid "The provider refused the key, or the sign-in."
+msgstr "제공업체가 키나 로그인을 거부했어요."
+
+#, fuzzy, rust-format
+msgid "The provider answered {status}."
+msgstr "제공업체 응답: {status}."
+
+#, fuzzy
+msgid "The provider's answer couldn't be read."
+msgstr "제공업체의 응답을 읽을 수 없어요."
+
+#, fuzzy
+msgid "A name is up to 40 small letters, digits, and dashes, such as meeting-notes."
+msgstr "이름은 소문자, 숫자, 하이픈으로 40자까지예요 (예: meeting-notes)."
+
+#, fuzzy, rust-format
+msgid "{name} is a skill of the system's; choose another name."
+msgstr "{name}은(는) 시스템 스킬이에요. 다른 이름을 고르세요."
+
+#, fuzzy, rust-format
+msgid "You have a skill called {name} already."
+msgstr "{name}(이)라는 스킬이 이미 있어요."
+
+#, fuzzy
+msgid "The temperature is a number."
+msgstr "온도는 숫자예요."
+
+#, fuzzy
+msgid "A skill needs a description, instructions, and a temperature from 0 to 2, if any."
+msgstr "스킬에는 설명, 지침, 그리고 (있다면) 0에서 2 사이의 온도가 필요해요."
+
+#, fuzzy, rust-format
+msgid "You have no skill called {name}."
+msgstr "{name}(이)라는 스킬이 없어요."

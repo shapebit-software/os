@@ -1,0 +1,4 @@
+module qs.themes
+ThemesPage ThemesPage.qml
+ThemeTile ThemeTile.qml
+singleton ThemeSettings ThemeSettings.qml

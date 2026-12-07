@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "about|"
+msgid "About"
+msgstr "Tentang"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Device name"
+msgstr "Nama perangkat"
+
+#, fuzzy
+msgctxt "about|"
+msgid "As other devices see it, such as over Bluetooth; needs an administrator"
+msgstr "Seperti yang dilihat perangkat lain, misalnya lewat Bluetooth; perlu administrator"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Model"
+msgstr "Model"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Processor"
+msgstr "Prosesor"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Memory"
+msgstr "Memori"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Graphics"
+msgstr "Grafis"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Storage"
+msgstr "Penyimpanan"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is full"
+msgstr "Disk penuh"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Files can't be saved until you empty the trash or remove what you don't need."
+msgstr "File tidak bisa disimpan sampai kamu mengosongkan tempat sampah atau menghapus yang tidak diperlukan."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is almost full"
+msgstr "Disk hampir penuh"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "Only %1 left. Empty the trash or remove what you don't need."
+msgstr "Tersisa hanya %1. Kosongkan tempat sampah atau hapus yang tidak diperlukan."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is getting full"
+msgstr "Disk mulai penuh"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 left. Empty the trash or remove what you don't need."
+msgstr "Tersisa %1. Kosongkan tempat sampah atau hapus yang tidak diperlukan."
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 free of %2"
+msgstr "%1 kosong dari %2"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Show"
+msgstr "Tampilkan"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System"
+msgstr "Sistem"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy details"
+msgstr "Salin detail"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The device, its parts, and the system, as text, for a bug report"
+msgstr "Perangkat, komponennya, dan sistem, sebagai teks, untuk laporan bug"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy"
+msgstr "Salin"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Security"
+msgstr "Keamanan"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+#, fuzzy
+msgctxt "about|"
+msgid "On: the computer starts only signed systems"
+msgstr "Aktif: komputer hanya memulai sistem yang ditandatangani"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
+msgstr "Nonaktif: aktifkan di pengaturan firmware, agar tidak ada yang lain berjalan menggantikan ShapeBit"
+
+#, fuzzy
+msgctxt "about|"
+msgid "This computer has none"
+msgstr "Komputer ini tidak memilikinya"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System files"
+msgstr "Berkas sistem"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Sealed: every file of the system is checked against the signed image as it is read"
+msgstr "Tersegel: setiap berkas sistem diperiksa terhadap image yang ditandatangani saat dibaca"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not sealed: this build's files are not checked"
+msgstr "Tidak tersegel: berkas build ini tidak diperiksa"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Your home"
+msgstr "Folder rumahmu"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Encrypted with your password: while you are signed out, no one can read it"
+msgstr "Dienkripsi dengan kata sandimu: selama kamu keluar, tidak ada yang bisa membacanya"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not encrypted"
+msgstr "Tidak dienkripsi"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Free"
+msgstr "Kosong"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 of %2 on this computer's disk"
+msgstr "%1 dari %2 di disk komputer ini"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Apps"
+msgstr "Aplikasi"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1; parts no app uses go with the daily updates"
+msgstr "%1; bagian yang tidak dipakai aplikasi mana pun dihapus bersama pembaruan harian"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Manage"
+msgstr "Kelola"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Extras"
+msgstr "Tambahan"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1, such as the assistant's models, for everyone on this computer"
+msgstr "%1, seperti model asisten, untuk semua orang di komputer ini"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Trash"
+msgstr "Tempat sampah"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Empty"
+msgstr "Kosongkan"

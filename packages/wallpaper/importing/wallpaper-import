@@ -1,0 +1,219 @@
+#!/usr/bin/python3
+"""The person's own wallpapers, in their folder, /var/lib/wallpaper/USER,
+where the login screen reads them too: a picture, PNG or JPEG, in pictures/,
+and an adaptive wallpaper, a folder with a wallpaper.json, that file itself,
+or a .zip of one, in packages/, each checked as the system's are (manifest.py), with previews
+of its pictures in previews/ and the index of them all, mine.json, in the
+format of the system's (backgrounds.json), its files by their paths from /.
+Settings > Desktop > Wallpapers runs it, as the person. It prints one line
+of JSON: { "name": NAME } of the one added or removed, or { "error": WHAT }.
+
+Usage: wallpaper-import FOLDER add PATH
+       wallpaper-import FOLDER remove NAME"""
+
+import json
+import pathlib
+import re
+import shutil
+import sys
+import tempfile
+import zipfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+# Beside it in the source tree; installed, in its own folder.
+for place in (HERE.parent / "manifest", pathlib.Path("/usr/libexec/desktop/wallpaper")):
+    if (place / "manifest.py").is_file():
+        sys.path.insert(0, str(place))
+        break
+import manifest  # noqa: E402
+
+try:
+    from desktop_translations import Translator
+except ImportError:  # without shapebit-language, as in its tests: English
+    Translator = None
+_ = Translator("wallpaper").gettext if Translator else str
+
+# How large what the person adds may be.
+PICTURE_LIMIT = 50 * 1024 * 1024
+PACKAGE_LIMIT = 500 * 1024 * 1024
+PACKAGE_FILES = 2000
+
+
+class Refused(Exception):
+    pass
+
+
+def name_of(stem, taken):
+    """A name for what is added, from its file's: lowercase words joined by
+    hyphens, and one that is not taken yet."""
+    base = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-") or "wallpaper"
+    name, n = base, 1
+    while name in taken:
+        n += 1
+        name = f"{base}-{n}"
+    return name
+
+
+def size_of(folder):
+    return sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())
+
+
+def readable(path):
+    """Whether a file is a picture Pillow can read, whatever its name says."""
+    from PIL import Image
+    try:
+        with Image.open(path) as picture:
+            picture.verify()
+        return True
+    except Exception:
+        return False
+
+
+def load(folder):
+    path = folder / "mine.json"
+    try:
+        index = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        index = {}
+    index.setdefault("version", 1)
+    index.setdefault("pictures", {})
+    index.setdefault("adaptive", {})
+    return index
+
+
+def save(folder, index):
+    part = folder / "mine.json.part"
+    part.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+    part.replace(folder / "mine.json")
+
+
+def add_picture(folder, index, path):
+    if path.stat().st_size > PICTURE_LIMIT:
+        raise Refused(_("{name} is larger than 50 MB").format(name=path.name))
+    if not readable(path):
+        raise Refused(_("{name} is not a picture that can be shown").format(name=path.name))
+    name = name_of(path.stem, set(index["pictures"]) | set(index["adaptive"]))
+    target = folder / "pictures" / f"{name}{path.suffix.lower()}"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(path, target)
+    preview = folder / "previews" / "pictures" / f"{name}.jpg"
+    manifest.preview(target, preview)
+    index["pictures"][name] = {"title": manifest.title(path.stem), "file": str(target),
+                               "preview": str(preview), "edges": manifest.edges(target)}
+    return name
+
+
+def package_root(path, scratch):
+    """The folder of an adaptive wallpaper: the one given, or what a .zip
+    holds, at its top or in its one folder."""
+    if path.is_dir():
+        return path, path.name
+    with zipfile.ZipFile(path) as archive:
+        members = archive.infolist()
+        if len(members) > PACKAGE_FILES:
+            raise Refused(_("{name} has more than {count} files").format(name=path.name, count=PACKAGE_FILES))
+        if sum(m.file_size for m in members) > PACKAGE_LIMIT:
+            raise Refused(_("{name} is larger than 500 MB unpacked").format(name=path.name))
+        for member in members:
+            parts = pathlib.PurePosixPath(member.filename).parts
+            if member.filename.startswith("/") or ".." in parts or (member.external_attr >> 16) & 0o170000 == 0o120000:
+                raise Refused(_("{name} has a file outside its folder: {filename}").format(name=path.name, filename=member.filename))
+        archive.extractall(scratch)
+    if (scratch / "wallpaper.json").is_file():
+        return scratch, path.stem
+    folders = [p for p in scratch.iterdir() if p.is_dir()]
+    if len(folders) == 1 and (folders[0] / "wallpaper.json").is_file():
+        return folders[0], folders[0].name
+    raise Refused(_("{name} has no wallpaper.json").format(name=path.name))
+
+
+def add_package(folder, index, path):
+    with tempfile.TemporaryDirectory(dir=folder) as scratch:
+        root, stem = package_root(path, pathlib.Path(scratch) / "unpacked")
+        if size_of(root) > PACKAGE_LIMIT:
+            raise Refused(_("{name} is larger than 500 MB").format(name=path.name))
+        try:
+            wallpaper = manifest.read(root)
+        except manifest.Mistake as mistake:
+            raise Refused(str(mistake)) from None
+        for state in wallpaper["states"]:
+            for key in ("image", "poster", "animation"):
+                if key in state and not readable(root / state[key]):
+                    raise Refused(_("{name} is not a picture that can be shown").format(name=state[key]))
+        name = name_of(stem, set(index["pictures"]) | set(index["adaptive"]))
+        target = folder / "packages" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(root, target, ignore=shutil.ignore_patterns(".*"))
+    for layer in wallpaper.get("layers", []):
+        layer["image"] = str(target / layer["image"])
+    for rule in wallpaper.get("transitions", {}).get("between", []):
+        if "video" in rule:
+            rule["video"] = str(target / rule["video"])
+    for state in wallpaper["states"]:
+        motion = {kind: state.pop(kind) for kind in ("animation", "video") if kind in state}
+        previews = folder / "previews" / "packages" / name
+        # A still: its picture, its poster, or one made from its first frame.
+        try:
+            made = manifest.still(target, {**state, **motion}, previews / f"{state['id']}-poster.png")
+        except manifest.Mistake as mistake:
+            shutil.rmtree(target, ignore_errors=True)
+            raise Refused(str(mistake)) from None
+        image = made or target / state.pop("image")
+        state.pop("poster", None)
+        preview = previews / f"{state['id']}.jpg"
+        manifest.preview(image, preview)
+        state.update({"file": str(image), "preview": str(preview), "edges": manifest.edges(image)})
+        for kind, file in motion.items():
+            state["motion"] = {"kind": kind, "file": str(target / file)}
+    index["adaptive"][name] = wallpaper
+    return name
+
+
+def add(folder, path):
+    folder, path = pathlib.Path(folder), pathlib.Path(path)
+    # A file chooser picks files: an adaptive wallpaper by its manifest.
+    if path.name == "wallpaper.json":
+        path = path.parent
+    if not path.exists():
+        raise Refused(_("there is no {path}").format(path=path))
+    index = load(folder)
+    if path.is_dir() or path.suffix.lower() == ".zip":
+        name = add_package(folder, index, path)
+    elif path.suffix.lower() in manifest.KINDS:
+        name = add_picture(folder, index, path)
+    else:
+        raise Refused(_("{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json").format(name=path.name))
+    save(folder, index)
+    return name
+
+
+def remove(folder, name):
+    folder = pathlib.Path(folder)
+    index = load(folder)
+    if name in index["pictures"]:
+        for key in ("file", "preview"):
+            pathlib.Path(index["pictures"][name][key]).unlink(missing_ok=True)
+        del index["pictures"][name]
+    elif name in index["adaptive"]:
+        shutil.rmtree(folder / "packages" / name, ignore_errors=True)
+        shutil.rmtree(folder / "previews" / "packages" / name, ignore_errors=True)
+        del index["adaptive"][name]
+    else:
+        raise Refused(_("there is no wallpaper {name}").format(name=name))
+    save(folder, index)
+    return name
+
+
+def main(args):
+    if len(args) != 3 or args[1] not in ("add", "remove"):
+        sys.exit(__doc__)
+    try:
+        name = (add if args[1] == "add" else remove)(args[0], args[2])
+        print(json.dumps({"name": name}))
+    except (Refused, OSError, zipfile.BadZipFile) as error:
+        print(json.dumps({"error": str(error)}))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

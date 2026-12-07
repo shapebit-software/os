@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in tr, and its style (packages/language/README.md).
+# Address: sen (informal).
+# Buttons and menu items: the imperative (Yükle, Kaldır).
+# Typography: “ ” quotes; suffixes after names with an apostrophe (ShapeBit'i).
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Ayarlar
+Workspace	çalışma alanı
+Window	pencere
+App	uygulama
+Extension	eklenti
+Extras	ekstralar
+Wallpaper	duvar kâğıdı
+Theme	tema
+Appearance	görünüm
+Dock	dock
+Panel	panel
+Assistant	asistan
+Model (AI)	model
+Skill (of the assistant)	beceri
+Downloads	indirilenler
+Capture (screenshots and recordings)	yakalama
+Screenshot	ekran görüntüsü
+Recording	kayıt
+Dictation	dikte
+Accessibility	erişilebilirlik
+Screen reader	ekran okuyucu
+On-screen keyboard	ekran klavyesi
+Do Not Disturb	Rahatsız Etme
+Notification	bildirim
+Lock (the screen)	kilitle
+Sign in	oturum aç
+Sign out	oturumu kapat
+Restart	yeniden başlat
+Shut down	kapat
+Update	güncelleme
+Install	yükle
+Remove	kaldır
+Password	parola
+Recovery key	kurtarma anahtarı
+Administrator	yönetici
+Account	hesap
+Keyboard layout	klavye düzeni
+Language & Region	Dil ve Bölge
+Formats	biçimler
+Device	aygıt
+Disk	disk
+Your home (folder)	ev klasörün
+Trash	çöp kutusu
+Clipboard	pano
+Permission	izin
+Default	varsayılan
+Computer	bilgisayar
+Installer	kurulum programı

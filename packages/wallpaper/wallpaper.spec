@@ -1,0 +1,79 @@
+# The wallpaper: the pictures and gradients, and each person's choice, which
+# the shell, the login screen, and the installer show.
+Name:           shapebit-wallpaper
+Version:        %{?image_version}%{!?image_version:0}
+Release:        1%{?dist}
+Summary:        The wallpaper: its pictures and gradients, and each person's choice
+License:        GPL-3.0-or-later AND MIT AND CC-BY-SA-4.0
+URL:            https://github.com/shapebit-software/os
+Vendor:         ShapeBit
+Source0:        wallpaper.tar.gz
+BuildArch:      noarch
+BuildRequires:  make
+# Its helpers' catalogs, compiled (msgfmt).
+BuildRequires:  gettext
+# Its catalogs, compiled (lrelease).
+BuildRequires:  qt6-linguist
+# Checks the wallpapers, makes the pictures JPEGs, and measures them
+# (pictures/build.py).
+BuildRequires:  python3-pillow
+BuildRequires:  python3-jsonschema
+# The posters of videos, their first frames.
+BuildRequires:  ffmpeg-free
+# The marks it is measured against (the QML module Themes).
+Requires:       shapebit-themes = %{version}-%{release}
+
+%description
+The wallpapers to choose from, pictures and gradients, with Winter by
+default; Wallpaper, the QML module that draws them; and the folder of each
+person's choice, /var/lib/wallpaper/USER, which the login screen reads, made
+theirs at their sign-in.
+
+%package shell
+Summary:        The wallpaper in the shell: below every window, and its settings
+License:        GPL-3.0-or-later AND MIT
+Requires:       %{name} = %{version}-%{release}
+# Its helpers' words in the person's language (desktop_translations).
+Requires:       shapebit-language = %{version}-%{release}
+Requires:       shapebit-shell = %{version}-%{release}
+# Adding the person's own wallpapers (importing/wallpaper-import): their
+# manifests' checks, previews, and measures.
+Requires:       python3
+Requires:       python3-jsonschema
+Requires:       python3-pillow
+# The clips of transitions and the videos of states (Wallpaper/Clip.qml,
+# Loop.qml), WebM; and animations, WebP.
+Requires:       qt6-qtmultimedia
+Requires:       qt6-qtimageformats
+Provides:       shell-extension(wallpaper)
+
+%description shell
+The wallpaper below every window, and its choice in Settings > Appearance, the
+shell extension qs.wallpaper: apart, so that the login screen and the
+installer's medium have the wallpapers without the shell.
+
+%prep
+%autosetup -n wallpaper
+
+%install
+%make_install
+
+%files
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
+%license LICENSES/CC-BY-SA-4.0.txt
+%{_datadir}/desktop/backgrounds/
+%{_prefix}/lib64/qt6/qml/Wallpaper/
+%{_libexecdir}/desktop/wallpaper-folder
+%{_prefix}/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf
+%{_prefix}/lib/tmpfiles.d/wallpaper.conf
+
+%files shell
+%license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/MIT.txt
+%{_datadir}/desktop/shell/wallpaper/
+%{_datadir}/desktop/shell/extensions/wallpaper.qml
+%{_datadir}/desktop/locale/*/LC_MESSAGES/wallpaper.mo
+%{_datadir}/desktop/translations/*/wallpaper.qm
+%{_libexecdir}/desktop/wallpaper-import
+%{_libexecdir}/desktop/wallpaper/

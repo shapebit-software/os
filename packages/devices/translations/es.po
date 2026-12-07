@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: es\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "Carga completa"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "%1 para la carga completa"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "Cargando"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "Quedan %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "Ahorro de energía"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "Más duración de la batería"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "Velocidad y duración de la batería"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "Rendimiento"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "Lo más rápido, consume más energía"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1 h %2 min"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1 min"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "Pantalla integrada"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "Principal"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "También en %1"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "Pantalla integrada"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "Horizontal"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "Vertical"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "Horizontal, invertida"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "Vertical, invertida"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "Brillo"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "Batería"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "Dentro del icono de la batería"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "Pantalla"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "Disposición"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "Arrastra las pantallas a donde están; haz clic en una para cambiarla abajo"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "Pantalla principal"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "Donde empieza la sesión, con su primer espacio de trabajo y el puntero"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "La que cambian los ajustes de abajo"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "Resolución"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "Escala"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "Tamaño del texto y de la interfaz"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "Rotación"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "Cómo está colocada la pantalla"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "Frecuencia de actualización"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "Duplicar"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "Mostrar en %1 lo que muestra otra pantalla"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "Ratón y panel táctil"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "Ratón"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "Botón principal"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "El botón que hace clic; el otro abre menús"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "Panel táctil"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "Con un ratón conectado"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "El panel táctil sigue activo, o se desactiva hasta que se quite el ratón"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "Tocar para hacer clic"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "Un toque en el panel táctil hace clic"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "Desplazamiento natural del panel táctil"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "El contenido se mueve con los dedos"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "Velocidad del panel táctil"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "La rapidez con que se mueve el puntero"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "Desplazamiento natural del ratón"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "El contenido se mueve con la rueda"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "Velocidad del ratón"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "Energía"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "Modo de energía"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "Botón de encendido"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "Muestra el menú del sistema; en la pantalla de bloqueo, suspende"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "Suspende el equipo"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "Apaga el equipo enseguida"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "Menú del sistema"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "Suspender"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "Apagar"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "Limitar la carga"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "Deja de cargar en torno al 80 %, para que la batería dure más años"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "Botón de encendido"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%1 %"

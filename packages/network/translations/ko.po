@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Disconnect"
+msgstr "연결 해제"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Join"
+msgstr "참가"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Unmark metered"
+msgstr "데이터 제한 해제"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Mark metered"
+msgstr "데이터 제한으로 표시"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Forget"
+msgstr "삭제"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Password"
+msgstr "비밀번호"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for networks…"
+msgstr "네트워크를 찾는 중…"
+
+#, fuzzy
+msgctxt "ConnectionsPage|"
+msgid "Looking for devices…"
+msgstr "장치를 찾는 중…"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Off"
+msgstr "꺼짐"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "Not connected"
+msgstr "연결 안 됨"
+
+#, fuzzy
+msgctxt "Connectivity|"
+msgid "On"
+msgstr "켜짐"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Sign in to the network"
+msgstr "네트워크에 로그인"
+
+#, fuzzy, qt-format
+msgctxt "NetworkPanel|"
+msgid "%1 asks you to sign in on its page"
+msgstr "%1에서 페이지 로그인을 요청해요"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "This network"
+msgstr "이 네트워크"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Ethernet"
+msgstr "이더넷"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Connected"
+msgstr "연결됨"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Disconnected"
+msgstr "연결 끊김"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "Looking for devices…"
+msgstr "장치를 찾는 중…"
+
+#, fuzzy
+msgctxt "NetworkPanel|"
+msgid "No network devices"
+msgstr "네트워크 장치 없음"
+
+#, fuzzy
+msgctxt "NetworkStep|"
+msgid "This computer has no Wi-Fi. Plug in a network cable to connect."
+msgstr "이 컴퓨터에는 Wi-Fi가 없어요. 연결하려면 네트워크 케이블을 꽂으세요."
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Password"
+msgstr "비밀번호"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Join"
+msgstr "참가"
+
+#, fuzzy
+msgctxt "WifiList|"
+msgid "Looking for networks…"
+msgstr "네트워크를 찾는 중…"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi & Network"
+msgstr "Wi-Fi 및 네트워크"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Ethernet"
+msgstr "이더넷"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wired connection"
+msgstr "유선 연결"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Wi-Fi networks"
+msgstr "Wi-Fi 네트워크"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join, disconnect, or forget networks"
+msgstr "네트워크 참가, 연결 해제, 삭제"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Manage"
+msgstr "관리"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Bluetooth devices"
+msgstr "Bluetooth 장치"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Pair, connect, or forget devices"
+msgstr "장치 페어링, 연결, 삭제"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Network"
+msgstr "네트워크"
+
+#, fuzzy
+msgctxt "network|"
+msgid "Connect to the internet"
+msgstr "인터넷에 연결"
+
+#, fuzzy
+msgctxt "network|"
+msgid "You're connected."
+msgstr "연결됐어요."
+
+#, fuzzy
+msgctxt "network|"
+msgid "Join a Wi-Fi network to install a browser. You can do it later from the network panel."
+msgstr "브라우저를 설치하려면 Wi-Fi 네트워크에 참가하세요. 나중에 네트워크 패널에서 해도 돼요."

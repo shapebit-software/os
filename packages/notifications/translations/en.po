@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: en\n"
+"X-Qt-Contexts: true\n"
+
+#, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] ""
+msgstr[1] ""

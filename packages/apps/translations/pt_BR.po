@@ -1,0 +1,643 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Built in"
+msgstr "Integrado"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "For everyone"
+msgstr "Para todos"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Remove"
+msgstr "Remover"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Install"
+msgstr "Instalar"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't remove it: %1"
+msgstr "Não foi possível removê-lo: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't install it: %1"
+msgstr "Não foi possível instalá-lo: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Remove %1?"
+msgstr "Remover %1?"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "this app"
+msgstr "este aplicativo"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Also delete its data and settings"
+msgstr "Também excluir seus dados e configurações"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Can reach"
+msgstr "Pode acessar"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "License"
+msgstr "Licença"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Website"
+msgstr "Site"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Notifications"
+msgstr "Notificações"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Banners, only the notifications' panel, or none"
+msgstr "Banners, só o painel de notificações, ou nenhuma"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Checking…"
+msgstr "Verificando…"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Couldn't be checked"
+msgstr "Não foi possível verificar"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Nothing beyond its own window"
+msgstr "Nada além da própria janela"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Permissions"
+msgstr "Permissões"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Starts at sign-in"
+msgstr "Inicia ao entrar"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "It asked to, and runs in the background from then on"
+msgstr "Ele pediu, e a partir daí roda em segundo plano"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allowed"
+msgstr "Permitido"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Not allowed"
+msgstr "Não permitido"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Don't allow"
+msgstr "Não permitir"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allow"
+msgstr "Permitir"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Forget"
+msgstr "Esquecer"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Waiting"
+msgstr "Aguardando"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Apps couldn't be listed"
+msgstr "Não foi possível listar os aplicativos"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The list of apps couldn't be downloaded"
+msgstr "Não foi possível baixar a lista de aplicativos"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The search stopped"
+msgstr "A busca parou"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All"
+msgstr "Todos"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Games"
+msgstr "Jogos"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Graphics"
+msgstr "Gráficos"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Internet"
+msgstr "Internet"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Media"
+msgstr "Mídia"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Office"
+msgstr "Escritório"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Development"
+msgstr "Desenvolvimento"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Education"
+msgstr "Educação"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Science"
+msgstr "Ciência"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "System"
+msgstr "Sistema"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Utilities"
+msgstr "Utilitários"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Search"
+msgstr "Buscar"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All apps"
+msgstr "Todos os aplicativos"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Installed"
+msgstr "Instalados"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Default apps"
+msgstr "Aplicativos padrão"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Built in"
+msgstr "Integrado"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Install"
+msgstr "Instalar"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Remove"
+msgstr "Remover"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Getting the list of apps…"
+msgstr "Obtendo a lista de aplicativos…"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Looking…"
+msgstr "Procurando…"
+
+#, fuzzy, qt-format
+msgctxt "AppsPage|"
+msgid "No apps match “%1”"
+msgstr "Nenhum aplicativo corresponde a “%1”"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps here"
+msgstr "Nenhum aplicativo aqui"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps installed"
+msgstr "Nenhum aplicativo instalado"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Show more"
+msgstr "Mostrar mais"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Search apps"
+msgstr "Buscar aplicativos"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Previous page"
+msgstr "Página anterior"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Next page"
+msgstr "Próxima página"
+
+#, fuzzy, qt-format
+msgctxt "AppsPanel|"
+msgid "No apps match “%1”"
+msgstr "Nenhum aplicativo corresponde a “%1”"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Google, on Flathub · Google's terms apply"
+msgstr "Do Google, no Flathub · os termos do Google se aplicam"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Fedora"
+msgstr "Do Fedora"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Mozilla, on Flathub"
+msgstr "Da Mozilla, no Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From GNOME, on Flathub"
+msgstr "Do GNOME, no Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Text Editor"
+msgstr "Editor de texto"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Plain text and code"
+msgstr "Texto simples e código"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Image Viewer"
+msgstr "Visualizador de imagens"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Document Viewer"
+msgstr "Visualizador de documentos"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "PDF and other documents"
+msgstr "PDF e outros documentos"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Video Player"
+msgstr "Reprodutor de vídeo"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Audio Player"
+msgstr "Reprodutor de áudio"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Calculator"
+msgstr "Calculadora"
+
+#, fuzzy
+msgctxt "RecommendedBrowsers|"
+msgid "Installed · your default browser"
+msgstr "Instalado · seu navegador padrão"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Browser"
+msgstr "Navegador"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Web pages and links"
+msgstr "Páginas da web e links"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email"
+msgstr "E-mail"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email addresses that you click"
+msgstr "Endereços de e-mail em que você clica"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Music"
+msgstr "Música"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Songs and other sound"
+msgstr "Músicas e outros sons"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Videos"
+msgstr "Vídeos"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Films and clips"
+msgstr "Filmes e clipes"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Photos"
+msgstr "Fotos"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Pictures"
+msgstr "Imagens"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "PDF"
+msgstr "PDF"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Documents to read and print"
+msgstr "Documentos para ler e imprimir"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Apps"
+msgstr "Aplicativos"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Find, install, and remove apps"
+msgstr "Encontre, instale e remova aplicativos"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Open"
+msgstr "Abrir"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Default apps"
+msgstr "Aplicativos padrão"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "The apps that open links, email, music, videos, photos, and PDFs"
+msgstr "Os aplicativos que abrem links, e-mail, música, vídeos, fotos e PDFs"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Change"
+msgstr "Alterar"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "App details"
+msgstr "Detalhes do aplicativo"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Nothing to choose"
+msgstr "Nada para escolher"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Each kind of file and link has only one app that opens it"
+msgstr "Cada tipo de arquivo e link tem só um aplicativo que o abre"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Updated automatically every day"
+msgstr "Atualizado automaticamente todos os dias"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Choose a browser"
+msgstr "Escolha um navegador"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "It's installed for you and opens your links. You can change it later."
+msgstr "Ele é instalado para você e abre seus links. Você pode mudar depois."
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Recommended apps"
+msgstr "Aplicativos recomendados"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "These are installed for you. Turn off any you don't want."
+msgstr "Eles são instalados para você. Desative os que não quiser."
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Running in the background"
+msgstr "Rodando em segundo plano"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Camera"
+msgstr "Câmera"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Microphone"
+msgstr "Microfone"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Speakers"
+msgstr "Alto-falantes"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Location"
+msgstr "Localização"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screenshots"
+msgstr "Capturas de tela"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screen sharing"
+msgstr "Compartilhamento de tela"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Remote control"
+msgstr "Controle remoto"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Wallpaper"
+msgstr "Papel de parede"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Taking all keys"
+msgstr "Capturar todas as teclas"
+
+#, fuzzy
+msgid "Files"
+msgstr "Arquivos"
+
+#, fuzzy
+msgid "Browse and organize your files"
+msgstr "Navegue e organize seus arquivos"
+
+#, fuzzy
+msgid "Terminal"
+msgstr "Terminal"
+
+#, fuzzy
+msgid "Use the command line"
+msgstr "Use a linha de comando"
+
+#, fuzzy
+msgid "Network"
+msgstr "Rede"
+
+#, fuzzy
+msgid "Older display system (X11)"
+msgstr "Sistema de exibição antigo (X11)"
+
+#, fuzzy
+msgid "Sound and microphone"
+msgstr "Som e microfone"
+
+#, fuzzy
+msgid "System services"
+msgstr "Serviços do sistema"
+
+#, fuzzy
+msgid "Other apps' services"
+msgstr "Serviços de outros aplicativos"
+
+#, fuzzy
+msgid "SSH keys"
+msgstr "Chaves SSH"
+
+#, fuzzy
+msgid "Printers"
+msgstr "Impressoras"
+
+#, fuzzy
+msgid "All devices, including cameras"
+msgstr "Todos os dispositivos, incluindo câmeras"
+
+#, fuzzy
+msgid "Virtual machines"
+msgstr "Máquinas virtuais"
+
+#, fuzzy
+msgid "All your files"
+msgstr "Todos os seus arquivos"
+
+#, fuzzy
+msgid "The system's files"
+msgstr "Os arquivos do sistema"
+
+#, fuzzy
+msgid "The system's settings"
+msgstr "As configurações do sistema"
+
+#, fuzzy
+msgid "Your home folder"
+msgstr "Sua pasta pessoal"
+
+#, fuzzy
+msgid "The list of apps isn't available yet"
+msgstr "A lista de aplicativos ainda não está disponível"
+
+#, fuzzy
+msgid "Some of your folders"
+msgstr "Algumas das suas pastas"
+
+#, fuzzy
+msgid "Installing"
+msgstr "Instalando"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Instalando aplicativos ({number} de {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Atualizando aplicativos"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Removendo o que nenhum aplicativo usa"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Tornando-o o navegador padrão"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Removendo"

@@ -1,0 +1,6 @@
+{
+  "autolock": "5 min",
+  "screenOff": "10 min",
+  "suspendPluggedIn": "Never",
+  "suspendOnBattery": "15 min"
+}

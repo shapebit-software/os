@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Language: ru\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add a font"
+msgstr "Добавить шрифт"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add"
+msgstr "Добавить"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Fonts"
+msgstr "Шрифты"
+
+#, fuzzy, qt-format
+msgctxt "Fonts|"
+msgid "%1 is added"
+msgstr "%1 добавлен"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "That is not a font file"
+msgstr "Это не файл шрифта"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Could not add it"
+msgstr "Не удалось добавить"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Interface"
+msgstr "Интерфейс"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Menus, buttons, and labels of the shell and apps"
+msgstr "Меню, кнопки и подписи рабочего стола и приложений"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Sans-serif"
+msgstr "Без засечек"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for sans-serif, such as many web pages"
+msgstr "Текст, которому нужен шрифт без засечек, например многие веб-страницы"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Serif"
+msgstr "С засечками"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for serif, such as books and articles"
+msgstr "Текст, которому нужен шрифт с засечками, например книги и статьи"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Monospace"
+msgstr "Моноширинный"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Terminals and code"
+msgstr "Терминалы и код"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Fonts"
+msgstr "Шрифты"
+
+#, fuzzy, qt-format
+msgctxt "fonts|"
+msgid "Default (%1)"
+msgstr "По умолчанию (%1)"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add a font"
+msgstr "Добавить шрифт"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "A font file of your own, for you only; apps see it as they start"
+msgstr "Свой файл шрифта, только для тебя; приложения видят его при запуске"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add…"
+msgstr "Добавить…"

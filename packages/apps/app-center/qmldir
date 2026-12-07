@@ -1,0 +1,11 @@
+module qs.apps
+singleton Apps Apps.qml
+AppsButton AppsButton.qml
+AppsPanel AppsPanel.qml
+AppPage AppPage.qml
+AppPermissions AppPermissions.qml
+singleton DefaultApps DefaultApps.qml
+AppsPage AppsPage.qml
+singleton Recommended Recommended.qml
+RecommendedApps RecommendedApps.qml
+RecommendedBrowsers RecommendedBrowsers.qml

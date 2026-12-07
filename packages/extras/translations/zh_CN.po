@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "已安装"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "管理员可以下载此内容"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "移除"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "重试"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "下载"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "可选下载"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "这些在这台电脑上运行。关闭你不想要的，以后可以在“设置 > 助手”中获取。"
+
+#, fuzzy
+msgid "Downloading"
+msgstr "正在下载"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "连接已断开。请重试以继续。"
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "下载内容已损坏。请重试。"
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "下载内容缺少文件。"
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "磁盘可用空间不足。"
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "正在解包"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "没有名为 {name} 的附加内容。"
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "只有管理员可以执行此操作。"
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "另一个下载正在进行。"
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "无法连接。请检查网络后重试。"

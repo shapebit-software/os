@@ -1,0 +1,7 @@
+module qs.wallpaper
+Backdrop Backdrop.qml
+Wallpaper Wallpaper.qml
+WallpaperRow WallpaperRow.qml
+WallpapersPage WallpapersPage.qml
+WallpaperTile WallpaperTile.qml
+singleton WallpaperSettings WallpaperSettings.qml

@@ -1,0 +1,10 @@
+# Settings, the shell's window (quickshell/settings/SettingsWindow.qml),
+# among the applications: the dock and the window switcher show its name and
+# icon (Compositor.appOf), and Apps opens it. The Makefile adds its name in
+# each language, from the shell's catalogs.
+[Desktop Entry]
+Type=Application
+Name=Settings
+Icon=settings
+Exec=qs --path /usr/share/desktop/shell ipc call shell settings ""
+Categories=Settings;

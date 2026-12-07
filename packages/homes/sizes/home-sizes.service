@@ -1,0 +1,10 @@
+# Resizes the signed-in homes to share what the system's reserve leaves
+# (home-sizes balance).
+[Unit]
+Description=Share the disk between the signed-in homes
+After=systemd-homed.service
+Requires=systemd-homed.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/home-sizes balance

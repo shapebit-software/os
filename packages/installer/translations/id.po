@@ -1,0 +1,363 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Create your account"
+msgstr "Buat akunmu"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "First name"
+msgstr "Nama depan"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Last name"
+msgstr "Nama belakang"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Password"
+msgstr "Kata sandi"
+
+#, fuzzy, qt-format
+msgctxt "AccountPage|"
+msgid "At least %1 characters"
+msgstr "Minimal %1 karakter"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Weak: easy to guess"
+msgstr "Lemah: mudah ditebak"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Good"
+msgstr "Bagus"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Strong"
+msgstr "Kuat"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Confirm password"
+msgstr "Konfirmasi kata sandi"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "The passwords are different."
+msgstr "Kata sandi berbeda."
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Advanced"
+msgstr "Lanjutan"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "User name"
+msgstr "Nama pengguna"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Lowercase letters, digits, - and _"
+msgstr "Huruf kecil, angka, - dan _"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "External %1"
+msgstr "Eksternal %1"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "Internal %1"
+msgstr "Internal %1"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Disk"
+msgstr "Disk"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Choose a disk"
+msgstr "Pilih disk"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Erase disk and install ShapeBit"
+msgstr "Hapus disk dan pasang ShapeBit"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0."
+msgstr "ShapeBit memerlukan mesin yang dimulai dalam mode UEFI dan memiliki TPM 2.0."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "No disks found."
+msgstr "Disk tidak ditemukan."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "All data on the disk will be deleted. This can’t be undone."
+msgstr "Semua data di disk akan dihapus. Ini tidak bisa dibatalkan."
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "I understand that all data on %1 (%2) will be deleted. This can’t be undone."
+msgstr "Saya mengerti bahwa semua data di %1 (%2) akan dihapus. Ini tidak bisa dibatalkan."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Look again"
+msgstr "Cari lagi"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "ShapeBit is installed"
+msgstr "ShapeBit sudah terpasang"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Remove the USB drive, then restart."
+msgstr "Lepaskan flashdisk USB, lalu mulai ulang."
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Restart now"
+msgstr "Mulai ulang sekarang"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installation failed"
+msgstr "Instalasi gagal"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installer is not ready"
+msgstr "Penginstal belum siap"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "If the disk was already erased, it has no usable system. Starting over erases it again."
+msgstr "Jika disk sudah dihapus, disk tidak memiliki sistem yang bisa dipakai. Memulai dari awal akan menghapusnya lagi."
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Start over"
+msgstr "Mulai dari awal"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Try again"
+msgstr "Coba lagi"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Keyboard layout"
+msgstr "Tata letak keyboard"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Search keyboard layouts"
+msgstr "Cari tata letak keyboard"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "No layout matches."
+msgstr "Tidak ada tata letak yang cocok."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Install ShapeBit"
+msgstr "Pasang ShapeBit"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect to a network"
+msgstr "Sambungkan ke jaringan"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Continue"
+msgstr "Lanjutkan"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Skip for now"
+msgstr "Lewati dulu"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connected"
+msgstr "Terhubung"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Open"
+msgstr "Buka"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Password"
+msgstr "Kata sandi"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Others can see what you send over an open network."
+msgstr "Orang lain dapat melihat apa yang kamu kirim lewat jaringan terbuka."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect"
+msgstr "Sambungkan"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "No Wi-Fi networks found."
+msgstr "Jaringan Wi-Fi tidak ditemukan."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Look again"
+msgstr "Cari lagi"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking this computer"
+msgstr "Memeriksa komputer ini"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Preparing; the disk is still untouched"
+msgstr "Menyiapkan; disk masih belum disentuh"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Erasing the disk and creating encrypted storage"
+msgstr "Menghapus disk dan membuat penyimpanan terenkripsi"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Writing the system"
+msgstr "Menulis sistem"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Setting up the TPM, the recovery key, and your account"
+msgstr "Menyiapkan TPM, kunci pemulihan, dan akunmu"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking the installation"
+msgstr "Memeriksa instalasi"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Installing ShapeBit"
+msgstr "Memasang ShapeBit"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "This usually takes a few minutes. Keep the computer plugged in and turned on."
+msgstr "Biasanya ini butuh beberapa menit. Biarkan komputer tetap dicolokkan dan menyala."
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Save your recovery key"
+msgstr "Simpan kunci pemulihanmu"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If this computer ever can’t unlock its disk, only this key can."
+msgstr "Jika komputer ini tidak bisa membuka kunci disknya, hanya kunci ini yang bisa."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Finish"
+msgstr "Selesai"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "Tulis atau foto, dan simpan jauh dari komputer ini. Kunci tidak ditampilkan lagi, dan kunci yang hilang tidak bisa dipulihkan."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "I saved my recovery key"
+msgstr "Saya sudah menyimpan kunci pemulihan"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Continue"
+msgstr "Lanjutkan"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Back"
+msgstr "Kembali"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Time zone"
+msgstr "Zona waktu"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Search city or region"
+msgstr "Cari kota atau wilayah"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "No city or region matches."
+msgstr "Tidak ada kota atau wilayah yang cocok."
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "Get started"
+msgstr "Mulai"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "LANGUAGE"
+msgstr "BAHASA"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "In use by the running system"
+msgstr "Dipakai oleh sistem yang sedang berjalan"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Read-only"
+msgstr "Hanya baca"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Reports no serial number"
+msgstr "Tidak melaporkan nomor seri"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Smaller than 16 GiB"
+msgstr "Lebih kecil dari 16 GiB"
+
+#, fuzzy
+msgctxt "Backend|"
+msgid "The password could not be sent."
+msgstr "Kata sandi tidak bisa dikirim."

@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "还有 %1 条"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "还有 %n 条通知"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "关闭"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "%n 条新通知"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "在勿扰模式开启或共享屏幕期间被暂缓。"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Do Not Disturb"
+msgstr "勿扰"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "下载"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "下载：%1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "没有通知"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "清除%1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "组"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "显示更少"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "还有 %1 条"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "全部清除"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "勿扰"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "暂缓横幅，紧急通知除外；它们保留在通知中"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "开启至 %1"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "开启直到关闭"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "保持开启"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "勿扰模式在所选时间后自动关闭"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "铃铛"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "始终显示在其栏上，或仅在有通知或下载、或勿扰模式开启时显示"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "始终"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "有通知时"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "它的通知会被丢弃"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "无横幅；保留在通知中"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "显示横幅，并保留在通知中"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "应用"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "每个应用发送过通知后就会显示在这里"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "横幅"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "仅通知中心"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "关闭"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "1 小时"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "直到明天"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "直到关闭"

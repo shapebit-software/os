@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add a font"
+msgstr "Aggiungi un carattere"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add"
+msgstr "Aggiungi"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Fonts"
+msgstr "Caratteri"
+
+#, fuzzy, qt-format
+msgctxt "Fonts|"
+msgid "%1 is added"
+msgstr "%1 è stato aggiunto"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "That is not a font file"
+msgstr "Non è un file di carattere"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Could not add it"
+msgstr "Impossibile aggiungerlo"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Interface"
+msgstr "Interfaccia"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Menus, buttons, and labels of the shell and apps"
+msgstr "Menu, pulsanti ed etichette della shell e delle app"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Sans-serif"
+msgstr "Senza grazie"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for sans-serif, such as many web pages"
+msgstr "Testo che richiede un carattere senza grazie, come molte pagine web"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Serif"
+msgstr "Con grazie"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for serif, such as books and articles"
+msgstr "Testo che richiede un carattere con grazie, come libri e articoli"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Monospace"
+msgstr "Monospazio"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Terminals and code"
+msgstr "Terminali e codice"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Fonts"
+msgstr "Caratteri"
+
+#, fuzzy, qt-format
+msgctxt "fonts|"
+msgid "Default (%1)"
+msgstr "Predefinito (%1)"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add a font"
+msgstr "Aggiungi un carattere"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "A font file of your own, for you only; apps see it as they start"
+msgstr "Un file di carattere tuo, solo per te; le app lo vedono all'avvio"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add…"
+msgstr "Aggiungi…"

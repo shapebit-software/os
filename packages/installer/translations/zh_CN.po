@@ -1,0 +1,363 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Create your account"
+msgstr "创建你的账户"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "First name"
+msgstr "名"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Last name"
+msgstr "姓"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy, qt-format
+msgctxt "AccountPage|"
+msgid "At least %1 characters"
+msgstr "至少 %1 个字符"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Weak: easy to guess"
+msgstr "弱：容易被猜到"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Good"
+msgstr "良好"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Strong"
+msgstr "强"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Confirm password"
+msgstr "确认密码"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "The passwords are different."
+msgstr "两次输入的密码不一致。"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Advanced"
+msgstr "高级"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "User name"
+msgstr "用户名"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Lowercase letters, digits, - and _"
+msgstr "小写字母、数字、- 和 _"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "External %1"
+msgstr "外置 %1"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "Internal %1"
+msgstr "内置 %1"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Disk"
+msgstr "磁盘"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Choose a disk"
+msgstr "选择磁盘"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Erase disk and install ShapeBit"
+msgstr "清除磁盘并安装 ShapeBit"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0."
+msgstr "ShapeBit 需要一台以 UEFI 模式启动并带有 TPM 2.0 的电脑。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "No disks found."
+msgstr "未找到磁盘。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "All data on the disk will be deleted. This can’t be undone."
+msgstr "磁盘上的所有数据都将被删除。此操作无法撤销。"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "I understand that all data on %1 (%2) will be deleted. This can’t be undone."
+msgstr "我明白 %1（%2）上的所有数据都将被删除。此操作无法撤销。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Look again"
+msgstr "重新查找"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "ShapeBit is installed"
+msgstr "ShapeBit 已安装"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Remove the USB drive, then restart."
+msgstr "请拔下 U 盘，然后重新启动。"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Restart now"
+msgstr "立即重新启动"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installation failed"
+msgstr "安装失败"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installer is not ready"
+msgstr "安装程序尚未就绪"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "If the disk was already erased, it has no usable system. Starting over erases it again."
+msgstr "如果磁盘已被清除，它上面没有可用的系统。重新开始会再次清除它。"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Start over"
+msgstr "重新开始"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Try again"
+msgstr "重试"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Keyboard layout"
+msgstr "键盘布局"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Search keyboard layouts"
+msgstr "搜索键盘布局"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "No layout matches."
+msgstr "没有匹配的布局。"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Install ShapeBit"
+msgstr "安装 ShapeBit"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect to a network"
+msgstr "连接到网络"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Continue"
+msgstr "继续"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Skip for now"
+msgstr "暂时跳过"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connected"
+msgstr "已连接"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Open"
+msgstr "打开"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Password"
+msgstr "密码"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Others can see what you send over an open network."
+msgstr "在开放网络上，别人可以看到你发送的内容。"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect"
+msgstr "连接"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "No Wi-Fi networks found."
+msgstr "未找到 Wi-Fi 网络。"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Look again"
+msgstr "重新查找"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking this computer"
+msgstr "正在检查这台电脑"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Preparing; the disk is still untouched"
+msgstr "正在准备；磁盘尚未改动"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Erasing the disk and creating encrypted storage"
+msgstr "正在清除磁盘并创建加密存储"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Writing the system"
+msgstr "正在写入系统"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Setting up the TPM, the recovery key, and your account"
+msgstr "正在设置 TPM、恢复密钥和你的账户"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking the installation"
+msgstr "正在检查安装"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Installing ShapeBit"
+msgstr "正在安装 ShapeBit"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "This usually takes a few minutes. Keep the computer plugged in and turned on."
+msgstr "通常需要几分钟。请保持电脑接通电源并处于开机状态。"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Save your recovery key"
+msgstr "保存你的恢复密钥"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If this computer ever can’t unlock its disk, only this key can."
+msgstr "如果这台电脑有一天无法解锁其磁盘，只有这个密钥可以解锁。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Finish"
+msgstr "完成"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "把它写下来或拍照，并存放在远离这台电脑的地方。它不会再次显示，丢失的密钥也无法恢复。"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "I saved my recovery key"
+msgstr "我已保存恢复密钥"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Continue"
+msgstr "继续"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Back"
+msgstr "返回"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Time zone"
+msgstr "时区"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Search city or region"
+msgstr "搜索城市或地区"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "No city or region matches."
+msgstr "没有匹配的城市或地区。"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "Get started"
+msgstr "开始"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "LANGUAGE"
+msgstr "语言"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "In use by the running system"
+msgstr "正被运行中的系统使用"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Read-only"
+msgstr "只读"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Reports no serial number"
+msgstr "没有报告序列号"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Smaller than 16 GiB"
+msgstr "小于 16 GiB"
+
+#, fuzzy
+msgctxt "Backend|"
+msgid "The password could not be sent."
+msgstr "无法发送密码。"

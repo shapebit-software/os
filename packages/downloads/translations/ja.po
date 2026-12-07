@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Waiting"
+msgstr "待機中"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Removed"
+msgstr "削除しました"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Done"
+msgstr "完了"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Failed"
+msgstr "失敗"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download · removing"
+msgstr "オプションのダウンロード · 削除中"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download"
+msgstr "オプションのダウンロード"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Browser"
+msgstr "ブラウザー"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Every app"
+msgstr "すべてのアプリ"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App · removing"
+msgstr "アプリ · 削除中"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App"
+msgstr "アプリ"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "It goes on if you close Settings, and after you sign in again."
+msgstr "設定を閉じても、もう一度サインインした後も続きます。"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "What the desktop downloads and installs shows here."
+msgstr "デスクトップがダウンロード・インストールするものがここに表示されます。"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Clear finished"
+msgstr "完了したものを消去"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Nothing is downloading or installing."
+msgstr "ダウンロード中やインストール中のものはありません。"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Try again"
+msgstr "再試行"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Downloads"
+msgstr "ダウンロード"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "What is downloading and installing: apps, browsers, and optional downloads"
+msgstr "ダウンロード中・インストール中のもの: アプリ、ブラウザー、オプションのダウンロード"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Open"
+msgstr "開く"
+
+#, fuzzy
+msgid "Waiting"
+msgstr "待機中"
+
+#, fuzzy
+msgid "Starting"
+msgstr "開始中"
+
+#, fuzzy
+msgid "It stopped before it finished."
+msgstr "完了する前に停止しました。"

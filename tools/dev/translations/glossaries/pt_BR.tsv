@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in pt_BR, and its style (packages/language/README.md).
+# Address: você (informal, as Brazilian software does).
+# Buttons and menu items: the infinitive (Instalar, Remover).
+# Typography: “ ” quotes.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	Configurações
+Workspace	área de trabalho
+Window	janela
+App	aplicativo
+Extension	extensão
+Extras	extras
+Wallpaper	papel de parede
+Theme	tema
+Appearance	aparência
+Dock	dock
+Panel	painel
+Assistant	assistente
+Model (AI)	modelo
+Skill (of the assistant)	habilidade
+Downloads	downloads
+Capture (screenshots and recordings)	captura
+Screenshot	captura de tela
+Recording	gravação
+Dictation	ditado
+Accessibility	acessibilidade
+Screen reader	leitor de tela
+On-screen keyboard	teclado virtual
+Do Not Disturb	Não perturbe
+Notification	notificação
+Lock (the screen)	bloquear
+Sign in	entrar
+Sign out	sair
+Restart	reiniciar
+Shut down	desligar
+Update	atualização
+Install	instalar
+Remove	remover
+Password	senha
+Recovery key	chave de recuperação
+Administrator	administrador
+Account	conta
+Keyboard layout	layout do teclado
+Language & Region	Idioma e região
+Formats	formatos
+Device	dispositivo
+Disk	disco
+Your home (folder)	sua pasta pessoal
+Trash	lixeira
+Clipboard	área de transferência
+Permission	permissão
+Default	padrão
+Computer	computador
+Installer	instalador

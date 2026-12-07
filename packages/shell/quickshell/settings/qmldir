@@ -1,0 +1,4 @@
+module qs.settings
+SettingsRow SettingsRow.qml
+SettingsWindow SettingsWindow.qml
+ShellEditor ShellEditor.qml

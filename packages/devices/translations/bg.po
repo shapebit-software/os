@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "Напълно заредена"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "%1 до пълно зареждане"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "Зарежда се"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "Остават %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "Пестене на енергия"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "По-дълъг живот на батерията"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "Балансиран"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "Скорост и живот на батерията"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "Производителност"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "Най-бързо, използва повече енергия"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1 ч %2 мин"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1 мин"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "Вграден дисплей"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "Основен"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "Също на %1"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "Вграден дисплей"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "Хоризонтално"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "Вертикално"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "Хоризонтално, обърнато"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "Вертикално, обърнато"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "Яркост"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "Батерия"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "Процент"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "В иконата на батерията"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "Дисплей"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "Подредба"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "Плъзни дисплеите там, където стоят; щракни върху един, за да го промениш по-долу"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "Основен дисплей"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "Където започва сесията, с първото работно пространство и показалеца"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "Този, който настройките по-долу променят"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "Разделителна способност"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "Мащаб"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "Размер на текста и интерфейса"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "Завъртане"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "Как стои дисплеят"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "Честота на опресняване"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "Огледално"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "Показвай на %1 това, което показва друг дисплей"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "Мишка и тъчпад"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "Мишка"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "Основен бутон"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "Бутонът, който щраква; другият отваря менюта"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "Тъчпад"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "Докато е включена мишка"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "Тъчпадът остава включен или се изключва, докато мишката не бъде махната"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "Докосване за щракване"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "Докосване на тъчпада щраква"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "Естествено превъртане на тъчпада"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "Съдържанието се движи с пръстите"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "Скорост на тъчпада"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "Колко бързо се движи показалецът"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "Естествено превъртане на мишката"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "Съдържанието се движи с колелцето"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "Скорост на мишката"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "Захранване"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "Режим на захранване"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "Бутон за захранване"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "Показва системното меню; на заключения екран приспива"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "Приспива компютъра"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "Изключва компютъра веднага"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "Системно меню"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "Приспи"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "Изключване"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "Ограничи зареждането"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "Спира зареждането около 80%, за да издържи батерията повече години"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "Бутон за захранване"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%1%"

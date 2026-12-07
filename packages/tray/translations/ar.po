@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "TrayMenu|"
+msgid "Back"
+msgstr "رجوع"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Background apps"
+msgstr "التطبيقات في الخلفية"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Icons"
+msgstr "الأيقونات"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side, or stacked until the pointer is on them"
+msgstr "جنبًا إلى جنب، أو مكدّسة حتى يمر المؤشر فوقها"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Side by side"
+msgstr "جنبًا إلى جنب"
+
+#, fuzzy
+msgctxt "tray|"
+msgid "Stacked"
+msgstr "مكدّسة"

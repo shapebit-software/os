@@ -1,0 +1,553 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "BarPanel|"
+msgid "More in Settings"
+msgstr "Altro in Impostazioni"
+
+#, fuzzy, qt-format
+msgctxt "ImagePicker|"
+msgid "Back to %1"
+msgstr "Torna a %1"
+
+#, fuzzy
+msgctxt "ImagePicker|"
+msgid "No pictures in this folder"
+msgstr "Nessuna immagine in questa cartella"
+
+#, fuzzy, qt-format
+msgctxt "SafeModeNotice|"
+msgid "Safe mode: the shell failed again and again, so only what it needs is on. Sign out and in, or run %1, to try again."
+msgstr "Modalità provvisoria: la shell si è bloccata più volte, quindi è attivo solo il necessario. Esci e accedi di nuovo, o esegui %1, per riprovare."
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "Keyboard shortcuts"
+msgstr "Scorciatoie da tastiera"
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "No modifier"
+msgstr "Nessun modificatore"
+
+#, fuzzy
+msgctxt "ShortcutsWindow|"
+msgid "Hold modifiers, or choose them above, to see what the keys do with them."
+msgstr "Tieni premuti i modificatori, o sceglili sopra, per vedere cosa fanno i tasti con essi."
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Shows"
+msgstr "Visualizzazione"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Always, or only while it has something to show"
+msgstr "Sempre, o solo quando ha qualcosa da mostrare"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Screens"
+msgstr "Schermi"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "On every screen, or only on the primary one"
+msgstr "Su ogni schermo, o solo su quello principale"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Top"
+msgstr "In alto"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Bottom"
+msgstr "In basso"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Left"
+msgstr "Sinistra"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Right"
+msgstr "Destra"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Small"
+msgstr "Piccola"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Normal"
+msgstr "Normale"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Large"
+msgstr "Grande"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "None"
+msgstr "Nessuno"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Glass"
+msgstr "Vetro"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Solid"
+msgstr "Opaco"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Wallpaper"
+msgstr "Sfondo"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Theme"
+msgstr "Tema"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Light"
+msgstr "Chiaro"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Dark"
+msgstr "Scuro"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Always"
+msgstr "Sempre"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "When needed"
+msgstr "Quando serve"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "All screens"
+msgstr "Tutti gli schermi"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Primary screen"
+msgstr "Schermo principale"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "System bar"
+msgstr "Barra di sistema"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Dock"
+msgstr "Dock"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 colors"
+msgstr "Colori: %1"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Light or dark by the wallpaper behind it, with the theme, or always"
+msgstr "Chiaro o scuro in base allo sfondo dietro, con il tema, o sempre"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "The edge of the screen it stands on"
+msgstr "Il bordo dello schermo su cui si trova"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 size"
+msgstr "Dimensione: %1"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "How large its items are"
+msgstr "Quanto sono grandi i suoi elementi"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 screens"
+msgstr "Schermi: %1"
+
+#, fuzzy, qt-format
+msgctxt "Shell|"
+msgid "%1 background"
+msgstr "Sfondo: %1"
+
+#, fuzzy
+msgctxt "Shell|"
+msgid "Fill behind its items"
+msgstr "Riempimento dietro i suoi elementi"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Tight"
+msgstr "Stretto"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Normal"
+msgstr "Normale"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Wide"
+msgstr "Ampio"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Custom"
+msgstr "Personalizzato"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Reset"
+msgstr "Ripristina"
+
+#, fuzzy, qt-format
+msgctxt "SettingsRow|"
+msgid "Reset %1"
+msgstr "Ripristina %1"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Smaller gaps"
+msgstr "Spazi più piccoli"
+
+#, fuzzy, qt-format
+msgctxt "SettingsRow|"
+msgid "%1 px"
+msgstr "%1 px"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Larger gaps"
+msgstr "Spazi più grandi"
+
+#, fuzzy
+msgctxt "SettingsRow|"
+msgid "Custom accent hue"
+msgstr "Tonalità d'accento personalizzata"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Appearance"
+msgstr "Aspetto"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Accent color"
+msgstr "Colore d'accento"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Focus, selection and toggles"
+msgstr "Focus, selezione e interruttori"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Theme"
+msgstr "Tema"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Popovers, panels, and windows: light or dark by how light the wallpaper is, or always"
+msgstr "Popover, pannelli e finestre: chiari o scuri in base a quanto è chiaro lo sfondo, o sempre"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Automatic"
+msgstr "Automatico"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Light"
+msgstr "Chiaro"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Dark"
+msgstr "Scuro"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Bars"
+msgstr "Barre"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Layout"
+msgstr "Disposizione"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Drag an item to move it, or click it to reorder, resize, or hide it"
+msgstr "Trascina un elemento per spostarlo, o fai clic per riordinarlo, ridimensionarlo o nasconderlo"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Quick actions"
+msgstr "Azioni rapide"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Items that do something with a tap, such as the assistant: buttons on the bars, or a hot corner"
+msgstr "Elementi che fanno qualcosa con un tocco, come l'assistente: pulsanti sulle barre, o un angolo attivo"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Buttons"
+msgstr "Pulsanti"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Hot corner"
+msgstr "Angolo attivo"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Extensions"
+msgstr "Estensioni"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Needed by the shell"
+msgstr "Necessaria alla shell"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Off in safe mode"
+msgstr "Disattivata in modalità provvisoria"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "About"
+msgstr "Informazioni"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Accessibility"
+msgstr "Accessibilità"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Account"
+msgstr "Account"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Apps"
+msgstr "App"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Assistant"
+msgstr "Assistente"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Screenshots & Recording"
+msgstr "Screenshot e registrazione"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Clock"
+msgstr "Orologio"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Devices"
+msgstr "Dispositivi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Dictation"
+msgstr "Dettatura"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Downloads"
+msgstr "Download"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Optional downloads"
+msgstr "Download facoltativi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Fonts"
+msgstr "Caratteri"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Language & Region"
+msgstr "Lingua e area geografica"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Licenses"
+msgstr "Licenze"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Lock screen"
+msgstr "Schermata di blocco"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Network"
+msgstr "Rete"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Notifications"
+msgstr "Notifiche"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "App requests"
+msgstr "Richieste delle app"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Sound"
+msgstr "Audio"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Themes"
+msgstr "Temi"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Tray"
+msgstr "Area di notifica"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Your extensions"
+msgstr "Le tue estensioni"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Wallpaper"
+msgstr "Sfondo"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Welcome"
+msgstr "Benvenuto"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Windows & Workspaces"
+msgstr "Finestre e aree di lavoro"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Reset bars, appearance, and windows"
+msgstr "Ripristina barre, aspetto e finestre"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Back to their defaults; other settings, such as the assistant's, stay"
+msgstr "Tornano ai valori predefiniti; altre impostazioni, come quelle dell'assistente, restano"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Reset"
+msgstr "Ripristina"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Settings"
+msgstr "Impostazioni"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Find a setting"
+msgstr "Trova un'impostazione"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Close Settings"
+msgstr "Chiudi Impostazioni"
+
+#, fuzzy
+msgctxt "SettingsWindow|"
+msgid "Back"
+msgstr "Indietro"
+
+#, fuzzy, qt-format
+msgctxt "SettingsWindow|"
+msgid "No settings match “%1”"
+msgstr "Nessuna impostazione corrisponde a “%1”"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Click an item to move it, resize it, or hide it"
+msgstr "Fai clic su un elemento per spostarlo, ridimensionarlo o nasconderlo"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move up"
+msgstr "Sposta su"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move left"
+msgstr "Sposta a sinistra"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move down"
+msgstr "Sposta giù"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Move right"
+msgstr "Sposta a destra"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Full size"
+msgstr "Dimensione intera"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Half size"
+msgstr "Metà dimensione"
+
+#, fuzzy
+msgctxt "ShellEditor|"
+msgid "Drag items here to hide them"
+msgstr "Trascina qui gli elementi per nasconderli"

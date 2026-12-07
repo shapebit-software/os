@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "the network"
+msgstr "ağ"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "a window of its own"
+msgstr "kendi penceresi"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder, to change it"
+msgstr "%1 klasörün, değiştirmek için"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder"
+msgstr "%1 klasörün"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "Cannot start"
+msgstr "Başlatılamıyor"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for more: %1. Turn it on to allow."
+msgstr "Daha fazlasını istiyor: %1. İzin vermek için aç."
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Has %1"
+msgstr "%1 var"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for %1"
+msgstr "%1 istiyor"

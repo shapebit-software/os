@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "No desktop session is installed"
+msgstr "Aucune session de bureau n'est installée"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Large text"
+msgstr "Grand texte"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Recovery key"
+msgstr "Clé de récupération"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Type your recovery key, then choose a new password in Settings > Account."
+msgstr "Saisis ta clé de récupération, puis choisis un nouveau mot de passe dans Paramètres > Compte."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Use your password"
+msgstr "Utiliser ton mot de passe"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Forgot your password?"
+
+msgstr "Mot de passe oublié ?"

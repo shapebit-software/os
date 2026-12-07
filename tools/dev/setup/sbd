@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""sbd, ShapeBit's development command, as install.sh installs it in
+~/.local/bin: make, in the ShapeBit checkout it is run in, with that checkout's
+own Makefile and tools, so it always works with the code of the tree it is in;
+outside one, in the checkout that install.sh recorded (~/.config/sbd/checkout).
+`sbd vm` is that tree's `make vm`, `sbd check PACKAGE=shell` its
+`make check PACKAGE=shell`, `sbd` alone the everyday goals, and `sbd help-all`
+every goal. It shows what the goal's tools say, without make's own
+`*** ... Error N` lines, one for each make that a goal runs through; make
+itself keeps them, for logs and CI. A goal's make in the development image
+writes to the terminal, past sbd, so make runs it through `sbd --filter`
+there when SBD is set, as sbd sets it. Python's standard library alone: it
+runs on the host.
+
+Usage: sbd [GOAL...] [NAME=VALUE...]
+       sbd --filter COMMAND...   (COMMAND without make's error lines)"""
+
+import os
+import pathlib
+import re
+import signal
+import subprocess
+import sys
+
+# make's own line about a recipe that failed or was interrupted.
+MAKE_ERROR = re.compile(rb"make(\[\d+\])?: \*\*\* \[[^\n]*\] (Error \d+|Interrupt)\s*$")
+
+
+def checkout(folder):
+    """The ShapeBit checkout that holds FOLDER, or None."""
+    for candidate in (folder, *folder.parents):
+        if (candidate / "tools" / "dev" / "dev.py").is_file() and (candidate / "packages").is_dir():
+            return candidate
+    return None
+
+
+def default(environ):
+    """The checkout that install.sh recorded for use outside one, or None."""
+    config = pathlib.Path(environ.get("XDG_CONFIG_HOME") or pathlib.Path(environ.get("HOME", "~")) / ".config")
+    try:
+        return checkout(pathlib.Path((config / "sbd" / "checkout").read_text().strip()))
+    except OSError:
+        return None
+
+
+def command(root, args):
+    """What sbd runs for ARGS in the checkout ROOT: make, quietly, as a command
+    a person reads, without the folders it enters or the commands it runs;
+    make itself keeps them, for logs and CI."""
+    return ["make", "--no-print-directory", "-s", "-C", str(root), *(args or ["help"])]
+
+
+class Errors:
+    """make's error output without its own error lines, passed on as it comes:
+    a line that is not one of them, even a prompt without its newline yet,
+    is written at once; only a line that may still be one waits for its end."""
+
+    def __init__(self):
+        self.held, self.passing, self.dropped, self.wrote = b"", False, False, False
+
+    def feed(self, data):
+        out = b""
+        for piece in re.findall(rb"[^\n]*\n|[^\n]+", data):
+            if self.passing:
+                out += piece
+            else:
+                line, self.held = self.held + piece, b""
+                if line.endswith(b"\n") and MAKE_ERROR.match(line):
+                    self.dropped = True
+                elif not line.endswith(b"\n") and (line.startswith(b"make") or b"make".startswith(line)):
+                    self.held = line
+                else:
+                    out += line
+            self.passing = not piece.endswith(b"\n") and not self.held
+        self.wrote |= bool(out)
+        return out
+
+    def end(self):
+        out, self.held = self.held, b""
+        self.wrote |= bool(out)
+        return out
+
+
+def run(argv, fallback, env=None):
+    """Run ARGV with its error output through Errors; its exit status. Ctrl-C
+    is make's to handle: sbd waits for it to finish. With FALLBACK, a failure
+    that said nothing but make's lines says which goals failed."""
+    interrupt = signal.signal(signal.SIGINT, lambda *_: None)
+    errors = Errors()
+    try:
+        process = subprocess.Popen(argv, stderr=subprocess.PIPE, env=env)
+        while data := os.read(process.stderr.fileno(), 65536):
+            os.write(2, errors.feed(data))
+        os.write(2, errors.end())
+        status = process.wait()
+    finally:
+        signal.signal(signal.SIGINT, interrupt)
+    if fallback and status and errors.dropped and not errors.wrote:
+        goals = [a for a in argv[1:] if "=" not in a and not a.startswith("-")]
+        print(f"sbd: {' '.join(goals)} failed", file=sys.stderr)
+    return status if status >= 0 else 128 - status
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--filter"]:
+        sys.exit(run(sys.argv[2:], fallback=True))
+    root = checkout(pathlib.Path.cwd())
+    if root is None:
+        root = default(os.environ)
+        if root is None:
+            sys.exit("sbd: not in a ShapeBit checkout, and none recorded; install one: "
+                     "curl -fsSL https://shapebit.software/dev | bash")
+        print(f"sbd: in {root}", file=sys.stderr)
+    sys.exit(run(command(root, sys.argv[1:]), fallback=False, env={**os.environ, "SBD": "1"}))

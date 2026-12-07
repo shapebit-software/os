@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Lead"
+msgstr "Önde"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Dwindle"
+msgstr "Sarmal"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Columns"
+msgstr "Sütunlar"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Center"
+msgstr "Orta"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Grid"
+msgstr "Izgara"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Tabs"
+msgstr "Sekmeler"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Rows"
+msgstr "Satırlar"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Accordion"
+msgstr "Akordeon"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "End full screen"
+msgstr "Tam ekrandan çık"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Full screen"
+msgstr "Tam ekran"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to workspace %1"
+msgstr "%1. çalışma alanına taşı"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Move to a new workspace"
+msgstr "Yeni bir çalışma alanına taşı"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to screen %1"
+msgstr "%1. ekrana taşı"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Layout"
+msgstr "Yerleşim"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Close"
+msgstr "Kapat"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Left and right change it"
+msgstr "Sol ve sağ değiştirir"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Workspace %1%2"
+msgstr "Çalışma alanı %1%2"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "%1 windows"
+msgstr "%1 pencere"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Layout of workspace %1"
+msgstr "%1. çalışma alanının yerleşimi"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Workspaces"
+msgstr "Çalışma alanları"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Windows"
+msgstr "Pencereler"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Corners"
+msgstr "Köşeler"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shape of tiled windows"
+msgstr "Döşenmiş pencerelerin biçimi"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Straight"
+msgstr "Düz"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Rounded"
+msgstr "Yuvarlak"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Decoration"
+msgstr "Süsleme"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Edge treatment around windows"
+msgstr "Pencerelerin çevresindeki kenar işlemi"
+
+#, fuzzy
+msgctxt "windows|decoration"
+msgid "None"
+msgstr "Yok"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Hairline"
+msgstr "İnce çizgi"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shadow"
+msgstr "Gölge"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Soft"
+msgstr "Yumuşak"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Gaps"
+msgstr "Boşluklar"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Space between tiled windows"
+msgstr "Döşenmiş pencereler arasındaki boşluk"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Default layout"
+msgstr "Varsayılan yerleşim"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Used for new workspaces"
+msgstr "Yeni çalışma alanları için kullanılır"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window"
+msgstr "Sonraki pencere"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window"
+msgstr "Önceki pencere"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window of the app"
+msgstr "Uygulamanın sonraki penceresi"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window of the app"
+msgstr "Uygulamanın önceki penceresi"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Close window"
+msgstr "Pencereyi kapat"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Full screen"
+msgstr "Tam ekran"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Window menu"
+msgstr "Pencere menüsü"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Focus "
+msgstr "Odakla "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window "
+msgstr "Pencereyi taşı "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous workspace"
+msgstr "Önceki çalışma alanı"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next workspace"
+msgstr "Sonraki çalışma alanı"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to previous workspace"
+msgstr "Pencereyi önceki çalışma alanına taşı"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to next workspace"
+msgstr "Pencereyi sonraki çalışma alanına taşı"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Workspace "
+msgstr "Çalışma alanı "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to workspace "
+msgstr "Pencereyi çalışma alanına taşı "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Settings"
+msgstr "Ayarlar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Lock"
+msgstr "Kilitle"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "System menu"
+msgstr "Sistem menüsü"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "Klavye kısayolları"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Bars"
+msgstr "Çubuklar"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next keyboard layout"
+msgstr "Sonraki klavye düzeni"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous keyboard layout"
+msgstr "Önceki klavye düzeni"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume up"
+msgstr "Sesi artır"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume down"
+msgstr "Sesi azalt"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute"
+msgstr "Sesi kapat"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute microphone"
+msgstr "Mikrofonu kapat"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Play or pause"
+msgstr "Oynat ya da duraklat"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next track"
+msgstr "Sonraki parça"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous track"
+msgstr "Önceki parça"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness up"
+msgstr "Parlaklığı artır"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness down"
+msgstr "Parlaklığı azalt"

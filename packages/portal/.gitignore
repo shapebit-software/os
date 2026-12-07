@@ -1,0 +1,4 @@
+# Cargo's lock, made again for Fedora's crates at every build, and its output.
+# Unanchored, as GNU tar's --exclude-vcs-ignores reads them (images' rpmbuild.sh).
+Cargo.lock
+target

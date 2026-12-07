@@ -1,0 +1,363 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Create your account"
+msgstr "Crée ton compte"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "First name"
+msgstr "Prénom"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Last name"
+msgstr "Nom"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Password"
+msgstr "Mot de passe"
+
+#, fuzzy, qt-format
+msgctxt "AccountPage|"
+msgid "At least %1 characters"
+msgstr "Au moins %1 caractères"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Weak: easy to guess"
+msgstr "Faible : facile à deviner"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Good"
+msgstr "Correct"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Strong"
+msgstr "Fort"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Confirm password"
+msgstr "Confirmer le mot de passe"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "The passwords are different."
+msgstr "Les mots de passe sont différents."
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Advanced"
+msgstr "Avancé"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "User name"
+msgstr "Nom d'utilisateur"
+
+#, fuzzy
+msgctxt "AccountPage|"
+msgid "Lowercase letters, digits, - and _"
+msgstr "Lettres minuscules, chiffres, - et _"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "External %1"
+msgstr "%1 externe"
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "Internal %1"
+msgstr "%1 interne"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Disk"
+msgstr "Disque"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Choose a disk"
+msgstr "Choisis un disque"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Erase disk and install ShapeBit"
+msgstr "Effacer le disque et installer ShapeBit"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0."
+msgstr "ShapeBit a besoin d'une machine qui démarre en mode UEFI et dispose d'un TPM 2.0."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "No disks found."
+msgstr "Aucun disque trouvé."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "All data on the disk will be deleted. This can’t be undone."
+msgstr "Toutes les données du disque seront supprimées. Cette action est irréversible."
+
+#, fuzzy, qt-format
+msgctxt "DiskPage|"
+msgid "I understand that all data on %1 (%2) will be deleted. This can’t be undone."
+msgstr "Je comprends que toutes les données de %1 (%2) seront supprimées. Cette action est irréversible."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Look again"
+msgstr "Chercher à nouveau"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "ShapeBit is installed"
+msgstr "ShapeBit est installé"
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Remove the USB drive, then restart."
+msgstr "Retire la clé USB, puis redémarre."
+
+#, fuzzy
+msgctxt "DonePage|"
+msgid "Restart now"
+msgstr "Redémarrer maintenant"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installation failed"
+msgstr "L'installation a échoué"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "The installer is not ready"
+msgstr "Le programme d'installation n'est pas prêt"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "If the disk was already erased, it has no usable system. Starting over erases it again."
+msgstr "Si le disque a déjà été effacé, il n'a pas de système utilisable. Recommencer l'efface de nouveau."
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Start over"
+msgstr "Recommencer"
+
+#, fuzzy
+msgctxt "ErrorPage|"
+msgid "Try again"
+msgstr "Réessayer"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Keyboard layout"
+msgstr "Disposition du clavier"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "Search keyboard layouts"
+msgstr "Rechercher une disposition de clavier"
+
+#, fuzzy
+msgctxt "KeyboardPage|"
+msgid "No layout matches."
+msgstr "Aucune disposition ne correspond."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Install ShapeBit"
+msgstr "Installer ShapeBit"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect to a network"
+msgstr "Se connecter à un réseau"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Continue"
+msgstr "Continuer"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Skip for now"
+msgstr "Passer pour l'instant"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connected"
+msgstr "Connecté"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Open"
+msgstr "Ouvrir"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Password"
+msgstr "Mot de passe"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Others can see what you send over an open network."
+msgstr "D'autres peuvent voir ce que tu envoies sur un réseau ouvert."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Connect"
+msgstr "Se connecter"
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "No Wi-Fi networks found."
+msgstr "Aucun réseau Wi-Fi trouvé."
+
+#, fuzzy
+msgctxt "NetworkPage|"
+msgid "Look again"
+msgstr "Chercher à nouveau"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking this computer"
+msgstr "Vérification de cet ordinateur"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Preparing; the disk is still untouched"
+msgstr "Préparation ; le disque n'est pas encore touché"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Erasing the disk and creating encrypted storage"
+msgstr "Effacement du disque et création du stockage chiffré"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Writing the system"
+msgstr "Écriture du système"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Setting up the TPM, the recovery key, and your account"
+msgstr "Configuration du TPM, de la clé de récupération et de ton compte"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Checking the installation"
+msgstr "Vérification de l'installation"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Installing ShapeBit"
+msgstr "Installation de ShapeBit"
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "This usually takes a few minutes. Keep the computer plugged in and turned on."
+msgstr "Cela prend généralement quelques minutes. Garde l'ordinateur branché et allumé."
+
+#, fuzzy
+msgctxt "ProgressPage|"
+msgid "Cancel"
+msgstr "Annuler"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Save your recovery key"
+msgstr "Enregistre ta clé de récupération"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "If this computer ever can’t unlock its disk, only this key can."
+msgstr "Si cet ordinateur ne peut un jour plus déverrouiller son disque, seule cette clé le pourra."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Finish"
+msgstr "Terminer"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "Note-la ou prends-la en photo, et garde-la loin de cet ordinateur. Elle ne s'affichera plus, et une clé perdue ne peut pas être restaurée."
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "I saved my recovery key"
+msgstr "J'ai enregistré ma clé de récupération"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Continue"
+msgstr "Continuer"
+
+#, fuzzy
+msgctxt "Step|"
+msgid "Back"
+msgstr "Retour"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Time zone"
+msgstr "Fuseau horaire"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "Search city or region"
+msgstr "Rechercher une ville ou une région"
+
+#, fuzzy
+msgctxt "TimeZonePage|"
+msgid "No city or region matches."
+msgstr "Aucune ville ni région ne correspond."
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "Get started"
+msgstr "Commencer"
+
+#, fuzzy
+msgctxt "WelcomePage|"
+msgid "LANGUAGE"
+msgstr "LANGUE"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "In use by the running system"
+msgstr "Utilisé par le système en cours"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Read-only"
+msgstr "Lecture seule"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Reports no serial number"
+msgstr "N'indique pas de numéro de série"
+
+#, fuzzy
+msgctxt "Disks|"
+msgid "Smaller than 16 GiB"
+msgstr "Moins de 16 Gio"
+
+#, fuzzy
+msgctxt "Backend|"
+msgid "The password could not be sent."
+msgstr "Le mot de passe n'a pas pu être envoyé."

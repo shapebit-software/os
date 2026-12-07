@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Waiting"
+msgstr "대기 중"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Removed"
+msgstr "삭제됨"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Done"
+msgstr "완료"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Failed"
+msgstr "실패"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download · removing"
+msgstr "선택 다운로드 · 삭제 중"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download"
+msgstr "선택 다운로드"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Browser"
+msgstr "브라우저"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Every app"
+msgstr "모든 앱"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App · removing"
+msgstr "앱 · 삭제 중"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App"
+msgstr "앱"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "It goes on if you close Settings, and after you sign in again."
+msgstr "설정을 닫아도, 다시 로그인한 뒤에도 계속돼요."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "What the desktop downloads and installs shows here."
+msgstr "데스크톱이 다운로드하고 설치하는 것이 여기에 표시돼요."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Clear finished"
+msgstr "완료된 항목 지우기"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Nothing is downloading or installing."
+msgstr "다운로드하거나 설치 중인 것이 없어요."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Cancel"
+msgstr "취소"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Try again"
+msgstr "다시 시도"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Downloads"
+msgstr "다운로드"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "What is downloading and installing: apps, browsers, and optional downloads"
+msgstr "다운로드 및 설치 중인 것: 앱, 브라우저, 선택 다운로드"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Open"
+msgstr "열기"
+
+#, fuzzy
+msgid "Waiting"
+msgstr "대기 중"
+
+#, fuzzy
+msgid "Starting"
+msgstr "시작 중"
+
+#, fuzzy
+msgid "It stopped before it finished."
+msgstr "끝나기 전에 멈췄어요."

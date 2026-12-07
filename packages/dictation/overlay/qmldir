@@ -1,0 +1,6 @@
+module qs.dictation
+singleton Dictation Dictation.qml
+DictationBarButton DictationBarButton.qml
+DictationOverlay DictationOverlay.qml
+singleton DictationSettings DictationSettings.qml
+TidyPill TidyPill.qml

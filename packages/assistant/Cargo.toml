@@ -1,0 +1,35 @@
+# The assistant's service, Rust, built offline with Fedora's crates
+# (.cargo/config.toml). Its parts are in their folders: daemon/, the service;
+# actions/, what it does on the computer and the web; models/, how it talks
+# to language models; skills/.
+[package]
+name = "assistant"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "assistant"
+path = "daemon/main.rs"
+
+[features]
+# The online providers, which no shipped build registers yet
+# (models/providers.rs): ChatGPT's sign-in, which needs its tokens verified,
+# and, for tests, providers from ASSISTANT_TEST_PROVIDERS.
+online = ["dep:jsonwebtoken", "dep:ring"]
+
+[dependencies]
+html-escape = "0.2"
+libc = "0.2"
+native-tls = "0.2"
+serde_json = { version = "1", features = ["preserve_order"] }
+jsonwebtoken = { version = "9", default-features = false, optional = true }
+ring = { version = "0.17", optional = true }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

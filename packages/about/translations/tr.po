@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "about|"
+msgid "About"
+msgstr "Hakkında"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Device name"
+msgstr "Aygıt adı"
+
+#, fuzzy
+msgctxt "about|"
+msgid "As other devices see it, such as over Bluetooth; needs an administrator"
+msgstr "Bluetooth gibi yollarla diğer aygıtların gördüğü ad; yönetici gerekir"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Model"
+msgstr "Model"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Processor"
+msgstr "İşlemci"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Memory"
+msgstr "Bellek"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Graphics"
+msgstr "Grafik"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Storage"
+msgstr "Depolama"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is full"
+msgstr "Disk dolu"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Files can't be saved until you empty the trash or remove what you don't need."
+msgstr "Çöpü boşaltana ya da ihtiyacın olmayanları kaldırana kadar dosyalar kaydedilemez."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is almost full"
+msgstr "Disk neredeyse dolu"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "Only %1 left. Empty the trash or remove what you don't need."
+msgstr "Yalnızca %1 kaldı. Çöpü boşalt ya da ihtiyacın olmayanları kaldır."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is getting full"
+msgstr "Disk doluyor"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 left. Empty the trash or remove what you don't need."
+msgstr "%1 kaldı. Çöpü boşalt ya da ihtiyacın olmayanları kaldır."
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 free of %2"
+msgstr "%2 içinde %1 boş"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Show"
+msgstr "Göster"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System"
+msgstr "Sistem"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy details"
+msgstr "Ayrıntıları kopyala"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The device, its parts, and the system, as text, for a bug report"
+msgstr "Hata bildirimi için aygıt, parçaları ve sistem, metin olarak"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy"
+msgstr "Kopyala"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Security"
+msgstr "Güvenlik"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Secure Boot"
+msgstr "Güvenli Önyükleme"
+
+#, fuzzy
+msgctxt "about|"
+msgid "On: the computer starts only signed systems"
+msgstr "Açık: bilgisayar yalnızca imzalı sistemleri başlatır"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
+msgstr "Kapalı: ShapeBit'in yerine başka bir şey başlamasın diye üretici yazılımı ayarlarından aç"
+
+#, fuzzy
+msgctxt "about|"
+msgid "This computer has none"
+msgstr "Bu bilgisayarda yok"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System files"
+msgstr "Sistem dosyaları"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Sealed: every file of the system is checked against the signed image as it is read"
+msgstr "Mühürlü: sistemin her dosyası okunurken imzalı görüntüyle karşılaştırılır"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not sealed: this build's files are not checked"
+msgstr "Mühürsüz: bu sürümün dosyaları denetlenmez"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Your home"
+msgstr "Ev klasörün"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Encrypted with your password: while you are signed out, no one can read it"
+msgstr "Parolanla şifreli: oturumun kapalıyken kimse okuyamaz"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not encrypted"
+msgstr "Şifrelenmemiş"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Free"
+msgstr "Boş"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 of %2 on this computer's disk"
+msgstr "Bu bilgisayarın diskinde %2 içinde %1"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1; parts no app uses go with the daily updates"
+msgstr "%1; hiçbir uygulamanın kullanmadığı parçalar günlük güncellemelerle gider"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Manage"
+msgstr "Yönet"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Extras"
+msgstr "Ekstralar"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1, such as the assistant's models, for everyone on this computer"
+msgstr "%1; asistanın modelleri gibi, bu bilgisayardaki herkes için"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Trash"
+msgstr "Çöp kutusu"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Empty"
+msgstr "Boşalt"

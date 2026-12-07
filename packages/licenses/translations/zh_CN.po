@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "The license list could not be read."
+msgstr "无法读取许可证列表。"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "This license file could not be read."
+msgstr "无法读取此许可证文件。"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Licenses and notices for the system and its supported model downloads."
+msgstr "系统及其支持的模型下载的许可证和声明。"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Component files"
+msgstr "组件文件"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "All components"
+msgstr "所有组件"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Sources"
+msgstr "源代码"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a notice"
+msgstr "查找声明"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a component"
+msgstr "查找组件"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses"
+msgstr "许可证"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses and notices"
+msgstr "许可证和声明"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read the installed materials for each component"
+msgstr "阅读每个组件已安装的材料"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read"
+msgstr "阅读"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Sources"
+msgstr "源代码"
+
+#, fuzzy, qt-format
+msgctxt "licenses|"
+msgid "Each version's sources are published next to it: %1"
+msgstr "每个版本的源代码都与其一同发布：%1"
+
+#, fuzzy
+msgid "Choose a packaged license file."
+msgstr "请选择一个打包的许可证文件。"

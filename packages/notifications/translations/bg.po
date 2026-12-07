@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "Още +%1"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "Още %n известие"
+msgstr[1] "Още %n известия"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "Отхвърли"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "Известия"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "%n ново известие"
+msgstr[1] "%n нови известия"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "Задържани, докато беше включено Не безпокойте или екранът се споделяше."
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Do Not Disturb"
+msgstr "Не безпокойте"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "Изтегляния"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "Изтегляния: %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "Няма известия"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "Изчисти %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "групата"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "Покажи по-малко"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "Още %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "Изчисти всички"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "Известия"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "Не безпокойте"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "Задържа банерите, освен критичните; те остават в известията"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "Включено до %1"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "Включено, докато не бъде изключено"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "Остава включено"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "Не безпокойте се изключва само след избраното време"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "Камбанка"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "В лентата си винаги или само когато има известия или изтегляния, или е включено Не безпокойте"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "Винаги"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "При известия"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "Известията му се отхвърлят"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "Без банери; пазят се в известията"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "Банери, и се пазят в известията"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "Приложения"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "Всяко приложение се показва тук, щом изпрати известие"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "Банери"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "Само център"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "Изкл."
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "За 1 час"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "До утре"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "Докато не бъде изключено"

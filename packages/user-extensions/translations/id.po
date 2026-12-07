@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "the network"
+msgstr "jaringan"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "a window of its own"
+msgstr "jendela sendiri"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder, to change it"
+msgstr "folder %1-mu, untuk mengubahnya"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "your %1 folder"
+msgstr "folder %1-mu"
+
+#, fuzzy
+msgctxt "userextensions|"
+msgid "Cannot start"
+msgstr "Tidak bisa dimulai"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for more: %1. Turn it on to allow."
+msgstr "Meminta lebih: %1. Aktifkan untuk mengizinkan."
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Has %1"
+msgstr "Memiliki %1"
+
+#, fuzzy, qt-format
+msgctxt "userextensions|"
+msgid "Asks for %1"
+msgstr "Meminta %1"

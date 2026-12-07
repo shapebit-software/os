@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Lead"
+msgstr "주 창"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Dwindle"
+msgstr "나선형"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Columns"
+msgstr "열"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Center"
+msgstr "가운데"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Grid"
+msgstr "격자"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Tabs"
+msgstr "탭"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Rows"
+msgstr "행"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Accordion"
+msgstr "아코디언"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "End full screen"
+msgstr "전체 화면 끝내기"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Full screen"
+msgstr "전체 화면"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to workspace %1"
+msgstr "작업 공간 %1(으)로 이동"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Move to a new workspace"
+msgstr "새 작업 공간으로 이동"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to screen %1"
+msgstr "화면 %1(으)로 이동"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Layout"
+msgstr "레이아웃"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Close"
+msgstr "닫기"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Left and right change it"
+msgstr "왼쪽과 오른쪽으로 변경"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Workspace %1%2"
+msgstr "작업 공간 %1%2"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "%1 windows"
+msgstr "창 %1개"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Layout of workspace %1"
+msgstr "작업 공간 %1의 레이아웃"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Workspaces"
+msgstr "작업 공간"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Windows"
+msgstr "창"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Corners"
+msgstr "모서리"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shape of tiled windows"
+msgstr "바둑판식 창의 모양"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Straight"
+msgstr "직각"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Rounded"
+msgstr "둥글게"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Decoration"
+msgstr "장식"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Edge treatment around windows"
+msgstr "창 주변의 가장자리 처리"
+
+#, fuzzy
+msgctxt "windows|decoration"
+msgid "None"
+msgstr "없음"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Hairline"
+msgstr "가는 선"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shadow"
+msgstr "그림자"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Soft"
+msgstr "부드럽게"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Gaps"
+msgstr "간격"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Space between tiled windows"
+msgstr "바둑판식 창 사이의 간격"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Default layout"
+msgstr "기본 레이아웃"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Used for new workspaces"
+msgstr "새 작업 공간에 쓰여요"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window"
+msgstr "다음 창"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window"
+msgstr "이전 창"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window of the app"
+msgstr "앱의 다음 창"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window of the app"
+msgstr "앱의 이전 창"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Close window"
+msgstr "창 닫기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Full screen"
+msgstr "전체 화면"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Window menu"
+msgstr "창 메뉴"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Focus "
+msgstr "포커스 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window "
+msgstr "창 이동 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous workspace"
+msgstr "이전 작업 공간"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next workspace"
+msgstr "다음 작업 공간"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to previous workspace"
+msgstr "창을 이전 작업 공간으로 이동"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to next workspace"
+msgstr "창을 다음 작업 공간으로 이동"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Workspace "
+msgstr "작업 공간 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to workspace "
+msgstr "창을 작업 공간으로 이동 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Notifications"
+msgstr "알림"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Settings"
+msgstr "설정"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Lock"
+msgstr "잠금"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Apps"
+msgstr "앱"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "System menu"
+msgstr "시스템 메뉴"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "키보드 바로 가기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Bars"
+msgstr "막대"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next keyboard layout"
+msgstr "다음 키보드 배열"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous keyboard layout"
+msgstr "이전 키보드 배열"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume up"
+msgstr "볼륨 높이기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume down"
+msgstr "볼륨 낮추기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute"
+msgstr "음소거"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute microphone"
+msgstr "마이크 음소거"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Play or pause"
+msgstr "재생 또는 일시 정지"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next track"
+msgstr "다음 트랙"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous track"
+msgstr "이전 트랙"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness up"
+msgstr "밝기 높이기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness down"
+msgstr "밝기 낮추기"

@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Previous"
+msgstr "前へ"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Pause"
+msgstr "一時停止"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Play"
+msgstr "再生"
+
+#, fuzzy
+msgctxt "NowPlaying|"
+msgid "Next"
+msgstr "次へ"
+
+#, fuzzy
+msgctxt "VolumePanel|"
+msgid "Unmute"
+msgstr "ミュート解除"
+
+#, fuzzy
+msgctxt "VolumePanel|"
+msgid "Mute"
+msgstr "ミュート"
+
+#, fuzzy
+msgctxt "VolumePanel|"
+msgid "No device"
+msgstr "デバイスなし"
+
+#, fuzzy, qt-format
+msgctxt "VolumePanel|"
+msgid "Unmute %1"
+msgstr "%1 のミュートを解除"
+
+#, fuzzy, qt-format
+msgctxt "VolumePanel|"
+msgid "Mute %1"
+msgstr "%1 をミュート"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Microphone"
+msgstr "マイク"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Sound"
+msgstr "サウンド"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Output"
+msgstr "出力"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Device"
+msgstr "デバイス"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "What plays the sound"
+msgstr "音を再生するもの"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Volume"
+msgstr "音量"
+
+#, fuzzy, qt-format
+msgctxt "sound|"
+msgid "%1 · %2%"
+msgstr "%1 · %2%"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "No device"
+msgstr "デバイスなし"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Input"
+msgstr "入力"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "What hears you"
+msgstr "声を拾うもの"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Level"
+msgstr "レベル"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Speak to see how loud it hears you"
+msgstr "話すと、どのくらいの大きさで聞こえているか表示されます"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "Devices"
+msgstr "デバイス"
+
+#, fuzzy
+msgctxt "sound|"
+msgid "How it works"
+msgstr "しくみ"

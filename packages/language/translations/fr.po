@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: fr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Input language"
+msgstr "Langue de saisie"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language & Region"
+msgstr "Langue et région"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language"
+msgstr "Langue"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Yours; the shell changes at once, apps from the next sign-in"
+msgstr "La tienne ; le bureau change aussitôt, les applications dès la prochaine connexion"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As the login screen"
+msgstr "Comme l'écran de connexion"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Formats"
+msgstr "Formats"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1; apps follow from the next sign-in"
+msgstr "%1 ; les applications suivent dès la prochaine connexion"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As your language"
+msgstr "Comme ta langue"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Login screen and new people"
+msgstr "Écran de connexion et nouvelles personnes"
+
+#, fuzzy
+msgctxt "language|"
+msgid "The language for the whole computer, from the next sign-in; needs an administrator"
+msgstr "La langue de tout l'ordinateur, dès la prochaine connexion ; nécessite un administrateur"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard"
+msgstr "Clavier"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboards"
+msgstr "Claviers"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Manage"
+msgstr "Gérer"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1 · switch with Super+Space"
+msgstr "%1 · changer avec Super+Espace"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Switching"
+msgstr "Changement"
+
+#, fuzzy
+msgctxt "language|"
+msgid "One keyboard for every window, or each window keeps the one it had"
+msgstr "Un clavier pour toutes les fenêtres, ou chaque fenêtre garde le sien"
+
+#, fuzzy
+msgctxt "language|"
+msgid "All windows"
+msgstr "Toutes les fenêtres"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Each window"
+msgstr "Chaque fenêtre"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Typing"
+msgstr "Saisie"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat delay"
+msgstr "Délai de répétition"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "A held key repeats after %1 s"
+msgstr "Une touche maintenue se répète après %1 s"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat speed"
+msgstr "Vitesse de répétition"
+
+#, fuzzy
+msgctxt "language|"
+msgid "%L1 characters a second"
+msgstr "%L1 caractères par seconde"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Special characters key"
+msgstr "Touche des caractères spéciaux"
+
+#, fuzzy
+msgctxt "language|"
+msgid "A key for characters that the layout lacks: the key, then ' and e, types é"
+msgstr "Une touche pour les caractères absents de la disposition : la touche, puis ' et e, donne é"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+msgstr "Alt droite, puis ' et e, donne é ; elle ne saisit plus les caractères propres à la disposition, comme ą"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1, then ' and e, types é"
+msgstr "%1, puis ' et e, donne é"
+
+#, fuzzy
+msgctxt "language|no key"
+msgid "None"
+msgstr "Aucune"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Tous les raccourcis, comme sur le clavier ; aussi Super+/"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Show"
+msgstr "Afficher"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Chinese (Pinyin)"
+msgstr "Chinois (pinyin)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Japanese (Mozc)"
+msgstr "Japonais (Mozc)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Korean (Hangul)"
+msgstr "Coréen (Hangul)"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Remove"
+msgstr "Retirer"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add a keyboard"
+msgstr "Ajouter un clavier"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add"
+msgstr "Ajouter"

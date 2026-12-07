@@ -1,0 +1,7 @@
+module qs.notifications
+NotificationBanners NotificationBanners.qml
+NotificationCard NotificationCard.qml
+singleton Notifications Notifications.qml
+NotificationsButton NotificationsButton.qml
+NotificationsPanel NotificationsPanel.qml
+singleton NotificationsSettings NotificationsSettings.qml

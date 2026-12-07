@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "مثبّت"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "يمكن للمسؤول تنزيل هذا"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "إزالة"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "المحاولة مجددًا"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "تنزيل"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "التنزيلات الاختيارية"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "تعمل هذه على هذا الحاسوب. عطّل ما لا تريده، واحصل عليه لاحقًا من الإعدادات > المساعد."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "جارٍ التنزيل"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "انقطع الاتصال. حاول مجددًا للمتابعة."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "كان التنزيل تالفًا. حاول مجددًا."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "تنقص التنزيل ملفات."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "لا توجد مساحة فارغة كافية على القرص."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "جارٍ فك الحزم"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "لا يوجد ملحق باسم {name}."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "لا يستطيع فعل هذا إلا المسؤول."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "هناك تنزيل آخر قيد التنفيذ."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "تعذّر الاتصال. تحقق من الشبكة وحاول مجددًا."

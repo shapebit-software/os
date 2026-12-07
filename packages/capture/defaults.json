@@ -1,0 +1,10 @@
+{
+  "markup": false,
+  "microphone": false,
+  "bubble": false,
+  "cameraMicrophone": true,
+  "skipSilence": false,
+  "shareRemember": false,
+  "screenshotFolder": "Screenshots",
+  "alsoCopy": false
+}

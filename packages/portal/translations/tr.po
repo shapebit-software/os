@@ -1,0 +1,144 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "Ev"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "Dosyayı Kaydet"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "Dosya Aç"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "Dosyalar"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "Burada klasör yok"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "Burada bir şey yok"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "Ad"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "Zaten var"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n seçili"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "Bunu açabilecek uygulama yok."
+
+#, fuzzy
+msgid "An application"
+msgstr "Bir uygulama"
+
+#, fuzzy
+msgid "Open with"
+msgstr "Şununla aç"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "“{filename}” şununla aç"
+
+#, fuzzy
+msgid "Open"
+msgstr "Aç"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgid "Allow"
+msgstr "İzin ver"
+
+#, fuzzy
+msgid "Deny"
+msgstr "Reddet"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "Bilgilerin paylaşılsın mı?"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "{app} adını ve resmini istiyor."
+
+#, fuzzy
+msgid "Share"
+msgstr "Paylaş"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app} arka planda çalışıyor"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "Açık penceresi yok. Çalışmaya devam edebilir ya da çıkabilir."
+
+#, fuzzy
+msgid "Quit"
+msgstr "Çık"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "Uygulamalar'a eklensin mi?"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app} Uygulamalar'a bir başlatıcı ekliyor."
+
+#, fuzzy
+msgid "Name"
+msgstr "Ad"
+
+#, fuzzy
+msgid "Add"
+msgstr "Ekle"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "Duvar kâğıdı yapılsın mı?"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "{app} duvar kâğıdını ayarlıyor."
+
+#, fuzzy
+msgid "Set"
+msgstr "Ayarla"

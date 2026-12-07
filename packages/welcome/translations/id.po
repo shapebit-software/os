@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Welcome"
+msgstr "Selamat Datang"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Finish setting up"
+msgstr "Selesaikan penyiapan"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Now that you're online, choose a browser and apps."
+msgstr "Sekarang kamu sudah daring, pilih peramban dan aplikasi."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing"
+msgstr "Memasang"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Everything is in."
+msgstr "Semuanya sudah terpasang."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing what you chose. Back cancels it."
+msgstr "Memasang yang kamu pilih. Kembali akan membatalkannya."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Getting around"
+msgstr "Berkeliling"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "A few things to know about the desktop."
+msgstr "Beberapa hal yang perlu diketahui tentang desktop."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Waiting"
+msgstr "Menunggu"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Done"
+msgstr "Selesai"
+
+#, fuzzy, qt-format
+msgctxt "Welcome|"
+msgid "Couldn't install: %1"
+msgstr "Tidak bisa memasang: %1"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there."
+msgstr "Membuka Aplikasi, seperti tombol Aplikasi di dock. Seret aplikasi ke peta ruang kerja untuk membukanya di sana."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one."
+msgstr "Pergi ke ruang kerja sebelum atau sesudahnya. Seret jendela ke “+” di dock untuk ruang kerja baru."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Moves between windows; with Shift, the window goes along."
+msgstr "Berpindah antarjendela; dengan Shift, jendela ikut pindah."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Shows every keyboard shortcut."
+msgstr "Menampilkan semua pintasan keyboard."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
+msgstr "Yang kamu pilih masih dipasang, dan tetap berjalan jika kamu menutup ini. Pengaturan > Unduhan menampilkan progresnya."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Some of what you chose couldn't be installed. Go back to try again."
+msgstr "Sebagian yang kamu pilih tidak bisa dipasang. Kembali untuk mencoba lagi."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Skip all"
+msgstr "Lewati semua"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Back"
+msgstr "Kembali"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Try again"
+msgstr "Coba lagi"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Next"
+msgstr "Berikutnya"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Welcome"
+msgstr "Selamat Datang"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "The network, the browser, and the ways around"
+msgstr "Jaringan, peramban, dan cara berkeliling"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Open"
+msgstr "Buka"

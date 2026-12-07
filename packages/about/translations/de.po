@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: de\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "about|"
+msgid "About"
+msgstr "Info"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Device name"
+msgstr "Gerätename"
+
+#, fuzzy
+msgctxt "about|"
+msgid "As other devices see it, such as over Bluetooth; needs an administrator"
+msgstr "Wie andere Geräte es sehen, etwa über Bluetooth; erfordert einen Administrator"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Model"
+msgstr "Modell"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Processor"
+msgstr "Prozessor"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Memory"
+msgstr "Arbeitsspeicher"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Graphics"
+msgstr "Grafik"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Storage"
+msgstr "Speicher"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is full"
+msgstr "Der Datenträger ist voll"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Files can't be saved until you empty the trash or remove what you don't need."
+msgstr "Dateien können erst wieder gespeichert werden, wenn du den Papierkorb leerst oder entfernst, was du nicht brauchst."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is almost full"
+msgstr "Der Datenträger ist fast voll"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "Only %1 left. Empty the trash or remove what you don't need."
+msgstr "Nur noch %1 frei. Leere den Papierkorb oder entferne, was du nicht brauchst."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is getting full"
+msgstr "Der Datenträger wird voll"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 left. Empty the trash or remove what you don't need."
+msgstr "Noch %1 frei. Leere den Papierkorb oder entferne, was du nicht brauchst."
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 free of %2"
+msgstr "%1 von %2 frei"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Show"
+msgstr "Anzeigen"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System"
+msgstr "System"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy details"
+msgstr "Details kopieren"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The device, its parts, and the system, as text, for a bug report"
+msgstr "Das Gerät, seine Teile und das System als Text, für einen Fehlerbericht"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy"
+msgstr "Kopieren"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Security"
+msgstr "Sicherheit"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+#, fuzzy
+msgctxt "about|"
+msgid "On: the computer starts only signed systems"
+msgstr "An: Der Computer startet nur signierte Systeme"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
+msgstr "Aus: Schalte es in den Firmware-Einstellungen ein, damit nichts anderes an ShapeBits Stelle startet"
+
+#, fuzzy
+msgctxt "about|"
+msgid "This computer has none"
+msgstr "Dieser Computer hat keins"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System files"
+msgstr "Systemdateien"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Sealed: every file of the system is checked against the signed image as it is read"
+msgstr "Versiegelt: Jede Systemdatei wird beim Lesen mit dem signierten Abbild abgeglichen"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not sealed: this build's files are not checked"
+msgstr "Nicht versiegelt: Die Dateien dieses Builds werden nicht geprüft"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Your home"
+msgstr "Dein persönlicher Ordner"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Encrypted with your password: while you are signed out, no one can read it"
+msgstr "Mit deinem Passwort verschlüsselt: Solange du abgemeldet bist, kann niemand ihn lesen"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not encrypted"
+msgstr "Nicht verschlüsselt"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Free"
+msgstr "Frei"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 of %2 on this computer's disk"
+msgstr "%1 von %2 auf dem Datenträger dieses Computers"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Apps"
+msgstr "Apps"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1; parts no app uses go with the daily updates"
+msgstr "%1; Teile, die keine App nutzt, verschwinden mit den täglichen Aktualisierungen"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Manage"
+msgstr "Verwalten"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Extras"
+msgstr "Extras"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1, such as the assistant's models, for everyone on this computer"
+msgstr "%1, etwa die Modelle des Assistenten, für alle auf diesem Computer"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Trash"
+msgstr "Papierkorb"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Empty"
+msgstr "Leeren"

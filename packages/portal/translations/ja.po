@@ -1,0 +1,144 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "ホーム"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "ファイルを保存"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "ファイルを開く"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "ファイル"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "ここにはフォルダーがありません"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "ここには何もありません"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "名前"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "すでに存在します"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n 個を選択"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "これを開けるアプリはありません。"
+
+#, fuzzy
+msgid "An application"
+msgstr "アプリ"
+
+#, fuzzy
+msgid "Open with"
+msgstr "このアプリで開く"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "「{filename}」を開くアプリ"
+
+#, fuzzy
+msgid "Open"
+msgstr "開く"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgid "Allow"
+msgstr "許可"
+
+#, fuzzy
+msgid "Deny"
+msgstr "拒否"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "あなたの情報を共有しますか?"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "{app} があなたの名前と画像を求めています。"
+
+#, fuzzy
+msgid "Share"
+msgstr "共有"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app} はバックグラウンドで動作しています"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "開いているウィンドウはありません。動作を続けるか、終了できます。"
+
+#, fuzzy
+msgid "Quit"
+msgstr "終了"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "アプリに追加しますか?"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app} がアプリにランチャーを追加します。"
+
+#, fuzzy
+msgid "Name"
+msgstr "名前"
+
+#, fuzzy
+msgid "Add"
+msgstr "追加"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "壁紙に設定しますか?"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "{app} が壁紙を設定します。"
+
+#, fuzzy
+msgid "Set"
+msgstr "設定"

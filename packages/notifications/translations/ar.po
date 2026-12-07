@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "+%1 أخرى"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "%n إشعار إضافي"
+msgstr[1] "إشعار إضافي واحد"
+msgstr[2] "إشعاران إضافيان"
+msgstr[3] "%n إشعارات إضافية"
+msgstr[4] "%n إشعارًا إضافيًا"
+msgstr[5] "%n إشعار إضافي"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "تجاهل"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "%n إشعار جديد"
+msgstr[1] "إشعار جديد واحد"
+msgstr[2] "إشعاران جديدان"
+msgstr[3] "%n إشعارات جديدة"
+msgstr[4] "%n إشعارًا جديدًا"
+msgstr[5] "%n إشعار جديد"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "حُجبت أثناء تفعيل عدم الإزعاج أو مشاركة الشاشة."
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Do Not Disturb"
+msgstr "عدم الإزعاج"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "التنزيلات"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "التنزيلات: %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "لا إشعارات"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "مسح %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "المجموعة"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "إظهار أقل"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "%1 أخرى"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "عدم الإزعاج"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "يحجب اللافتات، باستثناء الحرجة؛ وتبقى في الإشعارات"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "مفعّل حتى %1"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "مفعّل حتى إيقافه"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "يبقى مفعّلًا"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "يتوقف عدم الإزعاج من تلقاء نفسه بعد المدة المختارة"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "الجرس"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "على شريطه دائمًا، أو فقط عند وجود إشعارات أو تنزيلات، أو عند تفعيل عدم الإزعاج"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "دائمًا"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "مع الإشعارات"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "تُتجاهل إشعاراته"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "بلا لافتات؛ تُحفظ في الإشعارات"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "لافتات، وتُحفظ في الإشعارات"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "التطبيقات"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "يظهر كل تطبيق هنا بعد أن يرسل إشعارًا"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "اللافتات"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "المركز فقط"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "متوقف"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "لمدة ساعة واحدة"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "حتى الغد"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "حتى الإيقاف"

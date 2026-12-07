@@ -1,0 +1,348 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Lead"
+msgstr "メイン"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Dwindle"
+msgstr "スパイラル"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Columns"
+msgstr "列"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Center"
+msgstr "中央"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Grid"
+msgstr "グリッド"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Tabs"
+msgstr "タブ"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Rows"
+msgstr "行"
+
+#, fuzzy
+msgctxt "Layouts|"
+msgid "Accordion"
+msgstr "アコーディオン"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "End full screen"
+msgstr "全画面表示を終了"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Full screen"
+msgstr "全画面表示"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to workspace %1"
+msgstr "ワークスペース %1 に移動"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Move to a new workspace"
+msgstr "新しいワークスペースに移動"
+
+#, fuzzy, qt-format
+msgctxt "WindowMenu|"
+msgid "Move to screen %1"
+msgstr "画面 %1 に移動"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Layout"
+msgstr "レイアウト"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Close"
+msgstr "閉じる"
+
+#, fuzzy
+msgctxt "WindowMenu|"
+msgid "Left and right change it"
+msgstr "左右キーで変更"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Workspace %1%2"
+msgstr "ワークスペース %1%2"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "%1 windows"
+msgstr "%1 個のウィンドウ"
+
+#, fuzzy, qt-format
+msgctxt "WorkspaceMap|"
+msgid "Layout of workspace %1"
+msgstr "ワークスペース %1 のレイアウト"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Windows"
+msgstr "ウィンドウ"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Corners"
+msgstr "角"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shape of tiled windows"
+msgstr "タイル配置したウィンドウの形"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Straight"
+msgstr "直角"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Rounded"
+msgstr "丸み"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Decoration"
+msgstr "装飾"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Edge treatment around windows"
+msgstr "ウィンドウの周囲の縁の処理"
+
+#, fuzzy
+msgctxt "windows|decoration"
+msgid "None"
+msgstr "なし"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Hairline"
+msgstr "細線"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Shadow"
+msgstr "影"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Soft"
+msgstr "ソフト"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Gaps"
+msgstr "間隔"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Space between tiled windows"
+msgstr "タイル配置したウィンドウの間隔"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Default layout"
+msgstr "デフォルトのレイアウト"
+
+#, fuzzy
+msgctxt "windows|"
+msgid "Used for new workspaces"
+msgstr "新しいワークスペースで使います"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window"
+msgstr "次のウィンドウ"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window"
+msgstr "前のウィンドウ"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next window of the app"
+msgstr "アプリの次のウィンドウ"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous window of the app"
+msgstr "アプリの前のウィンドウ"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Close window"
+msgstr "ウィンドウを閉じる"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Full screen"
+msgstr "全画面表示"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Window menu"
+msgstr "ウィンドウメニュー"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Focus "
+msgstr "フォーカス "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window "
+msgstr "ウィンドウを移動 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous workspace"
+msgstr "前のワークスペース"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next workspace"
+msgstr "次のワークスペース"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to previous workspace"
+msgstr "ウィンドウを前のワークスペースへ移動"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to next workspace"
+msgstr "ウィンドウを次のワークスペースへ移動"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Workspace "
+msgstr "ワークスペース "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Move window to workspace "
+msgstr "ウィンドウをワークスペースへ移動 "
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Settings"
+msgstr "設定"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Lock"
+msgstr "ロック"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Apps"
+msgstr "アプリ"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "System menu"
+msgstr "システムメニュー"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Bars"
+msgstr "バー"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next keyboard layout"
+msgstr "次のキーボードレイアウト"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous keyboard layout"
+msgstr "前のキーボードレイアウト"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume up"
+msgstr "音量を上げる"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Volume down"
+msgstr "音量を下げる"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute"
+msgstr "ミュート"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Mute microphone"
+msgstr "マイクをミュート"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Play or pause"
+msgstr "再生または一時停止"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Next track"
+msgstr "次のトラック"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Previous track"
+msgstr "前のトラック"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness up"
+msgstr "明るさを上げる"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Brightness down"
+msgstr "明るさを下げる"

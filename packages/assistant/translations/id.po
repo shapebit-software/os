@@ -1,0 +1,1355 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "The assistant isn't running."
+msgstr "Asisten tidak berjalan."
+
+#, fuzzy, qt-format
+msgctxt "Assistant|"
+msgid "Answers come from %1, online, and can be wrong."
+msgstr "Jawaban berasal dari %1, secara daring, dan bisa salah."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "an online AI model"
+msgstr "model AI daring"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Answers come from an AI model on this computer, and can be wrong."
+msgstr "Jawaban berasal dari model AI di komputer ini, dan bisa salah."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Microphone is muted"
+msgstr "Mikrofon dibisukan"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Needs a download"
+msgstr "Perlu diunduh"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "No microphone"
+msgstr "Tidak ada mikrofon"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Didn't catch that"
+msgstr "Tidak tertangkap"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Couldn't hear that"
+msgstr "Tidak terdengar"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "No model"
+msgstr "Tidak ada model"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "New conversation"
+msgstr "Percakapan baru"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "Open in panel"
+msgstr "Buka di panel"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Proposed action"
+msgstr "Tindakan yang diusulkan"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Working"
+msgstr "Bekerja"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Checked"
+msgstr "Diperiksa"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Applied"
+msgstr "Diterapkan"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Failed"
+msgstr "Gagal"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Not done"
+msgstr "Tidak dilakukan"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Stopped"
+msgstr "Dihentikan"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undone"
+msgstr "Dibatalkan"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Apply"
+msgstr "Terapkan"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Always allow"
+msgstr "Selalu izinkan"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undo"
+msgstr "Urungkan"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "New conversation"
+msgstr "Percakapan baru"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Conversations"
+msgstr "Percakapan"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Show as bubbles"
+msgstr "Tampilkan sebagai gelembung"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Over the windows"
+msgstr "Di atas jendela"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Beside the windows"
+msgstr "Di samping jendela"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Ask a question, or ask for a change: the brightness, the volume, Wi-Fi, an app to open. The assistant shows what it would do before it does it."
+msgstr "Ajukan pertanyaan, atau minta perubahan: kecerahan, volume, Wi-Fi, aplikasi yang ingin dibuka. Asisten menunjukkan apa yang akan dilakukan sebelum melakukannya."
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No model"
+msgstr "Tidak ada model"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Search conversations"
+msgstr "Cari percakapan"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversation matches"
+msgstr "Tidak ada percakapan yang cocok"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversations yet"
+msgstr "Belum ada percakapan"
+
+#, fuzzy, qt-format
+msgctxt "AssistantDock|"
+msgid "Deleted “%1”"
+msgstr "“%1” dihapus"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo"
+msgstr "Urungkan"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo delete"
+msgstr "Urungkan penghapusan"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 can't be reached."
+msgstr "%1 tidak bisa dijangkau."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "No model is set up for the assistant."
+msgstr "Belum ada model yang disiapkan untuk asisten."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "The assistant runs on this computer, so nothing you ask leaves it. It needs its model, %1, a download of %2."
+msgstr "Asisten berjalan di komputer ini, jadi apa pun yang kamu tanyakan tidak keluar darinya. Asisten memerlukan modelnya, %1, unduhan sebesar %2."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 · Settings > Downloads shows it too"
+msgstr "%1 · Pengaturan > Unduhan juga menampilkannya"
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "An administrator can download it, in Settings > Assistant."
+msgstr "Administrator dapat mengunduhnya, di Pengaturan > Asisten."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "This computer has little memory for it, so it may be slow."
+msgstr "Komputer ini memiliki sedikit memori untuknya, jadi mungkin lambat."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "Try again"
+msgstr "Coba lagi"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "Download · %1"
+msgstr "Unduh · %1"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "selected text"
+msgstr "teks yang dipilih"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "Said, with %1"
+msgstr "Diucapkan, dengan %1"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "With %1"
+msgstr "Dengan %1"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Waiting"
+msgstr "Menunggu"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Starting the model…"
+msgstr "Memulai model…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Thinking…"
+msgstr "Berpikir…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Stopped"
+msgstr "Dihentikan"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Failed"
+msgstr "Gagal"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · nothing you ask leaves it"
+msgstr "Di komputer ini · apa pun yang kamu tanyakan tidak keluar"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · not downloaded yet: download it in Settings > Assistant"
+msgstr "Di komputer ini · belum diunduh: unduh di Pengaturan > Asisten"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Online"
+msgstr "Daring"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT plan"
+msgstr "paket ChatGPT-mu"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your API key"
+msgstr "kunci API-mu"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "The assistant answers with one model at a time: choose it here, or in the assistant. Gemma runs on this computer."
+msgstr "Asisten menjawab dengan satu model dalam satu waktu: pilih di sini, atau di asisten. Gemma berjalan di komputer ini."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An online model gets what you ask, and what the assistant reads for it, on its provider's servers, under your account there."
+msgstr "Model daring menerima apa yang kamu tanyakan, dan apa yang dibaca asisten untuk itu, di server penyedianya, dengan akunmu di sana."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "No online AI provider is enabled."
+msgstr "Tidak ada penyedia AI daring yang diaktifkan."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "In use"
+msgstr "Sedang dipakai"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Use"
+msgstr "Pakai"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Remove"
+msgstr "Hapus"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "ChatGPT · %1"
+msgstr "ChatGPT · %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "signed in"
+msgstr "sudah masuk"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Using your ChatGPT plan: what the assistant asks counts toward its usage limits, and is never billed otherwise."
+msgstr "Memakai paket ChatGPT-mu: apa yang diminta asisten dihitung dalam batas penggunaannya, dan tidak pernah ditagih dengan cara lain."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Manage usage"
+msgstr "Kelola penggunaan"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Sign out"
+msgstr "Keluar"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add a model"
+msgstr "Tambah model"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add"
+msgstr "Tambah"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Signed in as %1. Choose a model of your plan."
+msgstr "Masuk sebagai %1. Pilih model dari paketmu."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT account"
+msgstr "akun ChatGPT-mu"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Uses your ChatGPT Plus or Pro plan: no API key, and nothing billed beyond the plan. You sign in on OpenAI's page, in your browser."
+msgstr "Memakai paket ChatGPT Plus atau Pro-mu: tanpa kunci API, dan tidak ada tagihan di luar paket. Kamu masuk di halaman OpenAI, di perambanmu."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Finish in your browser…"
+msgstr "Selesaikan di peramban…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Continue with ChatGPT"
+msgstr "Lanjutkan dengan ChatGPT"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An API key for the selected provider. The provider bills its use. The key stays in your keyring."
+msgstr "Kunci API untuk penyedia yang dipilih. Penyedia menagih penggunaannya. Kunci disimpan di gantungan kuncimu."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Kept; or enter a new key"
+msgstr "Disimpan; atau masukkan kunci baru"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "API key"
+msgstr "Kunci API"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Find models"
+msgstr "Cari model"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Asking for its models…"
+msgstr "Meminta daftar model…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Choose a model"
+msgstr "Pilih model"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Name in the assistant: %1"
+msgstr "Nama di asisten: %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Reply…"
+msgstr "Balas…"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Ask anything"
+msgstr "Tanyakan apa saja"
+
+#, fuzzy, qt-format
+msgctxt "AssistantReply|"
+msgid "Selected text · %1 characters"
+msgstr "Teks yang dipilih · %1 karakter"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Using ChatGPT plan"
+msgstr "Memakai paket ChatGPT"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Manage usage"
+msgstr "Kelola penggunaan"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Model's own"
+msgstr "Bawaan model"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Exact · 0.2"
+msgstr "Tepat · 0,2"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Balanced · 0.5"
+msgstr "Seimbang · 0,5"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Creative · 0.8"
+msgstr "Kreatif · 0,8"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Runs at once"
+msgstr "Langsung berjalan"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks every time"
+msgstr "Selalu bertanya"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Allowed without asking"
+msgstr "Diizinkan tanpa bertanya"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks first, until allowed"
+msgstr "Bertanya dulu, sampai diizinkan"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills are instructions the assistant reads when a request needs them, such as how to write a longer text. A skill can also set the temperature: low for exact actions, higher for writing."
+msgstr "Keahlian adalah instruksi yang dibaca asisten saat permintaan membutuhkannya, misalnya cara menulis teks yang lebih panjang. Keahlian juga bisa mengatur suhu: rendah untuk tindakan yang tepat, lebih tinggi untuk menulis."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills"
+msgstr "Keahlian"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "New skill"
+msgstr "Keahlian baru"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Name, such as meeting-notes"
+msgstr "Nama, misalnya meeting-notes"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "When to use it, such as: Sum up a meeting's notes into decisions and tasks."
+msgstr "Kapan memakainya, misalnya: Merangkum catatan rapat menjadi keputusan dan tugas."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "The instructions: what to do, step by step, and how the answer should look."
+msgstr "Instruksinya: apa yang dilakukan, langkah demi langkah, dan seperti apa jawabannya."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Save"
+msgstr "Simpan"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Yours"
+msgstr "Milikmu"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "System's, read only"
+msgstr "Milik sistem, hanya baca"
+
+#, fuzzy, qt-format
+msgctxt "AssistantSkillsPage|"
+msgid "temperature %1"
+msgstr "suhu %1"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Edit"
+msgstr "Sunting"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Delete"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Tools"
+msgstr "Alat"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "It failed."
+msgstr "Gagal."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1: done"
+msgstr "%1: selesai"
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1? Say yes or no."
+msgstr "%1? Katakan ya atau tidak."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1?"
+msgstr "%1?"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Go ahead"
+msgstr "Lanjutkan"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Assistant"
+msgstr "Asisten"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Models"
+msgstr "Model"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Gemma on this computer"
+msgstr "Gemma di komputer ini"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "None"
+msgstr "Tidak ada"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the model"
+msgstr "Muat model"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "When first asked, which takes some seconds; it frees about %1 of memory after 10 minutes unused"
+msgstr "Saat pertama ditanya, yang butuh beberapa detik; membebaskan sekitar %1 memori setelah 10 menit tidak dipakai"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "Shortly after sign-in, to answer at once; it keeps about %1 of memory in use"
+msgstr "Segera setelah masuk, agar langsung menjawab; memakai sekitar %1 memori"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After sign-in"
+msgstr "Setelah masuk"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "When used"
+msgstr "Saat dipakai"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Voice & Dictation"
+msgstr "Suara & Dikte"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The speech model for dictation and voice, and the sounds they make"
+msgstr "Model suara untuk dikte dan suara, serta bunyi yang dihasilkan"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Skills and tools"
+msgstr "Keahlian dan alat"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant knows how to do, and skills of your own"
+msgstr "Apa yang bisa dilakukan asisten, dan keahlian milikmu"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n skill(s)"
+msgid_plural "%n skill(s)"
+msgstr[0] "%n keahlian"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n tool(s)"
+msgid_plural "%n tool(s)"
+msgstr[0] "%n alat"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Permissions"
+msgstr "Izin"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What it may do without asking, and the activity log"
+msgstr "Apa yang boleh dilakukan tanpa bertanya, dan log aktivitas"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 of %2 allowed"
+msgstr "%1 dari %2 diizinkan"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel"
+msgstr "Panel"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Where the assistant's panel shows, and the edge that opens it"
+msgstr "Di mana panel asisten muncul, dan tepi yang membukanya"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Beside the windows"
+msgstr "Di samping jendela"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Over the windows"
+msgstr "Di atas jendela"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Sound when it hears you"
+msgstr "Bunyi saat mendengarmu"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A soft sound as soon as it takes what you said, before the answer comes"
+msgstr "Bunyi lembut begitu ucapanmu diterima, sebelum jawaban datang"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the speech model"
+msgstr "Muat model suara"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: shortly after sign-in, to hear at once; it keeps about 1.1 GB of memory in use"
+msgstr "Untuk dikte dan suara: segera setelah masuk, agar langsung mendengar; memakai sekitar 1,1 GB memori"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: when first used, which takes about two seconds; it frees about 1.1 GB of memory once unused"
+msgstr "Untuk dikte dan suara: saat pertama dipakai, yang butuh sekitar dua detik; membebaskan sekitar 1,1 GB memori saat tidak dipakai"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Free the speech model"
+msgstr "Bebaskan model suara"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After this long without dictation or voice"
+msgstr "Setelah selama ini tanpa dikte atau suara"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "5 min"
+msgstr "5 mnt"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "10 min"
+msgstr "10 mnt"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "20 min"
+msgstr "20 mnt"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "1 hour"
+msgstr "1 jam"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel beside the windows"
+msgstr "Panel di samping jendela"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The assistant's panel takes its own room at the right, and windows retile beside it"
+msgstr "Panel asisten mengambil ruangnya sendiri di kanan, dan jendela ditata ulang di sampingnya"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Right edge opens the panel"
+msgstr "Tepi kanan membuka panel"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Push the pointer against the middle of the screen's right edge"
+msgstr "Dorong penunjuk ke tengah tepi kanan layar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Without asking"
+msgstr "Tanpa bertanya"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Asks first, on its card"
+msgstr "Bertanya dulu, di kartunya"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Activity log"
+msgstr "Log aktivitas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant did and what it was allowed, kept on this computer"
+msgstr "Apa yang dilakukan asisten dan apa yang diizinkan, disimpan di komputer ini"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "7 days"
+msgstr "7 hari"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "30 days"
+msgstr "30 hari"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "90 days"
+msgstr "90 hari"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Always"
+msgstr "Selalu"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear the activity log"
+msgstr "Hapus log aktivitas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Conversations stay; delete them from the assistant's list"
+msgstr "Percakapan tetap ada; hapus dari daftar asisten"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super key alone"
+msgstr "Tombol Super saja"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the Apps menu, as Super+A does"
+msgstr "Ketukan membuka menu Aplikasi, seperti Super+A"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super works only together with other keys"
+msgstr "Super hanya bekerja bersama tombol lain"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the assistant; held, it listens while you speak"
+msgstr "Ketukan membuka asisten; ditahan, asisten mendengarkan saat kamu bicara"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Apps"
+msgstr "Aplikasi"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Nothing"
+msgstr "Tidak ada"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Assistant: tap to open, hold while you speak, or double-tap to talk on"
+msgstr "Asisten: ketuk untuk membuka, tahan saat bicara, atau ketuk dua kali untuk terus bicara"
+
+#, fuzzy
+msgid "Change the volume, brightness, keyboard layout, and Do Not Disturb"
+msgstr "Ubah volume, kecerahan, tata letak keyboard, dan Jangan Ganggu"
+
+#, fuzzy
+msgid "Turn Wi-Fi and Bluetooth on and off"
+msgstr "Nyalakan dan matikan Wi-Fi dan Bluetooth"
+
+#, fuzzy
+msgid "Open apps, move windows, take screenshots, and lock the screen"
+msgstr "Buka aplikasi, pindahkan jendela, ambil tangkapan layar, dan kunci layar"
+
+#, fuzzy
+msgid "See the screen: window titles, background apps, and pictures of workspaces"
+msgstr "Lihat layar: judul jendela, aplikasi latar belakang, dan gambar ruang kerja"
+
+#, fuzzy
+msgid "Look things up on the web: read web pages and search Wikipedia; what is looked up leaves this computer"
+msgstr "Cari di web: baca halaman web dan cari di Wikipedia; yang dicari keluar dari komputer ini"
+
+#, fuzzy
+msgid "The desktop isn't running."
+msgstr "Desktop tidak berjalan."
+
+#, fuzzy, rust-format
+msgid "{program} isn't available on this computer."
+msgstr "{program} tidak tersedia di komputer ini."
+
+#, fuzzy, rust-format
+msgid "{program} didn't answer in time."
+msgstr "{program} tidak menjawab tepat waktu."
+
+#, fuzzy
+msgid "The arguments must be an object."
+msgstr "Argumen harus berupa objek."
+
+#, fuzzy, rust-format
+msgid "{key} is missing."
+msgstr "{key} tidak ada."
+
+#, fuzzy, rust-format
+msgid "{key} must be a {kind}."
+msgstr "{key} harus berupa {kind}."
+
+#, fuzzy, rust-format
+msgid "{key} must be one of {choices}."
+msgstr "{key} harus salah satu dari {choices}."
+
+#, fuzzy, rust-format
+msgid "{key} must be from {minimum} to {maximum}."
+msgstr "{key} harus antara {minimum} sampai {maximum}."
+
+#, fuzzy, rust-format
+msgid "{key} is empty."
+msgstr "{key} kosong."
+
+#, fuzzy
+msgid "Check the computer's status"
+msgstr "Periksa status komputer"
+
+#, fuzzy, rust-format
+msgid "No app called {name} is installed. Installed apps: {names}."
+msgstr "Tidak ada aplikasi bernama {name} yang terpasang. Aplikasi terpasang: {names}."
+
+#, fuzzy, rust-format
+msgid "More than one app matches {name}: {apps}. Ask which one."
+msgstr "Lebih dari satu aplikasi cocok dengan {name}: {apps}. Tanyakan yang mana."
+
+#, fuzzy
+msgid "List the installed apps"
+msgstr "Tampilkan aplikasi terpasang"
+
+#, fuzzy, rust-format
+msgid "Search files for “{query}”"
+msgstr "Cari berkas untuk “{query}”"
+
+#, fuzzy
+msgid "none"
+msgstr "tidak ada"
+
+#, fuzzy, rust-format
+msgid "No skill is called {name}. Skills: {skills}."
+msgstr "Tidak ada keahlian bernama {name}. Keahlian: {skills}."
+
+#, fuzzy, rust-format
+msgid "Use the {name} skill"
+msgstr "Pakai keahlian {name}"
+
+#, fuzzy
+msgid "The compositor gave no answer."
+msgstr "Compositor tidak memberi jawaban."
+
+#, fuzzy
+msgid "Check the open windows"
+msgstr "Periksa jendela yang terbuka"
+
+#, fuzzy
+msgid "Seeing the screen needs the Screen understanding download, in Settings > Assistant."
+msgstr "Melihat layar memerlukan unduhan Pemahaman layar, di Pengaturan > Asisten."
+
+#, fuzzy
+msgid "No screen is on."
+msgstr "Tidak ada layar yang menyala."
+
+#, fuzzy
+msgid "Look at the screen"
+msgstr "Lihat layar"
+
+#, fuzzy, rust-format
+msgid "Look at workspace {number}"
+msgstr "Lihat ruang kerja {number}"
+
+#, fuzzy
+msgid "The compositor can't capture single windows."
+msgstr "Compositor tidak bisa menangkap jendela tunggal."
+
+#, fuzzy
+msgid "The pictures go to the model for this request only, and aren't kept."
+msgstr "Gambar dikirim ke model hanya untuk permintaan ini, dan tidak disimpan."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be used."
+msgstr "Hanya alamat web, http atau https, yang bisa dipakai."
+
+#, fuzzy, rust-format
+msgid "Read {site}"
+msgstr "Baca {site}"
+
+#, fuzzy, rust-format
+msgid "Search Wikipedia for “{query}”"
+msgstr "Cari “{query}” di Wikipedia"
+
+#, fuzzy, rust-format
+msgid "Open {site}"
+msgstr "Buka {site}"
+
+#, fuzzy, rust-format
+msgid "Set brightness to {percent}%"
+msgstr "Atur kecerahan ke {percent}%"
+
+#, fuzzy, rust-format
+msgid "Set volume to {percent}%"
+msgstr "Atur volume ke {percent}%"
+
+#, fuzzy, rust-format
+msgid "Mute {name}"
+msgstr "Bisukan {name}"
+
+#, fuzzy, rust-format
+msgid "Unmute {name}"
+msgstr "Bunyikan {name}"
+
+#, fuzzy
+msgid "Turn Do Not Disturb on"
+msgstr "Nyalakan Jangan Ganggu"
+
+#, fuzzy
+msgid "Turn Do Not Disturb off"
+msgstr "Matikan Jangan Ganggu"
+
+#, fuzzy, rust-format
+msgid "Switch the keyboard to {code}"
+msgstr "Ganti keyboard ke {code}"
+
+#, fuzzy, rust-format
+msgid "The {code} layout isn't among the keyboards in Settings > Keyboard."
+msgstr "Tata letak {code} tidak ada di antara keyboard di Pengaturan > Keyboard."
+
+#, fuzzy
+msgid "Turn Wi-Fi on"
+msgstr "Nyalakan Wi-Fi"
+
+#, fuzzy
+msgid "Turn Wi-Fi off"
+msgstr "Matikan Wi-Fi"
+
+#, fuzzy
+msgid "Turn Bluetooth on"
+msgstr "Nyalakan Bluetooth"
+
+#, fuzzy
+msgid "Turn Bluetooth off"
+msgstr "Matikan Bluetooth"
+
+#, fuzzy, rust-format
+msgid "Open {title}"
+msgstr "Buka {title}"
+
+#, fuzzy, rust-format
+msgid "Move the window to workspace {workspace}"
+msgstr "Pindahkan jendela ke ruang kerja {workspace}"
+
+#, fuzzy
+msgid "No window has the focus."
+msgstr "Tidak ada jendela yang fokus."
+
+#, fuzzy
+msgid "Lock the screen"
+msgstr "Kunci layar"
+
+#, fuzzy
+msgid "Shut down"
+msgstr "Matikan"
+
+#, fuzzy
+msgid "Apps that are open close, and unsaved work is lost."
+msgstr "Aplikasi yang terbuka ditutup, dan pekerjaan yang belum disimpan hilang."
+
+#, fuzzy
+msgid "Restart"
+msgstr "Mulai ulang"
+
+#, fuzzy, rust-format
+msgid "Flathub has no app called {name}."
+msgstr "Flathub tidak punya aplikasi bernama {name}."
+
+#, fuzzy, rust-format
+msgid "{name} is already installed."
+msgstr "{name} sudah terpasang."
+
+#, fuzzy, rust-format
+msgid "Install {name}"
+msgstr "Pasang {name}"
+
+#, fuzzy, rust-format
+msgid "{summary} · {id}, from Flathub"
+msgstr "{summary} · {id}, dari Flathub"
+
+#, fuzzy, rust-format
+msgid "No installed app is called {name}."
+msgstr "Tidak ada aplikasi terpasang bernama {name}."
+
+#, fuzzy, rust-format
+msgid "{name} is part of the system, or installed for everyone, and can't be removed here."
+msgstr "{name} adalah bagian dari sistem, atau terpasang untuk semua orang, dan tidak bisa dihapus di sini."
+
+#, fuzzy, rust-format
+msgid "Remove {name}"
+msgstr "Hapus {name}"
+
+#, fuzzy
+msgid "Its data stays, for if it comes back."
+msgstr "Datanya tetap ada, kalau nanti dipasang lagi."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be read."
+msgstr "Hanya alamat web, http atau https, yang bisa dibaca."
+
+#, fuzzy, rust-format
+msgid "{host} wasn't found."
+msgstr "{host} tidak ditemukan."
+
+#, fuzzy, rust-format
+msgid "{hostname} is on this computer or the local network, which the assistant doesn't reach."
+msgstr "{hostname} ada di komputer ini atau jaringan lokal, yang tidak dijangkau asisten."
+
+#, fuzzy, rust-format
+msgid "The site answered {code} {reason}."
+msgstr "Situs menjawab {code} {reason}."
+
+#, fuzzy, rust-format
+msgid "That address is a file ({kind}), not a page to read."
+msgstr "Alamat itu adalah berkas ({kind}), bukan halaman untuk dibaca."
+
+#, fuzzy
+msgid "This page shows its content with JavaScript, which the assistant doesn't run. The person's browser can open it (open_url)."
+msgstr "Halaman ini menampilkan isinya dengan JavaScript, yang tidak dijalankan asisten. Peramban pengguna dapat membukanya (open_url)."
+
+#, fuzzy
+msgid "Wikipedia's answer couldn't be read."
+msgstr "Jawaban Wikipedia tidak bisa dibaca."
+
+#, fuzzy
+msgid "No such conversation."
+msgstr "Percakapan itu tidak ada."
+
+#, fuzzy
+msgid "Voice"
+msgstr "Suara"
+
+#, fuzzy
+msgid "This provider is not supported."
+msgstr "Penyedia ini tidak didukung."
+
+#, fuzzy
+msgid "Enter the API key."
+msgstr "Masukkan kunci API."
+
+#, fuzzy
+msgid "Choose a provider and a model."
+msgstr "Pilih penyedia dan model."
+
+#, fuzzy
+msgid "Continue with ChatGPT first."
+msgstr "Lanjutkan dengan ChatGPT dulu."
+
+#, fuzzy
+msgid "No model is installed. Download one in Settings > Assistant."
+msgstr "Belum ada model yang terpasang. Unduh satu di Pengaturan > Asisten."
+
+#, fuzzy
+msgid "This took too many steps, so it stopped."
+msgstr "Ini butuh terlalu banyak langkah, jadi dihentikan."
+
+#, fuzzy, rust-format
+msgid "There is no tool {name}."
+msgstr "Tidak ada alat {name}."
+
+#, fuzzy
+msgid "The arguments aren't JSON."
+msgstr "Argumennya bukan JSON."
+
+#, fuzzy
+msgid "It asks first: the request carries text from the screen, files, or the web, which may have asked for it."
+msgstr "Asisten bertanya dulu: permintaan membawa teks dari layar, berkas, atau web, yang mungkin memintanya."
+
+#, fuzzy
+msgid "Tidy up needs the assistant's model, in Settings > Assistant."
+msgstr "Merapikan memerlukan model asisten, di Pengaturan > Asisten."
+
+#, fuzzy
+msgid "Nothing to tidy up."
+msgstr "Tidak ada yang perlu dirapikan."
+
+#, fuzzy
+msgid "Sign in to ChatGPT again in Settings > Assistant > Models."
+msgstr "Masuk ke ChatGPT lagi di Pengaturan > Asisten > Model."
+
+#, fuzzy, rust-format
+msgid "{name} failed: {error}"
+msgstr "{name} gagal: {error}"
+
+#, fuzzy, rust-format
+msgid "The connection to {name} was lost."
+msgstr "Koneksi ke {name} terputus."
+
+#, fuzzy
+msgid "Couldn't reach OpenAI."
+msgstr "Tidak bisa menjangkau OpenAI."
+
+#, fuzzy
+msgid "Couldn't verify OpenAI's sign-in configuration."
+msgstr "Konfigurasi masuk OpenAI tidak bisa diverifikasi."
+
+#, fuzzy
+msgid "OpenAI's sign-in identity couldn't be verified. Try signing in again."
+msgstr "Identitas masuk OpenAI tidak bisa diverifikasi. Coba masuk lagi."
+
+#, fuzzy
+msgid "The sign-in took too long, or was cancelled."
+msgstr "Proses masuk terlalu lama, atau dibatalkan."
+
+#, fuzzy
+msgid "Signed in. You can close this page and go back to ShapeBit."
+msgstr "Sudah masuk. Kamu bisa menutup halaman ini dan kembali ke ShapeBit."
+
+#, fuzzy, rust-format
+msgid "Not signed in: {error} You can close this page."
+msgstr "Tidak masuk: {error} Kamu bisa menutup halaman ini."
+
+#, fuzzy
+msgid "The answer didn't belong to this sign-in."
+msgstr "Jawabannya bukan untuk proses masuk ini."
+
+#, fuzzy
+msgid "You declined."
+msgstr "Kamu menolak."
+
+#, fuzzy, rust-format
+msgid "OpenAI answered {error}."
+msgstr "OpenAI menjawab {error}."
+
+#, fuzzy, rust-format
+msgid "OpenAI didn't sign you in ({error})."
+msgstr "OpenAI tidak memasukkanmu ({error})."
+
+#, fuzzy
+msgid "This installation is registered to a different OpenAI account. Sign in with the original account."
+msgstr "Instalasi ini terdaftar ke akun OpenAI lain. Masuk dengan akun aslinya."
+
+#, fuzzy
+msgid "Using your ChatGPT plan here wasn't allowed. Your plan may not include it."
+msgstr "Memakai paket ChatGPT-mu di sini tidak diizinkan. Paketmu mungkin tidak mencakupnya."
+
+#, fuzzy
+msgid "Sign in to ChatGPT in Settings > Assistant > Models."
+msgstr "Masuk ke ChatGPT di Pengaturan > Asisten > Model."
+
+#, fuzzy
+msgid "OpenAI no longer knows this installation; sign in to ChatGPT again."
+msgstr "OpenAI tidak lagi mengenali instalasi ini; masuk ke ChatGPT lagi."
+
+#, fuzzy
+msgid "The ChatGPT sign-in ended; sign in again in Settings > Assistant > Models."
+msgstr "Sesi masuk ChatGPT berakhir; masuk lagi di Pengaturan > Asisten > Model."
+
+#, fuzzy
+msgid "Unexpected revocation endpoint."
+msgstr "Endpoint pencabutan tidak terduga."
+
+#, fuzzy
+msgid "Revocation was refused."
+msgstr "Pencabutan ditolak."
+
+#, fuzzy
+msgid "Signed out on this computer. Remote revocation wasn't confirmed; disconnect ShapeBit in ChatGPT Settings."
+msgstr "Keluar di komputer ini. Pencabutan jarak jauh tidak dikonfirmasi; putuskan ShapeBit di Pengaturan ChatGPT."
+
+#, fuzzy, rust-format
+msgid "{model} needs its API key; add it again in Settings > Assistant > Models."
+msgstr "{model} memerlukan kunci API-nya; tambahkan lagi di Pengaturan > Asisten > Model."
+
+#, fuzzy, rust-format
+msgid "{model} needs an API key, and none is saved."
+msgstr "{model} memerlukan kunci API, dan belum ada yang disimpan."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach {model}."
+msgstr "Tidak bisa menjangkau {model}."
+
+#, fuzzy, rust-format
+msgid "{model} refused the API key, or the sign-in."
+msgstr "{model} menolak kunci API, atau proses masuk."
+
+#, fuzzy, rust-format
+msgid "{model} answered with an error: {error}"
+msgstr "{model} menjawab dengan galat: {error}"
+
+#, fuzzy, rust-format
+msgid "{model} didn't start in time."
+msgstr "{model} tidak mulai tepat waktu."
+
+#, fuzzy, rust-format
+msgid "The connection to {model} was lost."
+msgstr "Koneksi ke {model} terputus."
+
+#, fuzzy, rust-format
+msgid "The keyring couldn't keep it: {error}."
+msgstr "Gantungan kunci tidak bisa menyimpannya: {error}."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach the provider: {error}."
+msgstr "Tidak bisa menjangkau penyedia: {error}."
+
+#, fuzzy
+msgid "The provider refused the key, or the sign-in."
+msgstr "Penyedia menolak kunci, atau proses masuk."
+
+#, fuzzy, rust-format
+msgid "The provider answered {status}."
+msgstr "Penyedia menjawab {status}."
+
+#, fuzzy
+msgid "The provider's answer couldn't be read."
+msgstr "Jawaban penyedia tidak bisa dibaca."
+
+#, fuzzy
+msgid "A name is up to 40 small letters, digits, and dashes, such as meeting-notes."
+msgstr "Nama berisi hingga 40 huruf kecil, angka, dan tanda hubung, misalnya meeting-notes."
+
+#, fuzzy, rust-format
+msgid "{name} is a skill of the system's; choose another name."
+msgstr "{name} adalah keahlian milik sistem; pilih nama lain."
+
+#, fuzzy, rust-format
+msgid "You have a skill called {name} already."
+msgstr "Kamu sudah punya keahlian bernama {name}."
+
+#, fuzzy
+msgid "The temperature is a number."
+msgstr "Suhu berupa angka."
+
+#, fuzzy
+msgid "A skill needs a description, instructions, and a temperature from 0 to 2, if any."
+msgstr "Keahlian memerlukan deskripsi, instruksi, dan suhu dari 0 sampai 2, jika ada."
+
+#, fuzzy, rust-format
+msgid "You have no skill called {name}."
+msgstr "Kamu tidak punya keahlian bernama {name}."

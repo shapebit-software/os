@@ -1,0 +1,99 @@
+#!/usr/bin/python3
+# Makes a new recovery key for the person's own home, which opens it in the
+# password's place if they forget it, and prints it; an earlier key stops
+# working. With NEWPASSWORD, it changes the password too: once a home has a
+# key, systemd-homed changes its password only with the key, so each change
+# makes a new one. The current password, or the key, comes from the
+# environment (PASSWORD), which only this account can read, never the command
+# line.
+#
+# systemd 262's `homectl update --recovery-key=yes` adds the key to the home's
+# record but not to its encryption, so the key alone cannot open it. Changing
+# the password, to the new one, or the same, and the key at once, writes both
+# into the encryption, and drops what isn't among them, such as an earlier key.
+#
+# Usage: recovery-key   prints {"key": KEY}, or {"error": text}, with "key"
+#                       too when the key changed but the password didn't;
+#                       exits 1 on error
+import json
+import os
+import re
+import subprocess
+import sys
+
+KEY = re.compile(r"\b[cbdefghijklnrtuv]{8}(?:-[cbdefghijklnrtuv]{8}){7}\b")
+
+
+def key_in(text):
+    """The recovery key that homectl printed, or None."""
+    found = KEY.search(text)
+    return found.group(0) if found else None
+
+
+def secret(*passwords):
+    return json.dumps({"password": list(passwords)})
+
+
+def weakness(user, password, old):
+    """Why libpwquality, as systemd-homed checks a new password, refuses
+    PASSWORD, or None."""
+    try:
+        import pwquality
+    except ImportError:  # systemd-homed checks it anyway, only later
+        return None
+    settings = pwquality.PWQSettings()
+    settings.read_config()
+    try:
+        settings.check(password, old, user)
+    except pwquality.PWQError as error:
+        return error.args[1]
+    return None
+
+
+def change_password(user, old, new, key):
+    """Makes NEW and KEY the home's secrets, in its record and its encryption,
+    through systemd-homed's ChangePasswordHome; OLD opens it. Returns why it
+    refused, or None."""
+    from gi.repository import Gio, GLib
+
+    bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+    try:
+        bus.call_sync("org.freedesktop.home1", "/org/freedesktop/home1", "org.freedesktop.home1.Manager",
+                      "ChangePasswordHome", GLib.Variant("(sss)", (user, secret(new, key), secret(old))),
+                      None, Gio.DBusCallFlags.NONE, 300 * 1000, None)
+    except GLib.Error as error:
+        # "GDBus.Error:NAME: message"; PyGObject's strip_remote_error
+        # changes a copy.
+        return re.sub(r"^GDBus\.Error:[\w.]+: ", "", error.message)
+    return None
+
+
+def main():
+    user, password = os.environ.get("USER", ""), os.environ.get("PASSWORD", "")
+    new = os.environ.get("NEWPASSWORD") or password
+    # Before the key changes, so that a weak password changes nothing.
+    if new != password and (weak := weakness(user, new, None if key_in(password) else password)):
+        print(json.dumps({"error": f"Password too weak: {weak}"}))
+        return 1
+    made = subprocess.run(["homectl", "--no-ask-password", "update", user, "--recovery-key=yes"],
+                          capture_output=True, text=True, env={**os.environ, "PASSWORD": password})
+    key = key_in(made.stdout)
+    if made.returncode != 0 or not key:
+        print(json.dumps({"error": (made.stderr.strip().splitlines() or ["no key was made"])[0]}))
+        return 1
+    refused = change_password(user, password, new, key)
+    if refused and new != password and not key_in(password):
+        # The record has the new key already: keep the password, and write
+        # the key into the encryption with it, so the two agree.
+        if change_password(user, password, password, key) is None:
+            print(json.dumps({"error": refused, "key": key}))
+            return 1
+    if refused:
+        print(json.dumps({"error": refused}))
+        return 1
+    print(json.dumps({"key": key}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

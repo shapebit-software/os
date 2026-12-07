@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Input language"
+msgstr "لغة الإدخال"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language & Region"
+msgstr "اللغة والمنطقة"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language"
+msgstr "اللغة"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Yours; the shell changes at once, apps from the next sign-in"
+msgstr "لغتك؛ يتغير سطح المكتب فورًا، والتطبيقات من تسجيل الدخول التالي"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As the login screen"
+msgstr "مثل شاشة تسجيل الدخول"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Formats"
+msgstr "التنسيقات"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1; apps follow from the next sign-in"
+msgstr "%1؛ تتبعها التطبيقات من تسجيل الدخول التالي"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As your language"
+msgstr "مثل لغتك"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Login screen and new people"
+msgstr "شاشة تسجيل الدخول والأشخاص الجدد"
+
+#, fuzzy
+msgctxt "language|"
+msgid "The language for the whole computer, from the next sign-in; needs an administrator"
+msgstr "لغة الحاسوب كله، من تسجيل الدخول التالي؛ يتطلب مسؤولًا"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard"
+msgstr "لوحة المفاتيح"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboards"
+msgstr "لوحات المفاتيح"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Manage"
+msgstr "إدارة"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1 · switch with Super+Space"
+msgstr "%1 · بدّل باستخدام Super+مسافة"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Switching"
+msgstr "التبديل"
+
+#, fuzzy
+msgctxt "language|"
+msgid "One keyboard for every window, or each window keeps the one it had"
+msgstr "لوحة مفاتيح واحدة لكل النوافذ، أو تحتفظ كل نافذة بلوحتها"
+
+#, fuzzy
+msgctxt "language|"
+msgid "All windows"
+msgstr "كل النوافذ"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Each window"
+msgstr "كل نافذة"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Typing"
+msgstr "الكتابة"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat delay"
+msgstr "مهلة التكرار"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "A held key repeats after %1 s"
+msgstr "يتكرر المفتاح المضغوط بعد %1 ث"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat speed"
+msgstr "سرعة التكرار"
+
+#, fuzzy
+msgctxt "language|"
+msgid "%L1 characters a second"
+msgstr "%L1 حرف في الثانية"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Special characters key"
+msgstr "مفتاح الأحرف الخاصة"
+
+#, fuzzy
+msgctxt "language|"
+msgid "A key for characters that the layout lacks: the key, then ' and e, types é"
+msgstr "مفتاح للأحرف التي لا يحويها التخطيط: المفتاح، ثم ' و e، يكتب é"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+msgstr "Alt الأيمن، ثم ' و e، يكتب é؛ ولن يكتب بعدها أحرف التخطيط نفسه، مثل ą"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1, then ' and e, types é"
+msgstr "%1، ثم ' و e، يكتب é"
+
+#, fuzzy
+msgctxt "language|no key"
+msgid "None"
+msgstr "لا شيء"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "كل الاختصارات كما على لوحة المفاتيح؛ وأيضًا Super+/"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Show"
+msgstr "عرض"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Chinese (Pinyin)"
+msgstr "الصينية (بينيين)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Japanese (Mozc)"
+msgstr "اليابانية (Mozc)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Korean (Hangul)"
+msgstr "الكورية (هانغول)"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Remove"
+msgstr "إزالة"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add a keyboard"
+msgstr "إضافة لوحة مفاتيح"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add"
+msgstr "إضافة"

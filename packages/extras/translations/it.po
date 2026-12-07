@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "Installate"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "Un amministratore può scaricarlo"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "Rimuovi"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "Riprova"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "Scarica"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "Download facoltativi"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "Funzionano su questo computer. Disattiva quelli che non vuoi e ottienili in seguito in Impostazioni > Assistente."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "Download"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "La connessione si è interrotta. Riprova per continuare."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "Il download è danneggiato. Riprova."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "Mancano file nel download."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "Non c'è abbastanza spazio libero sul disco."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "Estrazione"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "Non esiste l'extra {name}."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "Solo un amministratore può farlo."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "È in corso un altro download."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "Impossibile connettersi. Controlla la rete e riprova."

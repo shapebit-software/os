@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "+%1개 더"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "알림 %n개 더"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "닫기"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "알림"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "새 알림 %n개"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "방해 금지가 켜져 있거나 화면을 공유하는 동안 보류됐어요."
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Do Not Disturb"
+msgstr "방해 금지"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "다운로드"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "다운로드: %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "알림 없음"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "%1 지우기"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "그룹"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "간단히 보기"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "%1개 더"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "모두 지우기"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "알림"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "방해 금지"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "중요한 것을 빼고 배너를 보류해요. 알림에는 남아 있어요"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "%1까지 켜짐"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "끌 때까지 켜짐"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "계속 켜짐"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "방해 금지는 고른 시간이 지나면 저절로 꺼져요"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "종"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "항상 막대에 표시하거나, 알림이나 다운로드가 있을 때 또는 방해 금지가 켜져 있을 때만 표시해요"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "항상"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "알림이 있을 때"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "알림이 버려져요"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "배너 없음, 알림에 보관"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "배너 표시, 알림에도 보관"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "앱"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "알림을 보낸 앱이 여기에 표시돼요"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "배너"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "알림 센터만"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "꺼짐"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "1시간 동안"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "내일까지"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "끌 때까지"

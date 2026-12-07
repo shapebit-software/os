@@ -1,0 +1,16 @@
+## ShapeBit Guide
+
+- [About](Home.md)
+- [Installing](Install.md)
+- [Desktop](Desktop.md)
+  - [Shortcuts](Shortcuts.md)
+  - [Themes](Themes.md)
+  - [Accessibility](Accessibility.md)
+- [Apps](Apps.md)
+- [Dictation](Dictation.md)
+- [Assistant](Assistant.md)
+- [Updates](Updates.md)
+- [Security](Security.md)
+- [Containers](Containers.md)
+- [Vision](Vision.md)
+- [License](License.md)

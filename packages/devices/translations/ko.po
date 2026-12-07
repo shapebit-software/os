@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fully charged"
+msgstr "완전히 충전됨"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 until full"
+msgstr "완충까지 %1"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Charging"
+msgstr "충전 중"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 left"
+msgstr "%1 남음"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Power Saver"
+msgstr "절전"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Longer battery life"
+msgstr "배터리 사용 시간 연장"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Balanced"
+msgstr "균형"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Speed and battery life"
+msgstr "속도와 배터리 사용 시간"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Performance"
+msgstr "성능"
+
+#, fuzzy
+msgctxt "Battery|"
+msgid "Fastest, uses more power"
+msgstr "가장 빠름, 전력을 더 많이 사용"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 h %2 min"
+msgstr "%1시간 %2분"
+
+#, fuzzy, qt-format
+msgctxt "Battery|"
+msgid "%1 min"
+msgstr "%1분"
+
+#, fuzzy, qt-format
+msgctxt "BatteryPanel|"
+msgid "%1%"
+msgstr "%1%"
+
+#, fuzzy
+msgctxt "BrightnessPanel|"
+msgid "Built-in display"
+msgstr "내장 디스플레이"
+
+#, fuzzy
+msgctxt "DisplayArrangement|"
+msgid "Primary"
+msgstr "기본"
+
+#, fuzzy, qt-format
+msgctxt "DisplayArrangement|"
+msgid "Also on %1"
+msgstr "%1에도 표시"
+
+#, fuzzy
+msgctxt "Displays|"
+msgid "Built-in display"
+msgstr "내장 디스플레이"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape"
+msgstr "가로"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait"
+msgstr "세로"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Landscape, upside down"
+msgstr "가로, 뒤집힘"
+
+#, fuzzy
+msgctxt "displays|"
+msgid "Portrait, upside down"
+msgstr "세로, 뒤집힘"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Brightness"
+msgstr "밝기"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Battery"
+msgstr "배터리"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Percentage"
+msgstr "백분율"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Inside the battery icon"
+msgstr "배터리 아이콘 안에"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Display"
+msgstr "디스플레이"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Arrangement"
+msgstr "배치"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Drag the displays to where they stand; click one to change it below"
+msgstr "디스플레이를 실제 위치로 끌어 놓고, 하나를 클릭하면 아래에서 바꿀 수 있어요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary display"
+msgstr "기본 디스플레이"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Where the session starts, with its first workspace and the pointer"
+msgstr "세션이 시작되는 곳으로, 첫 작업 공간과 포인터가 있어요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The one the settings below change"
+msgstr "아래 설정이 바꾸는 디스플레이"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Resolution"
+msgstr "해상도"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Scale"
+msgstr "배율"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Size of text and interface"
+msgstr "텍스트와 인터페이스 크기"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Rotation"
+msgstr "회전"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How the display stands"
+msgstr "디스플레이 방향"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Refresh rate"
+msgstr "새로 고침 빈도"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mirror"
+msgstr "미러링"
+
+#, fuzzy, qt-format
+msgctxt "devices|"
+msgid "Show on %1 what another display shows"
+msgstr "다른 디스플레이 화면을 %1에 표시"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse & Touchpad"
+msgstr "마우스 및 터치패드"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse"
+msgstr "마우스"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Primary button"
+msgstr "기본 버튼"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The button that clicks; the other opens menus"
+msgstr "클릭하는 버튼이에요. 다른 버튼은 메뉴를 열어요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad"
+msgstr "터치패드"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "While a mouse is plugged in"
+msgstr "마우스가 연결된 동안"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The touchpad stays on, or turns off until the mouse is gone"
+msgstr "터치패드가 켜진 채로 있거나, 마우스를 뺄 때까지 꺼져요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Tap to click"
+msgstr "탭하여 클릭"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "A tap on the touchpad clicks"
+msgstr "터치패드를 탭하면 클릭돼요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad natural scrolling"
+msgstr "터치패드 자연스러운 스크롤"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the fingers"
+msgstr "콘텐츠가 손가락을 따라 움직여요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Touchpad speed"
+msgstr "터치패드 속도"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "How fast the pointer moves"
+msgstr "포인터가 움직이는 속도"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse natural scrolling"
+msgstr "마우스 자연스러운 스크롤"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "The content moves with the wheel"
+msgstr "콘텐츠가 휠을 따라 움직여요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Mouse speed"
+msgstr "마우스 속도"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power"
+msgstr "전원"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power mode"
+msgstr "전원 모드"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power button"
+msgstr "전원 버튼"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Shows the system menu; on the lock screen, suspends"
+msgstr "시스템 메뉴를 보여 줘요. 잠금 화면에서는 절전해요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspends the computer"
+msgstr "컴퓨터를 절전 모드로 전환해요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Powers the computer off at once"
+msgstr "컴퓨터를 즉시 꺼요"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "System menu"
+msgstr "시스템 메뉴"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Suspend"
+msgstr "절전"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Power off"
+msgstr "전원 끄기"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Limit charging"
+msgstr "충전 제한"
+
+#, fuzzy
+msgctxt "devices|"
+msgid "Stops charging at about 80%, so that the battery lasts more years"
+msgstr "약 80%에서 충전을 멈춰 배터리를 더 오래 쓸 수 있어요"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Power button"
+msgstr "전원 버튼"

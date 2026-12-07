@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "No desktop session is installed"
+msgstr "Tidak ada sesi desktop yang terpasang"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Large text"
+msgstr "Teks besar"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Recovery key"
+msgstr "Kunci pemulihan"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Type your recovery key, then choose a new password in Settings > Account."
+msgstr "Ketik kunci pemulihanmu, lalu pilih kata sandi baru di Pengaturan > Akun."
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Use your password"
+msgstr "Gunakan kata sandimu"
+
+#, fuzzy
+msgctxt "Main|"
+msgid "Forgot your password?"
+
+msgstr "Lupa kata sandi?"

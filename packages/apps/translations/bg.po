@@ -1,0 +1,643 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Built in"
+msgstr "Вградено"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "For everyone"
+msgstr "За всички"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Remove"
+msgstr "Премахни"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Install"
+msgstr "Инсталирай"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't remove it: %1"
+msgstr "Не можа да се премахне: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't install it: %1"
+msgstr "Не можа да се инсталира: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Remove %1?"
+msgstr "Да премахна ли %1?"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "this app"
+msgstr "това приложение"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Also delete its data and settings"
+msgstr "Изтрий и данните и настройките му"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Cancel"
+msgstr "Отказ"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Can reach"
+msgstr "Има достъп до"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "License"
+msgstr "Лиценз"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Website"
+msgstr "Уебсайт"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Notifications"
+msgstr "Известия"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Banners, only the notifications' panel, or none"
+msgstr "Банери, само панелът с известия или никакви"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Checking…"
+msgstr "Проверка…"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Couldn't be checked"
+msgstr "Не можа да се провери"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Nothing beyond its own window"
+msgstr "Нищо извън собствения си прозорец"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Permissions"
+msgstr "Разрешения"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Starts at sign-in"
+msgstr "Стартира при вход"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "It asked to, and runs in the background from then on"
+msgstr "Поиска го и оттогава работи във фонов режим"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allowed"
+msgstr "Разрешено"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Not allowed"
+msgstr "Не е разрешено"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Don't allow"
+msgstr "Не разрешавай"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allow"
+msgstr "Разреши"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Forget"
+msgstr "Забрави"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Waiting"
+msgstr "Изчакване"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Apps couldn't be listed"
+msgstr "Приложенията не можаха да се покажат"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The list of apps couldn't be downloaded"
+msgstr "Списъкът с приложения не можа да бъде изтеглен"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The search stopped"
+msgstr "Търсенето спря"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All"
+msgstr "Всички"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Games"
+msgstr "Игри"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Graphics"
+msgstr "Графика"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Internet"
+msgstr "Интернет"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Media"
+msgstr "Мултимедия"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Office"
+msgstr "Офис"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Development"
+msgstr "Разработка"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Education"
+msgstr "Образование"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Science"
+msgstr "Наука"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "System"
+msgstr "Система"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Utilities"
+msgstr "Инструменти"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Search"
+msgstr "Търси"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All apps"
+msgstr "Всички приложения"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Installed"
+msgstr "Инсталирано"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Default apps"
+msgstr "Приложения по подразбиране"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Built in"
+msgstr "Вградено"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Install"
+msgstr "Инсталирай"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Remove"
+msgstr "Премахни"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Getting the list of apps…"
+msgstr "Изтегляне на списъка с приложения…"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Looking…"
+msgstr "Търсене…"
+
+#, fuzzy, qt-format
+msgctxt "AppsPage|"
+msgid "No apps match “%1”"
+msgstr "Няма приложения, отговарящи на „%1“"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps here"
+msgstr "Тук няма приложения"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps installed"
+msgstr "Няма инсталирани приложения"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Show more"
+msgstr "Покажи още"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Search apps"
+msgstr "Търси приложения"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Previous page"
+msgstr "Предишна страница"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Next page"
+msgstr "Следваща страница"
+
+#, fuzzy, qt-format
+msgctxt "AppsPanel|"
+msgid "No apps match “%1”"
+msgstr "Няма приложения, отговарящи на „%1“"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Google, on Flathub · Google's terms apply"
+msgstr "От Google, във Flathub · Важат условията на Google"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Fedora"
+msgstr "От Fedora"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Mozilla, on Flathub"
+msgstr "От Mozilla, във Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From GNOME, on Flathub"
+msgstr "От GNOME, във Flathub"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Text Editor"
+msgstr "Текстов редактор"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Plain text and code"
+msgstr "Обикновен текст и код"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Image Viewer"
+msgstr "Преглед на изображения"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Document Viewer"
+msgstr "Преглед на документи"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "PDF and other documents"
+msgstr "PDF и други документи"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Video Player"
+msgstr "Видеоплейър"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Audio Player"
+msgstr "Аудиоплейър"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Calculator"
+msgstr "Калкулатор"
+
+#, fuzzy
+msgctxt "RecommendedBrowsers|"
+msgid "Installed · your default browser"
+msgstr "Инсталиран · твоят браузър по подразбиране"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Apps"
+msgstr "Приложения"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Find, install, and remove apps"
+msgstr "Намирай, инсталирай и премахвай приложения"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Open"
+msgstr "Отвори"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Default apps"
+msgstr "Приложения по подразбиране"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "The apps that open links, email, music, videos, photos, and PDFs"
+msgstr "Приложенията, които отварят връзки, имейли, музика, видео, снимки и PDF"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Change"
+msgstr "Промяна"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "App details"
+msgstr "Подробности за приложението"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Nothing to choose"
+msgstr "Няма какво да избираш"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Each kind of file and link has only one app that opens it"
+msgstr "Всеки вид файл и връзка има само едно приложение, което го отваря"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Updated automatically every day"
+msgstr "Актуализират се автоматично всеки ден"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Choose a browser"
+msgstr "Избери браузър"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "It's installed for you and opens your links. You can change it later."
+msgstr "Инсталира се за теб и отваря връзките ти. Можеш да го смениш по-късно."
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Recommended apps"
+msgstr "Препоръчани приложения"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "These are installed for you. Turn off any you don't want."
+msgstr "Те се инсталират за теб. Изключи тези, които не искаш."
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Browser"
+msgstr "Браузър"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Web pages and links"
+msgstr "Уеб страници и връзки"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email"
+msgstr "Имейл"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email addresses that you click"
+msgstr "Имейл адреси, върху които щракаш"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Music"
+msgstr "Музика"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Songs and other sound"
+msgstr "Песни и други звуци"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Videos"
+msgstr "Видео"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Films and clips"
+msgstr "Филми и клипове"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Photos"
+msgstr "Снимки"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Pictures"
+msgstr "Изображения"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "PDF"
+msgstr "PDF"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Documents to read and print"
+msgstr "Документи за четене и печат"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Running in the background"
+msgstr "Работа във фонов режим"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Camera"
+msgstr "Камера"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Microphone"
+msgstr "Микрофон"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Speakers"
+msgstr "Високоговорители"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Location"
+msgstr "Местоположение"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screenshots"
+msgstr "Екранни снимки"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screen sharing"
+msgstr "Споделяне на екрана"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Remote control"
+msgstr "Отдалечено управление"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Wallpaper"
+msgstr "Тапет"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Taking all keys"
+msgstr "Прихващане на всички клавиши"
+
+#, fuzzy
+msgid "Files"
+msgstr "Файлове"
+
+#, fuzzy
+msgid "Browse and organize your files"
+msgstr "Разглеждай и подреждай файловете си"
+
+#, fuzzy
+msgid "Terminal"
+msgstr "Терминал"
+
+#, fuzzy
+msgid "Use the command line"
+msgstr "Работи с командния ред"
+
+#, fuzzy
+msgid "Network"
+msgstr "Мрежа"
+
+#, fuzzy
+msgid "Older display system (X11)"
+msgstr "По-стара графична система (X11)"
+
+#, fuzzy
+msgid "Sound and microphone"
+msgstr "Звук и микрофон"
+
+#, fuzzy
+msgid "System services"
+msgstr "Системни услуги"
+
+#, fuzzy
+msgid "Other apps' services"
+msgstr "Услуги на други приложения"
+
+#, fuzzy
+msgid "SSH keys"
+msgstr "SSH ключове"
+
+#, fuzzy
+msgid "Printers"
+msgstr "Принтери"
+
+#, fuzzy
+msgid "All devices, including cameras"
+msgstr "Всички устройства, включително камери"
+
+#, fuzzy
+msgid "Virtual machines"
+msgstr "Виртуални машини"
+
+#, fuzzy
+msgid "All your files"
+msgstr "Всичките ти файлове"
+
+#, fuzzy
+msgid "The system's files"
+msgstr "Файловете на системата"
+
+#, fuzzy
+msgid "The system's settings"
+msgstr "Настройките на системата"
+
+#, fuzzy
+msgid "Your home folder"
+msgstr "Твоята домашна папка"
+
+#, fuzzy
+msgid "The list of apps isn't available yet"
+msgstr "Списъкът с приложения още не е наличен"
+
+#, fuzzy
+msgid "Some of your folders"
+msgstr "Някои от папките ти"
+
+#, fuzzy
+msgid "Installing"
+msgstr "Инсталиране"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Инсталиране на приложения ({number} от {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Актуализиране на приложения"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Премахване на това, което никое приложение не използва"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Задаване като браузър по подразбиране"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Премахване"

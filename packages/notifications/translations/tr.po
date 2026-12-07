@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "+%1 daha"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "%n bildirim daha"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "Kapat"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "%n yeni bildirim"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "Rahatsız Etme açıkken ya da ekran paylaşılırken bekletildi."
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Do Not Disturb"
+msgstr "Rahatsız Etme"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "İndirilenler"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "İndirilenler: %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "Bildirim yok"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "%1 temizle"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "grup"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "Daha az göster"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "%1 daha"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "Tümünü temizle"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "Rahatsız Etme"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "Kritik olanlar dışındaki afişleri bekletir; bildirimlerde kalırlar"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "%1 saatine kadar açık"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "Kapatılana kadar açık"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "Açık kalır"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "Rahatsız Etme seçilen süreden sonra kendiliğinden kapanır"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "Zil"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "Her zaman çubuğunda ya da yalnızca bildirim veya indirme varken ya da Rahatsız Etme açıkken"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "Her zaman"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "Bildirim varken"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "Bildirimleri atılır"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "Afiş yok; bildirimlerde saklanır"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "Afişler ve bildirimlerde saklanır"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "Her uygulama bir bildirim gönderdikten sonra burada görünür"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "Afişler"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "Yalnızca merkez"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "Kapalı"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "1 saat boyunca"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "Yarına kadar"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "Kapatılana kadar"

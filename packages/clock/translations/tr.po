@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Clock"
+msgstr "Saat"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Weekday"
+msgstr "Hafta günü"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the date"
+msgstr "Tarihten önce"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Date"
+msgstr "Tarih"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the time"
+msgstr "Saatten önce"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Seconds"
+msgstr "Saniye"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "In the time"
+msgstr "Saatte"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time zone"
+msgstr "Saat dilimi"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "For the whole computer; needs an administrator"
+msgstr "Tüm bilgisayar için; yönetici gerekir"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Set time automatically"
+msgstr "Saati otomatik ayarla"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "From the network"
+msgstr "Ağdan"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time format"
+msgstr "Saat biçimi"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Shown in the top bar and lock screen"
+msgstr "Üst çubukta ve kilit ekranında gösterilir"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "12-hour"
+msgstr "12 saat"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "24-hour"
+msgstr "24 saat"

@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in de, and its style (packages/language/README.md).
+# Address: du (informal), lower case.
+# Buttons and menu items: the infinitive (Installieren, Entfernen).
+# Typography: „ “ quotes.
+# Wi-Fi is WLAN, as German software calls it. Keep ShapeBit, Bluetooth, Flathub, and keys (Super; Ctrl is Strg) as they are.
+english	translation
+Settings	Einstellungen
+Workspace	Arbeitsfläche
+Window	Fenster
+App	App
+Extension	Erweiterung
+Extras	Extras
+Wallpaper	Hintergrundbild
+Theme	Design
+Appearance	Erscheinungsbild
+Dock	Dock
+Panel	Panel
+Assistant	Assistent
+Model (AI)	Modell
+Skill (of the assistant)	Fähigkeit
+Downloads	Downloads
+Capture (screenshots and recordings)	Aufnahme
+Screenshot	Bildschirmfoto
+Recording	Aufzeichnung
+Dictation	Diktat
+Accessibility	Barrierefreiheit
+Screen reader	Bildschirmleser
+On-screen keyboard	Bildschirmtastatur
+Do Not Disturb	Nicht stören
+Notification	Benachrichtigung
+Lock (the screen)	sperren
+Sign in	anmelden
+Sign out	abmelden
+Restart	neu starten
+Shut down	ausschalten
+Update	Aktualisierung
+Install	installieren
+Remove	entfernen
+Password	Passwort
+Recovery key	Wiederherstellungsschlüssel
+Administrator	Administrator
+Account	Konto
+Keyboard layout	Tastaturbelegung
+Language & Region	Sprache und Region
+Formats	Formate
+Device	Gerät
+Disk	Datenträger
+Your home (folder)	dein persönlicher Ordner
+Trash	Papierkorb
+Clipboard	Zwischenablage
+Permission	Berechtigung
+Default	Standard
+Computer	Computer
+Installer	Installationsprogramm

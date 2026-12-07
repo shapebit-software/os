@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Welcome"
+msgstr "Boas-vindas"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Finish setting up"
+msgstr "Concluir a configuração"
+
+#, fuzzy
+msgctxt "SetupReminder|"
+msgid "Now that you're online, choose a browser and apps."
+msgstr "Agora que você está online, escolha um navegador e aplicativos."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing"
+msgstr "Instalando"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Everything is in."
+msgstr "Tudo pronto."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Installing what you chose. Back cancels it."
+msgstr "Instalando o que você escolheu. Voltar cancela."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Getting around"
+msgstr "Primeiros passos"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "A few things to know about the desktop."
+msgstr "Algumas coisas para saber sobre a área de trabalho."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Waiting"
+msgstr "Aguardando"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Done"
+msgstr "Concluído"
+
+#, fuzzy, qt-format
+msgctxt "Welcome|"
+msgid "Couldn't install: %1"
+msgstr "Não foi possível instalar: %1"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Opens Apps, as does the Apps button on the dock. Drag an app onto a workspace map to open it there."
+msgstr "Abre os aplicativos, como o botão Aplicativos no dock. Arraste um aplicativo para o mapa de uma área de trabalho para abri-lo lá."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Goes to the workspace before or after. Drag a window onto the “+” on the dock for a new one."
+msgstr "Vai para a área de trabalho anterior ou seguinte. Arraste uma janela para o “+” no dock para uma nova."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Moves between windows; with Shift, the window goes along."
+msgstr "Alterna entre janelas; com Shift, a janela vai junto."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Shows every keyboard shortcut."
+msgstr "Mostra todos os atalhos de teclado."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "What you chose is still installing, and it goes on if you close this. Settings > Downloads shows how it goes."
+msgstr "O que você escolheu ainda está sendo instalado, e continua se você fechar isto. Configurações > Downloads mostra o andamento."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Some of what you chose couldn't be installed. Go back to try again."
+msgstr "Parte do que você escolheu não pôde ser instalada. Volte para tentar de novo."
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Skip all"
+msgstr "Pular tudo"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Back"
+msgstr "Voltar"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Try again"
+msgstr "Tentar de novo"
+
+#, fuzzy
+msgctxt "Welcome|"
+msgid "Next"
+msgstr "Próxima"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Welcome"
+msgstr "Boas-vindas"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "The network, the browser, and the ways around"
+msgstr "A rede, o navegador e os jeitos de se locomover"
+
+#, fuzzy
+msgctxt "welcome|"
+msgid "Open"
+msgstr "Abrir"

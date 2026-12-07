@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "The license list could not be read."
+msgstr "Lisans listesi okunamadı."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "This license file could not be read."
+msgstr "Bu lisans dosyası okunamadı."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Licenses and notices for the system and its supported model downloads."
+msgstr "Sistemin ve desteklenen model indirmelerinin lisansları ve bildirimleri."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Component files"
+msgstr "Bileşen dosyaları"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "All components"
+msgstr "Tüm bileşenler"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Sources"
+msgstr "Kaynaklar"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a notice"
+msgstr "Bildirim bul"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a component"
+msgstr "Bileşen bul"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses"
+msgstr "Lisanslar"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses and notices"
+msgstr "Lisanslar ve bildirimler"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read the installed materials for each component"
+msgstr "Her bileşenin yüklü belgelerini oku"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read"
+msgstr "Oku"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Sources"
+msgstr "Kaynaklar"
+
+#, fuzzy, qt-format
+msgctxt "licenses|"
+msgid "Each version's sources are published next to it: %1"
+msgstr "Her sürümün kaynakları yanında yayımlanır: %1"
+
+#, fuzzy
+msgid "Choose a packaged license file."
+msgstr "Paketlenmiş bir lisans dosyası seç."

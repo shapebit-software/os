@@ -1,0 +1,33 @@
+# ShapeBit Light with more contrast, for Settings > Accessibility > Increase
+# contrast: text at least 7 to 1 against what it is on, firmer lines, and
+# glass that hides what is behind it. Colors are named in palette.toml.
+version = 1
+title = "ShapeBit Light, more contrast"
+kind = "light"
+extends = "shapebit-light"
+
+[window]
+line = "grey450"
+lineSoft = "grey350"
+lineStrong = "grey600"
+lineHover = "grey900"
+disabled = "grey550"
+textBody = "grey900"
+textSoft = "grey700"
+textMuted = "grey700"
+textFaint = "grey650"
+
+[popover]
+glassTop = "lavender50"
+glassBottom = "lavender100"
+line = { color = "inkVeil", alpha = 0.5 }
+textBody = "ink"
+textMuted = "inkSoft"
+textFaint = "inkSoft"
+
+[bar]
+textBody = "inkDeep"
+fill = { color = "inkVeil", alpha = 0.2 }
+line = { color = "inkVeil", alpha = 0.5 }
+surface = "lavender50"
+barGlass = "lavender50"

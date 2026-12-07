@@ -1,0 +1,39 @@
+# Speech's programs, Rust, built offline with Fedora's crates
+# (.cargo/config.toml): hear, and speech-engine, which needs a backend: sherpa,
+# sherpa-onnx's and ONNX Runtime's C APIs, as installed; or fake, for the tests.
+[package]
+name = "speech"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+build = "engine/build.rs"
+
+[[bin]]
+name = "hear"
+path = "hearing/main.rs"
+
+[[bin]]
+name = "speech-engine"
+path = "engine/main.rs"
+required-features = ["engine"]
+
+[features]
+engine = ["dep:rustfft"]
+sherpa = ["engine", "dep:bindgen"]
+fake = ["engine"]
+
+[dependencies]
+libc = "0.2"
+rustfft = { version = "6", optional = true, default-features = false }
+serde_json = "1"
+
+[build-dependencies]
+bindgen = { version = "0.72", optional = true, default-features = false, features = ["runtime"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,25 @@
+# The on-screen keyboard's helper, Rust, on GLib's loop (gio) and xkb
+# (xkbcommon), built offline with Fedora's crates (.cargo/config.toml).
+[package]
+name = "accessibility"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "on-screen-keyboard"
+path = "on-screen-keyboard/main.rs"
+
+[dependencies]
+gio = "0.22"
+glib = "0.22"
+serde_json = "1"
+xkbcommon = { version = "0.8", default-features = false }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

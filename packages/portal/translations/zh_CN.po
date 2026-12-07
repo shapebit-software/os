@@ -1,0 +1,144 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh_CN\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "主文件夹"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "保存文件"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "打开文件"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "文件"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "这里没有文件夹"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "这里没有内容"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "姓名"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "已存在"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "已选择 %n 项"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "没有应用可以打开此内容。"
+
+#, fuzzy
+msgid "An application"
+msgstr "一个应用"
+
+#, fuzzy
+msgid "Open with"
+msgstr "打开方式"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "打开“{filename}”的方式"
+
+#, fuzzy
+msgid "Open"
+msgstr "打开"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgid "Allow"
+msgstr "允许"
+
+#, fuzzy
+msgid "Deny"
+msgstr "拒绝"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "要分享你的信息吗？"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "{app} 请求获取你的姓名和头像。"
+
+#, fuzzy
+msgid "Share"
+msgstr "共享"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app} 正在后台运行"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "它没有打开的窗口。它可以继续运行，也可以退出。"
+
+#, fuzzy
+msgid "Quit"
+msgstr "退出"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "要添加到“应用”吗？"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app} 会在“应用”中添加一个启动器。"
+
+#, fuzzy
+msgid "Name"
+msgstr "姓名"
+
+#, fuzzy
+msgid "Add"
+msgstr "添加"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "要设为壁纸吗？"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "{app} 会设置壁纸。"
+
+#, fuzzy
+msgid "Set"
+msgstr "设置"

@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Wrong password"
+msgstr "Kata sandi salah"
+
+#, fuzzy
+msgctxt "Lock|"
+msgid "Could not check the password"
+msgstr "Kata sandi tidak bisa diperiksa"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Power"
+msgstr "Daya"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Suspend"
+msgstr "Tidur"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Restart"
+msgstr "Mulai ulang"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Shut down"
+msgstr "Matikan"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Accessibility"
+msgstr "Aksesibilitas"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Large text"
+msgstr "Teks besar"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Hide password"
+msgstr "Sembunyikan kata sandi"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Show password"
+msgstr "Tampilkan kata sandi"
+
+#, fuzzy
+msgctxt "LockSurface|"
+msgid "Unlock"
+msgstr "Buka kunci"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 min"
+msgstr "1 mnt"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "2 min"
+msgstr "2 mnt"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "5 min"
+msgstr "5 mnt"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "10 min"
+msgstr "10 mnt"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "15 min"
+msgstr "15 mnt"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "30 min"
+msgstr "30 mnt"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "1 hour"
+msgstr "1 jam"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Never"
+msgstr "Tidak pernah"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Lock automatically"
+msgstr "Kunci otomatis"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the screen has been idle"
+msgstr "Setelah layar menganggur"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "When idle"
+msgstr "Saat menganggur"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Turn screen off"
+msgstr "Matikan layar"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend when plugged in"
+msgstr "Tidur saat dicolokkan"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend"
+msgstr "Tidur"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "After the computer has been idle; it locks first"
+msgstr "Setelah komputer menganggur; terkunci lebih dulu"
+
+#, fuzzy
+msgctxt "lock|"
+msgid "Suspend on battery"
+msgstr "Tidur saat pakai baterai"

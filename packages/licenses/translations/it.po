@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "The license list could not be read."
+msgstr "Impossibile leggere l'elenco delle licenze."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "This license file could not be read."
+msgstr "Impossibile leggere questo file di licenza."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Licenses and notices for the system and its supported model downloads."
+msgstr "Licenze e avvisi per il sistema e i download di modelli supportati."
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Component files"
+msgstr "File del componente"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "All components"
+msgstr "Tutti i componenti"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Sources"
+msgstr "Sorgenti"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a notice"
+msgstr "Trova un avviso"
+
+#, fuzzy
+msgctxt "LicensesPage|"
+msgid "Find a component"
+msgstr "Trova un componente"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses"
+msgstr "Licenze"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Licenses and notices"
+msgstr "Licenze e avvisi"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read the installed materials for each component"
+msgstr "Leggi i materiali installati di ogni componente"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Read"
+msgstr "Leggi"
+
+#, fuzzy
+msgctxt "licenses|"
+msgid "Sources"
+msgstr "Sorgenti"
+
+#, fuzzy, qt-format
+msgctxt "licenses|"
+msgid "Each version's sources are published next to it: %1"
+msgstr "Le sorgenti di ogni versione sono pubblicate accanto: %1"
+
+#, fuzzy
+msgid "Choose a packaged license file."
+msgstr "Scegli un file di licenza incluso nel pacchetto."

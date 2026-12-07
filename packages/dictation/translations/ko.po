@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download · click to get it"
+msgstr "받아쓰기에는 다운로드가 필요해요 · 클릭하여 받기"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "No microphone · click for Sound settings"
+msgstr "마이크 없음 · 클릭하여 사운드 설정 열기"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Microphone is muted · click to unmute and dictate"
+msgstr "마이크가 음소거됨 · 클릭하여 음소거 해제 후 받아쓰기"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "It could not be written down"
+msgstr "받아 적을 수 없었어요"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Inserted"
+msgstr "삽입됨"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Copied"
+msgstr "복사됨"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Writing it down"
+msgstr "받아 적는 중"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Can't hear you"
+msgstr "들리지 않아요"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Still listening"
+msgstr "계속 듣는 중"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating to copy"
+msgstr "복사하려고 받아쓰는 중"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictating"
+msgstr "받아쓰는 중"
+
+#, fuzzy, qt-format
+msgctxt "Dictation|"
+msgid "%1 %2 · click to stop"
+msgstr "%1 %2 · 클릭하여 중지"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictation needs a download"
+msgstr "받아쓰기에는 다운로드가 필요해요"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Dictate into this app · right click to only copy"
+msgstr "이 앱에 받아쓰기 · 오른쪽 클릭하면 복사만"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Nothing dictated to tidy up"
+msgstr "정리할 받아쓰기가 없어요"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied and copied: the text was no longer where it was dictated"
+msgstr "정리하고 복사했어요. 텍스트가 받아쓴 곳에 더 이상 없었어요"
+
+#, fuzzy
+msgctxt "Dictation|"
+msgid "Tidied up"
+msgstr "정리됨"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidying up…"
+msgstr "정리하는 중…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Writing it in…"
+msgstr "입력하는 중…"
+
+#, fuzzy
+msgctxt "TidyPill|"
+msgid "Tidy up"
+msgstr "정리"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation sounds"
+msgstr "받아쓰기 소리"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "A soft sound when dictation starts and stops"
+msgstr "받아쓰기를 시작하고 멈출 때 부드러운 소리가 나요"
+
+#, fuzzy
+msgctxt "dictation|"
+msgid "Dictation"
+msgstr "받아쓰기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate"
+msgstr "받아쓰기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Dictate, only to copy"
+msgstr "받아쓰기, 복사만"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Tidy up dictation"
+msgstr "받아쓰기 정리"

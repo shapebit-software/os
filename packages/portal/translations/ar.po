@@ -1,0 +1,149 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Language: ar\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "المجلد الشخصي"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "حفظ ملف"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "فتح ملف"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "الملفات"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "لا مجلدات هنا"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "لا شيء هنا"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "الاسم"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "موجود بالفعل"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n محدد"
+msgstr[1] "عنصر واحد محدد"
+msgstr[2] "عنصران محددان"
+msgstr[3] "%n عناصر محددة"
+msgstr[4] "%n عنصرًا محددًا"
+msgstr[5] "%n عنصر محدد"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "لا يوجد تطبيق يمكنه فتح هذا."
+
+#, fuzzy
+msgid "An application"
+msgstr "تطبيق"
+
+#, fuzzy
+msgid "Open with"
+msgstr "فتح باستخدام"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "فتح «{filename}» باستخدام"
+
+#, fuzzy
+msgid "Open"
+msgstr "فتح"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "إلغاء"
+
+#, fuzzy
+msgid "Allow"
+msgstr "السماح"
+
+#, fuzzy
+msgid "Deny"
+msgstr "رفض"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "مشاركة بياناتك؟"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "يطلب {app} اسمك وصورتك."
+
+#, fuzzy
+msgid "Share"
+msgstr "مشاركة"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app} يعمل في الخلفية"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "ليست له نوافذ مفتوحة. يمكنه مواصلة العمل، أو الإنهاء."
+
+#, fuzzy
+msgid "Quit"
+msgstr "إنهاء"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "إضافة إلى التطبيقات؟"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "يضيف {app} مشغّلًا إلى التطبيقات."
+
+#, fuzzy
+msgid "Name"
+msgstr "الاسم"
+
+#, fuzzy
+msgid "Add"
+msgstr "إضافة"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "تعيين كخلفية؟"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "يعيّن {app} خلفية الشاشة."
+
+#, fuzzy
+msgid "Set"
+msgstr "تعيين"

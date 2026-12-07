@@ -1,0 +1,145 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: it\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "Home"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "Salva file"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "Apri file"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "File"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "Nessuna cartella qui"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "Niente qui"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "Nome"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "Esiste già"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n selezionato"
+msgstr[1] "%n selezionati"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "Annulla"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "Nessuna applicazione può aprirlo."
+
+#, fuzzy
+msgid "An application"
+msgstr "Un'applicazione"
+
+#, fuzzy
+msgid "Open with"
+msgstr "Apri con"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "Apri “{filename}” con"
+
+#, fuzzy
+msgid "Open"
+msgstr "Apri"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "Annulla"
+
+#, fuzzy
+msgid "Allow"
+msgstr "Consenti"
+
+#, fuzzy
+msgid "Deny"
+msgstr "Nega"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "Condividere i tuoi dati?"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "{app} chiede il tuo nome e la tua immagine."
+
+#, fuzzy
+msgid "Share"
+msgstr "Condividi"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app} è in esecuzione in background"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "Non ha finestre aperte. Può continuare a funzionare o uscire."
+
+#, fuzzy
+msgid "Quit"
+msgstr "Esci"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "Aggiungere alle app?"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app} aggiunge un'icona di avvio alle app."
+
+#, fuzzy
+msgid "Name"
+msgstr "Nome"
+
+#, fuzzy
+msgid "Add"
+msgstr "Aggiungi"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "Impostare come sfondo?"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "{app} imposta lo sfondo."
+
+#, fuzzy
+msgid "Set"
+msgstr "Imposta"

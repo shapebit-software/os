@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Clock"
+msgstr "Часовник"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Weekday"
+msgstr "Ден от седмицата"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the date"
+msgstr "Преди датата"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Date"
+msgstr "Дата"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Before the time"
+msgstr "Преди часа"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Seconds"
+msgstr "Секунди"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "In the time"
+msgstr "В часа"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time zone"
+msgstr "Часова зона"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "For the whole computer; needs an administrator"
+msgstr "За целия компютър; нужен е администратор"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Set time automatically"
+msgstr "Автоматично задаване на часа"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "From the network"
+msgstr "От мрежата"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Time format"
+msgstr "Формат на часа"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "Shown in the top bar and lock screen"
+msgstr "Показва се в горната лента и на заключения екран"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "12-hour"
+msgstr "12-часов"
+
+#, fuzzy
+msgctxt "clock|"
+msgid "24-hour"
+msgstr "24-часов"

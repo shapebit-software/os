@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "Presets|"
+msgid "ShapeBit wallpapers · %1"
+msgstr "ShapeBit 배경화면 · %1"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperRow|"
+msgid "Wallpaper: %1"
+msgstr "배경화면: %1"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Four Seasons"
+msgstr "사계절"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Valley"
+msgstr "골짜기"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Pebbles"
+msgstr "조약돌"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Ribbon"
+msgstr "리본"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Africa"
+msgstr "아프리카"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Asia"
+msgstr "아시아"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Australia"
+msgstr "오스트레일리아"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Desert"
+msgstr "사막"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Europe"
+msgstr "유럽"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North"
+msgstr "북쪽"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "North America"
+msgstr "북아메리카"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "South America"
+msgstr "남아메리카"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Tropics"
+msgstr "열대"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Night"
+msgstr "밤"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Twilight"
+msgstr "황혼"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Low Sun"
+msgstr "낮은 해"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "High Sun"
+msgstr "높은 해"
+
+#, fuzzy
+msgctxt "WallpaperSettings|"
+msgid "Could not add it"
+msgstr "추가할 수 없어요"
+
+#, fuzzy
+msgctxt "WallpaperTile|"
+msgid "Delete"
+msgstr "삭제"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1, sure?"
+msgstr "%1을(를) 삭제할까요? 확실해요?"
+
+#, fuzzy, qt-format
+msgctxt "WallpaperTile|"
+msgid "Delete %1"
+msgstr "%1 삭제"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add a wallpaper"
+msgstr "배경화면 추가"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Add"
+msgstr "추가"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures and wallpapers"
+msgstr "사진 및 배경화면"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adding…"
+msgstr "추가하는 중…"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Adaptive"
+msgstr "적응형"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Pictures"
+msgstr "그림"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "All wallpapers"
+msgstr "모든 배경화면"
+
+#, fuzzy
+msgctxt "WallpapersPage|"
+msgid "Changing"
+msgstr "변화형"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpaper"
+msgstr "배경화면"
+
+#, fuzzy
+msgctxt "wallpaper|"
+msgid "Wallpapers"
+msgstr "배경화면"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 50 MB"
+msgstr "{name}이(가) 50MB보다 커요"
+
+#, fuzzy, python-brace-format
+msgid "{name} is not a picture that can be shown"
+msgstr "{name}은(는) 표시할 수 있는 사진이 아니에요"
+
+#, fuzzy, python-brace-format
+msgid "{name} has more than {count} files"
+msgstr "{name}에 파일이 {count}개보다 많아요"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB unpacked"
+msgstr "{name}은(는) 압축을 풀면 500MB보다 커요"
+
+#, fuzzy, python-brace-format
+msgid "{name} has a file outside its folder: {filename}"
+msgstr "{name}에 폴더 밖의 파일이 있어요: {filename}"
+
+#, fuzzy, python-brace-format
+msgid "{name} has no wallpaper.json"
+msgstr "{name}에 wallpaper.json이 없어요"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than 500 MB"
+msgstr "{name}이(가) 500MB보다 커요"
+
+#, fuzzy, python-brace-format
+msgid "there is no {path}"
+msgstr "{path}이(가) 없어요"
+
+#, fuzzy, python-brace-format
+msgid "{name}: a picture (PNG or JPEG), or a folder or .zip with a wallpaper.json"
+msgstr "{name}: 사진(PNG 또는 JPEG), 또는 wallpaper.json이 있는 폴더나 .zip"
+
+#, fuzzy, python-brace-format
+msgid "there is no wallpaper {name}"
+msgstr "{name} 배경화면이 없어요"

@@ -1,0 +1,1357 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Language: pt_BR\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "The assistant isn't running."
+msgstr "O assistente não está rodando."
+
+#, fuzzy, qt-format
+msgctxt "Assistant|"
+msgid "Answers come from %1, online, and can be wrong."
+msgstr "As respostas vêm de %1, online, e podem estar erradas."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "an online AI model"
+msgstr "um modelo de IA online"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Answers come from an AI model on this computer, and can be wrong."
+msgstr "As respostas vêm de um modelo de IA neste computador e podem estar erradas."
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Microphone is muted"
+msgstr "O microfone está mudo"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Needs a download"
+msgstr "Requer um download"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "No microphone"
+msgstr "Sem microfone"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Didn't catch that"
+msgstr "Não entendi"
+
+#, fuzzy
+msgctxt "Assistant|"
+msgid "Couldn't hear that"
+msgstr "Não deu para ouvir"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "No model"
+msgstr "Sem modelo"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "New conversation"
+msgstr "Nova conversa"
+
+#, fuzzy
+msgctxt "AssistantBubbles|"
+msgid "Open in panel"
+msgstr "Abrir no painel"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Confirm"
+msgstr "Confirmar"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Proposed action"
+msgstr "Ação proposta"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Working"
+msgstr "Trabalhando"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Checked"
+msgstr "Verificado"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Applied"
+msgstr "Aplicado"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Failed"
+msgstr "Falhou"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Not done"
+msgstr "Não feito"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Stopped"
+msgstr "Interrompido"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undone"
+msgstr "Desfeito"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Apply"
+msgstr "Aplicar"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Always allow"
+msgstr "Sempre permitir"
+
+#, fuzzy
+msgctxt "AssistantCard|"
+msgid "Undo"
+msgstr "Desfazer"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "New conversation"
+msgstr "Nova conversa"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Conversations"
+msgstr "Conversas"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Show as bubbles"
+msgstr "Mostrar como bolhas"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Over the windows"
+msgstr "Sobre as janelas"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Beside the windows"
+msgstr "Ao lado das janelas"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Ask a question, or ask for a change: the brightness, the volume, Wi-Fi, an app to open. The assistant shows what it would do before it does it."
+msgstr "Faça uma pergunta ou peça uma mudança: o brilho, o volume, o Wi-Fi, um aplicativo para abrir. O assistente mostra o que faria antes de fazer."
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No model"
+msgstr "Sem modelo"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Search conversations"
+msgstr "Buscar conversas"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversation matches"
+msgstr "Nenhuma conversa corresponde"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "No conversations yet"
+msgstr "Nenhuma conversa ainda"
+
+#, fuzzy, qt-format
+msgctxt "AssistantDock|"
+msgid "Deleted “%1”"
+msgstr "“%1” excluída"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo"
+msgstr "Desfazer"
+
+#, fuzzy
+msgctxt "AssistantDock|"
+msgid "Undo delete"
+msgstr "Desfazer exclusão"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 can't be reached."
+msgstr "Não é possível acessar %1."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "No model is set up for the assistant."
+msgstr "Nenhum modelo está configurado para o assistente."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "The assistant runs on this computer, so nothing you ask leaves it. It needs its model, %1, a download of %2."
+msgstr "O assistente roda neste computador, então nada do que você pergunta sai dele. Ele precisa do seu modelo, %1, um download de %2."
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "%1 · Settings > Downloads shows it too"
+msgstr "%1 · Configurações > Downloads também mostra"
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "An administrator can download it, in Settings > Assistant."
+msgstr "Um administrador pode baixá-lo, em Configurações > Assistente."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "This computer has little memory for it, so it may be slow."
+msgstr "Este computador tem pouca memória para ele, então pode ficar lento."
+
+#, fuzzy
+msgctxt "AssistantGet|"
+msgid "Try again"
+msgstr "Tentar de novo"
+
+#, fuzzy, qt-format
+msgctxt "AssistantGet|"
+msgid "Download · %1"
+msgstr "Baixar · %1"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "selected text"
+msgstr "texto selecionado"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "Said, with %1"
+msgstr "Dito, com %1"
+
+#, fuzzy, qt-format
+msgctxt "AssistantMessages|"
+msgid "With %1"
+msgstr "Com %1"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Waiting"
+msgstr "Aguardando"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Starting the model…"
+msgstr "Iniciando o modelo…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Thinking…"
+msgstr "Pensando…"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Stopped"
+msgstr "Interrompido"
+
+#, fuzzy
+msgctxt "AssistantMessages|"
+msgid "Failed"
+msgstr "Falhou"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · nothing you ask leaves it"
+msgstr "Neste computador · nada do que você pergunta sai dele"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "On this computer · not downloaded yet: download it in Settings > Assistant"
+msgstr "Neste computador · ainda não baixado: baixe em Configurações > Assistente"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Online"
+msgstr "Online"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT plan"
+msgstr "seu plano do ChatGPT"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your API key"
+msgstr "sua chave de API"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "The assistant answers with one model at a time: choose it here, or in the assistant. Gemma runs on this computer."
+msgstr "O assistente responde com um modelo por vez: escolha aqui ou no assistente. O Gemma roda neste computador."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An online model gets what you ask, and what the assistant reads for it, on its provider's servers, under your account there."
+msgstr "Um modelo online recebe o que você pergunta, e o que o assistente lê para isso, nos servidores do provedor, na sua conta lá."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "No online AI provider is enabled."
+msgstr "Nenhum provedor de IA online está ativado."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "In use"
+msgstr "Em uso"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Use"
+msgstr "Usar"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Remove"
+msgstr "Remover"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "ChatGPT · %1"
+msgstr "ChatGPT · %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "signed in"
+msgstr "conectado"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Using your ChatGPT plan: what the assistant asks counts toward its usage limits, and is never billed otherwise."
+msgstr "Usando seu plano do ChatGPT: o que o assistente pede conta para os limites de uso dele, e nunca é cobrado de outra forma."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Manage usage"
+msgstr "Gerenciar uso"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Sign out"
+msgstr "Sair"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add a model"
+msgstr "Adicionar um modelo"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Add"
+msgstr "Adicionar"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Signed in as %1. Choose a model of your plan."
+msgstr "Conectado como %1. Escolha um modelo do seu plano."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "your ChatGPT account"
+msgstr "sua conta do ChatGPT"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Uses your ChatGPT Plus or Pro plan: no API key, and nothing billed beyond the plan. You sign in on OpenAI's page, in your browser."
+msgstr "Usa seu plano ChatGPT Plus ou Pro: sem chave de API, e nada cobrado além do plano. Você entra na página da OpenAI, no seu navegador."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Finish in your browser…"
+msgstr "Conclua no navegador…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Continue with ChatGPT"
+msgstr "Continuar com o ChatGPT"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "An API key for the selected provider. The provider bills its use. The key stays in your keyring."
+msgstr "Uma chave de API para o provedor selecionado. O provedor cobra pelo uso. A chave fica no seu chaveiro."
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Kept; or enter a new key"
+msgstr "Mantida; ou digite uma nova chave"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "API key"
+msgstr "Chave de API"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Find models"
+msgstr "Encontrar modelos"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Asking for its models…"
+msgstr "Pedindo os modelos…"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Choose a model"
+msgstr "Escolha um modelo"
+
+#, fuzzy, qt-format
+msgctxt "AssistantModelsPage|"
+msgid "Name in the assistant: %1"
+msgstr "Nome no assistente: %1"
+
+#, fuzzy
+msgctxt "AssistantModelsPage|"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Reply…"
+msgstr "Responder…"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Ask anything"
+msgstr "Pergunte qualquer coisa"
+
+#, fuzzy, qt-format
+msgctxt "AssistantReply|"
+msgid "Selected text · %1 characters"
+msgstr "Texto selecionado · %1 caracteres"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Using ChatGPT plan"
+msgstr "Usando o plano do ChatGPT"
+
+#, fuzzy
+msgctxt "AssistantReply|"
+msgid "Manage usage"
+msgstr "Gerenciar uso"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Model's own"
+msgstr "Do próprio modelo"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Exact · 0.2"
+msgstr "Exata · 0,2"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Balanced · 0.5"
+msgstr "Equilibrada · 0,5"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Creative · 0.8"
+msgstr "Criativa · 0,8"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Runs at once"
+msgstr "Executa na hora"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks every time"
+msgstr "Pergunta toda vez"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Allowed without asking"
+msgstr "Permitido sem perguntar"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Asks first, until allowed"
+msgstr "Pergunta antes, até ser permitido"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills are instructions the assistant reads when a request needs them, such as how to write a longer text. A skill can also set the temperature: low for exact actions, higher for writing."
+msgstr "Habilidades são instruções que o assistente lê quando um pedido precisa delas, como escrever um texto mais longo. Uma habilidade também pode definir a temperatura: baixa para ações exatas, mais alta para escrita."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Skills"
+msgstr "Habilidades"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "New skill"
+msgstr "Nova habilidade"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Name, such as meeting-notes"
+msgstr "Nome, como meeting-notes"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "When to use it, such as: Sum up a meeting's notes into decisions and tasks."
+msgstr "Quando usar, por exemplo: Resumir as notas de uma reunião em decisões e tarefas."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "The instructions: what to do, step by step, and how the answer should look."
+msgstr "As instruções: o que fazer, passo a passo, e como a resposta deve ficar."
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Save"
+msgstr "Salvar"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Yours"
+msgstr "Suas"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "System's, read only"
+msgstr "Do sistema, somente leitura"
+
+#, fuzzy, qt-format
+msgctxt "AssistantSkillsPage|"
+msgid "temperature %1"
+msgstr "temperatura %1"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Edit"
+msgstr "Editar"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Delete"
+msgstr "Excluir"
+
+#, fuzzy
+msgctxt "AssistantSkillsPage|"
+msgid "Tools"
+msgstr "Ferramentas"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "It failed."
+msgstr "Falhou."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1: done"
+msgstr "%1: feito"
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1? Say yes or no."
+msgstr "%1? Diga sim ou não."
+
+#, fuzzy, qt-format
+msgctxt "VoicePill|"
+msgid "%1?"
+msgstr "%1?"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Go ahead"
+msgstr "Pode fazer"
+
+#, fuzzy
+msgctxt "VoicePill|"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Assistant"
+msgstr "Assistente"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Models"
+msgstr "Modelos"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Gemma on this computer"
+msgstr "Gemma neste computador"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "None"
+msgstr "Nenhum"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the model"
+msgstr "Carregar o modelo"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "When first asked, which takes some seconds; it frees about %1 of memory after 10 minutes unused"
+msgstr "Na primeira pergunta, o que leva alguns segundos; libera cerca de %1 de memória após 10 minutos sem uso"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "Shortly after sign-in, to answer at once; it keeps about %1 of memory in use"
+msgstr "Logo após entrar, para responder na hora; mantém cerca de %1 de memória em uso"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After sign-in"
+msgstr "Após entrar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "When used"
+msgstr "Ao usar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Voice & Dictation"
+msgstr "Voz e ditado"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The speech model for dictation and voice, and the sounds they make"
+msgstr "O modelo de fala para ditado e voz, e os sons que fazem"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Skills and tools"
+msgstr "Habilidades e ferramentas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant knows how to do, and skills of your own"
+msgstr "O que o assistente sabe fazer, e habilidades suas"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n skill(s)"
+msgid_plural "%n skill(s)"
+msgstr[0] "%n habilidade"
+msgstr[1] "%n habilidades"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%n tool(s)"
+msgid_plural "%n tool(s)"
+msgstr[0] "%n ferramenta"
+msgstr[1] "%n ferramentas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Permissions"
+msgstr "Permissões"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What it may do without asking, and the activity log"
+msgstr "O que ele pode fazer sem perguntar, e o registro de atividades"
+
+#, fuzzy, qt-format
+msgctxt "assistant|"
+msgid "%1 of %2 allowed"
+msgstr "%1 de %2 permitidas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel"
+msgstr "Painel"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Where the assistant's panel shows, and the edge that opens it"
+msgstr "Onde o painel do assistente aparece, e a borda que o abre"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Beside the windows"
+msgstr "Ao lado das janelas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Over the windows"
+msgstr "Sobre as janelas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Sound when it hears you"
+msgstr "Som quando ele ouve você"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A soft sound as soon as it takes what you said, before the answer comes"
+msgstr "Um som suave assim que ele recebe o que você disse, antes de a resposta chegar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Load the speech model"
+msgstr "Carregar o modelo de fala"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: shortly after sign-in, to hear at once; it keeps about 1.1 GB of memory in use"
+msgstr "Para ditado e voz: logo após entrar, para ouvir na hora; mantém cerca de 1,1 GB de memória em uso"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "For dictation and voice: when first used, which takes about two seconds; it frees about 1.1 GB of memory once unused"
+msgstr "Para ditado e voz: no primeiro uso, o que leva cerca de dois segundos; libera cerca de 1,1 GB de memória quando sem uso"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Free the speech model"
+msgstr "Liberar o modelo de fala"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "After this long without dictation or voice"
+msgstr "Após este tempo sem ditado ou voz"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "5 min"
+msgstr "5 min"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "10 min"
+msgstr "10 min"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "20 min"
+msgstr "20 min"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "1 hour"
+msgstr "1 hora"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Panel beside the windows"
+msgstr "Painel ao lado das janelas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "The assistant's panel takes its own room at the right, and windows retile beside it"
+msgstr "O painel do assistente ocupa seu próprio espaço à direita, e as janelas se reorganizam ao lado dele"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Right edge opens the panel"
+msgstr "A borda direita abre o painel"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Push the pointer against the middle of the screen's right edge"
+msgstr "Empurre o ponteiro contra o meio da borda direita da tela"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Without asking"
+msgstr "Sem perguntar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Asks first, on its card"
+msgstr "Pergunta antes, no seu cartão"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Activity log"
+msgstr "Registro de atividades"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "What the assistant did and what it was allowed, kept on this computer"
+msgstr "O que o assistente fez e o que foi permitido, guardado neste computador"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "7 days"
+msgstr "7 dias"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "30 days"
+msgstr "30 dias"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "90 days"
+msgstr "90 dias"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Always"
+msgstr "Sempre"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear the activity log"
+msgstr "Limpar o registro de atividades"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Conversations stay; delete them from the assistant's list"
+msgstr "As conversas ficam; exclua-as na lista do assistente"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Clear"
+msgstr "Limpar"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super key alone"
+msgstr "Tecla Super sozinha"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the Apps menu, as Super+A does"
+msgstr "Um toque abre o menu de aplicativos, como Super+A"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Super works only together with other keys"
+msgstr "Super só funciona junto com outras teclas"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "A tap opens the assistant; held, it listens while you speak"
+msgstr "Um toque abre o assistente; segurando, ele escuta enquanto você fala"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Apps"
+msgstr "Aplicativos"
+
+#, fuzzy
+msgctxt "assistant|"
+msgid "Nothing"
+msgstr "Nada"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Assistant: tap to open, hold while you speak, or double-tap to talk on"
+msgstr "Assistente: toque para abrir, segure enquanto fala, ou toque duas vezes para conversar"
+
+#, fuzzy
+msgid "Change the volume, brightness, keyboard layout, and Do Not Disturb"
+msgstr "Alterar o volume, o brilho, o layout do teclado e o Não perturbe"
+
+#, fuzzy
+msgid "Turn Wi-Fi and Bluetooth on and off"
+msgstr "Ligar e desligar o Wi-Fi e o Bluetooth"
+
+#, fuzzy
+msgid "Open apps, move windows, take screenshots, and lock the screen"
+msgstr "Abrir aplicativos, mover janelas, fazer capturas de tela e bloquear a tela"
+
+#, fuzzy
+msgid "See the screen: window titles, background apps, and pictures of workspaces"
+msgstr "Ver a tela: títulos das janelas, aplicativos em segundo plano e imagens das áreas de trabalho"
+
+#, fuzzy
+msgid "Look things up on the web: read web pages and search Wikipedia; what is looked up leaves this computer"
+msgstr "Pesquisar na web: ler páginas e buscar na Wikipédia; o que é pesquisado sai deste computador"
+
+#, fuzzy
+msgid "The desktop isn't running."
+msgstr "A área de trabalho não está rodando."
+
+#, fuzzy, rust-format
+msgid "{program} isn't available on this computer."
+msgstr "{program} não está disponível neste computador."
+
+#, fuzzy, rust-format
+msgid "{program} didn't answer in time."
+msgstr "{program} não respondeu a tempo."
+
+#, fuzzy
+msgid "The arguments must be an object."
+msgstr "Os argumentos devem ser um objeto."
+
+#, fuzzy, rust-format
+msgid "{key} is missing."
+msgstr "{key} está faltando."
+
+#, fuzzy, rust-format
+msgid "{key} must be a {kind}."
+msgstr "{key} deve ser um {kind}."
+
+#, fuzzy, rust-format
+msgid "{key} must be one of {choices}."
+msgstr "{key} deve ser um de {choices}."
+
+#, fuzzy, rust-format
+msgid "{key} must be from {minimum} to {maximum}."
+msgstr "{key} deve estar entre {minimum} e {maximum}."
+
+#, fuzzy, rust-format
+msgid "{key} is empty."
+msgstr "{key} está vazio."
+
+#, fuzzy
+msgid "Check the computer's status"
+msgstr "Verificar o estado do computador"
+
+#, fuzzy, rust-format
+msgid "No app called {name} is installed. Installed apps: {names}."
+msgstr "Nenhum aplicativo chamado {name} está instalado. Aplicativos instalados: {names}."
+
+#, fuzzy, rust-format
+msgid "More than one app matches {name}: {apps}. Ask which one."
+msgstr "Mais de um aplicativo corresponde a {name}: {apps}. Pergunte qual."
+
+#, fuzzy
+msgid "List the installed apps"
+msgstr "Listar os aplicativos instalados"
+
+#, fuzzy, rust-format
+msgid "Search files for “{query}”"
+msgstr "Buscar arquivos por “{query}”"
+
+#, fuzzy
+msgid "none"
+msgstr "nenhuma"
+
+#, fuzzy, rust-format
+msgid "No skill is called {name}. Skills: {skills}."
+msgstr "Nenhuma habilidade se chama {name}. Habilidades: {skills}."
+
+#, fuzzy, rust-format
+msgid "Use the {name} skill"
+msgstr "Usar a habilidade {name}"
+
+#, fuzzy
+msgid "The compositor gave no answer."
+msgstr "O compositor não deu resposta."
+
+#, fuzzy
+msgid "Check the open windows"
+msgstr "Verificar as janelas abertas"
+
+#, fuzzy
+msgid "Seeing the screen needs the Screen understanding download, in Settings > Assistant."
+msgstr "Ver a tela requer o download Compreensão da tela, em Configurações > Assistente."
+
+#, fuzzy
+msgid "No screen is on."
+msgstr "Nenhuma tela está ligada."
+
+#, fuzzy
+msgid "Look at the screen"
+msgstr "Olhar a tela"
+
+#, fuzzy, rust-format
+msgid "Look at workspace {number}"
+msgstr "Olhar a área de trabalho {number}"
+
+#, fuzzy
+msgid "The compositor can't capture single windows."
+msgstr "O compositor não consegue capturar janelas individuais."
+
+#, fuzzy
+msgid "The pictures go to the model for this request only, and aren't kept."
+msgstr "As imagens vão para o modelo só para este pedido e não são guardadas."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be used."
+msgstr "Só endereços da web, http ou https, podem ser usados."
+
+#, fuzzy, rust-format
+msgid "Read {site}"
+msgstr "Ler {site}"
+
+#, fuzzy, rust-format
+msgid "Search Wikipedia for “{query}”"
+msgstr "Buscar “{query}” na Wikipédia"
+
+#, fuzzy, rust-format
+msgid "Open {site}"
+msgstr "Abrir {site}"
+
+#, fuzzy, rust-format
+msgid "Set brightness to {percent}%"
+msgstr "Definir o brilho em {percent}%"
+
+#, fuzzy, rust-format
+msgid "Set volume to {percent}%"
+msgstr "Definir o volume em {percent}%"
+
+#, fuzzy, rust-format
+msgid "Mute {name}"
+msgstr "Silenciar {name}"
+
+#, fuzzy, rust-format
+msgid "Unmute {name}"
+msgstr "Ativar o som de {name}"
+
+#, fuzzy
+msgid "Turn Do Not Disturb on"
+msgstr "Ativar o Não perturbe"
+
+#, fuzzy
+msgid "Turn Do Not Disturb off"
+msgstr "Desativar o Não perturbe"
+
+#, fuzzy, rust-format
+msgid "Switch the keyboard to {code}"
+msgstr "Trocar o teclado para {code}"
+
+#, fuzzy, rust-format
+msgid "The {code} layout isn't among the keyboards in Settings > Keyboard."
+msgstr "O layout {code} não está entre os teclados em Configurações > Teclado."
+
+#, fuzzy
+msgid "Turn Wi-Fi on"
+msgstr "Ligar o Wi-Fi"
+
+#, fuzzy
+msgid "Turn Wi-Fi off"
+msgstr "Desligar o Wi-Fi"
+
+#, fuzzy
+msgid "Turn Bluetooth on"
+msgstr "Ligar o Bluetooth"
+
+#, fuzzy
+msgid "Turn Bluetooth off"
+msgstr "Desligar o Bluetooth"
+
+#, fuzzy, rust-format
+msgid "Open {title}"
+msgstr "Abrir {title}"
+
+#, fuzzy, rust-format
+msgid "Move the window to workspace {workspace}"
+msgstr "Mover a janela para a área de trabalho {workspace}"
+
+#, fuzzy
+msgid "No window has the focus."
+msgstr "Nenhuma janela está em foco."
+
+#, fuzzy
+msgid "Lock the screen"
+msgstr "Bloquear a tela"
+
+#, fuzzy
+msgid "Shut down"
+msgstr "Desligar"
+
+#, fuzzy
+msgid "Apps that are open close, and unsaved work is lost."
+msgstr "Os aplicativos abertos fecham, e o trabalho não salvo é perdido."
+
+#, fuzzy
+msgid "Restart"
+msgstr "Reiniciar"
+
+#, fuzzy, rust-format
+msgid "Flathub has no app called {name}."
+msgstr "O Flathub não tem aplicativo chamado {name}."
+
+#, fuzzy, rust-format
+msgid "{name} is already installed."
+msgstr "{name} já está instalado."
+
+#, fuzzy, rust-format
+msgid "Install {name}"
+msgstr "Instalar {name}"
+
+#, fuzzy, rust-format
+msgid "{summary} · {id}, from Flathub"
+msgstr "{summary} · {id}, do Flathub"
+
+#, fuzzy, rust-format
+msgid "No installed app is called {name}."
+msgstr "Nenhum aplicativo instalado se chama {name}."
+
+#, fuzzy, rust-format
+msgid "{name} is part of the system, or installed for everyone, and can't be removed here."
+msgstr "{name} faz parte do sistema, ou está instalado para todos, e não pode ser removido aqui."
+
+#, fuzzy, rust-format
+msgid "Remove {name}"
+msgstr "Remover {name}"
+
+#, fuzzy
+msgid "Its data stays, for if it comes back."
+msgstr "Os dados dele ficam, caso ele volte."
+
+#, fuzzy
+msgid "Only web addresses, http or https, can be read."
+msgstr "Só endereços da web, http ou https, podem ser lidos."
+
+#, fuzzy, rust-format
+msgid "{host} wasn't found."
+msgstr "{host} não foi encontrado."
+
+#, fuzzy, rust-format
+msgid "{hostname} is on this computer or the local network, which the assistant doesn't reach."
+msgstr "{hostname} está neste computador ou na rede local, que o assistente não alcança."
+
+#, fuzzy, rust-format
+msgid "The site answered {code} {reason}."
+msgstr "O site respondeu {code} {reason}."
+
+#, fuzzy, rust-format
+msgid "That address is a file ({kind}), not a page to read."
+msgstr "Esse endereço é um arquivo ({kind}), não uma página para ler."
+
+#, fuzzy
+msgid "This page shows its content with JavaScript, which the assistant doesn't run. The person's browser can open it (open_url)."
+msgstr "Esta página mostra o conteúdo com JavaScript, que o assistente não executa. O navegador da pessoa pode abri-la (open_url)."
+
+#, fuzzy
+msgid "Wikipedia's answer couldn't be read."
+msgstr "Não foi possível ler a resposta da Wikipédia."
+
+#, fuzzy
+msgid "No such conversation."
+msgstr "Essa conversa não existe."
+
+#, fuzzy
+msgid "Voice"
+msgstr "Voz"
+
+#, fuzzy
+msgid "This provider is not supported."
+msgstr "Este provedor não é suportado."
+
+#, fuzzy
+msgid "Enter the API key."
+msgstr "Digite a chave de API."
+
+#, fuzzy
+msgid "Choose a provider and a model."
+msgstr "Escolha um provedor e um modelo."
+
+#, fuzzy
+msgid "Continue with ChatGPT first."
+msgstr "Continue com o ChatGPT primeiro."
+
+#, fuzzy
+msgid "No model is installed. Download one in Settings > Assistant."
+msgstr "Nenhum modelo está instalado. Baixe um em Configurações > Assistente."
+
+#, fuzzy
+msgid "This took too many steps, so it stopped."
+msgstr "Isso levou passos demais, então parou."
+
+#, fuzzy, rust-format
+msgid "There is no tool {name}."
+msgstr "Não há ferramenta {name}."
+
+#, fuzzy
+msgid "The arguments aren't JSON."
+msgstr "Os argumentos não são JSON."
+
+#, fuzzy
+msgid "It asks first: the request carries text from the screen, files, or the web, which may have asked for it."
+msgstr "Ele pergunta antes: o pedido traz texto da tela, de arquivos ou da web, que pode ter pedido isso."
+
+#, fuzzy
+msgid "Tidy up needs the assistant's model, in Settings > Assistant."
+msgstr "Organizar requer o modelo do assistente, em Configurações > Assistente."
+
+#, fuzzy
+msgid "Nothing to tidy up."
+msgstr "Nada para organizar."
+
+#, fuzzy
+msgid "Sign in to ChatGPT again in Settings > Assistant > Models."
+msgstr "Entre no ChatGPT de novo em Configurações > Assistente > Modelos."
+
+#, fuzzy, rust-format
+msgid "{name} failed: {error}"
+msgstr "{name} falhou: {error}"
+
+#, fuzzy, rust-format
+msgid "The connection to {name} was lost."
+msgstr "A conexão com {name} caiu."
+
+#, fuzzy
+msgid "Couldn't reach OpenAI."
+msgstr "Não foi possível acessar a OpenAI."
+
+#, fuzzy
+msgid "Couldn't verify OpenAI's sign-in configuration."
+msgstr "Não foi possível verificar a configuração de login da OpenAI."
+
+#, fuzzy
+msgid "OpenAI's sign-in identity couldn't be verified. Try signing in again."
+msgstr "Não foi possível verificar a identidade de login da OpenAI. Tente entrar de novo."
+
+#, fuzzy
+msgid "The sign-in took too long, or was cancelled."
+msgstr "O login demorou demais ou foi cancelado."
+
+#, fuzzy
+msgid "Signed in. You can close this page and go back to ShapeBit."
+msgstr "Conectado. Você pode fechar esta página e voltar ao ShapeBit."
+
+#, fuzzy, rust-format
+msgid "Not signed in: {error} You can close this page."
+msgstr "Não conectado: {error} Você pode fechar esta página."
+
+#, fuzzy
+msgid "The answer didn't belong to this sign-in."
+msgstr "A resposta não pertencia a este login."
+
+#, fuzzy
+msgid "You declined."
+msgstr "Você recusou."
+
+#, fuzzy, rust-format
+msgid "OpenAI answered {error}."
+msgstr "A OpenAI respondeu {error}."
+
+#, fuzzy, rust-format
+msgid "OpenAI didn't sign you in ({error})."
+msgstr "A OpenAI não conectou você ({error})."
+
+#, fuzzy
+msgid "This installation is registered to a different OpenAI account. Sign in with the original account."
+msgstr "Esta instalação está registrada em outra conta da OpenAI. Entre com a conta original."
+
+#, fuzzy
+msgid "Using your ChatGPT plan here wasn't allowed. Your plan may not include it."
+msgstr "Não foi permitido usar seu plano do ChatGPT aqui. Seu plano pode não incluir isso."
+
+#, fuzzy
+msgid "Sign in to ChatGPT in Settings > Assistant > Models."
+msgstr "Entre no ChatGPT em Configurações > Assistente > Modelos."
+
+#, fuzzy
+msgid "OpenAI no longer knows this installation; sign in to ChatGPT again."
+msgstr "A OpenAI não reconhece mais esta instalação; entre no ChatGPT de novo."
+
+#, fuzzy
+msgid "The ChatGPT sign-in ended; sign in again in Settings > Assistant > Models."
+msgstr "O login no ChatGPT terminou; entre de novo em Configurações > Assistente > Modelos."
+
+#, fuzzy
+msgid "Unexpected revocation endpoint."
+msgstr "Endpoint de revogação inesperado."
+
+#, fuzzy
+msgid "Revocation was refused."
+msgstr "A revogação foi recusada."
+
+#, fuzzy
+msgid "Signed out on this computer. Remote revocation wasn't confirmed; disconnect ShapeBit in ChatGPT Settings."
+msgstr "Desconectado neste computador. A revogação remota não foi confirmada; desconecte o ShapeBit nas Configurações do ChatGPT."
+
+#, fuzzy, rust-format
+msgid "{model} needs its API key; add it again in Settings > Assistant > Models."
+msgstr "{model} precisa da chave de API; adicione-a de novo em Configurações > Assistente > Modelos."
+
+#, fuzzy, rust-format
+msgid "{model} needs an API key, and none is saved."
+msgstr "{model} precisa de uma chave de API, e nenhuma está salva."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach {model}."
+msgstr "Não foi possível acessar {model}."
+
+#, fuzzy, rust-format
+msgid "{model} refused the API key, or the sign-in."
+msgstr "{model} recusou a chave de API ou o login."
+
+#, fuzzy, rust-format
+msgid "{model} answered with an error: {error}"
+msgstr "{model} respondeu com um erro: {error}"
+
+#, fuzzy, rust-format
+msgid "{model} didn't start in time."
+msgstr "{model} não iniciou a tempo."
+
+#, fuzzy, rust-format
+msgid "The connection to {model} was lost."
+msgstr "A conexão com {model} caiu."
+
+#, fuzzy, rust-format
+msgid "The keyring couldn't keep it: {error}."
+msgstr "O chaveiro não conseguiu guardá-la: {error}."
+
+#, fuzzy, rust-format
+msgid "Couldn't reach the provider: {error}."
+msgstr "Não foi possível acessar o provedor: {error}."
+
+#, fuzzy
+msgid "The provider refused the key, or the sign-in."
+msgstr "O provedor recusou a chave ou o login."
+
+#, fuzzy, rust-format
+msgid "The provider answered {status}."
+msgstr "O provedor respondeu {status}."
+
+#, fuzzy
+msgid "The provider's answer couldn't be read."
+msgstr "Não foi possível ler a resposta do provedor."
+
+#, fuzzy
+msgid "A name is up to 40 small letters, digits, and dashes, such as meeting-notes."
+msgstr "Um nome tem até 40 letras minúsculas, dígitos e hifens, como meeting-notes."
+
+#, fuzzy, rust-format
+msgid "{name} is a skill of the system's; choose another name."
+msgstr "{name} é uma habilidade do sistema; escolha outro nome."
+
+#, fuzzy, rust-format
+msgid "You have a skill called {name} already."
+msgstr "Você já tem uma habilidade chamada {name}."
+
+#, fuzzy
+msgid "The temperature is a number."
+msgstr "A temperatura é um número."
+
+#, fuzzy
+msgid "A skill needs a description, instructions, and a temperature from 0 to 2, if any."
+msgstr "Uma habilidade precisa de uma descrição, instruções e, se houver, uma temperatura de 0 a 2."
+
+#, fuzzy, rust-format
+msgid "You have no skill called {name}."
+msgstr "Você não tem habilidade chamada {name}."

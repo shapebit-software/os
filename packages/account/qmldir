@@ -1,0 +1,16 @@
+module qs.account
+singleton Account Account.qml
+AccountField AccountField.qml
+AccountButton AccountButton.qml
+AccountPanel AccountPanel.qml
+AddUserPage AddUserPage.qml
+singleton Authorization Authorization.qml
+AuthorizationPrompt AuthorizationPrompt.qml
+Avatar Avatar.qml
+NamePage NamePage.qml
+PasswordPage PasswordPage.qml
+PictureControl PictureControl.qml
+singleton Users Users.qml
+singleton RecoveryKey RecoveryKey.qml
+RecoveryKeyPage RecoveryKeyPage.qml
+RecoveryKeyView RecoveryKeyView.qml

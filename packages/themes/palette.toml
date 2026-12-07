@@ -1,0 +1,122 @@
+# The system's palette: every color by name, for the themes (builtin/, and
+# the person's own) to name, and the accents, the pens, and the signals,
+# which no theme changes. format/resolve.py resolves it into palette.json, which
+# the QML module Themes and the portal read. What cannot read it keeps a copy
+# that names the color here, which test_themes.py checks: the boot splash
+# (Plymouth), the console's colors (kargs.d), and the compositor.
+#
+# A color is hex, "#rrggbb", or OKLCH, { oklch = [lightness, chroma, hue] }:
+# lightness and chroma 0 to 1 and 0 to about 0.4, hue in degrees.
+
+# The pens that mark up a screenshot: red, yellow, blue, ink, and white. Ink is
+# also the text on the light pens.
+pens = ["#f05653", "#f5c242", "#3f9cf0", "#1d1a24", "#ffffff"]
+
+# Warnings and recording, by name: lines and areas on dark, such as muted
+# devices; fills behind light text; and the recording button.
+[signals]
+danger = "red400"
+dangerFill = "red600"
+record = "red500"
+
+[colors]
+# The brand's violet, the default accent.
+violet = { oklch = [0.477, 0.233, 285.5] }
+# The background from the boot splash to the desktop: the splash, the console
+# between the steps, the login screen, and the compositor before the wallpaper.
+night = "#1f1a3c"
+
+# Neutral greys, from light to dark: the windows' surfaces, lines, and text.
+grey0 = "#ffffff"
+grey25 = "#fbfcfd"
+grey50 = "#f4f5f7"
+grey100 = "#eceff1"
+grey150 = "#e6e8ea"
+grey200 = "#e1e3e6"
+grey300 = "#d8dbde"
+grey350 = "#d1d5d8"
+grey400 = "#c3c7cb"
+grey450 = "#b9bec3"
+grey500 = "#999ea6"
+grey550 = "#8a8f94"
+grey600 = "#65696f"
+grey650 = "#54595e"
+grey700 = "#44484d"
+grey900 = "#1d2022"
+black = "#000000"
+
+# Darks with night's violet: glass over the backdrop, the bars, what dims the
+# screen behind a dialog, and controls over windows.
+nightGlass = "#171426"
+nightField = "#120f1c"
+nightScrim = "#0d0a17"
+nightBar = "#1c1826"
+nightBarGlass = "#0c0c18"
+nightShade = "#05050d"
+nightSlate = "#23212b"
+# The boot splash's progress bar, on night.
+nightTrack = "#4a4466"
+# The line around every window, which the compositor draws.
+windowEdge = "#0b0812"
+# Graphite, dark greys with a trace of violet, from light to dark, as
+# lavender is among the light ones: the windows and the popovers in the dark
+# appearance.
+graphite500 = { oklch = [0.45, 0.008, 285] }
+graphite600 = { oklch = [0.4, 0.008, 285] }
+graphite650 = { oklch = [0.36, 0.008, 285] }
+graphite700 = { oklch = [0.33, 0.008, 285] }
+graphite750 = { oklch = [0.3, 0.008, 285] }
+graphite800 = { oklch = [0.27, 0.007, 285] }
+graphite850 = { oklch = [0.245, 0.007, 285] }
+graphite900 = { oklch = [0.22, 0.006, 285] }
+graphite925 = { oklch = [0.2, 0.006, 285] }
+graphite950 = { oklch = [0.17, 0.006, 285] }
+
+# Lavender, pale greys with a trace of violet: the popovers' glass and the
+# capture panel, as the demo writes them.
+lavender50 = { oklch = [0.985, 0.008, 285] }
+lavender100 = { oklch = [0.965, 0.012, 285] }
+lavender150 = { oklch = [0.94, 0.006, 285] }
+lavender250 = { oklch = [0.885, 0.01, 285] }
+lavender500 = { oklch = [0.68, 0.025, 285] }
+
+# Ink, dark violets: text and veils on the popovers' light glass, and their
+# shadow.
+ink = { oklch = [0.27, 0.06, 290] }
+inkSoft = { oklch = [0.38, 0.07, 290] }
+inkMuted = { oklch = [0.45, 0.07, 290] }
+inkFaint = { oklch = [0.48, 0.07, 290] }
+inkDeep = { oklch = [0.2, 0.04, 290] }
+inkVeil = { oklch = [0.25, 0.04, 285] }
+inkShadow = { oklch = [0.15, 0.05, 285] }
+
+# Reds, from light to dark: text on dark, lines on dark, recording, fills
+# behind light text, and text on light.
+red200 = "#ff9a8a"
+red400 = "#f05653"
+red500 = "#e5484d"
+red600 = "#d23a3a"
+red700 = "#b63132"
+
+# The accent, which the person chooses in Settings (the shell's shell.json
+# keeps the choice): fills, such as buttons and switches, with light text on
+# them; a pale tint of its hue for what is selected on light surfaces; and, as
+# text on dark surfaces, a lighter version, whose chroma shrinks only as far as
+# the screen's colors need.
+[accents]
+default = "Violet"
+# A custom accent's lightness and chroma; the person picks its hue.
+custom = [0.52, 0.11]
+# The tint's lightness and chroma, on light surfaces and on dark ones, and
+# the lightness of the text on dark.
+soft = [0.94, 0.03]
+softDark = [0.33, 0.05]
+ink = 0.66
+
+# The accents to choose from, as OKLCH lightness, chroma, and hue.
+[accents.presets]
+Violet = [0.477, 0.233, 285.5]
+Cyan = [0.52, 0.11, 215]
+Green = [0.52, 0.11, 150]
+Amber = [0.52, 0.11, 45]
+Plum = [0.52, 0.11, 335]

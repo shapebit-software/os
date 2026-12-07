@@ -1,0 +1,61 @@
+# ShapeBit Dark: the dark appearance, the light one turned over, in graphite,
+# dark greys with a trace of violet. Colors are named in palette.toml.
+version = 1
+title = "ShapeBit Dark"
+kind = "dark"
+
+# The windows, such as Settings.
+[window]
+background = "graphite925"
+surface = "graphite850"
+surfaceSunken = "graphite950"
+fill = "graphite800"
+hover = "graphite800"
+hoverStrong = "graphite750"
+line = "graphite700"
+lineSoft = "graphite800"
+lineStrong = "graphite650"
+lineHover = "graphite500"
+disabled = "graphite600"
+textStrong = "grey50"
+textBody = "grey150"
+textSoft = "grey300"
+textMuted = "grey400"
+textFaint = "grey500"
+danger = "red200"
+dangerFill = "red700"
+textOnAccent = "grey0"
+
+# The popovers: graphite glass with light text and a light veil.
+[popover]
+glassTop = { color = "graphite850", alpha = 0.96 }
+glassBottom = { color = "graphite900", alpha = 0.95 }
+line = { color = "grey0", alpha = 0.1 }
+hover = "graphite750"
+surface = "graphite800"
+fill = "graphite650"
+disabled = "graphite500"
+textStrong = "lavender50"
+textBody = "lavender150"
+textMuted = "lavender250"
+textFaint = "lavender500"
+veil = "grey0"
+sheen = { color = "grey0", alpha = 0.08 }
+shade = "nightShade"
+scrim = "inkDeep"
+shadow = "inkShadow"
+
+# The bars: light marks straight on a dark wallpaper, and the dock's buttons
+# on graphite glass, surface, when the bars follow the appearance. A bar with
+# a fill of its own is barSolid, or barGlass, which the compositor blurs what
+# shows through: dark by the wallpaper, whatever it is.
+[bar]
+textStrong = "grey50"
+textBody = "grey150"
+fill = { color = "grey0", alpha = 0.12 }
+line = { color = "grey0", alpha = 0 }
+sheen = "grey0"
+shade = "nightShade"
+surface = { color = "graphite850", alpha = 0.92 }
+barSolid = "nightBar"
+barGlass = { color = "nightBarGlass", alpha = 0.5 }

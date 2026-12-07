@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: id\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "Terpasang"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "Administrator dapat mengunduh ini"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "Hapus"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "Coba lagi"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "Unduh"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "Unduhan opsional"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "Ini berjalan di komputer ini. Matikan yang tidak kamu inginkan, dan dapatkan nanti di Pengaturan > Asisten."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "Mengunduh"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "Koneksi terputus. Coba lagi untuk melanjutkan."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "Unduhan rusak. Coba lagi."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "Unduhan kekurangan berkas."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "Ruang disk kosong tidak cukup."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "Membongkar"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "Tidak ada tambahan {name}."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "Hanya administrator yang bisa melakukan ini."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "Unduhan lain sedang berjalan."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "Tidak bisa terhubung. Periksa jaringan dan coba lagi."

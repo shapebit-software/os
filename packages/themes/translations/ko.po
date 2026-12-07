@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light"
+msgstr "ShapeBit 라이트"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark"
+msgstr "ShapeBit 다크"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Night"
+msgstr "ShapeBit 나이트"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Light, more contrast"
+msgstr "ShapeBit 라이트, 대비 높임"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "ShapeBit Dark, more contrast"
+msgstr "ShapeBit 다크, 대비 높임"
+
+#, fuzzy
+msgctxt "ThemeSettings|"
+msgid "Could not add it"
+msgstr "추가할 수 없어요"
+
+#, fuzzy
+msgctxt "ThemeTile|"
+msgid "Delete"
+msgstr "삭제"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1, sure?"
+msgstr "%1을(를) 삭제할까요? 확실해요?"
+
+#, fuzzy, qt-format
+msgctxt "ThemeTile|"
+msgid "Delete %1"
+msgstr "%1 삭제"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add a theme"
+msgstr "테마 추가"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Add"
+msgstr "추가"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Themes"
+msgstr "테마"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Adding…"
+msgstr "추가하는 중…"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Light"
+msgstr "밝게"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Dark"
+msgstr "어둡게"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "Your own"
+msgstr "내 테마"
+
+#, fuzzy
+msgctxt "ThemesPage|"
+msgid "A theme is a .toml file of colors; one of a theme's kind, light or dark, goes with the others of its kind."
+msgstr "테마는 색상을 담은 .toml 파일이에요. 밝은 테마와 어두운 테마 중 같은 종류끼리 어울려요."
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Light theme"
+msgstr "밝은 테마"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is light"
+msgstr "테마가 밝을 때의 팝오버, 패널, 창"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Dark theme"
+msgstr "어두운 테마"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Popovers, panels, and windows when the theme is dark"
+msgstr "테마가 어두울 때의 팝오버, 패널, 창"
+
+#, fuzzy
+msgctxt "themes|"
+msgid "Themes"
+msgstr "테마"
+
+#, fuzzy
+msgid "A theme is a .toml file"
+msgstr "테마는 .toml 파일이에요"
+
+#, fuzzy, python-brace-format
+msgid "{name} cannot be read"
+msgstr "{name}을(를) 읽을 수 없어요"
+
+#, fuzzy, python-brace-format
+msgid "{name} is larger than a theme can be ({size} KB)"
+msgstr "{name}이(가) 테마 최대 크기보다 커요 ({size}KB)"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is named as ShapeBit's own themes are: rename the file"
+msgstr "{ident}은(는) ShapeBit 자체 테마와 같은 방식의 이름이에요. 파일 이름을 바꾸세요"
+
+#, fuzzy, python-brace-format
+msgid "A theme of the system is named {ident}: rename the file"
+msgstr "시스템 테마 중에 {ident}(이)라는 이름이 있어요. 파일 이름을 바꾸세요"
+
+#, fuzzy, python-brace-format
+msgid "Its text would be hard to read: {problems}"
+msgstr "텍스트를 읽기 어려워져요: {problems}"
+
+#, fuzzy, python-brace-format
+msgid "{ident} is not one of your themes"
+msgstr "{ident}은(는) 내 테마가 아니에요"

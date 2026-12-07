@@ -1,0 +1,18 @@
+# Copied text outlives the application it came from: clipman keeps the last
+# copy and offers it again once that application closes. It keeps only that
+# one, in the runtime directory, so nothing copied reaches the disk.
+[Unit]
+Description=Copied text, kept after its application closes
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+# Through a shell, with $XDG_RUNTIME_DIR rather than systemd's %t, so that the
+# simulator, which runs the session's commands without systemd, keeps it there
+# too (tools/dev/simulator/session.sh).
+ExecStart=/bin/sh -c 'mkdir -p "$XDG_RUNTIME_DIR/desktop" && exec wl-paste --type text --watch clipman store --max-items=1 --histpath="$XDG_RUNTIME_DIR/desktop/clipboard.json"'
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

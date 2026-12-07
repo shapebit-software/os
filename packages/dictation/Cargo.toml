@@ -1,0 +1,26 @@
+# Dictation's program, Rust: the Wayland input method (wayland-client and
+# input-method-v2), built offline with Fedora's crates (.cargo/config.toml).
+[package]
+name = "dictation"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "dictate"
+path = "input/main.rs"
+
+[dependencies]
+libc = "0.2"
+regex = { version = "1", default-features = false, features = ["std", "unicode-case", "unicode-perl"] }
+serde_json = "1"
+wayland-client = "0.31"
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,145 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: bg\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "FileChooser|"
+msgid "Home"
+msgstr "Домашна папка"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Save File"
+msgstr "Запази файл"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Open File"
+msgstr "Отвори файл"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Files"
+msgstr "Файлове"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "No folders here"
+msgstr "Тук няма папки"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Nothing here"
+msgstr "Тук няма нищо"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Name"
+msgstr "Име"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Already exists"
+msgstr "Вече съществува"
+
+#, fuzzy, qt-format
+msgctxt "FileChooserDialog|"
+msgid "%n selected"
+msgid_plural "%n selected"
+msgstr[0] "%n избран"
+msgstr[1] "%n избрани"
+
+#, fuzzy
+msgctxt "FileChooserDialog|"
+msgid "Cancel"
+msgstr "Отказ"
+
+#, fuzzy
+msgctxt "QuestionDialog|"
+msgid "No application can open this."
+msgstr "Никое приложение не може да отвори това."
+
+#, fuzzy
+msgid "An application"
+msgstr "Приложение"
+
+#, fuzzy
+msgid "Open with"
+msgstr "Отвори с"
+
+#, fuzzy, rust-format
+msgid "Open “{filename}” with"
+msgstr "Отвори „{filename}“ с"
+
+#, fuzzy
+msgid "Open"
+msgstr "Отвори"
+
+#, fuzzy
+msgid "Cancel"
+msgstr "Отказ"
+
+#, fuzzy
+msgid "Allow"
+msgstr "Разреши"
+
+#, fuzzy
+msgid "Deny"
+msgstr "Откажи"
+
+#, fuzzy
+msgid "Share your details?"
+msgstr "Да споделиш ли данните си?"
+
+#, fuzzy, rust-format
+msgid "{app} asks for your name and picture."
+msgstr "{app} иска името и снимката ти."
+
+#, fuzzy
+msgid "Share"
+msgstr "Сподели"
+
+#, fuzzy, rust-format
+msgid "{app} is running in the background"
+msgstr "{app} работи във фонов режим"
+
+#, fuzzy
+msgid "It has no windows open. It can go on running, or quit."
+msgstr "Няма отворени прозорци. Може да продължи да работи или да излезе."
+
+#, fuzzy
+msgid "Quit"
+msgstr "Излез"
+
+#, fuzzy
+msgid "Add to Apps?"
+msgstr "Да се добави ли в Приложения?"
+
+#, fuzzy, rust-format
+msgid "{app} adds a launcher to Apps."
+msgstr "{app} добавя стартер в Приложения."
+
+#, fuzzy
+msgid "Name"
+msgstr "Име"
+
+#, fuzzy
+msgid "Add"
+msgstr "Добави"
+
+#, fuzzy
+msgid "Set as wallpaper?"
+msgstr "Да се зададе ли като тапет?"
+
+#, fuzzy, rust-format
+msgid "{app} sets the wallpaper."
+msgstr "{app} задава тапета."
+
+#, fuzzy
+msgid "Set"
+msgstr "Задай"

@@ -1,0 +1,54 @@
+# The fixed terms of ShapeBit in ja, and its style (packages/language/README.md).
+# Address: polite (です・ます); no 'you' where Japanese leaves it out.
+# Buttons and menu items: the noun or verb stem (インストール, 削除).
+# Typography: 「」 quotes, full-width punctuation (、。) in Japanese text.
+# Keep ShapeBit, Wi-Fi, Bluetooth, Flathub, and keys (Super, Ctrl) as they are.
+english	translation
+Settings	設定
+Workspace	ワークスペース
+Window	ウィンドウ
+App	アプリ
+Extension	拡張機能
+Extras	追加機能
+Wallpaper	壁紙
+Theme	テーマ
+Appearance	外観
+Dock	ドック
+Panel	パネル
+Assistant	アシスタント
+Model (AI)	モデル
+Skill (of the assistant)	スキル
+Downloads	ダウンロード
+Capture (screenshots and recordings)	キャプチャ
+Screenshot	スクリーンショット
+Recording	録画
+Dictation	音声入力
+Accessibility	アクセシビリティ
+Screen reader	スクリーンリーダー
+On-screen keyboard	スクリーンキーボード
+Do Not Disturb	おやすみモード
+Notification	通知
+Lock (the screen)	ロック
+Sign in	サインイン
+Sign out	サインアウト
+Restart	再起動
+Shut down	シャットダウン
+Update	アップデート
+Install	インストール
+Remove	削除
+Password	パスワード
+Recovery key	回復キー
+Administrator	管理者
+Account	アカウント
+Keyboard layout	キーボードレイアウト
+Language & Region	言語と地域
+Formats	書式
+Device	デバイス
+Disk	ディスク
+Your home (folder)	ホームフォルダー
+Trash	ゴミ箱
+Clipboard	クリップボード
+Permission	権限
+Default	デフォルト
+Computer	コンピューター
+Installer	インストーラー

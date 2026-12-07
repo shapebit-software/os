@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add a font"
+msgstr "글꼴 추가"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Add"
+msgstr "추가"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Fonts"
+msgstr "글꼴"
+
+#, fuzzy, qt-format
+msgctxt "Fonts|"
+msgid "%1 is added"
+msgstr "%1을(를) 추가했어요"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "That is not a font file"
+msgstr "글꼴 파일이 아니에요"
+
+#, fuzzy
+msgctxt "Fonts|"
+msgid "Could not add it"
+msgstr "추가할 수 없어요"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Interface"
+msgstr "인터페이스"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Menus, buttons, and labels of the shell and apps"
+msgstr "셸과 앱의 메뉴, 버튼, 레이블"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Sans-serif"
+msgstr "산세리프"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for sans-serif, such as many web pages"
+msgstr "많은 웹 페이지처럼 산세리프를 요청하는 텍스트"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Serif"
+msgstr "세리프"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Text that asks for serif, such as books and articles"
+msgstr "책과 기사처럼 세리프를 요청하는 텍스트"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Monospace"
+msgstr "고정폭"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Terminals and code"
+msgstr "터미널과 코드"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Fonts"
+msgstr "글꼴"
+
+#, fuzzy, qt-format
+msgctxt "fonts|"
+msgid "Default (%1)"
+msgstr "기본값 (%1)"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add a font"
+msgstr "글꼴 추가"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "A font file of your own, for you only; apps see it as they start"
+msgstr "나만의 글꼴 파일로, 앱이 시작할 때 인식해요"
+
+#, fuzzy
+msgctxt "fonts|"
+msgid "Add…"
+msgstr "추가…"

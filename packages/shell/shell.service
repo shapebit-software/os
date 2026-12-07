@@ -1,0 +1,28 @@
+# The shell (shell/quickshell), for the session: UWSM starts it with
+# graphical-session.target, once the compositor has given systemd its
+# environment (windows/compositor/hyprland.lua). A shell that stops answering
+# misses the watchdog and starts again; one that fails again and again gives
+# way to the shell in safe mode (shell-safe.service).
+[Unit]
+Description=Shell
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+Conflicts=shell-safe.service
+OnFailure=shell-safe.service
+StartLimitIntervalSec=120
+StartLimitBurst=4
+
+[Service]
+# Flatpak's apps folder must exist first: the shell only notices changes in
+# folders that were there when it started.
+ExecStartPre=/bin/sh -c 'mkdir -p "$${XDG_DATA_HOME:-$$HOME/.local/share}/flatpak/exports/share/applications"'
+ExecStart=/usr/bin/qs --path /usr/share/desktop/shell
+# The shell reads its files again in place, keeping its windows (shell.qml).
+ExecReload=/usr/bin/qs --path /usr/share/desktop/shell ipc call shell reload
+Restart=on-failure
+# The shell says it is alive every few seconds, from the thread that draws it
+# (shell.qml), through systemd-notify, a process of its own.
+WatchdogSec=20
+NotifyAccess=all
+Slice=session-graphical.slice

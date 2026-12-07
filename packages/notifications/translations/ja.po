@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "+%1 more"
+msgstr "ほか %1 件"
+
+#, fuzzy, qt-format
+msgctxt "NotificationBanners|"
+msgid "%n more notification(s)"
+msgid_plural "%n more notification(s)"
+msgstr[0] "ほか %n 件の通知"
+
+#, fuzzy
+msgctxt "NotificationCard|"
+msgid "Dismiss"
+msgstr "閉じる"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy, qt-format
+msgctxt "Notifications|"
+msgid "%n new notification(s)"
+msgid_plural "%n new notification(s)"
+msgstr[0] "%n 件の新しい通知"
+
+#, fuzzy
+msgctxt "Notifications|"
+msgid "Held back while Do Not Disturb was on or the screen was shared."
+msgstr "おやすみモードがオンの間、または画面共有中に保留されました。"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Downloads"
+msgstr "ダウンロード"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Downloads: %1"
+msgstr "ダウンロード: %1"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "No notifications"
+msgstr "通知はありません"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "Clear %1"
+msgstr "%1 を消去"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "group"
+msgstr "グループ"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Show less"
+msgstr "表示を減らす"
+
+#, fuzzy, qt-format
+msgctxt "NotificationsPanel|"
+msgid "%1 more"
+msgstr "ほか %1 件"
+
+#, fuzzy
+msgctxt "NotificationsPanel|"
+msgid "Clear all"
+msgstr "すべて消去"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Holds banners back, except critical ones; they stay in the notifications"
+msgstr "重要なもの以外のバナーを保留します。通知一覧には残ります"
+
+#, fuzzy, qt-format
+msgctxt "notifications|"
+msgid "On until %1"
+msgstr "%1 までオン"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On until turned off"
+msgstr "オフにするまでオン"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Stays on"
+msgstr "オンのまま"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Do Not Disturb turns off by itself after the time chosen"
+msgstr "おやすみモードは選んだ時間が過ぎると自動でオフになります"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Bell"
+msgstr "ベル"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "On its bar always, or only while there are notifications or downloads, or Do Not Disturb is on"
+msgstr "常にバーに表示するか、通知やダウンロードがあるとき、またはおやすみモードがオンのときだけ表示します"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Always"
+msgstr "常に"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "With notifications"
+msgstr "通知があるとき"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Its notifications are dropped"
+msgstr "通知は破棄されます"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "No banners; kept in the notifications"
+msgstr "バナーなし。通知一覧に残ります"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners, and kept in the notifications"
+msgstr "バナーを表示し、通知一覧にも残ります"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Apps"
+msgstr "アプリ"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Each app shows here once it has sent a notification"
+msgstr "通知を送ったアプリがここに表示されます"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Banners"
+msgstr "バナー"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Center only"
+msgstr "通知センターのみ"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Off"
+msgstr "オフ"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "For 1 hour"
+msgstr "1 時間"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until tomorrow"
+msgstr "明日まで"
+
+#, fuzzy
+msgctxt "notifications|"
+msgid "Until turned off"
+msgstr "オフにするまで"

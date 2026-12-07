@@ -1,0 +1,483 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Screen reader"
+msgstr "화면 낭독기"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Zoom"
+msgstr "확대"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "On-screen keyboard"
+msgstr "화상 키보드"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Large text"
+msgstr "큰 텍스트"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Increase contrast"
+msgstr "대비 높이기"
+
+#, fuzzy
+msgctxt "AccessibilityPanel|"
+msgid "Reduce motion"
+msgstr "동작 줄이기"
+
+#, fuzzy
+msgctxt "Captions|"
+msgid "Live captions need the speech model, in Settings > Extras"
+msgstr "실시간 자막에는 음성 모델이 필요해요 (설정 > 추가 기능)"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "On-screen keyboard"
+msgstr "화상 키보드"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Previous candidates"
+msgstr "이전 후보"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "More candidates"
+msgstr "더 많은 후보"
+
+#, fuzzy
+msgctxt "OnScreenKeyboard|"
+msgid "Hide the keyboard"
+msgstr "키보드 숨기기"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "None"
+msgstr "없음"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Grayscale"
+msgstr "회색조"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Inverted"
+msgstr "반전"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (protanopia)"
+msgstr "적록 (적색맹)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Red-green (deuteranopia)"
+msgstr "적록 (녹색맹)"
+
+#, fuzzy
+msgctxt "filters|"
+msgid "Blue-yellow (tritanopia)"
+msgstr "청황 (청색맹)"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 s"
+msgstr "%1초"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 min"
+msgstr "%1분"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Accessibility"
+msgstr "손쉬운 사용"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Screen reader"
+msgstr "화면 낭독기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom"
+msgstr "확대"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Increase contrast"
+msgstr "대비 높이기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce motion"
+msgstr "동작 줄이기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Default"
+msgstr "기본값"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Large"
+msgstr "크게"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Larger"
+msgstr "더 크게"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Seeing"
+msgstr "시각"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reads aloud what is on the screen and what the keyboard reaches; Super+Alt+S"
+msgstr "화면 내용과 키보드로 이동한 곳을 읽어 줘요. Super+Alt+S"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Magnifies around the pointer; Super+Alt+8, and Super+= or - for more or less"
+msgstr "포인터 주변을 확대해요. Super+Alt+8, 더 크게나 작게는 Super+= 또는 -"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Zoom level"
+msgstr "확대 수준"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 times"
+msgstr "%1배"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text size"
+msgstr "텍스트 크기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The desktop's text and applications'"
+msgstr "데스크톱과 앱의 텍스트"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointer size"
+msgstr "포인터 크기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Text and lines stand out more, in the desktop and in applications"
+msgstr "데스크톱과 앱에서 텍스트와 선이 더 잘 보여요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Reduce transparency"
+msgstr "투명도 줄이기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Panels and bars are solid, so nothing shows through them"
+msgstr "패널과 막대가 불투명해져서 뒤가 비치지 않아요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "No animations; the wallpaper keeps still"
+msgstr "애니메이션이 없고 배경화면도 멈춰 있어요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Color filter"
+msgstr "색상 필터"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For color blindness, or to see the screen in shades of gray"
+msgstr "색맹을 위해, 또는 화면을 회색조로 보기 위해"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Hearing"
+msgstr "청각"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mono audio"
+msgstr "모노 오디오"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Both ears hear the same"
+msgstr "양쪽 귀에 같은 소리가 들려요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Flash the screen"
+msgstr "화면 깜박이기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "For a window's alert sound and a new notification"
+msgstr "창의 경고음과 새 알림이 있을 때"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Live captions"
+msgstr "실시간 자막"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Captions of what the computer plays, made on this computer"
+msgstr "컴퓨터에서 재생 중인 소리의 자막으로, 이 컴퓨터에서 만들어져요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Notifications stay"
+msgstr "알림 표시 시간"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "How long a notification shows before it goes to the list"
+msgstr "알림이 목록으로 가기 전에 보이는 시간"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Typing"
+msgstr "입력"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "On-screen keyboard"
+msgstr "화상 키보드"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Type with the pointer or by touch; Super+K"
+msgstr "포인터나 터치로 입력해요. Super+K"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Sticky keys"
+msgstr "고정 키"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shift, Ctrl, Alt, or Super pressed once holds for the next key; twice, until pressed again"
+msgstr "Shift, Ctrl, Alt, Super를 한 번 누르면 다음 키까지, 두 번 누르면 다시 누를 때까지 유지돼요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys"
+msgstr "느린 키"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key counts only when held a moment, so a brushed key types nothing"
+msgstr "키를 잠시 누르고 있어야만 입력돼서, 살짝 스쳐도 아무것도 입력되지 않아요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Slow keys delay"
+msgstr "느린 키 지연"
+
+#, fuzzy, qt-format
+msgctxt "accessibility|"
+msgid "%1 ms"
+msgstr "%1ms"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys"
+msgstr "바운스 키"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "A key pressed again right away counts once"
+msgstr "바로 다시 누른 키는 한 번으로 쳐요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Bounce keys delay"
+msgstr "바운스 키 지연"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Pointing"
+msgstr "포인팅"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Mouse keys"
+msgstr "마우스 키"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "The number pad moves the pointer; 5 clicks, + double-clicks, and /, *, - choose the button"
+msgstr "숫자 키패드로 포인터를 움직여요. 5는 클릭, +는 더블 클릭, /, *, -는 버튼 선택이에요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell click"
+msgstr "머무름 클릭"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Resting the pointer clicks; move it to click again"
+msgstr "포인터를 멈추면 클릭돼요. 다시 클릭하려면 움직이세요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Dwell time"
+msgstr "머무름 시간"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Shortcuts"
+msgstr "바로 가기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Quick switches on the system bar"
+msgstr "시스템 막대의 빠른 전환"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Turn these on and off from the bar, as from the login and lock screens"
+msgstr "로그인 화면과 잠금 화면처럼 막대에서 켜고 꺼요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Keyboard shortcuts"
+msgstr "키보드 바로 가기"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "키보드 위에 모든 바로 가기를 보여 줘요. Super+/로도 열려요"
+
+#, fuzzy
+msgctxt "accessibility|"
+msgid "Show"
+msgstr "보기"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Backspace"
+msgstr "백스페이스"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Enter"
+msgstr "엔터"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Space"
+msgstr "스페이스"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Tab"
+msgstr "탭"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Escape"
+msgstr "Esc"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Left"
+msgstr "왼쪽"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Right"
+msgstr "오른쪽"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Up"
+msgstr "위"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Down"
+msgstr "아래"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Shift"
+msgstr "Shift"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Control"
+msgstr "Control"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Alt"
+msgstr "Alt"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Super"
+msgstr "Super"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Letters"
+msgstr "문자"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Numbers and symbols"
+msgstr "숫자 및 기호"
+
+#, fuzzy
+msgctxt "keyboard|"
+msgid "Accented letters"
+msgstr "악센트 문자"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Screen reader"
+msgstr "화면 낭독기"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom"
+msgstr "확대"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom in"
+msgstr "확대"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "Zoom out"
+msgstr "축소"
+
+#, fuzzy
+msgctxt "shortcuts|"
+msgid "On-screen keyboard"
+msgstr "화상 키보드"

@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ko\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "about|"
+msgid "About"
+msgstr "정보"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Device name"
+msgstr "장치 이름"
+
+#, fuzzy
+msgctxt "about|"
+msgid "As other devices see it, such as over Bluetooth; needs an administrator"
+msgstr "Bluetooth 등에서 다른 장치에 보이는 이름이에요. 관리자가 필요해요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Model"
+msgstr "모델"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Processor"
+msgstr "프로세서"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Memory"
+msgstr "메모리"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Graphics"
+msgstr "그래픽"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Storage"
+msgstr "저장 공간"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is full"
+msgstr "디스크가 가득 찼어요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Files can't be saved until you empty the trash or remove what you don't need."
+msgstr "휴지통을 비우거나 필요 없는 것을 지우기 전에는 파일을 저장할 수 없어요."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is almost full"
+msgstr "디스크가 거의 가득 찼어요"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "Only %1 left. Empty the trash or remove what you don't need."
+msgstr "%1밖에 남지 않았어요. 휴지통을 비우거나 필요 없는 것을 지워 주세요."
+
+#, fuzzy
+msgctxt "about|"
+msgid "The disk is getting full"
+msgstr "디스크가 차고 있어요"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 left. Empty the trash or remove what you don't need."
+msgstr "%1 남았어요. 휴지통을 비우거나 필요 없는 것을 지워 주세요."
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 free of %2"
+msgstr "%2 중 %1 남음"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Show"
+msgstr "보기"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System"
+msgstr "시스템"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy details"
+msgstr "세부 정보 복사"
+
+#, fuzzy
+msgctxt "about|"
+msgid "The device, its parts, and the system, as text, for a bug report"
+msgstr "버그 보고용으로 장치, 부품, 시스템 정보를 텍스트로"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Copy"
+msgstr "복사"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Security"
+msgstr "보안"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Secure Boot"
+msgstr "보안 부팅"
+
+#, fuzzy
+msgctxt "about|"
+msgid "On: the computer starts only signed systems"
+msgstr "켜짐: 서명된 시스템만 시작돼요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Off: turn it on in the firmware's settings, so that nothing else starts in ShapeBit's place"
+msgstr "꺼짐: ShapeBit 대신 다른 것이 시작되지 않도록 펌웨어 설정에서 켜세요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "This computer has none"
+msgstr "이 컴퓨터에는 없어요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "System files"
+msgstr "시스템 파일"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Sealed: every file of the system is checked against the signed image as it is read"
+msgstr "봉인됨: 시스템의 모든 파일은 읽을 때마다 서명된 이미지와 대조돼요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not sealed: this build's files are not checked"
+msgstr "봉인 안 됨: 이 빌드의 파일은 확인되지 않아요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Your home"
+msgstr "홈 폴더"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Encrypted with your password: while you are signed out, no one can read it"
+msgstr "비밀번호로 암호화돼 있어요. 로그아웃한 동안에는 아무도 읽을 수 없어요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Not encrypted"
+msgstr "암호화되지 않음"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Free"
+msgstr "남은 공간"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1 of %2 on this computer's disk"
+msgstr "이 컴퓨터 디스크 %2 중 %1"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Apps"
+msgstr "앱"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1; parts no app uses go with the daily updates"
+msgstr "%1. 어떤 앱도 쓰지 않는 부분은 매일 업데이트할 때 지워져요"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Manage"
+msgstr "관리"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Extras"
+msgstr "추가 기능"
+
+#, fuzzy, qt-format
+msgctxt "about|"
+msgid "%1, such as the assistant's models, for everyone on this computer"
+msgstr "%1. 어시스턴트 모델 등 이 컴퓨터의 모든 사람용"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Trash"
+msgstr "휴지통"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Empty"
+msgstr "비우기"

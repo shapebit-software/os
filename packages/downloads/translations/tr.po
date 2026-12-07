@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Removed"
+msgstr "Kaldırıldı"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Done"
+msgstr "Bitti"
+
+#, fuzzy
+msgctxt "Downloads|"
+msgid "Failed"
+msgstr "Başarısız"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download · removing"
+msgstr "İsteğe bağlı indirme · kaldırılıyor"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Optional download"
+msgstr "İsteğe bağlı indirme"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Browser"
+msgstr "Tarayıcı"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Every app"
+msgstr "Tüm uygulamalar"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App · removing"
+msgstr "Uygulama · kaldırılıyor"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "App"
+msgstr "Uygulama"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "It goes on if you close Settings, and after you sign in again."
+msgstr "Ayarlar'ı kapatsan da, yeniden oturum açtıktan sonra da sürer."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "What the desktop downloads and installs shows here."
+msgstr "Masaüstünün indirdikleri ve yükledikleri burada görünür."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Clear finished"
+msgstr "Bitenleri temizle"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Nothing is downloading or installing."
+msgstr "İndirilen ya da yüklenen bir şey yok."
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "DownloadsPage|"
+msgid "Try again"
+msgstr "Yeniden dene"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Downloads"
+msgstr "İndirilenler"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "What is downloading and installing: apps, browsers, and optional downloads"
+msgstr "İndirilen ve yüklenenler: uygulamalar, tarayıcılar ve isteğe bağlı indirmeler"
+
+#, fuzzy
+msgctxt "downloads|"
+msgid "Open"
+msgstr "Aç"
+
+#, fuzzy
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#, fuzzy
+msgid "Starting"
+msgstr "Başlıyor"
+
+#, fuzzy
+msgid "It stopped before it finished."
+msgstr "Bitmeden durdu."

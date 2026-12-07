@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "Yüklü"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "Bunu bir yönetici indirebilir"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "Kaldır"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "Yeniden dene"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "İndir"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "İsteğe bağlı indirmeler"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "Bunlar bu bilgisayarda çalışır. İstemediklerini kapat, sonra Ayarlar > Asistan'dan al."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "İndiriliyor"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "Bağlantı koptu. Devam etmek için yeniden dene."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "İndirme bozuldu. Yeniden dene."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "İndirmede eksik dosyalar var."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "Yeterli boş disk alanı yok."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "Açılıyor"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "{name} adlı bir ekstra yok."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "Bunu yalnızca bir yönetici yapabilir."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "Başka bir indirme sürüyor."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "Bağlanılamadı. Ağı denetle ve yeniden dene."

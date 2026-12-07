@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Remove"
+msgstr "Kaldır"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add a keyboard"
+msgstr "Klavye ekle"
+
+#, fuzzy
+msgctxt "KeyboardsPage|"
+msgid "Add"
+msgstr "Ekle"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Input language"
+msgstr "Giriş dili"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language & Region"
+msgstr "Dil ve Bölge"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Language"
+msgstr "Dil"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Yours; the shell changes at once, apps from the next sign-in"
+msgstr "Senin dilin; kabuk hemen, uygulamalar bir sonraki oturum açışta değişir"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As the login screen"
+msgstr "Giriş ekranı gibi"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Formats"
+msgstr "Biçimler"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1; apps follow from the next sign-in"
+msgstr "%1; uygulamalar bir sonraki oturum açışta uyar"
+
+#, fuzzy
+msgctxt "language|"
+msgid "As your language"
+msgstr "Dilin gibi"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Login screen and new people"
+msgstr "Giriş ekranı ve yeni kişiler"
+
+#, fuzzy
+msgctxt "language|"
+msgid "The language for the whole computer, from the next sign-in; needs an administrator"
+msgstr "Tüm bilgisayarın dili, bir sonraki oturum açıştan itibaren; yönetici gerekir"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard"
+msgstr "Klavye"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboards"
+msgstr "Klavyeler"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Manage"
+msgstr "Yönet"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1 · switch with Super+Space"
+msgstr "%1 · Super+Boşluk ile geçiş yap"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Switching"
+msgstr "Geçiş"
+
+#, fuzzy
+msgctxt "language|"
+msgid "One keyboard for every window, or each window keeps the one it had"
+msgstr "Tüm pencereler için tek klavye ya da her pencere kendi klavyesini korur"
+
+#, fuzzy
+msgctxt "language|"
+msgid "All windows"
+msgstr "Tüm pencereler"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Each window"
+msgstr "Her pencere"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Typing"
+msgstr "Yazma"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat delay"
+msgstr "Tekrarlama gecikmesi"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "A held key repeats after %1 s"
+msgstr "Basılı tutulan tuş %1 sn sonra tekrarlar"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Repeat speed"
+msgstr "Tekrarlama hızı"
+
+#, fuzzy
+msgctxt "language|"
+msgid "%L1 characters a second"
+msgstr "Saniyede %L1 karakter"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Special characters key"
+msgstr "Özel karakter tuşu"
+
+#, fuzzy
+msgctxt "language|"
+msgid "A key for characters that the layout lacks: the key, then ' and e, types é"
+msgstr "Düzende olmayan karakterler için bir tuş: tuş, sonra ' ve e, é yazar"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Right Alt, then ' and e, types é; it no longer types the layout's own characters, such as ą"
+msgstr "Sağ Alt, sonra ' ve e, é yazar; artık ą gibi düzenin kendi karakterlerini yazmaz"
+
+#, fuzzy, qt-format
+msgctxt "language|"
+msgid "%1, then ' and e, types é"
+msgstr "%1, sonra ' ve e, é yazar"
+
+#, fuzzy
+msgctxt "language|no key"
+msgid "None"
+msgstr "Yok"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Keyboard shortcuts"
+msgstr "Klavye kısayolları"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Every shortcut, as on the keyboard; also Super+/"
+msgstr "Her kısayol, klavyedeki gibi; ayrıca Super+/"
+
+#, fuzzy
+msgctxt "language|"
+msgid "Show"
+msgstr "Göster"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Chinese (Pinyin)"
+msgstr "Çince (Pinyin)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Japanese (Mozc)"
+msgstr "Japonca (Mozc)"
+
+#, fuzzy
+msgctxt "Keyboard|"
+msgid "Korean (Hangul)"
+msgstr "Korece (Hangıl)"

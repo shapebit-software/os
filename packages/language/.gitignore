@@ -1,0 +1,3 @@
+# The module as built (Makefile). Unanchored, as GNU tar's
+# --exclude-vcs-ignores reads them (images' rpmbuild.sh).
+build

@@ -1,0 +1,643 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Built in"
+msgstr "内蔵"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "For everyone"
+msgstr "全員用"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Remove"
+msgstr "削除"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Install"
+msgstr "インストール"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't remove it: %1"
+msgstr "削除できませんでした: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Couldn't install it: %1"
+msgstr "インストールできませんでした: %1"
+
+#, fuzzy, qt-format
+msgctxt "AppPage|"
+msgid "Remove %1?"
+msgstr "%1 を削除しますか?"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "this app"
+msgstr "このアプリ"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Also delete its data and settings"
+msgstr "データと設定も削除する"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Can reach"
+msgstr "アクセスできるもの"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "License"
+msgstr "ライセンス"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Website"
+msgstr "ウェブサイト"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Notifications"
+msgstr "通知"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Banners, only the notifications' panel, or none"
+msgstr "バナー、通知パネルのみ、またはなし"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Checking…"
+msgstr "確認中…"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Couldn't be checked"
+msgstr "確認できませんでした"
+
+#, fuzzy
+msgctxt "AppPage|"
+msgid "Nothing beyond its own window"
+msgstr "自分のウィンドウ以外には何も"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Permissions"
+msgstr "権限"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Starts at sign-in"
+msgstr "サインイン時に起動"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "It asked to, and runs in the background from then on"
+msgstr "アプリが要求し、それ以降バックグラウンドで動作します"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allowed"
+msgstr "許可"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Not allowed"
+msgstr "不許可"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Don't allow"
+msgstr "許可しない"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Allow"
+msgstr "許可"
+
+#, fuzzy
+msgctxt "AppPermissions|"
+msgid "Forget"
+msgstr "削除"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Waiting"
+msgstr "待機中"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "Apps couldn't be listed"
+msgstr "アプリの一覧を表示できませんでした"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The list of apps couldn't be downloaded"
+msgstr "アプリの一覧をダウンロードできませんでした"
+
+#, fuzzy
+msgctxt "Apps|"
+msgid "The search stopped"
+msgstr "検索が停止しました"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All"
+msgstr "すべて"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Games"
+msgstr "ゲーム"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Internet"
+msgstr "インターネット"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Media"
+msgstr "メディア"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Office"
+msgstr "オフィス"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Development"
+msgstr "開発"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Education"
+msgstr "教育"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Science"
+msgstr "科学"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "System"
+msgstr "システム"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Utilities"
+msgstr "ユーティリティ"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Search"
+msgstr "検索"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "All apps"
+msgstr "すべてのアプリ"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Installed"
+msgstr "インストール済み"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Default apps"
+msgstr "デフォルトのアプリ"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Built in"
+msgstr "内蔵"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Install"
+msgstr "インストール"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Remove"
+msgstr "削除"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Getting the list of apps…"
+msgstr "アプリの一覧を取得しています…"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Looking…"
+msgstr "検索中…"
+
+#, fuzzy, qt-format
+msgctxt "AppsPage|"
+msgid "No apps match “%1”"
+msgstr "「%1」に一致するアプリはありません"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps here"
+msgstr "ここにはアプリがありません"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "No apps installed"
+msgstr "インストールされたアプリはありません"
+
+#, fuzzy
+msgctxt "AppsPage|"
+msgid "Show more"
+msgstr "さらに表示"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Search apps"
+msgstr "アプリを検索"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Previous page"
+msgstr "前のページ"
+
+#, fuzzy
+msgctxt "AppsPanel|"
+msgid "Next page"
+msgstr "次のページ"
+
+#, fuzzy, qt-format
+msgctxt "AppsPanel|"
+msgid "No apps match “%1”"
+msgstr "「%1」に一致するアプリはありません"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Google, on Flathub · Google's terms apply"
+msgstr "Google 製、Flathub から · Google の規約が適用されます"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Fedora"
+msgstr "Fedora 製"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From Mozilla, on Flathub"
+msgstr "Mozilla 製、Flathub から"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "From GNOME, on Flathub"
+msgstr "GNOME 製、Flathub から"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Text Editor"
+msgstr "テキストエディター"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Plain text and code"
+msgstr "プレーンテキストとコード"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Image Viewer"
+msgstr "画像ビューアー"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Document Viewer"
+msgstr "ドキュメントビューアー"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "PDF and other documents"
+msgstr "PDF とその他のドキュメント"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Video Player"
+msgstr "ビデオプレーヤー"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Audio Player"
+msgstr "オーディオプレーヤー"
+
+#, fuzzy
+msgctxt "Recommended|"
+msgid "Calculator"
+msgstr "電卓"
+
+#, fuzzy
+msgctxt "RecommendedBrowsers|"
+msgid "Installed · your default browser"
+msgstr "インストール済み · デフォルトのブラウザー"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Browser"
+msgstr "ブラウザー"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Web pages and links"
+msgstr "ウェブページとリンク"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email"
+msgstr "メール"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Email addresses that you click"
+msgstr "クリックしたメールアドレス"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Music"
+msgstr "音楽"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Songs and other sound"
+msgstr "曲やその他の音声"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Videos"
+msgstr "ビデオ"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Films and clips"
+msgstr "映画やクリップ"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Photos"
+msgstr "写真"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Pictures"
+msgstr "画像"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "PDF"
+msgstr "PDF"
+
+#, fuzzy
+msgctxt "defaults|"
+msgid "Documents to read and print"
+msgstr "閲覧・印刷するドキュメント"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Apps"
+msgstr "アプリ"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Find, install, and remove apps"
+msgstr "アプリを探して、インストール・削除します"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Open"
+msgstr "開く"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Default apps"
+msgstr "デフォルトのアプリ"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "The apps that open links, email, music, videos, photos, and PDFs"
+msgstr "リンク、メール、音楽、ビデオ、写真、PDF を開くアプリ"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Change"
+msgstr "変更"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "App details"
+msgstr "アプリの詳細"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Nothing to choose"
+msgstr "選べるものはありません"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Each kind of file and link has only one app that opens it"
+msgstr "どの種類のファイルやリンクにも、開けるアプリが 1 つしかありません"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Updated automatically every day"
+msgstr "毎日自動でアップデートされます"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Choose a browser"
+msgstr "ブラウザーを選択"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "It's installed for you and opens your links. You can change it later."
+msgstr "インストールされ、リンクを開くのに使われます。あとで変更できます。"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "Recommended apps"
+msgstr "おすすめのアプリ"
+
+#, fuzzy
+msgctxt "apps|"
+msgid "These are installed for you. Turn off any you don't want."
+msgstr "これらはインストールされます。不要なものはオフにしてください。"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Running in the background"
+msgstr "バックグラウンドでの実行"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Camera"
+msgstr "カメラ"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Microphone"
+msgstr "マイク"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Speakers"
+msgstr "スピーカー"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Location"
+msgstr "位置情報"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Screen sharing"
+msgstr "画面共有"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Remote control"
+msgstr "リモート操作"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Wallpaper"
+msgstr "壁紙"
+
+#, fuzzy
+msgctxt "permissions|"
+msgid "Taking all keys"
+msgstr "すべてのキーの取得"
+
+#, fuzzy
+msgid "Files"
+msgstr "ファイル"
+
+#, fuzzy
+msgid "Browse and organize your files"
+msgstr "ファイルを閲覧・整理します"
+
+#, fuzzy
+msgid "Terminal"
+msgstr "端末"
+
+#, fuzzy
+msgid "Use the command line"
+msgstr "コマンドラインを使います"
+
+#, fuzzy
+msgid "Network"
+msgstr "ネットワーク"
+
+#, fuzzy
+msgid "Older display system (X11)"
+msgstr "旧式の表示システム (X11)"
+
+#, fuzzy
+msgid "Sound and microphone"
+msgstr "サウンドとマイク"
+
+#, fuzzy
+msgid "System services"
+msgstr "システムサービス"
+
+#, fuzzy
+msgid "Other apps' services"
+msgstr "他のアプリのサービス"
+
+#, fuzzy
+msgid "SSH keys"
+msgstr "SSH キー"
+
+#, fuzzy
+msgid "Printers"
+msgstr "プリンター"
+
+#, fuzzy
+msgid "All devices, including cameras"
+msgstr "カメラを含むすべてのデバイス"
+
+#, fuzzy
+msgid "Virtual machines"
+msgstr "仮想マシン"
+
+#, fuzzy
+msgid "All your files"
+msgstr "すべてのファイル"
+
+#, fuzzy
+msgid "The system's files"
+msgstr "システムのファイル"
+
+#, fuzzy
+msgid "The system's settings"
+msgstr "システムの設定"
+
+#, fuzzy
+msgid "Your home folder"
+msgstr "ホームフォルダー"
+
+#, fuzzy
+msgid "The list of apps isn't available yet"
+msgstr "アプリの一覧はまだ利用できません"
+
+#, fuzzy
+msgid "Some of your folders"
+msgstr "一部のフォルダー"
+
+#, fuzzy
+msgid "Installing"
+msgstr "インストール中"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "アプリをインストール中 ({count} 個中 {number} 個目)"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "アプリをアップデート中"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "どのアプリも使わないものを削除中"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "デフォルトのブラウザーに設定中"
+
+#, fuzzy
+msgid "Removing"
+msgstr "削除中"

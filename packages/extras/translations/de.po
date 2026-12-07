@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: de\n"
+"X-Qt-Contexts: true\n"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Installed"
+msgstr "Installiert"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "An administrator can download this"
+msgstr "Ein Administrator kann das herunterladen"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Remove"
+msgstr "Entfernen"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#, fuzzy
+msgctxt "ExtraControl|"
+msgid "Download"
+msgstr "Herunterladen"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "Optional downloads"
+msgstr "Optionale Downloads"
+
+#, fuzzy
+msgctxt "extras|"
+msgid "These run on this computer. Turn off any you don't want, and get them later in Settings > Assistant."
+msgstr "Diese laufen auf diesem Computer. Schalte aus, was du nicht willst, und hol es später unter Einstellungen > Assistent."
+
+#, fuzzy
+msgid "Downloading"
+msgstr "Wird heruntergeladen"
+
+#, fuzzy
+msgid "The connection was lost. Try again to go on."
+msgstr "Die Verbindung wurde unterbrochen. Versuche es erneut, um fortzufahren."
+
+#, fuzzy
+msgid "The download was damaged. Try again."
+msgstr "Der Download ist beschädigt. Versuche es erneut."
+
+#, fuzzy
+msgid "The download is missing files."
+msgstr "Im Download fehlen Dateien."
+
+#, fuzzy
+msgid "There is not enough free disk space."
+msgstr "Es ist nicht genug Speicherplatz frei."
+
+#, fuzzy
+msgid "Unpacking"
+msgstr "Wird entpackt"
+
+#, fuzzy, python-brace-format
+msgid "There is no extra {name}."
+msgstr "Es gibt kein Extra {name}."
+
+#, fuzzy
+msgid "Only an administrator can do this."
+msgstr "Nur ein Administrator kann das tun."
+
+#, fuzzy
+msgid "Another download is under way."
+msgstr "Ein anderer Download läuft bereits."
+
+#, fuzzy
+msgid "Couldn't connect. Check the network and try again."
+msgstr "Keine Verbindung möglich. Prüfe das Netzwerk und versuche es erneut."
