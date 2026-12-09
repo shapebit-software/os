@@ -143,15 +143,9 @@ pub fn account(connection: &gio::DBusConnection, _: &str, parameters: Variant, i
     Request::new(connection, invocation, &handle).ask_shell(question, results);
 }
 
-/// What `hyprctl -j` says, or Null.
+/// What Hyprland tells of WHAT, or Null.
 fn hyprctl(what: &str) -> Value {
-    std::process::Command::new("hyprctl")
-        .args(["-j", what])
-        .stderr(std::process::Stdio::null())
-        .output()
-        .ok()
-        .and_then(|out| serde_json::from_slice(&out.stdout).ok())
-        .unwrap_or(Value::Null)
+    plumbing::hyprland::ask(what, std::time::Duration::from_secs(2)).unwrap_or(Value::Null)
 }
 
 /// The applications with windows, by class: active, 2, if one has focus,
@@ -216,13 +210,9 @@ pub fn background(
 /// Tells the portal when windows open, close, or take focus, from Hyprland's
 /// events, for applications in the background.
 pub fn watch_windows(connection: &gio::DBusConnection) {
-    let Ok(signature) = std::env::var("HYPRLAND_INSTANCE_SIGNATURE") else {
+    let Some(path) = plumbing::hyprland::socket(".socket2.sock") else {
         return;
     };
-    let path = glib::user_runtime_dir()
-        .join("hypr")
-        .join(signature)
-        .join(".socket2.sock");
     let connection = connection.clone();
     glib::MainContext::default().spawn_local(async move {
         let address = gio::UnixSocketAddress::new(&path);

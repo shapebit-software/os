@@ -7,7 +7,7 @@
 # The licenses of the crates the portal backend is built from, which Fedora's
 # cargo license summary prints in the build; tools/dev's test_cargo.py checks
 # that this is them.
-%global crates_license (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND MIT AND Unicode-3.0
+%global crates_license (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND LGPL-3.0-or-later AND MIT AND Unicode-3.0
 
 Name:           shapebit-portal
 Version:        %{?image_version}%{!?image_version:0}
@@ -26,6 +26,10 @@ BuildRequires:  rust-gio+default-devel
 BuildRequires:  rust-gio-unix+default-devel
 BuildRequires:  rust-glib+default-devel
 BuildRequires:  rust-serde_json+default-devel
+# ShapeBit's own crate, which the image build installs first
+# (packages/plumbing), and its crates.
+BuildRequires:  shapebit-plumbing
+BuildRequires:  rust-libc+default-devel
 # Its helpers' catalogs, compiled (msgfmt).
 BuildRequires:  gettext
 # Its catalogs, compiled (lrelease).

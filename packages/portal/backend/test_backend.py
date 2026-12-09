@@ -1,6 +1,6 @@
 """The portal backend, as packages/portal/Makefile installs it, on a session bus
 of its own (python-dbusmock), with a made-up shell on its socket, a made-up
-notification server and logind, and made-up grim, slurp, hyprctl, and fc-match:
+notification server and logind, a made-up Hyprland, and made-up grim, slurp, and fc-match:
 what each portal asks the shell, and what it answers xdg-desktop-portal. It
 proves the backend whatever it is written in."""
 
@@ -18,6 +18,7 @@ import dbusmock
 import pytest
 from gi.repository import Gio, GLib
 from testkit import package_dir, sibling
+from testkit.fixtures import hyprland
 
 pytestmark = pytest.mark.integration
 
@@ -30,7 +31,7 @@ CHOSEN, CANCELLED, ENDED = 0, 1, 2
 
 # The commands the backend runs, made up: grim writes a picture, or, for a
 # pixel, a PPM whose last bytes are red; slurp says where the person clicked,
-# unless FAKES/no-pick is there; hyprctl says the windows; fc-match a family.
+# unless FAKES/no-pick is there; fc-match a family.
 FAKES = {
     "grim": """#!/bin/sh
 if [ "$1" = -g ]; then printf 'P6\\n1 1\\n255\\n\\377\\000\\000'; else printf picture > "$1"; fi
@@ -38,12 +39,6 @@ if [ "$1" = -g ]; then printf 'P6\\n1 1\\n255\\n\\377\\000\\000'; else printf pi
     "slurp": """#!/bin/sh
 [ -e "$(dirname "$0")/no-pick" ] && exit 1
 echo '5,5 1x1'
-""",
-    "hyprctl": """#!/bin/sh
-case "$2" in
-  activewindow) echo '{"class": "org.example.App"}' ;;
-  clients) echo '[{"class": "org.example.App"}, {"class": "org.example.Other"}, {"class": ""}]' ;;
-esac
 """,
     "fc-match": """#!/bin/sh
 case "$3" in
@@ -132,6 +127,10 @@ class Portal:
         self.keyfile.parent.mkdir(parents=True)
         self.keyfile.write_text("[org/gnome/desktop/interface]\ncolor-scheme='prefer-dark'\nfont-name='system-ui 11'\n")
         self.shell = Shell(self.runtime / "desktop" / "portal-test.sock")
+        # Hyprland: its windows, and its events.
+        self.windows = hyprland(self.runtime, {
+            "activewindow": {"class": "org.example.App"},
+            "clients": [{"class": "org.example.App"}, {"class": "org.example.Other"}, {"class": ""}]})
         self.hyprland = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         self.hyprland.bind(str(self.runtime / "hypr" / "test" / ".socket2.sock"))
         self.hyprland.listen()
@@ -212,6 +211,8 @@ class Portal:
         self.process.wait()
         self.shell.server.close()
         self.hyprland.close()
+        self.windows.shutdown()
+        self.windows.server_close()
 
 
 @pytest.fixture
