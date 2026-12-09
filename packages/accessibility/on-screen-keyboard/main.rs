@@ -16,15 +16,16 @@
 //   Fcitx5 the keyboard is in use, so that its candidates come here rather
 //   than beside the text.
 //
-// Fcitx5's calls come on GLib's loop, on the main thread; the keyboard's lines
-// on a thread of their own. It ends with its standard input.
+// Fcitx5's calls come on zbus's thread; the keyboard's lines on the main
+// thread. It ends with its standard input.
 
-use std::io::{BufRead, Write};
+use std::io::BufRead;
+use std::time::Duration;
 
-use gio::prelude::*;
-use glib::Variant;
+use plumbing::lines::emit as tell;
 use serde_json::{Value, json};
 use xkbcommon::xkb;
+use zbus::fdo::RequestNameFlags;
 
 const NAME: &str = "org.fcitx.Fcitx5.VirtualKeyboard";
 const PATH: &str = "/org/fcitx/virtualkeyboard/impanel";
@@ -38,20 +39,6 @@ const FCITX: [&str; 3] = [
     "/virtualkeyboard",
     "org.fcitx.Fcitx.VirtualKeyboard1",
 ];
-const INTERFACE: &str = r#"<node><interface name="org.fcitx.Fcitx5.VirtualKeyboard1">
-  <method name="ShowVirtualKeyboard"/>
-  <method name="HideVirtualKeyboard"/>
-  <method name="UpdatePreeditCaret"><arg type="i" direction="in"/></method>
-  <method name="UpdatePreeditArea"><arg type="s" direction="in"/></method>
-  <method name="UpdateCandidateArea">
-    <arg type="as" direction="in"/><arg type="b" direction="in"/><arg type="b" direction="in"/>
-    <arg type="i" direction="in"/><arg type="i" direction="in"/>
-  </method>
-  <method name="NotifyIMActivated"><arg type="s" direction="in"/></method>
-  <method name="NotifyIMDeactivated"><arg type="s" direction="in"/></method>
-  <method name="NotifyIMListChanged"/>
-</interface></node>"#;
-
 // The letter rows of a keyboard by xkb key code (evdev's + 8): AD01 to AD12,
 // AC01 to AC11, AB01 to AB10.
 const ROWS: [std::ops::Range<u32>; 3] = [24..36, 38..49, 52..62];
@@ -102,110 +89,94 @@ fn keycaps(layout: &str) -> Option<Value> {
     Some(Value::Array(rows))
 }
 
-/// One JSON line to the keyboard.
-fn tell(message: Value) {
-    let mut out = std::io::stdout().lock();
-    let _ = writeln!(out, "{message}").and_then(|_| out.flush());
-}
+/// What Fcitx5 calls on the keyboard: what the input method composes.
+struct Keyboard;
 
-/// What Fcitx5 calls on the keyboard.
-fn called(method: &str, args: &Variant) {
-    let told = match method {
-        "UpdatePreeditArea" => args.get::<(String,)>().map(|(text,)| json!({"preedit": text})),
-        "UpdatePreeditCaret" => args.get::<(i32,)>().map(|(caret,)| json!({"caret": caret})),
-        "UpdateCandidateArea" => args
-            .get::<(Vec<String>, bool, bool, i32, i32)>()
-            .map(|(candidates, prev, next, _page, cursor)| {
-                json!({"candidates": candidates, "hasPrev": prev, "hasNext": next, "cursor": cursor})
-            }),
-        _ => None,
-    };
-    if let Some(told) = told {
-        tell(told);
+#[zbus::interface(name = "org.fcitx.Fcitx5.VirtualKeyboard1")]
+impl Keyboard {
+    fn show_virtual_keyboard(&self) {}
+
+    fn hide_virtual_keyboard(&self) {}
+
+    fn update_preedit_caret(&self, caret: i32) {
+        tell(&json!({"caret": caret}));
     }
+
+    fn update_preedit_area(&self, text: String) {
+        tell(&json!({"preedit": text}));
+    }
+
+    fn update_candidate_area(&self, candidates: Vec<String>, prev: bool, next: bool, _page: i32, cursor: i32) {
+        tell(&json!({"candidates": candidates, "hasPrev": prev, "hasNext": next, "cursor": cursor}));
+    }
+
+    #[zbus(name = "NotifyIMActivated")]
+    fn notify_im_activated(&self, _name: String) {}
+
+    #[zbus(name = "NotifyIMDeactivated")]
+    fn notify_im_deactivated(&self, _name: String) {}
+
+    #[zbus(name = "NotifyIMListChanged")]
+    fn notify_im_list_changed(&self) {}
 }
 
 /// Becomes Fcitx5's on-screen keyboard on the session bus, if there is one.
-fn serve(bus: &gio::DBusConnection) -> Option<gio::OwnerId> {
-    let node = gio::DBusNodeInfo::for_xml(INTERFACE).ok()?;
-    let interface = node.lookup_interface(&format!("{NAME}1"))?;
-    bus.register_object(PATH, &interface)
-        .method_call(|_, _, _, _, method, args, invocation| {
-            called(method, &args);
-            invocation.return_value(None);
-        })
+async fn serve() -> zbus::Result<zbus::Connection> {
+    let bus = zbus::connection::Builder::session()
+        .serve_at(PATH, Keyboard)
+        .method_timeout(Duration::from_secs(1))
         .build()
-        .ok()?;
-    Some(gio::bus_own_name_on_connection(
-        bus,
-        NAME,
-        gio::BusNameOwnerFlags::REPLACE,
-        |_, _| {},
-        |_, _| {},
-    ))
+        .await?;
+    bus.request_name_with_flags(NAME, RequestNameFlags::REPLACE_EXISTING)
+        .await?;
+    Ok(bus)
 }
 
 /// What the keyboard asks of Fcitx5; a command it cannot read does nothing.
-fn command(bus: &gio::DBusConnection, words: &[&str]) {
-    let call = |[name, path, interface]: [&str; 3], method: &str, args: Option<Variant>| {
-        let _ = bus.call_sync(
-            Some(name),
-            path,
-            interface,
-            method,
-            args.as_ref(),
-            None,
-            gio::DBusCallFlags::NONE,
-            1000,
-            gio::Cancellable::NONE,
-        );
-    };
+async fn command(bus: &zbus::Connection, words: &[&str]) {
+    async fn call<B>(bus: &zbus::Connection, [name, path, interface]: [&str; 3], method: &str, body: &B)
+    where
+        B: serde::Serialize + zbus::zvariant::DynamicType,
+    {
+        let _ = bus.call_method(Some(name), path, Some(interface), method, body).await;
+    }
     match words {
         ["key", sym, code, state, ..] => {
             let (Ok(sym), Ok(code), Ok(state)) = (sym.parse::<u32>(), code.parse::<u32>(), state.parse::<u32>()) else {
                 return;
             };
             for release in [false, true] {
-                call(
-                    BACKEND,
-                    "ProcessKeyEvent",
-                    Some((sym, code, state, release, 0u32).to_variant()),
-                );
+                call(bus, BACKEND, "ProcessKeyEvent", &(sym, code, state, release, 0u32)).await;
             }
         }
         ["select", index, ..] => {
             if let Ok(index) = index.parse::<i32>() {
-                call(BACKEND, "SelectCandidate", Some((index,).to_variant()));
+                call(bus, BACKEND, "SelectCandidate", &(index,)).await;
             }
         }
-        ["prev", ..] => call(BACKEND, "PrevPage", None),
-        ["next", ..] => call(BACKEND, "NextPage", None),
-        ["show", ..] => call(FCITX, "ShowVirtualKeyboard", None),
-        ["hide", ..] => call(FCITX, "HideVirtualKeyboard", None),
+        ["prev", ..] => call(bus, BACKEND, "PrevPage", &()).await,
+        ["next", ..] => call(bus, BACKEND, "NextPage", &()).await,
+        ["show", ..] => call(bus, FCITX, "ShowVirtualKeyboard", &()).await,
+        ["hide", ..] => call(bus, FCITX, "HideVirtualKeyboard", &()).await,
         _ => {}
     }
 }
 
 fn main() {
-    let bus = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE).ok();
-    let _owner = bus.as_ref().and_then(serve);
-    std::thread::spawn(move || {
-        for line in std::io::stdin().lock().lines() {
-            let Ok(line) = line else { break };
-            let words: Vec<&str> = line.split_whitespace().collect();
-            match (words.as_slice(), &bus) {
-                (["layout", layout], _) => {
-                    if let Some(rows) = keycaps(layout) {
-                        tell(json!({"rows": rows}));
-                    }
+    let bus = zbus::block_on(serve()).ok();
+    for line in std::io::stdin().lock().lines() {
+        let Ok(line) = line else { break };
+        let words: Vec<&str> = line.split_whitespace().collect();
+        match (words.as_slice(), &bus) {
+            (["layout", layout], _) => {
+                if let Some(rows) = keycaps(layout) {
+                    tell(&json!({"rows": rows}));
                 }
-                (words, Some(bus)) if !words.is_empty() => command(bus, words),
-                _ => {}
             }
+            (words, Some(bus)) if !words.is_empty() => zbus::block_on(command(bus, words)),
+            _ => {}
         }
-        std::process::exit(0);
-    });
-    glib::MainLoop::new(None, false).run();
+    }
 }
 
 #[cfg(test)]

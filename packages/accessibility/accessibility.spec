@@ -12,7 +12,7 @@
 # The licenses of the crates the helper is built from, which Fedora's cargo
 # license summary prints in the build; tools/dev's test_cargo.py checks that
 # this is them.
-%global crates_license (Apache-2.0 OR MIT OR Zlib) AND (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND MIT AND Unicode-3.0
+%global crates_license (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR MIT OR Zlib) AND (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND LGPL-3.0-or-later AND MIT AND Unicode-3.0
 # Away from an image build, as when a spec is only read.
 %{!?hyprland_version:%global hyprland_version 0}
 
@@ -39,10 +39,16 @@ BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
-BuildRequires:  rust-gio+default-devel
-BuildRequires:  rust-glib+default-devel
+BuildRequires:  rust-serde+default-devel
 BuildRequires:  rust-serde_json+default-devel
 BuildRequires:  rust-xkbcommon-devel
+BuildRequires:  rust-zbus-devel
+BuildRequires:  rust-zbus+default-rt-devel
+BuildRequires:  rust-zbus+service-devel
+# ShapeBit's own crate, which the image build installs first
+# (packages/plumbing), and its crates.
+BuildRequires:  shapebit-plumbing
+BuildRequires:  rust-libc+default-devel
 # The plugin's Hyprland, exactly (keys/plugin.cpp).
 Requires:       hyprland = %{hyprland_version}
 # The screen reader and its voice (screen-reader.service).
