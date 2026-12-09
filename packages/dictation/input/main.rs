@@ -43,15 +43,15 @@
 mod method;
 mod text;
 
-use std::io::{BufRead, BufReader, Read, Write};
-use std::os::fd::FromRawFd;
+use std::io::Write;
 use std::process::{Child, ChildStdin, Command, Stdio};
-use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use serde_json::{Map, Value, json};
 use wayland_protocols_misc::zwp_input_method_v2::client::zwp_input_method_v2::ZwpInputMethodV2;
+
+use plumbing::lines::emit;
 
 use crate::method::{Field, Method};
 use crate::text::{clean, punctuated};
@@ -74,87 +74,10 @@ pub enum Event {
     Signal,
 }
 
-/// One JSON line to the shell.
-fn emit(message: &Value) {
-    let mut out = std::io::stdout().lock();
-    let _ = writeln!(out, "{message}").and_then(|_| out.flush());
-}
-
-/// Tells `events` each line `source` gives, then None at its end.
-fn lines(source: impl Read + Send + 'static, events: Sender<Event>, event: fn(Option<String>) -> Event) {
-    std::thread::spawn(move || {
-        for line in BufReader::new(source).lines() {
-            let Ok(line) = line else { break };
-            if events.send(event(Some(line))).is_err() {
-                return;
-            }
-        }
-        let _ = events.send(event(None));
-    });
-}
-
-// The pipe's end that SIGINT and SIGTERM write to.
-static WAKE: AtomicI32 = AtomicI32::new(-1);
-
-extern "C" fn woken(_: libc::c_int) {
-    // SAFETY: write is safe in a signal handler, to the pipe made before.
-    unsafe { libc::write(WAKE.load(Ordering::Relaxed), b"!".as_ptr().cast(), 1) };
-}
-
-/// SIGINT and SIGTERM, told as events rather than ending the program at once:
-/// their handler writes to a pipe, which a thread reads. Not blocked, as a
-/// blocked signal would stay blocked in the programs this one starts; a
-/// handled one goes back to its default in them.
-fn signals(events: Sender<Event>) {
-    let mut ends = [0; 2];
-    // SAFETY: pipe fills the two descriptors; the handler only writes to one.
-    unsafe {
-        if libc::pipe2(ends.as_mut_ptr(), libc::O_CLOEXEC) != 0 {
-            return;
-        }
-        WAKE.store(ends[1], Ordering::Relaxed);
-        let handler = woken as extern "C" fn(libc::c_int) as libc::sighandler_t;
-        libc::signal(libc::SIGINT, handler);
-        libc::signal(libc::SIGTERM, handler);
-    }
-    // SAFETY: the pipe's reading end, which nothing else owns.
-    let mut wake = unsafe { std::fs::File::from_raw_fd(ends[0]) };
-    std::thread::spawn(move || {
-        if wake.read(&mut [0]).is_ok_and(|n| n > 0) {
-            let _ = events.send(Event::Signal);
-        }
-    });
-}
-
 /// The focused window, as Hyprland tells; empty with none.
 fn focused_window() -> Map<String, Value> {
-    let Ok(mut child) = Command::new("hyprctl")
-        .args(["activewindow", "-j"])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-    else {
-        return Map::new();
-    };
-    let mut output = String::new();
-    let mut stdout = child.stdout.take().expect("hyprctl's output");
-    let reading = std::thread::spawn(move || stdout.read_to_string(&mut output).map(|_| output));
-    let end = Instant::now() + Duration::from_secs(2);
-    let status = loop {
-        match child.try_wait() {
-            Ok(Some(status)) => break Some(status),
-            Ok(None) if Instant::now() < end => std::thread::sleep(Duration::from_millis(10)),
-            _ => {
-                let _ = child.kill();
-                let _ = child.wait();
-                break None;
-            }
-        }
-    };
-    let output = reading.join().ok().and_then(Result::ok).unwrap_or_default();
-    match (status, serde_json::from_str(&output)) {
-        (Some(status), Ok(Value::Object(window))) if status.success() => window,
+    match plumbing::hyprland::ask("activewindow", Duration::from_secs(2)) {
+        Some(Value::Object(window)) => window,
         _ => Map::new(),
     }
 }
@@ -194,7 +117,7 @@ impl Dictation {
             }
         };
         let to_hearing = hearing.stdin.take();
-        lines(
+        plumbing::lines::read(
             hearing.stdout.take().expect("hear's output"),
             events.clone(),
             Event::Heard,
@@ -214,11 +137,7 @@ impl Dictation {
 
     fn finish(&mut self, code: i32) -> ! {
         self.hide_draft();
-        if let Ok(None) = self.hearing.try_wait() {
-            // SAFETY: a signal to hear's process, which has not been waited for.
-            unsafe { libc::kill(self.hearing.id() as i32, libc::SIGTERM) };
-        }
-        let _ = self.hearing.wait();
+        plumbing::process::terminate(&mut self.hearing);
         std::process::exit(code);
     }
 
@@ -524,8 +443,11 @@ fn main() {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     let given = |name: &str| arguments.iter().any(|a| a == name);
     let (events, received) = channel();
-    signals(events.clone());
-    lines(std::io::stdin(), events.clone(), Event::Command);
+    let stop = events.clone();
+    plumbing::signals::on_stop(move || {
+        let _ = stop.send(Event::Signal);
+    });
+    plumbing::lines::read(std::io::stdin(), events.clone(), Event::Command);
     if given("--tidy") {
         let method = Method::connect(events);
         Tidying {

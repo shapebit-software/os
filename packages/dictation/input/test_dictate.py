@@ -15,6 +15,7 @@ import time
 
 import pytest
 from testkit import package_dir, sibling
+from testkit.fixtures import hyprland
 
 pytestmark = pytest.mark.integration
 
@@ -75,9 +76,6 @@ for line in sys.stdin:
 sys.exit(130)
 """
 CLIPBOARD = '#!/bin/bash\ncat >"$FAKES/copied"\n'
-WINDOW = """#!/bin/bash
-cat "$FAKES/window"
-"""
 BROWSER = {"address": "0xa", "class": "firefox", "xwayland": False}
 OTHER = {"address": "0xb", "class": "chat", "xwayland": False}
 
@@ -190,13 +188,14 @@ class Dictation:
         self.runtime = tmp_path / "runtime"
         self.fakes.mkdir()
         self.runtime.mkdir()
+        self.hyprland = hyprland(self.runtime, {})
         self.said(said)
         self.window(window)
         (self.fakes / "draft").write_text(draft)
         for name, present in (("waits", waits), ("cannot-hear", not hears), ("gives-up", gives_up), ("fails", fails)):
             if present:
                 (self.fakes / name).touch()
-        for name, script in (("hear", HEAR), ("wl-copy", CLIPBOARD), ("hyprctl", WINDOW)):
+        for name, script in (("hear", HEAR), ("wl-copy", CLIPBOARD)):
             path = self.fakes / name
             path.write_text(script)
             path.chmod(0o755)
@@ -228,6 +227,7 @@ class Dictation:
                 "PATH": f"{self.fakes}:{os.environ['PATH']}",
                 "FAKES": str(self.fakes),
                 "XDG_RUNTIME_DIR": str(self.runtime),
+                "HYPRLAND_INSTANCE_SIGNATURE": "test",
                 "WAYLAND_DISPLAY": "test" if compositor else "none",
                 **hearing,
                 **(env or {}),
@@ -247,7 +247,13 @@ class Dictation:
         (self.fakes / "said").write_text(text)
 
     def window(self, window):
-        (self.fakes / "window").write_text(json.dumps(window))
+        self.hyprland.answers["activewindow"] = window
+
+    def close(self):
+        self.process.kill()
+        self.process.wait()
+        self.hyprland.shutdown()
+        self.hyprland.server_close()
 
     def do(self, what):
         self.process.stdin.write(json.dumps({"do": what}) + "\n")
@@ -325,8 +331,7 @@ def dictate(tmp_path):
 
     yield start
     for dictation in started:
-        dictation.process.kill()
-        dictation.process.wait()
+        dictation.close()
         if dictation.compositor:
             for end in (dictation.compositor.client, dictation.compositor.server):
                 end and end.close()
@@ -664,7 +669,8 @@ def test_with_the_real_hear_the_words_go_into_the_field_and_no_audio_stays(dicta
     dictation.do("stop")
     assert dictation.wait_for("done")["text"] == "Dzień dobry."
     assert dictation.inserted == ["Dzień dobry."]
-    assert [path.name for path in dictation.runtime.iterdir()] == ["test"]
+    # Only the compositor's socket and Hyprland's folder: no recording.
+    assert sorted(path.name for path in dictation.runtime.iterdir()) == ["hypr", "test"]
 
 
 # Which words become marks: text.rs's unit tests.
@@ -691,8 +697,7 @@ def tidying(tmp_path):
 
     yield start
     for made in started:
-        made.process.kill()
-        made.process.wait()
+        made.close()
 
 
 def send(made, **message):

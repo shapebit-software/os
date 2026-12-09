@@ -7,7 +7,7 @@
 # The licenses of the crates the program is built from, which Fedora's cargo
 # license summary prints in the build; tools/dev's test_cargo.py checks that
 # this is them.
-%global crates_license (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND MIT AND Unicode-3.0 AND Unicode-DFS-2016
+%global crates_license (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND LGPL-3.0-or-later AND MIT AND Unicode-3.0 AND Unicode-DFS-2016
 
 Name:           shapebit-dictation
 Version:        %{?image_version}%{!?image_version:0}
@@ -21,8 +21,11 @@ BuildRequires:  make
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust
-# The crates of Cargo.toml: each crate's features that it turns on.
+# ShapeBit's own crate, which the image build installs first
+# (packages/plumbing), and its crates.
+BuildRequires:  shapebit-plumbing
 BuildRequires:  rust-libc+default-devel
+# The crates of Cargo.toml: each crate's features that it turns on.
 BuildRequires:  rust-regex+std-devel
 BuildRequires:  rust-regex+unicode-case-devel
 BuildRequires:  rust-regex+unicode-perl-devel

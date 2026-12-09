@@ -9,3 +9,8 @@ directory = "/usr/share/cargo/registry"
 
 [net]
 offline = true
+
+# Plumbing from this checkout (packages/plumbing), not the registry's, which
+# an image build installs before it builds this.
+[patch.crates-io]
+plumbing = { path = "../plumbing" }
