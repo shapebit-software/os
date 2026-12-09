@@ -1,0 +1,27 @@
+# The firewall: nothing reaches the computer that it did not ask for. Replies
+# to its own connections pass, and what IPv6 needs to work on a network:
+# neighbour and router discovery, and DHCPv6's replies, which answer a
+# multicast request and so are not replies to the firewall's tracking. Ports
+# opened later, as a test machine's SSH (firewall-ssh.service), go in @open.
+# ICMP's errors about the computer's own traffic pass as related; pings and
+# mDNS do not.
+table inet firewall
+delete table inet firewall
+
+table inet firewall {
+	set open {
+		type inet_service
+	}
+
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		ct state invalid drop
+		iif lo accept
+		# Hop limit 255: only from the same link, as RFC 4861 requires.
+		icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } ip6 hoplimit 255 accept
+		icmpv6 type mld-listener-query ip6 saddr fe80::/10 accept
+		udp dport dhcpv6-client ip6 saddr fe80::/10 accept
+		tcp dport @open accept
+	}
+}

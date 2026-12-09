@@ -10,6 +10,7 @@ usr      := $(DESTDIR)$(PREFIX)
 # The desktop's programs and data, apart from the system's.
 libexec  := $(usr)/libexec/desktop
 data     := $(usr)/share/desktop
+systemd  := $(usr)/lib/systemd
 CARGO_TARGET_DIR ?= target
 export CARGO_TARGET_DIR
 
@@ -24,6 +25,13 @@ help: ## List the targets
 
 install: build ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(CARGO_TARGET_DIR)/release/connection-agent
+# What protects the computer on a network it does not trust: the firewall,
+# no answering for its name, and authenticated time (protection).
+	install -Dm644 -t $(usr)/share/network protection/firewall.nft protection/chrony.conf
+	install -Dm644 -t $(systemd)/system protection/firewall.service protection/firewall-ssh.service
+	install -Dm644 protection/firewall.preset $(systemd)/system-preset/50-firewall.preset
+	install -Dm644 protection/resolved.conf $(systemd)/resolved.conf.d/10-no-answers.conf
+	install -Dm644 protection/chronyd.conf $(systemd)/system/chronyd.service.d/10-nts.conf
 # What it shows in the shell: its QML, the module qs.network, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
 	install -Dm644 -t $(data)/shell/network $(filter-out connections/extension.qml connections/tst_%,$(wildcard connections/*.qml connections/*.js)) connections/qmldir

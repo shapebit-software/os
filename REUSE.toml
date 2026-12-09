@@ -62,6 +62,8 @@ path = [
   "packages/installer/backend/dbus-policy.conf",
   "packages/installer/ui/sysusers.conf",
   "packages/installer/units.preset",
+  "packages/network/protection/firewall*",
+  "packages/network/protection/*.conf",
   "packages/login/login.conf",
   "packages/login/geoclue.tmpfiles",
   "packages/portal/backend/portal.dbus.service",

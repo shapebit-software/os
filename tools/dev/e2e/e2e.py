@@ -72,7 +72,8 @@ def run_vars(record, public_key, owner, medium_size, medium, pool, flow="install
         "HDDSIZEGB_1": int(medium_size.removesuffix("G")),
         "HDDSIZEGB_2": int(DISK_SIZE.removesuffix("G")),
         "QEMU_APPEND": "global driver=cfi.pflash01,property=secure,value=on "
-        f"-smbios type=11,value=io.systemd.credential.binary:ssh.authorized_keys.root={credential}",
+        f"-smbios type=11,value=io.systemd.credential.binary:ssh.authorized_keys.root={credential} "
+        "-smbios type=11,value=io.systemd.credential:ssh.listen=22",
         "OWNER_NAME": owner,
         "OWNER_PASSWORD": "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(24)),
         "IMAGE_DIGEST": json.loads(pathlib.Path(record).read_text())["image_digest"],

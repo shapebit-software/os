@@ -1,7 +1,9 @@
 """The machines that the OS is tested on (testkit/README.md): QEMU with Secure Boot
 firmware and a software TPM, as a PC has, reached over SSH with the
 development key, which QEMU passes as the systemd credential
-ssh.authorized_keys.root; nothing is baked into a disk. The checks' fixtures
+ssh.authorized_keys.root; nothing is baked into a disk. The credential
+ssh.listen starts SSH on port 22, which the system leaves off, and opens the
+firewall for it (packages/network/protection). The checks' fixtures
 (system.py), openQA's (e2e/lib/sut.py), `make disk`, `make vm`,
 `make ssh`, `make publish` and `make sync` (tools/dev) all use this.
 
@@ -403,6 +405,7 @@ class Machine:
             "-vga", "none", "-device", "virtio-vga-gl" if gpu else "virtio-vga",
             "-nic", f"user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:{self.port}-:22",
             "-smbios", f"type=11,value=io.systemd.credential.binary:ssh.authorized_keys.root={credential}",
+            "-smbios", "type=11,value=io.systemd.credential:ssh.listen=22",
         ]
         if self.medium:
             # Booting writes to the root; the snapshot keeps the medium as it was

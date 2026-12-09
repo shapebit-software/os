@@ -1,0 +1,17 @@
+# The firewall (firewall.nft), in place before any network comes up.
+[Unit]
+Description=Firewall
+DefaultDependencies=no
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /usr/share/network/firewall.nft
+ExecReload=/usr/sbin/nft -f /usr/share/network/firewall.nft
+ExecStop=/usr/sbin/nft delete table inet firewall
+
+[Install]
+WantedBy=sysinit.target

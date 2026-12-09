@@ -1,0 +1,19 @@
+# A test machine's SSH: the machine that passes the credential ssh.listen,
+# for which systemd-ssh-generator listens on port 22, gets the port opened.
+# systemd reads credentials from the firmware (SMBIOS) only in a virtual
+# machine, so no PC opens it.
+[Unit]
+Description=Open the firewall for SSH in a test machine
+DefaultDependencies=no
+ConditionCredential=ssh.listen
+Requires=firewall.service
+After=firewall.service
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft add element inet firewall open { 22 }
+
+[Install]
+WantedBy=firewall.service

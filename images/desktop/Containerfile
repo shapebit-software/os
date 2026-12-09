@@ -117,8 +117,23 @@ RUN sed -i 's/^Theme=.*/Theme=boot/' /usr/share/plymouth/plymouthd.defaults && \
 # themselves, since they need /run/ostree-booted, which a composefs system
 # lacks; masking keeps them off if that changes. bootc enables its timer in
 # /usr, which a preset cannot undo.
-RUN systemctl set-default graphical.target && systemctl preset os-update.timer && \
-    systemctl mask rpm-ostree-countme.timer bootc-fetch-apply-updates.timer
+#
+# Nothing listens on the network: the firewall (packages/network/protection)
+# is on, and the services Fedora's presets enable that ShapeBit does not use
+# are off: sshd, which test machines start with the credential ssh.listen
+# (systemd-ssh-generator) instead; avahi, which tells the network the
+# computer's name and services; sssd, for directories of users; and LVM, RAID
+# and Clevis, for disks the installer never makes. bootloader-update is
+# masked: it would put Fedora's GRUB and shim on the EFI partition, which
+# holds ShapeBit's boot loader (packages/boot). Disabled units start again by
+# hand; the installer writes the machine ID, so the presets do not apply
+# again at the first boot.
+RUN systemctl set-default graphical.target && \
+    systemctl preset os-update.timer firewall.service firewall-ssh.service && \
+    systemctl mask rpm-ostree-countme.timer bootc-fetch-apply-updates.timer bootloader-update.service && \
+    systemctl disable sshd.service avahi-daemon.service avahi-daemon.socket sssd.service \
+      lvm-devices-import.path lvm-devices-import.service lvm2-monitor.service lvm2-lvmpolld.socket \
+      dm-event.socket mdmonitor.service raid-check.timer clevis-luks-askpass.path nfs-client.target
 
 # Logins for systemd-homed users need pam_systemd_home. authselect's checksum
 # in /var is dropped, as in the base image; the configuration lives in /etc.

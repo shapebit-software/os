@@ -135,7 +135,9 @@ disk OWNER_NAME=someone`. The build's are in the Makefile.
 
 **Development access.** Images and disks contain no credentials. The machines
 get the SSH key in `build/vm/ssh/` as the systemd credential
-`ssh.authorized_keys.root`. `make disk` gives the installer the first owner,
+`ssh.authorized_keys.root`, and `ssh.listen`, which starts SSH, off on every
+computer, and opens the firewall for it; systemd takes credentials from the
+firmware only in a virtual machine. `make disk` gives the installer the first owner,
 `OWNER_NAME`, with the password in `build/vm/owner-password`, `shapebit` unless
 that file holds another, and the installer's settings; the recovery key goes
 to `build/vm/recovery-key`. There is no root password. `make vm` boots the disk

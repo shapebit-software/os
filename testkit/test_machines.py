@@ -80,6 +80,7 @@ def test_the_machine_boots_secure_boot_firmware_with_a_tpm_and_the_key_as_a_cred
     assert f"file={machines.FIRMWARE_CODE}" in args and "secure,value=on" in args
     assert "tpm-crb" in args and "serial=target" in args
     assert "ssh.authorized_keys.root=" in args
+    assert "io.systemd.credential:ssh.listen=22" in args
     assert "serial=medium" not in args
 
 

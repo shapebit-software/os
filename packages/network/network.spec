@@ -34,11 +34,17 @@ BuildRequires:  rust-zbus-devel
 BuildRequires:  rust-zbus+default-rt-devel
 BuildRequires:  rust-zbus+proxy-devel
 BuildRequires:  rust-zbus+service-devel
+# The firewall, and the time, with NTS (protection).
+Requires:       nftables
+Requires:       chrony
 
 %description
 The connection agent, which the shell's network panel talks to: it joins
 Wi-Fi networks with the password the person types, through NetworkManager,
-and pairs Bluetooth devices, through BlueZ.
+and pairs Bluetooth devices, through BlueZ. And what protects the computer
+on a network it does not trust: a firewall that lets in nothing it did not
+ask for, no answering for its name, and the time from servers that prove
+who they are (NTS).
 
 %package shell
 Summary:        The network in the shell: its panel, its settings, Welcome's step
@@ -71,6 +77,12 @@ keeps the connection agent without the shell.
 
 %install
 install -Dm755 target/rpm/connection-agent %{buildroot}%{_libexecdir}/desktop/connection-agent
+# What protects the computer, as the Makefile installs it.
+install -Dm644 -t %{buildroot}%{_datadir}/network protection/firewall.nft protection/chrony.conf
+install -Dm644 -t %{buildroot}%{_unitdir} protection/firewall.service protection/firewall-ssh.service
+install -Dm644 protection/firewall.preset %{buildroot}%{_prefix}/lib/systemd/system-preset/50-firewall.preset
+install -Dm644 protection/resolved.conf %{buildroot}%{_prefix}/lib/systemd/resolved.conf.d/10-no-answers.conf
+install -Dm644 protection/chronyd.conf %{buildroot}%{_unitdir}/chronyd.service.d/10-nts.conf
 # What it shows in the shell, as the Makefile installs it.
 install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/network $(ls connections/*.qml connections/*.js | grep -v '/tst_') connections/qmldir
 install -Dm644 connections/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/network.qml
@@ -94,6 +106,12 @@ done <cargo-vendor.txt
 %license cargo-vendor.txt
 %license crates/*
 %{_libexecdir}/desktop/
+%{_datadir}/network/
+%{_unitdir}/firewall.service
+%{_unitdir}/firewall-ssh.service
+%{_unitdir}/chronyd.service.d/
+%{_prefix}/lib/systemd/system-preset/50-firewall.preset
+%{_prefix}/lib/systemd/resolved.conf.d/
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt

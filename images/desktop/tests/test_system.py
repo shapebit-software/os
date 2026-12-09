@@ -125,10 +125,25 @@ def test_default_target_is_graphical(sh):
 
 @pytest.mark.parametrize(
     "unit",
-    ["sddm", "sshd", "NetworkManager", "systemd-homed", "power-profiles-daemon", "os-update.timer"],
+    ["sddm", "NetworkManager", "systemd-homed", "power-profiles-daemon", "os-update.timer", "firewall"],
 )
 def test_unit_is_enabled(host, unit):
     assert host.service(unit).is_enabled
+
+
+@pytest.mark.parametrize(
+    "unit",
+    ["sshd.service", "avahi-daemon.service", "avahi-daemon.socket", "sssd.service", "lvm2-monitor.service",
+     "mdmonitor.service", "raid-check.timer", "clevis-luks-askpass.path", "nfs-client.target"],
+)
+def test_unit_that_shapebit_does_not_use_is_disabled(sh, unit):
+    # Fedora's presets enable them (images/desktop/Containerfile).
+    assert sh(f"systemctl is-enabled {unit} || true").strip() == "disabled"
+
+
+def test_fedoras_boot_loader_update_is_masked(host):
+    # It would put GRUB and shim on the EFI partition.
+    assert host.service("bootloader-update").is_masked
 
 
 def test_no_first_boot_prompt_the_installer_creates_the_owner(host):

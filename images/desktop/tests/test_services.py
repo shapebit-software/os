@@ -7,7 +7,7 @@ import pytest
 pytestmark = pytest.mark.system_installed
 
 
-@pytest.mark.parametrize("unit", ["sddm", "sshd", "NetworkManager", "systemd-homed", "os-update.timer"])
+@pytest.mark.parametrize("unit", ["sddm", "NetworkManager", "systemd-homed", "os-update.timer", "firewall", "chronyd"])
 def test_unit_is_running(host, unit):
     assert host.service(unit).is_running
 
