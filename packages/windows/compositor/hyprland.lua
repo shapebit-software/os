@@ -88,8 +88,9 @@ hl.config({
 -- assistant's look at the screen uses too), and Hyprland's portal, which
 -- shares it as the person picks; nothing else, so that no application, and
 -- no user extension with a window of its own, reads the screen behind the
--- person's back (packages/user-extensions/README.md). The first rule that
--- names a program counts. Every keyboard stays as it is.
+-- person's back. A user extension's sandbox holds these programs as empty
+-- files (packages/user-extensions/src/sandbox.rs): keep the lists alike. The
+-- first rule that names a program counts. Every keyboard stays as it is.
 hl.permission({ binary = "^/usr/bin/grim$", type = "screencopy", mode = "allow" })
 hl.permission({ binary = "^/usr/bin/wf-recorder$", type = "screencopy", mode = "allow" })
 hl.permission({ binary = "^/usr/libexec/xdg-desktop-portal-hyprland$", type = "screencopy", mode = "allow" })

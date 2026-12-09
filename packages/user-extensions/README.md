@@ -38,7 +38,7 @@ and `desktop-extensions enable` ask:
 | --- | --- |
 | `"network": true` | the network |
 | `"files": ["Documents", "Music:rw"]` | those folders, as `/data/NAME`, read-only unless `:rw`: Desktop, Documents, Downloads, Music, Pictures, Videos |
-| `"window": true` | the display, for a window of its own; the compositor lets only capture and the portal see the screen |
+| `"window": true` | the display, for a window of its own; the compositor lets only capture's programs and the portal see the screen, which the sandbox holds as empty files |
 
 An update that asks for more is off until the person agrees again.
 

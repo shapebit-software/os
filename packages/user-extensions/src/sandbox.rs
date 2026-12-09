@@ -24,6 +24,15 @@ const ETC: [&str; 9] = [
     "/etc/crypto-policies",
 ];
 
+/// The programs that the compositor lets see the screen, by their path
+/// (packages/windows/compositor/hyprland.lua): with a window, an extension
+/// could run one, or load its own code into one, so they are empty files.
+const SEES_THE_SCREEN: [&str; 3] = [
+    "/usr/bin/grim",
+    "/usr/bin/wf-recorder",
+    "/usr/libexec/xdg-desktop-portal-hyprland",
+];
+
 /// What the sandbox takes from the session.
 pub struct Session<'a> {
     pub home: &'a Path,
@@ -60,6 +69,10 @@ pub fn command(manifest: &Manifest, data: &Path, session: &Session, unit: Option
             "--",
             "bwrap",
             "--unshare-all",
+            // Nor a namespace of its own, where it could mount a program of
+            // its own where one that sees the screen is.
+            "--unshare-user",
+            "--disable-userns",
             "--die-with-parent",
             "--new-session",
             "--cap-drop",
@@ -160,6 +173,9 @@ pub fn command(manifest: &Manifest, data: &Path, session: &Session, unit: Option
                         "wayland-0",
                     ],
                 );
+                for program in SEES_THE_SCREEN {
+                    push(&mut args, &["--ro-bind-try", "/dev/null", program]);
+                }
             }
             Permission::Files { folder, write } => {
                 let path = session.home.join(folder).display().to_string();
@@ -225,6 +241,7 @@ mod tests {
         assert_eq!(line.matches("/home/ann").count(), 1);
         assert!(line.contains("--ro-bind /home/ann/.local/share/desktop/extensions/org.example.weather /app"));
         assert!(!line.contains("wayland"));
+        assert!(line.contains("--unshare-user --disable-userns"));
         assert!(!line.contains("bus"));
         assert!(line.contains("BindsTo=extension-host.service"));
         assert!(line.ends_with("-- /app/weather.py"));
@@ -252,6 +269,7 @@ mod tests {
         let line = joined(&args);
         assert!(line.contains("--share-net"));
         assert!(line.contains("--ro-bind /run/user/1000/wayland-1 /run/user/wayland-0"));
+        assert!(line.contains("--ro-bind-try /dev/null /usr/bin/grim"));
         assert!(line.contains("--bind-try /home/ann/Music /data/Music"));
         assert!(line.contains("--ro-bind-try /home/ann/Documents /data/Documents"));
     }
