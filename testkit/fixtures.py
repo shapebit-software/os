@@ -64,7 +64,7 @@ def session_bus():
 @pytest.fixture
 def fake(system_bus):
     """fake(name, parameters): a made-up system service on the tests' bus:
-    dbusmock's template name, or fakes/name.py where that adds what dbusmock's
+    dbusmock's template name, or fakes/NAME.py where that adds what dbusmock's
     lacks; its dbusmock interface, to add objects and read the calls. Stopped
     after the test."""
     import dbusmock

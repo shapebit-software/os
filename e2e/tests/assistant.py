@@ -5,7 +5,7 @@ retiles beside it and takes the room back when the panel hides; a tap closes a
 docked panel too, and brings back what was open last. Super held is no tap:
 it would listen, and says why it cannot, as no model is downloaded here.
 The unit tests beside the desktop's code cover the rest: the rules
-(shell/services/tst_assistant.qml), hearing
+(packages/assistant/conversation/tst_assistant.qml), hearing
 (test_dictate.py), and the requests (test_assistant.py)."""
 
 import sys

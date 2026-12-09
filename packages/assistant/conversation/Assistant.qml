@@ -1,7 +1,7 @@
 // The assistant, as the shell shows it: one conversation, in one of three
 // ways (assistant.js): as bubbles by the assistant's button
-// (bar/AssistantBubbles.qml), the latest few in full; in a panel at the right
-// of the screen, over the windows (bar/AssistantDock.qml); or in that panel
+// (AssistantBubbles.qml), the latest few in full; in a panel at the right
+// of the screen, over the windows (AssistantDock.qml); or in that panel
 // docked, which reserves its width, so the windows retile beside it. The
 // panel also lists all the conversations, with a search. A tap on Super, or
 // a click on the button, opens what was open last; held, either listens

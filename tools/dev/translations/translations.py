@@ -201,7 +201,7 @@ def update(package):
         listed = folder / "shortcuts.js"
         if shortcuts:
             listed.write_text("".join(f'QT_TRANSLATE_NOOP("shortcuts", "{d}");\n' for d in shortcuts))
-            files.append("translations/shortcuts.js")
+            files.append(listed.relative_to(package).as_posix())
         try:
             lupdate(package, files)
         finally:

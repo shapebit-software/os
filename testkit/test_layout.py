@@ -2,14 +2,11 @@
 a test of the whole, in its folder's tests/; and standalone package
 boundaries."""
 
-import os
-import pathlib
 import re
 
-from testkit import package_dir
+from testkit import ignored_names, package_dir, repository_files
 
 ROOT = package_dir(__file__).parent
-SKIPPED = {".git", "build", "__pycache__", "node_modules", "target", ".vscode", ".idea"}
 # What tests/ holds: pytest's tests, Qt's (CTest's, and the QML tests that the
 # plugin runs), fixtures, and CTest's list; and their data, but no other code.
 # The root's e2e/ is openQA's, whose tests/ holds its modules.
@@ -17,24 +14,7 @@ TEST = re.compile(r"(test_.+\.py|tst_.+\.(cpp|qml|py)|conftest\.py|CMakeLists\.t
 
 
 def files():
-    for folder, folders, names in os.walk(ROOT):
-        # build/ is the root's output; images/build/ is code; a folder that a
-        # package's .gitignore names, such as packages/language/build, is its output.
-        ignored = ignored_names(pathlib.Path(folder))
-        folders[:] = [f for f in folders if f not in ignored
-                      and (f not in SKIPPED or (f == "build" and folder != str(ROOT)))]
-        for name in names:
-            if name not in ignored:
-                yield pathlib.Path(folder, name).relative_to(ROOT)
-
-
-def ignored_names(folder):
-    """The plain names, without patterns, that FOLDER's own .gitignore lists."""
-    ignore = folder / ".gitignore"
-    if folder == ROOT or not ignore.exists():
-        return set()
-    lines = (line.strip() for line in ignore.read_text().splitlines())
-    return {line.rstrip("/") for line in lines if line and not line.startswith(("#", "!")) and not re.search(r"[*?\[/]", line.rstrip("/"))}
+    return repository_files(ROOT)
 
 
 def test_every_file_in_tests_is_named_for_its_kind():

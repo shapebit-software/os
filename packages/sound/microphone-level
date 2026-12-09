@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# The microphone's level, for the bar's microphone (shell/quickshell/services/devices/Audio.qml),
+# The microphone's level, for the bar's microphone (sound/volume/Audio.qml),
 # which runs this only while an application already records from it, or
 # while Settings > Sound shows the level: it hears
 # the default microphone as one more stream, keeps nothing, and prints the

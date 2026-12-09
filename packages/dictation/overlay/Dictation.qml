@@ -100,7 +100,7 @@ Singleton {
         return "M2 7v2M5 5v6M8 2.5v11M11 5v6M14 7v2";
     }
 
-    // Parakeet, which writes it down, is downloaded (extras/extras.json).
+    // Parakeet, which writes it down, is downloaded (extras/extra/extras.json).
     readonly property bool available: Extras.list.some(e => e.id === "parakeet" && e.installed)
 
     // With Settings > Assistant's "Load the speech model" at "After sign-in"

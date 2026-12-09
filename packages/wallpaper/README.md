@@ -45,10 +45,11 @@ extension, which chooses it.
   (WallpaperSettings.motionAllowed, Settings > Accessibility > Reduce motion),
   and an adaptive wallpaper's layers over it,
   moving or fading by the sun ([Layers](Wallpaper/Layers.qml)); [Choice](Wallpaper/Choice.qml) reads a person's
-  choice, for the login screen; [Tone](Wallpaper/Tone.qml) measures a
-  picture of the person's own ([tone.js](Wallpaper/tone.js)), so that the
-  bars' text and icons on it are dark over a light one (the shell's
-  Theme.over).
+  choice, for the login screen; [Presets](Wallpaper/Presets.qml) tells, by
+  how light a picture is along its edges, which the build and importing
+  measure ([manifest.py](manifest/manifest.py)), where the bars' text and
+  icons on it are dark over a light one ([tone.js](Wallpaper/tone.js), the
+  shell's Theme.over).
 - [choices](choices/): each person's choice is kept in
   `/var/lib/wallpaper/USER`, which their sign-in makes theirs and the login
   screen reads, since their home is locked while they are signed out. The
