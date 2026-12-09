@@ -14,7 +14,7 @@ Name:           shapebit-network
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
 Summary:        Network: joining Wi-Fi networks and VPNs from the shell
-License:        GPL-3.0-or-later AND %{crates_license}
+License:        GPL-3.0-or-later AND MIT AND %{crates_license}
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        network.tar.gz
