@@ -10,6 +10,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 import qs.account
 import qs.notifications
 import qs.welcome
@@ -70,40 +71,33 @@ Singleton {
         }
     }
 
-    Process {
+    JsonCommand {
         id: reader
 
         command: ["homectl", "inspect", "--json=short", Account.user]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    recovery.has = (JSON.parse(text).recoveryKeyType ?? []).length > 0;
-                    recovery.known = true;
-                } catch (e) {}
-            }
+        onAnswered: home => {
+            if (!home)
+                return;
+            recovery.has = (home.recoveryKeyType ?? []).length > 0;
+            recovery.known = true;
         }
     }
-    Process {
+    JsonCommand {
         id: maker
 
         command: ["/usr/libexec/desktop/recovery-key"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let answer = {};
-                try {
-                    answer = JSON.parse(text);
-                } catch (e) {}
-                if (answer.key) {
-                    recovery.keeper.show(answer.key);
-                    recovery.has = true;
-                }
-                const error = answer.error ?? "";
-                if (error || !answer.key)
-                    recovery.error = error.includes("incorrect") ? qsTr("The password is wrong")
-                        : error.startsWith("Password too weak: ") ? qsTr("Too weak: %1").arg(error.slice(19))
-                        : error || qsTr("No key was made");
-                recovery.done(!answer.error && !!answer.key);
+        onAnswered: told => {
+            const answer = told ?? {};
+            if (answer.key) {
+                recovery.keeper.show(answer.key);
+                recovery.has = true;
             }
+            const error = answer.error ?? "";
+            if (error || !answer.key)
+                recovery.error = error.includes("incorrect") ? qsTr("The password is wrong")
+                    : error.startsWith("Password too weak: ") ? qsTr("Too weak: %1").arg(error.slice(19))
+                    : error || qsTr("No key was made");
+            recovery.done(!answer.error && !!answer.key);
         }
         onRunningChanged: if (!running) maker.environment = {}
     }

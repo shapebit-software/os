@@ -208,34 +208,32 @@ Singleton {
     }
 
     // hyprctl lists mirrors too, unlike Quickshell's Hyprland.monitors.
-    Process {
+    JsonCommand {
         id: list
 
         command: ["hyprctl", "monitors", "all", "-j"]
         running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const monitors = JSON.parse(text).filter(m => !m.disabled);
-                const named = id => monitors.find(m => String(m.id) === String(id))?.name ?? "";
-                const labels = monitors.map(m => /^(eDP|LVDS|DSI)-/.test(m.name) ? qsTr("Built-in display")
-                    : `${m.make} ${m.model}`.trim() || m.description || m.name);
-                displays.all = monitors.map((m, i) => {
-                    const turned = m.transform % 2 === 1;
-                    return {
-                        name: m.name,
-                        label: labels.indexOf(labels[i]) === labels.lastIndexOf(labels[i]) ? labels[i] : `${labels[i]} (${m.name})`,
-                        id: m.id, x: m.x, y: m.y, width: m.width, height: m.height, scale: m.scale, transform: m.transform,
-                        w: Math.round((turned ? m.height : m.width) / m.scale),
-                        h: Math.round((turned ? m.width : m.height) / m.scale),
-                        rate: Math.round(m.refreshRate),
-                        modes: m.availableModes.map(mode => {
-                            const [size, rate] = mode.replace(/Hz$/, "").split("@");
-                            return { size, rate: Math.round(parseFloat(rate)) };
-                        }),
-                        mirrorOf: m.mirrorOf === "none" ? "" : named(m.mirrorOf),
-                    };
-                });
-            }
+        onAnswered: answer => {
+            const monitors = (answer ?? []).filter(m => !m.disabled);
+            const named = id => monitors.find(m => String(m.id) === String(id))?.name ?? "";
+            const labels = monitors.map(m => /^(eDP|LVDS|DSI)-/.test(m.name) ? qsTr("Built-in display")
+                : `${m.make} ${m.model}`.trim() || m.description || m.name);
+            displays.all = monitors.map((m, i) => {
+                const turned = m.transform % 2 === 1;
+                return {
+                    name: m.name,
+                    label: labels.indexOf(labels[i]) === labels.lastIndexOf(labels[i]) ? labels[i] : `${labels[i]} (${m.name})`,
+                    id: m.id, x: m.x, y: m.y, width: m.width, height: m.height, scale: m.scale, transform: m.transform,
+                    w: Math.round((turned ? m.height : m.width) / m.scale),
+                    h: Math.round((turned ? m.width : m.height) / m.scale),
+                    rate: Math.round(m.refreshRate),
+                    modes: m.availableModes.map(mode => {
+                        const [size, rate] = mode.replace(/Hz$/, "").split("@");
+                        return { size, rate: Math.round(parseFloat(rate)) };
+                    }),
+                    mirrorOf: m.mirrorOf === "none" ? "" : named(m.mirrorOf),
+                };
+            });
         }
     }
 

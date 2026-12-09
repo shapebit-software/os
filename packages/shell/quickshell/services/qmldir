@@ -3,6 +3,7 @@ singleton Compositor compositor/Compositor.qml
 Extension arrangement/Extension.qml
 singleton Extensions arrangement/Extensions.qml
 singleton Settings preferences/Settings.qml
+JsonCommand JsonCommand.qml
 SettingsFile preferences/SettingsFile.qml
 singleton Shell arrangement/Shell.qml
 singleton Shortcuts compositor/Shortcuts.qml

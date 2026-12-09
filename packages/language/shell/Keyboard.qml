@@ -122,20 +122,18 @@ Singleton {
             fcitx("SetCurrentIM", "s", [Logic.fcitxName(chosen[active])]);
     }
 
-    Process {
+    JsonCommand {
         id: devices
 
         command: ["hyprctl", "devices", "-j"]
         running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const keyboards = JSON.parse(text).keyboards;
-                const main = keyboards.find(k => k.main) ?? keyboards[0];
-                if (!main)
-                    return;
-                keyboard.layouts = main.layout.split(",");
-                keyboard.active = main.active_layout_index;
-            }
+        onAnswered: devices => {
+            const keyboards = devices?.keyboards ?? [];
+            const main = keyboards.find(k => k.main) ?? keyboards[0];
+            if (!main)
+                return;
+            keyboard.layouts = main.layout.split(",");
+            keyboard.active = main.active_layout_index;
         }
     }
 

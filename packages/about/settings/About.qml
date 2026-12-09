@@ -82,19 +82,11 @@ Singleton {
             }
         }
     }
-    Process {
+    JsonCommand {
         id: measurer
 
         command: ["/usr/libexec/desktop/storage"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    about.storage = JSON.parse(text);
-                } catch (error) {
-                    about.storage = {};
-                }
-            }
-        }
+        onAnswered: answer => about.storage = answer ?? {}
     }
     Process {
         id: setter

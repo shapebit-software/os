@@ -7,7 +7,6 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.services
 import qs.downloads
 
@@ -147,58 +146,52 @@ Singleton {
         onTriggered: apps.find()
     }
 
-    Process {
+    JsonCommand {
         id: lister
         command: [apps.helper("app-catalog"), "installed"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const answer = JSON.parse(text || JSON.stringify({ error: qsTr("Apps couldn't be listed") }));
-                apps.installed = answer.apps ?? [];
-                apps.installedError = answer.error ?? "";
-                apps.listed = true;
-            }
+        onAnswered: told => {
+            const answer = told ?? { error: qsTr("Apps couldn't be listed") };
+            apps.installed = answer.apps ?? [];
+            apps.installedError = answer.error ?? "";
+            apps.listed = true;
         }
     }
     // The list of apps, downloaded as there was none yet; then the search
     // again, and the installed apps' names from it.
-    Process {
+    JsonCommand {
         id: refresher
         command: [apps.helper("app-catalog"), "refresh"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const answer = JSON.parse(text || "{}");
-                // Flatpak's own words are for the log; people read why.
-                if (!answer.done) {
-                    console.warn(`app-catalog refresh: ${answer.error ?? "no answer"}`);
-                    apps.findError = qsTr("The list of apps couldn't be downloaded");
-                    return;
-                }
-                apps.findError = "";
-                apps.find();
-                lister.running = true;
+        onAnswered: told => {
+            const answer = told ?? {};
+            // Flatpak's own words are for the log; people read why.
+            if (!answer.done) {
+                console.warn(`app-catalog refresh: ${answer.error ?? "no answer"}`);
+                apps.findError = qsTr("The list of apps couldn't be downloaded");
+                return;
             }
+            apps.findError = "";
+            apps.find();
+            lister.running = true;
         }
     }
-    Process {
+    JsonCommand {
         id: finder
 
         property bool again
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const answer = JSON.parse(text || JSON.stringify({ error: qsTr("The search stopped") }));
-                if (answer.missing) {
-                    apps.findError = "";
-                    refresher.running = true;
-                    return;
-                }
-                apps.found = answer.apps ?? [];
-                apps.more = answer.more ?? false;
-                if (answer.error)
-                    apps.findError = answer.error;
-                else if (answer.apps)
-                    apps.findError = "";
+        onAnswered: told => {
+            const answer = told ?? { error: qsTr("The search stopped") };
+            if (answer.missing) {
+                apps.findError = "";
+                refresher.running = true;
+                return;
             }
+            apps.found = answer.apps ?? [];
+            apps.more = answer.more ?? false;
+            if (answer.error)
+                apps.findError = answer.error;
+            else if (answer.apps)
+                apps.findError = "";
         }
         onRunningChanged: {
             if (!running && again) {
@@ -207,7 +200,7 @@ Singleton {
             }
         }
     }
-    Process {
+    JsonCommand {
         id: details
 
         property string looking
@@ -216,18 +209,15 @@ Singleton {
             if (!running && looking !== apps.shown.id)
                 apps.lookUp();
         }
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const answer = JSON.parse(text || "{}");
-                if (answer.app?.id !== apps.shown.id)
-                    return;
-                if (answer.app) {
-                    // What a list said stands where the catalogue has nothing.
-                    apps.shown = Object.assign({}, apps.shown, ...Object.entries(answer.app)
-                        .filter(([, value]) => value !== "").map(([key, value]) => ({ [key]: value })));
-                }
-                apps.shownLoading = false;
+        onAnswered: answer => {
+            if (answer?.app?.id !== apps.shown.id)
+                return;
+            if (answer.app) {
+                // What a list said stands where the catalogue has nothing.
+                apps.shown = Object.assign({}, apps.shown, ...Object.entries(answer.app)
+                    .filter(([, value]) => value !== "").map(([key, value]) => ({ [key]: value })));
             }
+            apps.shownLoading = false;
         }
     }
 }

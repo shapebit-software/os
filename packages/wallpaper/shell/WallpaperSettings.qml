@@ -288,7 +288,7 @@ Singleton {
     }
     property bool chooseAdded
 
-    Process {
+    JsonCommand {
         id: importer
 
         property string action
@@ -299,29 +299,22 @@ Singleton {
             running = true;
         }
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let result = {};
-                try {
-                    result = JSON.parse(text);
-                } catch (e) {
-                    result = { error: qsTr("Could not add it") };
-                }
-                if (result.error) {
-                    settings.chooseAdded = false;
-                    settings.refused(result.error);
-                } else if (importer.action === "add") {
-                    if (settings.chooseAdded)
-                        settings.wallpaper = "mine/" + result.name;
-                    settings.chooseAdded = false;
-                    settings.added("mine/" + result.name);
-                } else {
-                    // One removed that was chosen gives way to the default.
-                    const name = "mine/" + result.name;
-                    if (settings.wallpaper === name || settings.wallpaper.startsWith(name + "/"))
-                        settings.wallpaper = Backgrounds.Presets.standard;
-                    settings.removed(name);
-                }
+        onAnswered: answer => {
+            const result = answer ?? { error: qsTr("Could not add it") };
+            if (result.error) {
+                settings.chooseAdded = false;
+                settings.refused(result.error);
+            } else if (importer.action === "add") {
+                if (settings.chooseAdded)
+                    settings.wallpaper = "mine/" + result.name;
+                settings.chooseAdded = false;
+                settings.added("mine/" + result.name);
+            } else {
+                // One removed that was chosen gives way to the default.
+                const name = "mine/" + result.name;
+                if (settings.wallpaper === name || settings.wallpaper.startsWith(name + "/"))
+                    settings.wallpaper = Backgrounds.Presets.standard;
+                settings.removed(name);
             }
         }
     }
@@ -372,22 +365,16 @@ Singleton {
         }
     }
 
-    Process {
+    JsonCommand {
         id: mover
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let earlier = {};
-                try {
-                    earlier = JSON.parse(text);
-                } catch (e) {
-                    return;
-                }
-                if (earlier.wallpaper === "Image" && earlier.image)
-                    settings.useImage(earlier.image);
-                else if (earlier.wallpaper && earlier.wallpaper !== "Dusk")
-                    settings.wallpaper = earlier.wallpaper;
-            }
+        onAnswered: earlier => {
+            if (!earlier)
+                return;
+            if (earlier.wallpaper === "Image" && earlier.image)
+                settings.useImage(earlier.image);
+            else if (earlier.wallpaper && earlier.wallpaper !== "Dusk")
+                settings.wallpaper = earlier.wallpaper;
         }
     }
 }

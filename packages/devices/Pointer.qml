@@ -49,20 +49,18 @@ Singleton {
     onConfigChanged: Compositor.dispatch(config)
     onDevicesChanged: applyDevices()
 
-    Process {
+    JsonCommand {
         id: list
 
         command: ["hyprctl", "devices", "-j"]
         running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const names = (JSON.parse(text).mice ?? []).map(m => m.name);
-                const pads = Logic.touchpads(names), mice = Logic.mice(names);
-                if (pads.join() !== pointer.touchpads.join())
-                    pointer.touchpads = pads;
-                if (mice.join() !== pointer.mice.join())
-                    pointer.mice = mice;
-            }
+        onAnswered: devices => {
+            const names = (devices?.mice ?? []).map(m => m.name);
+            const pads = Logic.touchpads(names), mice = Logic.mice(names);
+            if (pads.join() !== pointer.touchpads.join())
+                pointer.touchpads = pads;
+            if (mice.join() !== pointer.mice.join())
+                pointer.mice = mice;
         }
     }
 

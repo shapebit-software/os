@@ -2,7 +2,6 @@
 // the optional models' included, read through licenses/viewer/licenses and shown verbatim.
 pragma ComponentBehavior: Bound
 import QtQuick
-import Quickshell.Io
 import qs.controls
 import qs.services
 
@@ -44,33 +43,19 @@ Column {
         navigated();
     }
 
-    Process {
+    JsonCommand {
         id: listing
         command: [page.helper, "list"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    const result = JSON.parse(text);
-                    page.components = result.components ?? [];
-                    page.problem = result.error ?? "";
-                } catch (_) {
-                    page.problem = qsTr("The license list could not be read.");
-                }
-            }
+        onAnswered: answer => {
+            page.components = answer?.components ?? [];
+            page.problem = answer ? answer.error ?? "" : qsTr("The license list could not be read.");
         }
     }
-    Process {
+    JsonCommand {
         id: reader
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    const result = JSON.parse(text);
-                    page.body = result.text ?? "";
-                    page.problem = result.error ?? "";
-                } catch (_) {
-                    page.problem = qsTr("This license file could not be read.");
-                }
-            }
+        onAnswered: answer => {
+            page.body = answer?.text ?? "";
+            page.problem = answer ? answer.error ?? "" : qsTr("This license file could not be read.");
         }
     }
 

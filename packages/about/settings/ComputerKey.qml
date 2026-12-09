@@ -9,6 +9,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 import qs.account
 
 Singleton {
@@ -68,32 +69,26 @@ Singleton {
         }
     }
 
-    Process {
+    JsonCommand {
         id: step
 
         property string which
 
         command: ["pkexec", "/usr/libexec/computer-key", which]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                // Nothing when the password was not given: pkexec did not
-                // run it.
-                if (!text)
-                    return;
-                let answer = {};
-                try {
-                    answer = JSON.parse(text);
-                } catch (e) {}
-                if (answer.error) {
-                    computer.error = answer.error;
-                } else if (answer.key) {
-                    computer.keeper.show(answer.key);
-                } else if (step.which === "keep") {
-                    computer.kept = true;
-                    computer.keeper.forget();
-                }
-                computer.refresh();
+        onAnswered: answer => {
+            // Nothing when the password was not given: pkexec did not
+            // run it.
+            if (!answer)
+                return;
+            if (answer.error) {
+                computer.error = answer.error;
+            } else if (answer.key) {
+                computer.keeper.show(answer.key);
+            } else if (step.which === "keep") {
+                computer.kept = true;
+                computer.keeper.forget();
             }
+            computer.refresh();
         }
     }
 }

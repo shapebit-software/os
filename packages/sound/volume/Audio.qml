@@ -93,19 +93,11 @@ Singleton {
         }
     }
 
-    Process {
+    JsonCommand {
         id: dump
 
         command: ["pw-dump"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    audio.profiles = Logic.profiles(JSON.parse(text));
-                } catch (error) {
-                    audio.profiles = [];
-                }
-            }
-        }
+        onAnswered: answer => audio.profiles = answer ? Logic.profiles(answer) : []
     }
     Process {
         id: setter

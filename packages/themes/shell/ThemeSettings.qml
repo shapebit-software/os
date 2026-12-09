@@ -5,7 +5,6 @@
 pragma Singleton
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Themes
 import qs.services
 
@@ -58,22 +57,14 @@ Singleton {
 
     Component.onCompleted: refresh()
 
-    Process {
+    JsonCommand {
         id: lister
 
         command: [settings.helper, "list"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try {
-                    settings.themes = JSON.parse(text).themes ?? [];
-                } catch (e) {
-                    settings.themes = [];
-                }
-            }
-        }
+        onAnswered: answer => settings.themes = answer?.themes ?? []
     }
 
-    Process {
+    JsonCommand {
         id: importer
 
         property string action
@@ -84,30 +75,23 @@ Singleton {
             running = true;
         }
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let result = {};
-                try {
-                    result = JSON.parse(text);
-                } catch (e) {
-                    result = { error: qsTr("Could not add it") };
-                }
-                if (result.error) {
-                    settings.refused(result.error);
-                    return;
-                }
-                // Read again, such as one added under a name it had before.
-                Themes.reload();
-                settings.refresh();
-                if (importer.action === "add") {
-                    settings.choose(result.id, Themes.named(result.id, "").kind);
-                } else {
-                    // One removed that was chosen gives way to ShapeBit's.
-                    if (Settings.lightTheme === result.id)
-                        Settings.resetKeys(["lightTheme"]);
-                    if (Settings.darkTheme === result.id)
-                        Settings.resetKeys(["darkTheme"]);
-                }
+        onAnswered: answer => {
+            const result = answer ?? { error: qsTr("Could not add it") };
+            if (result.error) {
+                settings.refused(result.error);
+                return;
+            }
+            // Read again, such as one added under a name it had before.
+            Themes.reload();
+            settings.refresh();
+            if (importer.action === "add") {
+                settings.choose(result.id, Themes.named(result.id, "").kind);
+            } else {
+                // One removed that was chosen gives way to ShapeBit's.
+                if (Settings.lightTheme === result.id)
+                    Settings.resetKeys(["lightTheme"]);
+                if (Settings.darkTheme === result.id)
+                    Settings.resetKeys(["darkTheme"]);
             }
         }
     }

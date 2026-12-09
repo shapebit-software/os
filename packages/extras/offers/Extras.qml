@@ -91,17 +91,15 @@ Singleton {
         }
     }
 
-    Process {
+    JsonCommand {
         id: lister
 
         command: [extras.helper(), "list"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const answer = JSON.parse(text || '{"extras": []}');
-                extras.list = answer.extras;
-                extras.writable = answer.writable ?? false;
-                extras.listed = true;
-            }
+        onAnswered: told => {
+            const answer = told ?? { extras: [] };
+            extras.list = answer.extras;
+            extras.writable = answer.writable ?? false;
+            extras.listed = true;
         }
     }
 }
