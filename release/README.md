@@ -172,6 +172,25 @@ A new release or renewal key signs nothing yet: computers refuse
 next promote or undo (`RELEASE_KEY`), or refresh (`RENEWAL_KEY`), signs them
 with the new key; replace the secret first.
 
+## If a key leaks
+
+Each key alone can't ship code that runs: a release must be named by the
+release key and signed by the Secure Boot and PCR keys. Still, replace a
+leaked key at once, then look for what else the leak reached (the GitHub
+environment, the runner, the person's machine), and write down what
+happened. Every step below is exercised by a test, the drill, so it is
+known to work before it's needed.
+
+| Leaked | Do | Computers | Drill |
+| --- | --- | --- | --- |
+| Release key (`RELEASE_KEY`), with its environment's `RENEWAL_KEY` | The emergency brake, below | Never stage the stranger, or drop it | [test_metadata.py](metadata/test_metadata.py) `test_after_a_new_release_key_only_its_signature_names_a_release` |
+| Renewal key alone | New renewal key, `metadata-rotate`, `refresh` | Can be held on a release until the new root reaches them | The same, for snapshot and timestamp |
+| A root key | `metadata-rotate` with the other root key, without the leaked one, and a new one | Stop trusting it at their next check | `test_a_second_root_key_is_trusted_through_the_next_root` |
+| Secure Boot key (`RELEASE_SECUREBOOT_KEY`) | Issue a new one ([images](../images/README.md#rotation)); deny the leaked certificate with `mokutil --mokx` in a release, which each person confirms | Boot the next release without enrolling anything; the leaked key still boots until denied, but the TPM doesn't unlock the disk without the PCR key | The update test's `next2`, signed with a newly issued key |
+| Secure Boot CA | A new CA, enrolled by each person ([images](../images/README.md#rotation)) | Ask the person to enroll it | None yet: before it is needed, a VM test |
+| PCR key (`RELEASE_PCR_KEY`) | Rotate it with a handover ([images](../images/README.md#rotation)); the handover revokes it on every disk it moves | Move to the new key in one restart | [test_handover.py](../images/handover/test_handover.py), on an installed machine |
+| A release too dangerous to start | Raise **Minimum** in Release: computers delete the releases below it ([packages/updates](../packages/updates/README.md#update-metadata)); to make sure a copied-back old image can't unlock disks, rotate the PCR key too | Delete it from the disk and the boot menu | [test_metadata.py](../packages/updates/tests/test_metadata.py) (update test) |
+
 ### Emergency brake
 
 Computers stage the release that the metadata names as soon as they find
@@ -184,14 +203,10 @@ release key, and its environment's other secrets:
 2. `release/release.py metadata-rotate KEYS_DIR`: computers stop trusting
    the old keys.
 3. Run Undo, which names the release before with the new key; every
-   computer that hasn't staged the stranger yet never will, and those that
-   did drop it.
+   computer that hasn't started the stranger yet drops it at its next
+   check. One that started it ran its code with full control: it needs
+   reinstalling.
 4. Look for what else the leak reached ([images](../images/README.md#keys)).
-
-The drill: once a release cycle, on the update test's metadata, steps 2–3
-with throwaway keys
-([test_metadata.py](metadata/test_metadata.py)'s
-`test_after_a_new_release_key_only_its_signature_names_a_release`).
 
 ## Planned
 
