@@ -4,3 +4,4 @@ NameField NameField.qml
 singleton StorageWarning StorageWarning.qml
 singleton ComputerKey ComputerKey.qml
 ComputerKeyPage ComputerKeyPage.qml
+singleton TpmNotice TpmNotice.qml

@@ -1,8 +1,9 @@
 """packages/boot/disk-keys/disk-keys, on fake cryptsetup, systemd-cryptenroll,
 and mount, which keep a LUKS2 header as JSON: the TPM2 slot follows the PCR
 key and policy reference of the UKI that booted, a new slot is checked before
-the old one goes, and a recovery key Settings asked for is made and checked,
-while the earlier keys stay."""
+the old one goes, the TPM opens the disk again after the recovery key had
+to, with Secure Boot on, and a recovery key Settings asked for is made and
+checked, while the earlier keys stay."""
 
 import base64
 import json
@@ -20,7 +21,7 @@ pytestmark = pytest.mark.integration
 
 SCRIPT = package_dir(__file__) / "disk-keys" / "disk-keys"
 MODULE = package_dir(__file__) / "disk-keys" / "module-setup.sh"
-FAKES = ("cryptsetup", "systemd-cryptenroll", "mount", "umount")
+FAKES = ("cryptsetup", "systemd-cryptenroll", "mount", "umount", "keyctl")
 # What dracut's base module puts in every initrd, of what disk-keys runs.
 BASE = ("mkdir", "rm")
 KEY = "rbgbdvjl-tvitrrct-lcriblnu-cvkhncfr-etgnhiji-fjdtuthh-ifcdghrl-tdhffrjl"
@@ -53,12 +54,22 @@ FAKE = textwrap.dedent("""\
     elif name == "cryptsetup" and args[0:2] == ["token", "remove"]:
         del header["tokens"][args[3]]
     elif name == "cryptsetup" and args[0] == "open":
-        status = 1 if state.get("open_fails") else 0
+        token = next((args[i + 1] for i, a in enumerate(args) if a == "--token-id"), None)
+        typed = sys.stdin.read() if "--key-file=-" in args else None
+        status = 1 if state.get("open_fails") or token in state.get("refused", []) or \
+            (typed is not None and state.get("passphrase") not in (None, typed)) else 0
+    elif name == "keyctl" and args[0] == "search":
+        status = 0 if state.get("typed") else 1
+        print("123" if status == 0 else "")
+    elif name == "keyctl" and args[0] == "pipe":
+        sys.stdout.write("\\0".join(state["typed"]))
     elif name == "systemd-cryptenroll" and "--recovery-key" in args:
         add({"type": "systemd-recovery"})
         print("A secret recovery key has been generated for this volume:\\n\\n    " + state["key"])
     elif name == "systemd-cryptenroll":
         option = lambda key: next(a.split("=", 1)[1] for a in args if a.startswith(key + "="))
+        if any(a.startswith("--unlock-key-file=") for a in args):
+            state["unlocked_with"] = open(option("--unlock-key-file")).read()
         pem = open(option("--tpm2-public-key"), "rb").read()
         add({"type": "systemd-tpm2", "tpm2_pubkey": base64.b64encode(pem).decode(),
              "tpm2_pubkey_ref": option("--tpm2-public-key-policyref")})
@@ -84,6 +95,8 @@ def machine(tmp_path):
             (bin_dir / name).symlink_to(shutil.which(name))
     (tmp_path / "new.pem").write_bytes(NEW_PEM)
     out = tmp_path / "run"
+    variables = tmp_path / "efivars"
+    variables.mkdir()
 
     class Machine:
         state = {"log": [], "key": KEY, "header": {"keyslots": {}, "tokens": {}}}
@@ -112,7 +125,7 @@ def machine(tmp_path):
             state_file.write_text(json.dumps(self.state))
             done = subprocess.run([SCRIPT, *args], capture_output=True, text=True, env={
                 **os.environ, "PATH": str(bin_dir), "FAKE_STATE": str(state_file),
-                "PCR_KEY": str(tmp_path / "new.pem"), "OUT": str(out)})
+                "PCR_KEY": str(tmp_path / "new.pem"), "OUT": str(out), "VARS": str(variables)})
             assert done.returncode == 0, done.stderr
             self.state = json.loads(state_file.read_text())
             return done
@@ -123,7 +136,12 @@ def machine(tmp_path):
         def ran(self, command):
             return [line for line in self.state["log"] if line.startswith(command)]
 
+        def secure_boot(self, on=True, setup=False):
+            for name, value in (("SecureBoot", on), ("SetupMode", setup)):
+                (variables / f"{name}-8be4df61-93ca-11d2-aa0d-00e098032b8c").write_bytes(b"\x06\0\0\0" + bytes([value]))
+
         recovery_key = out / "recovery-key"
+        resealed = out / "resealed"
 
     return Machine()
 
@@ -230,3 +248,54 @@ def test_the_release_wipes_the_slots_of_earlier_keys_once_its_own_unlocks(machin
     [tpm2] = machine.tokens("systemd-tpm2")
     assert base64.b64decode(tpm2["tpm2_pubkey"]) == NEW_PEM
     assert "earlier PCR keys" in done.stderr
+
+
+def refused(machine, typed=(KEY,)):
+    """A disk whose TPM refused at this start, opened with what was typed."""
+    machine.tpm2(NEW_PEM)
+    machine.recovery()
+    machine.state.update(refused=["0"], passphrase=KEY, typed=list(typed))
+
+
+def test_after_the_recovery_key_the_tpm_opens_the_disk_again(machine):
+    refused(machine)
+    machine.secure_boot()
+    machine.run()
+    [tpm2] = machine.tokens("systemd-tpm2")
+    assert base64.b64decode(tpm2["tpm2_pubkey"]) == NEW_PEM and tpm2["tpm2_pubkey_ref"] == "initrd"
+    assert tpm2["keyslots"] != ["0"], "the refused slot goes"
+    assert machine.state["unlocked_with"] == KEY
+    assert machine.resealed.exists()
+    assert len(machine.tokens("systemd-recovery")) == 1
+
+
+def test_the_key_that_opens_the_disk_is_used_of_those_typed(machine):
+    refused(machine, typed=("wrong", KEY))
+    machine.secure_boot()
+    machine.run()
+    assert machine.state["unlocked_with"] == KEY
+
+
+@pytest.mark.parametrize("on, setup", [(False, False), (False, True)])
+def test_without_secure_boot_the_tpm_stays_refused(machine, on, setup):
+    refused(machine)
+    machine.secure_boot(on, setup)
+    done = machine.run()
+    assert not machine.ran("systemd-cryptenroll") and not machine.resealed.exists()
+    assert "Secure Boot is off" in done.stderr
+
+
+def test_without_a_typed_key_nothing_changes(machine):
+    refused(machine, typed=())
+    machine.secure_boot()
+    machine.run()
+    assert not machine.ran("systemd-cryptenroll") and not machine.resealed.exists()
+
+
+def test_a_new_slot_that_does_not_unlock_either_is_wiped(machine):
+    refused(machine)
+    machine.state["refused"] = ["0", "2"]
+    machine.secure_boot()
+    machine.run()
+    assert [t["keyslots"] for t in machine.tokens("systemd-tpm2")] == [["0"]]
+    assert not machine.resealed.exists()

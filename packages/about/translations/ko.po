@@ -114,6 +114,16 @@ msgstr "보안"
 
 #, fuzzy
 msgctxt "about|"
+msgid "The firmware or Secure Boot changed"
+msgstr "펌웨어 또는 보안 부팅이 변경되었습니다"
+
+#, fuzzy
+msgctxt "about|"
+msgid "So the computer asked for the recovery key; it opens the disk by itself again. If nobody updated the firmware or changed its settings, someone may have tampered with this computer."
+msgstr "그래서 컴퓨터가 복구 키를 요청했습니다. 이제 다시 스스로 디스크를 엽니다. 아무도 펌웨어를 업데이트하거나 설정을 바꾸지 않았다면 누군가 이 컴퓨터를 조작했을 수 있습니다."
+
+#, fuzzy
+msgctxt "about|"
 msgid "Secure Boot"
 msgstr "보안 부팅"
 

@@ -114,6 +114,16 @@ msgstr "Seguridad"
 
 #, fuzzy
 msgctxt "about|"
+msgid "The firmware or Secure Boot changed"
+msgstr "El firmware o el arranque seguro ha cambiado"
+
+#, fuzzy
+msgctxt "about|"
+msgid "So the computer asked for the recovery key; it opens the disk by itself again. If nobody updated the firmware or changed its settings, someone may have tampered with this computer."
+msgstr "Por eso el equipo pidió la clave de recuperación; vuelve a abrir el disco por sí solo. Si nadie actualizó el firmware ni cambió su configuración, puede que alguien haya manipulado este equipo."
+
+#, fuzzy
+msgctxt "about|"
 msgid "Secure Boot"
 msgstr "Arranque seguro"
 

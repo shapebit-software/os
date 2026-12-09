@@ -114,6 +114,16 @@ msgstr "الأمان"
 
 #, fuzzy
 msgctxt "about|"
+msgid "The firmware or Secure Boot changed"
+msgstr "تغيّر البرنامج الثابت أو الإقلاع الآمن"
+
+#, fuzzy
+msgctxt "about|"
+msgid "So the computer asked for the recovery key; it opens the disk by itself again. If nobody updated the firmware or changed its settings, someone may have tampered with this computer."
+msgstr "لذلك طلب الحاسوب مفتاح الاسترداد؛ وهو يفتح القرص بنفسه من جديد. إن لم يحدّث أحد البرنامج الثابت أو يغيّر إعداداته، فربما عبث أحدهم بهذا الحاسوب."
+
+#, fuzzy
+msgctxt "about|"
 msgid "Secure Boot"
 msgstr "الإقلاع الآمن"
 

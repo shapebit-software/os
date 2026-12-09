@@ -70,6 +70,16 @@ So whatever changes the disk's keys happens in the initrd, where
   UKI which booted carries ([A new PCR key](#a-new-pcr-key)). A new slot is
   enrolled and checked before the old one is wiped; slots of other keys go
   once the booted key's slot is shown to unlock.
+- It lets the TPM open the disk again once the recovery key had to, as
+  after a firmware update or a change to Secure Boot's keys changed PCR 7:
+  when the booted key's slot doesn't unlock, it enrolls one for the
+  computer as it is now, with the recovery key the person just typed, which
+  systemd-cryptsetup keeps in the kernel keyring for minutes
+  (`KeyringMode=shared`), checks it, and wipes the refused one. Never with
+  Secure Boot off or in Setup Mode, where PCR 7 would let unsigned code have
+  the key. It leaves `/run/disk-keys/resealed`, and the session says, once,
+  that the firmware or Secure Boot changed, in case nobody meant it
+  ([TpmNotice.qml](../about/settings/TpmNotice.qml)).
 - It makes the recovery key an administrator asked for in Settings > About
   ([about](../about/README.md)), through [computer-key](computer-key/computer-key)
   and pkexec ([its polkit action](computer-key/computer-key.policy)): asked

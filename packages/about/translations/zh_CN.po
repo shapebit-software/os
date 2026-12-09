@@ -114,6 +114,16 @@ msgstr "安全"
 
 #, fuzzy
 msgctxt "about|"
+msgid "The firmware or Secure Boot changed"
+msgstr "固件或安全启动已更改"
+
+#, fuzzy
+msgctxt "about|"
+msgid "So the computer asked for the recovery key; it opens the disk by itself again. If nobody updated the firmware or changed its settings, someone may have tampered with this computer."
+msgstr "因此计算机要求输入恢复密钥；它现在又能自动打开磁盘了。如果没有人更新固件或更改其设置，可能有人篡改了这台计算机。"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Secure Boot"
 msgstr "安全启动"
 

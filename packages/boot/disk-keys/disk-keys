@@ -2,8 +2,10 @@
 # In the initrd, once the root volume is open, while the TPM still unseals its
 # key (packages/boot/README.md): keeps the TPM2 slot bound to the PCR key and
 # policy reference of the UKI that booted, so that a UKI with a new PCR key
-# moves the disk to it; and makes the new recovery key that Settings asked
-# for (computer-key), for Settings to show from /run, which is memory.
+# moves the disk to it; lets the TPM open the disk again once the recovery
+# key had to, as after a firmware update changed PCR 7; and makes the new
+# recovery key that Settings asked for (computer-key), for Settings to show
+# from /run, which is memory.
 # A new slot or key is enrolled and checked before anything is wiped; the
 # earlier recovery keys stay until the person has the new one. It never
 # fails the boot: whatever it can't do waits for the next.
@@ -27,12 +29,19 @@ tokens() { header | jq -r --arg type "$1" '.tokens | to_entries[] | select(.valu
 # Wipes the key slots and tokens of "ID SLOT" lines, without unlocking.
 wipe() { while read -r id slot; do [[ -n $id ]] || continue; cryptsetup -q luksKillSlot "$disk" "$slot" </dev/null; cryptsetup token remove --token-id "$id" "$disk"; done; }
 
-follow_pcr_key() {
-  local key current old new
+# The "ID SLOT" of the TPM2 slot bound to the booted UKI's PCR key and policy
+# reference; nothing without one.
+booted_slot() {
+  local key
   key=$(base64 -w0 "$PCR_KEY") || return
-  current=$(header | jq -r --arg key "$key" --arg ref "$REF" 'first(.tokens | to_entries[] |
+  header | jq -r --arg key "$key" --arg ref "$REF" 'first(.tokens | to_entries[] |
     select(.value.type == "systemd-tpm2" and .value.tpm2_pubkey == $key and .value.tpm2_pubkey_ref == $ref) |
-    "\(.key) \(.value.keyslots[0])") // empty')
+    "\(.key) \(.value.keyslots[0])") // empty'
+}
+
+follow_pcr_key() {
+  local current old new
+  current=$(booted_slot) || return
   old=$(comm -23 <(tokens systemd-tpm2) <(echo "$current"))
   if [[ -n $current ]]; then
     # The slots of earlier keys, which a handover leaves, go once this one
@@ -57,6 +66,58 @@ follow_pcr_key() {
   fi
 }
 
+# Secure Boot is on, and not in Setup Mode, where anyone may enroll keys.
+secure_boot() {
+  local vars=${VARS:-/sys/firmware/efi/efivars}
+  [[ $(od -An -tu1 -j4 -N1 "$vars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c" 2>/dev/null) -eq 1 &&
+     $(od -An -tu1 -j4 -N1 "$vars/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c" 2>/dev/null) -eq 0 ]]
+}
+
+# The key the person typed at this start, which systemd-cryptsetup keeps in
+# the kernel keyring for minutes ("cryptsetup", entries split by NUL): the
+# entry that opens the disk.
+typed_key() {
+  local id key
+  id=$(keyctl search @u user cryptsetup 2>/dev/null) || return
+  while IFS= read -r -d '' key; do
+    if printf %s "$key" | cryptsetup open --test-passphrase --disable-external-tokens --key-file=- "$disk" 2>/dev/null; then
+      printf %s "$key"
+      return
+    fi
+  done < <(keyctl pipe "$id"; printf '\0')
+  return 1
+}
+
+# When the TPM refused, as after a firmware update or a change to Secure
+# Boot's keys (PCR 7), and the person typed the recovery key: a TPM2 slot for
+# this computer as it is now, checked, replacing the refused one; and a note
+# for the session, which says so (/run/disk-keys/resealed). Never with
+# Secure Boot off or in Setup Mode: PCR 7 would then let unsigned code have
+# the key.
+reseal() {
+  local key current old new
+  current=$(booted_slot)
+  [[ -n $current ]] || return
+  cryptsetup open --test-passphrase --token-only --token-id "${current%% *}" "$disk" 2>/dev/null && return
+  if ! secure_boot; then
+    echo "disk-keys: the TPM refused, and Secure Boot is off: it stays refused" >&2
+    return
+  fi
+  key=$(typed_key) || { echo "disk-keys: the TPM refused, and no typed key opens the disk" >&2; return; }
+  old=$(tokens systemd-tpm2)
+  systemd-cryptenroll --unlock-key-file=<(printf %s "$key") --tpm2-device=auto --tpm2-pcrs=7 \
+    --tpm2-public-key="$PCR_KEY" --tpm2-public-key-pcrs=11 --tpm2-public-key-policyref="$REF" "$disk" || return
+  new=$(comm -13 <(echo "$old") <(tokens systemd-tpm2))
+  if [[ -n $new ]] && cryptsetup open --test-passphrase --token-only --token-id "${new%% *}" "$disk"; then
+    wipe <<<"$current"
+    mkdir -p "$OUT" && touch "$OUT/resealed"
+    echo "disk-keys: the TPM opens the disk again" >&2
+  else
+    echo "disk-keys: the new TPM2 slot does not unlock the disk; keeping the old one" >&2
+    [[ -z $new ]] || wipe <<<"$new"
+  fi
+}
+
 make_recovery_key() {
   local machine=$OUT/machine before key new
   mkdir -p "$machine" && mount -o subvol=@machine /dev/mapper/root "$machine" || return
@@ -77,5 +138,5 @@ make_recovery_key() {
 }
 
 follow_pcr_key "${1:-}"
-[[ ${1:-} == --handover ]] || make_recovery_key
+[[ ${1:-} == --handover ]] || { reseal; make_recovery_key; }
 exit 0

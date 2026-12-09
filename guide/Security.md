@@ -23,7 +23,10 @@ for example after:
 - a fault of the security chip.
 
 Type the recovery key where it asks for a passphrase. Without it, the data on
-the disk can't be recovered.
+the disk can't be recovered. With Secure Boot on, the computer opens the disk
+by itself again from then on, and says so once you sign in: if nobody
+updated the firmware or changed its settings, someone may have tampered with
+the computer.
 
 Lost it? An administrator can make a new one in **Settings** > **About** >
 **Computer recovery key**: choose **Make a new key**, then restart. After the

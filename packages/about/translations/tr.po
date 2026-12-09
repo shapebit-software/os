@@ -114,6 +114,16 @@ msgstr "Güvenlik"
 
 #, fuzzy
 msgctxt "about|"
+msgid "The firmware or Secure Boot changed"
+msgstr "Ürün yazılımı veya Güvenli Önyükleme değişti"
+
+#, fuzzy
+msgctxt "about|"
+msgid "So the computer asked for the recovery key; it opens the disk by itself again. If nobody updated the firmware or changed its settings, someone may have tampered with this computer."
+msgstr "Bu yüzden bilgisayar kurtarma anahtarını istedi; artık diski yeniden kendisi açıyor. Ürün yazılımını kimse güncellemediyse veya ayarlarını değiştirmediyse, birisi bu bilgisayarla oynamış olabilir."
+
+#, fuzzy
+msgctxt "about|"
 msgid "Secure Boot"
 msgstr "Güvenli Önyükleme"
 

@@ -27,6 +27,8 @@ Requires:       systemd-udev
 Requires:       cryptsetup
 Requires:       dracut
 Requires:       jq
+# keyctl: disk-keys reads the key the person typed (disk-keys).
+Requires:       keyutils
 Requires:       polkit
 Requires:       python3
 

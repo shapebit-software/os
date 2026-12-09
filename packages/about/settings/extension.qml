@@ -16,6 +16,8 @@ Extension {
     readonly property var storage: About.storage
     // Starts the notifications as the homes run out of room.
     readonly property string storageLevel: StorageWarning.level
+    // Starts the notification after the TPM was let open the disk again.
+    readonly property bool resealed: TpmNotice.resealed
     // The details as text, for a bug report or the assistant: in English,
     // as whoever reads a report reads it.
     readonly property string details: [

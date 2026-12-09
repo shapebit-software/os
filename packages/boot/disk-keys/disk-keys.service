@@ -12,4 +12,6 @@ Before=initrd.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+# The user keyring, where systemd-cryptsetup keeps the key the person typed.
+KeyringMode=shared
 ExecStart=/usr/libexec/disk-keys

@@ -114,6 +114,16 @@ msgstr "Безопасность"
 
 #, fuzzy
 msgctxt "about|"
+msgid "The firmware or Secure Boot changed"
+msgstr "Изменилась прошивка или Secure Boot"
+
+#, fuzzy
+msgctxt "about|"
+msgid "So the computer asked for the recovery key; it opens the disk by itself again. If nobody updated the firmware or changed its settings, someone may have tampered with this computer."
+msgstr "Поэтому компьютер запросил ключ восстановления; теперь он снова сам открывает диск. Если никто не обновлял прошивку и не менял её настройки, возможно, кто-то вмешался в работу этого компьютера."
+
+#, fuzzy
+msgctxt "about|"
 msgid "Secure Boot"
 msgstr "Безопасная загрузка"
 
