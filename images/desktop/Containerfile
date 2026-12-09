@@ -125,7 +125,8 @@ RUN --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
 RUN sed -i 's/^Theme=.*/Theme=boot/' /usr/share/plymouth/plymouthd.defaults && \
     test "$(plymouth-set-default-theme)" = boot
 
-# os-update.timer checks for system updates (packages/updates).
+# The units that ShapeBit's packages enable, in their presets (50-*.preset),
+# such as os-update.timer, which checks for system updates (packages/updates).
 # The base image's own timers are masked: rpm-ostree-countme reports to
 # Fedora that this computer exists, and bootc-fetch-apply-updates installs
 # updates and restarts by itself, which os-update does instead. Both now skip
@@ -144,7 +145,7 @@ RUN sed -i 's/^Theme=.*/Theme=boot/' /usr/share/plymouth/plymouthd.defaults && \
 # hand; the installer writes the machine ID, so the presets do not apply
 # again at the first boot.
 RUN systemctl set-default graphical.target && \
-    systemctl preset os-update.timer firewall.service firewall-ssh.service && \
+    systemctl preset $(sed -n 's/^enable //p' /usr/lib/systemd/system-preset/50-*.preset) && \
     systemctl mask rpm-ostree-countme.timer bootc-fetch-apply-updates.timer bootloader-update.service && \
     systemctl disable sshd.service avahi-daemon.service avahi-daemon.socket sssd.service \
       lvm-devices-import.path lvm-devices-import.service lvm2-monitor.service lvm2-lvmpolld.socket \

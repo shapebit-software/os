@@ -131,6 +131,16 @@ def test_unit_is_enabled(host, unit):
     assert host.service(unit).is_enabled
 
 
+def test_every_unit_that_shapebits_presets_enable_is_enabled(sh):
+    # The installer writes the machine ID, so systemd never applies the
+    # presets itself: the image build does (images/desktop/Containerfile).
+    # home-sizes.timer was left disabled so.
+    units = sh("sed -n 's/^enable //p' /usr/lib/systemd/system-preset/50-*.preset").split()
+    assert "home-sizes.timer" in units
+    states = dict(zip(units, sh(f"systemctl is-enabled {' '.join(units)} || true").split()))
+    assert {unit for unit, state in states.items() if state != "enabled"} == set()
+
+
 @pytest.mark.parametrize(
     "unit",
     ["sshd.service", "avahi-daemon.service", "avahi-daemon.socket", "sssd.service", "lvm2-monitor.service",
