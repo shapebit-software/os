@@ -27,9 +27,7 @@ def test_desktop_command_is_installed(host, command):
 @pytest.mark.parametrize(
     "path",
     [
-        "/usr/libexec/desktop/portal",
         "/usr/libexec/desktop/share-picker",
-        "/usr/libexec/desktop/microphone-level",
         "/usr/libexec/desktop/app",
         "/usr/libexec/desktop/app-catalog",
         "/usr/libexec/desktop/downloads",
@@ -43,8 +41,9 @@ def test_desktop_helper_is_python(host, path):
     ast.parse(helper.content_string)
 
 
-# The helpers in Rust (packages/network/Cargo.toml).
-@pytest.mark.parametrize("path", ["/usr/libexec/desktop/connection-agent"])
+# The helpers in Rust (their packages' Cargo.toml).
+@pytest.mark.parametrize("path", ["/usr/libexec/desktop/connection-agent", "/usr/libexec/desktop/portal",
+                                  "/usr/libexec/desktop/microphone-level"])
 def test_desktop_helper_is_a_program(host, path):
     helper = host.file(path)
     assert helper.mode & 0o111
