@@ -4,40 +4,63 @@ executable. openQA's modules are left out: their API comes from
 `from testapi import *`, so pyflakes cannot tell which of its names exist. Rust
 files must be as rustfmt formats them (rustfmt.toml). QML's JavaScript is
 checked for what its engine lacks, and a QML item's place along x mirrors in a
-language written right to left (placements).
+language written right to left (placements). The shell's QML and the QML
+modules' are linted with qmllint against this checkout's modules (qml).
 
-With --qml shell|imports|extensions, print the folders that a package's QML lint
-imports from this checkout: the shell's Quickshell configuration, the folders
-of plain QML modules, such as Themes, and the extensions' qs.NAME modules.
-
-Usage: dev lint [FOLDER...]                   (make lint, with PACKAGE)
-       dev lint --qml shell|imports|extensions"""
+Usage: dev lint [FOLDER...]                   (make lint, with PACKAGE)"""
 
 import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
 
-def qml_roots(kind, packages=ROOT / "packages"):
-    """The QML import roots of KIND in PACKAGES."""
-    if kind == "shell":
-        return [packages / "shell" / "quickshell"]
-    found = set()
-    for qmldir in packages.glob("*/**/qmldir"):
-        fields = next((line.split() for line in qmldir.read_text().splitlines()
-                       if line.split()[:1] == ["module"]), [])
-        if len(fields) != 2:
-            continue
-        module = fields[1]
-        if kind == "imports" and qmldir.parent.name == module and "." not in module:
-            found.add(qmldir.parent.parent)
-        if kind == "extensions" and module.startswith("qs.") and (qmldir.parent / "extension.qml").is_file():
-            found.add(qmldir.parent)
-    return sorted(found)
+# The shell's QML imports its folders, and its extensions' modules, as
+# qs.NAME, which Quickshell finds in its configuration's folder, and qmllint
+# in a folder named qs; plain modules, such as Themes, it finds in the folders
+# that hold them; and Translations, compiled, in packages/language/build,
+# which make lint builds first.
+SHELL = ROOT / "packages" / "shell" / "quickshell"
+
+
+def module(folder):
+    """The module that FOLDER's qmldir declares, or None."""
+    qmldir = folder / "qmldir"
+    if not qmldir.is_file():
+        return None
+    fields = next((line.split() for line in qmldir.read_text().splitlines() if line.split()[:1] == ["module"]), [])
+    return fields[1] if len(fields) == 2 else None
+
+
+def linted(path):
+    """Whether qmllint lints PATH: the shell's QML and a QML module's, but tests."""
+    if path.suffix != ".qml" or path.name.startswith("tst_"):
+        return False
+    name = module(path.parent)
+    return path.is_relative_to(SHELL) or bool(name and (name.startswith("qs.") or name == path.parent.name))
+
+
+def qml(paths):
+    """qmllint on PATHS, against this checkout's modules."""
+    with tempfile.TemporaryDirectory() as folder:
+        qs = pathlib.Path(folder) / "qs"
+        qs.mkdir()
+        imports = [ROOT / "packages" / "language" / "build"]
+        for qmldir in sorted((ROOT / "packages").glob("*/**/qmldir")):
+            name = module(qmldir.parent)
+            if qmldir.parent.parent == SHELL:
+                (qs / qmldir.parent.name).symlink_to(qmldir.parent)
+            elif name and name.startswith("qs."):
+                (qs / name.removeprefix("qs.")).symlink_to(qmldir.parent)
+            elif name == qmldir.parent.name:
+                imports.append(qmldir.parent.parent)
+        options = [arg for path in [folder, *dict.fromkeys(imports)] for arg in ("-I", path)]
+        return subprocess.run(["qmllint-qt6", "--max-warnings", "0", "--uncreatable-type", "disable",
+                               *options, *paths]).returncode == 0
 
 
 def kind(path):
@@ -115,6 +138,8 @@ def lint(folders):
     if files["rust"]:
         ok &= subprocess.run(["rustfmt", "--check", "--edition", "2024", "--config-path", HERE / "rustfmt.toml",
                               *files["rust"]]).returncode == 0
+    if any(linted(p) for p in files["qml"]):
+        ok &= qml([p for p in files["qml"] if linted(p)])
     # QML's JavaScript engine lacks some of the language's newer functions.
     for path in files["qml"]:
         for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
@@ -130,11 +155,6 @@ def lint(folders):
 
 
 def main(argv):
-    if argv[:1] == ["--qml"]:
-        if len(argv) != 2 or argv[1] not in ("shell", "imports", "extensions"):
-            sys.exit(__doc__)
-        print(*qml_roots(argv[1]))
-        return
     if any(arg.startswith("-") for arg in argv):
         sys.exit(__doc__)
     sys.exit(not lint(argv))

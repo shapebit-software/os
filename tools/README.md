@@ -13,7 +13,7 @@ which has no copy of this tree.
 | Command | Module | What it does |
 | --- | --- | --- |
 | `container` | [container.py](dev/container.py) | `make enter`, and every goal: runs a command in the development image as the developer, in this repository, with KVM and the host's engine; with `--desktop`, with the host session's display and GPU, for a VM's window. It runs on the host, with Python's standard library alone. |
-| `lint` | [lint.py](dev/lint/lint.py) | `make lint`: the shell, Python, Rust ([rustfmt.toml](dev/lint/rustfmt.toml)), and QML's JavaScript; `--qml` prints the folders that the packages' QML lint imports from this checkout. |
+| `lint` | [lint.py](dev/lint/lint.py) | `make lint`: the shell, Python, Rust ([rustfmt.toml](dev/lint/rustfmt.toml)), and QML, with qmllint against this checkout's modules. |
 | `conformance` | [conformance.py](dev/conformance/conformance.py) | What every package keeps to ([packages](../packages/README.md)), checked on one package; its tests run it on every package. |
 | `external` | [external.py](dev/external/external.py) | The external packages ([repositories](../packages/repositories/README.md)): their recipes, `make rpm`, their licenses for `make validate`, and their publishing, for the Third-party packages workflow. |
 | `changed` | [changed.py](dev/changed/changed.py) | The packages that a change touches, which CI checks. |

@@ -21,8 +21,6 @@ import shlex
 import stat
 import sys
 
-import lint
-
 
 def groups_of(path):
     """The groups of the devices and sockets at PATH, or in it: the developer
@@ -71,11 +69,6 @@ def arguments(command, desktop=False):
     args = ["run", "--rm", "--init", "--security-opt", "label=disable",
             "-v", f"{home}:{home}", "-v", f"{cwd}:{cwd}", "-w", cwd]
     args += passed("HOME", "USER", "MAKEFLAGS", "TERM", *os.environ["DEV_ENV"].split())
-    # A package's lint resolves the shell and the modules from the checkout.
-    roots = {"SHELL_QML": "shell", "QML_IMPORTS": "imports", "EXTENSION_QML": "extensions"}
-    for name, kind in roots.items():
-        value = os.environ.get(name) or " ".join(map(str, lint.qml_roots(kind)))
-        args += ["-e", f"{name}={value}"]
     if os.environ.get("DEV_NETWORK", "host") != "private":
         args += ["--network", "host"]
     if sys.stdin.isatty():

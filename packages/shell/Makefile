@@ -25,18 +25,6 @@ test-unit: ## Run the unit tests
 test-integration: ## Run the integration tests
 	python3 -m pytest -m integration . || test $$? = 5
 
-# The shell's folders import each other as qs.<folder>, which qmllint looks up
-# in a directory named qs. Themes is the installed module, in Qt's folder of
-# modules; QML_IMPORTS adds module folders, such as Themes's in this tree,
-# which the root's make lint and the development image pass.
-QML_IMPORTS ?=
-.PHONY: lint
-lint: ## Lint the shell
-	lint=$$(mktemp -d); ln -s $(CURDIR)/quickshell $$lint/qs; \
-	qmllint-qt6 --max-warnings 0 --uncreatable-type disable -I $$lint $(addprefix -I ,$(QML_IMPORTS)) \
-	  $(filter-out %/tst_%,$(wildcard quickshell/*.qml quickshell/*/*.qml quickshell/*/*/*.qml)); \
-	status=$$?; rm -r $$lint; exit $$status
-
 install: ## Install into DESTDIR
 	# Every file of the shell's code, but its tests, beside the code they test.
 	cd quickshell && find . -type f ! -name 'tst_*' ! -name 'test_*' ! -path '*/__pycache__/*' \

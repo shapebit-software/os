@@ -21,7 +21,7 @@ sys.path[1:1] = [*(str(p) for p in sorted(HERE.iterdir()) if p.is_dir() and p.na
 # Each command, its module, and what it does.
 COMMANDS = {
     "container": ("container", "run a command in the development image (every make goal)"),
-    "lint": ("lint", "lint the shell, Python, Rust, and QML's JavaScript; --qml prints QML import roots"),
+    "lint": ("lint", "lint the shell, Python, Rust, and QML"),
     "conformance": ("conformance", "check that a package keeps to what every package keeps to"),
     "external": ("external", "list, build, check, and publish the external packages"),
     "changed": ("changed", "the packages that a change touches, for CI"),

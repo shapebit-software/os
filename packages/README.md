@@ -41,8 +41,9 @@ used only for building in `BUILD_ONLY`, such as the wallpapers' build; files
 it installs in another form in `CONVERTED`, such as the wallpaper's PNGs,
 installed as JPEGs, whose licenses still count; and folders of others'
 license texts in `NOTICES`, which its License does not name.
-QML lint uses the checkout's module declarations in `qmldir` and falls back
-to the installed shell when running a package's lint target on its own.
+`make lint` lints the shell's QML and every QML module's against the
+checkout's modules, by their declarations in `qmldir`
+([lint.py](../tools/dev/lint/lint.py)).
 
 Tests find their package with `package_dir(__file__)`. Tests that need another
 package use `sibling(NAME, __file__)`, which skips when the other package is

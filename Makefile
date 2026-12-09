@@ -292,17 +292,10 @@ $(DESKTOP_ARCHIVE): $(KEYS) $(BUILD)/foundation.built $(BUILD)/desktop.inputs $(
 themes: ## Resolve the palette and the built-in themes into the JSON that programs read (packages/themes)
 	$(MAKE) -C packages/themes values
 
-# Lint against the checkout's shell and modules.
-QML := $(patsubst packages/%/Makefile,%,$(shell grep -l '^lint:' packages/*/Makefile))
-SHELL_QML := $(shell $(DEV) lint --qml shell)
-QML_IMPORTS := $(shell $(DEV) lint --qml imports)
-EXTENSION_QML := $(shell $(DEV) lint --qml extensions)
-# Translations is a compiled module (packages/language): built first,
-# its folder is one to import from.
-lint: ## Lint the shell, the Python, and the QML (of PACKAGE)
+# The QML against the checkout's shell and modules (tools/dev/lint), with
+# Translations, a compiled module (packages/language), built first.
+lint: ## Lint the shell, the Python, the Rust, and the QML (of PACKAGE)
 	$(MAKE) -s -C packages/language build >/dev/null
-	$(foreach p,$(QML),$(if $(call scoped,$p),$(MAKE) -C packages/$p lint SHELL_QML=$(SHELL_QML) \
-	  QML_IMPORTS="$(QML_IMPORTS) $(CURDIR)/packages/language/build" EXTENSION_QML="$(EXTENSION_QML)" &&)) true
 	$(DEV) lint $(SCOPE)
 
 # Every file has a license (REUSE.toml, with reuse lint); every catalog is
