@@ -13,6 +13,20 @@
       "width": 296,
       "height": 1,
       "type": "match"
+    },
+    {
+      "xpos": 467,
+      "ypos": 429,
+      "width": 1,
+      "height": 42,
+      "type": "match"
+    },
+    {
+      "xpos": 765,
+      "ypos": 429,
+      "width": 1,
+      "height": 42,
+      "type": "match"
     }
   ],
   "properties": [],

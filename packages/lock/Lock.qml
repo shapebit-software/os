@@ -34,6 +34,7 @@ Singleton {
             return;
         screenLock.password = password;
         message = "";
+        messageIsError = false;
         pam.start();
     }
 
@@ -73,9 +74,12 @@ Singleton {
             if (responseRequired) {
                 respond(screenLock.password);
                 screenLock.password = "";
-            } else {
+            } else if (!messageIsError) {
+                // Such as a request for a fingerprint. An error waits for
+                // the end, when the field takes the password again: the
+                // stack may still be checking (pam_faildelay).
                 screenLock.message = message;
-                screenLock.messageIsError = messageIsError;
+                screenLock.messageIsError = false;
             }
         }
         onCompleted: result => {
@@ -92,12 +96,16 @@ Singleton {
         }
     }
 
-    // qs ipc call lock lock; qs ipc call lock isLocked
+    // qs ipc call lock lock; qs ipc call lock isLocked; qs ipc call lock isChecking
     IpcHandler {
         target: "lock"
 
         function isLocked(): bool {
             return screenLock.locked;
+        }
+
+        function isChecking(): bool {
+            return screenLock.checking;
         }
 
         function lock(): void {

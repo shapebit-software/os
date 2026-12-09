@@ -11,11 +11,15 @@ import sut
 post_fail_hook = sut.journal_on_failure("lock_unlock")
 
 # The shell's own answer; --pid selects it with no display to match.
-IS_LOCKED = "qs ipc --pid $(pgrep -x qs | head -n 1) call lock isLocked"
+CALL = "qs ipc --pid $(pgrep -x qs | head -n 1) call lock "
 
 
 def locked():
-    return sut.as_owner(IS_LOCKED).strip() == "true"
+    return sut.as_owner(CALL + "isLocked").strip() == "true"
+
+
+def checking():
+    return sut.as_owner(CALL + "isChecking").strip() == "true"
 
 
 def run(self):
@@ -25,6 +29,9 @@ def run(self):
     sut.wait_for(locked, 15)
     type_string("notthepassword")
     send_key("ret")
+    # The field takes a password again once the check, which Enter starts,
+    # ends: after the system has said no (pam_faildelay).
+    sut.wait_for(lambda: not checking(), 30)
     assert_screen("lock-screen-refused", 30)
     assert locked(), "a wrong password opened the session"
     type_password(get_var("OWNER_PASSWORD"))

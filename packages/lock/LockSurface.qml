@@ -129,6 +129,8 @@ Item {
         width: 299 * Style.unit
         error: Lock.messageIsError
         enabled: !Lock.checking
+        // Disabled while checking, it lost the keyboard.
+        onEnabledChanged: if (enabled) forceActiveFocus()
         opacity: Lock.checking ? 0.6 : 1
         placeholderText: Lock.checking ? "Checking…" : "Password"
         showName: qsTr("Show password")
