@@ -60,19 +60,17 @@ def program(tmp_path_factory):
 
 
 @pytest.fixture(scope="module")
-def buses():
-    dbusmock.DBusTestCase.start_session_bus()
-    dbusmock.DBusTestCase.start_system_bus()
-    session = dbusmock.DBusTestCase.get_dbus(system_bus=False)
+def buses(session_bus, system_bus):
+    # The buses are the whole run's (testkit.fixtures): dbusmock keeps one of
+    # each per process.
     notifications = dbusmock.DBusTestCase.spawn_server_template("notification_daemon", {}, stdout=subprocess.DEVNULL)
     logind = dbusmock.DBusTestCase.spawn_server_template("logind", {}, stdout=subprocess.DEVNULL)
-    server = dbus.Interface(session.get_object("org.freedesktop.Notifications", "/org/freedesktop/Notifications"),
+    server = dbus.Interface(session_bus.get_object("org.freedesktop.Notifications", "/org/freedesktop/Notifications"),
                             dbusmock.MOCK_IFACE)
     yield server
     for process, unused in (notifications, logind):
         process.terminate()
         process.wait()
-    dbusmock.DBusTestCase.tearDownClass()
 
 
 class Shell:
