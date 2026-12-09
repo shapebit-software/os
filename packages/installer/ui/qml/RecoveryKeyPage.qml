@@ -37,8 +37,7 @@ Step {
             width: 120
             height: 120
             text: page.recoveryKey
-            color: "black"
-            background: "white"
+            // Its own black on white, never the theme's: what phones read best.
             Accessible.role: Accessible.Graphic
             Accessible.name: qsTr("The key as a QR code")
         }
