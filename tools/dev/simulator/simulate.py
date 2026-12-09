@@ -70,7 +70,7 @@ def start(home, hidden=False):
             args += ["--group-add", str(group)]
     engine("rm", "-f", sync.simulator(), capture_output=True)
     engine(*args, os.environ["DEV_IMAGE"], "sleep", "infinity", check=True, stdout=subprocess.DEVNULL)
-    # Its session's settings, which also tell apply.sh that this is the simulator.
+    # Its session's settings, which also tell apply.py that this is the simulator.
     settings = f"SIMULATOR_USER={uid}\nSIMULATOR_GROUP={gid}\nHOME={home}\nXDG_RUNTIME_DIR={RUNTIME}\n"
     engine("exec", "-i", sync.simulator(), "sh", "-c", "cat >/run/simulator", input=settings.encode(), check=True)
 

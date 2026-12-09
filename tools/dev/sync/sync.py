@@ -5,7 +5,7 @@ install rules, as the image's packages install them, but only what goes under
 machine: the VM that `make vm` runs, reached over SSH; this computer, when it
 runs ShapeBit, reached through the host's engine, which is root there
 (container.py); or the simulator that `make simulate` runs (simulator/README.md).
-There, apply.sh makes the features that changed system extensions over
+There, apply.py makes the features that changed system extensions over
 /usr, and refreshes the units of those features and of the features that
 require them (their specs); the next boot drops the extensions, and so does
 --reset, at once.
@@ -73,20 +73,20 @@ def archive(directory):
     return data.getvalue()
 
 
-def command(script):
-    """How to run SCRIPT as root on MACHINE: its argv."""
+def command(remote):
+    """How to run REMOTE, a command, as root on MACHINE: its argv."""
     target = machine.setting("MACHINE")
     if target == "vm":
         vm = machine.Machine(multiplex=False)
-        return ["ssh", *vm.ssh_options(), f"root@{vm.address}", f"bash -c {shlex.quote(script)}"]
+        return ["ssh", *vm.ssh_options(), f"root@{vm.address}", shlex.join(remote)]
     if target == "local":
         # The host's engine is root on the host: a container in its process
-        # namespace enters the host's namespaces, so the script runs there.
+        # namespace enters the host's namespaces, so the command runs there.
         return [*shlex.split(os.environ["ENGINE"]), "run", "--rm", "-i", "--privileged", "--pid=host",
                 "--security-opt", "label=disable", os.environ["DEV_IMAGE"],
-                "nsenter", "--target", "1", "--all", "bash", "-c", script]
+                "nsenter", "--target", "1", "--all", *remote]
     if target == "simulator":
-        return [*shlex.split(os.environ["ENGINE"]), "exec", "-i", simulator(), "bash", "-c", script]
+        return [*shlex.split(os.environ["ENGINE"]), "exec", "-i", simulator(), *remote]
     sys.exit(f"error: MACHINE={target}: expected vm, local, or simulator")
 
 
@@ -96,12 +96,11 @@ def main(argv):
     reset = argv == ["--reset"]
     directory = machine.path("BUILD") / "sync"
     stage(directory)
-    script = (pathlib.Path(__file__).parent / "apply.sh").read_text()
-    if reset:
-        script = f"export SYNC_RESET=1\n{script}"
+    script = (pathlib.Path(__file__).parent / "apply.py").read_text()
+    settings = ["SYNC_RESET=1"] if reset else []
     # Every feature goes, for the units of those that require a changed one;
     # only PACKAGE's are laid over /usr, or taken away.
     if os.environ.get("PACKAGE"):
-        script = f"export SYNC_PACKAGES={shlex.quote(os.environ['PACKAGE'])}\n{script}"
-    if subprocess.run(command(script), input=archive(directory)).returncode:
+        settings.append(f"SYNC_PACKAGES={os.environ['PACKAGE']}")
+    if subprocess.run(command(["env", *settings, "python3", "-c", script]), input=archive(directory)).returncode:
         sys.exit("error: the machine did not take the tree; is it running? Start one with: sbd vm, or sbd simulate")

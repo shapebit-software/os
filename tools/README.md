@@ -6,9 +6,9 @@ installed in an image, and no package includes it; `make` calls it.
 
 **[dev/](dev/)** is one program, `python3 tools/dev/dev.py COMMAND`, whose commands
 are its modules; `python3 tools/dev/dev.py` lists them, and `dev COMMAND -h` explains
-one. It is Python, but where Bash is simpler: `watch.sh`, the simulator's
-`session.sh`, and `apply.sh`, which runs as root on the machine it syncs to,
-which has no copy of this tree.
+one. It is Python, but where Bash is simpler: `watch.sh` and the simulator's
+`session.sh`. `apply.py` runs as root on the machine it syncs to, which has
+no copy of this tree, with Python's standard library alone.
 
 | Command | Module | What it does |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ which has no copy of this tree.
 | `changed` | [changed.py](dev/changed/changed.py) | The packages that a change touches, which CI checks. |
 | `translations` | [translations.py](dev/translations/translations.py) | `make translations-update`, which writes the packages' catalogs from their code; `make translations`, how much of each language is translated; and, for `make validate`, the catalogs' check ([language](../packages/language/README.md)). |
 | `machine` | [machine.py](dev/machine.py) | `make disk`, `vm`, `ssh`, `devices`, `update-vm`, `publish`: the VMs, which the system tests run on too, from testkit ([machines.py](../testkit/machines.py)); [vm-devices.rules](../testkit/vm-devices.rules) lets a VM borrow this computer's cameras and Bluetooth radios ([Devices](#devices)). |
-| `sync` | [sync.py](dev/sync/sync.py) | `make sync`, `unsync`, and `watch` ([watch.sh](dev/sync/watch.sh)): installs this tree's features into a running ShapeBit; [apply.sh](dev/sync/apply.sh) is what it runs as root there. |
+| `sync` | [sync.py](dev/sync/sync.py) | `make sync`, `unsync`, and `watch` ([watch.sh](dev/sync/watch.sh)): installs this tree's features into a running ShapeBit; [apply.py](dev/sync/apply.py) is what it runs as root there. |
 | `simulate` | [simulator/](dev/simulator/README.md) | `make simulate`: the tree's desktop in a window, on fake system services. |
 | `setup` | [setup/](dev/setup/setup.py) | Prepares this computer, after [install.sh](dev/setup/install.sh) (Bash, as Python may be missing), which installs what the host lacks, clones the repository, and installs the [sbd launcher](dev/setup/sbd): chooses the engine (kept in the untracked `local.mk`), and, asking first, installs the VM devices' rule and the development image. `make setup` runs install.sh on the host. |
 | `e2e` | [e2e.py](dev/e2e/e2e.py) | `make test-e2e`, the end-to-end tests ([e2e](../e2e/README.md)), and `e2e needle`, which makes their needles. |
@@ -228,7 +228,7 @@ reloads its files in place (`shell.service`), the compositor its
 configuration (a drop-in for UWSM's `wayland-wm@.service`). A service that a
 feature only extends with a drop-in, such as the login screen or
 systemd-homed, only reloads, as restarting it would end people's sessions; a
-new service starts with the next session. Nothing in `apply.sh` names a
+new service starts with the next session. Nothing in `apply.py` names a
 feature: a feature's units say how it takes a change.
 
 On this computer, `make sync` reaches the system through the engine, which is

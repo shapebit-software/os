@@ -29,7 +29,7 @@ def test_the_archive_holds_only_each_features_usr_owned_by_root(tmp_path):
 
 
 def test_the_archive_lists_what_each_feature_requires(tmp_path):
-    # So that apply.sh also refreshes the shell when Themes changes.
+    # So that apply.py also refreshes the shell when Themes changes.
     (tmp_path / "shell/usr/share").mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(sync.archive(tmp_path))) as tar:
         assert tar.extractfile("shell/requires").read() == b"themes\nlanguage\nfonts\n"
@@ -45,28 +45,28 @@ def test_a_feature_requires_what_its_spec_requires():
 def test_the_vm_is_reached_over_ssh_as_root(monkeypatch, tmp_path):
     monkeypatch.setenv("BUILD", str(tmp_path))
     monkeypatch.setenv("MACHINE", "vm")
-    argv = sync.command("echo hi")
+    argv = sync.command(["python3", "-c", "print('hi')"])
     assert argv[0] == "ssh" and "root@127.0.0.1" in argv
-    assert argv[-1] == "bash -c 'echo hi'"
+    assert argv[-1] == "python3 -c 'print('\"'\"'hi'\"'\"')'"
 
 
 def test_this_computer_is_reached_through_the_engine_in_its_namespaces(monkeypatch):
     monkeypatch.setenv("MACHINE", "local")
     monkeypatch.setenv("ENGINE", "podman")
     monkeypatch.setenv("DEV_IMAGE", "localhost/shapebit-dev")
-    argv = sync.command("echo hi")
+    argv = sync.command(["python3", "-c", "1"])
     assert argv[:2] == ["podman", "run"] and "--pid=host" in argv
-    assert argv[-7:] == ["nsenter", "--target", "1", "--all", "bash", "-c", "echo hi"]
+    assert argv[-7:] == ["nsenter", "--target", "1", "--all", "python3", "-c", "1"]
 
 
 def test_the_simulator_is_reached_through_the_engine(monkeypatch):
     monkeypatch.setenv("MACHINE", "simulator")
     monkeypatch.setenv("ENGINE", "sudo podman")
-    argv = sync.command("echo hi")
-    assert argv == ["sudo", "podman", "exec", "-i", sync.SIMULATOR, "bash", "-c", "echo hi"]
+    argv = sync.command(["python3", "-c", "1"])
+    assert argv == ["sudo", "podman", "exec", "-i", sync.SIMULATOR, "python3", "-c", "1"]
 
 
 def test_another_machine_is_refused(monkeypatch):
     monkeypatch.setenv("MACHINE", "laptop")
     with pytest.raises(SystemExit):
-        sync.command("echo hi")
+        sync.command(["true"])
