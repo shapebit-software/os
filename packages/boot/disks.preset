@@ -1,0 +1,12 @@
+# The disks the installer makes are a GPT disk with a LUKS root and a home
+# per person. The services that Fedora's presets enable for other disks stay
+# off: LVM, RAID, Clevis's unlocking over the network, and NFS.
+disable lvm-devices-import.path
+disable lvm-devices-import.service
+disable lvm2-monitor.service
+disable lvm2-lvmpolld.socket
+disable dm-event.socket
+disable mdmonitor.service
+disable raid-check.timer
+disable clevis-luks-askpass.path
+disable nfs-client.target

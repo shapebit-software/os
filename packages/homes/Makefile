@@ -26,4 +26,5 @@ install: ## Install into DESTDIR
 	install -Dm755 sizes/home-sizes $(usr)/libexec/home-sizes
 	install -Dm644 -t $(systemd)/system sizes/home-sizes.service sizes/home-sizes.timer
 	install -Dm644 sizes/user-sizes.conf $(systemd)/system/user@.service.d/10-home-sizes.conf
+	install -Dm644 homes.preset $(systemd)/system-preset/50-homes.preset
 	install -Dm644 sizes/home-sizes.preset $(systemd)/system-preset/50-home-sizes.preset

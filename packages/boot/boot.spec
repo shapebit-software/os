@@ -62,6 +62,7 @@ install -Dm644 %{signed_dir}/enroll-this-key.cer %{buildroot}%{_datadir}/secureb
 %{_prefix}/lib/dracut/small-initrd.conf
 %{_prefix}/lib/composefs/
 %{_prefix}/lib/systemd/boot/efi/systemd-bootx64.efi.signed
+%{_prefix}/lib/systemd/system-preset/50-disks.preset
 %{_libexecdir}/esp-shim
 %{_libexecdir}/computer-key
 %{_datadir}/polkit-1/actions/software.shapebit.computer-key.policy

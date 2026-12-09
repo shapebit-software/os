@@ -1,0 +1,3 @@
+# People's accounts are systemd-homed's: sssd, for directories of users,
+# which Fedora's presets enable, has nothing to do.
+disable sssd.service

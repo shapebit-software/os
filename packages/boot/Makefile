@@ -32,6 +32,7 @@ install: ## Install into DESTDIR
 	# What the initrd holds, and systemd's NvPCRs, which only it initializes.
 	install -Dm644 initrd.conf $(usr)/lib/dracut/dracut.conf.d/90-initrd.conf
 	install -Dm644 small-initrd.conf $(usr)/lib/dracut/small-initrd.conf
+	install -Dm644 disks.preset $(usr)/lib/systemd/system-preset/50-disks.preset
 	install -Dm755 nvpcr-module.sh $(usr)/lib/dracut/modules.d/90nvpcr/module-setup.sh
 	install -Dm644 setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
 	install -Dm755 esp-shim $(usr)/libexec/esp-shim

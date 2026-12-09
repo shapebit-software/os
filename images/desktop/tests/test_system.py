@@ -141,14 +141,13 @@ def test_every_unit_that_shapebits_presets_enable_is_enabled(sh):
     assert {unit for unit, state in states.items() if state != "enabled"} == set()
 
 
-@pytest.mark.parametrize(
-    "unit",
-    ["sshd.service", "avahi-daemon.service", "avahi-daemon.socket", "sssd.service", "lvm2-monitor.service",
-     "mdmonitor.service", "raid-check.timer", "clevis-luks-askpass.path", "nfs-client.target"],
-)
-def test_unit_that_shapebit_does_not_use_is_disabled(sh, unit):
-    # Fedora's presets enable them (images/desktop/Containerfile).
-    assert sh(f"systemctl is-enabled {unit} || true").strip() == "disabled"
+def test_every_unit_that_shapebits_presets_disable_is_disabled(sh):
+    # Fedora's presets enable them; the packages that know ShapeBit does not
+    # use them disable them (network, homes, boot).
+    units = sh("sed -n 's/^disable //p' /usr/lib/systemd/system-preset/50-*.preset").split()
+    assert {"sshd.service", "avahi-daemon.socket", "sssd.service", "lvm2-monitor.service", "nfs-client.target"} <= set(units)
+    states = dict(zip(units, sh(f"systemctl is-enabled {' '.join(units)} || true").split()))
+    assert {unit for unit, state in states.items() if state != "disabled"} == set()
 
 
 def test_fedoras_boot_loader_update_is_masked(host):

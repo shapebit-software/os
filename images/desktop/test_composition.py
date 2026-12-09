@@ -33,3 +33,14 @@ def test_the_medium_names_the_installer_and_only_packages_that_exist():
     packages = {p.parent.name for p in PACKAGES.glob("*/*.spec")}
     medium = required(IMAGES / "medium/medium.spec")
     assert "installer" in medium and medium <= packages | subpackages()
+
+
+def test_the_packages_presets_say_each_unit_once():
+    # The image build applies every enable and disable line
+    # (images/desktop/Containerfile): a unit both enabled and disabled would
+    # take whichever preset file sorts first.
+    lines = [line.split() for preset in PACKAGES.glob("**/*.preset")
+             for line in preset.read_text().splitlines() if line.strip() and not line.startswith("#")]
+    assert {verb for verb, *_ in lines} <= {"enable", "disable"}
+    units = [unit for _, unit in lines]
+    assert len(units) == len(set(units))

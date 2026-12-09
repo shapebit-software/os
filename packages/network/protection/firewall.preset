@@ -1,2 +1,9 @@
 enable firewall.service
 enable firewall-ssh.service
+# Nothing else listens on the network, though Fedora's presets enable it:
+# sshd, which test machines start with the credential ssh.listen
+# (systemd-ssh-generator) instead, and avahi, which tells the network the
+# computer's name and services.
+disable sshd.service
+disable avahi-daemon.service
+disable avahi-daemon.socket
