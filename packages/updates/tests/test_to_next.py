@@ -19,7 +19,13 @@ def test_os_update_reports_the_staged_build(sh, setting, state, publish, running
     sh(f"printf '[[registry]]\\nlocation = \"%s\"\\ninsecure = true\\n' {ref.split('/', 1)[0]} "
        ">/etc/containers/registries.conf.d/50-dev-registry.conf")
     sh("bootc switch --quiet %s", ref)
-    assert check_for_update() == f"ready {setting('NEXT_VERSION')}"
+    # The installed system follows ShapeBit's image, so os-update would check
+    # the update metadata (test_metadata.py); here it follows the tag instead.
+    sh(f"printf 'image = \"%s\"\\n' {ref.rsplit(':', 1)[0]} >/etc/os-update.conf")
+    try:
+        assert check_for_update() == f"ready {setting('NEXT_VERSION')}"
+    finally:
+        sh("rm -f /etc/os-update.conf")
     assert running() == original, "os-update must not restart the system"
 
 
