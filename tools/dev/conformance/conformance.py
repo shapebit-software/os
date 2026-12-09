@@ -157,7 +157,9 @@ def license_problems(feature):
     if root is None:
         return [f"{feature.name}: no REUSE.toml above it gives its files their licenses"]
     notices = declared_paths(feature, "NOTICES")
-    contents = [p.relative_to(root).as_posix() for p in sources(feature)
+    # Its programs count as their Rust sources, which it installs compiled.
+    compiled = [p for p in source_files(feature) if p.suffix == ".rs"]
+    contents = [p.relative_to(root).as_posix() for p in [*sources(feature), *compiled]
                 if not is_notice(feature, p, notices)]
     if not contents:
         return []

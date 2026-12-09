@@ -90,6 +90,18 @@ def test_a_converted_file_counts_for_licenses_not_for_installing(tmp_path):
     assert conformance.problems(feature) == ["demo.spec: License names MIT; its files are CC-BY-SA-4.0"]
 
 
+def test_a_program_counts_for_licenses_as_its_rust_sources(tmp_path):
+    feature = tmp_path / "demo"
+    (feature / "program").mkdir(parents=True)
+    (feature / "program" / "main.rs").write_text("fn main() {}\n")
+    (feature / "demo.service").write_text("[Service]\nExecStart=/usr/libexec/demo\n")
+    (feature / "demo.spec").write_text("Name: shapebit-demo\nLicense: MIT\n")
+    (feature / "Makefile").write_text("install:\n\tinstall -Dm644 demo.service $(DESTDIR)/usr/lib/systemd/user/demo.service\n")
+    (tmp_path / "REUSE.toml").write_text('version = 1\n[[annotations]]\npath = "**"\nSPDX-License-Identifier = "GPL-3.0-or-later"\n'
+                                         '[[annotations]]\npath = ["demo/Makefile", "demo/*.service"]\nSPDX-License-Identifier = "MIT"\n')
+    assert conformance.license_problems(feature) == ["demo.spec: License names MIT; its files are GPL-3.0-or-later AND MIT"]
+
+
 def test_an_imported_qml_module_not_required_is_found(tmp_path):
     (tmp_path / "theme" / "src" / "Theme").mkdir(parents=True)
     (tmp_path / "theme" / "src" / "Theme" / "qmldir").write_text("module Theme\n")

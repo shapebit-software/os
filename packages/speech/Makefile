@@ -14,6 +14,8 @@ libexec  := $(usr)/libexec/desktop
 
 CARGO_TARGET_DIR ?= target
 export CARGO_TARGET_DIR
+# What the engine's build reads the C APIs of sherpa-onnx and ONNX Runtime through (engine/build.rs).
+BUILD_ONLY := engine/models.h
 # The programs installed: those built here, or built already, as rpmbuild's
 # (speech.spec).
 PROGRAMS ?= $(CARGO_TARGET_DIR)/release
