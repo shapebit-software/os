@@ -3,6 +3,7 @@ on from a terminal, runs in its sandbox within its scope's limits, and the
 shell hears it without an error. Only capture's programs see the screen: grim
 does, and the same program under another name does not."""
 
+import shlex
 import sys
 
 from testapi import *
@@ -31,6 +32,14 @@ def scope():
     return next((line.split()[0] for line in units.splitlines() if f"Extension {EXAMPLE}" in line), "")
 
 
+def top_rows_lit(path):
+    """How many bytes of a PPM's top 40 rows are not black: the bar and the
+    wallpaper there, unless the capture was refused."""
+    script = ("import sys; d = open(sys.argv[1], 'rb').read(); h = d.split(b'\\n', 3); "
+              "w = int(h[1].split()[0]); print(sum(1 for b in h[3][:w * 3 * 40] if b))")
+    return int(sut.run(f"python3 -c {shlex.quote(script)} {path}"))
+
+
 def run(self):
     folder = f"{home()}/.local/share/desktop/extensions"
     sut.as_owner(f"mkdir -p {folder} && ln -sfn /usr/share/desktop/extension-example {folder}/{EXAMPLE}"
@@ -52,11 +61,13 @@ def run(self):
     assert "Extensions: " not in shell, [line for line in shell.splitlines() if "Extensions: " in line]
 
     # The screen: grim, which capture runs, sees it; a copy of it does not.
+    # Hyprland answers a refused capture with a frame of its own, black but
+    # for a notice in the middle, so the copy succeeds and sees nothing.
     display = owner_env()["WAYLAND_DISPLAY"]
-    allowed = sut.as_owner(f"WAYLAND_DISPLAY={display} grim /tmp/allowed.png && echo seen || echo refused", False)
-    assert "seen" in allowed, allowed
+    sut.as_owner(f"WAYLAND_DISPLAY={display} grim -t ppm /tmp/allowed.ppm")
     sut.as_owner("cp /usr/bin/grim /tmp/notgrim")
-    denied = sut.as_owner(f"WAYLAND_DISPLAY={display} /tmp/notgrim /tmp/denied.png && echo seen || echo refused", False)
-    assert "refused" in denied, denied
-    sut.as_owner(f"HOME={home()} desktop-extensions disable {EXAMPLE} && rm -f /tmp/allowed.png /tmp/notgrim")
+    sut.as_owner(f"WAYLAND_DISPLAY={display} /tmp/notgrim -t ppm /tmp/denied.ppm")
+    assert top_rows_lit("/tmp/allowed.ppm") > 0, "grim saw nothing"
+    assert top_rows_lit("/tmp/denied.ppm") == 0, "a copy of grim saw the screen"
+    sut.as_owner(f"HOME={home()} desktop-extensions disable {EXAMPLE} && rm -f /tmp/allowed.ppm /tmp/denied.ppm /tmp/notgrim")
     sut.wait_for(lambda: scope() == "", 30)
