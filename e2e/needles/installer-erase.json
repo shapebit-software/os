@@ -1,14 +1,14 @@
 {
   "area": [
     {
-      "xpos": 552,
-      "ypos": 557,
-      "width": 260,
-      "height": 38,
+      "xpos": 556,
+      "ypos": 553,
+      "width": 252,
+      "height": 40,
       "type": "match",
       "click_point": {
-        "xpos": 130,
-        "ypos": 19
+        "xpos": 126,
+        "ypos": 20
       }
     }
   ],
