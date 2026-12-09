@@ -85,8 +85,10 @@ def run(self):
     sut.wait_for(lambda: mode() == "", 15)
 
     # Held, Super is no tap: it would listen, and nothing opens.
+    # The notice goes after 4 s (Assistant.qml), so the machine itself looks:
+    # one SSH round trip can take longer.
     hold_key("super")
-    sut.wait_for(lambda: sut.as_owner(CALL + "notice").strip() == "Needs a download", 15)
+    sut.as_owner(f"timeout 15 sh -c 'until [ \"$({CALL}notice)\" = \"Needs a download\" ]; do sleep 0.2; done'")
     release_key("super")
     wait_still_screen(1)
     assert mode() == ""
