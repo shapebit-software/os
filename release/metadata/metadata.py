@@ -4,7 +4,8 @@ digest, with its version, the oldest release that may still run, and its PCR
 key; and the handover images that move a disk from one PCR key to the next
 (images/README.md#rotation), handover-KEY.efi, each naming the key it moves
 to. The root
-key signs root.json, offline; the release key signs targets.json, as a release
+keys sign root.json, offline, each alone enough, so that one lost key isn't
+the end of updates; the release key signs targets.json, as a release
 is promoted or undone; the renewal key signs snapshot.json and timestamp.json,
 which expire within days, so that a computer notices when nobody re-signs
 them, as when someone hides a newer release. Runs where python-tuf is
@@ -17,6 +18,9 @@ Usage: metadata.py root ROOT_KEY RELEASE_PUBLIC RENEWAL_PUBLIC DIR
            name a release in DIR's files and sign them; --undo allows an older one; KEY, its PCR key
        metadata.py handover DIR RELEASE_KEY RENEWAL_KEY FILE FROM TO
            name DIR's handover image FILE, from the PCR key FROM to TO, and sign the files
+       metadata.py rotate DIR ROOT_PUBLIC... --release=RELEASE_PUBLIC --renewal=RENEWAL_PUBLIC --sign=ROOT_KEY...
+           the next root.json in DIR, N.root.json, trusting these keys, valid for a year again, signed with
+           each ROOT_KEY, asking its passphrase; the old root's keys and the new root's must sign it
        metadata.py refresh DIR RENEWAL_KEY
            re-sign DIR's snapshot.json and timestamp.json, which expire
        metadata.py check URL ROOT
@@ -68,6 +72,38 @@ def new_root(root_public, release_public, renewal_public, at):
                       ("snapshot", renewal_public), ("timestamp", renewal_public)):
         root.add_key(key, role)
     return Metadata(root)
+
+
+def latest_root(directory):
+    """DIRECTORY's newest N.root.json."""
+    paths = sorted(pathlib.Path(directory).glob("*.root.json"), key=lambda path: int(path.name.split(".")[0]))
+    if not paths:
+        raise ValueError(f"no root.json in {directory}")
+    return load(paths[-1], Root)
+
+
+def rotate(directory, root_signers, root_publics, release_public, renewal_public, at=None):
+    """The next root.json in DIRECTORY, trusting ROOT_PUBLICS, any one of
+    which may sign the next, and the release and renewal keys, valid for a
+    year from AT; signed with ROOT_SIGNERS, which must include a key of the
+    current root and one of the new: computers check both, so a root key
+    that is no longer trusted can't sign the next. Returns its version and
+    the roles whose keys changed, which need their files signed again."""
+    directory, at = pathlib.Path(directory), at or now()
+    current = latest_root(directory)
+    root = Root(version=current.signed.version + 1, expires=expires("root", at), consistent_snapshot=False)
+    for key in root_publics:
+        root.add_key(key, "root")
+    for role, key in (("targets", release_public), ("snapshot", renewal_public), ("timestamp", renewal_public)):
+        root.add_key(key, role)
+    metadata = Metadata(root)
+    for root_signer in root_signers:
+        metadata.sign(root_signer, append=True)
+    current.verify_delegate(Root.type, metadata)
+    metadata.verify_delegate(Root.type, metadata)
+    metadata.to_file(str(directory / f"{root.version}.root.json"), SERIALIZER)
+    return root.version, [role for role in ("targets", "snapshot", "timestamp")
+                          if set(current.signed.roles[role].keyids) != set(root.roles[role].keyids)]
 
 
 def load(path, kind):
@@ -210,6 +246,16 @@ def main(command=None, *args):
     elif command == "handover" and len(args) == 6:
         directory, release_key, renewal_key, file, from_key, to_key = args
         handover(directory, signer(read(release_key)), signer(read(renewal_key)), file, from_key, to_key)
+    elif command == "rotate":
+        values = lambda flag: [arg.split("=", 1)[1] for arg in args if arg.startswith(f"--{flag}=")]  # noqa: E731
+        directory, *root_publics = [arg for arg in args if not arg.startswith("--")] or [None]
+        release_public, renewal_public, root_keys = values("release"), values("renewal"), values("sign")
+        if not root_publics or len(release_public) != 1 or len(renewal_public) != 1 or not root_keys:
+            sys.exit(__doc__)
+        root_signers = [signer(read(key), getpass.getpass(f"Passphrase of {key}: ").encode()) for key in root_keys]
+        version, changed = rotate(directory, root_signers, [public_key(read(path)) for path in root_publics],
+                                  public_key(read(release_public[0])), public_key(read(renewal_public[0])))
+        print(json.dumps({"version": version, "changed": changed}))
     elif command == "refresh" and len(args) == 2:
         refresh(args[0], signer(read(args[1])))
     elif command == "check" and len(args) == 2:

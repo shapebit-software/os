@@ -87,3 +87,34 @@ def test_a_handover_image_is_uploaded_before_the_files_that_name_it(commands, mo
     publish.handover(image, "k1", "k2")
     assert ("sign", "handover") in commands
     assert uploads == ["handover-k1.efi", "targets.json", "snapshot.json", "timestamp.json"]
+
+
+def root_file(version, targets):
+    roles = {role: {"keyids": [key], "threshold": 1} for role, key in
+             (("root", "r"), ("targets", targets), ("snapshot", "n"), ("timestamp", "n"))}
+    return json.dumps({"signed": {"_type": "root", "version": version, "roles": roles}})
+
+
+@pytest.mark.parametrize("targets, checked", [("t", True), ("t2", False)])
+def test_the_next_root_is_published_and_checked_unless_a_files_key_changed(monkeypatch, tmp_path, targets, checked):
+    keys = tmp_path / "keys"
+    keys.mkdir()
+    for name in ("release-root.key", "release-root.pub", "release-root-2.key", "release-root-2.pub"):
+        (keys / name).write_text(name)
+    signed, uploads, checks = [], [], []
+    monkeypatch.setattr(publish, "build_image", lambda: None)
+    monkeypatch.setattr(publish, "download", lambda work: (pathlib.Path(work) / "1.root.json").write_text(root_file(1, "t")))
+
+    def metadata(work, command, *args, **kwargs):
+        signed.append(args)
+        (pathlib.Path(work) / "2.root.json").write_text(root_file(2, targets))
+
+    monkeypatch.setattr(publish, "metadata", metadata)
+    monkeypatch.setattr(publish, "upload", lambda work, names: uploads.extend(names))
+    monkeypatch.setattr(publish, "check", lambda: checks.append(True))
+    publish.rotate(keys)
+    [args] = signed
+    assert {arg for arg in args if arg.startswith("--sign=")} == \
+        {"--sign=/files/release-root.key", "--sign=/files/release-root-2.key"}
+    assert uploads == ["2.root.json"]
+    assert bool(checks) is checked

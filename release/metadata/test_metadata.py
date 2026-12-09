@@ -179,3 +179,41 @@ def test_the_command_line_takes_undo_and_the_pcr_key_in_any_order(monkeypatch):
                       {"pcr_key": "k2"})]
     with pytest.raises(SystemExit):
         metadata.main("name", "dir", "release.key", "renewal.key", DIGEST, "1834", "202612071200", "--other")
+
+
+def rotate(directory, signers, roots, release, renewal):
+    return metadata.rotate(directory, signers, [key.public_key for key in roots], release.public_key,
+                           renewal.public_key)
+
+
+def test_a_second_root_key_is_trusted_through_the_next_root(published, keys):
+    second = CryptoSigner.generate_ed25519()
+    assert rotate(published, [keys["root"], second], [keys["root"], second], keys["release"], keys["renewal"]) \
+        == (2, [])
+    name(published, keys)
+    assert check(published)["digest"] == DIGEST
+    # Either root key alone signs the root after.
+    assert rotate(published, [second], [second], keys["release"], keys["renewal"]) == (3, [])
+    assert check(published)["digest"] == DIGEST
+
+
+def test_a_root_that_the_current_root_keys_did_not_sign_is_refused(published, keys):
+    other = CryptoSigner.generate_ed25519()
+    with pytest.raises(exceptions.UnsignedMetadataError):
+        rotate(published, [other], [other], keys["release"], keys["renewal"])
+    with pytest.raises(exceptions.UnsignedMetadataError):
+        rotate(published, [keys["root"]], [other], keys["release"], keys["renewal"])
+    assert not (published / "2.root.json").exists()
+
+
+def test_after_a_new_release_key_only_its_signature_names_a_release(published, keys):
+    # The emergency brake: the leaked release key named a release; the root
+    # keys trust a new one, which names the release before again.
+    name(published, keys, version="202612071200")
+    name(published, keys, digest=OLDER, version="202612141200")
+    new = CryptoSigner.generate_ed25519()
+    assert rotate(published, [keys["root"]], [keys["root"]], new, keys["renewal"]) == (2, ["targets"])
+    with pytest.raises(exceptions.UnsignedMetadataError):
+        check(published)
+    metadata.name(published, new, keys["renewal"], DIGEST, 1834, "202612071200", undo=True)
+    assert check(published)["digest"] == DIGEST

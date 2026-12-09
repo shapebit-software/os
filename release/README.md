@@ -92,9 +92,11 @@ The update metadata's keys, Ed25519, made by `make release-key`
 ([keys.sh](keys.sh)), each a file on the runner only while metadata.py signs
 ([test_workflows.py](../.github/test_workflows.py)):
 
-- **The root key**, `release-root.key`, encrypted with a passphrase, signs
-  only `root.json`, which says which keys sign the rest. It stays offline,
-  with its passphrase kept apart.
+- **The root keys**, `release-root.key` and `release-root-2.key`, each
+  encrypted with a passphrase, sign only `root.json`, which says which keys
+  sign the rest; either alone is enough, so that one lost key isn't the end
+  of updates. They stay offline, apart from each other, with their
+  passphrases kept apart too.
 - **The release key**, the secret `RELEASE_KEY` of **Release**, signs
   `targets.json`: the release that Promote and Undo name. If it leaks, its
   holder can name any image in `ghcr.io/shapebit-software/desktop`, which
@@ -153,8 +155,45 @@ Once, before the first Release that names a release:
    it; Candidate drafts no release without it, as computers without it
    could never update.
 
-A new root (version 2, signed by the old root key and the new one, to replace
-a key or before a year runs out) isn't automated yet.
+### A new root
+
+`root.json` expires after a year, and it is what replaces a key. `release/release.py
+metadata-rotate KEYS_DIR`, with `GH_REPO`, `GH_TOKEN` and `ENGINE`, signs
+the next one, `N.root.json`, trusting the root keys in `KEYS_DIR`
+(`release-root*.pub`) and its `release.pub` and `renewal.pub`, with every
+root key there, each asking its passphrase, and publishes it. Computers
+take it only if a key of the root they trust signed it, and a key of the new
+one: to drop a root key, remove its files from `KEYS_DIR` first; to add one,
+put it there (`make release-key` makes `release-root-2.key` where it is
+missing). The image keeps shipping the first root; computers walk from it.
+
+A new release or renewal key signs nothing yet: computers refuse
+`targets.json`, or the files that say the metadata is current, until the
+next promote or undo (`RELEASE_KEY`), or refresh (`RENEWAL_KEY`), signs them
+with the new key; replace the secret first.
+
+### Emergency brake
+
+Computers stage a release only a day after they first find it
+([packages/updates](../packages/updates/README.md#update-metadata)): a
+day to notice a change to the release `update-metadata` that no Release
+run made. If it names a release that nobody released, someone has the
+release key, and its environment's other secrets:
+
+1. Make new release and renewal keys (move the old `release.key`,
+   `renewal.key` and their `.pub` away, then `make release-key`), and
+   replace the secrets `RELEASE_KEY` and `RENEWAL_KEY`.
+2. `release/release.py metadata-rotate KEYS_DIR`: computers stop trusting
+   the old keys.
+3. Run Undo, which names the release before with the new key; every
+   computer that hasn't staged the stranger yet never will, and those that
+   did drop it.
+4. Look for what else the leak reached ([images](../images/README.md#keys)).
+
+The drill: once a release cycle, on the update test's metadata, steps 2–3
+with throwaway keys
+([test_metadata.py](metadata/test_metadata.py)'s
+`test_after_a_new_release_key_only_its_signature_names_a_release`).
 
 ## Planned
 

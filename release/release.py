@@ -8,6 +8,8 @@ command line.
 Usage, for developers and image builds:
   release.py metadata-root ROOT_KEY RELEASE_PUBLIC RENEWAL_PUBLIC
                                                  the first root of the update metadata, once, by a person
+  release.py metadata-rotate KEYS_DIR           the next root of the update metadata, by a person: trusting KEYS_DIR's
+                                                 root keys, release.pub and renewal.pub, signed with its root keys
   release.py pull-medium REF MEDIUM           a published medium, with its record, checked
   release.py sbom IMAGE DIR                      IMAGE's SBOM, in SPDX, into DIR
 
@@ -58,6 +60,7 @@ COMMANDS = {
     "refresh": (0, None, publish.refresh),
     "handover": (3, None, publish.handover),
     "metadata-root": (3, None, publish.root),
+    "metadata-rotate": (1, None, publish.rotate),
     "prune": (0, "--dry-run", desktop.prune),
     "latest": (2, None, medium.latest),
     "medium": (4, None, medium.push),

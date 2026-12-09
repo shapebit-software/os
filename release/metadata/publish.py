@@ -164,6 +164,44 @@ def handover(file, from_key, to_key):
     check()
 
 
+def roots(work):
+    """WORK's N.root.json files, oldest first."""
+    return sorted(pathlib.Path(work).glob("*.root.json"), key=lambda path: int(path.name.split(".")[0]))
+
+
+def rotate(keys_dir):
+    """The next root.json, published: trusting each root key in KEYS_DIR
+    (release-root*.pub), and its release.pub and renewal.pub, and signed with
+    each root key there (release-root*.key), which ask their passphrases.
+    The current root's keys and the new root's must be among them. Also the
+    yearly renewal, as root.json expires. A new release or renewal key
+    signs nothing yet: the next promote, undo or refresh signs with it."""
+    keys_dir = pathlib.Path(keys_dir)
+    publics, private = sorted(keys_dir.glob("release-root*.pub")), sorted(keys_dir.glob("release-root*.key"))
+    if not publics or not private:
+        sys.exit(f"error: no root keys in {keys_dir} (release-root*.pub, release-root*.key)")
+    build_image()
+    with tempfile.TemporaryDirectory() as work:
+        download(work)
+        before = roots(work)[-1]
+        metadata(work, "rotate", "/work", *(f"/files/{path.name}" for path in publics),
+                 "--release=/files/release.pub", "--renewal=/files/renewal.pub",
+                 *(f"--sign=/files/{path.name}" for path in private),
+                 files=(*publics, *private, keys_dir / "release.pub", keys_dir / "renewal.pub"),
+                 interactive=sys.stdin.isatty())
+        after = roots(work)[-1]
+        upload(work, [after.name])
+        keyids = lambda path: {role: set(value["keyids"]) for role, value in  # noqa: E731
+                               json.loads(path.read_text())["signed"]["roles"].items() if role != "root"}
+        changed = [role for role, ids in keyids(after).items() if keyids(before)[role] != ids]
+    log(f"Published {after.name}")
+    if changed:
+        log(f"The keys of {', '.join(sorted(changed))} changed: computers refuse the files they signed until "
+            "a promote, undo (RELEASE_KEY) or refresh (RENEWAL_KEY) signs them with the new keys")
+    else:
+        check()
+
+
 def refresh():
     """snapshot.json and timestamp.json, re-signed, valid for days again:
     the daily job. Nothing to do before the first release is named."""
