@@ -30,6 +30,7 @@ class FakeBootc:
         self.booted, self.staged, self.rollback_, self.queued = booted, staged, rollback, queued
         self.slot = "k1"
         self.calls = []
+        self.log = None
 
     def status(self):
         return {"booted": self.booted, "staged": self.staged, "rollback": self.rollback_, "queued": self.queued,
@@ -53,6 +54,10 @@ class FakeBootc:
 
     def free_esp(self):
         self.calls.append(("free_esp",))
+
+    def drop_rollback(self):
+        self.calls.append(("drop_rollback",))
+        self.rollback_, self.queued = None, False
 
     def slot_key(self):
         return self.slot
@@ -114,6 +119,26 @@ def test_an_undo_to_the_previous_release_starts_it_next():
 def test_going_back_that_the_person_chose_is_left_to_the_restart():
     bootc = FakeBootc(booted=A, rollback=C, queued=True)
     assert os_update.follow(bootc, IMAGE, target(A)) == ("back", "")
+    assert bootc.calls == []
+
+
+@pytest.mark.parametrize("version, minimum, dropped", [
+    ("202612011200", "202612081200", True),   # below the minimum
+    ("202612081200", "202612081200", False),  # at the minimum
+    ("202612011200", "", False),              # no minimum
+    ("", "202612081200", False),              # a version this computer never learned
+])
+def test_a_previous_release_below_the_minimum_is_deleted(tmp_path, version, minimum, dropped):
+    records = os_update.Records(tmp_path)
+    records.remember(C, version)
+    bootc = FakeBootc(booted=A, rollback=C, queued=True)
+    os_update.drop_below_minimum(bootc, records, target(B, "202612081200", minimum))
+    assert bootc.calls == ([("drop_rollback",)] if dropped else [])
+
+
+def test_without_a_previous_release_nothing_is_deleted(tmp_path):
+    bootc = FakeBootc(booted=A)
+    os_update.drop_below_minimum(bootc, os_update.Records(tmp_path), target(B, minimum="202612081200"))
     assert bootc.calls == []
 
 

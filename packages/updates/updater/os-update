@@ -16,7 +16,8 @@ os-update.tmpfiles; written in place, so the shell's watch on it holds):
 checking, current, skipped (a metered connection), ready (with the version),
 back (the previous release starts next), or failed (with the reason); and
 whether going back is possible: a previous release is there, and the metadata
-allows it: not below its minimum, nor newer than the release it names.
+allows it: not below its minimum, nor newer than the release it names. A
+previous release below the minimum is deleted, boot entry included.
 
 When the release that starts next has its PCR values signed with another PCR
 key than the disk's TPM2 slot trusts, it puts the handover images that the
@@ -159,6 +160,16 @@ class Bootc:
 
     def rollback(self):
         self.run("bootc", "rollback")
+
+    def drop_rollback(self):
+        """Delete the previous release: its boot entry, its boot image and
+        what only it uses (bootc 1.17's hidden delete-deployment, by the
+        composefs verity)."""
+        rollback = json.loads(self.run("bootc", "status", "--format=json", capture=True)) \
+            .get("status", {}).get("rollback") or {}
+        verity = (rollback.get("composefs") or {}).get("verity")
+        if verity:
+            self.run("bootc", "delete-deployment", verity)
 
     def drop_staged(self):
         """Drop the staged release, keeping the booted one first: the first
@@ -305,6 +316,18 @@ def fetch_target(updater):
             "minimum": custom.get("minimum", ""), "pcr_key": custom.get("pcr_key", "")}
 
 
+def drop_below_minimum(bootc, records, target):
+    """Delete the previous release when it is known to be below TARGET's
+    minimum, so that nobody starts it from the boot menu by mistake. A
+    person at the computer could still put its signed image back: only a
+    new PCR key revokes a release (packages/boot/README.md#a-new-pcr-key)."""
+    rollback = bootc.status()["rollback"]
+    version = records.version(rollback) if rollback else ""
+    if version and target["minimum"] and not at_least(version, target["minimum"]):
+        print(f"Removing {version}, which is below the minimum {target['minimum']}", file=bootc.log, flush=True)
+        bootc.drop_rollback()
+
+
 def follow(bootc, image, target):
     """Make the release TARGET names the one the next restart starts, as
     STATE and VERSION: current if it runs, ready if it starts next."""
@@ -419,6 +442,7 @@ def main(command):
                 target = fetch_target(updater)
                 records.target = target
                 records.remember(target["digest"], target["version"])
+                drop_below_minimum(bootc, records, target)
                 state, version = follow(bootc, settings["image"], target)
                 hand_over(bootc, updater, target, state)
             else:

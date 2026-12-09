@@ -1,6 +1,6 @@
 """The update metadata names the release (README.md#update-metadata): os-update
-stages the one it names, by digest, and drops a staged release it no longer
-names, as after an Undo. Signed here with a test key, served from this host,
+stages the one it names, by digest, drops a staged release it no longer
+names, as after an Undo, and deletes a previous release below its minimum. Signed here with a test key, served from this host,
 and trusted through /etc/os-update.conf, which is removed after, so that
 test_rollback.py follows the tag again. Runs after test_to_next.py, on the
 next build."""
@@ -23,7 +23,7 @@ TARGET = "desktop:latest"
 
 @pytest.fixture(scope="module")
 def metadata(tmp_path_factory, request, sh, setting, serve_build):
-    """name(digest, version): sign metadata naming the release of DIGEST,
+    """name(digest, version, minimum): sign metadata naming the release of DIGEST,
     one version on each time, served to the machine; os-update trusts it."""
     from tuf.api.metadata import Metadata, MetaFile, Root, Snapshot, TargetFile, Targets, Timestamp
 
@@ -54,11 +54,11 @@ def metadata(tmp_path_factory, request, sh, setting, serve_build):
 
     versions = iter(range(1, 100))
 
-    def name(digest, version):
+    def name(digest, version, minimum=""):
         n = next(versions)
         targets = Targets(version=n, expires=expires)
         targets.targets[TARGET] = TargetFile(
-            1234, {"sha256": digest.split(":")[1]}, TARGET, {"custom": {"version": version, "minimum": ""}})
+            1234, {"sha256": digest.split(":")[1]}, TARGET, {"custom": {"version": version, "minimum": minimum}})
         write("targets.json", targets)
         write("snapshot.json", Snapshot(version=n, expires=expires, meta={"targets.json": MetaFile(n)}))
         write("timestamp.json", Timestamp(version=n, expires=expires, snapshot_meta=MetaFile(n)))
@@ -72,7 +72,8 @@ def metadata(tmp_path_factory, request, sh, setting, serve_build):
 def releases(sh):
     def read():
         status = json.loads(sh("bootc status --format=json"))["status"]
-        return {name: (status.get(name) or {}).get("image", {}).get("imageDigest") for name in ("booted", "staged")}
+        return {name: (status.get(name) or {}).get("image", {}).get("imageDigest")
+                for name in ("booted", "staged", "rollback")}
 
     return read
 
@@ -85,7 +86,25 @@ def test_os_update_stages_the_release_the_metadata_names(request, metadata, sett
 
 
 def test_a_staged_release_the_metadata_no_longer_names_is_dropped(metadata, setting, check_for_update, releases):
-    booted = releases()["booted"]
-    metadata(booted, setting("NEXT_VERSION"))
+    before = releases()
+    metadata(before["booted"], setting("NEXT_VERSION"))
     assert check_for_update() == "current "
-    assert releases() == {"booted": booted, "staged": None}
+    assert releases() == {**before, "staged": None}
+
+
+def test_a_previous_release_below_the_minimum_is_deleted_with_its_boot_entry(metadata, setting, sh, check_for_update,
+                                                                            releases):
+    # The previous release is the installed build, which os-update ran on.
+    booted = releases()["booted"]
+    assert releases()["rollback"]
+    metadata(booted, setting("NEXT_VERSION"), minimum=setting("NEXT_VERSION"))
+    assert check_for_update() == "current "
+    assert releases() == {"booted": booted, "staged": None, "rollback": None}
+    assert not json.loads(sh("cat /run/os-update/status.json"))["previous"]
+    esp = "/run/os-update-test-esp"
+    sh(f"mkdir -p {esp} && mount /dev/disk/by-partlabel/esp {esp}")
+    try:
+        assert len(sh(f"ls {esp}/loader/entries/*.conf").split()) == 1
+        assert len(sh(f"ls {esp}/EFI/Linux/bootc/*.efi").split()) == 1
+    finally:
+        sh(f"umount {esp}")

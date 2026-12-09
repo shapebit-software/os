@@ -48,6 +48,12 @@ machine itself.
   withdrawn release is. os-update records each release's version by digest
   (`/var/lib/os-update/versions.json`), from `/usr/lib/os-release` for the
   one that runs and from the target for the one it stages.
+- A previous release that is known to be below the `minimum` is deleted,
+  boot entry, boot image and storage (`bootc delete-deployment`, hidden in
+  bootc 1.17), so that nobody starts it from the boot menu by mistake. It
+  doesn't revoke it: a person at the computer could put its signed boot
+  image back, and the TPM would unlock the disk for it. Only moving the disk
+  to a new PCR key does that ([packages/boot](../boot/README.md#a-new-pcr-key)).
 - Going back that is queued, by the person or for an Undo, is left to the
   restart.
 
