@@ -172,6 +172,9 @@ release-key: ## Generate the missing release keys once, in KEYS_DIR outside buil
 	KEYS_DIR=$(abspath $(KEYS_DIR)) SIGNING_KEY=release images/seal/keys.sh --release
 	KEYS_DIR=$(abspath $(KEYS_DIR)) release/keys.sh
 
+rotate-pcr-key: ## Keep KEYS_DIR's PCR key as the previous one and make a new one (images/README.md#rotation)
+	KEYS_DIR=$(abspath $(KEYS_DIR)) SIGNING_KEY=$(SIGNING_KEY) images/seal/keys.sh --rotate-pcr
+
 ifndef IN_DEV_IMAGE
 # On the host: the development image, then every other goal in it, all in one
 # run of make there; the VMs' windows on the host session's display, and
@@ -203,7 +206,7 @@ enter: development ## Open a shell in the development image
 setup: ## Prepare this computer: what it lacks, the sbd launcher, the engine, the VM devices' rule, the development image
 	$(if $(filter environment command,$(firstword $(origin ENGINE))),,env -u ENGINE) tools/dev/setup/install.sh $(if $(YES),--yes)
 
-GOALS := $(filter-out help help-all foundation development enter setup clean release-key,$(MAKECMDGOALS))
+GOALS := $(filter-out help help-all foundation development enter setup clean release-key rotate-pcr-key,$(MAKECMDGOALS))
 ifneq ($(GOALS),)
 .PHONY: $(GOALS)
 $(firstword $(GOALS)): development
@@ -259,7 +262,7 @@ KEYS := $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.key $(KEYS_DIR)/$(SIGNING_KEY)-sec
 
 .PHONY: desktop themes lint validate check test test-unit test-integration test-system test-system-image \
   test-system-medium test-system-update test-e2e publish medium rpm pull-medium \
-  disk vm devices update-vm sync unsync watch simulate shots medium-vm ssh update-builds release-key \
+  disk vm devices update-vm sync unsync watch simulate shots medium-vm ssh update-builds release-key rotate-pcr-key handover \
   translations translations-update
 
 desktop: $(DESKTOP_ARCHIVE) ## Build the desktop image with its signed UKI
@@ -341,6 +344,12 @@ test-system-image: $(call need,desktop) ## Build the image and run its system te
 
 publish: $(call need,desktop) ## Push the image to the local update registry
 	$(MACHINES) publish $(DESKTOP_ARCHIVE)
+
+handover: $(BUILD)/handover.efi ## Build the handover image, which moves disks from the previous PCR key to KEYS_DIR's (images/README.md#rotation)
+
+$(BUILD)/handover.efi: $(call need,desktop) $(KEYS) $(KEYS_DIR)/$(SIGNING_KEY)-pcr-previous.key images/handover/Containerfile \
+  images/handover/build.sh
+	images/handover/build.sh $(DESKTOP_IMAGE) $@
 
 medium: $(MEDIUM) ## Build the installer medium, which carries the desktop
 

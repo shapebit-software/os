@@ -137,15 +137,30 @@ def root(root_key, release_public, renewal_public):
     log(f"Wrote {TRUSTED_ROOT.relative_to(ROOT)}: commit it")
 
 
-def name(digest, length, version, minimum=None, undo=False):
-    """Name the release DIGEST, of VERSION, for computers to install."""
+def name(digest, length, version, minimum=None, undo=False, pcr_key=None):
+    """Name the release DIGEST, of VERSION, signed with PCR_KEY, for computers
+    to install."""
     build_image()
     with keys("release", "renewal") as paths, tempfile.TemporaryDirectory() as work:
         download(work)
         metadata(work, "name", "/work", "/files/release.key", "/files/renewal.key", digest, str(length), version,
                  *([minimum] if minimum else []), *(["--undo"] if undo else []),
-                 files=(paths["release"], paths["renewal"]))
+                 *([f"--pcr-key={pcr_key}"] if pcr_key else []), files=(paths["release"], paths["renewal"]))
         upload(work, SIGNED)
+    check()
+
+
+def handover(file, from_key, to_key):
+    """Publish the handover image FILE, from the PCR key FROM_KEY to TO_KEY
+    (images/README.md#rotation): the image, then the files that name it."""
+    build_image()
+    with keys("release", "renewal") as paths, tempfile.TemporaryDirectory() as work:
+        download(work)
+        image = pathlib.Path(work) / f"handover-{from_key}.efi"
+        image.write_bytes(pathlib.Path(file).read_bytes())
+        metadata(work, "handover", "/work", "/files/release.key", "/files/renewal.key", f"/work/{image.name}",
+                 from_key, to_key, files=(paths["release"], paths["renewal"]))
+        upload(work, [image.name, *SIGNED])
     check()
 
 

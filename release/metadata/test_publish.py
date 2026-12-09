@@ -73,3 +73,17 @@ def test_the_check_fails_after_its_attempts(monkeypatch):
     with pytest.raises(SystemExit, match="would not find"):
         publish.check(attempts=2, delay=0)
     assert len(attempts) == 2
+
+
+def test_a_handover_image_is_uploaded_before_the_files_that_name_it(commands, monkeypatch, tmp_path):
+    monkeypatch.setenv("RELEASE_KEY", "release")
+    monkeypatch.setenv("RENEWAL_KEY", "renewal")
+    monkeypatch.setattr(publish, "check", lambda: None)
+    monkeypatch.setattr(publish, "download", lambda work: None)
+    image = tmp_path / "handover.efi"
+    image.write_bytes(b"a handover image")
+    uploads = []
+    monkeypatch.setattr(publish, "upload", lambda work, names: uploads.extend(names))
+    publish.handover(image, "k1", "k2")
+    assert ("sign", "handover") in commands
+    assert uploads == ["handover-k1.efi", "targets.json", "snapshot.json", "timestamp.json"]

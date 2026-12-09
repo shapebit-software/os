@@ -31,6 +31,8 @@ CANDIDATES = f"{DESKTOP}/candidate"
 MEDIA = "ghcr.io/shapebit-software/medium"
 VERSION_LABEL = "org.opencontainers.image.version"
 REVISION_LABEL = "org.opencontainers.image.revision"
+# The fingerprint of the key that signs a sealed image's PCR values (images/seal).
+PCR_KEY_LABEL = "software.shapebit.pcr-key"
 WITHDRAWN = " (withdrawn)"
 # The update metadata's root that the image ships, which os-update checks the
 # release it installs with (packages/updates/README.md#update-metadata).

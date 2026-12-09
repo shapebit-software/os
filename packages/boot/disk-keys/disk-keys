@@ -7,6 +7,10 @@
 # A new slot or key is enrolled and checked before anything is wiped; the
 # earlier recovery keys stay until the person has the new one. It never
 # fails the boot: whatever it can't do waits for the next.
+# Usage: disk-keys [--handover]   (in the handover image, which carries a PCR
+#        key it isn't signed with, so the new slot can't be checked there:
+#        it only adds the slot, which the release checks, then wipes the
+#        earlier ones; a recovery key made there would be lost at its restart)
 set -uo pipefail
 
 PCR_KEY=${PCR_KEY:-/run/systemd/tpm2-pcr-public-key.pem}
@@ -21,18 +25,31 @@ header() { cryptsetup luksDump --dump-json-metadata "$disk"; }
 # The tokens of TYPE, as sorted "ID SLOT" lines.
 tokens() { header | jq -r --arg type "$1" '.tokens | to_entries[] | select(.value.type == $type) | "\(.key) \(.value.keyslots[0])"' | sort; }
 # Wipes the key slots and tokens of "ID SLOT" lines, without unlocking.
-wipe() { while read -r id slot; do cryptsetup -q luksKillSlot "$disk" "$slot" </dev/null; cryptsetup token remove --token-id "$id" "$disk"; done; }
+wipe() { while read -r id slot; do [[ -n $id ]] || continue; cryptsetup -q luksKillSlot "$disk" "$slot" </dev/null; cryptsetup token remove --token-id "$id" "$disk"; done; }
 
 follow_pcr_key() {
-  local key old new
+  local key current old new
   key=$(base64 -w0 "$PCR_KEY") || return
-  header | jq -e --arg key "$key" --arg ref "$REF" \
-    'any(.tokens[]; .type == "systemd-tpm2" and .tpm2_pubkey == $key and .tpm2_pubkey_ref == $ref)' >/dev/null && return
-  old=$(tokens systemd-tpm2)
+  current=$(header | jq -r --arg key "$key" --arg ref "$REF" 'first(.tokens | to_entries[] |
+    select(.value.type == "systemd-tpm2" and .value.tpm2_pubkey == $key and .value.tpm2_pubkey_ref == $ref) |
+    "\(.key) \(.value.keyslots[0])") // empty')
+  old=$(comm -23 <(tokens systemd-tpm2) <(echo "$current"))
+  if [[ -n $current ]]; then
+    # The slots of earlier keys, which a handover leaves, go once this one
+    # is shown to unlock: not in the handover, which can't show it.
+    if [[ -n $old && $1 != --handover ]] &&
+      cryptsetup open --test-passphrase --token-only --token-id "${current%% *}" "$disk"; then
+      wipe <<<"$old"
+      echo "disk-keys: wiped the TPM2 slots of earlier PCR keys" >&2
+    fi
+    return
+  fi
   systemd-cryptenroll --unlock-tpm2-device=auto --tpm2-device=auto --tpm2-pcrs=7 --tpm2-public-key="$PCR_KEY" \
     --tpm2-public-key-pcrs=11 --tpm2-public-key-policyref="$REF" "$disk" || return
   new=$(comm -13 <(echo "$old") <(tokens systemd-tpm2))
-  if cryptsetup open --test-passphrase --token-only --token-id "${new%% *}" "$disk"; then
+  if [[ $1 == --handover ]]; then
+    echo "disk-keys: added a TPM2 slot for the new PCR key; the release checks it" >&2
+  elif cryptsetup open --test-passphrase --token-only --token-id "${new%% *}" "$disk"; then
     [[ -z $old ]] || wipe <<<"$old"
   else
     echo "disk-keys: the new TPM2 slot does not unlock the disk; keeping the old one" >&2
@@ -59,6 +76,6 @@ make_recovery_key() {
   umount "$machine"
 }
 
-follow_pcr_key
-make_recovery_key
+follow_pcr_key "${1:-}"
+[[ ${1:-} == --handover ]] || make_recovery_key
 exit 0

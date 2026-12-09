@@ -25,6 +25,7 @@ fedora-bootc
 | [development/](development/) | The development image: the foundation with its composition, `development.spec`, what dev and the tests run with; `build.sh` builds it, or takes the published one made from the same recipe. |
 | [desktop/](desktop/) | The desktop: every package built and installed on the foundation; `owned.py` fails the build on a file under `/usr` that no package owns, or that differs from its package. |
 | [medium/](medium/) | The installer medium: `write.sh` writes it to `build/medium.img`. |
+| [handover/](handover/) | The handover image, which moves disks to a new PCR key: `build.sh` builds it ([Rotation](#rotation)). |
 | [seal/](seal/) | Sealing: `seal.sh` builds a bootable image and seals it with its signed UKI, saved as an OCI archive; `keys.sh` makes the keys it signs with ([Keys](#keys)). |
 | [build/](build/) | What every image's build shares: [rpms.sh](build/rpms.sh) builds ShapeBit's packages from their folders, with the rpmlint findings that are accepted ([rpmlint.toml](build/rpmlint.toml)); [outputs.py](build/outputs.py) says what an image archive is (its digest, its labels) and records a medium made from one, which the tests ([testkit](../testkit/README.md)) and [release/](../release/README.md) read. |
 
@@ -145,13 +146,24 @@ storage.
 
 ### Rotation
 
-Planned; it needs code in a release that runs on every machine.
-
-- *PCR key*: release a UKI whose PCR 11 values are signed with both keys
-  (`ukify` takes several `--pcr-private-key`), with a one-time service that
-  enrolls a TPM slot for the new key with `systemd-cryptenroll` and wipes the
-  old one. Once every machine has run it, sign with the new key only. A
-  machine that missed it asks for its recovery key once.
+- *PCR key*: a handover image moves every disk from the old key to the new
+  ([packages/boot](../packages/boot/README.md#a-new-pcr-key)); published
+  before the first release signed with the new key, it reaches computers
+  that skip releases too, in one update.
+  1. `make rotate-pcr-key KEYS_DIR=<directory> SIGNING_KEY=release` keeps
+     the key as `release-pcr-previous.key` and makes a new `release-pcr.key`
+     ([keys.sh](seal/keys.sh)).
+  2. `make handover` with the same variables builds the handover image,
+     `build/handover.efi`, from the desktop ([handover/](handover/)), and
+     prints the two keys' fingerprints.
+  3. `release/release.py handover build/handover.efi FROM TO`, with
+     `RELEASE_KEY`, `RENEWAL_KEY`, `GH_REPO` and `GH_TOKEN`, publishes it in
+     the update metadata ([release](../release/README.md#update-metadata)).
+  4. Replace the secret `RELEASE_PCR_KEY` with the new key; the next
+     candidate is signed with it, and its label `software.shapebit.pcr-key`
+     carries its fingerprint, which promotion names in the metadata.
+  5. Destroy `release-pcr-previous.key`. The handover stays published, for
+     computers that update later.
 - *Secure Boot key*: release a build, still signed with the old key, that
   queues the new certificate with `mokutil --import`, which the person
   confirms at the next boot. The same release must enroll a TPM slot for the

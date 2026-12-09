@@ -3,6 +3,7 @@ checked as computers check it, through The Update Framework's client, with a
 fetcher that reads a folder instead of the network."""
 
 import datetime
+import tempfile
 import pathlib
 
 import pytest
@@ -141,3 +142,40 @@ def test_a_mixed_set_while_files_are_replaced_is_refused(published, keys):
 def test_a_digest_must_be_sha256():
     with pytest.raises(ValueError, match="sha256"):
         metadata.name("/nonexistent", None, None, "md5:abc", 1, "202612071200")
+
+
+def targets(directory):
+    """The targets computers find, after checking the files as they do."""
+    from tuf.ngclient import Updater
+
+    with tempfile.TemporaryDirectory() as work:
+        updater = Updater(work, URL, target_base_url=URL, fetcher=Folder(directory),
+                          bootstrap=(directory / "1.root.json").read_bytes())
+        updater.refresh()
+        return {name: updater.get_targetinfo(name) for name in ("desktop:latest", "handover-k1.efi")}
+
+
+def test_a_release_names_its_pcr_key_and_a_handover_the_key_it_moves_to(published, keys, tmp_path):
+    image = tmp_path / "handover.efi"
+    image.write_bytes(b"a handover image")
+    metadata.handover(published, keys["release"], keys["renewal"], image, "k1", "k2")
+    metadata.name(published, keys["release"], keys["renewal"], DIGEST, 1834, "202612071200", pcr_key="k2")
+    found = targets(published)
+    assert found["desktop:latest"].unrecognized_fields["custom"]["pcr_key"] == "k2"
+    assert found["handover-k1.efi"].unrecognized_fields["custom"] == {"to": "k2"}
+    assert found["handover-k1.efi"].length == len(b"a handover image")
+    with pytest.raises(ValueError, match="another key"):
+        metadata.handover(published, keys["release"], keys["renewal"], image, "k2", "k2")
+
+
+def test_the_command_line_takes_undo_and_the_pcr_key_in_any_order(monkeypatch):
+    calls = []
+    monkeypatch.setattr(metadata, "signer", lambda pem: pem)
+    monkeypatch.setattr(metadata.pathlib.Path, "read_bytes", lambda path: path.name)
+    monkeypatch.setattr(metadata, "name", lambda *args, **kwargs: calls.append((args, kwargs)))
+    metadata.main("name", "dir", "release.key", "renewal.key", DIGEST, "1834", "202612071200", "--pcr-key=k2",
+                  "--undo")
+    assert calls == [(("dir", "release.key", "renewal.key", DIGEST, "1834", "202612071200", None, True),
+                      {"pcr_key": "k2"})]
+    with pytest.raises(SystemExit):
+        metadata.main("name", "dir", "release.key", "renewal.key", DIGEST, "1834", "202612071200", "--other")

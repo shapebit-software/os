@@ -8,13 +8,29 @@
 # (../README.md#keys). Existing keys are kept: a new one would need enrolling
 # again. RSA-2048 is what shim and every TPM2 accept. The key that signs
 # releases for updates is the release's (release/keys.sh).
-# Usage: keys.sh           (called by `make`)
-#        keys.sh --release (called by `make release-key`)
+# --rotate-pcr keeps NAME-pcr.key as NAME-pcr-previous.key and makes a new
+# one: the handover image moves disks from the one to the other
+# (images/handover), and the previous key is destroyed once it is published.
+# Usage: keys.sh              (called by `make`)
+#        keys.sh --release    (called by `make release-key`)
+#        keys.sh --rotate-pcr (called by `make rotate-pcr-key`)
 set -euo pipefail
 : "${KEYS_DIR:?}" "${SIGNING_KEY:?}"
 
 name=dev subject="ShapeBit Development"
-if [[ ${1:-} == --release ]]; then
+if [[ ${1:-} == --rotate-pcr ]]; then
+  key=$KEYS_DIR/$SIGNING_KEY-pcr.key previous=$KEYS_DIR/$SIGNING_KEY-pcr-previous.key
+  [[ -f $key ]] || { echo "error: $key not found" >&2; exit 1; }
+  if [[ -f $previous ]]; then
+    echo "error: $previous exists: publish its handover and destroy it first (images/README.md#rotation)" >&2
+    exit 1
+  fi
+  umask 077
+  mv "$key" "$previous"
+  openssl genpkey -quiet -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$key"
+  echo "New $key; the previous one is $previous"
+  exit 0
+elif [[ ${1:-} == --release ]]; then
   name=release subject="ShapeBit"
   # `make clean` removes build/.
   case $(realpath -m "$KEYS_DIR")/ in

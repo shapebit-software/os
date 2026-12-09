@@ -38,6 +38,10 @@ secrets=(
 # a key changes.
 keys_id=$({ cat "$KEYS_DIR/$SIGNING_KEY-secureboot.crt"; openssl pkey -in "$KEYS_DIR/$SIGNING_KEY-pcr.key" -pubout; } |
   sha256sum | cut -d ' ' -f 1)
+# The PCR key's fingerprint, the SHA-256 of its public key as the UKI carries
+# it and the disk's TPM2 slot keeps it: a label of the sealed image, which the
+# update metadata names (release/metadata).
+pcr_key=$(openssl pkey -in "$KEYS_DIR/$SIGNING_KEY-pcr.key" -pubout | sha256sum | cut -d ' ' -f 1)
 
 $ENGINE build --build-arg KEYS_ID="$keys_id" "${secrets[@]}" "$@" -f "$containerfile" -t "$unsealed" \
   --build-context images=images --build-context license-texts=LICENSES packages
@@ -56,5 +60,6 @@ digest=$($ENGINE run --rm --privileged \
 
 # The seal stage starts from the unsealed image alone.
 $ENGINE build --build-arg UNSEALED="$unsealed" --build-arg COMPOSEFS_DIGEST="$digest" --build-arg KEYS_ID="$keys_id" \
+  --build-arg PCR_FINGERPRINT="$pcr_key" \
   "${secrets[@]}" -f images/seal/Containerfile --target seal -t "$image" packages
 save "$image" "$archive"

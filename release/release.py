@@ -24,6 +24,10 @@ Usage, in the workflows (.github/workflows):
   release.py undo                                move latest back to the release before, and name it
                                                  (RELEASE_KEY, RENEWAL_KEY, MINIMUM)
   release.py refresh                             re-sign the update metadata that expires, with RENEWAL_KEY
+
+Usage, by a person rotating the PCR key (images/README.md#rotation):
+  release.py handover FILE FROM TO               publish the handover image FILE, from the PCR key FROM
+                                                 to TO (make handover prints them), with RELEASE_KEY and RENEWAL_KEY
   release.py prune                               delete what nobody may download any more
   release.py latest ARCHIVE SOURCES              desktop:latest, by digest, into ARCHIVE, with its
                                                  sources; print DESKTOP_IMAGE= and VERSION=, for GITHUB_ENV
@@ -52,6 +56,7 @@ COMMANDS = {
     "promote": (0, None, desktop.promote),
     "undo": (0, None, desktop.undo),
     "refresh": (0, None, publish.refresh),
+    "handover": (3, None, publish.handover),
     "metadata-root": (3, None, publish.root),
     "prune": (0, "--dry-run", desktop.prune),
     "latest": (2, None, medium.latest),

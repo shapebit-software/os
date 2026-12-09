@@ -12,8 +12,8 @@ import pathlib
 import sys
 import tempfile
 
-from registry import (CANDIDATES, DESKTOP, INSTALLED_ROOT, REVISION_LABEL, VERSION_LABEL, WITHDRAWN,
-                      copy, engine, exists, image_label, log, push_sources, release_record, releases, run,
+from registry import (CANDIDATES, DESKTOP, INSTALLED_ROOT, PCR_KEY_LABEL, REVISION_LABEL, VERSION_LABEL,
+                      WITHDRAWN, copy, engine, exists, image_label, log, push_sources, release_record, releases, run,
                       stdout_to_stderr)
 import outputs
 import publish
@@ -219,7 +219,8 @@ def promote():
     if released != digest:
         sys.exit(f"error: {DESKTOP}:{version} is {released}, not the tested {digest}")
     copy(f"docker://{DESKTOP}:{version}", f"docker://{DESKTOP}:latest")
-    publish.name(digest, len(registry.manifest(f"{DESKTOP}@{digest}")), version, os.environ.get("MINIMUM"))
+    publish.name(digest, len(registry.manifest(f"{DESKTOP}@{digest}")), version, os.environ.get("MINIMUM"),
+                 pcr_key=image_label(f"{DESKTOP}@{digest}", PCR_KEY_LABEL))
     run("gh", "release", "edit", version, "--draft=false", "--latest", "--target", record["revision"])
     log(f"Released {version} ({digest})")
 
@@ -243,7 +244,7 @@ def undo():
     copy(f"docker://{DESKTOP}:{previous}", f"docker://{DESKTOP}:latest")
     digest = registry.registry_digest(f"{DESKTOP}:{previous}")
     publish.name(digest, len(registry.manifest(f"{DESKTOP}@{digest}")), previous, os.environ.get("MINIMUM"),
-                 undo=True)
+                 undo=True, pcr_key=image_label(f"{DESKTOP}@{digest}", PCR_KEY_LABEL))
     run("gh", "release", "edit", previous, "--latest")
 
 

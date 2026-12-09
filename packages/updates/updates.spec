@@ -18,6 +18,10 @@ Requires:       python3-securesystemslib
 Requires:       python3-cryptography
 # The image's version label, when it follows a tag instead.
 Requires:       skopeo
+# The handovers to a new PCR key: the slot's key (cryptsetup), the one-shot
+# boot entry (bootctl, in systemd).
+Requires:       cryptsetup
+Requires:       systemd
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 

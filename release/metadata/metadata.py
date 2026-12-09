@@ -1,6 +1,9 @@
 """The update metadata (README.md#update-metadata): The Update Framework's
 signed files that name the release computers install, desktop:latest, by its
-digest, with its version and the oldest release that may still run. The root
+digest, with its version, the oldest release that may still run, and its PCR
+key; and the handover images that move a disk from one PCR key to the next
+(images/README.md#rotation), handover-KEY.efi, each naming the key it moves
+to. The root
 key signs root.json, offline; the release key signs targets.json, as a release
 is promoted or undone; the renewal key signs snapshot.json and timestamp.json,
 which expire within days, so that a computer notices when nobody re-signs
@@ -10,8 +13,10 @@ knows only the files in a folder, not where they are published.
 
 Usage: metadata.py root ROOT_KEY RELEASE_PUBLIC RENEWAL_PUBLIC DIR
            a new root.json, signed with ROOT_KEY, asking its passphrase, as 1.root.json in DIR
-       metadata.py name DIR RELEASE_KEY RENEWAL_KEY DIGEST LENGTH VERSION [MINIMUM] [--undo]
-           name a release in DIR's files and sign them; --undo allows an older one
+       metadata.py name DIR RELEASE_KEY RENEWAL_KEY DIGEST LENGTH VERSION [MINIMUM] [--undo] [--pcr-key=KEY]
+           name a release in DIR's files and sign them; --undo allows an older one; KEY, its PCR key
+       metadata.py handover DIR RELEASE_KEY RENEWAL_KEY FILE FROM TO
+           name DIR's handover image FILE, from the PCR key FROM to TO, and sign the files
        metadata.py refresh DIR RENEWAL_KEY
            re-sign DIR's snapshot.json and timestamp.json, which expire
        metadata.py check URL ROOT
@@ -88,14 +93,16 @@ def newer(version, than):
     return len(version) == len(than) and version > than if version.isdigit() and than.isdigit() else False
 
 
-def name(directory, release_signer, renewal_signer, digest, length, version, minimum=None, undo=False, at=None):
+def name(directory, release_signer, renewal_signer, digest, length, version, minimum=None, undo=False, at=None,
+         pcr_key=None):
     """Name the release DIGEST in DIRECTORY's files: targets.json, then
     snapshot.json and timestamp.json, each a version on, signed. A release
     must be newer than the one named, unless it is an undo, which goes back,
     or the same release again, as when a release is run again after a failure;
     MINIMUM, the oldest release that may still run, stays unless given, and
     is never above the release: an undo lowers it to the release it goes
-    back to."""
+    back to. PCR_KEY, the fingerprint of the key its PCR values are signed
+    with, tells computers whether they need a handover first."""
     directory, at = pathlib.Path(directory), at or now()
     algorithm, _, hexdigest = digest.partition(":")
     if algorithm != "sha256" or len(hexdigest) != 64:
@@ -112,9 +119,25 @@ def name(directory, release_signer, renewal_signer, digest, length, version, min
         minimum = version if undo and newer(kept, version) else kept
     if newer(minimum, version):
         raise ValueError(f"the minimum {minimum} is newer than the release {version}")
-    targets.signed.targets[TARGET] = TargetFile(
-        int(length), {"sha256": hexdigest}, TARGET,
-        unrecognized_fields={"custom": {"version": version, "minimum": minimum}})
+    custom = {"version": version, "minimum": minimum, **({"pcr_key": pcr_key} if pcr_key else {})}
+    targets.signed.targets[TARGET] = TargetFile(int(length), {"sha256": hexdigest}, TARGET,
+                                                unrecognized_fields={"custom": custom})
+    sign(targets, release_signer, path)
+    refresh(directory, renewal_signer, at)
+
+
+def handover(directory, release_signer, renewal_signer, file, from_key, to_key, at=None):
+    """Name the handover image FILE, in DIRECTORY as handover-FROM_KEY.efi,
+    which moves a disk from the PCR key FROM_KEY to TO_KEY; computers walk
+    them from their disk's key to the release's."""
+    directory, at = pathlib.Path(directory), at or now()
+    if from_key == to_key:
+        raise ValueError("a handover moves to another key")
+    target = TargetFile.from_file(f"handover-{from_key}.efi", str(file), ["sha256"])
+    target.unrecognized_fields["custom"] = {"to": to_key}
+    path = directory / "targets.json"
+    targets = next_version(path, Targets, at)
+    targets.signed.targets[target.path] = target
     sign(targets, release_signer, path)
     refresh(directory, renewal_signer, at)
 
@@ -175,14 +198,18 @@ def main(command=None, *args):
         metadata = new_root(root_signer.public_key, public_key(read(release_public)),
                             public_key(read(renewal_public)), now())
         sign(metadata, root_signer, pathlib.Path(directory) / "1.root.json")
-    elif command == "name" and len(args) in (6, 7, 8):
-        undo = args[-1] == "--undo"
-        rest = args[:-1] if undo else args
-        if len(rest) not in (6, 7):
+    elif command == "name":
+        rest = [arg for arg in args if not arg.startswith("--")]
+        flags = [arg for arg in args if arg.startswith("--")]
+        pcr_key = next((flag.split("=", 1)[1] for flag in flags if flag.startswith("--pcr-key=")), None)
+        if len(rest) not in (6, 7) or any(flag != "--undo" and not flag.startswith("--pcr-key=") for flag in flags):
             sys.exit(__doc__)
         directory, release_key, renewal_key, digest, length, version, *minimum = rest
         name(directory, signer(read(release_key)), signer(read(renewal_key)), digest, length, version,
-             minimum[0] if minimum else None, undo)
+             minimum[0] if minimum else None, "--undo" in flags, pcr_key=pcr_key)
+    elif command == "handover" and len(args) == 6:
+        directory, release_key, renewal_key, file, from_key, to_key = args
+        handover(directory, signer(read(release_key)), signer(read(renewal_key)), file, from_key, to_key)
     elif command == "refresh" and len(args) == 2:
         refresh(args[0], signer(read(args[1])))
     elif command == "check" and len(args) == 2:

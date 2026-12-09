@@ -115,7 +115,11 @@ whatever a tag points to: a registry, or whoever controls it, can't hand them
 an older or another signed release, and an Undo reaches them even if they
 staged the withdrawn one. One target, `desktop:latest`, names the release by
 its manifest's digest, with its version and the oldest release computers may
-go back to: `{length, hashes: {sha256}, custom: {version, minimum}}`.
+go back to, and its PCR key, the label `software.shapebit.pcr-key`:
+`{length, hashes: {sha256}, custom: {version, minimum, pcr_key}}`. Each
+handover image, which moves disks from an old PCR key to the next
+([images](../images/README.md#rotation)), is a target of its own,
+`handover-KEY.efi`, an asset beside the files: `{length, hashes, custom: {to}}`.
 
 | File | Signed by | Expires | Signed again by |
 | --- | --- | --- | --- |

@@ -7,6 +7,8 @@ while the earlier keys stay."""
 import base64
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -17,6 +19,10 @@ from testkit import package_dir
 pytestmark = pytest.mark.integration
 
 SCRIPT = package_dir(__file__) / "disk-keys" / "disk-keys"
+MODULE = package_dir(__file__) / "disk-keys" / "module-setup.sh"
+FAKES = ("cryptsetup", "systemd-cryptenroll", "mount", "umount")
+# What dracut's base module puts in every initrd, of what disk-keys runs.
+BASE = ("mkdir", "rm")
 KEY = "rbgbdvjl-tvitrrct-lcriblnu-cvkhncfr-etgnhiji-fjdtuthh-ifcdghrl-tdhffrjl"
 OLD_PEM = b"-----BEGIN PUBLIC KEY-----\nold\n-----END PUBLIC KEY-----\n"
 NEW_PEM = b"-----BEGIN PUBLIC KEY-----\nnew\n-----END PUBLIC KEY-----\n"
@@ -69,8 +75,13 @@ def machine(tmp_path):
     fake = bin_dir / "fake"
     fake.write_text(FAKE.replace("/usr/bin/env python3", sys.executable))
     fake.chmod(0o755)
-    for name in ("cryptsetup", "systemd-cryptenroll", "mount", "umount"):
+    for name in FAKES:
         (bin_dir / name).symlink_to(fake)
+    # Only the initrd's commands, which the module installs (a regression:
+    # one it lacked enrolled a new slot at every start).
+    for name in (*re.search(r"inst_multiple (.*)", MODULE.read_text())[1].split(), *BASE):
+        if name not in FAKES:
+            (bin_dir / name).symlink_to(shutil.which(name))
     (tmp_path / "new.pem").write_bytes(NEW_PEM)
     out = tmp_path / "run"
 
@@ -96,11 +107,11 @@ def machine(tmp_path):
             request.touch()
             return request
 
-        def run(self):
+        def run(self, *args):
             state_file = tmp_path / "state.json"
             state_file.write_text(json.dumps(self.state))
-            done = subprocess.run([SCRIPT], capture_output=True, text=True, env={
-                **os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "FAKE_STATE": str(state_file),
+            done = subprocess.run([SCRIPT, *args], capture_output=True, text=True, env={
+                **os.environ, "PATH": str(bin_dir), "FAKE_STATE": str(state_file),
                 "PCR_KEY": str(tmp_path / "new.pem"), "OUT": str(out)})
             assert done.returncode == 0, done.stderr
             self.state = json.loads(state_file.read_text())
@@ -192,3 +203,30 @@ def test_a_machine_whose_root_is_not_encrypted_is_left_alone(machine, tmp_path):
     fake.chmod(0o755)
     machine.run()
     assert not machine.ran("systemd-cryptenroll")
+
+
+def test_the_handover_adds_a_slot_unchecked_and_leaves_a_requested_key_for_the_release(machine):
+    machine.tpm2(OLD_PEM)
+    request = machine.request()
+    # The handover can't unlock with the new slot, which needs the new key's
+    # signature: it keeps the old one.
+    machine.state["open_fails"] = True
+    machine.run("--handover")
+    assert [base64.b64decode(t["tpm2_pubkey"]) for t in machine.tokens("systemd-tpm2")] == [OLD_PEM, NEW_PEM]
+    assert request.exists() and not machine.recovery_key.exists()
+    # A second handover to the same key adds nothing and wipes nothing.
+    machine.run("--handover")
+    assert len(machine.tokens("systemd-tpm2")) == 2 and not machine.ran("cryptsetup -q luksKillSlot")
+
+
+def test_the_release_wipes_the_slots_of_earlier_keys_once_its_own_unlocks(machine):
+    machine.tpm2(OLD_PEM)
+    machine.tpm2(NEW_PEM)
+    machine.state["open_fails"] = True
+    machine.run()
+    assert len(machine.tokens("systemd-tpm2")) == 2, "kept while its own slot does not unlock"
+    machine.state["open_fails"] = False
+    done = machine.run()
+    [tpm2] = machine.tokens("systemd-tpm2")
+    assert base64.b64decode(tpm2["tpm2_pubkey"]) == NEW_PEM
+    assert "earlier PCR keys" in done.stderr

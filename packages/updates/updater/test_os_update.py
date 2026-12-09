@@ -1,6 +1,7 @@
 """packages/updates/updater/os-update: which release it stages, drops, or
 lets the person go back to, and the update metadata it trusts."""
 
+import contextlib
 import datetime
 import importlib.machinery
 import importlib.util
@@ -27,6 +28,7 @@ class FakeBootc:
 
     def __init__(self, booted=A, staged=None, rollback=None, queued=False):
         self.booted, self.staged, self.rollback_, self.queued = booted, staged, rollback, queued
+        self.slot = "k1"
         self.calls = []
 
     def status(self):
@@ -52,9 +54,18 @@ class FakeBootc:
     def free_esp(self):
         self.calls.append(("free_esp",))
 
+    def slot_key(self):
+        return self.slot
 
-def target(digest, version="202612081200", minimum=""):
-    return {"digest": digest, "version": version, "minimum": minimum}
+    def hand_over(self, chain, download):
+        self.calls.append(("hand_over", [info.unrecognized_fields["custom"]["to"] for info in chain]))
+
+    def drop_handovers(self):
+        self.calls.append(("drop_handovers",))
+
+
+def target(digest, version="202612081200", minimum="", pcr_key=""):
+    return {"digest": digest, "version": version, "minimum": minimum, "pcr_key": pcr_key}
 
 
 def test_a_new_release_is_staged_by_digest_after_freeing_the_esp():
@@ -166,13 +177,121 @@ def test_only_boot_images_no_entry_names_are_removed(tmp_path):
     assert os_update.unreferenced(tmp_path) == [], "without entries, nothing is removed"
 
 
+def test_the_slot_key_is_the_fingerprint_of_the_tpm2_slots_public_key():
+    import base64
+    import hashlib
+
+    pem = b"-----BEGIN PUBLIC KEY-----\nkey\n-----END PUBLIC KEY-----\n"
+    header = {"tokens": {"0": {"type": "systemd-recovery", "keyslots": ["1"]},
+                         "1": {"type": "systemd-tpm2", "tpm2_pubkey": base64.b64encode(pem).decode()}}}
+    assert os_update.slot_key(header) == hashlib.sha256(pem).hexdigest()
+    assert os_update.slot_key({"tokens": {}}) is None
+
+
+class Handovers:
+    """Update metadata's handover targets: from each key to the next."""
+
+    def __init__(self, *steps):
+        self.steps = dict(steps)
+
+    def get_targetinfo(self, name):
+        from tuf.api.metadata import TargetFile
+
+        key = name.removeprefix("handover-").removesuffix(".efi")
+        if key not in self.steps:
+            return None
+        return TargetFile(3, {"sha256": "0" * 64}, name, {"custom": {"to": self.steps[key]}})
+
+    download_target = None
+
+
+def test_the_handover_chain_walks_from_the_slots_key_to_the_releases():
+    chain = os_update.handover_chain(Handovers(("k1", "k2"), ("k2", "k3"), ("k0", "k1")).get_targetinfo, "k1", "k3")
+    assert [info.path for info in chain] == ["handover-k1.efi", "handover-k2.efi"]
+    assert os_update.handover_chain(Handovers().get_targetinfo, "k1", "k1") == []
+
+
+def test_a_missing_or_endless_handover_chain_is_refused():
+    with pytest.raises(RuntimeError, match="no handover"):
+        os_update.handover_chain(Handovers(("k1", "k2")).get_targetinfo, "k1", "k3")
+    with pytest.raises(RuntimeError, match="Too many"):
+        os_update.handover_chain(Handovers(("k1", "k2"), ("k2", "k1")).get_targetinfo, "k1", "k3")
+
+
+@pytest.mark.parametrize("state", ["ready", "current"])
+def test_handovers_start_first_when_the_next_release_wants_another_pcr_key(state):
+    bootc = FakeBootc()
+    os_update.hand_over(bootc, Handovers(("k1", "k2"), ("k2", "k3")), target(B, pcr_key="k3"), state)
+    assert bootc.calls == [("hand_over", ["k2", "k3"])]
+
+
+@pytest.mark.parametrize("pcr_key, slot", [("k1", "k1"), ("", "k1"), ("k3", None)])
+def test_handovers_are_dropped_when_the_slot_already_trusts_the_key(pcr_key, slot):
+    bootc = FakeBootc()
+    bootc.slot = slot
+    os_update.hand_over(bootc, Handovers(), target(B, pcr_key=pcr_key), "ready")
+    assert bootc.calls == [("drop_handovers",)]
+
+
+def test_no_handover_is_placed_while_an_older_release_starts_next():
+    bootc = FakeBootc()
+    os_update.hand_over(bootc, Handovers(("k1", "k3")), target(B, pcr_key="k3"), "back")
+    assert bootc.calls == []
+
+
+class EspBootc(os_update.Bootc):
+    """bootc on an ESP that is a folder; the commands it runs, recorded."""
+
+    def __init__(self, esp):
+        super().__init__(log=None)
+        self.folder, self.commands = esp, []
+
+    @contextlib.contextmanager
+    def esp(self):
+        yield self.folder
+
+    def run(self, *command, capture=False):
+        self.commands.append(command)
+
+
+def test_handover_images_are_placed_in_order_and_the_first_starts_next(tmp_path):
+    from tuf.api.metadata import TargetFile
+
+    (tmp_path / "EFI/Linux/bootc").mkdir(parents=True)
+    (tmp_path / "EFI/Linux/bootc/bootc_composefs-one.efi").write_bytes(b"release")
+    (tmp_path / "EFI/Linux/handover-03.efi").write_bytes(b"left from before")
+    images = {"handover-k1.efi": b"first", "handover-k2.efi": b"second"}
+    chain = [TargetFile.from_data(name, data) for name, data in images.items()]
+    downloads = []
+
+    def download(info, path):
+        downloads.append(info.path)
+        pathlib.Path(path).write_bytes(images[info.path])
+
+    bootc = EspBootc(tmp_path)
+    bootc.log = open(tmp_path / "log", "w")
+    bootc.hand_over(chain, download)
+    images_there = lambda: sorted(p.name for p in (tmp_path / "EFI/Linux").glob("*.efi"))  # noqa: E731
+    assert images_there() == ["handover-01.efi", "handover-02.efi"]
+    assert (tmp_path / "EFI/Linux/handover-02.efi").read_bytes() == b"second"
+    assert bootc.commands == [("bootctl", "set-oneshot", "handover-01.efi")]
+    # A later check downloads nothing that is in place; once the key moved,
+    # the images go.
+    bootc.hand_over(chain, download)
+    assert downloads == ["handover-k1.efi", "handover-k2.efi"]
+    bootc.drop_handovers()
+    assert images_there() == [] and (tmp_path / "EFI/Linux/bootc/bootc_composefs-one.efi").exists()
+
+
 # The update metadata, as release/metadata/metadata.py publishes it.
 tuf = pytest.importorskip("tuf.api.metadata")
 from securesystemslib.signer import CryptoSigner  # noqa: E402
-from tuf.api.exceptions import DownloadHTTPError, ExpiredMetadataError, UnsignedMetadataError  # noqa: E402
+from tuf.api.exceptions import (DownloadHTTPError, ExpiredMetadataError, LengthOrHashMismatchError,  # noqa: E402
+                                UnsignedMetadataError)
 from tuf.ngclient import FetcherInterface  # noqa: E402
 
 URL = "https://updates.example.org/"
+HANDOVER = b"a handover image"
 
 
 class Folder(FetcherInterface):
@@ -199,10 +318,14 @@ def publish(directory, digest, version, days=7, signer=None):
     targets = Targets(expires=expires)
     hexdigest = digest.split(":")[1]
     targets.targets[os_update.TARGET] = TargetFile(
-        1234, {"sha256": hexdigest}, os_update.TARGET, {"custom": {"version": version, "minimum": ""}})
+        1234, {"sha256": hexdigest}, os_update.TARGET, {"custom": {"version": version, "minimum": "", "pcr_key": "k2"}})
+    handover = TargetFile.from_data("handover-k1.efi", HANDOVER)
+    handover.unrecognized_fields["custom"] = {"to": "k2"}
+    targets.targets[handover.path] = handover
     snapshot = Snapshot(expires=expires, meta={"targets.json": MetaFile(1)})
     timestamp = Timestamp(expires=expires, snapshot_meta=MetaFile(1))
     directory.mkdir(parents=True, exist_ok=True)
+    (directory / handover.path).write_bytes(HANDOVER)
     for name, signed in (("1.root.json", root), ("targets.json", targets), ("snapshot.json", snapshot),
                          ("timestamp.json", timestamp)):
         metadata = Metadata(signed)
@@ -220,12 +343,23 @@ def served(tmp_path):
 
 def test_the_named_release_is_read_from_the_shipped_root(tmp_path, served):
     settings, fetcher = served
-    found = os_update.fetch_target(settings, tmp_path / "kept", fetcher)
-    assert found == target(B)
+    found = os_update.fetch_target(os_update.metadata(settings, tmp_path / "kept", fetcher))
+    assert found == target(B, pcr_key="k2")
     assert (tmp_path / "kept/root.json").exists()
     # Later checks start from the root kept, not the shipped one.
     pathlib.Path(settings["root"]).write_text("not read")
-    assert os_update.fetch_target(settings, tmp_path / "kept", fetcher) == target(B)
+    assert os_update.fetch_target(os_update.metadata(settings, tmp_path / "kept", fetcher)) == target(B, pcr_key="k2")
+
+
+def test_a_handover_image_is_downloaded_from_beside_the_metadata_and_checked(tmp_path, served):
+    settings, fetcher = served
+    updater = os_update.metadata(settings, tmp_path / "kept", fetcher)
+    chain = os_update.handover_chain(updater.get_targetinfo, "k1", "k2")
+    updater.download_target(chain[0], str(tmp_path / "handover.efi"))
+    assert (tmp_path / "handover.efi").read_bytes() == HANDOVER
+    (tmp_path / "served/handover-k1.efi").write_bytes(b"another")
+    with pytest.raises(LengthOrHashMismatchError):
+        updater.download_target(chain[0], str(tmp_path / "other.efi"))
 
 
 def test_metadata_signed_by_another_key_is_refused(tmp_path, served):
@@ -234,12 +368,12 @@ def test_metadata_signed_by_another_key_is_refused(tmp_path, served):
     publish(tmp_path / "served", C, "202612091200")
     pathlib.Path(settings["root"]).write_bytes(shipped)
     with pytest.raises(UnsignedMetadataError):
-        os_update.fetch_target(settings, tmp_path / "kept", fetcher)
+        os_update.metadata(settings, tmp_path / "kept", fetcher)
 
 
 def test_expired_metadata_is_refused(tmp_path):
     publish(tmp_path / "served", B, "202612081200", days=-1)
     settings = {**os_update.DEFAULTS, "metadata": URL, "root": str(tmp_path / "served/1.root.json")}
     with pytest.raises(ExpiredMetadataError):
-        os_update.fetch_target(settings, tmp_path / "kept", Folder(tmp_path / "served"))
+        os_update.metadata(settings, tmp_path / "kept", Folder(tmp_path / "served"))
 

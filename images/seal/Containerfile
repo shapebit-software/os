@@ -23,6 +23,8 @@ RUN --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt --moun
 set -euo pipefail
 : "${COMPOSEFS_DIGEST:?}"
 kernel=$(basename /usr/lib/modules/*)
+# The public key as openssl writes it, as seal.sh fingerprints it.
+openssl pkey -in /run/secrets/pcr.key -pubout >/tmp/pcr.pem
 kargs=$(python3 -c '
 import glob, tomllib
 print(" ".join(karg for path in sorted(glob.glob("/usr/lib/bootc/kargs.d/*.toml"))
@@ -37,6 +39,7 @@ ukify build \
   --secureboot-private-key /run/secrets/signing.key \
   --secureboot-certificate /run/secrets/signing.crt \
   --pcr-private-key /run/secrets/pcr.key \
+  --pcrpkey /tmp/pcr.pem \
   --phases enter-initrd \
   --sign-initrd-pcrs \
   --output "/out/$kernel.efi"
@@ -46,5 +49,8 @@ EOF
 # image built from a sealed one, as the installer is, carries that one's UKI,
 # which this one replaces.
 FROM ${UNSEALED} AS seal
+# Which PCR key the UKI's values are signed with: the SHA-256 of its public key.
+ARG PCR_FINGERPRINT
+LABEL software.shapebit.pcr-key=${PCR_FINGERPRINT}
 RUN rm -rf /boot/EFI/Linux
 COPY --from=uki /out/ /boot/EFI/Linux/

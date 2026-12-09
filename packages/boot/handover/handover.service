@@ -1,0 +1,14 @@
+# The handover image's initrd: move the disk to a new PCR key, then restart
+# (handover).
+[Unit]
+Description=Handover of the disk to a new PCR key
+DefaultDependencies=no
+Wants=systemd-pcrphase-initrd.service tpm2.target
+After=systemd-pcrphase-initrd.service tpm2.target systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/handover
+# Its only trace: no journal outlives it.
+StandardOutput=journal+console
+StandardError=journal+console

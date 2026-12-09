@@ -1,0 +1,46 @@
+# check=skip=InvalidDefaultArgInFrom
+# The handover image: a UKI that moves a disk from one PCR key to the next
+# (../README.md#rotation). Its PCR 11 values are signed with the previous key,
+# which the disk's TPM2 slot trusts, and it carries the new key's public half
+# as its .pcrpkey; its initrd unlocks the disk, enrolls a TPM2 slot for the
+# new key, and restarts (packages/boot/handover). It never starts a system,
+# so it carries no composefs digest, and it serves every release built with
+# the previous key. build.sh builds it from the sealed desktop, DESKTOP.
+ARG DESKTOP
+
+FROM ${DESKTOP} AS handover
+ARG KEYS_ID
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    dnf -y install systemd-ukify sbsigntools && mkdir /out
+RUN --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt \
+    --mount=type=secret,id=previous-pcr.key --mount=type=secret,id=pcr.pem <<'SCRIPT'
+set -euo pipefail
+kernel=$(basename /usr/lib/modules/*)
+# Only what unlocks the disk with the TPM: no splash, file systems, microcode,
+# FIPS, or fonts, nor NvPCRs, which the release's own initrd initializes.
+dracut --quiet --no-hostonly --reproducible --no-early-microcode --add handover \
+  --omit 'nvpcr plymouth ostree bootc btrfs resume usrmount fips fips-crypto-policies
+          nss-softokn i18n terminfo kernel-modules-extra systemd-battery-check lunmask' \
+  /tmp/initrd.img "$kernel"
+# Its own boot entry's title, and a sort key after the release's.
+printf '%s\n' 'NAME=ShapeBit' 'ID=shapebit' 'IMAGE_ID=handover' 'PRETTY_NAME="ShapeBit: a new key for the disk"' \
+  >/tmp/os-release
+console=$(python3 -c 'import tomllib; print(" ".join(tomllib.load(open("/usr/lib/bootc/kargs.d/10-console.toml", "rb"))["kargs"]))')
+ukify build \
+  --linux "/usr/lib/modules/$kernel/vmlinuz" \
+  --initrd /tmp/initrd.img \
+  --uname "$kernel" \
+  --os-release @/tmp/os-release \
+  --cmdline "$console rd.systemd.unit=handover.target rd.shell=0 rd.emergency=reboot rd.systemd.gpt_auto=0" \
+  --signtool sbsign \
+  --secureboot-private-key /run/secrets/signing.key \
+  --secureboot-certificate /run/secrets/signing.crt \
+  --pcr-private-key /run/secrets/previous-pcr.key \
+  --pcrpkey /run/secrets/pcr.pem \
+  --phases enter-initrd \
+  --sign-initrd-pcrs \
+  --output /out/handover.efi
+SCRIPT
+
+FROM scratch
+COPY --from=handover /out/handover.efi /

@@ -55,9 +55,10 @@ So whatever changes the disk's keys happens in the initrd, where
 [disk-keys](disk-keys/disk-keys) runs once the volume is open
 ([its dracut module](disk-keys/module-setup.sh)):
 
-- It keeps the TPM slot bound to the PCR key and policy reference of the UKI
-  that booted: a UKI with a new PCR key moves the disk to it. The new slot
-  is enrolled and checked before the old one is wiped.
+- It keeps the TPM slot bound to the PCR key and policy reference that the
+  UKI which booted carries ([A new PCR key](#a-new-pcr-key)). A new slot is
+  enrolled and checked before the old one is wiped; slots of other keys go
+  once the booted key's slot is shown to unlock.
 - It makes the recovery key an administrator asked for in Settings > About
   ([about](../about/README.md)), through [computer-key](computer-key/computer-key)
   and pkexec ([its polkit action](computer-key/computer-key.policy)): asked
@@ -68,8 +69,43 @@ So whatever changes the disk's keys happens in the initrd, where
 
 It never fails the boot: what it can't do waits for the next.
 
+## A new PCR key
+
+A release signed with a new PCR key can't unlock a disk whose TPM slot
+trusts the old one, and only the initrd may move the slot. So the key moves
+with a **handover image** ([images/handover](../../images/handover/Containerfile)):
+a small UKI whose PCR 11 values are signed with the old key, and which
+carries the new key's public half. Its initrd
+([handover](handover/handover), with [its dracut module](handover/module-setup.sh))
+unlocks the disk with the TPM, has disk-keys add a slot for the new key,
+and restarts; it never starts a system and never asks for a key. The new
+slot can't be checked there, as it needs the new key's signature: the old
+one stays until the release, or the next handover, unlocks with the new.
+
+```text
+os-update stages a release with the new key → puts the handover images on the ESP
+  → restart: handover-01 (old → new), handover-02, … → the release, unlocked by the TPM
+```
+
+- The update metadata names each release's PCR key, and one handover image
+  per old key, `handover-KEY.efi`, which names the key it moves to
+  ([release](../../release/README.md#update-metadata)). A computer that
+  skipped releases walks them in order, up to four, in one restart.
+- [os-update](../updates/updater/os-update) compares the release's key with
+  the slot's, after staging it: it downloads the chain, checked by the
+  metadata, to the ESP as `EFI/Linux/handover-NN.efi`, boot entries of
+  their own (bootc refuses entries in `loader/entries` it didn't write),
+  which sort after the release's; and sets systemd-boot's one-shot entry to
+  the first. Each sets it to the next; the last leaves the default, the
+  release. Once the slot trusts the release's key, os-update removes them.
+- If the TPM refuses, as after a firmware change, the handover only
+  restarts, and the release asks for the recovery key, as it would have.
+
 ## Planned
 
 - ShapeBit's own shim, signed by Microsoft, so PCs boot without enrolling a
   key; computers move to it by an update, with their TPM enrollment.
 - A minimal signed recovery UKI, using the `@recovery` subvolume.
+- An Undo to a release with an earlier PCR key needs a handover back, from
+  the new key to the old, which the new key's holder can make; and a
+  rollback the person chooses (Settings) moves no key yet.

@@ -18,11 +18,19 @@ back (the previous release starts next), or failed (with the reason); and
 whether going back is possible: a previous release is there, and the metadata
 allows it: not below its minimum, nor newer than the release it names.
 
+When the release that starts next has its PCR values signed with another PCR
+key than the disk's TPM2 slot trusts, it puts the handover images that the
+metadata names, from the one key to the other, on the ESP, and has the next
+restart start them first (packages/boot/README.md#a-new-pcr-key).
+
 /etc/os-update.conf (TOML) may set image, metadata and root, for tests.
 Usage: os-update auto|now|rollback (os-update@.service, auto skipping
 metered connections; os-rollback.service)"""
 
+import base64
+import contextlib
 import fcntl
+import hashlib
 import json
 import pathlib
 import subprocess
@@ -40,6 +48,8 @@ DEFAULTS = {
     "root": "/usr/share/os-update/root.json",
 }
 TARGET = "desktop:latest"
+# The most handovers in a row from the disk's PCR key to the release's.
+HANDOVERS = 4
 # systemd-boot's variable naming the partition it started from: the ESP.
 LOADER_PARTITION = pathlib.Path("/sys/firmware/efi/efivars/LoaderDevicePartUUID-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f")
 
@@ -157,22 +167,106 @@ class Bootc:
         self.rollback()
         self.rollback()
 
-    def free_esp(self):
-        """Remove the boot images (UKIs) of releases that no boot entry
-        names, as one dropped leaves: the ESP holds three, so that a new
-        release could not be staged. Only while nothing is staged, as a staged
-        release's image has no entry yet."""
+    @contextlib.contextmanager
+    def esp(self):
+        """The ESP that systemd-boot started from, mounted; None without it."""
         if not LOADER_PARTITION.exists():
+            yield None
             return
         uuid = LOADER_PARTITION.read_bytes()[4:].decode("utf-16-le").rstrip("\0").lower()
         with tempfile.TemporaryDirectory(dir=RUN) as esp:
             self.run("mount", f"/dev/disk/by-partuuid/{uuid}", esp)
             try:
-                for path in unreferenced(pathlib.Path(esp)):
-                    print(f"Removing {path.name}, which no boot entry names", file=self.log, flush=True)
-                    path.unlink()
+                yield pathlib.Path(esp)
             finally:
                 self.run("umount", esp)
+
+    def free_esp(self):
+        """Remove the boot images (UKIs) of releases that no boot entry
+        names, as one dropped leaves: the ESP holds three, so that a new
+        release could not be staged. Only while nothing is staged, as a staged
+        release's image has no entry yet."""
+        with self.esp() as esp:
+            for path in unreferenced(esp) if esp else []:
+                print(f"Removing {path.name}, which no boot entry names", file=self.log, flush=True)
+                path.unlink()
+
+    def slot_key(self):
+        """The PCR key that the disk's TPM2 slot trusts; None without one."""
+        disk = next((line.split(":", 1)[1].strip() for line in self.run("cryptsetup", "status", "root", capture=True)
+                     .splitlines() if line.strip().startswith("device:")), None)
+        return slot_key(json.loads(self.run("cryptsetup", "luksDump", "--dump-json-metadata", disk, capture=True))) \
+            if disk else None
+
+    def hand_over(self, chain, download):
+        """Put CHAIN's handover images on the ESP, after removing any there,
+        and have the next restart start the first; each starts the next.
+        They are boot entries of their own, UKIs in EFI/Linux (Type #2), as
+        bootc refuses entries in loader/entries that are not its own; they
+        sort after the release's, which stays the default."""
+        with self.esp() as esp:
+            if esp is None:
+                return
+            remove_handovers(esp, keep=len(chain))
+            (esp / "EFI/Linux").mkdir(parents=True, exist_ok=True)
+            for number, info in enumerate(chain, 1):
+                image = esp / f"EFI/Linux/handover-{number:02}.efi"
+                if not placed(info, image):
+                    download(info, str(image))
+            if chain:
+                print(f"Handing the disk over to a new PCR key in {len(chain)} steps", file=self.log, flush=True)
+                self.run("bootctl", "set-oneshot", "handover-01.efi")
+
+    def drop_handovers(self):
+        with self.esp() as esp:
+            if esp and remove_handovers(esp):
+                print("Removed the handover images", file=self.log, flush=True)
+
+
+def slot_key(header):
+    """The PCR key that the TPM2 slot of a LUKS2 HEADER trusts, as the
+    SHA-256 of its public key (images/seal/seal.sh); None without one."""
+    keys = [token["tpm2_pubkey"] for token in header.get("tokens", {}).values()
+            if token.get("type") == "systemd-tpm2" and token.get("tpm2_pubkey")]
+    return hashlib.sha256(base64.b64decode(keys[0])).hexdigest() if keys else None
+
+
+def remove_handovers(esp, keep=0):
+    """Remove the handover images and entries from ESP but the first KEEP;
+    whether there were any."""
+    kept = {f"handover-{number:02}.efi" for number in range(1, keep + 1)}
+    paths = [path for path in (esp / "EFI/Linux").glob("handover-*.efi") if path.name not in kept]
+    for path in paths:
+        path.unlink()
+    return bool(paths)
+
+
+def placed(info, path):
+    """Whether PATH holds the target INFO names, as from an earlier check."""
+    from tuf.api.exceptions import LengthOrHashMismatchError
+
+    try:
+        with open(path, "rb") as file:
+            info.verify_length_and_hashes(file)
+        return True
+    except (OSError, LengthOrHashMismatchError):
+        return False
+
+
+def handover_chain(targetinfo, have, want):
+    """The handover images, as TUF target infos from TARGETINFO, that move a
+    disk from the PCR key HAVE to WANT, in order: handover-HAVE.efi names
+    the key it moves to."""
+    chain = []
+    while have != want:
+        info = targetinfo(f"handover-{have}.efi")
+        if info is None:
+            raise RuntimeError(f"The update metadata names no handover from the PCR key {have[:12]}")
+        if len(chain) == HANDOVERS:
+            raise RuntimeError("Too many handovers to a new PCR key")
+        chain.append(info)
+        have = info.unrecognized_fields.get("custom", {}).get("to", "")
+    return chain
 
 
 def unreferenced(esp):
@@ -186,22 +280,29 @@ def unreferenced(esp):
     return sorted(path for path in (esp / "EFI/Linux/bootc").glob("bootc_composefs-*.efi") if path.name not in named)
 
 
-def fetch_target(settings, directory=STATE / "metadata", fetcher=None):
-    """The release the update metadata names: digest, version, minimum;
-    checked from the shipped root the first time, then from the one kept."""
+def metadata(settings, directory=STATE / "metadata", fetcher=None):
+    """The update metadata, refreshed: checked from the shipped root the
+    first time, then from the one kept. Its targets are files beside it."""
     from tuf.ngclient import Updater
 
     directory = pathlib.Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     bootstrap = None if (directory / "root.json").exists() else pathlib.Path(settings["root"]).read_bytes()
-    updater = Updater(str(directory), settings["metadata"].rstrip("/") + "/", fetcher=fetcher, bootstrap=bootstrap)
+    url = settings["metadata"].rstrip("/") + "/"
+    updater = Updater(str(directory), url, target_base_url=url, fetcher=fetcher, bootstrap=bootstrap)
     updater.refresh()
+    return updater
+
+
+def fetch_target(updater):
+    """The release the update metadata names: digest, version, minimum, and
+    its PCR key."""
     target = updater.get_targetinfo(TARGET)
     if target is None or "sha256" not in target.hashes:
         raise RuntimeError(f"The update metadata names no {TARGET}")
     custom = target.unrecognized_fields.get("custom", {})
     return {"digest": "sha256:" + target.hashes["sha256"], "version": custom.get("version", ""),
-            "minimum": custom.get("minimum", "")}
+            "minimum": custom.get("minimum", ""), "pcr_key": custom.get("pcr_key", "")}
 
 
 def follow(bootc, image, target):
@@ -225,6 +326,19 @@ def follow(bootc, image, target):
         bootc.free_esp()
         bootc.switch(f"{image}@{target['digest']}")
     return "ready", target["version"]
+
+
+def hand_over(bootc, updater, target, state):
+    """When the release that starts next, TARGET's, wants another PCR key
+    than the disk's TPM2 slot trusts, the handovers to it start first;
+    otherwise none. Not when an older release starts next (STATE back)."""
+    if state == "back":
+        return
+    have = bootc.slot_key() if target["pcr_key"] else None
+    if have and have != target["pcr_key"]:
+        bootc.hand_over(handover_chain(updater.get_targetinfo, have, target["pcr_key"]), updater.download_target)
+    else:
+        bootc.drop_handovers()
 
 
 def upgrade(bootc):
@@ -301,10 +415,12 @@ def main(command):
             if repository(booted["image"]) == settings["image"]:
                 if not pathlib.Path(settings["root"]).exists():
                     raise RuntimeError(f"No update metadata root at {settings['root']}")
-                target = fetch_target(settings)
+                updater = metadata(settings)
+                target = fetch_target(updater)
                 records.target = target
                 records.remember(target["digest"], target["version"])
                 state, version = follow(bootc, settings["image"], target)
+                hand_over(bootc, updater, target, state)
             else:
                 state, version = upgrade(bootc)
             status.write(state, version)
