@@ -19,9 +19,17 @@ pub type Answer = Option<Value>;
 /// What the shell tells the agent to do.
 #[derive(Debug, PartialEq)]
 pub enum Command {
-    Join { ssid: String, password: String },
+    Join {
+        ssid: String,
+        password: String,
+    },
     Pair(OwnedObjectPath),
     Answer(u64, Answer),
+    /// A saved network, by its connection's UUID, marked metered or not.
+    Meter {
+        uuid: String,
+        on: bool,
+    },
 }
 
 /// The command of a line from the shell; None for a message it does not know.
@@ -41,6 +49,14 @@ pub fn read(line: &str) -> Result<Option<Command>, String> {
     } else if message.get("pair").is_some() {
         let path = text("pair").ok_or("pair: not a device path")?;
         Command::Pair(OwnedObjectPath::try_from(path).map_err(|e| e.to_string())?)
+    } else if message.get("meter").is_some() {
+        Command::Meter {
+            uuid: text("meter").ok_or("meter: not a connection's UUID")?,
+            on: message
+                .get("on")
+                .and_then(Value::as_bool)
+                .ok_or("meter: on is not true or false")?,
+        }
     } else {
         return Ok(None);
     }))
@@ -161,6 +177,19 @@ mod tests {
         assert_eq!(answer["fields"]["password"], "x");
         assert_eq!(read(r#"{"answer": 3}"#), Ok(Some(Command::Answer(3, None))));
         assert!(read(r#"{"answer": "three"}"#).is_err());
+    }
+
+    #[test]
+    fn marking_metered_takes_a_uuid_and_whether() {
+        assert_eq!(
+            read(r#"{"meter": "u-1", "on": true}"#),
+            Ok(Some(Command::Meter {
+                uuid: "u-1".into(),
+                on: true
+            }))
+        );
+        assert!(read(r#"{"meter": "u-1"}"#).is_err());
+        assert!(read(r#"{"meter": 1, "on": false}"#).is_err());
     }
 
     #[test]

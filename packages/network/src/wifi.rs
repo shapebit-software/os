@@ -15,7 +15,7 @@ use crate::shell::{self, tell};
 
 pub const SERVICE: &str = "org.freedesktop.NetworkManager";
 pub const AGENT_PATH: &str = "/org/freedesktop/NetworkManager/SecretAgent";
-const MANAGER_PATH: &str = "/org/freedesktop/NetworkManager";
+pub const MANAGER_PATH: &str = "/org/freedesktop/NetworkManager";
 
 // NetworkManager's secret flags, its access point security flags, and the
 // states of an active connection.
@@ -30,7 +30,7 @@ const DEACTIVATED: u32 = 4;
 const WIFI: u32 = 2;
 
 /// A connection's settings, a{sa{sv}}.
-type Settings = HashMap<String, HashMap<String, OwnedVariant>>;
+pub type Settings = HashMap<String, HashMap<String, OwnedVariant>>;
 /// Settings to send, by setting and key.
 type NewSettings = HashMap<&'static str, HashMap<&'static str, Variant<'static>>>;
 
@@ -38,7 +38,9 @@ type NewSettings = HashMap<&'static str, HashMap<&'static str, Variant<'static>>
     interface = "org.freedesktop.NetworkManager",
     default_service = "org.freedesktop.NetworkManager"
 )]
-trait NetworkManager {
+pub trait NetworkManager {
+    #[zbus(property)]
+    fn connectivity(&self) -> zbus::Result<u32>;
     fn get_devices(&self) -> zbus::Result<Vec<OwnedObjectPath>>;
     fn add_and_activate_connection(
         &self,
@@ -98,8 +100,10 @@ trait ActiveConnection {
     interface = "org.freedesktop.NetworkManager.Settings.Connection",
     default_service = "org.freedesktop.NetworkManager"
 )]
-trait Connection {
+pub trait Connection {
     fn delete(&self) -> zbus::Result<()>;
+    fn get_settings(&self) -> zbus::Result<Settings>;
+    fn update(&self, properties: Settings) -> zbus::Result<()>;
 }
 
 #[proxy(

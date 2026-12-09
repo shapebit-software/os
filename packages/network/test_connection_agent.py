@@ -1,7 +1,8 @@
 """The connection agent, as packages/network/Makefile installs it, between made-up
 NetworkManager and BlueZ (python-dbusmock) on a system bus of its own, and a
 made-up shell on its standard input and output: it joins networks, asks for
-passwords and pairing codes, and pairs devices."""
+passwords and pairing codes, pairs devices, and tells whether the network asks
+to sign in and which saved networks are metered."""
 
 import json
 import queue
@@ -24,6 +25,7 @@ BLUEZ = "org.bluez"
 BLUEZ_AGENT = "/desktop/agent"
 DEVICE = "/org/bluez/hci0/dev_AA"
 UNKNOWN = "/org/bluez/hci0/dev_BB"
+SETTINGS = NM_PATH + "/Settings"
 # NetworkManager's access point security flags.
 PSK, SAE = 0x100, 0x400
 
@@ -40,6 +42,17 @@ def mock(bus, name, path, interface):
     server = dbusmock.DBusTestCase.spawn_server(name, path, interface, system_bus=True,
                                                 stdout=subprocess.DEVNULL)
     return server, dbus.Interface(bus.get_object(name, path), dbusmock.MOCK_IFACE)
+
+
+def saved(kind, uuid, ssid=None, metered=None):
+    """A saved connection's settings, as GetSettings gives them."""
+    settings = {"connection": {"type": kind, "uuid": uuid, "id": ssid or uuid}}
+    if metered is not None:
+        settings["connection"]["metered"] = dbus.Int32(metered)
+    if ssid:
+        settings["802-11-wireless"] = {"ssid": dbus.ByteArray(ssid.encode())}
+    return dbus.Dictionary({group: dbus.Dictionary(values, signature="sv") for group, values in settings.items()},
+                           signature="sa{sv}")
 
 
 def point(ssid, strength, rsn=0):
@@ -112,6 +125,8 @@ def services(system_bus):
     """NetworkManager with a Wi-Fi device that sees two access points of
     "Home" and an open "Cafe", and BlueZ with one device."""
     nm_server, nm = mock(system_bus, NM, NM_PATH, NM)
+    # Connectivity 2: the network asks to sign in first.
+    nm.AddProperty("", "Connectivity", dbus.UInt32(2))
     nm.AddMethod("", "GetDevices", "", "ao", 'ret = [dbus.ObjectPath("/devices/wifi")]')
     nm.AddMethod("", "AddAndActivateConnection", "a{sa{sv}}oo", "oo",
                  'ret = (dbus.ObjectPath("/connections/1"), dbus.ObjectPath("/active/1"))')
@@ -126,6 +141,21 @@ def services(system_bus):
     nm.AddObject("/points/3", NM + ".AccessPoint", point("Cafe", 60), [])
     nm.AddObject("/connections/1", NM + ".Settings.Connection", {}, [("Delete", "", "", "")])
     nm.AddObject("/active/1", NM + ".Connection.Active", {"State": dbus.UInt32(1)}, [])
+    # Saved: "Home", marked metered; "Cafe", which NetworkManager guesses is (3); a wired one.
+    connections = {SETTINGS + "/1": saved("802-11-wireless", "u-home", "Home", 1),
+                   SETTINGS + "/2": saved("802-11-wireless", "u-cafe", "Cafe", 3),
+                   SETTINGS + "/3": saved("802-3-ethernet", "u-wired")}
+    nm.AddObject(SETTINGS, NM + ".Settings", {}, [
+        ("ListConnections", "", "ao", f"ret = {[dbus.ObjectPath(p) for p in connections]!r}"),
+        ("GetConnectionByUuid", "s", "o", f'ret = dbus.ObjectPath({{"u-home": "{SETTINGS}/1", "u-cafe": "{SETTINGS}/2"}}[args[0]])')])
+    for path, settings in connections.items():
+        nm.AddObject(path, NM + ".Settings.Connection", {}, [])
+        connection = mocked(system_bus, NM, path)
+        connection.AddMethod(NM + ".Settings.Connection", "GetSettings", "", "a{sa{sv}}",
+                             f"ret = self.settings if hasattr(self, 'settings') else {settings!r}")
+        # As NetworkManager does, the new settings are kept and Updated tells it.
+        connection.AddMethod(NM + ".Settings.Connection", "Update", "a{sa{sv}}", "",
+                             f"self.settings = args[0]; self.EmitSignal('{NM}.Settings.Connection', 'Updated', '', [])")
 
     bluez_server, bluez = mock(system_bus, BLUEZ, "/org/bluez", "org.bluez.AgentManager1")
     bluez.AddMethods("", [("RegisterAgent", "os", "", ""), ("RequestDefaultAgent", "o", "", "")])
@@ -338,3 +368,27 @@ def test_a_message_it_cannot_read_is_passed_over(agent):
 def test_it_ends_when_the_shell_goes(agent):
     agent.process.stdin.close()
     assert agent.process.wait(timeout=10) == 0
+
+
+def test_it_tells_whether_the_network_asks_to_sign_in_and_when_that_changes(agent, system_bus):
+    assert agent.expect("portal") == {"portal": True}
+    dbus.Interface(system_bus.get_object(NM, NM_PATH), dbus.PROPERTIES_IFACE).Set(NM, "Connectivity", dbus.UInt32(4))
+    assert agent.expect("portal") == {"portal": False}
+
+
+def test_it_tells_the_saved_wifi_networks_metered_only_when_the_person_said_so(agent):
+    assert agent.expect("saved") == {"saved": {"Home": {"uuid": "u-home", "metered": True},
+                                               "Cafe": {"uuid": "u-cafe", "metered": False}}}
+
+
+def test_marking_a_network_metered_keeps_its_other_settings_and_tells_it_again(agent, system_bus):
+    agent.expect("saved")
+    agent.send({"meter": "u-cafe", "on": True})
+    call = wait_for(lambda: mocked(system_bus, NM, SETTINGS + "/2").GetMethodCalls("Update"))[0]
+    settings = call[1][0]
+    assert settings["connection"]["metered"] == 1
+    assert (settings["connection"]["uuid"], bytes(settings["802-11-wireless"]["ssid"])) == ("u-cafe", b"Cafe")
+    assert agent.expect("saved")["saved"]["Cafe"] == {"uuid": "u-cafe", "metered": True}
+    agent.send({"meter": "u-home", "on": False})
+    wait_for(lambda: mocked(system_bus, NM, SETTINGS + "/1").GetMethodCalls("Update"))
+    assert agent.expect("saved")["saved"]["Home"] == {"uuid": "u-home", "metered": False}

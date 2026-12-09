@@ -1,16 +1,19 @@
 // The connection agent, which the shell runs (connections/Connectivity.qml) and talks
 // to over its standard input and output, one JSON line at a time. It joins
 // Wi-Fi networks with the password the person types in the network panel and
-// pairs Bluetooth devices, which Quickshell cannot; and it is NetworkManager's
+// pairs Bluetooth devices, which Quickshell cannot; it is NetworkManager's
 // secret agent and BlueZ's pairing agent, so that what they ask the person, a
 // network's password again or a device's pairing code, the shell asks
-// (QuestionDialog.qml).
+// (QuestionDialog.qml); and it tells what the shell shows of NetworkManager
+// (status.rs).
 //
 // From the shell: {"join": ssid, "password": text}, {"pair": device path},
-// and answers, {"answer": id, "granted": bool, "fields": {id: text}}.
+// {"meter": connection UUID, "on": bool}, and answers, {"answer": id,
+// "granted": bool, "fields": {id: text}}.
 // To the shell: questions, {"ask": id, "kind": ..., "title": ..., ...}, and
-// their withdrawal, {"cancel": id}; and what came of joining and pairing,
-// {"event": "join" or "pair", "target": ssid or path, "ok": bool, "reason": text}.
+// their withdrawal, {"cancel": id}; what came of joining and pairing,
+// {"event": "join" or "pair", "target": ssid or path, "ok": bool, "reason": text};
+// and {"portal": bool} and {"saved": {ssid: {"uuid", "metered"}}}.
 //
 // D-Bus method calls to the agents run on zbus's threads; the shell's
 // messages, joining and pairing on the executor of main().
@@ -18,6 +21,7 @@
 mod bluetooth;
 mod bus;
 mod shell;
+mod status;
 mod wifi;
 
 use std::io::BufRead;
@@ -39,6 +43,8 @@ async fn run() -> zbus::Result<()> {
     bus::connected(connection);
     bus::spawn(bus::watch(bluetooth::SERVICE, bluetooth::register));
     bus::spawn(bus::watch(wifi::SERVICE, wifi::register));
+    bus::spawn(status::watch());
+    bus::spawn(bus::watch(wifi::SERVICE, status::tell_all));
 
     // The shell's lines, read on a thread of their own; their end is the
     // shell gone.
@@ -56,6 +62,7 @@ async fn run() -> zbus::Result<()> {
             Ok(Some(Command::Join { ssid, password })) => bus::spawn(wifi::join(ssid, password)),
             Ok(Some(Command::Pair(device))) => bus::spawn(bluetooth::pair(device)),
             Ok(Some(Command::Answer(id, answer))) => shell::answer(id, answer),
+            Ok(Some(Command::Meter { uuid, on })) => bus::spawn(status::meter(uuid, on)),
             Ok(None) => {}
             Err(error) => eprintln!("connection-agent: {error}"),
         }

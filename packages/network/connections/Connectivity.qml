@@ -13,7 +13,6 @@ import Quickshell.Io
 import Quickshell.Networking
 import qs.services
 import qs.portal
-import "metered.js" as Metered
 
 Singleton {
     id: connectivity
@@ -41,9 +40,10 @@ Singleton {
         .sort((a, b) => (b.paired - a.paired) || (b.connected - a.connected) || a.name.localeCompare(b.name))
 
     // Whether the network in use asks to sign in on a web page first, as in
-    // a hotel or a café: NetworkManager's connectivity is "portal" (2), which
-    // its check finds (NetworkManager-config-connectivity-fedora). The page
-    // is the check's own address, which the portal turns to its login.
+    // a hotel or a café: NetworkManager's connectivity is "portal", which its
+    // check finds (NetworkManager-config-connectivity-fedora), as the agent
+    // tells it. The page is the check's own address, which the portal turns
+    // to its login.
     property bool portal
     readonly property string portalPage: "http://fedoraproject.org/static/hotspot.txt"
 
@@ -56,22 +56,17 @@ Singleton {
     // The agent's questions that are open, by its ids.
     property var asked: []
 
-    // The saved Wi-Fi networks by SSID, each { uuid, metered } (metered.js):
-    // on a metered one, updates wait (packages/updates, apps/flatpak).
+    // The saved Wi-Fi networks by SSID, each { uuid, metered }, as the agent
+    // tells them as they change: on a metered one, updates wait
+    // (packages/updates, apps/flatpak).
     property var saved: ({})
     function metered(network: WifiNetwork): bool {
         return saved[network.name]?.metered ?? false;
     }
     function setMetered(network: WifiNetwork, on: bool) {
         const uuid = saved[network.name]?.uuid;
-        if (!uuid)
-            return;
-        meterer.command = ["nmcli", "connection", "modify", uuid, "connection.metered", on ? "yes" : "no"];
-        meterer.running = true;
-    }
-    // Reads the saved networks again, as their page shows.
-    function readSaved() {
-        savedReader.running = true;
+        if (uuid)
+            send({ meter: uuid, on: on });
     }
 
     function toggleWifi() {
@@ -128,7 +123,11 @@ Singleton {
 
     function heard(line: string) {
         const message = JSON.parse(line);
-        if (message.ask !== undefined) {
+        if (message.portal !== undefined) {
+            portal = message.portal;
+        } else if (message.saved !== undefined) {
+            saved = message.saved;
+        } else if (message.ask !== undefined) {
             asked = [...asked, message.ask];
             Question.askFor(`agent-${message.ask}`, message, answer => {
                 asked = asked.filter(id => id !== message.ask);
@@ -179,58 +178,5 @@ Singleton {
         id: restart
         interval: 2000
         onTriggered: agent.running = true
-    }
-
-    // The connectivity now, then as it changes: "uint32 2" is the portal.
-    Process {
-        running: true
-        command: ["gdbus", "call", "--system", "--dest", "org.freedesktop.NetworkManager",
-            "--object-path", "/org/freedesktop/NetworkManager", "--method", "org.freedesktop.DBus.Properties.Get",
-            "org.freedesktop.NetworkManager", "Connectivity"]
-        stdout: StdioCollector {
-            onStreamFinished: connectivity.portal = /uint32 2\b/.test(text)
-        }
-    }
-    Process {
-        id: connectivityWatch
-
-        running: true
-        command: ["setpriv", "--pdeathsig", "TERM", "gdbus", "monitor", "--system", "--dest", "org.freedesktop.NetworkManager",
-            "--object-path", "/org/freedesktop/NetworkManager"]
-        stdout: SplitParser {
-            onRead: line => {
-                const found = line.match(/'Connectivity': <uint32 (\d)>/);
-                if (found)
-                    connectivity.portal = found[1] === "2";
-            }
-        }
-        onRunningChanged: {
-            if (!running)
-                watchAgain.start();
-        }
-    }
-    Timer {
-        id: watchAgain
-        interval: 5000
-        onTriggered: connectivityWatch.running = true
-    }
-
-    Process {
-        id: savedReader
-
-        command: ["sh", "-c", 'nmcli -t -f UUID,TYPE connection show | while IFS=: read -r uuid type; do '
-            + '[ "$type" = 802-11-wireless ] && printf "%s\\t%s\\t%s\\n" "$uuid" "$(nmcli -g connection.metered connection show "$uuid")" '
-            + '"$(nmcli -g 802-11-wireless.ssid connection show "$uuid")"; done']
-        stdout: StdioCollector {
-            onStreamFinished: connectivity.saved = Metered.parse(text)
-        }
-    }
-    Process {
-        id: meterer
-
-        onRunningChanged: {
-            if (!running)
-                savedReader.running = true;
-        }
     }
 }

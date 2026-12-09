@@ -30,8 +30,6 @@ Column {
     function look() {
         typing = "";
         Connectivity.scan(visible && kind === "wifi", visible && kind === "bluetooth");
-        if (visible && kind === "wifi")
-            Connectivity.readSaved();
     }
 
     function networkDetail(network: WifiNetwork): string {

@@ -34,7 +34,7 @@ install: build ## Install into DESTDIR
 	install -Dm644 protection/chronyd.conf $(systemd)/system/chronyd.service.d/10-nts.conf
 # What it shows in the shell: its QML, the module qs.network, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/network $(filter-out connections/extension.qml connections/tst_%,$(wildcard connections/*.qml connections/*.js)) connections/qmldir
+	install -Dm644 -t $(data)/shell/network $(filter-out connections/extension.qml connections/tst_%,$(wildcard connections/*.qml)) connections/qmldir
 	install -Dm644 connections/extension.qml $(data)/shell/extensions/network.qml
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).
