@@ -31,10 +31,14 @@ FROM ${FOUNDATION} AS development
 # What the installer, the plugin, Translations, and the Rust programs build with; the
 # plugin's Hyprland headers are those of the foundation's Hyprland, exactly
 # (packages/accessibility/accessibility.spec).
+# Build requirements that Fedora lacks, such as sherpa-onnx-devel, come from
+# ShapeBit's repository (packages/repositories), fetched afresh (--refresh).
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,from=development-needs,source=/out,target=/run/needs \
     --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
-    dnf -y install $(cat /run/needs/build) && \
+    --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/third-party.repo \
+    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/third-party.asc \
+    dnf -y install --refresh --enablerepo=shapebit $(cat /run/needs/build) && \
     dnf -y install --enablerepo=hyprland "hyprland-devel-$(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)"
 
 # The composition (development.spec): building and packaging, lint and

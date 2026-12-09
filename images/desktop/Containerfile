@@ -23,13 +23,16 @@ FROM ${BASE} AS base
 # shapebit-licenses is built last (the licenses stage), once everything its
 # reads is installed. A spec at the top of a feature folder is ShapeBit's own;
 # an external package (a folder with a sources file, below a feature) is in
-# the foundation, from ShapeBit's repository. The installer is only on the
-# medium.
+# the foundation, from ShapeBit's repository, which also has the build
+# requirements Fedora lacks, such as sherpa-onnx-devel. The installer is only
+# on the medium.
 FROM ${FOUNDATION} AS packages-build
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
     --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
-    dnf -y install rpm-build rpmlint sbsigntools openssl \
+    --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/third-party.repo \
+    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/third-party.asc \
+    dnf -y install --refresh --enablerepo=shapebit rpm-build rpmlint sbsigntools openssl \
       $(cd /src && PACKAGES=/src /run/images/foundation/requires.sh --build $(ls */*.spec | grep -v '^installer/')) && \
     # The headers of the Hyprland the foundation has, exactly, for the
     # accessibility plugin (packages/accessibility/accessibility.spec).
