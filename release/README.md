@@ -174,10 +174,8 @@ with the new key; replace the secret first.
 
 ### Emergency brake
 
-Computers stage a release only a day after they first find it
-([packages/updates](../packages/updates/README.md#update-metadata)): a
-day to notice a change to the release `update-metadata` that no Release
-run made. If it names a release that nobody released, someone has the
+Computers stage the release that the metadata names as soon as they find
+it. If it names a release that nobody released, someone has the
 release key, and its environment's other secrets:
 
 1. Make new release and renewal keys (move the old `release.key`,
