@@ -15,6 +15,8 @@ BuildRequires:  qt6-linguist
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(lock)
 Requires:       shapebit-themes = %{version}-%{release}
+# The parts it shares with the login screen (Greeter).
+Requires:       shapebit-login = %{version}-%{release}
 # The person's name and picture (qs.account), the time (qs.clock), the input language (qs.language), the notifications (qs.notifications), and the wallpaper (qs.wallpaper) on the lock screen.
 Requires:       shapebit-account = %{version}-%{release}
 Requires:       shapebit-clock = %{version}-%{release}

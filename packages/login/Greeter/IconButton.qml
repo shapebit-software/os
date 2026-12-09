@@ -7,16 +7,21 @@ Rectangle {
     property alias path: icon.path
     property alias iconSize: icon.size
     property color fill: "transparent"
+    // What it does, for a screen reader.
+    property string name
     default property alias content: icon.data
 
     signal clicked()
 
-    implicitWidth: 30 * Theme.unit
-    implicitHeight: 30 * Theme.unit
+    implicitWidth: 30 * Style.unit
+    implicitHeight: 30 * Style.unit
     color: fill.a > 0 ? (area.pressed ? Qt.darker(fill, 1.15) : area.containsMouse ? Qt.lighter(fill, 1.1) : fill)
-        : area.containsMouse ? Theme.hover : "transparent"
-    border.color: activeFocus ? Theme.text : "transparent"
+        : area.containsMouse ? Style.hover : "transparent"
+    border.color: activeFocus ? Style.text : "transparent"
     activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: name
+    Accessible.onPressAction: clicked()
     Keys.onReturnPressed: clicked()
     Keys.onEnterPressed: clicked()
     Keys.onSpacePressed: clicked()

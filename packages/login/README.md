@@ -15,6 +15,10 @@ wallpaper ([wallpaper](../wallpaper/README.md)). Who forgot their password signs
 their recovery key in its place ("Forgot your password?",
 [homes](../homes/README.md#recovery-key)), then chooses a new one in Settings.
 
+The screen's parts, such as the avatar, the password field, and the menus,
+are the QML module [Greeter](Greeter), which the lock screen
+([lock](../lock/README.md)) shares, so the two look alike.
+
 Signing in starts the desktop session: Hyprland with the ShapeBit shell, run
 by UWSM. The login screen offers no other session, since Hyprland's own
 entries are removed; without one it says so. Consoles are on the other
@@ -24,5 +28,5 @@ installer medium has no login screen: the installer takes the screen there.
 To change the theme, run it in a window on a machine with SDDM:
 
 ```bash
-sddm-greeter-qt6 --test-mode --theme packages/login/theme
+QML_IMPORT_PATH=packages/login sddm-greeter-qt6 --test-mode --theme packages/login/theme
 ```

@@ -44,4 +44,5 @@ its theme; and the secrets that the login password unlocks.
 %{_prefix}/lib/sddm/compositor.lua
 %{_prefix}/lib/sddm/sddm.conf.d/10-login.conf
 %{_prefix}/lib/tmpfiles.d/geoclue.conf
+%{_prefix}/lib64/qt6/qml/Greeter/
 %{_datadir}/sddm/themes/login/

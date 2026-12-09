@@ -2,21 +2,21 @@
 import QtQuick
 
 Rectangle {
-    property real size: 100 * Theme.unit
+    property real size: 100 * Style.unit
     property alias initials: label.text
 
     width: size
     height: size
     radius: size / 2
-    color: Theme.accent
-    border.color: Theme.ring
+    color: Style.accent
+    border.color: Style.ring
     border.width: Math.max(1, size / 40)
 
     Text {
         id: label
         anchors.centerIn: parent
-        color: Theme.text
-        font.family: Theme.font
+        color: Style.text
+        font.family: Style.font
         font.pixelSize: parent.size * 0.34
         font.weight: Font.DemiBold
     }

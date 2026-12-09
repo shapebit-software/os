@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pam
 import Quickshell.Wayland
+import Greeter
 import qs.lock
 import qs.services
 
@@ -20,6 +21,8 @@ Singleton {
     property bool messageIsError
     readonly property bool checking: pam.active
     property string password
+    // "Large text" in the lock screen's accessibility menu.
+    property bool largeText
 
     function lock() {
         message = "";
@@ -32,6 +35,19 @@ Singleton {
         screenLock.password = password;
         message = "";
         pam.start();
+    }
+
+    // The lock screen's parts (Greeter) at the person's text size and in
+    // their accent.
+    Binding {
+        target: Style
+        property: "unit"
+        value: Theme.textScale * (screenLock.largeText ? 1.25 : 1)
+    }
+    Binding {
+        target: Style
+        property: "accent"
+        value: Theme.accent
     }
 
     // The compositor keeps every screen covered until the shell unlocks.

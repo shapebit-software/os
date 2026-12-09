@@ -6,8 +6,8 @@ Item {
     id: icon
 
     property string path
-    property color color: Theme.text
-    property real size: 18 * Theme.unit
+    property color color: Style.text
+    property real size: 18 * Style.unit
 
     implicitWidth: size
     implicitHeight: size

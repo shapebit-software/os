@@ -1,6 +1,7 @@
 // A menu that opens under its button. Each entry of `entries` has a `text`,
 // a `run` function, and optionally `initials` (shown as an avatar) or
-// `checked`. Main.qml closes it on Escape or a click elsewhere.
+// `checked`. Escape closes it; the screen closes it on a click elsewhere.
+pragma ComponentBehavior: Bound
 import QtQuick
 
 Rectangle {
@@ -21,8 +22,8 @@ Rectangle {
     z: 2
     width: column.width + 2
     height: column.height + 2
-    color: Theme.panel
-    border.color: Theme.border
+    color: Style.panel
+    border.color: Style.border
     onOpenChanged: if (!open && returnFocus) returnFocus.forceActiveFocus()
 
     Column {
@@ -45,10 +46,16 @@ Rectangle {
                     modelData.run()
                 }
 
-                width: Math.max(180 * Theme.unit, label.implicitWidth + 64 * Theme.unit)
-                height: 38 * Theme.unit
-                color: area.containsMouse || activeFocus ? Theme.hover : "transparent"
+                width: Math.max(180 * Style.unit, label.implicitWidth + 64 * Style.unit)
+                height: 38 * Style.unit
+                color: area.containsMouse || activeFocus ? Style.hover : "transparent"
                 activeFocusOnTab: true
+                Accessible.role: Accessible.MenuItem
+                Accessible.name: row.modelData.text
+                Accessible.checkable: row.modelData.checked !== undefined
+                Accessible.checked: row.modelData.checked === true
+                Accessible.onPressAction: run()
+                Keys.onEscapePressed: menu.open = false
                 Keys.onReturnPressed: run()
                 Keys.onEnterPressed: run()
                 Keys.onSpacePressed: run()
@@ -59,27 +66,27 @@ Rectangle {
                     id: avatar
                     visible: row.modelData.initials !== undefined
                     anchors.left: parent.left
-                    anchors.leftMargin: 10 * Theme.unit
+                    anchors.leftMargin: 10 * Style.unit
                     anchors.verticalCenter: parent.verticalCenter
-                    size: 24 * Theme.unit
+                    size: 24 * Style.unit
                     initials: row.modelData.initials ?? ""
                 }
                 Text {
                     id: label
                     anchors.left: parent.left
-                    anchors.leftMargin: (avatar.visible ? 44 : 14) * Theme.unit
+                    anchors.leftMargin: (avatar.visible ? 44 : 14) * Style.unit
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.text
-                    color: Theme.text
-                    font.family: Theme.font
-                    font.pixelSize: 14 * Theme.unit
+                    color: Style.text
+                    font.family: Style.font
+                    font.pixelSize: 14 * Style.unit
                 }
                 Icon {
                     visible: row.modelData.checked === true
                     anchors.right: parent.right
-                    anchors.rightMargin: 12 * Theme.unit
+                    anchors.rightMargin: 12 * Style.unit
                     anchors.verticalCenter: parent.verticalCenter
-                    size: 16 * Theme.unit
+                    size: 16 * Style.unit
                     path: "M5 12l5 5 9-10"
                 }
                 MouseArea {

@@ -2,6 +2,7 @@
 // middle the person who signs in and their password.
 import QtQml
 import QtQuick
+import Greeter
 import SddmComponents as Sddm
 import Wallpaper
 
@@ -17,7 +18,6 @@ Item {
     // Without a list of users, the name is typed.
     readonly property var user: users.count > 0 ? users.objectAt(Math.max(0, userIndex)) : null
     readonly property string userName: user ? user.name : nameInput.text
-    property bool reveal: false
     // Signing in with the recovery key in the password's place, which
     // systemd-homed takes (packages/homes/README.md#recovery-key).
     property bool recovering: false
@@ -26,12 +26,6 @@ Item {
     property date now: new Date()
 
     function displayName(person) { return person.realName !== "" ? person.realName : person.name }
-
-    // The first letters of the first two words: "Alex Rivera" is "AR".
-    function initials(name) {
-        return name.split(/\s+/).filter(word => word !== "").slice(0, 2)
-            .map(word => word[0].toUpperCase()).join("")
-    }
 
     function login() {
         if (busy || userName === "")
@@ -103,34 +97,17 @@ Item {
         onClicked: root.closeMenus()
     }
 
-    Row {
+    TopLine {
         anchors.left: parent.left
-        anchors.leftMargin: 14 * Theme.unit
-        height: 44 * Theme.unit
-        spacing: 8 * Theme.unit
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: Qt.locale().toString(root.now, "ddd d MMM")
-            color: Theme.muted
-            font.family: Theme.font
-            font.pixelSize: 13 * Theme.unit
-        }
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: Qt.locale().toString(root.now, "HH:mm")
-            color: Theme.text
-            font.family: Theme.font
-            font.pixelSize: 13 * Theme.unit
-            font.weight: Font.DemiBold
-        }
+        anchors.leftMargin: 14 * Style.unit
+        now: root.now
     }
 
     IconButton {
         id: powerButton
         anchors.right: parent.right
-        anchors.rightMargin: 12 * Theme.unit
-        y: 7 * Theme.unit
+        anchors.rightMargin: 12 * Style.unit
+        y: 7 * Style.unit
         visible: powerMenu.entries.length > 0
         path: "M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"
         onClicked: powerMenu.toggle()
@@ -139,7 +116,7 @@ Item {
         id: powerMenu
         anchors.right: powerButton.right
         anchors.top: powerButton.bottom
-        anchors.topMargin: 4 * Theme.unit
+        anchors.topMargin: 4 * Style.unit
         returnFocus: password
         entries: [
             { text: text.suspend, available: sddm.canSuspend, run: () => sddm.suspend() },
@@ -152,25 +129,25 @@ Item {
     Icon {
         id: language
         anchors.right: powerButton.left
-        anchors.rightMargin: 10 * Theme.unit
+        anchors.rightMargin: 10 * Style.unit
         anchors.verticalCenter: powerButton.verticalCenter
-        size: 22 * Theme.unit
+        size: 22 * Style.unit
         path: "M4 3h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-4 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
 
         Text {
             x: (parent.width - width) / 2
             y: parent.height * 0.395 - height / 2
             text: Qt.locale().name.substring(0, 2).toUpperCase()
-            color: Theme.text
-            font.family: Theme.font
-            font.pixelSize: 8 * Theme.unit
+            color: Style.text
+            font.family: Style.font
+            font.pixelSize: 8 * Style.unit
             font.weight: Font.Bold
         }
     }
     IconButton {
         id: accessibilityButton
         anchors.right: language.left
-        anchors.rightMargin: 8 * Theme.unit
+        anchors.rightMargin: 8 * Style.unit
         anchors.verticalCenter: powerButton.verticalCenter
         path: "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 6.6a.6.6 0 1 0 0 1.2a.6.6 0 1 0 0-1.2z"
             + "M7.5 10.2l4.5 1l4.5-1M12 11.2v3.3l-2.3 3.6M12 14.5l2.3 3.6"
@@ -180,17 +157,17 @@ Item {
         id: accessibilityMenu
         anchors.right: accessibilityButton.right
         anchors.top: accessibilityButton.bottom
-        anchors.topMargin: 4 * Theme.unit
+        anchors.topMargin: 4 * Style.unit
         returnFocus: password
-        entries: [{ text: qsTr("Large text"), checked: Theme.unit > 1, run: () => Theme.unit = Theme.unit > 1 ? 1 : 1.25 }]
+        entries: [{ text: qsTr("Large text"), checked: Style.unit > 1, run: () => Style.unit = Style.unit > 1 ? 1 : 1.25 }]
     }
 
     Avatar {
         id: avatar
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: -94 * Theme.unit
-        initials: root.initials(root.user ? root.displayName(root.user) : root.userName)
+        anchors.verticalCenterOffset: -94 * Style.unit
+        initials: Names.initials(root.user ? root.displayName(root.user) : root.userName)
     }
 
     // The person's name; with several people, it opens the list of them.
@@ -199,11 +176,11 @@ Item {
         visible: root.user !== null
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: avatar.verticalCenter
-        anchors.verticalCenterOffset: 82 * Theme.unit
-        width: personRow.width + 20 * Theme.unit
-        height: 34 * Theme.unit
-        color: personArea.containsMouse && personArea.enabled ? Theme.hover : "transparent"
-        border.color: activeFocus ? Theme.text : "transparent"
+        anchors.verticalCenterOffset: 82 * Style.unit
+        width: personRow.width + 20 * Style.unit
+        height: 34 * Style.unit
+        color: personArea.containsMouse && personArea.enabled ? Style.hover : "transparent"
+        border.color: activeFocus ? Style.text : "transparent"
         activeFocusOnTab: users.count > 1
         Keys.onReturnPressed: userMenu.toggle()
         Keys.onEnterPressed: userMenu.toggle()
@@ -212,20 +189,20 @@ Item {
         Row {
             id: personRow
             anchors.centerIn: parent
-            spacing: 8 * Theme.unit
+            spacing: 8 * Style.unit
 
             Text {
                 text: root.user ? root.displayName(root.user) : ""
-                color: Theme.text
-                font.family: Theme.font
-                font.pixelSize: 20 * Theme.unit
+                color: Style.text
+                font.family: Style.font
+                font.pixelSize: 20 * Style.unit
                 font.weight: Font.DemiBold
             }
             Icon {
                 visible: users.count > 1
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.verticalCenterOffset: 1 * Theme.unit
-                size: 14 * Theme.unit
+                anchors.verticalCenterOffset: 1 * Style.unit
+                size: 14 * Style.unit
                 path: "M6 9l6 6 6-6"
             }
         }
@@ -242,61 +219,46 @@ Item {
         id: userMenu
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: person.bottom
-        anchors.topMargin: 4 * Theme.unit
+        anchors.topMargin: 4 * Style.unit
         returnFocus: password
         entries: Array.from({ length: users.count }, (_, index) => {
             const name = root.displayName(users.objectAt(index))
-            return { text: name, initials: root.initials(name), run: () => {
+            return { text: name, initials: Names.initials(name), run: () => {
                 root.userIndex = index
                 root.message = ""
                 password.clear()
             } }
         })
     }
-    Entry {
+    Field {
         id: nameInput
         visible: root.user === null
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: person.verticalCenter
-        width: 346 * Theme.unit
+        width: 346 * Style.unit
         enabled: !root.busy
         placeholderText: text.userName
         inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
         onAccepted: password.forceActiveFocus()
     }
 
-    Entry {
+    PasswordField {
         id: password
         anchors.left: nameInput.left
         anchors.right: submit.left
         anchors.verticalCenter: avatar.verticalCenter
-        anchors.verticalCenterOffset: (root.user ? 144 : 140) * Theme.unit
-        rightPadding: 44 * Theme.unit
+        anchors.verticalCenterOffset: (root.user ? 144 : 140) * Style.unit
         enabled: !root.busy
         placeholderText: root.recovering ? qsTr("Recovery key") : text.password
-        echoMode: root.reveal ? TextInput.Normal : TextInput.Password
-        passwordCharacter: "●"
-        inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
         onAccepted: root.login()
-
-        // Shows or hides the typed password.
-        IconButton {
-            anchors.right: parent.right
-            anchors.rightMargin: 7 * Theme.unit
-            anchors.verticalCenter: parent.verticalCenter
-            iconSize: 16 * Theme.unit
-            path: "M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"
-                + (root.reveal ? "M4 4l16 16" : "")
-            onClicked: root.reveal = !root.reveal
-        }
     }
     IconButton {
         id: submit
         anchors.right: nameInput.right
         anchors.verticalCenter: password.verticalCenter
-        width: 47 * Theme.unit
+        width: 47 * Style.unit
         height: password.height
-        fill: Theme.accent
+        fill: Style.accent
         opacity: root.busy ? 0.6 : 1
         path: "M5 12h14M13 6l6 6l-6 6"
         onClicked: root.login()
@@ -305,26 +267,26 @@ Item {
         id: status
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: password.bottom
-        anchors.topMargin: 12 * Theme.unit
+        anchors.topMargin: 12 * Style.unit
         width: nameInput.width
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         text: root.message !== "" ? root.message : keyboard.capsLock ? text.capslockWarning
             : root.recovering ? qsTr("Type your recovery key, then choose a new password in Settings > Account.") : ""
-        color: root.message !== "" ? Theme.danger : Theme.muted
-        font.family: Theme.font
-        font.pixelSize: 13 * Theme.unit
+        color: root.message !== "" ? Style.danger : Style.muted
+        font.family: Style.font
+        font.pixelSize: 13 * Style.unit
     }
     // Forgot the password: the recovery key opens the home in its place.
     Text {
         visible: root.user !== null || nameInput.text !== ""
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: status.bottom
-        anchors.topMargin: 8 * Theme.unit
+        anchors.topMargin: 8 * Style.unit
         text: root.recovering ? qsTr("Use your password") : qsTr("Forgot your password?")
-        color: forgot.containsMouse ? Theme.text : Theme.muted
-        font.family: Theme.font
-        font.pixelSize: 13 * Theme.unit
+        color: forgot.containsMouse ? Style.text : Style.muted
+        font.family: Style.font
+        font.pixelSize: 13 * Style.unit
         font.underline: true
         Accessible.role: Accessible.Button
         Accessible.name: text
@@ -332,7 +294,7 @@ Item {
         MouseArea {
             id: forgot
             anchors.fill: parent
-            anchors.margins: -6 * Theme.unit
+            anchors.margins: -6 * Style.unit
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: {
@@ -345,13 +307,13 @@ Item {
     }
 
     // The night color of the boot splash and of the moments before the
-    // desktop (Theme.night): the screen fades in from it, and back to it once
+    // desktop (Style.night): the screen fades in from it, and back to it once
     // the person is signed in, so neither change is a jump.
     Rectangle {
         id: veil
         anchors.fill: parent
         z: 2
-        color: Theme.night
+        color: Style.night
         Component.onCompleted: opacity = 0
 
         Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }

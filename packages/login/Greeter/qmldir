@@ -1,0 +1,10 @@
+module Greeter
+singleton Style 1.0 Style.qml
+Names 1.0 names.js
+Avatar 1.0 Avatar.qml
+Field 1.0 Field.qml
+Icon 1.0 Icon.qml
+IconButton 1.0 IconButton.qml
+Menu 1.0 Menu.qml
+PasswordField 1.0 PasswordField.qml
+TopLine 1.0 TopLine.qml
