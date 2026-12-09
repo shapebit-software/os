@@ -52,5 +52,6 @@ install -Dm644 %{recovery_uki} %{buildroot}%{_prefix}/lib/recovery/recovery.efi
 
 %if %{defined recovery_uki}
 %files image
+%license LICENSES/GPL-3.0-or-later.txt
 %{_prefix}/lib/recovery/
 %endif
