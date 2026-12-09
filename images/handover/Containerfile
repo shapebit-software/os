@@ -25,8 +25,10 @@ echo "$kernel" >/parts/uname
 # Its own boot entry's title, and a sort key after the release's.
 printf '%s\n' 'NAME=ShapeBit' 'ID=shapebit' 'IMAGE_ID=handover' 'PRETTY_NAME="ShapeBit: a new key for the disk"' \
   >/parts/os-release
-console=$(python3 -c 'import tomllib; print(" ".join(tomllib.load(open("/usr/lib/bootc/kargs.d/10-console.toml", "rb"))["kargs"]))')
-echo "$console rd.systemd.unit=handover.target rd.shell=0 rd.emergency=reboot rd.systemd.gpt_auto=0" >/parts/cmdline
+# The console, and what every initrd keeps to (packages/boot/kargs).
+kargs=$(python3 -c 'import tomllib, sys; print(" ".join(a for f in sys.argv[1:] for a in tomllib.load(open(f, "rb"))["kargs"]))' \
+  /usr/lib/bootc/kargs.d/10-console.toml /usr/lib/bootc/kargs.d/40-initrd.toml)
+echo "$kargs rd.systemd.unit=handover.target rd.systemd.gpt_auto=0" >/parts/cmdline
 SCRIPT
 
 # Signed where the keys are: on Fedora's base image with Fedora's ukify, and

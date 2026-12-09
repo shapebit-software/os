@@ -53,6 +53,7 @@ install -Dm644 %{signed_dir}/enroll-this-key.cer %{buildroot}%{_datadir}/secureb
 %{_prefix}/lib/bootc/kargs.d/20-root.toml
 %{_prefix}/lib/bootc/kargs.d/40-initrd.toml
 %{_prefix}/lib/dracut/modules.d/90disk-keys/
+%{_prefix}/lib/dracut/modules.d/90esp-guard/
 %{_prefix}/lib/dracut/modules.d/90handover/
 %{_prefix}/lib/dracut/modules.d/90nvpcr/
 %{_prefix}/lib/dracut/dracut.conf.d/90-initrd.conf

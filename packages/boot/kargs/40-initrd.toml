@@ -1,5 +1,6 @@
 # The initrd never opens a shell, and a failed initrd restarts the computer:
 # there, the TPM still unseals the disk key (images/seal/Containerfile), so a
 # shell would hand it out. A computer that can't start offers the recovery
-# entry in the boot menu instead.
-kargs = ["rd.shell=0", "rd.emergency=reboot"]
+# entry in the boot menu instead. Its first process is esp-guard, which
+# deletes the credentials and extensions that systemd-stub brings from the ESP.
+kargs = ["rd.shell=0", "rd.emergency=reboot", "rdinit=/usr/libexec/esp-guard"]

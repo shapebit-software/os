@@ -25,6 +25,7 @@ install: ## Install into DESTDIR
 	# disk-keys, which dracut puts in the initrd.
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/module-setup.sh disk-keys/disk-keys
 	install -Dm644 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/disk-keys.service
+	install -Dm755 -t $(usr)/lib/dracut/modules.d/90esp-guard esp-guard/module-setup.sh esp-guard/esp-guard
 	# The handover image's initrd (images/handover), only when asked for.
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90handover handover/module-setup.sh handover/handover
 	install -Dm644 -t $(usr)/lib/dracut/modules.d/90handover handover/handover.service handover/handover.target

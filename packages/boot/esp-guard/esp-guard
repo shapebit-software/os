@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+# The initrd's first process (rdinit=, kargs/40-initrd.toml), before systemd:
+# it deletes what systemd-stub brought from the ESP, which nothing protects,
+# for systemd to take: credentials, which systemd accepts when encrypted to
+# the TPM, whose public key is enough for that, and system and configuration
+# extensions. A credential may name a unit to run in the initrd, or reach the
+# system, as root's SSH keys. The UKI's own signed parts stay in /.extra.
+rm -rf /.extra/credentials /.extra/global_credentials /.extra/sysext /.extra/global_sysext \
+  /.extra/confext /.extra/global_confext
+exec /usr/lib/systemd/systemd "$@"

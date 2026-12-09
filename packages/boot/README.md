@@ -51,6 +51,17 @@ restarts the computer when it fails ([40-initrd.toml](kargs/40-initrd.toml)).
 The same signature lets systemd initialize its NvPCRs in the initrd, with
 the units Fedora's initrd lacks ([nvpcr-module.sh](nvpcr-module.sh)).
 
+**Nothing from the ESP runs.** systemd-stub passes the initrd credentials and
+extensions it finds on the ESP, which anyone with the computer in hand can
+write, and systemd accepts a credential encrypted to the TPM, which needs
+only the TPM's public key. PCR 12 and 13 measure them, but the TPM slot
+isn't bound to those: a credential could name a unit to run in the initrd,
+before the recovery key prompt, or reach the system. So the initrd's first
+process, [esp-guard](esp-guard/esp-guard), deletes them before systemd
+starts; `systemd.import_credentials=no` would also drop the hypervisor's
+(SMBIOS) credentials, which the test machines sign in with. Only signed UKI
+add-ons are taken.
+
 So whatever changes the disk's keys happens in the initrd, where
 [disk-keys](disk-keys/disk-keys) runs once the volume is open
 ([its dracut module](disk-keys/module-setup.sh)):
