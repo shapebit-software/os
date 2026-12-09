@@ -6,7 +6,11 @@ ARG UNSEALED
 
 # Adds a signed UKI, whose command line pins the image's composefs digest, and
 # which carries expected PCR 11 values for TPM2 unlock, signed with a key of
-# their own (pcr.key) and not the Secure Boot one. images/seal/seal.sh
+# their own (pcr.key) and not the Secure Boot one. They are signed for the
+# initrd alone (--phases=enter-initrd), so a running system can't unseal the
+# disk key; again with the policy reference "initrd" (--sign-initrd-pcrs),
+# which the disk's TPM2 slot requires and systemd's NvPCRs need
+# (packages/boot/README.md). images/seal/seal.sh
 # computes COMPOSEFS_DIGEST from the built image, as `bootc install` does; a
 # digest computed inside a build differs, since builds do not see the image's
 # exact file metadata (packages/boot/README.md).
@@ -33,6 +37,8 @@ ukify build \
   --secureboot-private-key /run/secrets/signing.key \
   --secureboot-certificate /run/secrets/signing.crt \
   --pcr-private-key /run/secrets/pcr.key \
+  --phases enter-initrd \
+  --sign-initrd-pcrs \
   --output "/out/$kernel.efi"
 EOF
 

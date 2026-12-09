@@ -69,9 +69,11 @@ image start from the same foundation (`FOUNDATION`), built by the same engine
    image. The image ships no AI model, and `generic-logos` replaces Fedora's,
    as Fedora's trademark guidelines ask.
 2. [seal's Containerfile](seal/Containerfile) adds the signed UKI, whose
-   command line pins the OS's composefs digest and which carries signed
-   PCR 11 values ([packages/boot](../packages/boot/README.md)), with the keys
-   of `SIGNING_KEY` ([Keys](#keys)).
+   command line pins the OS's composefs digest and which carries PCR 11
+   values signed for the initrd alone
+   ([packages/boot](../packages/boot/README.md#unlocking-the-disk)), with the
+   keys of `SIGNING_KEY` ([Keys](#keys)). The same signature initializes
+   systemd's NvPCRs, which nothing is bound to yet.
 
 The result is `build/desktop.tar`.
 
@@ -100,9 +102,6 @@ a published one instead.
 ## Not yet implemented
 
 - Trial boots with automatic rollback ([packages/updates](../packages/updates/README.md)).
-- NvPCR measurements: since systemd 262 they are initialized only from the
-  initrd, through a PCR policy signed for it (`ukify --sign-initrd-pcrs`),
-  which the UKI doesn't have yet. The TPM policy doesn't use them.
 - A minimal signed recovery UKI.
 
 ## Keys

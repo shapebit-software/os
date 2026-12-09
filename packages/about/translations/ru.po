@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Очистить"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Ключ не создан"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Храни этот ключ не на этом компьютере. С ним кто угодно может прочитать диск. Как только он у тебя, старый ключ перестаёт работать."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Храни этот ключ не на этом компьютере. С ним кто угодно может прочитать диск."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Твой новый ключ уже работает. Старый больше не работает."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "Компьютер разблокирует свой диск сам. Если однажды он не сможет, например после ремонта, это сможет только ключ восстановления. Новый ключ заменяет твой текущий: старый перестаёт работать."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Твой новый ключ готов. Пока он не у тебя, старый ещё работает."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Создание ключа…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "Компьютер создаёт новый ключ при перезагрузке. Пока он не у тебя, старый ещё работает."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "Компьютер разблокирует свой диск сам. Если однажды он не сможет, например после ремонта, это сможет только ключ восстановления. Новый ключ заменяет твой текущий, и компьютер создаёт его при перезагрузке."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Создать новый ключ"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Перезагрузить сейчас"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Отмена"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Показать ключ"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Ключ у меня"

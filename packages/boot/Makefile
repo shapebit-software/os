@@ -1,4 +1,5 @@
-# Boot: kernel arguments, the composefs root, systemd-boot, and the EFI shim.
+# Boot: kernel arguments, the composefs root, systemd-boot, the EFI shim, and
+# the disk's keys.
 # A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
 # package's own tests.
 
@@ -20,7 +21,12 @@ test-integration: ## Run the integration tests
 	python3 -m pytest -m integration . || test $$? = 5
 
 install: ## Install into DESTDIR
-	install -Dm644 -t $(usr)/lib/bootc/kargs.d kargs/10-console.toml kargs/20-root.toml
+	install -Dm644 -t $(usr)/lib/bootc/kargs.d kargs/10-console.toml kargs/20-root.toml kargs/40-initrd.toml
+	# disk-keys, which dracut puts in the initrd.
+	install -Dm755 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/module-setup.sh disk-keys/disk-keys
+	install -Dm644 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/disk-keys.service
+	# systemd's NvPCRs, which only the initrd initializes.
+	install -Dm755 nvpcr/module-setup.sh $(usr)/lib/dracut/modules.d/90nvpcr/module-setup.sh
 	install -Dm644 setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
 	install -Dm755 esp-shim $(usr)/libexec/esp-shim
 	install -Dm755 computer-key/computer-key $(usr)/libexec/computer-key

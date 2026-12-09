@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Boşalt"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Anahtar oluşturulmadı"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Bu anahtarı bu bilgisayardan başka bir yerde sakla. Onunla herkes diski okuyabilir. Anahtar sende olunca eskisi artık çalışmaz."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Bu anahtarı bu bilgisayardan başka bir yerde sakla. Onunla herkes diski okuyabilir."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Yeni anahtarın artık çalışıyor. Eskisi artık çalışmıyor."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "Bilgisayar diskinin kilidini kendisi açar. Bir gün açamazsa, örneğin bir onarımdan sonra, bunu yalnızca kurtarma anahtarı yapabilir. Yeni anahtar sendekinin yerini alır: eskisi artık çalışmaz."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Yeni anahtarın hazır. O sende olana kadar eskisi çalışmaya devam eder."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Anahtar oluşturuluyor…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "Bilgisayar yeni anahtarı yeniden başlarken oluşturur. O sende olana kadar eskisi çalışmaya devam eder."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "Bilgisayar diskinin kilidini kendisi açar. Bir gün açamazsa, örneğin bir onarımdan sonra, bunu yalnızca kurtarma anahtarı yapabilir. Yeni anahtar sendekinin yerini alır ve bilgisayar onu yeniden başlarken oluşturur."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Yeni anahtar oluştur"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Şimdi yeniden başlat"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "İptal"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Anahtarı göster"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Anahtar bende"

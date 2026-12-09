@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "空にする"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "キーは作成されませんでした"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "このキーはこのコンピューター以外の場所に保管してください。このキーがあれば、誰でもディスクを読めます。保管すると、古いキーは使えなくなります。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "このキーはこのコンピューター以外の場所に保管してください。このキーがあれば、誰でもディスクを読めます。"
+msgid "Your new key works now. The old one no longer does."
+msgstr "新しいキーが使えるようになりました。古いキーはもう使えません。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "コンピューターはディスクのロックを自分で解除します。修理の後などに解除できなくなった場合、解除できるのは回復キーだけです。新しいキーは今のキーに置き換わり、古いキーは使えなくなります。"
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "新しいキーの準備ができました。保管するまでは、古いキーも使えます。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "キーを作成しています…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "新しいキーはコンピューターの再起動時に作られます。保管するまでは、古いキーも使えます。"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "コンピューターはディスクのロックを自分で解除します。修理の後などに解除できなくなった場合、解除できるのは回復キーだけです。新しいキーは今のキーに置き換わり、コンピューターの再起動時に作られます。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "新しいキーを作成"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "キーを表示"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "キーを保管しました"

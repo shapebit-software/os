@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Изпразни"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Не беше създаден ключ"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Пази този ключ на място, различно от този компютър. С него всеки може да чете диска. Щом го имаш, старият ключ спира да работи."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Пази този ключ на място, различно от този компютър. С него всеки може да чете диска."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Новият ти ключ вече работи. Старият вече не работи."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "Компютърът отключва диска си сам. Ако някой ден не може, например след ремонт, само ключът за възстановяване може. Новият ключ заменя този, който имаш: старият спира да работи."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Новият ти ключ е готов. Докато не го вземеш, старият още работи."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Създаване на ключа…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "Компютърът създава новия ключ при рестартиране. Докато не го вземеш, старият още работи."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "Компютърът отключва диска си сам. Ако някой ден не може, например след ремонт, само ключът за възстановяване може. Новият ключ заменя този, който имаш, и компютърът го създава при рестартиране."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Създай нов ключ"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Рестартирай сега"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Отказ"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Покажи ключа"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Имам ключа"

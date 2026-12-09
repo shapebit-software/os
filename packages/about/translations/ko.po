@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "비우기"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "키를 만들지 못했어요"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "이 키는 이 컴퓨터가 아닌 곳에 보관하세요. 이 키가 있으면 누구나 디스크를 읽을 수 있어요. 키를 보관하면 이전 키는 더 이상 작동하지 않아요."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "이 키는 이 컴퓨터가 아닌 곳에 보관하세요. 이 키가 있으면 누구나 디스크를 읽을 수 있어요."
+msgid "Your new key works now. The old one no longer does."
+msgstr "새 키가 이제 작동해요. 이전 키는 더 이상 작동하지 않아요."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "컴퓨터는 디스크 잠금을 스스로 풀어요. 수리 후처럼 그렇게 하지 못할 때는 복구 키만 풀 수 있어요. 새 키는 지금 키를 대신하고, 이전 키는 더 이상 작동하지 않아요."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "새 키가 준비됐어요. 키를 보관할 때까지는 이전 키도 작동해요."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "키를 만드는 중…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "컴퓨터가 다시 시작할 때 새 키를 만들어요. 키를 보관할 때까지는 이전 키도 작동해요."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "컴퓨터는 디스크 잠금을 스스로 풀어요. 수리 후처럼 그렇게 하지 못할 때는 복구 키만 풀 수 있어요. 새 키는 지금 키를 대신하고, 컴퓨터가 다시 시작할 때 만들어요."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "새 키 만들기"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "지금 다시 시작"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "취소"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "키 보기"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "키를 보관했어요"

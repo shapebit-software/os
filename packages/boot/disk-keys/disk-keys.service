@@ -1,0 +1,15 @@
+# In the initrd: the disk's TPM2 slot follows the booted UKI's PCR key, and a
+# recovery key that Settings asked for is made (disk-keys). Before the switch
+# to the system, while PCR 11 still holds the initrd's values.
+[Unit]
+Description=Disk keys: the TPM2 slot and new recovery keys
+DefaultDependencies=no
+ConditionPathExists=/etc/initrd-release
+ConditionPathExists=/dev/mapper/root
+After=cryptsetup.target sysroot.mount
+Before=initrd.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/disk-keys

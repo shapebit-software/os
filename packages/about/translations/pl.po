@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Opróżnij"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Nie utworzono klucza"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Przechowuj ten klucz w innym miejscu niż ten komputer. Z nim każdy może odczytać dysk. Gdy już go masz, stary klucz przestaje działać."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Przechowuj ten klucz w innym miejscu niż ten komputer. Z nim każdy może odczytać dysk."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Twój nowy klucz już działa. Stary już nie."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "Komputer sam odblokowuje swój dysk. Jeśli kiedyś nie będzie mógł, na przykład po naprawie, zrobi to tylko klucz odzyskiwania. Nowy klucz zastępuje ten, który masz: stary przestaje działać."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Twój nowy klucz jest gotowy. Dopóki go nie masz, stary nadal działa."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Tworzenie klucza…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "Komputer tworzy nowy klucz przy ponownym uruchomieniu. Dopóki go nie masz, stary nadal działa."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "Komputer sam odblokowuje swój dysk. Jeśli kiedyś nie będzie mógł, na przykład po naprawie, zrobi to tylko klucz odzyskiwania. Nowy klucz zastępuje ten, który masz, a komputer tworzy go przy ponownym uruchomieniu."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Utwórz nowy klucz"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Uruchom ponownie teraz"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Anuluj"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Pokaż klucz"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Mam klucz"

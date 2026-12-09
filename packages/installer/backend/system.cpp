@@ -24,6 +24,9 @@ const QString configuration = QStringLiteral("/usr/share/installer/installer.con
 const QString targetEtc = QStringLiteral("/usr/share/installer/target-etc");
 // Signs the PCR 11 values that every ShapeBit UKI carries; from the booted UKI.
 const QString pcrPublicKey = QStringLiteral("/run/systemd/tpm2-pcr-public-key.pem");
+// The policy reference of the signatures valid only in the initrd, which the
+// TPM2 slot requires (images/seal/Containerfile).
+const QString pcrPolicyRef = QStringLiteral("initrd");
 
 const QString consoleKeymaps = QStringLiteral("/usr/lib/kbd/keymaps/xkb/");
 const QString zoneInfo = QStringLiteral("/usr/share/zoneinfo/");
@@ -239,10 +242,12 @@ private:
         m_recoveryKey = run({QStringLiteral("systemd-cryptenroll"), QStringLiteral("--unlock-key-file=") + installKey,
                              QStringLiteral("--recovery-key"), m_luks}).trimmed();
         // The TPM2 slot is bound to PCR 7 (the Secure Boot policy) and to
-        // signed PCR 11 values (the UKI); it replaces the installation key.
+        // PCR 11 values (the UKI) signed for the initrd alone, so that only
+        // the initrd unseals it; it replaces the installation key.
         run({QStringLiteral("systemd-cryptenroll"), QStringLiteral("--unlock-key-file=") + installKey,
              QStringLiteral("--tpm2-device=auto"), QStringLiteral("--tpm2-pcrs=7"),
              QStringLiteral("--tpm2-public-key=") + pcrPublicKey, QStringLiteral("--tpm2-public-key-pcrs=11"),
+             QStringLiteral("--tpm2-public-key-policyref=") + pcrPolicyRef,
              QStringLiteral("--wipe-slot=0"), m_luks});
         QFile::remove(installKey);
         createOwner();
@@ -321,22 +326,32 @@ private:
         const QJsonObject luks = QJsonDocument::fromJson(
             run({QStringLiteral("cryptsetup"), QStringLiteral("luksDump"), QStringLiteral("--dump-json-metadata"), m_luks})).object();
         QStringList tokens;
-        for (const QJsonValue token : luks.value(QLatin1String("tokens")).toObject())
+        QJsonObject tpm2;
+        for (const QJsonValue token : luks.value(QLatin1String("tokens")).toObject()) {
             tokens.append(token.toObject().value(QLatin1String("type")).toString());
+            if (tokens.last() == QLatin1String("systemd-tpm2"))
+                tpm2 = token.toObject();
+        }
         tokens.sort();
         require(tokens == QStringList{QStringLiteral("systemd-recovery"), QStringLiteral("systemd-tpm2")},
                 QStringLiteral("the volume has exactly a TPM2 and a recovery token"));
         require(luks.value(QLatin1String("keyslots")).toObject().size() == 2,
                 QStringLiteral("the volume has exactly two key slots"));
-        // Both tests only try to unlock; they change no key slot.
-        // Without the token plugins, as the TPM2 one would unlock the volume
-        // first, whatever key is given.
+        // This only tries to unlock; it changes no key slot. Without the
+        // token plugins, as the TPM2 one would unlock the volume first,
+        // whatever key is given.
         require(succeeds({QStringLiteral("cryptsetup"), QStringLiteral("open"), QStringLiteral("--test-passphrase"),
                           QStringLiteral("--disable-external-tokens"), QStringLiteral("--key-file=-"), m_luks}, m_recoveryKey),
                 QStringLiteral("the recovery key unlocks the volume"));
-        require(succeeds({QStringLiteral("cryptsetup"), QStringLiteral("open"), QStringLiteral("--test-passphrase"),
-                          QStringLiteral("--token-only"), QStringLiteral("--token-type"), QStringLiteral("systemd-tpm2"), m_luks}),
-                QStringLiteral("the TPM unlocks the volume"));
+        // The TPM unseals the key only in the initrd, so this checks what the
+        // slot is bound to; the first boot unlocks with it.
+        QFile key(pcrPublicKey);
+        require(key.open(QIODevice::ReadOnly)
+                    && tpm2.value(QLatin1String("tpm2_pubkey")).toString().toLatin1() == key.readAll().toBase64()
+                    && tpm2.value(QLatin1String("tpm2_pubkey_ref")).toString() == pcrPolicyRef
+                    && tpm2.value(QLatin1String("tpm2-pcrs")).toArray() == QJsonArray{7}
+                    && tpm2.value(QLatin1String("tpm2_pubkey_pcrs")).toArray() == QJsonArray{11},
+                QStringLiteral("the TPM2 slot is bound to PCR 7 and to the release's signed PCR 11, for the initrd"));
 
         const QString boot = target + QStringLiteral("/boot");
         // bootc keeps its UKIs in a directory of their own below EFI/Linux.

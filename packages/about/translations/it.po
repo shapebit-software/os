@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Svuota"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Nessuna chiave creata"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Conserva questa chiave in un posto diverso da questo computer. Con essa, chiunque può leggere il disco. Appena ce l’hai, la vecchia chiave smette di funzionare."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Conserva questa chiave in un posto diverso da questo computer. Con essa, chiunque può leggere il disco."
+msgid "Your new key works now. The old one no longer does."
+msgstr "La tua nuova chiave ora funziona. La vecchia non più."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "Il computer sblocca il proprio disco da solo. Se un giorno non ci riesce, ad esempio dopo una riparazione, può farlo solo la chiave di recupero. Una nuova chiave sostituisce quella che hai: la vecchia smette di funzionare."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "La tua nuova chiave è pronta. Finché non ce l’hai, la vecchia funziona ancora."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Creazione della chiave…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "Il computer crea la nuova chiave al riavvio. Finché non ce l’hai, la vecchia funziona ancora."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "Il computer sblocca il proprio disco da solo. Se un giorno non ci riesce, ad esempio dopo una riparazione, può farlo solo la chiave di recupero. Una nuova chiave sostituisce quella che hai, e il computer la crea al riavvio."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Crea una nuova chiave"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Riavvia ora"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Annulla"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Mostra la chiave"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Ho la chiave"

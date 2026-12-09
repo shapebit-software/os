@@ -37,11 +37,31 @@ same key unlocks without re-enrollment. PCR 0, 2, and 14 aren't checked. The
 TPM must never be the only way in: one hardware fault would lock the owner out
 for good.
 
-An administrator makes a new recovery key in Settings > About
-([about](../about/README.md)), which runs [computer-key](computer-key/computer-key)
-through pkexec ([its polkit action](computer-key/computer-key.policy)). The TPM
-unlocks the disk for the change, so a lost key can be replaced; the new key is
-enrolled and checked before the old ones are wiped, so the disk always has one.
+**Only the initrd unseals the key.** The UKI signs its PCR 11 values for the
+initrd's boot phase alone, and again with the policy reference `initrd`,
+which the slot requires (`--tpm2-public-key-policyref`): once the system
+runs, PCR 11 has moved on, so not even root can ask the TPM for the key, nor
+keep it past the hole that gave it root. The initrd never opens a shell, and
+restarts the computer when it fails ([40-initrd.toml](kargs/40-initrd.toml)).
+The same signature lets systemd initialize its NvPCRs in the initrd, with
+the units Fedora's initrd lacks ([nvpcr](nvpcr/module-setup.sh)).
+
+So whatever changes the disk's keys happens in the initrd, where
+[disk-keys](disk-keys/disk-keys) runs once the volume is open
+([its dracut module](disk-keys/module-setup.sh)):
+
+- It keeps the TPM slot bound to the PCR key and policy reference of the UKI
+  that booted: a UKI with a new PCR key moves the disk to it. The new slot
+  is enrolled and checked before the old one is wiped.
+- It makes the recovery key an administrator asked for in Settings > About
+  ([about](../about/README.md)), through [computer-key](computer-key/computer-key)
+  and pkexec ([its polkit action](computer-key/computer-key.policy)): asked
+  for there, made at the restart, checked, and kept in `/run`, which is
+  memory, for Settings to show. The TPM unseals the disk for it, so a lost
+  key can be replaced. The earlier keys still open the disk until the
+  person says they have the new one; wiping them needs no unlock.
+
+It never fails the boot: what it can't do waits for the next.
 
 ## Planned
 

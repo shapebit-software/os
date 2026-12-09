@@ -74,10 +74,39 @@ def test_root_is_btrfs_on_the_luks2_volume(sh):
     assert status(sh)["type"] == "LUKS2"
 
 
-def test_tpm2_key_slot_is_bound_to_pcr_7_and_signed_pcr_11(sh):
+def test_tpm2_key_slot_is_bound_to_pcr_7_and_signed_pcr_11_for_the_initrd(sh):
     found = tokens(sh, "systemd-tpm2")
     assert len(found) == 1
     assert found[0]["tpm2-pcrs"] == [7] and found[0]["tpm2_pubkey_pcrs"] == [11]
+    assert found[0]["tpm2_pubkey_ref"] == "initrd"
+
+
+def test_the_running_system_cannot_unseal_the_disk_key(host):
+    # Only the initrd's signed PCR 11 values match the slot (issue #15).
+    assert host.run(f"cryptsetup open --test-passphrase --token-only --token-type systemd-tpm2 {ROOT}").rc != 0
+
+
+def test_the_uki_signs_pcr_11_only_for_the_initrd(sh):
+    signatures = json.loads(sh("cat /run/systemd/tpm2-pcr-signature.json"))
+    policies = [policy for bank in signatures.values() for policy in bank]
+    assert policies and all(policy.get("ref") in (None, "initrd") for policy in policies)
+    assert any(policy.get("ref") == "initrd" for policy in policies)
+
+
+def test_the_initrd_opens_no_shell_and_restarts_on_failure(host):
+    arguments = host.file("/proc/cmdline").content_string.split()
+    assert "rd.shell=0" in arguments and "rd.emergency=reboot" in arguments
+
+
+def test_nvpcrs_are_initialized(sh):
+    # Its header shows even with --no-legend.
+    rows = [line.split() for line in sh("systemd-analyze nvpcrs").splitlines() if not line.startswith("NAME")]
+    assert {row[0] for row in rows} >= {"cryptsetup", "hardware", "login", "verity"}
+    assert all(row[-1] != "-" for row in rows), rows
+
+
+def test_disk_keys_ran_in_the_initrd(sh):
+    assert "Finished disk-keys.service" in sh("journalctl -b -o cat -u disk-keys.service")
 
 
 def test_recovery_key_is_enrolled(sh):

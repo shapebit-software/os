@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Esvaziar"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Nenhuma chave foi criada"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Guarde esta chave em outro lugar que não este computador. Com ela, qualquer pessoa pode ler o disco. Assim que você a tiver, a chave antiga para de funcionar."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Guarde esta chave em outro lugar que não este computador. Com ela, qualquer pessoa pode ler o disco."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Sua nova chave já funciona. A antiga não funciona mais."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "O computador desbloqueia o disco sozinho. Se um dia não conseguir, como depois de um conserto, só a chave de recuperação consegue. Uma nova chave substitui a que você tem: a antiga para de funcionar."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Sua nova chave está pronta. Até você tê-la, a antiga continua funcionando."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Criando a chave…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "O computador cria a nova chave ao reiniciar. Até você tê-la, a antiga continua funcionando."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "O computador desbloqueia o disco sozinho. Se um dia não conseguir, como depois de um conserto, só a chave de recuperação consegue. Uma nova chave substitui a que você tem, e o computador a cria ao reiniciar."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Criar uma nova chave"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Reiniciar agora"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Mostrar a chave"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Já tenho a chave"

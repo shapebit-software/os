@@ -20,16 +20,21 @@ BuildRequires:  make
 # installs first (images/desktop/Containerfile).
 Requires:       systemd-boot-unsigned
 Requires:       systemd-boot-unsigned = %{systemd_boot}
-# A new recovery key for the disk (computer-key), which Settings asks for
-# through pkexec: systemd-cryptenroll, cryptsetup, polkit.
+# The disk's keys: disk-keys in the initrd, through dracut, and computer-key,
+# which Settings asks for a new recovery key through pkexec:
+# systemd-cryptenroll, cryptsetup, jq, polkit.
 Requires:       systemd-udev
 Requires:       cryptsetup
+Requires:       dracut
+Requires:       jq
 Requires:       polkit
 Requires:       python3
 
 %description
 Kernel arguments, the composefs root, systemd-boot signed with ShapeBit's
-key, the certificate that the person enrolls, and the EFI shim on the disk.
+key, the certificate that the person enrolls, the EFI shim on the disk, and
+the disk's keys: its TPM2 slot, which follows the PCR key, and new recovery
+keys.
 
 %prep
 %autosetup -n boot
@@ -46,6 +51,9 @@ install -Dm644 %{signed_dir}/enroll-this-key.cer %{buildroot}%{_datadir}/secureb
 %license LICENSES/MIT.txt
 %{_prefix}/lib/bootc/kargs.d/10-console.toml
 %{_prefix}/lib/bootc/kargs.d/20-root.toml
+%{_prefix}/lib/bootc/kargs.d/40-initrd.toml
+%{_prefix}/lib/dracut/modules.d/90disk-keys/
+%{_prefix}/lib/dracut/modules.d/90nvpcr/
 %{_prefix}/lib/composefs/
 %{_prefix}/lib/systemd/boot/efi/systemd-bootx64.efi.signed
 %{_libexecdir}/esp-shim

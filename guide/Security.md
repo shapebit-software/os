@@ -25,6 +25,11 @@ for example after:
 Type the recovery key where it asks for a passphrase. Without it, the data on
 the disk can't be recovered.
 
+Lost it? An administrator can make a new one in **Settings** > **About** >
+**Computer recovery key**: choose **Make a new key**, then restart. After the
+restart, open the page again, choose **Show the key**, keep it, and choose
+**I have the key**. From then on, the old key no longer works.
+
 ## Reporting a problem
 
 Report security problems privately, as the

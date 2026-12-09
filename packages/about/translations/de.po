@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Leeren"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Es wurde kein Schlüssel erstellt"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Bewahre diesen Schlüssel getrennt von diesem Computer auf. Mit ihm kann jeder die Festplatte lesen. Sobald du ihn hast, funktioniert der alte Schlüssel nicht mehr."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Bewahre diesen Schlüssel getrennt von diesem Computer auf. Mit ihm kann jeder die Festplatte lesen."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Dein neuer Schlüssel funktioniert jetzt. Der alte nicht mehr."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "Der Computer entsperrt seine Festplatte selbst. Falls er das einmal nicht kann, etwa nach einer Reparatur, kann es nur der Wiederherstellungsschlüssel. Ein neuer Schlüssel ersetzt deinen bisherigen: Der alte funktioniert dann nicht mehr."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Dein neuer Schlüssel ist bereit. Bis du ihn hast, funktioniert der alte weiter."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Schlüssel wird erstellt …"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "Der Computer erstellt den neuen Schlüssel beim Neustart. Bis du ihn hast, funktioniert der alte weiter."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "Der Computer entsperrt seine Festplatte selbst. Falls er das einmal nicht kann, etwa nach einer Reparatur, kann es nur der Wiederherstellungsschlüssel. Ein neuer Schlüssel ersetzt deinen bisherigen, und der Computer erstellt ihn beim Neustart."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Neuen Schlüssel erstellen"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Jetzt neu starten"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Schlüssel anzeigen"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Ich habe den Schlüssel"

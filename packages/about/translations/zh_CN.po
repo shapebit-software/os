@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "清空"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "未生成密钥"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "请把这个密钥存放在这台电脑以外的地方。有了它，任何人都能读取磁盘。你保存好之后，旧密钥将失效。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "请把这个密钥存放在这台电脑以外的地方。有了它，任何人都能读取磁盘。"
+msgid "Your new key works now. The old one no longer does."
+msgstr "你的新密钥现已生效。旧密钥已失效。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "电脑会自行解锁磁盘。如果哪天做不到了，比如维修之后，只有恢复密钥能解锁。新密钥会取代你现有的密钥：旧密钥将失效。"
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "你的新密钥已准备好。在你保存之前，旧密钥仍然有效。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "正在生成密钥…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "电脑会在重启时生成新密钥。在你保存之前，旧密钥仍然有效。"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "电脑会自行解锁磁盘。如果哪天做不到了，比如维修之后，只有恢复密钥能解锁。新密钥会取代你现有的密钥，并在电脑重启时生成。"
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "生成新密钥"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "立即重启"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "取消"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "显示密钥"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "我已保存密钥"

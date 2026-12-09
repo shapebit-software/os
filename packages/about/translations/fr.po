@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Vider"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Aucune clé n’a été créée"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Garde cette clé ailleurs que sur cet ordinateur. Avec elle, n’importe qui peut lire le disque. Dès que tu l’as, l’ancienne clé cesse de fonctionner."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Garde cette clé ailleurs que sur cet ordinateur. Avec elle, n’importe qui peut lire le disque."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Ta nouvelle clé fonctionne maintenant. L’ancienne ne fonctionne plus."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "L’ordinateur déverrouille son disque tout seul. S’il n’y arrive plus un jour, par exemple après une réparation, seule la clé de récupération le peut. Une nouvelle clé remplace celle que tu as : l’ancienne cesse de fonctionner."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Ta nouvelle clé est prête. Tant que tu ne l’as pas, l’ancienne fonctionne encore."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Création de la clé…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "L’ordinateur crée la nouvelle clé en redémarrant. Tant que tu ne l’as pas, l’ancienne fonctionne encore."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "L’ordinateur déverrouille son disque tout seul. S’il n’y arrive plus un jour, par exemple après une réparation, seule la clé de récupération le peut. Une nouvelle clé remplace celle que tu as, et l’ordinateur la crée en redémarrant."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Créer une nouvelle clé"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Redémarrer maintenant"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Annuler"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Afficher la clé"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "J’ai la clé"

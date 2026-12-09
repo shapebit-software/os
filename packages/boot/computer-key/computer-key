@@ -1,25 +1,32 @@
 #!/usr/bin/python3
-# Makes a new recovery key for the computer's disk, which opens it when the
-# TPM refuses, and prints it once; the earlier keys stop working. Settings
-# runs it through pkexec, for an administrator (computer-key.policy).
+# A new recovery key for the computer's disk, which opens it when the TPM
+# refuses. Settings runs it through pkexec, for an administrator
+# (computer-key.policy).
 #
-# The TPM unlocks the disk for the change, so no one types the old key: a
-# lost key is why one makes a new one. The new key is enrolled and checked
-# before the old ones are wiped, so that the disk always has one. The check
-# leaves out cryptsetup's token plugins: its TPM2 one would unlock the disk
-# first, whatever key it is given.
+# The TPM unseals the disk key only in the initrd (packages/boot/README.md),
+# so the key is made there, at the next start (disk-keys), and no one types
+# the old one: a lost key is why one makes a new one. This asks for it, shows
+# it once it is made, and, once the person has it, wipes the earlier keys,
+# which needs no unlocking. Until then, the earlier keys still open the disk.
 #
-# Usage: computer-key   prints {"key": KEY}, or {"error": text}; exits 1 on
-#                       error. The key goes only to standard output.
+# Usage: computer-key ask      asks for a new key at the next start
+#        computer-key cancel   asks for none
+#        computer-key show     {"key": KEY} once it is made, else {"asked": BOOL}
+#        computer-key keep     wipes every earlier recovery key
+# Each prints JSON, or {"error": text} and exits 1. The key goes only to
+# standard output.
 import json
-import re
+import os
+import pathlib
 import subprocess
 import sys
 
 DISK = "/dev/disk/by-partlabel/shapebit"
-# As systemd-cryptenroll prints a recovery key: modhex, 8 groups of 8.
-KEY = re.compile(r"\b[cbdefghijklnrtuv]{8}(?:-[cbdefghijklnrtuv]{8}){7}\b")
-UNLOCK = "--unlock-tpm2-device=auto"
+# What disk-keys reads in the initrd, and what it leaves in /run, which is
+# memory. That they exist is no secret, so Settings sees it without asking;
+# the key itself only root reads.
+REQUEST = pathlib.Path("/var/lib/disk-keys/new-recovery-key")
+MADE = pathlib.Path("/run/disk-keys/recovery-key")
 
 
 class Failure(Exception):
@@ -34,42 +41,64 @@ def run(command, stdin=None):
     return done.stdout
 
 
-def recovery_slots(header):
-    """The key slots of the recovery keys, in the LUKS2 header's JSON."""
-    return sorted(int(slot) for token in header["tokens"].values() if token["type"] == "systemd-recovery"
-                  for slot in token["keyslots"])
+def recovery_tokens(header):
+    """The recovery keys in the LUKS2 header's JSON: {token ID: key slot}."""
+    return {token_id: int(token["keyslots"][0]) for token_id, token in header["tokens"].items()
+            if token["type"] == "systemd-recovery" and token["keyslots"]}
 
 
-def key_in(text):
-    """The recovery key that systemd-cryptenroll printed, or None."""
-    found = KEY.search(text)
-    return found.group(0) if found else None
+def ask(request=REQUEST):
+    request.parent.mkdir(parents=True, exist_ok=True)
+    request.parent.chmod(0o755)
+    request.touch()
+    request.chmod(0o644)
+    return {"asked": True}
 
 
-def renew(disk=DISK):
-    """Enrolls a new recovery key on DISK, checks that it opens it, and wipes
-    the earlier ones; returns the new key."""
-    old = recovery_slots(json.loads(run(["cryptsetup", "luksDump", "--dump-json-metadata", disk])))
-    key = key_in(run(["systemd-cryptenroll", UNLOCK, "--recovery-key", disk]))
-    if not key:
-        raise Failure("No key was made")
+def cancel(request=REQUEST):
+    request.unlink(missing_ok=True)
+    return {"asked": False}
+
+
+def show(made=MADE, request=REQUEST):
+    if made.exists():
+        return {"key": json.loads(made.read_text())["key"]}
+    return {"asked": request.exists()}
+
+
+def keep(disk=DISK, made=MADE):
+    """Wipes the recovery keys other than the one made, once it still opens the disk."""
+    if not made.exists():
+        raise Failure("No new key was made")
+    new = json.loads(made.read_text())
+    # Without the token plugins: the TPM2 one would unlock first, whatever key is given.
     try:
-        run(["cryptsetup", "open", "--test-passphrase", "--disable-external-tokens", "--key-file=-", disk], stdin=key)
+        run(["cryptsetup", "open", "--test-passphrase", "--disable-external-tokens", "--key-file=-", disk],
+            stdin=new["key"])
     except Failure:
         raise Failure("The new key does not open the disk; the old one still does")
-    if old:
-        run(["systemd-cryptenroll", UNLOCK, "--wipe-slot=" + ",".join(map(str, old)), disk])
-    return key
+    tokens = recovery_tokens(json.loads(run(["cryptsetup", "luksDump", "--dump-json-metadata", disk])))
+    for token_id, slot in tokens.items():
+        if slot != new["keyslot"]:
+            run(["cryptsetup", "-q", "luksKillSlot", disk, str(slot)], stdin="")
+            run(["cryptsetup", "token", "remove", "--token-id", token_id, disk])
+    made.unlink()
+    return {}
 
 
-def main():
+def main(argv):
+    commands = {"ask": ask, "cancel": cancel, "show": show, "keep": keep}
+    if len(argv) != 1 or argv[0] not in commands:
+        print("usage: computer-key ask|cancel|show|keep", file=sys.stderr)
+        return 2
     try:
-        print(json.dumps({"key": renew()}))
-    except Failure as failure:
+        print(json.dumps(commands[argv[0]]()))
+    except (Failure, OSError, ValueError, KeyError) as failure:
         print(json.dumps({"error": str(failure)}))
         return 1
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    os.umask(0o077)
+    sys.exit(main(sys.argv[1:]))

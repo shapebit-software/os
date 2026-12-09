@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "Kosongkan"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "Tidak ada kunci yang dibuat"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "Simpan kunci ini di tempat selain komputer ini. Dengan kunci ini, siapa pun bisa membaca disk. Begitu kamu memilikinya, kunci lama berhenti berfungsi."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "Simpan kunci ini di tempat selain komputer ini. Dengan kunci ini, siapa pun bisa membaca disk."
+msgid "Your new key works now. The old one no longer does."
+msgstr "Kunci barumu sudah berfungsi. Kunci lama tidak lagi."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "Komputer membuka kunci disknya sendiri. Jika suatu saat tidak bisa, misalnya setelah diperbaiki, hanya kunci pemulihan yang bisa. Kunci baru menggantikan kunci yang kamu punya: kunci lama berhenti berfungsi."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "Kunci barumu sudah siap. Sampai kamu memilikinya, kunci lama masih berfungsi."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "Membuat kunci…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "Komputer membuat kunci baru saat dimulai ulang. Sampai kamu memilikinya, kunci lama masih berfungsi."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "Komputer membuka kunci disknya sendiri. Jika suatu saat tidak bisa, misalnya setelah diperbaiki, hanya kunci pemulihan yang bisa. Kunci baru menggantikan kunci yang kamu punya, dan komputer membuatnya saat dimulai ulang."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "Buat kunci baru"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "Mulai ulang sekarang"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "Batal"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "Tampilkan kunci"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "Saya sudah punya kuncinya"

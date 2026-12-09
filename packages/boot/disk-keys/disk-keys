@@ -1,0 +1,64 @@
+#!/usr/bin/bash
+# In the initrd, once the root volume is open, while the TPM still unseals its
+# key (packages/boot/README.md): keeps the TPM2 slot bound to the PCR key and
+# policy reference of the UKI that booted, so that a UKI with a new PCR key
+# moves the disk to it; and makes the new recovery key that Settings asked
+# for (computer-key), for Settings to show from /run, which is memory.
+# A new slot or key is enrolled and checked before anything is wiped; the
+# earlier recovery keys stay until the person has the new one. It never
+# fails the boot: whatever it can't do waits for the next.
+set -uo pipefail
+
+PCR_KEY=${PCR_KEY:-/run/systemd/tpm2-pcr-public-key.pem}
+REF=initrd
+REQUEST=lib/disk-keys/new-recovery-key   # in @machine, the system's /var
+OUT=${OUT:-/run/disk-keys}
+KEY_PATTERN='[cbdefghijklnrtuv]{8}(-[cbdefghijklnrtuv]{8}){7}'
+
+disk=$(cryptsetup status root | sed -n 's/^ *device: *//p')
+[[ -n $disk ]] || exit 0
+header() { cryptsetup luksDump --dump-json-metadata "$disk"; }
+# The tokens of TYPE, as sorted "ID SLOT" lines.
+tokens() { header | jq -r --arg type "$1" '.tokens | to_entries[] | select(.value.type == $type) | "\(.key) \(.value.keyslots[0])"' | sort; }
+# Wipes the key slots and tokens of "ID SLOT" lines, without unlocking.
+wipe() { while read -r id slot; do cryptsetup -q luksKillSlot "$disk" "$slot" </dev/null; cryptsetup token remove --token-id "$id" "$disk"; done; }
+
+follow_pcr_key() {
+  local key old new
+  key=$(base64 -w0 "$PCR_KEY") || return
+  header | jq -e --arg key "$key" --arg ref "$REF" \
+    'any(.tokens[]; .type == "systemd-tpm2" and .tpm2_pubkey == $key and .tpm2_pubkey_ref == $ref)' >/dev/null && return
+  old=$(tokens systemd-tpm2)
+  systemd-cryptenroll --unlock-tpm2-device=auto --tpm2-device=auto --tpm2-pcrs=7 --tpm2-public-key="$PCR_KEY" \
+    --tpm2-public-key-pcrs=11 --tpm2-public-key-policyref="$REF" "$disk" || return
+  new=$(comm -13 <(echo "$old") <(tokens systemd-tpm2))
+  if cryptsetup open --test-passphrase --token-only --token-id "${new%% *}" "$disk"; then
+    [[ -z $old ]] || wipe <<<"$old"
+  else
+    echo "disk-keys: the new TPM2 slot does not unlock the disk; keeping the old one" >&2
+    wipe <<<"$new"
+  fi
+}
+
+make_recovery_key() {
+  local machine=$OUT/machine before key new
+  mkdir -p "$machine" && mount -o subvol=@machine /dev/mapper/root "$machine" || return
+  if [[ -e $machine/$REQUEST ]]; then
+    before=$(tokens systemd-recovery)
+    key=$(systemd-cryptenroll --unlock-tpm2-device=auto --recovery-key "$disk" | grep -oE -m 1 "$KEY_PATTERN")
+    new=$(comm -13 <(echo "$before") <(tokens systemd-recovery))
+    if [[ -n $key && -n $new ]] &&
+      printf %s "$key" | cryptsetup open --test-passphrase --disable-external-tokens --key-file=- "$disk"; then
+      (umask 077 && jq -n --arg key "$key" --argjson slot "${new#* }" '{key: $key, keyslot: $slot}' >"$OUT/recovery-key")
+      rm -f "$machine/$REQUEST"
+    else
+      echo "disk-keys: no new recovery key was made" >&2
+      [[ -z $new ]] || wipe <<<"$new"
+    fi
+  fi
+  umount "$machine"
+}
+
+follow_pcr_key
+make_recovery_key
+exit 0

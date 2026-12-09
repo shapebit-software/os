@@ -223,26 +223,51 @@ msgid "Empty"
 msgstr "إفراغ"
 
 #, fuzzy
-msgctxt "ComputerKey|"
-msgid "No key was made"
-msgstr "لم يُنشأ أي مفتاح"
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk. Once you have it, the old key stops working."
+msgstr "احفظ هذا المفتاح في مكان غير هذا الحاسوب. بواسطته يستطيع أي شخص قراءة القرص. وما إن يصبح معك حتى يتوقف المفتاح القديم عن العمل."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
-msgstr "احفظ هذا المفتاح في مكان غير هذا الحاسوب. بواسطته يستطيع أي شخص قراءة القرص."
+msgid "Your new key works now. The old one no longer does."
+msgstr "مفتاحك الجديد يعمل الآن. والقديم لم يعد يعمل."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
-msgstr "يفتح الحاسوب قرصه بنفسه. وإن لم يستطع يومًا، كما بعد إصلاحه، فلا يفتحه إلا مفتاح الاسترداد. المفتاح الجديد يحل محل مفتاحك الحالي: ويتوقف القديم عن العمل."
+msgid "Your new key is ready. Until you have it, the old one still works."
+msgstr "مفتاحك الجديد جاهز. وإلى أن يصبح معك، يبقى القديم عاملًا."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
-msgid "Making the key…"
-msgstr "جارٍ إنشاء المفتاح…"
+msgid "The computer makes the new key when it restarts. Until you have it, the old one still works."
+msgstr "يصنع الحاسوب المفتاح الجديد عند إعادة تشغيله. وإلى أن يصبح معك، يبقى القديم عاملًا."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have, and the computer makes it when it restarts."
+msgstr "يفتح الحاسوب قرصه بنفسه. وإن لم يستطع يومًا، كما بعد إصلاحه، فلا يفتحه إلا مفتاح الاسترداد. المفتاح الجديد يحل محل مفتاحك الحالي، ويصنعه الحاسوب عند إعادة تشغيله."
 
 #, fuzzy
 msgctxt "ComputerKeyPage|"
 msgid "Make a new key"
 msgstr "أنشئ مفتاحًا جديدًا"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Restart now"
+msgstr "أعد التشغيل الآن"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Show the key"
+msgstr "اعرض المفتاح"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "I have the key"
+msgstr "المفتاح معي"
