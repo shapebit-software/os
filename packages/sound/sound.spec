@@ -1,4 +1,9 @@
-# Sound: PipeWire, and the microphone's level for the shell.
+# Sound: PipeWire, and the microphone's level for the shell, which is built
+# with Fedora's cargo macros, offline, from the standard library alone.
+
+# No debuginfo package: the image carries none; the binary is stripped as usual.
+%global debug_package %{nil}
+
 Name:           shapebit-sound
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
@@ -7,8 +12,10 @@ License:        GPL-3.0-or-later
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        sound.tar.gz
-BuildArch:      noarch
 BuildRequires:  make
+BuildRequires:  cargo-rpm-macros
+BuildRequires:  cargo
+BuildRequires:  rust
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 # Sound (volume/Audio.qml), for applications through PulseAudio and ALSA too.
@@ -40,9 +47,13 @@ qs.sound.
 
 %prep
 %autosetup -n sound
+%cargo_prep
+
+%build
+%cargo_build
 
 %install
-%make_install
+%make_install LEVEL=target/rpm/microphone-level
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt

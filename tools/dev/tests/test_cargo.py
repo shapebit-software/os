@@ -80,5 +80,6 @@ def test_the_spec_names_the_crates_licenses(package, tmp_path):
     tree = subprocess.run(["cargo", "tree", "--offline", "--edges", "normal", "--prefix", "none", "--format", "{p}|{l}",
                            *(["--features", features[1]] if features else [])],
                           cwd=copy, capture_output=True, text=True, check=True).stdout
-    named = re.search(r"^%global crates_license (.+)$", spec, re.M)[1]
-    assert named == expression(crates(tree.splitlines()).values())
+    # A program of the standard library alone names none.
+    named = re.search(r"^%global crates_license (.+)$", spec, re.M)
+    assert (named[1] if named else "") == expression(crates(tree.splitlines()).values())

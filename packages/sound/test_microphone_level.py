@@ -1,6 +1,6 @@
-"""packages/sound/microphone-level: the peak of each tenth of a second, from 0
-to 1, with a made-up recorder; it names its stream, which the shell then
-counts as no one recording."""
+"""packages/sound/microphone-level, built: the peak of each tenth of a second,
+from 0 to 1, with a made-up recorder; it names its stream, which the shell
+then counts as no one recording."""
 
 import os
 import struct
@@ -10,7 +10,13 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-LEVEL = package_dir(__file__) / "microphone-level"
+HERE = package_dir(__file__)
+LEVEL = HERE / "target" / "release" / "microphone-level"
+
+
+@pytest.fixture(scope="module", autouse=True)
+def built():
+    subprocess.run(["make", "-s", "-C", HERE, LEVEL.relative_to(HERE)], check=True)
 
 
 def test_each_tenth_of_a_second_is_its_peak(tmp_path):

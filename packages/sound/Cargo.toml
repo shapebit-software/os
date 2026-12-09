@@ -1,0 +1,18 @@
+# The microphone's level, Rust, with nothing but the standard library.
+[package]
+name = "sound"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "microphone-level"
+path = "microphone-level.rs"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
