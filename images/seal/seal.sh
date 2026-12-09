@@ -58,8 +58,12 @@ digest=$($ENGINE run --rm --privileged \
   tail -n 1)
 [[ $digest =~ ^[0-9a-f]{128}$ ]] || { echo "error: bad composefs digest: $digest" >&2; exit 1; }
 
-# The seal stage starts from the unsealed image alone.
-$ENGINE build --build-arg UNSEALED="$unsealed" --build-arg COMPOSEFS_DIGEST="$digest" --build-arg KEYS_ID="$keys_id" \
+# The seal stage starts from the unsealed image alone; the keys are only in a
+# stage on the Fedora image its foundation was built from.
+base=$($ENGINE image inspect --format '{{index .Config.Labels "software.shapebit.foundation.base"}}' "$unsealed")
+[[ $base == *@sha256:* ]] || { echo "error: $unsealed names no Fedora base image by digest: $base" >&2; exit 1; }
+$ENGINE build --build-arg UNSEALED="$unsealed" --build-arg BASE="$base" --build-arg COMPOSEFS_DIGEST="$digest" \
+  --build-arg KEYS_ID="$keys_id" \
   --build-arg PCR_FINGERPRINT="$pcr_key" \
   "${secrets[@]}" -f images/seal/Containerfile --target seal -t "$image" packages
 save "$image" "$archive"

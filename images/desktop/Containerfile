@@ -1,9 +1,9 @@
 # check=skip=InvalidDefaultArgInFrom
 # The desktop: ShapeBit's own packages, built here from the same commit and
 # installed on the foundation, FOUNDATION, which was built from Fedora's BASE.
-# It is unsealed: images/seal adds its signed UKI. Signing needs the key as
-# build secrets signing.key and signing.crt, and KEYS_ID, which changes with
-# it; only signed binaries and public keys reach the image. The license texts
+# It is unsealed: images/seal adds its signed UKI. Signing needs the keys as
+# build secrets signing.key, signing.crt and pcr.key, and KEYS_ID, which
+# changes with them; only signed binaries and public keys reach the image. The license texts
 # are the context license-texts.
 # Built with packages/ as the context: a folder with a spec is a package
 # (packages/README.md); images/ is the context images, mounted at /run/images.
@@ -13,11 +13,31 @@ ARG FOUNDATION
 # Fedora's bootc image, which the check of what the packages own compares with.
 FROM ${BASE} AS base
 
+# Signing: the keys, build secrets, are seen only by stages on Fedora's base
+# image with Fedora's signing tools, and nothing of ShapeBit's: no package of
+# this build, which could carry code that reads them, runs while they are
+# there. What they sign comes in as files (images/README.md#signing).
+FROM base AS signer
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    dnf -y install sbsigntools openssl systemd-ukify
+
+# systemd-boot, the foundation's, which the packages build with too (its
+# version is in the boot package), signed with the certificate that the
+# person enrolls; and the certificate, for the boot package.
+FROM ${FOUNDATION} AS foundation
+FROM signer AS signed
+ARG KEYS_ID
+RUN --mount=type=bind,from=foundation,source=/usr/lib/systemd/boot/efi,target=/run/efi \
+    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt \
+    mkdir /signed && \
+    sbsign --key /run/secrets/signing.key --cert /run/secrets/signing.crt \
+      --output /signed/systemd-bootx64.efi.signed /run/efi/systemd-bootx64.efi && \
+    openssl x509 -in /run/secrets/signing.crt -outform DER -out /signed/enroll-this-key.cer
+
 # ShapeBit's own packages, at the image's version and commit, with every time
 # in them the commit's (SOURCE_DATE_EPOCH): the same commit gives the same
-# packages. systemd-boot is signed here, with the certificate that the person
-# enrolls; the key is a build secret, and only the signed binary and the
-# certificate enter the boot package. shapebit-identity replaces Fedora's
+# packages. systemd-boot comes signed from the signed stage, with no key.
+# shapebit-identity replaces Fedora's
 # identity packages (packages/identity). rpmlint checks every package for packaging mistakes;
 # images/build/rpmlint.toml says which of its findings are accepted, and why.
 # shapebit-licenses is built last (the licenses stage), once everything its
@@ -32,7 +52,7 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
     --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/third-party.repo \
     --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/third-party.asc \
-    dnf -y install --refresh --enablerepo=shapebit rpm-build rpmlint sbsigntools openssl \
+    dnf -y install --refresh --enablerepo=shapebit rpm-build rpmlint \
       $(cd /src && PACKAGES=/src /run/images/foundation/requires.sh --build $(ls */*.spec | grep -v '^installer/')) && \
     # The headers of the Hyprland the foundation has, exactly, for the
     # accessibility plugin (packages/accessibility/accessibility.spec).
@@ -40,17 +60,12 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
 ARG IMAGE_VERSION
 ARG IMAGE_REVISION
 ARG SOURCE_DATE_EPOCH
-ARG KEYS_ID
 RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
     --mount=type=bind,from=license-texts,target=/run/licenses \
-    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt <<'EOF'
+    --mount=type=bind,from=signed,source=/signed,target=/run/signed <<'EOF'
 set -euo pipefail
 export PACKAGES=/src LICENSES=/run/licenses
-mkdir /tmp/signed
-sbsign --key /run/secrets/signing.key --cert /run/secrets/signing.crt \
-  --output /tmp/signed/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
-openssl x509 -in /run/secrets/signing.crt -outform DER -out /tmp/signed/enroll-this-key.cer
-/run/images/build/rpms.sh /out --define "signed_dir /tmp/signed" \
+/run/images/build/rpms.sh /out --define "signed_dir /run/signed" \
   --define "hyprland_version $(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)" \
   --define "systemd_boot $(rpm -q --qf '%{VERSION}-%{RELEASE}' systemd-boot-unsigned)" \
   $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/') /run/images/desktop/desktop.spec
@@ -172,48 +187,65 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
 
 # The recovery image (packages/recovery): a UKI with the menu's initrd, made
 # from the installed system, whose kernel and initrd modules it takes, and
-# signed with the Secure Boot key. Its PCR values carry no signature, so the
-# TPM never opens the disk in it; it carries the PCR key's public half, for
-# the menu to bind a new TPM2 slot to; its SBAT names a generation that
-# ShapeBit's own shim can revoke. Packaged as shapebit-recovery-image.
-FROM system AS recovery
+# signed with the Secure Boot key in the signer (recovery-uki). Its PCR values
+# carry no signature, so the TPM never opens the disk in it; it carries the
+# PCR key's public half, for the menu to bind a new TPM2 slot to; its SBAT
+# names a generation that ShapeBit's own shim can revoke. Packaged as
+# shapebit-recovery-image.
+FROM system AS recovery-parts
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
-    dnf -y install systemd-ukify sbsigntools rpm-build \
-      $(PACKAGES=/src /run/images/foundation/requires.sh --build recovery/recovery.spec)
+    dnf -y install rpm-build $(PACKAGES=/src /run/images/foundation/requires.sh --build recovery/recovery.spec)
 ARG IMAGE_VERSION
-ARG IMAGE_REVISION
-ARG SOURCE_DATE_EPOCH
-ARG KEYS_ID
-RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
-    --mount=type=bind,from=license-texts,target=/run/licenses \
-    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt --mount=type=secret,id=pcr.key <<'EOF'
+RUN <<'EOF'
 set -euo pipefail
 kernel=$(basename /usr/lib/modules/*)
-dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add recovery /tmp/initrd.img "$kernel"
+mkdir /parts
+dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add recovery /parts/initrd.img "$kernel"
+cp "/usr/lib/modules/$kernel/vmlinuz" /usr/lib/systemd/boot/efi/linuxx64.efi.stub /parts/
+echo "$kernel" >/parts/uname
 # Its own boot entry's title, and a sort key after the releases'.
 { grep -E '^(NAME|ID|VERSION_ID|IMAGE_VERSION)=' /usr/lib/os-release
-  printf '%s\n' IMAGE_ID=recovery 'PRETTY_NAME="ShapeBit Recovery"'; } >/tmp/os-release
-openssl pkey -in /run/secrets/pcr.key -pubout >/tmp/pcr.pem
+  printf '%s\n' IMAGE_ID=recovery 'PRETTY_NAME="ShapeBit Recovery"'; } >/parts/os-release
 # ukify takes SBAT entries after the header line, which it keeps once.
 printf '%s\n' 'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md' \
-  "shapebit-recovery,1,ShapeBit,shapebit-recovery,$IMAGE_VERSION,https://github.com/shapebit-software/os" >/tmp/sbat.csv
+  "shapebit-recovery,1,ShapeBit,shapebit-recovery,$IMAGE_VERSION,https://github.com/shapebit-software/os" >/parts/sbat.csv
 console=$(python3 -c 'import tomllib; print(" ".join(tomllib.load(open("/usr/lib/bootc/kargs.d/10-console.toml", "rb"))["kargs"]))')
+echo "$console rd.systemd.unit=recovery.target rd.shell=0 rd.emergency=reboot rd.systemd.gpt_auto=0 systemd.show_status=false" \
+  >/parts/cmdline
+EOF
+
+FROM signer AS recovery-uki
+ARG KEYS_ID
+RUN --mount=type=bind,from=recovery-parts,source=/parts,target=/parts \
+    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt --mount=type=secret,id=pcr.key <<'EOF'
+set -euo pipefail
+mkdir /out
+openssl pkey -in /run/secrets/pcr.key -pubout >/tmp/pcr.pem
 ukify build \
-  --linux "/usr/lib/modules/$kernel/vmlinuz" \
-  --initrd /tmp/initrd.img \
-  --uname "$kernel" \
-  --os-release @/tmp/os-release \
-  --cmdline "$console rd.systemd.unit=recovery.target rd.shell=0 rd.emergency=reboot rd.systemd.gpt_auto=0 systemd.show_status=false" \
-  --sbat @/tmp/sbat.csv \
+  --stub /parts/linuxx64.efi.stub \
+  --linux /parts/vmlinuz \
+  --initrd /parts/initrd.img \
+  --uname "$(cat /parts/uname)" \
+  --os-release @/parts/os-release \
+  --cmdline @/parts/cmdline \
+  --sbat @/parts/sbat.csv \
   --pcrpkey /tmp/pcr.pem \
   --signtool sbsign \
   --secureboot-private-key /run/secrets/signing.key \
   --secureboot-certificate /run/secrets/signing.crt \
-  --output /tmp/recovery.efi
-PACKAGES=/src LICENSES=/run/licenses /run/images/build/rpms.sh /out --define "recovery_uki /tmp/recovery.efi" \
-  /src/recovery/recovery.spec
+  --output /out/recovery.efi
 EOF
+
+FROM recovery-parts AS recovery
+ARG IMAGE_VERSION
+ARG IMAGE_REVISION
+ARG SOURCE_DATE_EPOCH
+RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    --mount=type=bind,from=license-texts,target=/run/licenses \
+    --mount=type=bind,from=recovery-uki,source=/out,target=/run/uki \
+    PACKAGES=/src LICENSES=/run/licenses /run/images/build/rpms.sh /out --define "recovery_uki /run/uki/recovery.efi" \
+      /src/recovery/recovery.spec
 
 FROM system AS desktop
 # shapebit-licenses, with the collected notices, the recovery image, and

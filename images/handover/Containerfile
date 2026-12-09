@@ -5,40 +5,54 @@
 # as its .pcrpkey; its initrd unlocks the disk, enrolls a TPM2 slot for the
 # new key, and restarts (packages/boot/handover). It never starts a system,
 # so it carries no composefs digest, and it serves every release built with
-# the previous key. build.sh builds it from the sealed desktop, DESKTOP.
+# the previous key. build.sh builds it from the sealed desktop, DESKTOP, and
+# signs it on BASE, the Fedora image the desktop's foundation was built from.
 ARG DESKTOP
+ARG BASE
 
-FROM ${DESKTOP} AS handover
-ARG KEYS_ID
-RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
-    dnf -y install systemd-ukify sbsigntools && mkdir /out
-RUN --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt \
-    --mount=type=secret,id=previous-pcr.key --mount=type=secret,id=pcr.pem <<'SCRIPT'
+# What it is made of, from the desktop, as files.
+FROM ${DESKTOP} AS parts
+RUN <<'SCRIPT'
 set -euo pipefail
 kernel=$(basename /usr/lib/modules/*)
+mkdir /parts
 # Only what unlocks the disk with the TPM, not even a file system
 # (packages/boot/small-initrd.conf).
 dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add handover --omit btrfs \
-  /tmp/initrd.img "$kernel"
+  /parts/initrd.img "$kernel"
+cp "/usr/lib/modules/$kernel/vmlinuz" /usr/lib/systemd/boot/efi/linuxx64.efi.stub /parts/
+echo "$kernel" >/parts/uname
 # Its own boot entry's title, and a sort key after the release's.
 printf '%s\n' 'NAME=ShapeBit' 'ID=shapebit' 'IMAGE_ID=handover' 'PRETTY_NAME="ShapeBit: a new key for the disk"' \
-  >/tmp/os-release
+  >/parts/os-release
 console=$(python3 -c 'import tomllib; print(" ".join(tomllib.load(open("/usr/lib/bootc/kargs.d/10-console.toml", "rb"))["kargs"]))')
-ukify build \
-  --linux "/usr/lib/modules/$kernel/vmlinuz" \
-  --initrd /tmp/initrd.img \
-  --uname "$kernel" \
-  --os-release @/tmp/os-release \
-  --cmdline "$console rd.systemd.unit=handover.target rd.shell=0 rd.emergency=reboot rd.systemd.gpt_auto=0" \
-  --signtool sbsign \
-  --secureboot-private-key /run/secrets/signing.key \
-  --secureboot-certificate /run/secrets/signing.crt \
-  --pcr-private-key /run/secrets/previous-pcr.key \
-  --pcrpkey /run/secrets/pcr.pem \
-  --phases enter-initrd \
-  --sign-initrd-pcrs \
-  --output /out/handover.efi
+echo "$console rd.systemd.unit=handover.target rd.shell=0 rd.emergency=reboot rd.systemd.gpt_auto=0" >/parts/cmdline
 SCRIPT
+
+# Signed where the keys are: on Fedora's base image with Fedora's ukify, and
+# nothing of ShapeBit's (../README.md#signing).
+FROM ${BASE} AS handover
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    dnf -y install systemd-ukify sbsigntools && mkdir /out
+ARG KEYS_ID
+RUN --mount=type=bind,from=parts,source=/parts,target=/parts \
+    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt \
+    --mount=type=secret,id=previous-pcr.key --mount=type=secret,id=pcr.pem \
+    ukify build \
+      --stub /parts/linuxx64.efi.stub \
+      --linux /parts/vmlinuz \
+      --initrd /parts/initrd.img \
+      --uname "$(cat /parts/uname)" \
+      --os-release @/parts/os-release \
+      --cmdline @/parts/cmdline \
+      --signtool sbsign \
+      --secureboot-private-key /run/secrets/signing.key \
+      --secureboot-certificate /run/secrets/signing.crt \
+      --pcr-private-key /run/secrets/previous-pcr.key \
+      --pcrpkey /run/secrets/pcr.pem \
+      --phases enter-initrd \
+      --sign-initrd-pcrs \
+      --output /out/handover.efi
 
 FROM scratch
 COPY --from=handover /out/handover.efi /

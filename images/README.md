@@ -128,14 +128,30 @@ replaced on its own:
   the GitHub environment **Signing**, used only by the build jobs of the
   Candidate and Medium workflows on `main`, and removed from the runner
   before tests run ([test_workflows.py](../.github/test_workflows.py)).
-  Inside a build, only the steps that sign see them, as build secrets.
+  Inside a build, only the steps that sign see them, as build secrets
+  ([Signing](#signing)).
 - Both are RSA-2048, which shim and every TPM accept. Firmware and shim don't
   check certificate dates; replacing a key retires it.
 - An installer enrolls the TPM with the PCR key of its own UKI, so an
   installer and the release it carries share the PCR key.
 
+### Signing
+
+The keys are build secrets that only signing stages mount: `signed` and
+`recovery-uki` in the [desktop's Containerfile](desktop/Containerfile),
+`uki` in [seal's](seal/Containerfile), and `handover` in the
+[handover's](handover/Containerfile). Each is built on Fedora's base image,
+the foundation's `software.shapebit.foundation.base`, with Fedora's
+`sbsign`, `openssl` and `ukify`, and nothing of ShapeBit's: a package of the
+build, or the image it makes, could carry code that reads a key, such as a
+dracut module or a Python `sitecustomize`, so none of it runs while a key is
+there. What they sign, systemd-boot and each UKI's kernel, initrd, stub,
+os-release and command line, comes in as files from a stage without keys.
+[test_signing.py](test_signing.py) checks that only such stages mount a
+secret.
+
 **Limit.** During those builds the keys are files on a GitHub-hosted runner,
-which also runs the packages' scripts. Next: sign in jobs that receive only
+which also builds the packages, in other steps. Next: sign in jobs that receive only
 unsigned binaries, or through PKCS#11 from a KMS or HSM (`sbsign` and `ukify`
 support it); it takes two rounds, because the signed systemd-boot is in
 `/usr`, inside the digest that the UKI pins. The goal is an offline root key

@@ -1,54 +1,71 @@
 # check=skip=InvalidDefaultArgInFrom
 # Sealing: any unsealed image, UNSEALED, the desktop or the medium, with its
 # signed UKI. seal.sh builds the image, computes its composefs digest, then
-# builds this.
+# builds this, with BASE, the Fedora image its foundation was built from.
 ARG UNSEALED
+ARG BASE
 
-# Adds a signed UKI, whose command line pins the image's composefs digest, and
-# which carries expected PCR 11 values for TPM2 unlock, signed with a key of
-# their own (pcr.key) and not the Secure Boot one. They are signed for the
-# initrd alone (--phases=enter-initrd), so a running system can't unseal the
-# disk key; again with the policy reference "initrd" (--sign-initrd-pcrs),
-# which the disk's TPM2 slot requires and systemd's NvPCRs need
-# (packages/boot/README.md). images/seal/seal.sh
-# computes COMPOSEFS_DIGEST from the built image, as `bootc install` does; a
-# digest computed inside a build differs, since builds do not see the image's
-# exact file metadata (packages/boot/README.md).
-FROM ${UNSEALED} AS uki
+# What the UKI is made of, from the image, as files: its kernel, initrd, stub,
+# os-release, command line, and SBAT. The command line pins the image's
+# composefs digest; images/seal/seal.sh computes COMPOSEFS_DIGEST from the
+# built image, as `bootc install` does; a digest computed inside a build
+# differs, since builds do not see the image's exact file metadata
+# (packages/boot/README.md).
+FROM ${UNSEALED} AS parts
 ARG COMPOSEFS_DIGEST
-ARG KEYS_ID
-RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
-    dnf -y install systemd-ukify sbsigntools && mkdir /out
-RUN --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt --mount=type=secret,id=pcr.key <<'EOF'
+RUN <<'EOF'
 set -euo pipefail
 : "${COMPOSEFS_DIGEST:?}"
 kernel=$(basename /usr/lib/modules/*)
-# The public key as openssl writes it, as seal.sh fingerprints it.
-openssl pkey -in /run/secrets/pcr.key -pubout >/tmp/pcr.pem
+mkdir /parts
+cp "/usr/lib/modules/$kernel/vmlinuz" "/usr/lib/modules/$kernel/initramfs.img" /usr/lib/os-release \
+  /usr/lib/systemd/boot/efi/linuxx64.efi.stub /parts/
+echo "$kernel" >/parts/uname
 # The generation ShapeBit's own shim can revoke; ukify takes SBAT entries
 # after the header line, which it keeps once.
 printf '%s\n' 'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md' \
   "shapebit-uki,1,ShapeBit,shapebit-desktop,$(. /usr/lib/os-release && echo "${IMAGE_VERSION:-0}"),https://github.com/shapebit-software/os" \
-  >/tmp/sbat.csv
-kargs=$(python3 -c '
+  >/parts/sbat.csv
+python3 -c '
 import glob, tomllib
 print(" ".join(karg for path in sorted(glob.glob("/usr/lib/bootc/kargs.d/*.toml"))
-               for karg in tomllib.load(open(path, "rb")).get("kargs", [])))')
+               for karg in tomllib.load(open(path, "rb")).get("kargs", [])))' >/tmp/kargs
+echo "$(cat /tmp/kargs) composefs=$COMPOSEFS_DIGEST" >/parts/cmdline
+EOF
+
+# The signed UKI, made where the keys are: on Fedora's base image with
+# Fedora's ukify, and nothing of ShapeBit's, which could read them
+# (../README.md#signing). It carries expected PCR 11 values for TPM2 unlock,
+# signed with a key of their own (pcr.key) and not the Secure Boot one. They
+# are signed for the initrd alone (--phases=enter-initrd), so a running
+# system can't unseal the disk key; again with the policy reference "initrd"
+# (--sign-initrd-pcrs), which the disk's TPM2 slot requires and systemd's
+# NvPCRs need (packages/boot/README.md).
+FROM ${BASE} AS uki
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    dnf -y install systemd-ukify sbsigntools openssl && mkdir /out
+ARG KEYS_ID
+RUN --mount=type=bind,from=parts,source=/parts,target=/parts \
+    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt --mount=type=secret,id=pcr.key <<'EOF'
+set -euo pipefail
+# The public key as openssl writes it, as seal.sh fingerprints it.
+openssl pkey -in /run/secrets/pcr.key -pubout >/tmp/pcr.pem
 ukify build \
-  --linux "/usr/lib/modules/$kernel/vmlinuz" \
-  --initrd "/usr/lib/modules/$kernel/initramfs.img" \
-  --uname "$kernel" \
-  --os-release @/usr/lib/os-release \
-  --cmdline "$kargs composefs=$COMPOSEFS_DIGEST" \
+  --stub /parts/linuxx64.efi.stub \
+  --linux /parts/vmlinuz \
+  --initrd /parts/initramfs.img \
+  --uname "$(cat /parts/uname)" \
+  --os-release @/parts/os-release \
+  --cmdline @/parts/cmdline \
   --signtool sbsign \
   --secureboot-private-key /run/secrets/signing.key \
   --secureboot-certificate /run/secrets/signing.crt \
   --pcr-private-key /run/secrets/pcr.key \
   --pcrpkey /tmp/pcr.pem \
-  --sbat @/tmp/sbat.csv \
+  --sbat @/parts/sbat.csv \
   --phases enter-initrd \
   --sign-initrd-pcrs \
-  --output "/out/$kernel.efi"
+  --output "/out/$(cat /parts/uname).efi"
 EOF
 
 # /boot is outside the composefs digest, so adding the UKI keeps it valid. An
