@@ -22,6 +22,18 @@ CALL = "qs ipc --pid $(pgrep -x qs | head -n 1) call assistant "
 WIDTH = 340
 
 
+# Waits up to 30 s for the notice, and leaves a file once it came.
+WATCH_NOTICE = f"""#!/bin/sh
+for i in $(seq 150); do
+    if [ "$({CALL}notice)" = "Needs a download" ]; then
+        touch /tmp/notice-seen
+        exit
+    fi
+    sleep 0.2
+done
+"""
+
+
 def mode():
     return sut.as_owner(CALL + "mode").strip()
 
@@ -84,11 +96,13 @@ def run(self):
     sut.as_owner(CALL + "hide")
     sut.wait_for(lambda: mode() == "", 15)
 
-    # Held, Super is no tap: it would listen, and nothing opens.
-    # The notice goes after 4 s (Assistant.qml), so the machine itself looks:
-    # one SSH round trip can take longer.
+    # Held, Super is no tap: it would listen, and nothing opens. The notice
+    # goes after 4 s (Assistant.qml), and an SSH connection can take longer to
+    # start: a watcher on the machine starts first.
+    sut.run(f"cat > /tmp/watch-notice <<'EOF'\n{WATCH_NOTICE}EOF\nchmod +x /tmp/watch-notice; rm -f /tmp/notice-seen")
+    sut.as_owner("setsid -f /tmp/watch-notice >/dev/null 2>&1")
     hold_key("super")
-    sut.as_owner(f"timeout 15 sh -c 'until [ \"$({CALL}notice)\" = \"Needs a download\" ]; do sleep 0.2; done'")
+    sut.wait_for(lambda: sut.run("test -e /tmp/notice-seen && echo seen", check=False).strip() == "seen", 30)
     release_key("super")
     wait_still_screen(1)
     assert mode() == ""
