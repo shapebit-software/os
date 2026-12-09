@@ -45,10 +45,12 @@ fi
 status=0
 # Fedora's repositories, and the two that the foundation's build turns on
 # (images/foundation/Containerfile); metadata needs no signature check here.
+# Their metadata expires hourly, as their repository files say, so that a
+# package just published is found: dnf's cache outlives the container.
 repos=()
 for repo in hyprland third-party; do
   url=$(sed -n 's/^baseurl=//p' "repositories/$repo.repo" | head -1)
-  repos+=(--repofrompath="$repo,$url" --setopt="$repo.repo_gpgcheck=0")
+  repos+=(--repofrompath="$repo,$url" --setopt="$repo.repo_gpgcheck=0" --setopt="$repo.metadata_expire=1h")
 done
 for package in $packages; do
   if [[ -z $(dnf -q repoquery --releasever="$FEDORA_VERSION" --latest-limit=1 "${repos[@]}" \
