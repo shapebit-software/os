@@ -327,7 +327,10 @@ class Machine:
         options = ["-i", str(ssh_key()), "-p", str(self.port),
                    # Each disk has new host keys, so they are never recorded.
                    "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
-                   "-o", "LogLevel=ERROR", "-o", "ConnectTimeout=5",
+                   # A connection starts its own sshd (systemd-ssh-generator),
+                   # which a busy machine, such as one running a model, can
+                   # take more than seconds to answer with.
+                   "-o", "LogLevel=ERROR", "-o", "ConnectTimeout=30",
                    "-o", "ServerAliveInterval=5", "-o", "ServerAliveCountMax=3"]
         if self.control:
             options += ["-o", "ControlMaster=auto", "-o", f"ControlPath={self.control}/%C",
