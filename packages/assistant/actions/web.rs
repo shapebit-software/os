@@ -296,7 +296,8 @@ mod tests {
             said.starts_with(&format!("The Otter\n{url}/otters\n\n# Otters\n\nOtters are")),
             "{said}"
         );
-        assert!(asked.recv().unwrap().contains("User-Agent: ShapeBitOS-Assistant/"));
+        // Header names are written in small letters, as HTTP/2 needs and HTTP/1.1 allows.
+        assert!(asked.recv().unwrap().contains("user-agent: ShapeBitOS-Assistant/"));
     }
 
     #[test]

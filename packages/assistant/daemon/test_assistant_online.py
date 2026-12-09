@@ -94,7 +94,8 @@ class Provider:
                                             "id_token": token, "token_type": "Bearer", "expires_in": 3600,
                                             "scope": outer.scope})  # fmt: skip
                 body = json.loads(raw)
-                outer.requests.append((self.path, dict(self.headers), body))
+                # Header names in small letters, as the assistant writes them.
+                outer.requests.append((self.path, {k.lower(): v for k, v in self.headers.items()}, body))
                 reply = outer.replies.pop(0) if outer.replies else {"text": ["(nothing scripted)"]}
                 if "status" in reply:
                     return self.reply(reply["status"], reply["body"])
@@ -243,7 +244,7 @@ def test_chatgpt_signs_in_on_openais_page_and_answers_on_the_plan(online):
     online.client.card("done")
     online.client.done()
     (path, headers, first), (_, _, second) = online.provider.requests
-    assert path == "/chatgpt/v1/responses" and headers["Authorization"] == "Bearer access-1"
+    assert path == "/chatgpt/v1/responses" and headers["authorization"] == "Bearer access-1"
     assert first["store"] is False and first["stream"] is True and "ShapeBit OS" in first["instructions"]
     assert first["input"] == [{"role": "user", "content": "volume 30"}]
     assert first["tools"][0]["type"] == "function" and "parameters" in first["tools"][0]
@@ -276,7 +277,7 @@ def test_a_chatgpt_plans_limit_and_an_ended_sign_in_say_so(online):
     refresh = online.provider.tokens[-1]
     assert refresh == {"grant_type": "refresh_token", "client_id": "oaiapp_test", "refresh_token": "refresh-1", "resource": "https://api.openai.com/v1"}
     assert json.loads(keyring(online)["chatgpt"])["refresh_token"] == "refresh-2"
-    assert online.provider.requests[-1][1]["Authorization"] == "Bearer access-2"
+    assert online.provider.requests[-1][1]["authorization"] == "Bearer access-2"
     # The refresh token ended: signing in again is the way.
     kept = json.loads(keyring(online)["chatgpt"])
     (online.tmp / "keyring" / "chatgpt").write_text(json.dumps({**kept, "expires_at": 0, "refresh_token": "gone"}))

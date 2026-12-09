@@ -1,16 +1,29 @@
-// A small HTTP/1.1 client, for the models' APIs, the web, and the providers:
-// over TCP, with TLS for https, or over a Unix socket, as a local model
-// listens. One request for each connection; the answer's body is read as it
-// comes, so a stream is read line by line, and a request under way stops at
-// once from another thread (Stopper).
+// HTTP, with ureq, for the models' APIs, the web, and the providers: over
+// TCP, with TLS for https (native-tls, the system's certificates), or over a
+// Unix socket, as a local model listens. One request for each connection; the
+// answer's body is read as it comes, so a stream is read line by line, and a
+// request under way stops at once from another thread (Stopper).
+//
+// The Unix socket's connector and the checked addresses' resolver use ureq's
+// unversioned API, which a new ureq may change: its tests here say so.
 
+use std::fmt;
 use std::io::{self, BufRead, BufReader, Read, Write};
-use std::net::{Shutdown, SocketAddr, TcpStream, ToSocketAddrs};
+use std::net::{Shutdown, SocketAddr};
 use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
+
+use ureq::config::{AutoHeaderValue, Config};
+use ureq::http::{self as protocol, Uri};
+use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
+use ureq::unversioned::resolver::{DefaultResolver, ResolvedSocketAddrs, Resolver};
+use ureq::unversioned::transport::{
+    Buffers, ConnectionDetails, Connector, DefaultConnector, LazyBuffers, NextTimeout, ShutdownHandle, Transport,
+};
+use ureq::{Agent, BodyReader};
 
 /// An http or https address, in parts.
 #[derive(Clone, Debug, PartialEq)]
@@ -166,36 +179,19 @@ pub enum Target<'a> {
     Unix(PathBuf, &'a str),
 }
 
-trait Stream: Read + Write + Send {}
-impl<T: Read + Write + Send> Stream for T {}
-
 /// What stops a request under way, from another thread: once stopped, its
 /// connection, and any it makes later, ends at once.
 #[derive(Default)]
 pub struct Stopper {
     stopped: AtomicBool,
-    socket: Mutex<Option<Socket>>,
-}
-
-enum Socket {
-    Tcp(TcpStream),
-    Unix(UnixStream),
-}
-
-impl Socket {
-    fn shutdown(&self) {
-        let _ = match self {
-            Socket::Tcp(s) => s.shutdown(Shutdown::Both),
-            Socket::Unix(s) => s.shutdown(Shutdown::Both),
-        };
-    }
+    agent: Mutex<Option<Agent>>,
 }
 
 impl Stopper {
     pub fn stop(&self) {
         self.stopped.store(true, Ordering::SeqCst);
-        if let Some(socket) = self.socket.lock().unwrap().as_ref() {
-            socket.shutdown();
+        if let Some(agent) = self.agent.lock().unwrap().take() {
+            agent.shutdown();
         }
     }
 
@@ -203,12 +199,13 @@ impl Stopper {
         self.stopped.load(Ordering::SeqCst)
     }
 
-    fn hold(&self, socket: Socket) {
-        let mut held = self.socket.lock().unwrap();
+    fn hold(&self, agent: &Agent) {
+        let mut held = self.agent.lock().unwrap();
         if self.stopped() {
-            socket.shutdown();
+            agent.clone().shutdown();
+        } else {
+            *held = Some(agent.clone());
         }
-        *held = Some(socket);
     }
 }
 
@@ -253,16 +250,13 @@ impl<'a> Request<'a> {
 pub struct Response {
     pub status: u16,
     pub reason: String,
-    headers: Vec<(String, String)>,
-    body: BufReader<Body>,
+    headers: protocol::HeaderMap,
+    body: BufReader<BodyReader<'static>>,
 }
 
 impl Response {
     pub fn header(&self, name: &str) -> Option<&str> {
-        self.headers
-            .iter()
-            .find(|(n, _)| n.eq_ignore_ascii_case(name))
-            .map(|(_, v)| v.as_str())
+        self.headers.get(name).and_then(|value| value.to_str().ok())
     }
 
     /// The content type, as "type/subtype", in small letters; and its charset.
@@ -291,191 +285,150 @@ impl Response {
     }
 }
 
-/// A body: as long as its Content-Length says, in chunks, or to the end.
-struct Body {
-    stream: BufReader<Box<dyn Stream>>,
-    mode: Mode,
+/// Connects to a Unix socket, whatever the address's host.
+#[derive(Debug)]
+struct Unix(PathBuf);
+
+struct UnixTransport {
+    stream: UnixStream,
+    buffers: LazyBuffers,
+    // Kept for as long as the connection: the agent holds it weakly.
+    _closer: Arc<dyn ShutdownHandle>,
 }
 
-enum Mode {
-    Length(u64),
-    Chunked(u64),
-    Ended,
-    Rest,
-}
+/// Ends the connection when its agent shuts down.
+struct Closer(UnixStream);
 
-impl Read for Body {
-    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
-        loop {
-            match self.mode {
-                Mode::Ended => return Ok(0),
-                Mode::Rest => return self.stream.read(buffer),
-                Mode::Length(0) => self.mode = Mode::Ended,
-                Mode::Length(left) => {
-                    let most = buffer.len().min(left as usize);
-                    let read = self.stream.read(&mut buffer[..most])?;
-                    if read == 0 {
-                        return Err(io::ErrorKind::UnexpectedEof.into());
-                    }
-                    self.mode = Mode::Length(left - read as u64);
-                    return Ok(read);
-                }
-                Mode::Chunked(0) => {
-                    let mut line = String::new();
-                    self.stream.read_line(&mut line)?;
-                    if line.trim().is_empty() {
-                        // The end of a chunk, before the next one's size.
-                        line.clear();
-                        if self.stream.read_line(&mut line)? == 0 {
-                            return Err(io::ErrorKind::UnexpectedEof.into());
-                        }
-                    }
-                    let size = line.trim().split(';').next().unwrap_or("");
-                    let size = u64::from_str_radix(size.trim(), 16).map_err(|_| io::ErrorKind::InvalidData)?;
-                    self.mode = if size == 0 { Mode::Ended } else { Mode::Chunked(size) };
-                }
-                Mode::Chunked(left) => {
-                    let most = buffer.len().min(left as usize);
-                    let read = self.stream.read(&mut buffer[..most])?;
-                    if read == 0 {
-                        return Err(io::ErrorKind::UnexpectedEof.into());
-                    }
-                    self.mode = Mode::Chunked(left - read as u64);
-                    return Ok(read);
-                }
-            }
-        }
+impl ShutdownHandle for Closer {
+    fn shutdown(&self) {
+        let _ = self.0.shutdown(Shutdown::Both);
     }
 }
 
-fn connect(url: &Url, addresses: Option<&[SocketAddr]>, timeout: Duration) -> io::Result<TcpStream> {
-    let found: Vec<SocketAddr> = match addresses {
-        Some(addresses) => addresses.to_vec(),
-        None => (url.host.as_str(), url.port).to_socket_addrs()?.collect(),
-    };
-    let mut last = io::Error::new(io::ErrorKind::NotFound, "no address");
-    for address in found {
-        let address = SocketAddr::new(address.ip(), url.port);
-        match TcpStream::connect_timeout(&address, timeout) {
-            Ok(stream) => return Ok(stream),
-            Err(error) => last = error,
-        }
+impl fmt::Debug for UnixTransport {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("UnixTransport")
     }
-    Err(last)
+}
+
+impl Connector for Unix {
+    type Out = UnixTransport;
+
+    fn connect(&self, details: &ConnectionDetails, _: Option<()>) -> Result<Option<UnixTransport>, ureq::Error> {
+        let stream = UnixStream::connect(&self.0)?;
+        let closer: Arc<dyn ShutdownHandle> = Arc::new(Closer(stream.try_clone()?));
+        (details.register_shutdown)(Arc::downgrade(&closer))?;
+        let config = details.config;
+        let buffers = LazyBuffers::new(config.input_buffer_size(), config.output_buffer_size());
+        Ok(Some(UnixTransport {
+            stream,
+            buffers,
+            _closer: closer,
+        }))
+    }
+}
+
+impl Transport for UnixTransport {
+    fn buffers(&mut self) -> &mut dyn Buffers {
+        &mut self.buffers
+    }
+
+    fn transmit_output(&mut self, amount: usize, timeout: NextTimeout) -> Result<(), ureq::Error> {
+        self.stream.set_write_timeout(timeout.not_zero().map(|t| *t))?;
+        self.stream.write_all(&self.buffers.output()[..amount])?;
+        Ok(())
+    }
+
+    fn await_input(&mut self, timeout: NextTimeout) -> Result<bool, ureq::Error> {
+        self.stream.set_read_timeout(timeout.not_zero().map(|t| *t))?;
+        let read = self.stream.read(self.buffers.input_append_buf())?;
+        self.buffers.input_appended(read);
+        Ok(read > 0)
+    }
+
+    fn is_open(&mut self) -> bool {
+        true
+    }
+}
+
+/// Connects only to these addresses, as checked before, never to what the
+/// host's name resolves to now.
+#[derive(Debug)]
+struct Checked(Vec<SocketAddr>);
+
+impl Resolver for Checked {
+    fn resolve(&self, uri: &Uri, _: &Config, _: NextTimeout) -> Result<ResolvedSocketAddrs, ureq::Error> {
+        let https = uri.scheme_str() == Some("https");
+        let port = uri.port_u16().unwrap_or(if https { 443 } else { 80 });
+        let mut addresses = self.empty();
+        // ureq keeps 16 addresses at most.
+        for address in self.0.iter().take(16) {
+            addresses.push(SocketAddr::new(address.ip(), port));
+        }
+        if addresses.is_empty() {
+            return Err(ureq::Error::HostNotFound);
+        }
+        Ok(addresses)
+    }
+}
+
+/// An agent for one request: no proxy, redirect, or user agent of its own;
+/// a status is an answer, not an error; and the timeout bounds the connect
+/// and each read and write, as a stream may go on for long.
+fn agent(target: &Target, timeout: Duration) -> Agent {
+    let tls = TlsConfig::builder()
+        .provider(TlsProvider::NativeTls)
+        .root_certs(RootCerts::PlatformVerifier)
+        .build();
+    let config = Agent::config_builder()
+        .proxy(None)
+        .max_redirects(0)
+        .http_status_as_error(false)
+        .user_agent(AutoHeaderValue::None)
+        .timeout_connect(Some(timeout))
+        .timeout_per_read(Some(timeout))
+        .timeout_per_write(Some(timeout))
+        .tls_config(tls)
+        .build();
+    match target {
+        Target::Url(_) => Agent::new_with_config(config),
+        Target::Checked(_, addresses) => {
+            Agent::with_parts(config, DefaultConnector::new(), Checked(addresses.to_vec()))
+        }
+        Target::Unix(socket, _) => Agent::with_parts(config, Unix(socket.clone()), DefaultResolver::default()),
+    }
 }
 
 /// Sends the request, and reads the answer's status and headers.
 pub fn send(request: Request) -> io::Result<Response> {
-    let timeout = Some(request.timeout);
-    let (mut stream, host, path): (Box<dyn Stream>, String, String) = match &request.target {
-        Target::Unix(socket, path) => {
-            let stream = UnixStream::connect(socket)?;
-            stream.set_read_timeout(timeout)?;
-            stream.set_write_timeout(timeout)?;
-            if let Some(stopper) = request.stopper {
-                stopper.hold(Socket::Unix(stream.try_clone()?));
-            }
-            (Box::new(stream), "localhost".into(), path.to_string())
-        }
-        Target::Url(url) | Target::Checked(url, _) => {
-            let addresses = match &request.target {
-                Target::Checked(_, addresses) => Some(*addresses),
-                _ => None,
-            };
-            let stream = connect(url, addresses, request.timeout)?;
-            stream.set_read_timeout(timeout)?;
-            stream.set_write_timeout(timeout)?;
-            if let Some(stopper) = request.stopper {
-                stopper.hold(Socket::Tcp(stream.try_clone()?));
-            }
-            let stream: Box<dyn Stream> = if url.scheme == "https" {
-                let connector = native_tls::TlsConnector::new().map_err(io::Error::other)?;
-                Box::new(
-                    connector
-                        .connect(&url.host, stream)
-                        .map_err(|e| io::Error::other(e.to_string()))?,
-                )
-            } else {
-                Box::new(stream)
-            };
-            (stream, url.authority(), url.path.clone())
-        }
+    let agent = agent(&request.target, request.timeout);
+    if let Some(stopper) = request.stopper {
+        stopper.hold(&agent);
+    }
+    let uri = match &request.target {
+        Target::Url(url) | Target::Checked(url, _) => url.text(),
+        Target::Unix(_, path) => format!("http://localhost{path}"),
     };
-    let mut head = format!(
-        "{} {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n",
-        request.method
-    );
+    let mut builder = protocol::Request::builder().method(request.method).uri(uri);
     for (name, value) in &request.headers {
-        head.push_str(&format!("{name}: {value}\r\n"));
+        builder = builder.header(*name, value);
     }
-    if request.method != "GET" || !request.body.is_empty() {
-        head.push_str(&format!("Content-Length: {}\r\n", request.body.len()));
-    }
-    head.push_str("\r\n");
-    let mut message = head.into_bytes();
-    message.extend_from_slice(request.body);
-    stream.write_all(&message)?;
-    stream.flush()?;
-
-    let mut reader = BufReader::new(stream);
-    let mut line = String::new();
-    // An interim answer, such as 100 Continue, is followed by the answer.
-    let (status, reason) = loop {
-        line.clear();
-        if reader.read_line(&mut line)? == 0 {
-            return Err(io::ErrorKind::UnexpectedEof.into());
-        }
-        let mut parts = line.trim_end().splitn(3, ' ');
-        let version = parts.next().unwrap_or("");
-        if !version.starts_with("HTTP/") {
-            return Err(io::Error::new(io::ErrorKind::InvalidData, "not HTTP"));
-        }
-        let status: u16 = parts
-            .next()
-            .and_then(|s| s.parse().ok())
-            .ok_or(io::ErrorKind::InvalidData)?;
-        let reason = parts.next().unwrap_or("").to_string();
-        if (100..200).contains(&status) {
-            loop {
-                line.clear();
-                if reader.read_line(&mut line)? == 0 || line.trim().is_empty() {
-                    break;
-                }
-            }
-            continue;
-        }
-        break (status, reason);
-    };
-    let mut headers = Vec::new();
-    loop {
-        line.clear();
-        if reader.read_line(&mut line)? == 0 || line.trim().is_empty() {
-            break;
-        }
-        if let Some((name, value)) = line.split_once(':') {
-            headers.push((name.trim().to_string(), value.trim().to_string()));
-        }
-    }
-    let find = |name: &str| {
-        headers
-            .iter()
-            .find(|(n, _)| n.eq_ignore_ascii_case(name))
-            .map(|(_, v)| v.as_str())
-    };
-    let mode = if request.method == "HEAD" || status == 204 || status == 304 {
-        Mode::Ended
-    } else if find("transfer-encoding").is_some_and(|v| v.to_ascii_lowercase().contains("chunked")) {
-        Mode::Chunked(0)
-    } else if let Some(length) = find("content-length").and_then(|v| v.parse().ok()) {
-        Mode::Length(length)
+    let sent = if request.body.is_empty() && request.method == "GET" {
+        agent.run(builder.body(()).map_err(io::Error::other)?)
     } else {
-        Mode::Rest
+        agent.run(builder.body(request.body).map_err(io::Error::other)?)
     };
+    let response = sent.map_err(|error| match error {
+        ureq::Error::Io(error) => error,
+        error => io::Error::other(error),
+    })?;
+    let status = response.status();
+    let (parts, body) = response.into_parts();
     Ok(Response {
-        status,
-        reason,
-        headers,
-        body: BufReader::new(Body { stream: reader, mode }),
+        status: status.as_u16(),
+        reason: status.canonical_reason().unwrap_or("").to_string(),
+        headers: parts.headers,
+        body: BufReader::new(body.into_reader()),
     })
 }
 
@@ -564,5 +517,115 @@ pub mod tests {
         assert_eq!((gone.status, gone.reason.as_str()), (404, "Not Found"));
         assert_eq!(gone.content_type(), ("text/html".into(), Some("ISO-8859-2".into())));
         assert_eq!(gone.read(100).unwrap(), b"gone");
+    }
+
+    /// A Unix socket that answers with what it was asked, or with the start
+    /// of a stream that never ends.
+    fn unix_server(socket: &std::path::Path, endless: bool) {
+        let listener = std::os::unix::net::UnixListener::bind(socket).unwrap();
+        std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut request = String::new();
+            let mut line = String::new();
+            while reader.read_line(&mut line).unwrap_or(0) > 2 {
+                request.push_str(&line);
+                line.clear();
+            }
+            if endless {
+                let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\ndata\r\n");
+                std::thread::sleep(Duration::from_secs(30));
+            } else {
+                let answer = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{request}", request.len());
+                let _ = stream.write_all(answer.as_bytes());
+            }
+        });
+    }
+
+    fn folder() -> PathBuf {
+        let folder =
+            std::env::temp_dir().join(format!("http-{}-{:?}", std::process::id(), std::thread::current().id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        folder
+    }
+
+    #[test]
+    fn a_unix_socket_is_spoken_to() {
+        let socket = folder().join("model.sock");
+        unix_server(&socket, false);
+        let mut reply = send(Request::post(
+            Target::Unix(socket, "/v1/chat"),
+            b"{}",
+            Duration::from_secs(5),
+        ))
+        .unwrap();
+        let asked = String::from_utf8(reply.read(1000).unwrap()).unwrap();
+        assert!(asked.starts_with("POST /v1/chat HTTP/1.1\r\n"), "{asked}");
+    }
+
+    #[test]
+    fn only_the_checked_addresses_are_connected_to() {
+        let (url, _) = server(vec![b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".to_vec()]);
+        let port = url.rsplit(':').next().unwrap();
+        // The name is never looked up.
+        let address = Url::parse(&format!("http://model.invalid:{port}/")).unwrap();
+        let checked: Vec<SocketAddr> = vec!["127.0.0.1:0".parse().unwrap()];
+        let mut reply = send(Request::get(
+            Target::Checked(&address, &checked),
+            Duration::from_secs(5),
+        ))
+        .unwrap();
+        assert_eq!(reply.read(100).unwrap(), b"ok");
+    }
+
+    /// Stops the request after its stream has started, and says how soon it ended.
+    fn stopped(target: Target<'static>) -> (bool, Duration) {
+        let stopper = Arc::new(Stopper::default());
+        let worker = {
+            let stopper = stopper.clone();
+            std::thread::spawn(move || {
+                let mut request = Request::get(target, Duration::from_secs(60));
+                request.stopper = Some(&stopper);
+                let mut reply = send(request).unwrap();
+                while reply.read_line()?.is_some() {}
+                io::Result::Ok(())
+            })
+        };
+        std::thread::sleep(Duration::from_millis(300));
+        let started = std::time::Instant::now();
+        stopper.stop();
+        let ended = worker.join().unwrap();
+        (ended.is_err(), started.elapsed())
+    }
+
+    #[test]
+    fn a_stream_stops_at_once_from_another_thread() {
+        // A server whose stream never ends.
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\ndata\r\n");
+            std::thread::sleep(Duration::from_secs(30));
+        });
+        let url: &'static Url = Box::leak(Box::new(Url::parse(&format!("http://127.0.0.1:{port}/")).unwrap()));
+        let (failed, after) = stopped(Target::Url(url));
+        assert!(failed && after < Duration::from_secs(1), "{after:?}");
+
+        let socket = folder().join("endless.sock");
+        unix_server(&socket, true);
+        let (failed, after) = stopped(Target::Unix(socket, "/"));
+        assert!(failed && after < Duration::from_secs(1), "{after:?}");
+    }
+
+    #[test]
+    fn a_stopped_stopper_stops_later_requests() {
+        let (url, _) = server(vec![b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".to_vec()]);
+        let url = Url::parse(&url).unwrap();
+        let stopper = Stopper::default();
+        stopper.stop();
+        let mut request = Request::get(Target::Url(&url), Duration::from_secs(5));
+        request.stopper = Some(&stopper);
+        assert!(send(request).is_err());
     }
 }

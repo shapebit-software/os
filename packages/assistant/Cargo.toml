@@ -22,9 +22,9 @@ online = ["dep:jsonwebtoken", "dep:ring"]
 [dependencies]
 html-escape = "0.2"
 libc = "0.2"
-native-tls = "0.2"
 plumbing = "0.1"
 serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "3.5", default-features = false, features = ["native-tls-no-default"] }
 jsonwebtoken = { version = "9", default-features = false, optional = true }
 ring = { version = "0.17", optional = true }
 

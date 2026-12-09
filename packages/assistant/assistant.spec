@@ -24,7 +24,8 @@ BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
 BuildRequires:  rust-html-escape+default-devel
 BuildRequires:  rust-libc+default-devel
-BuildRequires:  rust-native-tls+default-devel
+BuildRequires:  rust-ureq-devel
+BuildRequires:  rust-ureq+native-tls-no-default-devel
 # ShapeBit's own crate, which the image build installs first (packages/plumbing).
 BuildRequires:  shapebit-plumbing
 BuildRequires:  rust-serde_json+default-devel
