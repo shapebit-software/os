@@ -129,6 +129,7 @@ done <cargo-vendor.txt
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
+%license LICENSES/LGPL-3.0-or-later.txt
 %license cargo-vendor.txt
 %license crates/*
 %{_datadir}/desktop/shell/accessibility/
