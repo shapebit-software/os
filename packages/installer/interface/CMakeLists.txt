@@ -1,4 +1,4 @@
-# The D-Bus proxy generated from installer.xml, shared by the UI and installerctl.
+# The UI's D-Bus proxy, generated from installer.xml.
 set_source_files_properties(installer.xml PROPERTIES INCLUDE names.h)
 qt_add_dbus_interface(client_sources installer.xml installerinterface)
 

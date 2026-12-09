@@ -22,9 +22,21 @@ set(QML_MODULE_PATHS ""
 # For the tests' QML_IMPORT_PATH.
 string(JOIN ":" QML_MODULE_PATH ${QML_MODULE_PATHS})
 
+# installer-backend and installerctl are Rust (Cargo.toml). The spec builds
+# them with %cargo_build and names the folder they are in; otherwise cargo
+# builds them here, with Fedora's crates (.cargo/config.toml).
+set(RUST_PROGRAMS "" CACHE PATH "The folder of the built installer-backend and installerctl; empty builds them")
+set(CARGO_TARGET ${CMAKE_BINARY_DIR}/cargo)
+if(NOT RUST_PROGRAMS)
+    set(RUST_PROGRAMS ${CARGO_TARGET}/debug)
+    add_custom_target(programs ALL
+        COMMAND cargo generate-lockfile --offline --quiet
+        COMMAND cargo build --offline --quiet --target-dir ${CARGO_TARGET}
+        WORKING_DIRECTORY ${PROJECT_SOURCE_DIR} USES_TERMINAL)
+endif()
+
 add_subdirectory(interface)
 add_subdirectory(backend)
-add_subdirectory(ctl)
 add_subdirectory(ui)
 add_subdirectory(tests)
 

@@ -258,8 +258,8 @@ unless-skipped = $(if $(filter $1,$(SKIP)),,$2)
 # images/, and LICENSES/, but those deleted and not yet committed.
 INPUTS := $(wildcard $(shell git ls-files -co --exclude-standard packages images LICENSES))
 DISK_FILE = $(or $(DISK),$(BUILD)/vm/disk.raw)
-# The features with Rust programs.
-RUST := $(patsubst packages/%/Cargo.toml,%,$(wildcard packages/*/Cargo.toml))
+# The features with Rust programs; the installer's are CTest's (ctest).
+RUST := $(filter-out installer,$(patsubst packages/%/Cargo.toml,%,$(wildcard packages/*/Cargo.toml)))
 KEYS := $(KEYS_DIR)/$(SIGNING_KEY)-secureboot-ca.crt $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.key \
         $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.crt $(KEYS_DIR)/$(SIGNING_KEY)-pcr.key
 

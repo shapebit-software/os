@@ -17,7 +17,7 @@ The homes of the people signed in share the disk, and the computer keeps a
 **reserve** that homes can't take, so it always has room for logs, apps, and
 staging an update: what the system uses grows it, up to half of what the
 system leaves ([home-sizes](sizes/home-sizes), as the installer sizes the
-first home in [disks.cpp](../installer/backend/disks.cpp)).
+first home in [disks.rs](../installer/backend/disks.rs)).
 
 A home can only be resized while it is open, so
 [home-sizes](sizes/home-sizes) works with sign-in and sign-out:

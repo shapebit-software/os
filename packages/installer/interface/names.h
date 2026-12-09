@@ -1,4 +1,5 @@
-// Names and types shared by both sides of installer.xml.
+// Names and types of installer.xml, as the UI uses them (backend/main.rs and
+// engine.rs name them for the backend).
 #pragma once
 
 #include <QDBusConnection>

@@ -9,7 +9,7 @@ Step {
 
     property var selected: null
     // What keeps ShapeBit from installing on this machine, as the backend
-    // checks it (backend/engine.h); empty when nothing does. Secure Boot must
+    // checks it (backend/engine.rs); empty when nothing does. Secure Boot must
     // be on, for the TPM to keep the disk's key from anything else that starts.
     readonly property string problem: {
         const machine = Backend.capabilities

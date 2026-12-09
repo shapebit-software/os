@@ -1,6 +1,6 @@
 # ShapeBit installer
 
-The installer of ShapeBit OS: a Qt Quick frontend and a privileged backend
+The installer of ShapeBit OS: a Qt Quick frontend and a privileged Rust backend
 that erase one disk and install the system on it.
 
 It runs from the installer medium, which the
@@ -31,8 +31,8 @@ installer-backend (root)  →  sfdisk, cryptsetup, bootc, systemd-cryptenroll, h
   immediately before it erases the disk.
 
 The backend installs only on a machine with UEFI, Secure Boot on with its
-keys (not in Setup Mode), and a TPM 2.0 (`checkMachine` in
-[engine.h](backend/engine.h)), when it accepts the plan and again before it
+keys (not in Setup Mode), and a TPM 2.0 (`check_machine` in
+[engine.rs](backend/engine.rs)), when it accepts the plan and again before it
 erases the disk: PCR 7 records whether Secure Boot is on, and without it
 anything could start and ask the TPM for the disk's key.
 
@@ -92,7 +92,7 @@ To try the UI without touching a disk, run the simulated backend, which fakes
 disks and progress on the session bus:
 
 ```sh
-build/installer/backend/installer-backend --simulate &
+build/installer/cargo/debug/installer-backend --simulate &
 QML_XHR_ALLOW_FILE_READ=1 QML_IMPORT_PATH="$PWD/packages/themes" build/installer/ui/installer --session
 ```
 
@@ -104,7 +104,7 @@ page.
 `installerctl` is a command-line client of the same D-Bus interface:
 
 ```sh
-build/installer/ctl/installerctl --session disks
+build/installer/cargo/debug/installerctl --session disks
 ```
 
 To install for real, in a VM, use `make medium-vm` from the repository root.
@@ -113,12 +113,12 @@ To install for real, in a VM, use `make medium-vm` from the repository root.
 
 | Path         | Purpose                                                        |
 | ------------ | -------------------------------------------------------------- |
-| `interface/` | The D-Bus interface; the adaptor and proxy are generated. |
-| `backend/`   | `installer-backend`: validation, secrets, installation steps. |
+| `interface/` | The D-Bus interface; the UI's proxy is generated from it. |
+| `backend/`   | `installer-backend` (Rust, `Cargo.toml`): validation, secrets, installation steps. |
 | `ui/`        | `installer`: the Qt Quick pages.                          |
-| `ctl/`       | `installerctl`: command-line client for tests and debugging. |
+| `ctl/`       | `installerctl` (Rust): command-line client for tests and debugging. |
 | `units.preset` | Enables the units. Each program keeps its unit and supporting configuration beside its code. |
-| `tests/` | CTest tests named `tst_*`, and Python tests named `test_*.py`; the openQA installation scenarios are in the root's [e2e](../../e2e/tests/). |
+| `tests/` | CTest tests named `tst_*` (and `backend`, the Rust programs' own), and Python tests named `test_*.py`; the openQA installation scenarios are in the root's [e2e](../../e2e/tests/). |
 
 ## Not yet implemented
 

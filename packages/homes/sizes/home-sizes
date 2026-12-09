@@ -38,7 +38,7 @@ def reserve(total, system):
     """The room the system keeps free on a disk of TOTAL bytes whose system
     uses SYSTEM: its steady growth and twice its size to stage an update, at
     least 64 GiB, but never more than half of what the system leaves, as the
-    installer sizes the first home (installer/backend/disks.cpp)."""
+    installer sizes the first home (installer/backend/disks.rs)."""
     steady = 24 * GIB + min(max(total // 50, 4 * GIB), 16 * GIB)
     full = max(64 * GIB, steady + max(16 * GIB, 2 * system))
     return max(0, min(full - system, (total - 2 * system) // 2))

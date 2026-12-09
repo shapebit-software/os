@@ -10,6 +10,15 @@
 
 #include <unistd.h>
 
+// The reasons the backend gives for a disk it cannot install on
+// (backend/disks.rs), which DiskPage translates in the context Disks.
+[[maybe_unused]] static const char *const diskReasons[] = {
+    QT_TRANSLATE_NOOP("Disks", "In use by the running system"),
+    QT_TRANSLATE_NOOP("Disks", "Read-only"),
+    QT_TRANSLATE_NOOP("Disks", "Reports no serial number"),
+    QT_TRANSLATE_NOOP("Disks", "Smaller than 16 GiB"),
+};
+
 Backend::Backend(QObject *parent)
     : QObject(parent), m_installer(Names::service, Names::path, installerBus(session))
 {
