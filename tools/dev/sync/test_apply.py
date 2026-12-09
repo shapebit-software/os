@@ -59,3 +59,9 @@ def test_the_simulator_runs_the_user_units_reload_commands(tmp_path):
         "usr/lib/systemd/user/shell.service": "[Service]\nExecStart=qs\nExecReload=-qs ipc call shell reload\n",
         "usr/lib/systemd/user/foot.service.d/10-a.conf": "[Service]\nExecReload=+kill -USR1 $MAINPID\n"})
     assert apply.reload_commands(tree) == ["kill -USR1 $MAINPID", "qs ipc call shell reload"]
+
+
+def test_only_people_with_a_running_service_manager_are_refreshed():
+    users = "971 sddm no active\n1000 anna no active\n60194 dev no closing\n"
+    managers = ["user@971.service", "user@1000.service"]
+    assert apply.people(users, managers) == ["anna"]

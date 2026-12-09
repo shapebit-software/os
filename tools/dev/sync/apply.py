@@ -138,6 +138,19 @@ def simulator_reload(tree, refresh):
                             "bash", "-c", line], stdout=subprocess.DEVNULL)
 
 
+def people(users, managers):
+    """The people whose sessions to refresh, by name: of loginctl's USERS,
+    those whose service manager runs, among the units MANAGERS
+    (user@UID.service), but the greeter's, a system user's. One who just
+    signed out is listed a while without it."""
+    found = []
+    for line in users.splitlines():
+        uid, user = line.split()[:2]
+        if int(uid) >= 1000 and f"user@{uid}.service" in managers:
+            found.append(user)
+    return found
+
+
 def apply(tree):
     simulated = SIMULATOR.exists()
     release = os_release()
@@ -180,11 +193,8 @@ def apply(tree):
     run("systemctl", "daemon-reload")
     for feature in refresh:
         refresh_units(tree / feature, "system", ["systemctl"])
-    # Each person's session, but the greeter's: a system user's.
-    for line in run("loginctl", "list-users", "--no-legend").splitlines():
-        uid, user = line.split()[:2]
-        if int(uid) < 1000:
-            continue
+    managers = run("systemctl", "list-units", "--state=active", "--no-legend", "--plain", "user@*.service").split()
+    for user in people(run("loginctl", "list-users", "--no-legend"), managers):
         session = ["systemctl", "--user", "-M", f"{user}@"]
         run(*session, "daemon-reload")
         for feature in refresh:
