@@ -45,7 +45,9 @@ end
 -- it tells a tap from holding (assistant/conversation/assistant.js) by what
 -- happens here: "super-down" for Super pressed with no other key down,
 -- "super-other" for any other key while it is down, which makes it a
--- shortcut, and "super-up".
+-- shortcut, and "super-up". An input method, such as Fcitx5 while a text field
+-- has the keyboard, sends each key again through its own keyboard: a key
+-- pressed while it is down is that echo, not another key.
 -- Alt let go ends the window switcher, if one of its shortcuts opened it.
 local down, alone, switching = {}, false, false
 local supers = { [133] = true, [134] = true }
@@ -53,6 +55,9 @@ local alts = { [64] = true, [108] = true }
 
 hl.on("input.keyboard.key", function(code, _, state)
     if state == 1 then
+        if down[code] then
+            return
+        end
         if supers[code] and next(down) == nil then
             alone = true
             hl.dispatch(shell("super-down"))
