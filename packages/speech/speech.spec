@@ -8,7 +8,7 @@
 # The licenses of the crates the programs are built from, which Fedora's cargo license
 # summary prints in the build; tools/dev's test_cargo.py checks that this is
 # them.
-%global crates_license (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND MIT
+%global crates_license (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND LGPL-3.0-or-later AND MIT
 
 Name:           shapebit-speech
 Version:        %{?image_version}%{!?image_version:0}
@@ -24,6 +24,8 @@ BuildRequires:  cargo
 BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
 BuildRequires:  rust-libc+default-devel
+# ShapeBit's own crate, which the image build installs first (packages/plumbing).
+BuildRequires:  shapebit-plumbing
 BuildRequires:  rust-rustfft-devel
 BuildRequires:  rust-serde_json+default-devel
 BuildRequires:  rust-bindgen+runtime-devel

@@ -51,15 +51,15 @@ mod engine;
 mod words;
 
 use std::fs::File;
-use std::io::{BufRead, BufReader, Read, Write};
-use std::os::fd::FromRawFd;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
+
+use plumbing::lines::emit;
 
 use crate::engine::Engine;
 use crate::words::{clean, ending, pause_scale};
@@ -133,65 +133,6 @@ impl Settings {
     }
 }
 
-fn emit(message: Value) {
-    let mut out = std::io::stdout().lock();
-    let _ = writeln!(out, "{message}").and_then(|_| out.flush());
-}
-
-/// Tells `events` each line `source` gives, then None at its end.
-fn lines(source: impl Read + Send + 'static, events: Sender<Event>) {
-    std::thread::spawn(move || {
-        for line in BufReader::new(source).lines() {
-            let Ok(line) = line else { break };
-            if events.send(Event::Command(Some(line))).is_err() {
-                return;
-            }
-        }
-        let _ = events.send(Event::Command(None));
-    });
-}
-
-// The pipe's end that SIGINT and SIGTERM write to.
-static WAKE: AtomicI32 = AtomicI32::new(-1);
-
-extern "C" fn woken(_: libc::c_int) {
-    // SAFETY: write is safe in a signal handler, to the pipe made before.
-    unsafe { libc::write(WAKE.load(Ordering::Relaxed), b"!".as_ptr().cast(), 1) };
-}
-
-/// SIGINT and SIGTERM, told as events: their handler writes to a pipe, which
-/// a thread reads. Not blocked, as a blocked signal would stay blocked in the
-/// programs this one starts; a handled one goes back to its default in them.
-fn signals(events: Sender<Event>) {
-    let mut ends = [0; 2];
-    // SAFETY: pipe fills the two descriptors; the handler only writes to one.
-    unsafe {
-        if libc::pipe2(ends.as_mut_ptr(), libc::O_CLOEXEC) != 0 {
-            return;
-        }
-        WAKE.store(ends[1], Ordering::Relaxed);
-        let handler = woken as extern "C" fn(libc::c_int) as libc::sighandler_t;
-        libc::signal(libc::SIGINT, handler);
-        libc::signal(libc::SIGTERM, handler);
-    }
-    // SAFETY: the pipe's reading end, which nothing else owns.
-    let mut wake = unsafe { File::from_raw_fd(ends[0]) };
-    std::thread::spawn(move || {
-        if wake.read(&mut [0]).is_ok_and(|n| n > 0) {
-            let _ = events.send(Event::Signal);
-        }
-    });
-}
-
-/// A process, asked to end.
-fn terminate(child: &mut Child) {
-    if let Ok(None) = child.try_wait() {
-        // SAFETY: a signal to a child process not yet waited for.
-        unsafe { libc::kill(child.id() as i32, libc::SIGTERM) };
-    }
-    let _ = child.wait();
-}
-
 /// A folder of hear's own in the runtime directory.
 fn work_folder() -> PathBuf {
     use std::os::unix::fs::DirBuilderExt;
@@ -207,7 +148,7 @@ fn work_folder() -> PathBuf {
             Err(_) if tries < 100 => tries += 1,
             Err(error) => {
                 eprintln!("hear: {}: {error}", path.display());
-                emit(json!({"state": "failed"}));
+                emit(&json!({"state": "failed"}));
                 std::process::exit(1);
             }
         }
@@ -309,7 +250,7 @@ impl Hearing {
 
     fn finish(&mut self, code: i32) -> ! {
         if let Some(mut recorder) = self.recorder.take() {
-            terminate(&mut recorder);
+            plumbing::process::terminate(&mut recorder);
         }
         if let Some(engine) = self.engine.take() {
             engine.stop();
@@ -460,7 +401,7 @@ impl Hearing {
         self.last_level = Some(now);
         let silent = now - self.last_sound;
         let level = (f64::from(self.peak) / 12000.0).min(1.0);
-        emit(json!({
+        emit(&json!({
             "state": "listening",
             "level": (level * 100.0).round() / 100.0,
             "quiet": !self.heard && silent >= self.settings.quiet,
@@ -472,7 +413,7 @@ impl Hearing {
                 self.stop_listening();
             } else if !self.phrases.is_empty() && !self.in_phrase && self.turn_over(silent, now - self.last_final) {
                 // The person stopped: what they said is a request, and listening goes on.
-                emit(json!({"state": "heard", "text": self.phrases.join(" ")}));
+                emit(&json!({"state": "heard", "text": self.phrases.join(" ")}));
                 self.phrases.clear();
             }
         } else if silent >= self.settings.give_up {
@@ -492,7 +433,7 @@ impl Hearing {
         self.stopping = true;
         self.sound(false);
         self.state = "writing";
-        emit(json!({"state": "writing"}));
+        emit(&json!({"state": "writing"}));
         if let Some(recorder) = &self.recorder {
             // SAFETY: a signal to the recorder, not yet waited for.
             unsafe { libc::kill(recorder.id() as i32, libc::SIGTERM) };
@@ -563,10 +504,10 @@ impl Hearing {
                 self.phrases.push(text);
             }
             if !rerun {
-                emit(json!({"state": "draft", "text": self.phrases.join(" "), "tail": ""}));
+                emit(&json!({"state": "draft", "text": self.phrases.join(" "), "tail": ""}));
             }
         } else if speech && !rerun {
-            emit(json!({"state": "speaking"}));
+            emit(&json!({"state": "speaking"}));
         }
     }
 
@@ -596,22 +537,22 @@ impl Hearing {
     /// after it failed or fell behind.
     fn write_down(&mut self) {
         self.state = "writing";
-        emit(json!({"state": "writing"}));
+        emit(&json!({"state": "writing"}));
         if !self.start_engine(Some(&self.audio_path())) {
             self.failed();
         }
     }
 
     fn failed(&mut self) -> ! {
-        emit(json!({"state": "failed"}));
+        emit(&json!({"state": "failed"}));
         self.finish(1);
     }
 
     fn written(&mut self, said: &str) -> ! {
         if said.is_empty() {
-            emit(json!({"state": "nothing"}));
+            emit(&json!({"state": "nothing"}));
         } else {
-            emit(json!({"state": "done", "text": said}));
+            emit(&json!({"state": "done", "text": said}));
         }
         self.finish(0);
     }
@@ -646,8 +587,11 @@ impl Hearing {
 fn main() {
     let converse = std::env::args().skip(1).any(|a| a == "--converse");
     let (events, received) = channel();
-    signals(events.clone());
-    lines(std::io::stdin(), events.clone());
+    let stop = events.clone();
+    plumbing::signals::on_stop(move || {
+        let _ = stop.send(Event::Signal);
+    });
+    plumbing::lines::read(std::io::stdin(), events.clone(), Event::Command);
     let mut hearing = Hearing::new(converse, events);
     hearing.listen();
     let tick = Duration::from_millis(50);

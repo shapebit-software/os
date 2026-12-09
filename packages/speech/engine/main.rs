@@ -61,8 +61,8 @@ use sherpa::load;
 compile_error!("speech-engine needs a backend: the feature sherpa, or fake for the tests");
 
 use std::io::{BufRead, BufReader, Read, Write};
-use std::os::fd::{AsRawFd, FromRawFd};
-use std::os::unix::net::{UnixListener, UnixStream};
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::Instant;
@@ -136,12 +136,10 @@ fn loaded(models: &Path) -> Option<Models> {
 }
 
 fn serve(models: &Path) -> ExitCode {
-    if std::env::var("LISTEN_FDS").as_deref() != Ok("1") {
+    let Some(listener) = plumbing::activation::listener() else {
         eprintln!("speech-engine --serve: needs the socket from systemd (speech-model.socket)");
         return ExitCode::FAILURE;
-    }
-    // SAFETY: the socket systemd passes, as fd 3 (sd_listen_fds).
-    let listener = unsafe { UnixListener::from_raw_fd(3) };
+    };
     let Some(models) = loaded(models) else {
         return ExitCode::FAILURE;
     };
