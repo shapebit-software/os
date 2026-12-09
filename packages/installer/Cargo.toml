@@ -13,7 +13,7 @@ path = "backend/main.rs"
 
 [[bin]]
 name = "installerctl"
-path = "ctl/main.rs"
+path = "installerctl.rs"
 
 [dependencies]
 async-channel = "2"

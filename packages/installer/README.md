@@ -116,7 +116,7 @@ To install for real, in a VM, use `make medium-vm` from the repository root.
 | `interface/` | The D-Bus interface; the UI's proxy is generated from it. |
 | `backend/`   | `installer-backend` (Rust, `Cargo.toml`): validation, secrets, installation steps. |
 | `ui/`        | `installer`: the Qt Quick pages.                          |
-| `ctl/`       | `installerctl` (Rust): command-line client for tests and debugging. |
+| `installerctl.rs` | `installerctl` (Rust): command-line client for tests and debugging. |
 | `units.preset` | Enables the units. Each program keeps its unit and supporting configuration beside its code. |
 | `tests/` | CTest tests named `tst_*` (and `backend`, the Rust programs' own), and Python tests named `test_*.py`; the openQA installation scenarios are in the root's [e2e](../../e2e/tests/). |
 
