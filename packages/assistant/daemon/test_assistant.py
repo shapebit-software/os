@@ -17,7 +17,7 @@ import threading
 import time
 
 import pytest
-from testkit.fixtures import serve
+from testkit.fixtures import hyprland, serve
 from testkit import package_dir
 
 pytestmark = pytest.mark.integration
@@ -34,7 +34,8 @@ def program(features=""):
                     f"CARGO_FEATURES={features}"], check=True)  # fmt: skip
     return f"{destination}/usr/libexec/desktop/assistant"
 
-# The system's commands, each logging how it was called. Brightness is 40%.
+# The system's commands, each logging how it was called, and the compositor's
+# windows (Setup). Brightness is 40%.
 # Workspace 1 is on the screen, with Firefox, focused, and foot; workspace 3
 # has Files; Steam has an icon on the bar, and Spotify runs as a Flatpak.
 CLIENTS = [
@@ -56,8 +57,6 @@ COMMANDS = {
     "systemctl": "true",
     "qs": 'case "$*" in *keyboardLayout*) echo us;; *setKeyboardLayout*) echo true;; *doNotDisturb*) echo false;; '
           '*backgroundApps*) echo Steam;; esac',
-    "hyprctl": f"""case "$1" in monitors) echo '{json.dumps(MONITORS)}';; clients) echo '{json.dumps(CLIENTS)}';;
-                   activewindow) echo '{{"address": "0xa"}}';; esac""",
     "flatpak": 'printf "org.mozilla.firefox\\ncom.spotify.Client\\n"',
     "grim": 'printf JPEG > "${@: -1}"',
     # A keyring in a folder: store LABEL ATTRIBUTE VALUE reads the secret; lookup and clear ATTRIBUTE VALUE.
@@ -200,6 +199,8 @@ class Setup:
             path = bin_dir / name
             path.write_text(f'#!/bin/bash\necho "{name} $*" >> "{self.log}"\n{body}\n')
             path.chmod(0o755)
+        # The compositor, on its socket.
+        self.hyprland = hyprland(tmp_path, {"monitors": MONITORS, "clients": CLIENTS, "activewindow": {"address": "0xa"}})
         self.model = model or Model()
         catalog = tmp_path / "models.json"
         catalog.write_text(json.dumps([entry or {
@@ -208,7 +209,8 @@ class Setup:
         self.socket_path = tmp_path / "assistant.sock"
         self.env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "ASSISTANT_MODELS": str(catalog),
                     "ASSISTANT_SOCKET": str(self.socket_path), "XDG_RUNTIME_DIR": str(tmp_path),
-                    "XDG_DATA_HOME": str(tmp_path / "data"), "XDG_CONFIG_HOME": str(tmp_path / "config"),
+                    "HYPRLAND_INSTANCE_SIGNATURE": "test", "XDG_DATA_HOME": str(tmp_path / "data"),
+                    "XDG_CONFIG_HOME": str(tmp_path / "config"),
                     "XDG_STATE_HOME": str(tmp_path / "state"), "EXTRAS_DIR": str(tmp_path / "extras"),
                     "ASSISTANT_SYSFS": str(tmp_path / "sys"), "ASSISTANT_MODEL_STARTUP": "10", "HOME": str(tmp_path / "home"),
                     "XDG_DATA_DIRS": str(tmp_path / "none"), "ASSISTANT_SKILLS": str(HERE / "skills")}  # fmt: skip

@@ -93,7 +93,6 @@ mod web;
 mod work;
 
 use std::io::{BufRead, BufReader};
-use std::os::fd::FromRawFd;
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::PathBuf;
@@ -118,11 +117,8 @@ pub fn truthy(value: Option<&Value>) -> bool {
 
 /// The socket systemd passes, or one of our own.
 fn listener() -> std::io::Result<UnixListener> {
-    let passed = system::env("LISTEN_PID") == Some(std::process::id().to_string())
-        && system::env("LISTEN_FDS").as_deref() == Some("1");
-    if passed {
-        // SAFETY: systemd passes the listening socket as file descriptor 3.
-        return Ok(unsafe { UnixListener::from_raw_fd(3) });
+    if let Some(passed) = plumbing::activation::listener() {
+        return Ok(passed);
     }
     let path = system::env("ASSISTANT_SOCKET")
         .map(PathBuf::from)

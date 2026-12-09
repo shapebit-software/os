@@ -3,7 +3,9 @@ services on this computer. serve() is for a fake that a test's own class
 starts; the fixtures stop what they start after the test."""
 
 import http.server
+import json
 import pathlib
+import socketserver
 import subprocess
 import threading
 
@@ -20,6 +22,29 @@ def serve(handler):
     it: server.shutdown(), then server.server_close()."""
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     server.url = f"http://127.0.0.1:{server.server_port}"
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def hyprland(runtime, answers):
+    """A made-up Hyprland's socket for questions, which programs find with
+    XDG_RUNTIME_DIR=runtime and HYPRLAND_INSTANCE_SIGNATURE=test, as
+    plumbing's hyprland.rs asks it (packages/plumbing): to j/WHAT, it answers
+    answers[WHAT] as JSON, which a test may change; server.asked is each WHAT
+    asked. Whoever starts it stops it: server.shutdown(), then
+    server.server_close()."""
+    folder = pathlib.Path(runtime) / "hypr" / "test"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / ".socket.sock").unlink(missing_ok=True)
+
+    class Answer(socketserver.StreamRequestHandler):
+        def handle(self):
+            what = self.request.recv(1024).decode().removeprefix("j/")
+            server.asked.append(what)
+            self.wfile.write(json.dumps(server.answers.get(what)).encode())
+
+    server = socketserver.ThreadingUnixStreamServer(str(folder / ".socket.sock"), Answer)
+    server.answers, server.asked = answers, []
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
 

@@ -66,11 +66,17 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
     --mount=type=bind,from=signed,source=/signed,target=/run/signed <<'EOF'
 set -euo pipefail
 export PACKAGES=/src LICENSES=/run/licenses
+# First the crate the Rust packages build with, into Fedora's registry here,
+# as their other crates are; it is not in the image (packages/plumbing).
+/run/images/build/rpms.sh /tmp/plumbing /src/plumbing/plumbing.spec
+rpm -i --nosignature /tmp/plumbing/*.rpm
+rm -r /tmp/rpm
 /run/images/build/rpms.sh /out --define "signed_dir /run/signed" \
   --define "hyprland_version $(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)" \
   --define "systemd_boot $(rpm -q --qf '%{VERSION}-%{RELEASE}' systemd-boot-unsigned)" \
-  $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/') /run/images/desktop/desktop.spec
-rpmlint --config /run/images/build/rpmlint.toml /out/*.rpm
+  $(ls /src/*/*.spec | grep -v -e '^/src/installer/' -e '^/src/licenses/' -e '^/src/plumbing/') \
+  /run/images/desktop/desktop.spec
+rpmlint --config /run/images/build/rpmlint.toml /tmp/plumbing/*.rpm /out/*.rpm
 EOF
 
 # A package built away from this tree, with nothing of ShapeBit's installed:

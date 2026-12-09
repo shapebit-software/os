@@ -1,0 +1,13 @@
+# What ShapeBit's Rust programs share, a library they build with from
+# Fedora's registry (plumbing.spec); offline, with Fedora's crates
+# (.cargo/config.toml). Its version changes with what it offers.
+[package]
+name = "plumbing"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"

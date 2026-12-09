@@ -7,7 +7,7 @@
 # The licenses of the crates the service is built from, which Fedora's cargo
 # license summary prints in the build; tools/dev's test_cargo.py checks that
 # this is them.
-%global crates_license (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND Apache-2.0 AND MIT AND Unicode-3.0 AND Zlib
+%global crates_license (Apache-2.0 OR MIT) AND (MIT OR Unlicense) AND Apache-2.0 AND LGPL-3.0-or-later AND MIT AND Unicode-3.0 AND Zlib
 
 Name:           shapebit-assistant
 Version:        %{?image_version}%{!?image_version:0}
@@ -25,6 +25,8 @@ BuildRequires:  rust
 BuildRequires:  rust-html-escape+default-devel
 BuildRequires:  rust-libc+default-devel
 BuildRequires:  rust-native-tls+default-devel
+# ShapeBit's own crate, which the image build installs first (packages/plumbing).
+BuildRequires:  shapebit-plumbing
 BuildRequires:  rust-serde_json+default-devel
 BuildRequires:  rust-serde_json+preserve_order-devel
 # And those of its feature online, which its tests build with (make test,

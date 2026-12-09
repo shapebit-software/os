@@ -117,7 +117,7 @@ Turkish, German, Italian, Polish, and Bulgarian. A catalog for another one
 is a new file in every package's `translations/`, from a line in `LANGUAGES`
 in translations.py, with its plural forms; its main locale in
 [locales.js](shell/locales.js) (`mainLocales`), its name for the assistant
-([assistant](../assistant/daemon/translations.rs)), the apps' translations
+([assistant](../assistant/daemon/prompt.rs)), the apps' translations
 ([app-install](../apps/flatpak/app-install)), the shots
 ([shots.py](../../tools/dev/simulator/shots.py)), and a glossary.
 
@@ -164,7 +164,7 @@ as `/usr/share/desktop/locale/LANGUAGE/LC_MESSAGES/NAME.mo`:
 ```
 
 A Rust service marks its messages `tr()` and reads the same catalogs the same
-way, with a reader of its own ([portal](../portal/backend/translations.rs)).
+way, with [plumbing](../plumbing/src/translations.rs)'s reader.
 
 ## Outside the session
 

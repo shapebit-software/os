@@ -1,10 +1,12 @@
 """The shared fixtures, with made-up services."""
 
 import http.server
+import json
+import socket
 import subprocess
 import urllib.request
 
-from testkit.fixtures import serve
+from testkit.fixtures import hyprland, serve
 import pytest
 
 pytestmark = pytest.mark.integration
@@ -25,6 +27,19 @@ def test_serve_answers_at_its_url_until_it_is_stopped():
     try:
         with urllib.request.urlopen(f"{server.url}/hello") as response:
             assert response.read() == b"/hello"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_hyprland_answers_a_question_as_json_until_it_is_stopped(tmp_path):
+    server = hyprland(tmp_path, {"activewindow": {"class": "firefox"}})
+    try:
+        with socket.socket(socket.AF_UNIX) as client:
+            client.connect(str(tmp_path / "hypr/test/.socket.sock"))
+            client.sendall(b"j/activewindow")
+            assert json.loads(b"".join(iter(lambda: client.recv(1024), b""))) == {"class": "firefox"}
+        assert server.asked == ["activewindow"]
     finally:
         server.shutdown()
         server.server_close()

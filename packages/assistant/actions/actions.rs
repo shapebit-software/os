@@ -804,7 +804,7 @@ fn use_skill(_: &Context, arguments: &Map<String, Value>) -> Result<Plan, Failed
 // reads them. Pictures go only to the request that took them (daemon/work.rs).
 
 fn hyprctl(what: &str) -> Result<Value, Failed> {
-    serde_json::from_str(&run(&["hyprctl", what, "-j"], 20)?).map_err(|_| tr("The compositor gave no answer."))
+    plumbing::hyprland::ask(what, Duration::from_secs(20)).ok_or_else(|| tr("The compositor gave no answer."))
 }
 
 /// A function from a window's class to its app's name, by the desktop entries.

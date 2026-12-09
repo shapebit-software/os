@@ -240,7 +240,7 @@ def xgettext(package, files, before):
         temporary = pathlib.Path(temporary)
         template = temporary / "helpers.pot"
         # Python's _() translates, N_() only marks, ngettext() counts; Rust's
-        # tr() alone translates (portal/backend/translations.rs).
+        # tr() alone translates (plumbing/src/translations.rs).
         kinds = [(["--language=Python", "--keyword=_", "--keyword=N_", "--keyword=ngettext:1,2"],
                   [f for f in files if python(f)]),
                  (["--language=Rust", "--keyword", "--keyword=tr"], [f for f in files if rust(f)])]

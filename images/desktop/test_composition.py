@@ -1,6 +1,7 @@
-"""The images' compositions: the desktop holds every package but the
-installer, which is the medium's, with their subpackages, and the medium
-names only packages that exist; both at the image's version."""
+"""The images' compositions: the desktop holds every package, with its
+subpackages, but the installer, which is the medium's, and plumbing, which
+only builds; the medium names only packages that exist; both at the image's
+version."""
 
 import pathlib
 import re
@@ -23,9 +24,9 @@ def subpackages():
             for name in re.findall(r"^%package\s+(\S+)$", spec.read_text(), re.M)}
 
 
-def test_the_desktop_holds_every_package_but_the_installer():
+def test_the_desktop_holds_every_package_but_the_installer_and_plumbing():
     packages = {p.parent.name for p in PACKAGES.glob("*/*.spec")}
-    assert required(IMAGES / "desktop/desktop.spec") == packages - {"installer"} | subpackages()
+    assert required(IMAGES / "desktop/desktop.spec") == packages - {"installer", "plumbing"} | subpackages()
 
 
 def test_the_medium_names_the_installer_and_only_packages_that_exist():
