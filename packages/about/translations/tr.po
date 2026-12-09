@@ -164,6 +164,21 @@ msgstr "Şifrelenmemiş"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "Bilgisayar kurtarma anahtarı"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "Yeni anahtar oluştur"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "Bilgisayar diskin kilidini kendisi açamazsa açar; yönetici gerekir"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "Boş"
 
@@ -206,3 +221,28 @@ msgstr "Çöp kutusu"
 msgctxt "about|"
 msgid "Empty"
 msgstr "Boşalt"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "Anahtar oluşturulmadı"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "Bu anahtarı bu bilgisayardan başka bir yerde sakla. Onunla herkes diski okuyabilir."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "Bilgisayar diskinin kilidini kendisi açar. Bir gün açamazsa, örneğin bir onarımdan sonra, bunu yalnızca kurtarma anahtarı yapabilir. Yeni anahtar sendekinin yerini alır: eskisi artık çalışmaz."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "Anahtar oluşturuluyor…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "Yeni anahtar oluştur"

@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "Anahtar oluşturulmadı"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "Oraya kaydedilemedi"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "Bu anahtarı bu bilgisayarın dışında bir yerde sakla. Ona sahip olan herkes ev klasörünü açabilir."
@@ -506,3 +501,8 @@ msgstr "USB belleğe kaydedildi."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "Oraya kaydetmek için bir USB bellek tak."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "Oraya kaydedilemedi"

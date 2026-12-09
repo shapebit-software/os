@@ -37,7 +37,10 @@ and signed PCR 11), and creates the first owner with systemd-homed directly on
 the target. For that, it gives the installed system its machine ID and runs
 the medium's systemd-homed on the target's home storage and state, so the
 owner's record belongs to the installed system. Before it reports success, it
-checks the result and unlocks the volume once with each key.
+checks the result and unlocks the volume once with each key. The recovery key
+is then shown once, as text and as a QR code ([qrcode.h](ui/qrcode.h)); each
+person's home key is shown at their first sign-in instead
+([account](../account/README.md)).
 
 ## Disk layout
 
@@ -120,8 +123,6 @@ To install for real, in a VM, use `make medium-vm` from the repository root.
   system.
 - Dead keys and Compose in the installer itself, with a chosen keyboard
   layout (see `ui/keyboard.h`).
-- The Recovery Kit: the owner's home recovery key, QR code, print, and
-  encrypted export. Only the device recovery key is shown, as text.
 - Labelling external disks, and refusing ambiguous multipath devices.
 - Resuming after the backend restarts, and the durable
   installation-complete marker.

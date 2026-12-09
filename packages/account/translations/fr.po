@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "Aucune clé n’a été créée"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "Impossible de l’enregistrer à cet endroit"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "Garde cette clé ailleurs que sur cet ordinateur. Quiconque l’a peut ouvrir ton dossier personnel."
@@ -506,3 +501,8 @@ msgstr "Enregistrée sur la clé USB."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "Branche une clé USB pour l’y enregistrer."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "Impossible de l’enregistrer à cet endroit"

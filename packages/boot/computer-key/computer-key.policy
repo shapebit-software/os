@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Settings > About: an administrator makes a new recovery key for the
+     computer's disk (computer-key), through pkexec. -->
+<policyconfig>
+  <vendor>ShapeBit</vendor>
+  <vendor_url>https://shapebit.software</vendor_url>
+  <action id="software.shapebit.computer-key">
+    <description>Make a new recovery key for this computer</description>
+    <message>Making a new recovery key for this computer needs an administrator</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/computer-key</annotate>
+  </action>
+</policyconfig>

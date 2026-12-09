@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "Nenhuma chave foi criada"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "Não foi possível salvá-la ali"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "Guarde esta chave em outro lugar que não este computador. Quem tiver a chave pode abrir sua pasta pessoal."
@@ -506,3 +501,8 @@ msgstr "Salva no pendrive."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "Conecte um pendrive para salvá-la ali."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "Não foi possível salvá-la ali"

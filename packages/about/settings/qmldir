@@ -2,3 +2,5 @@ module qs.about
 singleton About About.qml
 NameField NameField.qml
 singleton StorageWarning StorageWarning.qml
+singleton ComputerKey ComputerKey.qml
+ComputerKeyPage ComputerKeyPage.qml

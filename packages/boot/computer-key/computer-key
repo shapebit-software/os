@@ -1,0 +1,75 @@
+#!/usr/bin/python3
+# Makes a new recovery key for the computer's disk, which opens it when the
+# TPM refuses, and prints it once; the earlier keys stop working. Settings
+# runs it through pkexec, for an administrator (computer-key.policy).
+#
+# The TPM unlocks the disk for the change, so no one types the old key: a
+# lost key is why one makes a new one. The new key is enrolled and checked
+# before the old ones are wiped, so that the disk always has one. The check
+# leaves out cryptsetup's token plugins: its TPM2 one would unlock the disk
+# first, whatever key it is given.
+#
+# Usage: computer-key   prints {"key": KEY}, or {"error": text}; exits 1 on
+#                       error. The key goes only to standard output.
+import json
+import re
+import subprocess
+import sys
+
+DISK = "/dev/disk/by-partlabel/shapebit"
+# As systemd-cryptenroll prints a recovery key: modhex, 8 groups of 8.
+KEY = re.compile(r"\b[cbdefghijklnrtuv]{8}(?:-[cbdefghijklnrtuv]{8}){7}\b")
+UNLOCK = "--unlock-tpm2-device=auto"
+
+
+class Failure(Exception):
+    pass
+
+
+def run(command, stdin=None):
+    """COMMAND's standard output; Failure with its error if it fails."""
+    done = subprocess.run(command, input=stdin, capture_output=True, text=True)
+    if done.returncode != 0:
+        raise Failure(done.stderr.strip() or f"{command[0]} failed")
+    return done.stdout
+
+
+def recovery_slots(header):
+    """The key slots of the recovery keys, in the LUKS2 header's JSON."""
+    return sorted(int(slot) for token in header["tokens"].values() if token["type"] == "systemd-recovery"
+                  for slot in token["keyslots"])
+
+
+def key_in(text):
+    """The recovery key that systemd-cryptenroll printed, or None."""
+    found = KEY.search(text)
+    return found.group(0) if found else None
+
+
+def renew(disk=DISK):
+    """Enrolls a new recovery key on DISK, checks that it opens it, and wipes
+    the earlier ones; returns the new key."""
+    old = recovery_slots(json.loads(run(["cryptsetup", "luksDump", "--dump-json-metadata", disk])))
+    key = key_in(run(["systemd-cryptenroll", UNLOCK, "--recovery-key", disk]))
+    if not key:
+        raise Failure("No key was made")
+    try:
+        run(["cryptsetup", "open", "--test-passphrase", "--disable-external-tokens", "--key-file=-", disk], stdin=key)
+    except Failure:
+        raise Failure("The new key does not open the disk; the old one still does")
+    if old:
+        run(["systemd-cryptenroll", UNLOCK, "--wipe-slot=" + ",".join(map(str, old)), disk])
+    return key
+
+
+def main():
+    try:
+        print(json.dumps({"key": renew()}))
+    except Failure as failure:
+        print(json.dumps({"error": str(failure)}))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

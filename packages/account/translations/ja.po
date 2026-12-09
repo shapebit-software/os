@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "キーは作成されませんでした"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "そこに保存できませんでした"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "このキーはこのコンピューター以外の場所に保管してください。キーを持っている人はだれでもホームフォルダーを開けます。"
@@ -506,3 +501,8 @@ msgstr "USB メモリーに保存しました。"
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "USB メモリーを差し込むと、そこに保存できます。"
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "そこに保存できませんでした"

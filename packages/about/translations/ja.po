@@ -164,6 +164,21 @@ msgstr "暗号化されていません"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "コンピューターの回復キー"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "新しいキーを作成"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "コンピューターが自分でディスクのロックを解除できないときに解除します。管理者が必要です"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "空き"
 
@@ -206,3 +221,28 @@ msgstr "ゴミ箱"
 msgctxt "about|"
 msgid "Empty"
 msgstr "空にする"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "キーは作成されませんでした"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "このキーはこのコンピューター以外の場所に保管してください。このキーがあれば、誰でもディスクを読めます。"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "コンピューターはディスクのロックを自分で解除します。修理の後などに解除できなくなった場合、解除できるのは回復キーだけです。新しいキーは今のキーに置き換わり、古いキーは使えなくなります。"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "キーを作成しています…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "新しいキーを作成"

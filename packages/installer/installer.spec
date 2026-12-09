@@ -22,6 +22,8 @@ BuildRequires:  gcc-c++
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  libxkbcommon-devel
+# The recovery key's QR code (ui/qrcode.h).
+BuildRequires:  qrencode-devel
 # Its catalogs, compiled into the interface (CMake's qt_add_lrelease).
 BuildRequires:  cmake(Qt6LinguistTools)
 

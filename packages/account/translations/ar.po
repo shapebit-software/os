@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "لم يُنشأ أي مفتاح"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "تعذّر حفظه هناك"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "احتفظ بهذا المفتاح في مكان آخر غير هذا الحاسوب. أي شخص يملكه يمكنه فتح مجلدك الشخصي."
@@ -506,3 +501,8 @@ msgstr "حُفظ في ذاكرة USB."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "أدخل ذاكرة USB لحفظه فيها."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "تعذّر حفظه هناك"

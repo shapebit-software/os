@@ -12,5 +12,6 @@ PasswordPage PasswordPage.qml
 PictureControl PictureControl.qml
 singleton Users Users.qml
 singleton RecoveryKey RecoveryKey.qml
+KeyKeeper KeyKeeper.qml
 RecoveryKeyPage RecoveryKeyPage.qml
 RecoveryKeyView RecoveryKeyView.qml

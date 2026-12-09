@@ -164,6 +164,21 @@ msgstr "Não criptografada"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "Chave de recuperação do computador"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "Criar uma nova chave"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "Desbloqueia o disco se o computador não conseguir sozinho; exige um administrador"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "Livre"
 
@@ -206,3 +221,28 @@ msgstr "Lixeira"
 msgctxt "about|"
 msgid "Empty"
 msgstr "Esvaziar"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "Nenhuma chave foi criada"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "Guarde esta chave em outro lugar que não este computador. Com ela, qualquer pessoa pode ler o disco."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "O computador desbloqueia o disco sozinho. Se um dia não conseguir, como depois de um conserto, só a chave de recuperação consegue. Uma nova chave substitui a que você tem: a antiga para de funcionar."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "Criando a chave…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "Criar uma nova chave"

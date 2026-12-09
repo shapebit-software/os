@@ -1,7 +1,8 @@
 // What About adds to the shell (packages/shell/quickshell/services/arrangement/Extension.qml),
 // which its package installs as the shell's extensions/about.qml, with its
 // QML as the module qs.about beside it: Settings > About, what the computer
-// is and runs, how it is kept safe, and its Storage page; the licenses add
+// is and runs, how it is kept safe, with a new recovery key for the disk,
+// and its Storage page; the licenses add
 // their rows and page after these (packages/licenses).
 pragma Translator: "about"
 import QtQuick
@@ -56,9 +57,13 @@ Extension {
             { label: qsTr("Your home"), kind: "info",
               detail: About.homeEncrypted ? qsTr("Encrypted with your password: while you are signed out, no one can read it")
                   : qsTr("Not encrypted") },
+            { label: qsTr("Computer recovery key"), value: qsTr("Make a new key"),
+              detail: qsTr("Unlocks the disk if the computer can’t by itself; needs an administrator"),
+              open: () => Extensions.openPage("computer-key") },
         ] },
     ]
     pages: ({
+        "computer-key": { title: qsTr("Computer recovery key"), section: "about", component: computerKey },
         "storage": { title: qsTr("Storage"), section: "about", rows: [
             { label: qsTr("Free"), kind: "info",
               detail: storage.disk ? qsTr("%1 of %2 on this computer's disk").arg(About.size(storage.disk.free)).arg(About.size(storage.disk.total)) : "" },
@@ -74,4 +79,5 @@ Extension {
     })
 
     property Component nameField: Component { NameField {} }
+    property Component computerKey: Component { ComputerKeyPage {} }
 }

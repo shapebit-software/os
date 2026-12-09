@@ -1,4 +1,4 @@
-// Shows the device recovery key once. The installation completes only when
+// Shows the device recovery key once, with its QR code (qrcode.h). The installation completes only when
 // the user confirms that it is saved.
 import QtQuick
 import QtQuick.Layouts
@@ -25,28 +25,46 @@ Step {
 
     Panel {
         Layout.fillWidth: true
-        implicitHeight: key.implicitHeight + 40
+        implicitHeight: Math.max(qr.height, key.implicitHeight) + 40
 
+        // A phone keeps the key as a photo of this.
+        QrCode {
+            id: qr
+            objectName: "qrCode"
+            x: 20
+            y: 20
+            width: 120
+            height: 120
+            text: page.recoveryKey
+            color: "black"
+            background: "white"
+            Accessible.role: Accessible.Graphic
+            Accessible.name: qsTr("The key as a QR code")
+        }
         Text {
             id: key
             objectName: "recoveryKey"
-            // As wide as the box less its margins: not mirrored.
-            x: 20
-            y: 20
-            width: parent.width - 40
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WrapAnywhere
-            text: page.recoveryKey
+            // Beside the code, in the box less its margins: not mirrored.
+            x: qr.x + qr.width + 20
+            anchors.verticalCenter: qr.verticalCenter
+            width: parent.width - x - 20
+            // Four groups a line, as people copy it down.
+            text: page.recoveryKey.split("-").reduce((lines, group, i) => lines + (i === 0 ? "" : i % 4 === 0 ? "\n" : "-") + group, "")
             color: Theme.text
             font.family: Theme.mono
-            font.pixelSize: 18
+            font.pixelSize: 16
+            // A real key's lines fit; longer text, such as the simulated
+            // key's, gets smaller.
+            fontSizeMode: Text.HorizontalFit
+            minimumPixelSize: 10
             lineHeight: 1.4
+            Accessible.name: page.recoveryKey
         }
     }
     Text {
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
-        text: qsTr("Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored.")
+        text: qsTr("Write it down or photograph the code, and keep it away from this computer. It is not shown again, and a lost key can’t be restored.")
         color: Theme.muted
         font.pixelSize: 12
         lineHeight: 1.3

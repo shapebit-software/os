@@ -9,6 +9,10 @@ model, processor, memory, and graphics, and how it is kept safe: Secure
 Boot, whether the system booted sealed (`composefs=` on the kernel's command
 line, in the signed boot image), and whether the person's home is
 encrypted; [about.js](settings/about.js) makes that readable. An
+administrator makes a new recovery key for the disk
+([ComputerKey](settings/ComputerKey.qml), with boot's
+[computer-key](../boot/computer-key/computer-key)), shown as the person's own
+key is ([RecoveryKeyView](../account/RecoveryKeyView.qml)). An
 administrator renames the computer through hostnamectl. The Storage page
 shows what [storage](storage/storage) measures: the disk, the person's home,
 their apps, the extras, and their trash, which it empties.

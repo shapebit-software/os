@@ -23,3 +23,5 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(usr)/lib/bootc/kargs.d kargs/10-console.toml kargs/20-root.toml
 	install -Dm644 setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
 	install -Dm755 esp-shim $(usr)/libexec/esp-shim
+	install -Dm755 computer-key/computer-key $(usr)/libexec/computer-key
+	install -Dm644 computer-key/computer-key.policy $(usr)/share/polkit-1/actions/software.shapebit.computer-key.policy

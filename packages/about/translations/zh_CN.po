@@ -164,6 +164,21 @@ msgstr "未加密"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "电脑恢复密钥"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "生成新密钥"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "电脑无法自行解锁磁盘时用它解锁；需要管理员"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "可用"
 
@@ -206,3 +221,28 @@ msgstr "回收站"
 msgctxt "about|"
 msgid "Empty"
 msgstr "清空"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "未生成密钥"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "请把这个密钥存放在这台电脑以外的地方。有了它，任何人都能读取磁盘。"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "电脑会自行解锁磁盘。如果哪天做不到了，比如维修之后，只有恢复密钥能解锁。新密钥会取代你现有的密钥：旧密钥将失效。"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "正在生成密钥…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "生成新密钥"

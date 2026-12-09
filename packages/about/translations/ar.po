@@ -164,6 +164,21 @@ msgstr "غير مشفّر"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "مفتاح استرداد الحاسوب"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "أنشئ مفتاحًا جديدًا"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "يفتح القرص إن لم يستطع الحاسوب فتحه بنفسه؛ يتطلب مسؤولًا"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "متاح"
 
@@ -206,3 +221,28 @@ msgstr "المهملات"
 msgctxt "about|"
 msgid "Empty"
 msgstr "إفراغ"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "لم يُنشأ أي مفتاح"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "احفظ هذا المفتاح في مكان غير هذا الحاسوب. بواسطته يستطيع أي شخص قراءة القرص."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "يفتح الحاسوب قرصه بنفسه. وإن لم يستطع يومًا، كما بعد إصلاحه، فلا يفتحه إلا مفتاح الاسترداد. المفتاح الجديد يحل محل مفتاحك الحالي: ويتوقف القديم عن العمل."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "جارٍ إنشاء المفتاح…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "أنشئ مفتاحًا جديدًا"

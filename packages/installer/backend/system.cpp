@@ -329,8 +329,10 @@ private:
         require(luks.value(QLatin1String("keyslots")).toObject().size() == 2,
                 QStringLiteral("the volume has exactly two key slots"));
         // Both tests only try to unlock; they change no key slot.
+        // Without the token plugins, as the TPM2 one would unlock the volume
+        // first, whatever key is given.
         require(succeeds({QStringLiteral("cryptsetup"), QStringLiteral("open"), QStringLiteral("--test-passphrase"),
-                          QStringLiteral("--key-file=-"), m_luks}, m_recoveryKey),
+                          QStringLiteral("--disable-external-tokens"), QStringLiteral("--key-file=-"), m_luks}, m_recoveryKey),
                 QStringLiteral("the recovery key unlocks the volume"));
         require(succeeds({QStringLiteral("cryptsetup"), QStringLiteral("open"), QStringLiteral("--test-passphrase"),
                           QStringLiteral("--token-only"), QStringLiteral("--token-type"), QStringLiteral("systemd-tpm2"), m_luks}),

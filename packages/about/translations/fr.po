@@ -164,6 +164,21 @@ msgstr "Non chiffré"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "Clé de récupération de l’ordinateur"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "Créer une nouvelle clé"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "Déverrouille le disque si l’ordinateur n’y arrive pas seul ; nécessite un administrateur"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "Libre"
 
@@ -206,3 +221,28 @@ msgstr "Corbeille"
 msgctxt "about|"
 msgid "Empty"
 msgstr "Vider"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "Aucune clé n’a été créée"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "Garde cette clé ailleurs que sur cet ordinateur. Avec elle, n’importe qui peut lire le disque."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "L’ordinateur déverrouille son disque tout seul. S’il n’y arrive plus un jour, par exemple après une réparation, seule la clé de récupération le peut. Une nouvelle clé remplace celle que tu as : l’ancienne cesse de fonctionner."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "Création de la clé…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "Créer une nouvelle clé"

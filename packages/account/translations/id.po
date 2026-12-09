@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "Tidak ada kunci yang dibuat"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "Tidak bisa disimpan di sana"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "Simpan kunci ini di tempat selain komputer ini. Siapa pun yang memilikinya bisa membuka folder rumahmu."
@@ -506,3 +501,8 @@ msgstr "Tersimpan di flashdisk."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "Colokkan flashdisk untuk menyimpannya di sana."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "Tidak bisa disimpan di sana"

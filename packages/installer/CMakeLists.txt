@@ -9,6 +9,7 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus Quick QuickControls2 Test Lin
 qt_standard_project_setup(REQUIRES 6.8)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(xkbcommon REQUIRED IMPORTED_TARGET xkbcommon)
+pkg_check_modules(qrencode REQUIRED IMPORTED_TARGET libqrencode)
 include(GNUInstallDirs)
 enable_testing()
 

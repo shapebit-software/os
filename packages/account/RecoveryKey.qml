@@ -20,22 +20,17 @@ Singleton {
     // Whether the home has a key; unknown until read.
     property bool has
     property bool known
-    // The key just made, shown until the page closes; never kept on disk.
-    property string key
+    // The key just made, shown until the page closes.
+    readonly property KeyKeeper keeper: KeyKeeper {
+        name: "recovery-key"
+        fileName: `Recovery key for ${Account.user} on ${Account.hostname}`
+    }
+    readonly property string key: keeper.key
     property string error
-    property string saveError
     readonly property bool busy: maker.running
-    // The QR code of the key, an SVG in the runtime folder, which is memory.
-    readonly property string qrPath: `${Quickshell.env("XDG_RUNTIME_DIR")}/recovery-key.svg`
-    property int qrVersion
-    // The USB sticks mounted for the person, by their folder.
-    property list<string> sticks
-    // Where the key was saved, or "".
-    property string saved
 
     function read() {
         reader.running = true;
-        finder.running = true;
     }
     function make(password: string) {
         run({ PASSWORD: password });
@@ -53,21 +48,8 @@ Singleton {
     signal done(bool ok)
 
     function forget() {
-        key = "";
-        saved = "";
         error = "";
-        saveError = "";
-        Quickshell.execDetached(["rm", "-f", qrPath]);
-    }
-    function copy() {
-        Quickshell.execDetached(["sh", "-c", 'printf %s "$KEY" | wl-copy'], { KEY: key });
-    }
-    function save(stick: string) {
-        saveError = "";
-        saver.environment = { KEY: key };
-        saver.command = ["sh", "-c", 'printf "%s\\n" "$KEY" > "$1" && sync', "sh",
-                         `${stick}/Recovery key for ${Account.user} on ${Account.hostname}.txt`];
-        saver.running = true;
+        keeper.forget();
     }
 
     Component.onCompleted: read()
@@ -112,10 +94,8 @@ Singleton {
                     answer = JSON.parse(text);
                 } catch (e) {}
                 if (answer.key) {
-                    recovery.key = answer.key;
+                    recovery.keeper.show(answer.key);
                     recovery.has = true;
-                    qr.environment = { KEY: answer.key };
-                    qr.running = true;
                 }
                 const error = answer.error ?? "";
                 if (error || !answer.key)
@@ -126,35 +106,5 @@ Singleton {
             }
         }
         onRunningChanged: if (!running) maker.environment = {}
-    }
-    Process {
-        id: qr
-
-        command: ["sh", "-c", 'printf %s "$KEY" | qrencode -t SVG -m 2 -o "$1"', "sh", recovery.qrPath]
-        onRunningChanged: {
-            if (running)
-                return;
-            qr.environment = {};
-            recovery.qrVersion += 1;
-        }
-    }
-    Process {
-        id: finder
-
-        command: ["sh", "-c", 'for d in /run/media/"$USER"/*/; do [ -w "$d" ] && printf "%s\\n" "${d%/}"; done']
-        stdout: StdioCollector {
-            onStreamFinished: recovery.sticks = text.split("\n").filter(s => s)
-        }
-    }
-    Process {
-        id: saver
-
-        onExited: code => { // qmllint disable signal-handler-parameters
-            if (code === 0)
-                recovery.saved = saver.command[saver.command.length - 1];
-            else
-                recovery.saveError = qsTr("It could not be saved there");
-            saver.environment = {};
-        }
     }
 }

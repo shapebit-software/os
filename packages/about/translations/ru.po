@@ -164,6 +164,21 @@ msgstr "Не зашифрована"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "Ключ восстановления компьютера"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "Создать новый ключ"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "Разблокирует диск, если компьютер не может сделать это сам; нужен администратор"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "Свободно"
 
@@ -206,3 +221,28 @@ msgstr "Корзина"
 msgctxt "about|"
 msgid "Empty"
 msgstr "Очистить"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "Ключ не создан"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "Храни этот ключ не на этом компьютере. С ним кто угодно может прочитать диск."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "Компьютер разблокирует свой диск сам. Если однажды он не сможет, например после ремонта, это сможет только ключ восстановления. Новый ключ заменяет твой текущий: старый перестаёт работать."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "Создание ключа…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "Создать новый ключ"

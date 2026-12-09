@@ -232,6 +232,8 @@ private slots:
         snapshot();
         QTRY_COMPARE(heading(), "Save your recovery key");
         QVERIFY(field("recoveryKey")->property("text").toString().startsWith("simulated-recovery-key"));
+        QVERIFY(field("qrCode")->property("modules").toInt() > 0);
+        snapshot();
         QVERIFY(!nextEnabled()); // Not saved.
         field("saved")->setProperty("checked", true);
         next();

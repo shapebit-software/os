@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "未生成密钥"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "无法保存到那里"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "请把这个密钥保存在这台电脑以外的地方。任何拿到它的人都能打开你的主文件夹。"
@@ -506,3 +501,8 @@ msgstr "已保存到 U 盘。"
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "插入 U 盘即可保存到那里。"
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "无法保存到那里"

@@ -29,13 +29,19 @@ The LUKS2 volume has two key slots:
 | Slot | Unlocks |
 | --- | --- |
 | TPM2 | Every normal boot, without a prompt |
-| Recovery key | When the TPM refuses; shown once by the installer, asked for by the splash |
+| Recovery key | When the TPM refuses; shown once by the installer, with its QR code, asked for by the splash |
 
 The TPM slot is bound to **PCR 7** (the Secure Boot policy, a fixed value)
 and to **PCR 11** values signed by the PCR key, so a new UKI signed with the
 same key unlocks without re-enrollment. PCR 0, 2, and 14 aren't checked. The
 TPM must never be the only way in: one hardware fault would lock the owner out
 for good.
+
+An administrator makes a new recovery key in Settings > About
+([about](../about/README.md)), which runs [computer-key](computer-key/computer-key)
+through pkexec ([its polkit action](computer-key/computer-key.policy)). The TPM
+unlocks the disk for the change, so a lost key can be replaced; the new key is
+enrolled and checked before the old ones are wiped, so the disk always has one.
 
 ## Planned
 

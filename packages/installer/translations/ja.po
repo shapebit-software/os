@@ -294,8 +294,13 @@ msgstr "完了"
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"
-msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
-msgstr "書き留めるか写真に撮り、このコンピューターから離れた場所に保管してください。再表示されず、なくしたキーは復元できません。"
+msgid "The key as a QR code"
+msgstr "QR コードで表したキー"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph the code, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "書き留めるか QR コードを写真に撮り、このコンピューターから離れた場所に保管してください。再表示されず、なくしたキーは復元できません。"
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"

@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "Ключ не создан"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "Не удалось сохранить его туда"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "Храни этот ключ не на этом компьютере. Любой, у кого он есть, может открыть твою домашнюю папку."
@@ -506,3 +501,8 @@ msgstr "Сохранено на флешку."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "Подключи флешку, чтобы сохранить его туда."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "Не удалось сохранить его туда"

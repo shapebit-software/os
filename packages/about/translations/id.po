@@ -164,6 +164,21 @@ msgstr "Tidak dienkripsi"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "Kunci pemulihan komputer"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "Buat kunci baru"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "Membuka kunci disk jika komputer tidak bisa melakukannya sendiri; perlu administrator"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "Kosong"
 
@@ -206,3 +221,28 @@ msgstr "Tempat sampah"
 msgctxt "about|"
 msgid "Empty"
 msgstr "Kosongkan"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "Tidak ada kunci yang dibuat"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "Simpan kunci ini di tempat selain komputer ini. Dengan kunci ini, siapa pun bisa membaca disk."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "Komputer membuka kunci disknya sendiri. Jika suatu saat tidak bisa, misalnya setelah diperbaiki, hanya kunci pemulihan yang bisa. Kunci baru menggantikan kunci yang kamu punya: kunci lama berhenti berfungsi."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "Membuat kunci…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "Buat kunci baru"

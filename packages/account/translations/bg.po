@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "Не беше създаден ключ"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "Не можа да бъде запазен там"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "Пази този ключ някъде извън този компютър. Всеки, който го има, може да отвори домашната ти папка."
@@ -506,3 +501,8 @@ msgstr "Запазен на USB паметта."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "Включи USB памет, за да го запазиш там."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "Не можа да бъде запазен там"

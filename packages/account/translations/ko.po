@@ -443,11 +443,6 @@ msgid "No key was made"
 msgstr "키를 만들지 못했어요"
 
 #, fuzzy
-msgctxt "RecoveryKey|"
-msgid "It could not be saved there"
-msgstr "거기에 저장하지 못했어요"
-
-#, fuzzy
 msgctxt "RecoveryKeyPage|"
 msgid "Keep this key somewhere other than this computer. Anyone who has it can open your home."
 msgstr "이 키는 이 컴퓨터가 아닌 다른 곳에 보관하세요. 키를 가진 사람은 누구나 홈 폴더를 열 수 있어요."
@@ -506,3 +501,8 @@ msgstr "USB 메모리에 저장했어요."
 msgctxt "RecoveryKeyView|"
 msgid "Plug in a USB stick to save it there."
 msgstr "저장하려면 USB 메모리를 꽂아 주세요."
+
+#, fuzzy
+msgctxt "KeyKeeper|"
+msgid "It could not be saved there"
+msgstr "거기에 저장하지 못했어요"

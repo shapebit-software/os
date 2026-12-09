@@ -294,8 +294,13 @@ msgstr "Fertigstellen"
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"
-msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
-msgstr "Schreib ihn auf oder fotografiere ihn, und bewahre ihn getrennt von diesem Computer auf. Er wird nicht erneut angezeigt, und ein verlorener Schlüssel lässt sich nicht wiederherstellen."
+msgid "The key as a QR code"
+msgstr "Der Schlüssel als QR-Code"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph the code, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "Schreib ihn auf oder fotografiere den Code, und bewahre ihn getrennt von diesem Computer auf. Er wird nicht erneut angezeigt, und ein verlorener Schlüssel lässt sich nicht wiederherstellen."
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"

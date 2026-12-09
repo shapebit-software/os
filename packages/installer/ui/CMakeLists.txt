@@ -5,7 +5,7 @@ qt_add_qml_module(ui
     URI Installer
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/Installer
     IMPORT_PATH ${QML_MODULE_PATHS}
-    SOURCES backend.cpp backend.h display.h keyboard.cpp keyboard.h timezones.cpp timezones.h
+    SOURCES backend.cpp backend.h display.h keyboard.cpp keyboard.h qrcode.cpp qrcode.h timezones.cpp timezones.h
     QML_FILES
         qml/Main.qml
         # Shared parts.
@@ -41,7 +41,8 @@ file(GLOB catalogs CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/translations/*.po)
 qt_add_lrelease(TS_FILES ${catalogs} OPTIONS -silent QM_FILES_OUTPUT_VARIABLE compiled)
 qt_add_resources(ui translations PREFIX /i18n BASE ${CMAKE_CURRENT_BINARY_DIR} FILES ${compiled})
 # libxkbcommon translates key codes for the chosen keyboard layout (see keyboard.h).
-target_link_libraries(ui PUBLIC client Qt6::Quick Qt6::QuickControls2 PkgConfig::xkbcommon)
+# libqrencode draws the recovery key's QR code (see qrcode.h).
+target_link_libraries(ui PUBLIC client Qt6::Quick Qt6::QuickControls2 PkgConfig::xkbcommon PkgConfig::qrencode)
 
 qt_add_executable(installer main.cpp)
 target_link_libraries(installer PRIVATE ui uiplugin)

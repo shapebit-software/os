@@ -20,6 +20,12 @@ BuildRequires:  make
 # installs first (images/desktop/Containerfile).
 Requires:       systemd-boot-unsigned
 Requires:       systemd-boot-unsigned = %{systemd_boot}
+# A new recovery key for the disk (computer-key), which Settings asks for
+# through pkexec: systemd-cryptenroll, cryptsetup, polkit.
+Requires:       systemd-udev
+Requires:       cryptsetup
+Requires:       polkit
+Requires:       python3
 
 %description
 Kernel arguments, the composefs root, systemd-boot signed with ShapeBit's
@@ -43,4 +49,6 @@ install -Dm644 %{signed_dir}/enroll-this-key.cer %{buildroot}%{_datadir}/secureb
 %{_prefix}/lib/composefs/
 %{_prefix}/lib/systemd/boot/efi/systemd-bootx64.efi.signed
 %{_libexecdir}/esp-shim
+%{_libexecdir}/computer-key
+%{_datadir}/polkit-1/actions/software.shapebit.computer-key.policy
 %{_datadir}/secureboot/

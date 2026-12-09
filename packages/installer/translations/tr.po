@@ -294,8 +294,13 @@ msgstr "Bitir"
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"
-msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
-msgstr "Bir yere yaz ya da fotoğrafını çek ve bu bilgisayardan uzak tut. Yeniden gösterilmez ve kaybolan anahtar geri getirilemez."
+msgid "The key as a QR code"
+msgstr "QR kodu olarak anahtar"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph the code, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "Bir yere yaz ya da kodun fotoğrafını çek ve bu bilgisayardan uzak tut. Yeniden gösterilmez ve kaybolan anahtar geri getirilemez."
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"

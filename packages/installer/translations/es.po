@@ -294,8 +294,13 @@ msgstr "Terminar"
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"
-msgid "Write it down or photograph it, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
-msgstr "Apúntala o hazle una foto, y guárdala lejos de este equipo. No se vuelve a mostrar, y una clave perdida no se puede recuperar."
+msgid "The key as a QR code"
+msgstr "La clave como código QR"
+
+#, fuzzy
+msgctxt "RecoveryKeyPage|"
+msgid "Write it down or photograph the code, and keep it away from this computer. It is not shown again, and a lost key can’t be restored."
+msgstr "Apúntala o hazle una foto al código, y guárdala lejos de este equipo. No se vuelve a mostrar, y una clave perdida no se puede recuperar."
 
 #, fuzzy
 msgctxt "RecoveryKeyPage|"

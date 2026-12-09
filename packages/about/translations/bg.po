@@ -164,6 +164,21 @@ msgstr "Нешифрована"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "Ключ за възстановяване на компютъра"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "Създай нов ключ"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "Отключва диска, ако компютърът не може сам; изисква администратор"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "Свободно"
 
@@ -206,3 +221,28 @@ msgstr "Кошче"
 msgctxt "about|"
 msgid "Empty"
 msgstr "Изпразни"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "Не беше създаден ключ"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "Пази този ключ на място, различно от този компютър. С него всеки може да чете диска."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "Компютърът отключва диска си сам. Ако някой ден не може, например след ремонт, само ключът за възстановяване може. Новият ключ заменя този, който имаш: старият спира да работи."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "Създаване на ключа…"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "Създай нов ключ"

@@ -21,7 +21,10 @@ Settings > Account, to write down, photograph as a QR code, copy, or save to
 a USB stick; until they have one, each sign-in brings a notification. Once
 they have one, a password change on [PasswordPage](PasswordPage.qml) makes a
 new key too, as systemd-homed changes such a home's password only with one,
-and shows it there ([RecoveryKeyView](RecoveryKeyView.qml)).
+and shows it there ([RecoveryKeyView](RecoveryKeyView.qml)). A
+[KeyKeeper](KeyKeeper.qml) holds a key while it shows, with its QR code,
+copying, and saving; Settings > About shows the computer's disk key with the
+same view ([about](../about/README.md)).
 There is no automatic login: a home opens only with its owner's password.
 [Authorization](Authorization.qml) is the session's polkit agent, and
 [AuthorizationPrompt](AuthorizationPrompt.qml) asks for an administrator's

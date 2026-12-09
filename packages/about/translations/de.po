@@ -164,6 +164,21 @@ msgstr "Nicht verschlüsselt"
 
 #, fuzzy
 msgctxt "about|"
+msgid "Computer recovery key"
+msgstr "Wiederherstellungsschlüssel des Computers"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Make a new key"
+msgstr "Neuen Schlüssel erstellen"
+
+#, fuzzy
+msgctxt "about|"
+msgid "Unlocks the disk if the computer can’t by itself; needs an administrator"
+msgstr "Entsperrt die Festplatte, wenn der Computer es nicht selbst kann; erfordert einen Administrator"
+
+#, fuzzy
+msgctxt "about|"
 msgid "Free"
 msgstr "Frei"
 
@@ -206,3 +221,28 @@ msgstr "Papierkorb"
 msgctxt "about|"
 msgid "Empty"
 msgstr "Leeren"
+
+#, fuzzy
+msgctxt "ComputerKey|"
+msgid "No key was made"
+msgstr "Es wurde kein Schlüssel erstellt"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Keep this key somewhere other than this computer. With it, anyone can read the disk."
+msgstr "Bewahre diesen Schlüssel getrennt von diesem Computer auf. Mit ihm kann jeder die Festplatte lesen."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "The computer unlocks its disk by itself. If it ever can’t, such as after a repair, only the recovery key can. A new key replaces the one you have: the old one stops working."
+msgstr "Der Computer entsperrt seine Festplatte selbst. Falls er das einmal nicht kann, etwa nach einer Reparatur, kann es nur der Wiederherstellungsschlüssel. Ein neuer Schlüssel ersetzt deinen bisherigen: Der alte funktioniert dann nicht mehr."
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Making the key…"
+msgstr "Schlüssel wird erstellt …"
+
+#, fuzzy
+msgctxt "ComputerKeyPage|"
+msgid "Make a new key"
+msgstr "Neuen Schlüssel erstellen"
