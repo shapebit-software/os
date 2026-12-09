@@ -19,6 +19,11 @@ OPENS = re.compile(r"^(\s*)[\w.]+(\s*:\s*[\w.]+)?\s*\{\s*$|^(\s*)component \w+:\
 SHELL_QML = re.compile(r"^import qs\.services\s*$", re.M)
 
 
+# Press fills the item that holds it (controls/Press.qml).
+PRESS = re.compile(r"^(\s*)Press\s*\{")
+POSITIONER = re.compile(r"^\s*(Column|Row|Grid|Flow)\s*\{")
+
+
 def shell_qml():
     if not (PACKAGES / "shell").is_dir():
         pytest.skip("needs the packages beside the shell")
@@ -114,3 +119,32 @@ def test_an_item_is_reachable_by_its_own_role_or_a_reason(tmp_path, text, reacha
     path = tmp_path / "Item.qml"
     path.write_text(text)
     assert (unreachable_at(path) == []) == reachable
+
+
+def pressed_positioners(path):
+    """Where Press is in a Column, Row, Grid or Flow, which then positions
+    nothing: the layout menu showed empty so."""
+    lines = path.read_text().splitlines()
+    found = []
+    for n, line in enumerate(lines):
+        match = PRESS.match(line)
+        if match:
+            start, _ = enclosing(lines, n, len(match.group(1)))
+            if POSITIONER.match(lines[start]):
+                found.append(f"{path.relative_to(path.parents[2])}:{n + 1}")
+    return found
+
+
+def test_press_fills_an_item_not_a_positioner():
+    assert [at for p in shell_qml() for at in pressed_positioners(p)] == []
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("Column {\n    Text {\n    }\n    Press {\n    }\n}\n", True),
+    ("Item {\n    Column {\n    }\n    Press {\n    }\n}\n", False),
+])
+def test_press_in_a_positioner_is_found(tmp_path, text, wrong):
+    path = tmp_path / "a" / "b" / "Item.qml"
+    path.parent.mkdir(parents=True)
+    path.write_text(text)
+    assert (pressed_positioners(path) != []) == wrong

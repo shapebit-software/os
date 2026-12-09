@@ -48,7 +48,9 @@ Popout {
                     Repeater {
                         model: row.modelData
 
-                        Column {
+                        // An item, not the column itself: Press fills it,
+                        // and a column positions only what does not.
+                        Item {
                             id: choice
 
                             required property var modelData
@@ -58,63 +60,70 @@ Popout {
                             readonly property var picture: modelData.glyph ?? modelData.picture
 
                             width: 56
-                            spacing: 5
+                            height: items.height
 
-                            Rectangle {
+                            Column {
+                                id: items
+
                                 width: parent.width
-                                height: 30
-                                color: Theme.veil(0.1)
-                                border.color: choice.current ? Theme.accent : "transparent"
+                                spacing: 5
 
-                                Row {
-                                    id: picture
+                                Rectangle {
+                                    width: parent.width
+                                    height: 30
+                                    color: Theme.veil(0.1)
+                                    border.color: choice.current ? Theme.accent : "transparent"
 
-                                    // The windows where the layout puts them
-                                    // on the screen: not mirrored.
-                                    x: 3
-                                    y: 3
-                                    width: parent.width - 6
-                                    height: parent.height - 6
-                                    spacing: 3
-                                    LayoutMirroring.enabled: false
-                                    LayoutMirroring.childrenInherit: true
+                                    Row {
+                                        id: picture
 
-                                    Repeater {
-                                        model: choice.picture
+                                        // The windows where the layout puts them
+                                        // on the screen: not mirrored.
+                                        x: 3
+                                        y: 3
+                                        width: parent.width - 6
+                                        height: parent.height - 6
+                                        spacing: 3
+                                        LayoutMirroring.enabled: false
+                                        LayoutMirroring.childrenInherit: true
 
-                                        Column {
-                                            id: column
+                                        Repeater {
+                                            model: choice.picture
 
-                                            required property var modelData
+                                            Column {
+                                                id: column
 
-                                            width: (picture.width - picture.spacing * (choice.picture.length - 1))
-                                                * modelData[0] / choice.picture.reduce((sum, c) => sum + c[0], 0)
-                                            height: picture.height
-                                            spacing: 3
+                                                required property var modelData
 
-                                            Repeater {
-                                                model: column.modelData[1]
+                                                width: (picture.width - picture.spacing * (choice.picture.length - 1))
+                                                    * modelData[0] / choice.picture.reduce((sum, c) => sum + c[0], 0)
+                                                height: picture.height
+                                                spacing: 3
 
-                                                Row {
-                                                    id: cell
+                                                Repeater {
+                                                    model: column.modelData[1]
 
-                                                    required property var modelData
-                                                    readonly property color color: modelData[1]
-                                                        ? (choice.current ? Theme.accent : Qt.alpha(Theme.inkMuted, 0.72))
-                                                        : Qt.alpha(Theme.inkMuted, 0.36)
+                                                    Row {
+                                                        id: cell
 
-                                                    width: column.width
-                                                    height: (column.height - column.spacing * (column.modelData[1].length - 1))
-                                                        * modelData[0] / column.modelData[1].reduce((sum, c) => sum + c[0], 0)
-                                                    spacing: 3
+                                                        required property var modelData
+                                                        readonly property color color: modelData[1]
+                                                            ? (choice.current ? Theme.accent : Qt.alpha(Theme.inkMuted, 0.72))
+                                                            : Qt.alpha(Theme.inkMuted, 0.36)
 
-                                                    Repeater {
-                                                        model: cell.modelData[2] ? 2 : 1
+                                                        width: column.width
+                                                        height: (column.height - column.spacing * (column.modelData[1].length - 1))
+                                                            * modelData[0] / column.modelData[1].reduce((sum, c) => sum + c[0], 0)
+                                                        spacing: 3
 
-                                                        Rectangle {
-                                                            width: cell.modelData[2] ? (cell.width - 3) / 2 : cell.width
-                                                            height: cell.height
-                                                            color: cell.color
+                                                        Repeater {
+                                                            model: cell.modelData[2] ? 2 : 1
+
+                                                            Rectangle {
+                                                                width: cell.modelData[2] ? (cell.width - 3) / 2 : cell.width
+                                                                height: cell.height
+                                                                color: cell.color
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -122,12 +131,12 @@ Popout {
                                         }
                                     }
                                 }
-                            }
-                            Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                text: choice.modelData.name
-                                color: choice.current ? Theme.accentText : Theme.inkMuted
-                                font { family: Theme.font; pixelSize: Theme.fontSize(10); weight: Font.Medium }
+                                Text {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: choice.modelData.name
+                                    color: choice.current ? Theme.accentText : Theme.inkMuted
+                                    font { family: Theme.font; pixelSize: Theme.fontSize(10); weight: Font.Medium }
+                                }
                             }
 
                             Press {

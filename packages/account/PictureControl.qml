@@ -5,22 +5,31 @@ import qs.account
 import qs.controls
 import qs.services
 
-Row {
+// An item, not the row itself: Press fills it, and a row positions only what
+// does not.
+Item {
     id: control
 
     property var row
 
-    spacing: 10
+    implicitWidth: items.width
+    implicitHeight: items.height
 
-    Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Change")
-        color: Theme.textBody
-        font { family: Theme.font; pixelSize: Theme.fontSize(12) }
-    }
-    Avatar {
-        width: 44
-        height: 44
+    Row {
+        id: items
+
+        spacing: 10
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: qsTr("Change")
+            color: Theme.textBody
+            font { family: Theme.font; pixelSize: Theme.fontSize(12) }
+        }
+        Avatar {
+            width: 44
+            height: 44
+        }
     }
 
     Press {
