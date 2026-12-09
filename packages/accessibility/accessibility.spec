@@ -77,7 +77,6 @@ Requires:       shapebit-speech = %{version}-%{release}
 Requires:       shapebit-language-shell = %{version}-%{release}
 Requires:       shapebit-input-methods = %{version}-%{release}
 Requires:       wtype
-Requires:       libxkbcommon
 Requires:       xkeyboard-config
 Requires:       pipewire-utils
 Requires:       glib2

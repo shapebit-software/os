@@ -15,16 +15,15 @@ Filters = [
     # Summaries and descriptions name programs and formats, such as Flathub,
     # TOML, bootc, and Hyprland, which no dictionary knows.
     'spelling-error',
-    # Each crate the connection agent is built from ships its own license
-    # texts, which their licenses require, though many crates' are the same.
-    'shapebit-network.x86_64: E: files-duplicated-waste',
+    # Each crate a Rust program is built from ships its own license texts,
+    # which their licenses require, though many crates' are the same, and
+    # some keep the FSF's old postal address.
+    'E: files-duplicated-waste',
+    'shapebit-dictation.x86_64: E: incorrect-fsf-address /usr/share/licenses/shapebit-dictation/',
     # Qt finds QML modules only in its own folder, which is under /usr/lib64;
     # the module itself is text, the same on every architecture.
     'shapebit-themes.noarch: E: noarch-with-lib64',
     'shapebit-wallpaper.noarch: E: noarch-with-lib64',
     # glib2 is required for its programs, gio and gsettings, not its library.
     'E: explicit-lib-dependency glib2',
-    # The on-screen keyboard's helper loads libxkbcommon through ctypes,
-    # which RPM's automatic dependencies cannot see.
-    'shapebit-accessibility-shell.noarch: E: explicit-lib-dependency libxkbcommon',
 ]
