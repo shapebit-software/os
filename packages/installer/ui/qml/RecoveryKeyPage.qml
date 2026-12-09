@@ -31,6 +31,7 @@ Step {
         QrCode {
             id: qr
             objectName: "qrCode"
+            // The code, then the key, which reads left to right: not mirrored.
             x: 20
             y: 20
             width: 120
