@@ -37,6 +37,9 @@ Item {
     readonly property bool menuOpen: Shell.isOpen("layout", screen?.name ?? "") && Shell.workspace === modelData.id
     // A click or a drop went to this workspace or one of its windows.
     signal activated
+    // The pointer is on the layout button, which lies over the map: its click
+    // is the button's alone, or the map's would close the menu it opens.
+    readonly property bool onButton: buttonHover.hovered
 
     function go() {
         Compositor.focusWorkspace(modelData.id);
@@ -146,9 +149,11 @@ Item {
     opacity: Dragging.workspace === modelData.id ? 0.4 : 1
 
     TapHandler {
+        enabled: !map.onButton
         onTapped: map.go()
     }
     TapHandler {
+        enabled: !map.onButton
         acceptedButtons: Qt.RightButton
         onTapped: map.toggleMenu()
     }
@@ -273,10 +278,12 @@ Item {
                     }
 
                     TapHandler {
+                        enabled: !map.onButton
                         onTapped: cell.go()
                         onDoubleTapped: Compositor.toggleFullscreen(cell.modelData.address)
                     }
                     TapHandler {
+                        enabled: !map.onButton
                         acceptedButtons: Qt.RightButton
                         // Takes the click from the map below.
                         gesturePolicy: TapHandler.WithinBounds
@@ -385,7 +392,7 @@ Item {
             strokes: "M1 1h10v10H1z" + Layouts.byId(Compositor.layoutOf(map.modelData.id)).icon
         }
 
-        // Takes the click from the map below.
+        // Its click is its own (map.onButton).
         Press {
             name: qsTr("Layout of workspace %1").arg(map.modelData.id)
             onActivated: map.toggleMenu()
