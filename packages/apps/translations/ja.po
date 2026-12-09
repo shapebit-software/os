@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "すべてのキーの取得"
 
 #, fuzzy
+msgid "Installing"
+msgstr "インストール中"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "アプリをインストール中 ({count} 個中 {number} 個目)"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "アプリをアップデート中"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "どのアプリも使わないものを削除中"
+
+#, fuzzy
+msgid "Removing"
+msgstr "削除中"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "デフォルトのブラウザーに設定中"
+
+#, fuzzy
 msgid "Files"
 msgstr "ファイル"
 
@@ -617,27 +641,3 @@ msgstr "アプリの一覧はまだ利用できません"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "一部のフォルダー"
-
-#, fuzzy
-msgid "Installing"
-msgstr "インストール中"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "アプリをインストール中 ({count} 個中 {number} 個目)"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "アプリをアップデート中"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "どのアプリも使わないものを削除中"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "デフォルトのブラウザーに設定中"
-
-#, fuzzy
-msgid "Removing"
-msgstr "削除中"

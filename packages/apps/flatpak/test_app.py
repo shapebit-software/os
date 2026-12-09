@@ -1,7 +1,7 @@
-"""packages/apps/flatpak/app-install: it tells Flatpak's progress; cancelling it stops
+"""packages/apps/flatpak/app: it tells Flatpak's progress; cancelling it stops
 the flatpak under way too, so nothing goes on installing unseen, and removes
-what that fetched; updates remove what no app uses any more; and apps come
-with the translations of every language ShapeBit has."""
+what that fetched; removals and updates remove what no app uses any more;
+and apps come with the translations of every language ShapeBit has."""
 
 import json
 import os
@@ -15,7 +15,7 @@ import pytest
 pytestmark = pytest.mark.integration
 
 HERE = package_dir(__file__)
-APP_INSTALL = HERE / "flatpak" / "app-install"
+APP = HERE / "flatpak" / "app"
 
 # A flatpak that writes its pid, then installs for a minute; it logs the rest.
 FAKE_FLATPAK = """#!/bin/bash
@@ -47,7 +47,7 @@ def test_sigterm_stops_the_flatpak_under_way(tmp_path):
     pid_file = tmp_path / "pid"
     log = tmp_path / "log"
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "PID_FILE": str(pid_file), "LOG": str(log)}
-    installer = subprocess.Popen([APP_INSTALL, "apps", "org.example.App"], env=env, stdout=subprocess.PIPE, text=True)
+    installer = subprocess.Popen([APP, "install", "org.example.App"], env=env, stdout=subprocess.PIPE, text=True)
     for _ in range(100):
         if pid_file.exists() and pid_file.read_text().strip():
             break
@@ -83,7 +83,7 @@ def test_progress_counts_all_that_flatpak_installs(tmp_path):
     (bin_dir / "flatpak").write_text(DRAWING_FLATPAK)
     (bin_dir / "flatpak").chmod(0o755)
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}"}
-    result = subprocess.run([APP_INSTALL, "apps", "org.example.App"], env=env, capture_output=True, text=True, timeout=30)
+    result = subprocess.run([APP, "install", "org.example.App"], env=env, capture_output=True, text=True, timeout=30)
     said = [json.loads(line) for line in result.stdout.splitlines()]
     assert [m.get("percent") for m in said if "percent" in m] == [25, 50, 75]
     assert said[-1] == {"done": ["org.example.App"]}
@@ -96,7 +96,7 @@ def test_an_update_updates_all_then_removes_what_no_app_uses(tmp_path):
     (bin_dir / "flatpak").chmod(0o755)
     log = tmp_path / "log"
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "LOG": str(log)}
-    result = subprocess.run([APP_INSTALL, "update"], env=env, capture_output=True, text=True, timeout=30)
+    result = subprocess.run([APP, "update"], env=env, capture_output=True, text=True, timeout=30)
     assert json.loads(result.stdout.splitlines()[-1]) == {"done": "updated"}
     assert log.read_text().splitlines() == [LANGUAGES, "--user update --noninteractive",
                                             "--user uninstall --unused --noninteractive"]
@@ -111,7 +111,7 @@ def test_apps_bring_the_dark_theme_of_gtk3_apps_which_they_work_without(tmp_path
     (bin_dir / "flatpak").chmod(0o755)
     log = tmp_path / "log"
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "LOG": str(log)}
-    result = subprocess.run([APP_INSTALL, "apps", "org.example.App"], env=env, capture_output=True, text=True, timeout=30)
+    result = subprocess.run([APP, "install", "org.example.App"], env=env, capture_output=True, text=True, timeout=30)
     assert json.loads(result.stdout.splitlines()[-1]) == {"done": ["org.example.App"]}
     # Apps come with the translations of ShapeBit's languages, whatever the person's language now.
     assert log.read_text().splitlines()[0] == LANGUAGES
@@ -119,3 +119,27 @@ def test_apps_bring_the_dark_theme_of_gtk3_apps_which_they_work_without(tmp_path
         "--user install --noninteractive --or-update flathub org.example.App",
         "--user install --noninteractive --or-update flathub org.gtk.Gtk3theme.Adwaita-dark//3.22",
     ]
+
+
+@pytest.mark.parametrize("options", [[], ["--delete-data"]])
+def test_a_removal_removes_the_app_with_its_data_if_asked_then_what_no_app_uses(tmp_path, options):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "flatpak").write_text('#!/bin/bash\necho "$*" >> "$LOG"\n')
+    (bin_dir / "flatpak").chmod(0o755)
+    log = tmp_path / "log"
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "LOG": str(log)}
+    result = subprocess.run([APP, "remove", "org.example.App", *options], env=env, capture_output=True, text=True,
+                            timeout=30)
+    assert [json.loads(line) for line in result.stdout.splitlines()] == [{"step": "Removing"},
+                                                                          {"done": "org.example.App"}]
+    assert log.read_text().splitlines() == [" ".join(["--user uninstall --noninteractive", *options, "org.example.App"]),
+                                            "--user uninstall --unused --noninteractive"]
+
+
+@pytest.mark.parametrize("args", [[], ["install"], ["install", "--browser", "netscape"], ["remove"],
+                                  ["remove", "org.example.App", "--force"], ["apps", "org.example.App"]])
+def test_anything_else_is_refused_with_the_usage(args):
+    result = subprocess.run([APP, *args], capture_output=True, text=True, timeout=30)
+    assert (result.returncode, result.stdout) == (2, "")
+    assert result.stderr.startswith("usage: app install")

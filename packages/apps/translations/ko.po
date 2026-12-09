@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "모든 키 가로채기"
 
 #, fuzzy
+msgid "Installing"
+msgstr "설치 중"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "앱 설치 중 ({count}개 중 {number}번째)"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "앱 업데이트 중"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "어떤 앱도 쓰지 않는 것을 삭제하는 중"
+
+#, fuzzy
+msgid "Removing"
+msgstr "삭제 중"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "기본 브라우저로 설정하는 중"
+
+#, fuzzy
 msgid "Files"
 msgstr "파일"
 
@@ -617,27 +641,3 @@ msgstr "앱 목록을 아직 쓸 수 없어요"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "일부 폴더"
-
-#, fuzzy
-msgid "Installing"
-msgstr "설치 중"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "앱 설치 중 ({count}개 중 {number}번째)"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "앱 업데이트 중"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "어떤 앱도 쓰지 않는 것을 삭제하는 중"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "기본 브라우저로 설정하는 중"
-
-#, fuzzy
-msgid "Removing"
-msgstr "삭제 중"

@@ -156,7 +156,7 @@ Singleton {
             Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
                                      settings.darkAppearance ? "prefer-dark" : "prefer-light"]);
             // GTK 3 applications follow only the theme's name; their Flatpaks
-            // get Adwaita-dark with the apps (packages/apps/flatpak/app-install).
+            // get Adwaita-dark with the apps (packages/apps/flatpak/app).
             Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme",
                                      settings.darkAppearance ? "Adwaita-dark" : "Adwaita"]);
         }

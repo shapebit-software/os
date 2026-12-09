@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "占用所有按键"
 
 #, fuzzy
+msgid "Installing"
+msgstr "正在安装"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "正在安装应用（第 {number} 个，共 {count} 个）"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "正在更新应用"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "正在移除没有应用使用的内容"
+
+#, fuzzy
+msgid "Removing"
+msgstr "正在移除"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "正在设为默认浏览器"
+
+#, fuzzy
 msgid "Files"
 msgstr "文件"
 
@@ -617,27 +641,3 @@ msgstr "应用列表尚不可用"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "你的部分文件夹"
-
-#, fuzzy
-msgid "Installing"
-msgstr "正在安装"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "正在安装应用（第 {number} 个，共 {count} 个）"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "正在更新应用"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "正在移除没有应用使用的内容"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "正在设为默认浏览器"
-
-#, fuzzy
-msgid "Removing"
-msgstr "正在移除"

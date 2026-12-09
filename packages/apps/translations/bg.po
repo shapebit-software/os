@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "Прихващане на всички клавиши"
 
 #, fuzzy
+msgid "Installing"
+msgstr "Инсталиране"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Инсталиране на приложения ({number} от {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Актуализиране на приложения"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Премахване на това, което никое приложение не използва"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Премахване"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Задаване като браузър по подразбиране"
+
+#, fuzzy
 msgid "Files"
 msgstr "Файлове"
 
@@ -617,27 +641,3 @@ msgstr "Списъкът с приложения още не е наличен"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "Някои от папките ти"
-
-#, fuzzy
-msgid "Installing"
-msgstr "Инсталиране"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "Инсталиране на приложения ({number} от {count})"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "Актуализиране на приложения"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "Премахване на това, което никое приложение не използва"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "Задаване като браузър по подразбиране"
-
-#, fuzzy
-msgid "Removing"
-msgstr "Премахване"

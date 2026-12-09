@@ -1,8 +1,8 @@
 // The store of Settings > Apps: the apps installed, those on offer, and what
 // is being installed or removed, through the one queue (Downloads.qml), which
 // goes on if Settings closes. The work is out of the shell's process:
-// apps/flatpak/app-catalog reads, and the queue's apps/flatpak/app-install and apps/flatpak/app-remove
-// install and remove.
+// apps/flatpak/app-catalog reads, and the queue's apps/flatpak/app installs and
+// removes.
 pragma Singleton
 pragma ComponentBehavior: Bound
 import QtQuick

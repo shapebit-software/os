@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "Tüm tuşları alma"
 
 #, fuzzy
+msgid "Installing"
+msgstr "Yükleniyor"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Uygulamalar yükleniyor ({count} içinden {number})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Uygulamalar güncelleniyor"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Hiçbir uygulamanın kullanmadığı şeyler kaldırılıyor"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Kaldırılıyor"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Varsayılan tarayıcı yapılıyor"
+
+#, fuzzy
 msgid "Files"
 msgstr "Dosyalar"
 
@@ -617,27 +641,3 @@ msgstr "Uygulama listesi henüz hazır değil"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "Bazı klasörlerin"
-
-#, fuzzy
-msgid "Installing"
-msgstr "Yükleniyor"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "Uygulamalar yükleniyor ({count} içinden {number})"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "Uygulamalar güncelleniyor"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "Hiçbir uygulamanın kullanmadığı şeyler kaldırılıyor"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "Varsayılan tarayıcı yapılıyor"
-
-#, fuzzy
-msgid "Removing"
-msgstr "Kaldırılıyor"

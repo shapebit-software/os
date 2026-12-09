@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "التقاط كل المفاتيح"
 
 #, fuzzy
+msgid "Installing"
+msgstr "جارٍ التثبيت"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "جارٍ تثبيت التطبيقات ({number} من {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "جارٍ تحديث التطبيقات"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "جارٍ إزالة ما لا يستخدمه أي تطبيق"
+
+#, fuzzy
+msgid "Removing"
+msgstr "جارٍ الإزالة"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "جارٍ جعله المتصفح الافتراضي"
+
+#, fuzzy
 msgid "Files"
 msgstr "الملفات"
 
@@ -617,27 +641,3 @@ msgstr "قائمة التطبيقات غير متاحة بعد"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "بعض مجلداتك"
-
-#, fuzzy
-msgid "Installing"
-msgstr "جارٍ التثبيت"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "جارٍ تثبيت التطبيقات ({number} من {count})"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "جارٍ تحديث التطبيقات"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "جارٍ إزالة ما لا يستخدمه أي تطبيق"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "جارٍ جعله المتصفح الافتراضي"
-
-#, fuzzy
-msgid "Removing"
-msgstr "جارٍ الإزالة"

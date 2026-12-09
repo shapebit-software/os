@@ -42,7 +42,7 @@ Requires:       gst-thumbnailers
 # Distrobox, for development tools in containers (Podman is in the base
 # image); this package sets its default image.
 Requires:       distrobox
-# The app installer (app-install, app-catalog) talks to Flatpak through GObject.
+# The apps' helpers (app, app-catalog) talk to Flatpak through GObject.
 Requires:       python3-gobject
 # Its helpers' words in the person's language (desktop_translations).
 Requires:       shapebit-language = %{version}-%{release}

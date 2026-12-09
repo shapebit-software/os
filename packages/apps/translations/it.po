@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "Acquisizione di tutti i tasti"
 
 #, fuzzy
+msgid "Installing"
+msgstr "Installazione"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Installazione delle app ({number} di {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Aggiornamento delle app"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Rimozione di ciò che nessuna app usa"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Rimozione"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Impostazione come browser predefinito"
+
+#, fuzzy
 msgid "Files"
 msgstr "File"
 
@@ -617,27 +641,3 @@ msgstr "L'elenco delle app non è ancora disponibile"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "Alcune delle tue cartelle"
-
-#, fuzzy
-msgid "Installing"
-msgstr "Installazione"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "Installazione delle app ({number} di {count})"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "Aggiornamento delle app"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "Rimozione di ciò che nessuna app usa"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "Impostazione come browser predefinito"
-
-#, fuzzy
-msgid "Removing"
-msgstr "Rimozione"

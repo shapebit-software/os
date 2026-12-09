@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "Capture toutes les touches"
 
 #, fuzzy
+msgid "Installing"
+msgstr "Installation"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Installation des applications ({number} sur {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Mise à jour des applications"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Suppression de ce qu'aucune application n'utilise"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Suppression"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Définition comme navigateur par défaut"
+
+#, fuzzy
 msgid "Files"
 msgstr "Fichiers"
 
@@ -617,27 +641,3 @@ msgstr "La liste des applications n'est pas encore disponible"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "Certains de tes dossiers"
-
-#, fuzzy
-msgid "Installing"
-msgstr "Installation"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "Installation des applications ({number} sur {count})"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "Mise à jour des applications"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "Suppression de ce qu'aucune application n'utilise"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "Définition comme navigateur par défaut"
-
-#, fuzzy
-msgid "Removing"
-msgstr "Suppression"

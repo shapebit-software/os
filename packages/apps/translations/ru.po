@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "Перехват всех клавиш"
 
 #, fuzzy
+msgid "Installing"
+msgstr "Установка"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Установка приложений ({number} из {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Обновление приложений"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Удаление того, что не использует ни одно приложение"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Удаление"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Назначение браузером по умолчанию"
+
+#, fuzzy
 msgid "Files"
 msgstr "Файлы"
 
@@ -617,27 +641,3 @@ msgstr "Список приложений пока недоступен"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "Некоторые из твоих папок"
-
-#, fuzzy
-msgid "Installing"
-msgstr "Установка"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "Установка приложений ({number} из {count})"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "Обновление приложений"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "Удаление того, что не использует ни одно приложение"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "Назначение браузером по умолчанию"
-
-#, fuzzy
-msgid "Removing"
-msgstr "Удаление"

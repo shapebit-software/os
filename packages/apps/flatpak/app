@@ -1,16 +1,20 @@
 #!/usr/bin/python3
-# Installs, for the downloads queue (downloads/downloads), into the person's own
-# Flatpak installation: a browser, which it makes their default, or apps from
-# Flathub; or updates them all, for app-update.timer.
-# Usage: app-install browser chrome|chromium|firefox|epiphany
-#        app-install apps APP_ID...
-#        app-install update
+# The person's apps, in their own Flatpak installation, for the downloads
+# queue (downloads/downloads): installs apps from Flathub, or a browser, which
+# it makes their default; removes an app, with its data if asked, for
+# Settings > Apps (apps/app-center/Apps.qml); or updates them all, for
+# app-update.timer.
+# Usage: app install APP_ID...
+#        app install --browser chrome|chromium|firefox|epiphany
+#        app remove APP_ID [--delete-data]
+#        app update
 #
 # One JSON line at a time: {"step": text, "percent": 0..100} as it goes, then
 # {"done": app id or ids} or {"error": text}. SIGTERM, as when a download is
 # cancelled, stops it with the flatpak under way. An install that fails or
 # is stopped then removes what it fetched that no app uses, such as the
-# runtime it came with; so does an update, as old runtimes go out of use.
+# runtime it came with; so do a removal and an update, as runtimes go out of
+# use.
 #
 # Chrome, Firefox, GNOME Web, and the recommended apps come from Flathub;
 # Flathub's Chrome downloads Google's own package when it installs. Chromium
@@ -55,6 +59,10 @@ LANGUAGES = "en;zh;es;ar;fr;ru;pt;id;ja;ko;tr;de;it;pl;bg"
 DARK_THEME = "org.gtk.Gtk3theme.Adwaita-dark//3.22"
 # What the default browser opens.
 TYPES = ["x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"]
+
+
+USAGE = """usage: app install APP_ID... | app install --browser chrome|chromium|firefox|epiphany
+       app remove APP_ID [--delete-data] | app update"""
 
 
 class Failed(Exception):
@@ -166,7 +174,18 @@ def remove_unused():
     flatpak("uninstall", "--unused", "--noninteractive")
 
 
-def install(browser):
+def remove(app, *options):
+    say(step=_("Removing"))
+    flatpak("uninstall", "--noninteractive", *options, app)
+    # The app is gone either way; what is left only takes up room.
+    try:
+        remove_unused()
+    except Failed:
+        pass
+    return app
+
+
+def install_browser(browser):
     app, remote = BROWSERS[browser]
     add_remote(remote)
     say(step=_("Installing"))
@@ -182,14 +201,16 @@ def main():
     # flatpak_install kill theirs on any exception.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     args = sys.argv[1:]
-    if len(args) == 2 and args[0] == "browser" and args[1] in BROWSERS:
-        action = lambda: install(args[1])
-    elif len(args) > 1 and args[0] == "apps":
+    if len(args) == 3 and args[:2] == ["install", "--browser"] and args[2] in BROWSERS:
+        action = lambda: install_browser(args[2])
+    elif len(args) > 1 and args[0] == "install" and not args[1].startswith("-"):
         action = lambda: install_apps(args[1:])
+    elif len(args) in (2, 3) and args[0] == "remove" and args[2:] in ([], ["--delete-data"]):
+        action = lambda: remove(args[1], *args[2:])
     elif args == ["update"]:
         action = update
     else:
-        print("usage: app-install browser chrome|chromium|firefox|epiphany | apps APP_ID... | update", file=sys.stderr)
+        print(USAGE, file=sys.stderr)
         return 2
     try:
         say(done=action())
@@ -200,7 +221,7 @@ def main():
     except SystemExit as stop:
         code = stop.code
     # What a stopped or failed install fetched; a second SIGTERM waits for it.
-    if args[0] != "update":
+    if args[0] == "install":
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         try:
             remove_unused()

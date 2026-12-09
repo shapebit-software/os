@@ -35,7 +35,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 PACKAGES = ROOT / "packages"
 # The languages ShapeBit is translated into, beside English, the source text
-# (packages/apps/flatpak/app-install's LANGUAGES too).
+# (packages/apps/flatpak/app's LANGUAGES too).
 LANGUAGES = ("zh_CN", "es", "ar", "fr", "ru", "pt_BR", "id", "ja", "ko", "tr", "de", "it", "pl", "bg")
 SOURCES = {".qml", ".js", ".cpp", ".hpp", ".h"}
 SKIP = {"build", "target", "tests", "translations", "__pycache__"}

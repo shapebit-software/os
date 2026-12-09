@@ -48,7 +48,7 @@ class Queue:
         self.state = tmp_path / "state" / "desktop" / "downloads.json"
         self.env = {**os.environ, "XDG_STATE_HOME": str(tmp_path / "state"), "DOWNLOADS_NO_WORKER": "1",
                     "LOG": str(self.log), "MODE": str(self.mode), "PID": str(self.pid),
-                    **{f"DOWNLOADS_{name}": str(helper) for name in ("APP_INSTALL", "APP_REMOVE", "EXTRA")}}  # fmt: skip
+                    **{f"DOWNLOADS_{name}": str(helper) for name in ("APP", "EXTRA")}}  # fmt: skip
 
     def run(self, *args):
         return subprocess.run([DOWNLOADS, *args], env=self.env, check=True, timeout=30)
@@ -87,7 +87,7 @@ def test_a_job_runs_its_helper_and_ends_done(queue):
     queue.run("add", "app", "install", "org.example.App", "Example")
     assert queue.job("app:org.example.App")["state"] == "queued"
     queue.run("run")
-    assert queue.calls() == ["apps org.example.App"]
+    assert queue.calls() == ["install org.example.App"]
     job = queue.job("app:org.example.App")
     assert (job["state"], job["percent"], job["name"]) == ("done", 100, "Example")
 
@@ -98,7 +98,8 @@ def test_each_kind_runs_its_own_helper(queue):
     queue.run("add", "app", "remove", "org.example.App", "Example", "--delete-data")
     queue.run("add", "update", "install", "apps", "App updates")
     queue.run("run")
-    assert queue.calls() == ["browser firefox", "install parakeet", "org.example.App --delete-data", "update"]
+    assert queue.calls() == ["install --browser firefox", "install parakeet", "remove org.example.App --delete-data",
+                             "update"]
 
 
 def test_a_target_has_one_job_at_a_time(queue):
@@ -130,7 +131,7 @@ def test_a_cancelled_job_in_the_queue_never_runs(queue):
     queue.run("add", "app", "install", "org.example.B", "B")
     queue.run("cancel", "app:org.example.A")
     queue.run("run")
-    assert queue.calls() == ["apps org.example.B"]
+    assert queue.calls() == ["install org.example.B"]
     assert queue.job("app:org.example.A")["state"] == "cancelled"
 
 

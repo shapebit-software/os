@@ -118,7 +118,7 @@ is a new file in every package's `translations/`, from a line in `LANGUAGES`
 in translations.py, with its plural forms; its main locale in
 [locales.js](shell/locales.js) (`mainLocales`), its name for the assistant
 ([assistant](../assistant/daemon/prompt.rs)), the apps' translations
-([app-install](../apps/flatpak/app-install)), the shots
+([app](../apps/flatpak/app)), the shots
 ([shots.py](../../tools/dev/simulator/shots.py)), and a glossary.
 
 A translation an AI writes is a draft, marked `#, fuzzy`: it shows, and

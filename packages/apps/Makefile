@@ -29,7 +29,7 @@ test-integration: ## Run the integration tests
 	python3 -m pytest -m integration . || test $$? = 5
 
 install: ## Install into DESTDIR
-	install -Dm755 -t $(libexec) flatpak/app-install flatpak/app-catalog flatpak/app-remove
+	install -Dm755 -t $(libexec) flatpak/app flatpak/app-catalog
 # What it shows in the shell: its QML, the module qs.apps, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
 	install -Dm644 -t $(data)/shell/apps $(filter-out app-center/extension.qml app-center/tst_%,$(wildcard app-center/*.qml app-center/*.js)) app-center/qmldir

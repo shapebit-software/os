@@ -543,6 +543,30 @@ msgid "Taking all keys"
 msgstr "Mengambil semua tombol"
 
 #, fuzzy
+msgid "Installing"
+msgstr "Memasang"
+
+#, fuzzy, python-brace-format
+msgid "Installing apps ({number} of {count})"
+msgstr "Memasang aplikasi ({number} dari {count})"
+
+#, fuzzy
+msgid "Updating apps"
+msgstr "Memperbarui aplikasi"
+
+#, fuzzy
+msgid "Removing what no app uses"
+msgstr "Menghapus yang tidak dipakai aplikasi mana pun"
+
+#, fuzzy
+msgid "Removing"
+msgstr "Menghapus"
+
+#, fuzzy
+msgid "Making it the default browser"
+msgstr "Menjadikannya peramban bawaan"
+
+#, fuzzy
 msgid "Files"
 msgstr "Berkas"
 
@@ -617,27 +641,3 @@ msgstr "Daftar aplikasi belum tersedia"
 #, fuzzy
 msgid "Some of your folders"
 msgstr "Beberapa foldermu"
-
-#, fuzzy
-msgid "Installing"
-msgstr "Memasang"
-
-#, fuzzy, python-brace-format
-msgid "Installing apps ({number} of {count})"
-msgstr "Memasang aplikasi ({number} dari {count})"
-
-#, fuzzy
-msgid "Updating apps"
-msgstr "Memperbarui aplikasi"
-
-#, fuzzy
-msgid "Removing what no app uses"
-msgstr "Menghapus yang tidak dipakai aplikasi mana pun"
-
-#, fuzzy
-msgid "Making it the default browser"
-msgstr "Menjadikannya peramban bawaan"
-
-#, fuzzy
-msgid "Removing"
-msgstr "Menghapus"

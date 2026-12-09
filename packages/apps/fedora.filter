@@ -1,4 +1,4 @@
-# What the person's Fedora remote offers (app-install): Chromium, and the
+# What the person's Fedora remote offers (flatpak/app): Chromium, and the
 # runtime it and Chrome run on with its extensions, and nothing else of
 # Fedora's Flatpaks.
 deny *
