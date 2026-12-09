@@ -30,6 +30,18 @@ Lost it? An administrator can make a new one in **Settings** > **About** >
 restart, open the page again, choose **Show the key**, keep it, and choose
 **I have the key**. From then on, the old key no longer works.
 
+## Recovery
+
+When ShapeBit doesn't start, or asks for the recovery key at every start,
+press **Space** repeatedly as the computer starts, and choose
+**ShapeBit Recovery** in the menu. It offers:
+
+- **Start the previous release**, once, without a key. To keep it, go back
+  to it in **Settings**.
+- With the recovery key: **Check the disk for errors**, **Let the TPM open
+  the disk again**, as after a firmware update, which stops the computer
+  asking for the key at every start, and **Open a shell**.
+
 ## Reporting a problem
 
 Report security problems privately, as the

@@ -1,0 +1,30 @@
+#!/usr/bin/bash
+# Keeps the recovery image this release carries on the EFI System Partition,
+# as a boot entry of its own (EFI/Linux, Type #2), which systemd-boot lists
+# after the releases: placed by the installer, and replaced at the first start
+# of a release that carries another.
+# Usage: recovery-entry [ESP_MOUNTPOINT]   (the installer's backend gives the
+#        one it mounted; recovery-entry.service, none: the ESP systemd-boot
+#        started from)
+set -euo pipefail
+IMAGE=${IMAGE:-/usr/lib/recovery/recovery.efi}
+VARS=${VARS:-/sys/firmware/efi/efivars}
+
+place() {
+  local entry=$1/EFI/Linux/recovery.efi
+  cmp -s "$IMAGE" "$entry" && return
+  mkdir -p "$1/EFI/Linux"
+  cp "$IMAGE" "$entry.new"
+  mv "$entry.new" "$entry"
+  echo "Placed the recovery image on the EFI System Partition"
+}
+
+if [[ $# -eq 1 ]]; then
+  place "$1"
+  exit
+fi
+uuid=$(tail -c +5 "$VARS/LoaderDevicePartUUID-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f" | tr -d '\0' | tr 'A-F' 'a-f')
+esp=$(mktemp -d /run/recovery-entry.XXXXXX)
+mount "/dev/disk/by-partuuid/$uuid" "$esp"
+trap 'umount "$esp"; rmdir "$esp"' EXIT
+place "$esp"

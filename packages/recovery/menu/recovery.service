@@ -1,0 +1,16 @@
+# The recovery image's menu, on the console (recovery).
+[Unit]
+Description=ShapeBit Recovery
+DefaultDependencies=no
+Wants=tpm2.target
+After=sysinit.target systemd-udevd.service tpm2.target
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/recovery
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/console
+TTYReset=yes
+TTYVHangup=yes
+FailureAction=reboot

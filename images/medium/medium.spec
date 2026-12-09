@@ -19,6 +19,10 @@ Requires:       shapebit-installer = %{version}-%{release}
 Requires:       shapebit-boot = %{version}-%{release}
 Requires:       shapebit-splash = %{version}-%{release}
 Requires:       shapebit-identity = %{version}-%{release}
+# The recovery image, which the installer puts on the installed disk's ESP
+# with recovery-entry.
+Requires:       shapebit-recovery = %{version}-%{release}
+Requires:       shapebit-recovery-image = %{version}-%{release}
 # What the installer shows and does: the system's themes and font, Wi-Fi
 # through the connection agent, the encrypted home it creates, and the
 # repositories the installed system takes packages from.

@@ -103,7 +103,6 @@ a published one instead.
 ## Not yet implemented
 
 - Trial boots with automatic rollback ([packages/updates](../packages/updates/README.md)).
-- A minimal signed recovery UKI.
 
 ## Keys
 

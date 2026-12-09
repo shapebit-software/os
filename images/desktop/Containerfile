@@ -155,14 +155,62 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
     PACKAGES=/src LICENSES=/run/licenses /run/images/build/rpms.sh /out --define "cache /var/cache/licenses" \
       --define "notices_licenses $(python3 /src/licenses/notices/collect.py --licenses)" /src/licenses/licenses.spec
 
+# The recovery image (packages/recovery): a UKI with the menu's initrd, made
+# from the installed system, whose kernel and initrd modules it takes, and
+# signed with the Secure Boot key. Its PCR values carry no signature, so the
+# TPM never opens the disk in it; it carries the PCR key's public half, for
+# the menu to bind a new TPM2 slot to; its SBAT names a generation that
+# ShapeBit's own shim can revoke. Packaged as shapebit-recovery-image.
+FROM system AS recovery
+RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
+    --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    dnf -y install systemd-ukify sbsigntools rpm-build \
+      $(PACKAGES=/src /run/images/foundation/requires.sh --build recovery/recovery.spec)
+ARG IMAGE_VERSION
+ARG IMAGE_REVISION
+ARG SOURCE_DATE_EPOCH
+ARG KEYS_ID
+RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
+    --mount=type=bind,from=license-texts,target=/run/licenses \
+    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt --mount=type=secret,id=pcr.key <<'EOF'
+set -euo pipefail
+kernel=$(basename /usr/lib/modules/*)
+dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add recovery /tmp/initrd.img "$kernel"
+# Its own boot entry's title, and a sort key after the releases'.
+{ grep -E '^(NAME|ID|VERSION_ID|IMAGE_VERSION)=' /usr/lib/os-release
+  printf '%s\n' IMAGE_ID=recovery 'PRETTY_NAME="ShapeBit Recovery"'; } >/tmp/os-release
+openssl pkey -in /run/secrets/pcr.key -pubout >/tmp/pcr.pem
+# ukify takes SBAT entries after the header line, which it keeps once.
+printf '%s\n' 'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md' \
+  "shapebit-recovery,1,ShapeBit,shapebit-recovery,$IMAGE_VERSION,https://github.com/shapebit-software/os" >/tmp/sbat.csv
+console=$(python3 -c 'import tomllib; print(" ".join(tomllib.load(open("/usr/lib/bootc/kargs.d/10-console.toml", "rb"))["kargs"]))')
+ukify build \
+  --linux "/usr/lib/modules/$kernel/vmlinuz" \
+  --initrd /tmp/initrd.img \
+  --uname "$kernel" \
+  --os-release @/tmp/os-release \
+  --cmdline "$console rd.systemd.unit=recovery.target rd.shell=0 rd.emergency=reboot rd.systemd.gpt_auto=0 systemd.show_status=false" \
+  --sbat @/tmp/sbat.csv \
+  --pcrpkey /tmp/pcr.pem \
+  --signtool sbsign \
+  --secureboot-private-key /run/secrets/signing.key \
+  --secureboot-certificate /run/secrets/signing.crt \
+  --output /tmp/recovery.efi
+PACKAGES=/src LICENSES=/run/licenses /run/images/build/rpms.sh /out --define "recovery_uki /tmp/recovery.efi" \
+  /src/recovery/recovery.spec
+EOF
+
 FROM system AS desktop
-# shapebit-licenses, with the collected notices, and shapebit-desktop, which requires every package: rpm
-# refuses it if one is missing. The standalone stage's mark makes every OS build
-# build it too, and nothing of it enters the image.
+# shapebit-licenses, with the collected notices, the recovery image, and
+# shapebit-desktop, which requires every package: rpm refuses it if one is
+# missing. The standalone stage's mark makes every OS build build it too, and
+# nothing of it enters the image.
 RUN --mount=type=bind,from=licenses,source=/out,target=/run/notices \
+    --mount=type=bind,from=recovery,source=/out,target=/run/recovery \
     --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
     --mount=type=bind,from=standalone,source=/standalone,target=/run/standalone \
-    rpm -i --nosignature /run/notices/*.rpm /run/packages/shapebit-desktop-*.rpm
+    rpm -i --nosignature /run/notices/*.rpm /run/recovery/shapebit-recovery-image-*.rpm \
+      /run/packages/shapebit-desktop-*.rpm
 # The windows' settings defaults (window-buttons.gschema.override) apply once
 # the schemas are compiled again.
 RUN glib-compile-schemas /usr/share/glib-2.0/schemas

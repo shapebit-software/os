@@ -49,7 +49,7 @@ runs, PCR 11 has moved on, so not even root can ask the TPM for the key, nor
 keep it past the hole that gave it root. The initrd never opens a shell, and
 restarts the computer when it fails ([40-initrd.toml](kargs/40-initrd.toml)).
 The same signature lets systemd initialize its NvPCRs in the initrd, with
-the units Fedora's initrd lacks ([nvpcr](nvpcr/module-setup.sh)).
+the units Fedora's initrd lacks ([nvpcr-module.sh](nvpcr-module.sh)).
 
 So whatever changes the disk's keys happens in the initrd, where
 [disk-keys](disk-keys/disk-keys) runs once the volume is open
@@ -105,7 +105,6 @@ os-update stages a release with the new key → puts the handover images on the 
 
 - ShapeBit's own shim, signed by Microsoft, so PCs boot without enrolling a
   key; computers move to it by an update, with their TPM enrollment.
-- A minimal signed recovery UKI, using the `@recovery` subvolume.
 - An Undo to a release with an earlier PCR key needs a handover back, from
   the new key to the old, which the new key's holder can make; and a
   rollback the person chooses (Settings) moves no key yet.

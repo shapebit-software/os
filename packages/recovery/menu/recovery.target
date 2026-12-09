@@ -1,0 +1,7 @@
+# What the recovery image's initrd starts instead of a system
+# (rd.systemd.unit=recovery.target).
+[Unit]
+Description=ShapeBit Recovery
+Requires=sysinit.target recovery.service
+After=sysinit.target
+AllowIsolate=yes

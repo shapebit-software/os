@@ -1,0 +1,129 @@
+#!/usr/bin/bash
+# The recovery image's menu (../README.md), on the console of its initrd,
+# which never starts the system. Without a key, it starts the previous
+# release once; with the recovery key, it checks the disk, lets the TPM open
+# it again, or opens a shell. The TPM never opens the disk here: the image's
+# PCR values carry no signature. What it did is logged in @recovery.
+set -uo pipefail
+DISK=${DISK:-/dev/disk/by-partlabel/shapebit}
+VARS=${VARS:-/sys/firmware/efi/efivars}
+PCR_KEY=${PCR_KEY:-/run/systemd/tpm2-pcr-public-key.pem}
+LOG_MOUNT=${LOG_MOUNT:-/run/recovery/log}
+GUID=4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+key=   # the recovery key, once it opened the disk; in memory only
+
+# An EFI variable of systemd-boot's, its UTF-16 strings one per line: entry
+# names are ASCII, and the initrd has no iconv modules.
+var() { tail -c +5 "$VARS/$1-$GUID" 2>/dev/null | od -An -v -tu2 -w2 | awk '{ printf($1 ? "%c" : "\n", $1) }'; }
+
+# The entry the next start starts, once: in one write, as efivarfs requires.
+start_once() {
+  local oneshot=$VARS/LoaderEntryOneShot-$GUID
+  [[ ! -e $oneshot ]] || chattr -i "$oneshot"
+  awk -v s="$1" 'BEGIN { printf "%c%c%c%c", 7, 0, 0, 0
+    for (i = 1; i <= length(s); i++) printf "%s%c", substr(s, i, 1), 0; printf "%c%c", 0, 0 }' >"$oneshot"
+}
+
+# A line in @recovery's log, while the disk is open.
+log() {
+  [[ -n $key ]] || return 0
+  mkdir -p "$LOG_MOUNT" && mount -o subvol=@recovery /dev/mapper/root "$LOG_MOUNT" || return 0
+  printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$LOG_MOUNT/recovery.log"
+  umount "$LOG_MOUNT"
+}
+
+# bootc's entries, newest first, as systemd-boot lists them: the second is
+# the release before.
+previous() {
+  local entries
+  mapfile -t entries < <(var LoaderEntries | grep '^bootc_')
+  if (( ${#entries[@]} < 2 )); then
+    echo "There is no previous release on this computer."
+    return
+  fi
+  log "started the previous release once: ${entries[1]}"
+  start_once "${entries[1]}"
+  echo "Starting the previous release, this once. To keep it, go back to it in Settings."
+  systemctl --no-block reboot
+  exit 0
+}
+
+open_disk() {
+  local tries entered
+  [[ -z $key ]] || return 0
+  udevadm wait --timeout=30 "$DISK" || { echo "The disk is not there."; return 1; }
+  for tries in 1 2 3; do
+    printf 'Recovery key: '
+    read -rs entered || return 1
+    echo
+    [[ -n $entered ]] || return 1
+    if printf %s "$entered" | cryptsetup open --disable-external-tokens --key-file=- "$DISK" root; then
+      key=$entered
+      log "opened the disk with the recovery key"
+      echo "The disk is open."
+      return 0
+    fi
+    echo "That key does not open the disk."
+  done
+  return 1
+}
+
+check_disk() {
+  open_disk || return
+  if btrfs check --readonly /dev/mapper/root; then
+    log "checked the disk: no errors"
+    echo "The disk has no errors."
+  else
+    log "checked the disk: errors"
+    echo "The disk has errors. Copy what matters to another disk before anything else."
+  fi
+}
+
+# A TPM2 slot for this computer as it is now, such as after a firmware
+# update, bound as the installer binds it; it replaces the old one. Never
+# with Secure Boot off: PCR 7 would then let unsigned code have the key.
+enroll_tpm() {
+  open_disk || return
+  [[ -e $PCR_KEY ]] || { echo "This recovery image carries no PCR key."; return; }
+  if [[ $(od -An -tu1 -j4 -N1 "$VARS/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c" 2>/dev/null) -ne 1 ]]; then
+    echo "Secure Boot is off. Turn it on in the firmware's settings first."
+    return
+  fi
+  if systemd-cryptenroll --unlock-key-file=<(printf %s "$key") --wipe-slot=tpm2 --tpm2-device=auto \
+    --tpm2-pcrs=7 --tpm2-public-key="$PCR_KEY" --tpm2-public-key-pcrs=11 --tpm2-public-key-policyref=initrd "$DISK"; then
+    log "let the TPM open the disk again"
+    echo "The TPM opens the disk again from the next start."
+  else
+    echo "The TPM could not be set up. The recovery key still opens the disk."
+  fi
+}
+
+shell() {
+  open_disk || return
+  log "opened a shell"
+  echo "The disk is open as /dev/mapper/root. Type exit to come back."
+  bash -i
+}
+
+# A clear screen first: the kernel wrote on it while starting.
+printf '\033[H\033[2J'
+while true; do
+  printf '\nShapeBit Recovery\n\n'
+  printf '  1  Start the previous release\n'
+  printf '  2  Open the disk with the recovery key%s\n' "${key:+ (open)}"
+  printf '  3  Check the disk for errors\n'
+  printf '  4  Let the TPM open the disk again\n'
+  printf '  5  Open a shell\n'
+  printf '  r  Restart\n  p  Power off\n\n> '
+  read -r choice || break
+  case $choice in
+    1) previous ;;
+    2) open_disk ;;
+    3) check_disk ;;
+    4) enroll_tpm ;;
+    5) shell ;;
+    r) break ;;
+    p) systemctl --no-block poweroff; exit 0 ;;
+  esac
+done
+systemctl --no-block reboot

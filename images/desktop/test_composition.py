@@ -31,4 +31,4 @@ def test_the_desktop_holds_every_package_but_the_installer():
 def test_the_medium_names_the_installer_and_only_packages_that_exist():
     packages = {p.parent.name for p in PACKAGES.glob("*/*.spec")}
     medium = required(IMAGES / "medium/medium.spec")
-    assert "installer" in medium and medium <= packages
+    assert "installer" in medium and medium <= packages | subpackages()

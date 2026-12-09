@@ -16,11 +16,9 @@ RUN --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt \
     --mount=type=secret,id=previous-pcr.key --mount=type=secret,id=pcr.pem <<'SCRIPT'
 set -euo pipefail
 kernel=$(basename /usr/lib/modules/*)
-# Only what unlocks the disk with the TPM: no splash, file systems, microcode,
-# FIPS, or fonts, nor NvPCRs, which the release's own initrd initializes.
-dracut --quiet --no-hostonly --reproducible --no-early-microcode --add handover \
-  --omit 'nvpcr plymouth ostree bootc btrfs resume usrmount fips fips-crypto-policies
-          nss-softokn i18n terminfo kernel-modules-extra systemd-battery-check lunmask' \
+# Only what unlocks the disk with the TPM, not even a file system
+# (packages/boot/small-initrd.conf).
+dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add handover --omit btrfs \
   /tmp/initrd.img "$kernel"
 # Its own boot entry's title, and a sort key after the release's.
 printf '%s\n' 'NAME=ShapeBit' 'ID=shapebit' 'IMAGE_ID=handover' 'PRETTY_NAME="ShapeBit: a new key for the disk"' \

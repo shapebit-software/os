@@ -56,6 +56,7 @@ install -Dm644 %{signed_dir}/enroll-this-key.cer %{buildroot}%{_datadir}/secureb
 %{_prefix}/lib/dracut/modules.d/90handover/
 %{_prefix}/lib/dracut/modules.d/90nvpcr/
 %{_prefix}/lib/dracut/dracut.conf.d/90-initrd.conf
+%{_prefix}/lib/dracut/small-initrd.conf
 %{_prefix}/lib/composefs/
 %{_prefix}/lib/systemd/boot/efi/systemd-bootx64.efi.signed
 %{_libexecdir}/esp-shim

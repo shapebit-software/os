@@ -175,6 +175,9 @@ private:
              QStringLiteral("--skip-fetch-check"), target});
         // Shim first, so that the firmware's factory keys start the system.
         run({QStringLiteral("/usr/libexec/esp-shim"), target + QStringLiteral("/boot")});
+        // The recovery image's boot entry, which the medium carries as the
+        // payload does: a computer that never starts can still reach it.
+        run({QStringLiteral("/usr/libexec/recovery-entry"), target + QStringLiteral("/boot")});
 
         // @machine holds /var and @people holds /home (/var/home). bootc filled
         // the stateroot's /var; move it into @machine, then mount both from

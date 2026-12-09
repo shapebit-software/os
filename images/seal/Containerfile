@@ -25,6 +25,11 @@ set -euo pipefail
 kernel=$(basename /usr/lib/modules/*)
 # The public key as openssl writes it, as seal.sh fingerprints it.
 openssl pkey -in /run/secrets/pcr.key -pubout >/tmp/pcr.pem
+# The generation ShapeBit's own shim can revoke; ukify takes SBAT entries
+# after the header line, which it keeps once.
+printf '%s\n' 'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md' \
+  "shapebit-uki,1,ShapeBit,shapebit-desktop,$(. /usr/lib/os-release && echo "${IMAGE_VERSION:-0}"),https://github.com/shapebit-software/os" \
+  >/tmp/sbat.csv
 kargs=$(python3 -c '
 import glob, tomllib
 print(" ".join(karg for path in sorted(glob.glob("/usr/lib/bootc/kargs.d/*.toml"))
@@ -40,6 +45,7 @@ ukify build \
   --secureboot-certificate /run/secrets/signing.crt \
   --pcr-private-key /run/secrets/pcr.key \
   --pcrpkey /tmp/pcr.pem \
+  --sbat @/tmp/sbat.csv \
   --phases enter-initrd \
   --sign-initrd-pcrs \
   --output "/out/$kernel.efi"
