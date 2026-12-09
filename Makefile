@@ -172,6 +172,9 @@ release-key: ## Generate the missing release keys once, in KEYS_DIR outside buil
 	KEYS_DIR=$(abspath $(KEYS_DIR)) SIGNING_KEY=release images/seal/keys.sh --release
 	KEYS_DIR=$(abspath $(KEYS_DIR)) release/keys.sh
 
+renew-secureboot-key: ## Keep KEYS_DIR's Secure Boot key as the previous one and issue a new one from its CA (images/README.md#rotation)
+	KEYS_DIR=$(abspath $(KEYS_DIR)) SIGNING_KEY=$(SIGNING_KEY) images/seal/keys.sh --renew-secureboot
+
 rotate-pcr-key: ## Keep KEYS_DIR's PCR key as the previous one and make a new one (images/README.md#rotation)
 	KEYS_DIR=$(abspath $(KEYS_DIR)) SIGNING_KEY=$(SIGNING_KEY) images/seal/keys.sh --rotate-pcr
 
@@ -257,12 +260,13 @@ INPUTS := $(wildcard $(shell git ls-files -co --exclude-standard packages images
 DISK_FILE = $(or $(DISK),$(BUILD)/vm/disk.raw)
 # The features with Rust programs.
 RUST := $(patsubst packages/%/Cargo.toml,%,$(wildcard packages/*/Cargo.toml))
-KEYS := $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.key $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.crt \
-        $(KEYS_DIR)/$(SIGNING_KEY)-pcr.key
+KEYS := $(KEYS_DIR)/$(SIGNING_KEY)-secureboot-ca.crt $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.key \
+        $(KEYS_DIR)/$(SIGNING_KEY)-secureboot.crt $(KEYS_DIR)/$(SIGNING_KEY)-pcr.key
 
 .PHONY: desktop themes lint validate check test test-unit test-integration test-system test-system-image \
   test-system-medium test-system-update test-e2e publish medium rpm pull-medium \
-  disk vm devices update-vm sync unsync watch simulate shots medium-vm ssh update-builds release-key rotate-pcr-key handover \
+  disk vm devices update-vm sync unsync watch simulate shots medium-vm ssh update-builds release-key renew-secureboot-key \
+  rotate-pcr-key handover \
   translations translations-update
 
 desktop: $(DESKTOP_ARCHIVE) ## Build the desktop image with its signed UKI
@@ -428,10 +432,23 @@ test-system-medium: $(call need,medium) ## Boot the medium with a new disk and r
 update-builds: $(UPDATE_TAGS:%=$(BUILD)/desktop-%.tar) ## Make the newer builds that the update test moves through (UPDATE_TAGS)
 
 # The image under test as DESKTOP_IMAGE's tag TAG, and version IMAGE_VERSION.TAG (testkit/updates.Containerfile).
+# With the development keys, next2 is signed with a newly issued Secure Boot
+# key of the same CA, in RENEWED_KEYS: it must start, and the TPM unlock the
+# disk, without enrolling anything (images/README.md#keys).
+RENEWED_KEYS := $(BUILD)/keys-renewed
+renewed = $(and $(filter next2,$1),$(filter dev,$(SIGNING_KEY)))
 $(UPDATE_TAGS:%=$(BUILD)/desktop-%.tar): $(BUILD)/desktop-%.tar: $(call unless-skipped,desktop,$(DESKTOP_ARCHIVE)) \
-  testkit/updates.Containerfile images/seal/seal.sh $(KEYS)
-	images/seal/seal.sh testkit/updates.Containerfile "$${DESKTOP_IMAGE%:*}:$*" $@ \
+  testkit/updates.Containerfile images/seal/seal.sh $(KEYS) $(if $(filter dev,$(SIGNING_KEY)),$(RENEWED_KEYS)/dev-secureboot.crt)
+	KEYS_DIR=$(abspath $(if $(call renewed,$*),$(RENEWED_KEYS),$(KEYS_DIR))) \
+	  images/seal/seal.sh testkit/updates.Containerfile "$${DESKTOP_IMAGE%:*}:$*" $@ \
 	  --build-arg OS=$(DESKTOP_IMAGE) --build-arg IMAGE_VERSION=$(IMAGE_VERSION).$*
+
+# A new key, issued by the CA that the development keys have now.
+$(RENEWED_KEYS)/dev-secureboot.crt: $(KEYS)
+	mkdir -p $(RENEWED_KEYS)
+	rm -f $(RENEWED_KEYS)/dev-secureboot.key $(RENEWED_KEYS)/dev-secureboot.crt
+	cp $(KEYS_DIR)/dev-secureboot-ca.key $(KEYS_DIR)/dev-secureboot-ca.crt $(KEYS_DIR)/dev-pcr.key $(RENEWED_KEYS)/
+	KEYS_DIR=$(abspath $(RENEWED_KEYS)) SIGNING_KEY=dev images/seal/keys.sh
 
 # On the next build, the installed system's tests run too, between the
 # update tests' own (system.py).

@@ -31,6 +31,7 @@ Usage: dev machine install [--window]  install to a new DISK from MEDIUM, as a p
 import contextlib
 import datetime
 import importlib.util
+import hashlib
 import json
 import os
 import pathlib
@@ -82,6 +83,8 @@ SETTINGS = {
 # PC has, so shim starts and the image's certificate must be enrolled once.
 FIRMWARE_CODE = "/usr/share/edk2/ovmf/OVMF_CODE_4M.secboot.qcow2"
 FIRMWARE_VARS = "/usr/share/edk2/ovmf/OVMF_VARS_4M.secboot.qcow2"
+# The firmware's line on the serial console as it starts the boot loader.
+FIRMWARE_START = "BdsDxe: starting"
 
 # The kinds of USB devices that a machine in a window borrows from this
 # computer, by the class, subclass, and protocol of their interfaces: DEVICES
@@ -209,6 +212,15 @@ def new_run(name):
     run = path("RESULTS") / f"{datetime.datetime.now(datetime.UTC):%Y%m%dT%H%M%SZ}-{name}"
     run.mkdir(parents=True)
     return run
+
+
+def ca_fingerprint():
+    """The SHA-1 of the signing keys' CA certificate, as MokManager shows it:
+    hexadecimal pairs, in capitals, with spaces."""
+    ca = path("KEYS_DIR") / f"{setting('SIGNING_KEY')}-secureboot-ca.crt"
+    der = subprocess.run(["openssl", "x509", "-in", ca, "-outform", "DER"], check=True, capture_output=True).stdout
+    digest = hashlib.sha1(der).hexdigest().upper()
+    return " ".join(digest[i:i + 2] for i in range(0, 40, 2))
 
 
 def wait_until(predicate, timeout=30, interval=1):
@@ -365,6 +377,41 @@ class Machine:
             if time.monotonic() >= deadline:
                 raise AssertionError("the machine did not come back after restarting")
 
+    def press(self, *keys, pause=0.2):
+        """Presses KEYS, QEMU's sendkey names, on the screen's keyboard."""
+        for key in keys:
+            with open(self.file("monitor.in"), "w") as monitor:
+                monitor.write(f"sendkey {key}\n")
+            time.sleep(pause)
+
+    def type(self, text):
+        """Types TEXT, then Enter, on the screen's keyboard."""
+        self.press(*[{"-": "minus"}.get(char, char) for char in text], "ret")
+
+    def reboot_typing(self, key, attempts=3):
+        """Restarts the machine, and types KEY where it asks for the disk's key,
+        until it is back. The kernel is quiet on the serial console, so a start
+        is the firmware's line; a start the key missed times out at the prompt,
+        and the machine starts again."""
+        before = self.boot_id()
+        offset = len(self.console())
+        self.ssh("systemctl reboot")
+        self.close()
+        for attempt in range(1, attempts + 1):
+            deadline = time.monotonic() + int(setting("BOOT_TIMEOUT"))
+            while self.console()[offset:].count(FIRMWARE_START) < attempt:
+                assert time.monotonic() < deadline, "the machine did not restart"
+                time.sleep(1)
+            time.sleep(15 + 5 * attempt)
+            self.type(key)
+            deadline = time.monotonic() + 120
+            while self.console()[offset:].count(FIRMWARE_START) == attempt and time.monotonic() < deadline:
+                if self.ssh("true").returncode == 0:
+                    assert self.boot_id() != before
+                    return
+                time.sleep(3)
+        raise AssertionError("the machine did not start with the key")
+
     def save_diagnostics(self, directory):
         """What a failure needs explained: the journal, the failed units, and
         what bootc booted."""
@@ -462,11 +509,13 @@ class Machine:
     def enroll_mok(self):
         """Enrolls the image's certificate, as a person does at a new PC's first
         boot of the medium: shim refuses systemd-boot and opens its MOK manager;
-        there, Enroll key from disk, enroll-this-key.cer, Continue, Yes, Reboot.
+        there, Enroll key from disk, enroll-this-key.cer, View key 0 (its
+        fingerprint must be the CA's), Continue, Yes, Reboot.
         Keys go to QEMU's monitor; the screens are read from the serial console."""
         offset = 0
 
         def step(text, *keys):
+            """Wait for TEXT, then press KEYS; the screen, as text."""
             nonlocal offset
             timeout = int(setting("BOOT_TIMEOUT"))
             deadline = time.monotonic() + timeout
@@ -476,11 +525,10 @@ class Machine:
                 time.sleep(1)
             # The console shows a screen before the screen takes keys.
             time.sleep(1)
+            screen = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", " ", self.console()[offset:])
             offset = len(self.console())
-            for key in keys:
-                with open(self.file("monitor.in"), "w") as monitor:
-                    monitor.write(f"sendkey {key}\n")
-                time.sleep(1)
+            self.press(*keys, pause=1)
+            return screen
 
         step("Verification failed", "ret")
         step("Press any key", "ret")
@@ -488,6 +536,10 @@ class Machine:
         # The partition, then the certificate: the last entry, after EFI/ and loader/.
         step("Select Key", "ret")
         step("enroll-this-key.cer", "down", "down", "ret")
+        # As the guide asks: View key 0, whose fingerprint is the CA's.
+        step("View key 0", "ret")
+        screen = " ".join(step("[Fingerprint]", "ret").replace("│", " ").split())
+        assert ca_fingerprint() in screen, f"not the CA's fingerprint: {screen[-400:]}"
         step("View key 0", "down", "ret")
         step("Enroll the key", "down", "ret")
         step("Reboot", "ret")

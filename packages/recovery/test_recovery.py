@@ -56,11 +56,6 @@ def test_the_release_names_an_sbat_generation(machine, esp):
     assert "\nshapebit-uki,1," in sections(machine, f"{esp}/EFI/Linux/bootc/{uki}")[".sbat"]
 
 
-def keys(text):
-    """QEMU's sendkey names for TEXT, then Enter."""
-    return [{"-": "minus"}.get(char, char) for char in text] + ["ret"]
-
-
 def test_the_menu_opens_the_disk_with_the_recovery_key_and_logs_it(machine, recovery_key):
     machine.run("bootctl set-oneshot recovery.efi")
     before = machine.boot_id()
@@ -73,10 +68,8 @@ def test_the_menu_opens_the_disk_with_the_recovery_key_and_logs_it(machine, reco
         time.sleep(2)
     # The menu is on the screen, whose keyboard QEMU's monitor types on.
     time.sleep(15)
-    for key in [*keys("2"), *keys(recovery_key.strip()), *keys("r")]:
-        with open(machine.file("monitor.in"), "w") as monitor:
-            monitor.write(f"sendkey {key}\n")
-        time.sleep(0.2)
+    for text in ("2", recovery_key.strip(), "r"):
+        machine.type(text)
     machine.wait_for_ssh()
     assert machine.boot_id() != before
     machine.run(f"mkdir -p {LOG} && mount -o subvol=@recovery /dev/mapper/root {LOG}")

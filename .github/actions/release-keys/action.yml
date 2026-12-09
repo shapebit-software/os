@@ -6,7 +6,7 @@ name: Release keys
 description: Restore the release keys for the signing builds
 inputs:
   secureboot-key:
-    description: secrets.RELEASE_SECUREBOOT_KEY, base64 of a tar.gz of release-secureboot.key and .crt
+    description: secrets.RELEASE_SECUREBOOT_KEY, base64 of a tar.gz of release-secureboot.key and .crt, and release-secureboot-ca.crt, never the CA's key
     required: true
   pcr-key:
     description: secrets.RELEASE_PCR_KEY, release-pcr.key in PEM (TPM2 PCR 11 policy)
@@ -27,5 +27,9 @@ runs:
         (umask 077 && mkdir -p "$keys" && base64 -d <<<"$SECUREBOOT_KEY" | tar -xz -C "$keys" &&
           printf '%s\n' "$PCR_KEY" >"$keys/release-pcr.key")
         openssl pkey -in "$keys/release-pcr.key" -noout
+        if [ -e "$keys/release-secureboot-ca.key" ]; then
+          echo "::error::RELEASE_SECUREBOOT_KEY holds the Secure Boot CA's key, which stays offline"; exit 1
+        fi
+        openssl verify -CAfile "$keys/release-secureboot-ca.crt" "$keys/release-secureboot.crt"
         echo "KEYS_DIR=$keys" >>"$GITHUB_ENV"
         echo "SIGNING_KEY=release" >>"$GITHUB_ENV"

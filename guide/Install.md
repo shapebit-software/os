@@ -15,8 +15,10 @@ choose.
 Download the installer,
 [`shapebit-medium.img.xz`](https://download.shapebit.software/shapebit-medium.img.xz).
 You don't need to decompress it: the tools below read it as it is. To check
-the download, compare its SHA-256 checksum with
-[`SHA256SUMS`](https://download.shapebit.software/SHA256SUMS). The source
+that the download is whole, compare its SHA-256 checksum with
+[`SHA256SUMS`](https://download.shapebit.software/SHA256SUMS). That it's
+ShapeBit's, you check in [step 4](#4-boot-the-usb-drive-and-accept-shapebits-key),
+by its key. The source
 code of the installer's packages is in
 [`shapebit-medium-sources.tar`](https://download.shapebit.software/shapebit-medium-sources.tar).
 
@@ -106,12 +108,23 @@ from then on. No password is needed. Use the arrow keys and **Enter**:
    ![The drive](assets/mok-4-partition.png)
    ![The key file](assets/mok-5-certificate.png)
 
-5. Choose **Continue**, then **Yes**.
+5. Check that the key is ShapeBit's: choose **View key 0**. Under
+   **[Fingerprint]**, it must read:
+
+   <!-- fingerprint: the SHA-1 of images/seal/release-secureboot-ca.crt (images/seal/test_keys.py) -->
+   ```text
+   The fingerprint is published here with the first beta.
+   ```
+
+   If it reads anything else, the installer isn't ShapeBit's: don't
+   continue, and turn the PC off. Otherwise, press a key to go back.
+
+6. Choose **Continue**, then **Yes**.
 
    ![Continue](assets/mok-6-continue.png)
    ![Yes](assets/mok-7-yes.png)
 
-6. Choose **Reboot**. The PC starts the installer.
+7. Choose **Reboot**. The PC starts the installer.
 
    ![Reboot](assets/mok-8-reboot.png)
 

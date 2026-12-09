@@ -29,14 +29,23 @@ save() {
   $ENGINE save "${args[@]}" -o "$2" "$1"
 }
 
+# A release is signed only by a key of the CA whose certificate is committed,
+# the one people enroll and the guide shows the fingerprint of.
+committed=images/seal/release-secureboot-ca.crt
+if [[ $SIGNING_KEY == release ]] && ! cmp -s "$committed" "$KEYS_DIR/release-secureboot-ca.crt"; then
+  echo "error: $KEYS_DIR/release-secureboot-ca.crt is not $committed" >&2
+  exit 1
+fi
+
 secrets=(
   --secret "id=signing.key,src=$KEYS_DIR/$SIGNING_KEY-secureboot.key"
   --secret "id=signing.crt,src=$KEYS_DIR/$SIGNING_KEY-secureboot.crt"
+  --secret "id=ca.crt,src=$KEYS_DIR/$SIGNING_KEY-secureboot-ca.crt"
   --secret "id=pcr.key,src=$KEYS_DIR/$SIGNING_KEY-pcr.key"
 )
 # Build caches ignore secret contents; KEYS_ID makes signing steps rerun when
 # a key changes.
-keys_id=$({ cat "$KEYS_DIR/$SIGNING_KEY-secureboot.crt"; openssl pkey -in "$KEYS_DIR/$SIGNING_KEY-pcr.key" -pubout; } |
+keys_id=$({ cat "$KEYS_DIR/$SIGNING_KEY-secureboot-ca.crt" "$KEYS_DIR/$SIGNING_KEY-secureboot.crt"; openssl pkey -in "$KEYS_DIR/$SIGNING_KEY-pcr.key" -pubout; } |
   sha256sum | cut -d ' ' -f 1)
 # The PCR key's fingerprint, the SHA-256 of its public key as the UKI carries
 # it and the disk's TPM2 slot keeps it: a label of the sealed image, which the

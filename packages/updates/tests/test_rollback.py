@@ -13,9 +13,14 @@ def test_os_update_downloads_and_stages_a_newer_build(setting, publish, check_fo
     assert check_for_update() == f"ready {setting('NEXT2_VERSION')}"
 
 
-def test_restarting_boots_the_downloaded_build(machine, setting, running):
+def test_restarting_boots_the_downloaded_build(machine, setting, running, sh):
+    # next2 is signed with a newly issued Secure Boot key of the same CA
+    # (the Makefile's RENEWED_KEYS): shim measures the CA into PCR 7, which
+    # the TPM slot is bound to, so the disk unlocks as before.
+    pcr7 = sh("cat /sys/class/tpm/tpm0/pcr-sha256/7")
     machine.reboot()
     assert running() == setting("NEXT2_VERSION")
+    assert sh("cat /sys/class/tpm/tpm0/pcr-sha256/7") == pcr7
 
 
 def test_rollback_boots_the_previous_build(machine, sh, setting, running):

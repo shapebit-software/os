@@ -22,17 +22,18 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     dnf -y install sbsigntools openssl systemd-ukify
 
 # systemd-boot, the foundation's, which the packages build with too (its
-# version is in the boot package), signed with the certificate that the
-# person enrolls; and the certificate, for the boot package.
+# version is in the boot package), signed with the Secure Boot key; and the
+# certificate of the CA that issued it, which the person enrolls, for the
+# boot package.
 FROM ${FOUNDATION} AS foundation
 FROM signer AS signed
 ARG KEYS_ID
 RUN --mount=type=bind,from=foundation,source=/usr/lib/systemd/boot/efi,target=/run/efi \
-    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt \
+    --mount=type=secret,id=signing.key --mount=type=secret,id=signing.crt --mount=type=secret,id=ca.crt \
     mkdir /signed && \
     sbsign --key /run/secrets/signing.key --cert /run/secrets/signing.crt \
       --output /signed/systemd-bootx64.efi.signed /run/efi/systemd-bootx64.efi && \
-    openssl x509 -in /run/secrets/signing.crt -outform DER -out /signed/enroll-this-key.cer
+    openssl x509 -in /run/secrets/ca.crt -outform DER -out /signed/enroll-this-key.cer
 
 # ShapeBit's own packages, at the image's version and commit, with every time
 # in them the commit's (SOURCE_DATE_EPOCH): the same commit gives the same

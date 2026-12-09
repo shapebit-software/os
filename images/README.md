@@ -112,11 +112,13 @@ signs releases for updates is the release's
 ([release](../release/README.md#signing)).
 
 A build is signed with two keys of `SIGNING_KEY`, so that each can be
-replaced on its own:
+replaced on its own, and the Secure Boot key is issued by a CA that stays
+offline:
 
 | Key | Signs | If it leaks |
 | --- | --- | --- |
-| Secure Boot (`*-secureboot.key`, `.crt`, the MOK people enroll) | systemd-boot and the UKI | Its holder can boot their code on every machine that enrolled it; without the PCR key, the TPM still refuses to unlock the disk. |
+| Secure Boot CA (`*-secureboot-ca.key`, `.crt`, the MOK people enroll) | Only Secure Boot keys, never code | Its holder can issue keys that boot on every machine that enrolled it; nothing but the person at each machine can remove it. |
+| Secure Boot (`*-secureboot.key`, `.crt`, issued by the CA) | systemd-boot and the UKI | Its holder can boot their code on every machine that enrolled the CA; without the PCR key, the TPM still refuses to unlock the disk. |
 | PCR (`*-pcr.key`) | The expected PCR 11 values in each UKI | Alone, nothing boots. |
 
 - **Development keys** (`dev-*`, "ShapeBit Development") are generated in
@@ -124,13 +126,27 @@ replaced on its own:
   use throwaway ones. They are trusted only by the developer's machines.
 - **Release keys** ("ShapeBit") sign every candidate, so every release.
   `make release-key KEYS_DIR=<directory>` generates them once; builds never
-  do. They are the secrets `RELEASE_SECUREBOOT_KEY` and `RELEASE_PCR_KEY` of
+  do. The CA's key is encrypted with a passphrase and never leaves
+  `KEYS_DIR`; it is needed only to issue a new Secure Boot key. The Secure
+  Boot key and certificate, with the CA's certificate, and the PCR key are
+  the secrets `RELEASE_SECUREBOOT_KEY` and `RELEASE_PCR_KEY` of
   the GitHub environment **Signing**, used only by the build jobs of the
   Candidate and Medium workflows on `main`, and removed from the runner
   before tests run ([test_workflows.py](../.github/test_workflows.py)).
   Inside a build, only the steps that sign see them, as build secrets
   ([Signing](#signing)).
-- Both are RSA-2048, which shim and every TPM accept. Firmware and shim don't
+- The CA: people enroll its certificate, `enroll-this-key.cer` on the
+  medium, so shim trusts every key it issues, and a new Secure Boot key
+  needs no enrolling. shim measures the CA, not the key, into PCR 7, which
+  the disk's TPM slot is bound to, so the disk unlocks after a new key too;
+  the update test's `next2` build is signed with a newly issued key to
+  check it (the Makefile's `RENEWED_KEYS`). Fedora's shim lets the kernel
+  trust MOKs (`MokListTrustedRT`), and its kernel then trusts a CA that
+  only issues certificates for kernel modules too (its `.machine` keyring).
+  So the CA's key usage also names `digitalSignature`, which keeps it in the
+  `.platform` keyring, against which no module is checked
+  (`CONFIG_INTEGRITY_CA_MACHINE_KEYRING_MAX`); the CA signs nothing itself.
+- All are RSA-2048, which shim and every TPM accept. Firmware and shim don't
   check certificate dates; replacing a key retires it.
 - An installer enrolls the TPM with the PCR key of its own UKI, so an
   installer and the release it carries share the PCR key.
@@ -179,13 +195,23 @@ storage.
      carries its fingerprint, which promotion names in the metadata.
   5. Destroy `release-pcr-previous.key`. The handover stays published, for
      computers that update later.
-- *Secure Boot key*: release a build, still signed with the old key, that
-  queues the new certificate with `mokutil --import`, which the person
+- *Secure Boot key*: `make renew-secureboot-key KEYS_DIR=<directory>
+  SIGNING_KEY=release`, with the CA's passphrase, keeps the key as
+  `release-secureboot-previous.*` and issues a new one
+  ([keys.sh](seal/keys.sh)). Replace the secret `RELEASE_SECUREBOOT_KEY`;
+  the next candidate is signed with the new key, and computers start it
+  without enrolling anything. Keep the previous certificate until it is
+  denied (below), then remove it.
+- *Secure Boot CA*: release a build, still signed with the old key, that
+  queues the new CA's certificate with `mokutil --import`, which the person
   confirms at the next boot. The same release must enroll a TPM slot for the
   new PCR 7 value (predicted with `systemd-pcrlock`), since shim measures the
-  certificate into PCR 7. Then sign with the new key and queue removal of the
+  CA into PCR 7. Then sign with a key of the new CA and queue removal of the
   old one (`mokutil --delete`).
-- *After a Secure Boot key leak*, nobody can revoke it remotely: every MOK
-  change needs the person at the machine. Also queue the old certificate in
-  shim's deny list (`mokutil --mokx --import`). This is why the keys stay off
-  runners as much as possible and have an offline backup.
+- *After a Secure Boot key leak*: issue a new key, as above, and add the
+  leaked certificate to shim's deny list (`mokutil --mokx --import`), which
+  each person confirms at the machine: nobody can revoke it remotely. Until
+  then, the leaked key still boots, though without the PCR key the TPM
+  refuses to unlock the disk. A CA leak is worse: the new CA has to be
+  enrolled everywhere, as above. This is why the CA stays offline, the keys
+  stay off runners as much as possible, and all have an offline backup.

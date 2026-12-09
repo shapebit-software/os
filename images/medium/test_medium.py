@@ -55,7 +55,7 @@ def test_booted_through_shim(sh):
 
 
 def test_images_certificate_is_enrolled(sh):
-    assert re.search(r"CN=ShapeBit( Development)?$", sh("mokutil --list-enrolled"), re.M)
+    assert re.search(r"CN=ShapeBit( Development)? Secure Boot CA$", sh("mokutil --list-enrolled"), re.M)
 
 
 def test_medium_is_sealed_by_a_composefs_digest(host):

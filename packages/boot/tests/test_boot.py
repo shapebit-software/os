@@ -49,7 +49,15 @@ def test_booted_through_shim(sh):
 
 
 def test_images_certificate_is_enrolled(sh):
-    assert re.search(r"CN=ShapeBit( Development)?$", sh("mokutil --list-enrolled"), re.M)
+    assert re.search(r"CN=ShapeBit( Development)? Secure Boot CA$", sh("mokutil --list-enrolled"), re.M)
+
+
+def test_the_kernel_trusts_shapebits_ca_for_no_modules(sh):
+    # shim lets the kernel trust MOKs, but the CA's digitalSignature keeps it
+    # in .platform, which signs no modules, not in .machine (images/README.md#keys).
+    assert "Secure Boot CA" in sh("keyctl show %:.platform")
+    for keyring in (".machine", ".secondary_trusted_keys", ".builtin_trusted_keys"):
+        assert "Secure Boot CA" not in sh(f"keyctl show %:{keyring}"), keyring
 
 
 def test_booted_by_systemd_boot(sh):
