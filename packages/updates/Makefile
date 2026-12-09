@@ -56,7 +56,7 @@ install: ## Install into DESTDIR
 	$(if $(wildcard updater/root.json),install -Dm644 updater/root.json $(share)/os-update/root.json)
 # What it shows in the shell: its QML, the module qs.updates, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/updates $(filter-out settings/extension.qml settings/tst_%,$(wildcard settings/*.qml)) settings/qmldir
+	install -Dm644 -t $(data)/shell/updates $(filter-out settings/extension.qml settings/tst_%,$(wildcard settings/*.qml settings/*.js)) settings/qmldir
 	install -Dm644 settings/extension.qml $(data)/shell/extensions/updates.qml
 	install -Dm644 defaults.json $(data)/shell/updates/defaults.json
 	# Its words in each language, compiled, drafts included

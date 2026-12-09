@@ -106,3 +106,38 @@ msgstr "Sigue instalada: iníciala en el próximo reinicio si esta tiene algún 
 msgctxt "updates|"
 msgid "Go back"
 msgstr "Volver"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Firmware"
+msgstr "Firmware"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Install"
+msgstr "Instalar"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installing…"
+msgstr "Instalando…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installed. Some updates finish at the next restart; the computer may then ask for the recovery key once."
+msgstr "Instalado. Algunas actualizaciones terminan en el próximo reinicio; entonces el equipo puede pedir la clave de recuperación una vez."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "The update failed. Nothing changed."
+msgstr "La actualización falló. No cambió nada."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Up to date"
+msgstr "Actualizado"
+
+#, fuzzy, qt-format
+msgctxt "updates|"
+msgid "%1. The computer may ask for the recovery key once after it: keep it at hand."
+msgstr "%1. Después, el equipo puede pedir la clave de recuperación una vez: tenla a mano."

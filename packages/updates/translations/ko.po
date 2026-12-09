@@ -106,3 +106,38 @@ msgstr "아직 설치되어 있어요. 이 릴리스에 문제가 있으면 다�
 msgctxt "updates|"
 msgid "Go back"
 msgstr "되돌리기"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Firmware"
+msgstr "펌웨어"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Install"
+msgstr "설치"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installing…"
+msgstr "설치하는 중…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installed. Some updates finish at the next restart; the computer may then ask for the recovery key once."
+msgstr "설치했습니다. 일부 업데이트는 다음 재시작 때 끝나며, 그때 컴퓨터가 복구 키를 한 번 요청할 수 있습니다."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "The update failed. Nothing changed."
+msgstr "업데이트에 실패했습니다. 바뀐 것은 없습니다."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Up to date"
+msgstr "최신 상태"
+
+#, fuzzy, qt-format
+msgctxt "updates|"
+msgid "%1. The computer may ask for the recovery key once after it: keep it at hand."
+msgstr "%1. 그 후 컴퓨터가 복구 키를 한 번 요청할 수 있으니 준비해 두세요."

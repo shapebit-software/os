@@ -106,3 +106,38 @@ msgstr "Всё ещё установлен: запусти его при сле�
 msgctxt "updates|"
 msgid "Go back"
 msgstr "Вернуться"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Firmware"
+msgstr "Прошивка"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Install"
+msgstr "Установить"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installing…"
+msgstr "Установка…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installed. Some updates finish at the next restart; the computer may then ask for the recovery key once."
+msgstr "Установлено. Некоторые обновления завершатся при следующем перезапуске; тогда компьютер может один раз запросить ключ восстановления."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "The update failed. Nothing changed."
+msgstr "Обновление не удалось. Ничего не изменилось."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Up to date"
+msgstr "Обновлений нет"
+
+#, fuzzy, qt-format
+msgctxt "updates|"
+msgid "%1. The computer may ask for the recovery key once after it: keep it at hand."
+msgstr "%1. После этого компьютер может один раз запросить ключ восстановления: держите его под рукой."

@@ -1,7 +1,7 @@
 // What updates add to the shell (packages/shell/quickshell/services/arrangement/Extension.qml),
 // which their package installs as the shell's extensions/updates.qml, with their
 // QML as the module qs.updates beside it: Settings > Updates, the running
-// system and its updates, and for the system menu, whether one waits for the
+// system and its updates, the firmware's (Firmware.qml), and for the system menu, whether one waits for the
 // restart.
 pragma Translator: "updates"
 import QtQuick
@@ -19,6 +19,9 @@ Extension {
             ...(OsUpdate.previous ? [{ label: qsTr("Previous release"),
               detail: qsTr("Still installed: start it at the next restart if this one has a problem; a later update comes back"),
               value: qsTr("Go back"), open: () => OsUpdate.goBack() }] : []),
+            Firmware.updates.length && !Firmware.installing
+                ? { label: qsTr("Firmware"), detail: Firmware.stateText, value: qsTr("Install"), open: () => Firmware.install() }
+                : { label: qsTr("Firmware"), detail: Firmware.stateText, kind: "info" },
         ] },
     ]
     provides: ({ "update-ready": () => OsUpdate.ready })

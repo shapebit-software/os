@@ -1,1 +1,3 @@
 enable os-update.timer
+# fwupd's daily refresh of the firmware updates' metadata, which Settings lists (Firmware.qml).
+enable fwupd-refresh.timer

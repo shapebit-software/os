@@ -22,6 +22,8 @@ Requires:       skopeo
 # boot entry (bootctl, in systemd).
 Requires:       cryptsetup
 Requires:       systemd
+# Firmware updates, which Settings lists and installs (Firmware.qml).
+Requires:       fwupd
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 

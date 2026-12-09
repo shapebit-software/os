@@ -1,2 +1,3 @@
 module qs.updates
 singleton OsUpdate OsUpdate.qml
+singleton Firmware Firmware.qml

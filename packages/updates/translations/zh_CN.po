@@ -106,3 +106,38 @@ msgstr "仍已安装：如果当前版本有问题，可在下次重新启动时
 msgctxt "updates|"
 msgid "Go back"
 msgstr "返回"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Firmware"
+msgstr "固件"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Install"
+msgstr "安装"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installing…"
+msgstr "正在安装…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installed. Some updates finish at the next restart; the computer may then ask for the recovery key once."
+msgstr "已安装。部分更新会在下次重启时完成；届时计算机可能会要求输入一次恢复密钥。"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "The update failed. Nothing changed."
+msgstr "更新失败。没有任何更改。"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Up to date"
+msgstr "已是最新"
+
+#, fuzzy, qt-format
+msgctxt "updates|"
+msgid "%1. The computer may ask for the recovery key once after it: keep it at hand."
+msgstr "%1。之后计算机可能会要求输入一次恢复密钥：请准备好。"

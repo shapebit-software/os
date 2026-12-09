@@ -106,3 +106,38 @@ msgstr "Още е инсталирано: стартирай го при сле�
 msgctxt "updates|"
 msgid "Go back"
 msgstr "Върни се"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Firmware"
+msgstr "Фърмуер"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Install"
+msgstr "Инсталиране"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installing…"
+msgstr "Инсталиране…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installed. Some updates finish at the next restart; the computer may then ask for the recovery key once."
+msgstr "Инсталирано. Някои обновления завършват при следващото рестартиране; тогава компютърът може веднъж да поиска ключа за възстановяване."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "The update failed. Nothing changed."
+msgstr "Обновяването не успя. Нищо не е променено."
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Up to date"
+msgstr "Актуално"
+
+#, fuzzy, qt-format
+msgctxt "updates|"
+msgid "%1. The computer may ask for the recovery key once after it: keep it at hand."
+msgstr "%1. След това компютърът може веднъж да поиска ключа за възстановяване: дръжте го под ръка."

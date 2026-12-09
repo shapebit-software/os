@@ -106,3 +106,38 @@ msgstr "まだインストールされています。このリリースに問題
 msgctxt "updates|"
 msgid "Go back"
 msgstr "戻す"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Firmware"
+msgstr "ファームウェア"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Install"
+msgstr "インストール"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installing…"
+msgstr "インストール中…"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Installed. Some updates finish at the next restart; the computer may then ask for the recovery key once."
+msgstr "インストールしました。一部の更新は次回の再起動で完了します。その際、回復キーを一度求められることがあります。"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "The update failed. Nothing changed."
+msgstr "更新に失敗しました。何も変更されていません。"
+
+#, fuzzy
+msgctxt "updates|"
+msgid "Up to date"
+msgstr "最新です"
+
+#, fuzzy, qt-format
+msgctxt "updates|"
+msgid "%1. The computer may ask for the recovery key once after it: keep it at hand."
+msgstr "%1。その後、回復キーを一度求められることがあります。手元に用意してください。"
