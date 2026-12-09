@@ -36,7 +36,8 @@ socket systemd passes, and Hyprland's answers.
 %make_install PREFIX=%{_prefix}
 # Its license's text in the crate, as a crate has it, from which the programs'
 # packages take it as they take each crate's.
-cp LICENSES/LGPL-3.0-or-later.txt %{buildroot}%{cargo_registry}/plumbing-*/LICENSE
+# A glob names only what exists: the crate's folder, not its LICENSE yet.
+for crate in %{buildroot}%{cargo_registry}/plumbing-*/; do cp LICENSES/LGPL-3.0-or-later.txt "$crate/LICENSE"; done
 
 %files
 %license LICENSES/LGPL-3.0-or-later.txt
