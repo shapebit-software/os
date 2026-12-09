@@ -25,6 +25,8 @@ SHORTEST = float(os.environ.get("SKIP_SILENCE_SHORTEST", 0.8))
 PAUSE = float(os.environ.get("SKIP_SILENCE_PAUSE", 0.4))
 RATE = 16000
 FRAME = 0.02
+# How many frames levels() measures at once: a minute of sound.
+BLOCK = 3000
 # The voice must be this much louder than the noise (dB) for any of it to be
 # silence; and silence is under the noise plus this share of the difference.
 CONTRAST = 10
@@ -37,8 +39,14 @@ def levels(samples: numpy.ndarray) -> numpy.ndarray:
     """How loud each frame is, in dB, smoothed over five frames so that a click
     does not break a silence."""
     n = int(RATE * FRAME)
-    frames = samples[: len(samples) // n * n].reshape(-1, n).astype(numpy.float64) / 32768
-    loud = 20 * numpy.log10(numpy.sqrt((frames**2).mean(axis=1)) + 1e-9)
+    frames = samples[: len(samples) // n * n].reshape(-1, n)
+    # A block of frames at a time, so that an hour's recording needs a few
+    # megabytes more, not ten times its own size.
+    power = numpy.empty(len(frames))
+    for start in range(0, len(frames), BLOCK):
+        block = frames[start:start + BLOCK].astype(numpy.float32) / 32768
+        power[start:start + BLOCK] = numpy.einsum("ij,ij->i", block, block) / n
+    loud = 20 * numpy.log10(numpy.sqrt(power) + 1e-9)
     if len(loud) < 5:
         return loud
     padded = numpy.pad(loud, 2, mode="edge")
