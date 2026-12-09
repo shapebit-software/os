@@ -104,6 +104,16 @@ msgstr "ShapeBit, UEFI modunda başlayan ve TPM 2.0'ı olan bir makine gerektiri
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot'ta anahtar yok. Bilgisayarın donanım yazılımı ayarlarında fabrika anahtarlarını geri yükleyin, ardından bu sürücüden yeniden başlatın."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot kapalı. Bilgisayarın donanım yazılımı ayarlarında açın, ardından bu sürücüden yeniden başlatın."
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "Disk bulunamadı."
 

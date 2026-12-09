@@ -104,6 +104,16 @@ msgstr "ShapeBit 需要一台以 UEFI 模式启动并带有 TPM 2.0 的电脑。
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "安全启动没有密钥。请在电脑的固件设置中恢复出厂密钥，然后再次从此驱动器启动。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "安全启动已关闭。请在电脑的固件设置中将其打开，然后再次从此驱动器启动。"
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "未找到磁盘。"
 

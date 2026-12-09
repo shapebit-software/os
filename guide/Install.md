@@ -70,7 +70,10 @@ Virtual machines don't need a USB drive: attach the installer as a disk.
 
 In the PC's firmware settings (often **F2**, **Del**, or **F10** at power-on):
 
-- Leave **Secure Boot** on.
+- Leave **Secure Boot** on: ShapeBit doesn't install without it, because
+  it's what lets the disk unlock by itself safely. If the settings say its
+  keys are cleared, or that it's in *Setup Mode*, restore the factory keys
+  (often **Restore Factory Keys** or **Install default Secure Boot keys**).
 - If you see an option for Microsoft's **third-party UEFI certificate**
   ("Allow Microsoft 3rd Party UEFI CA"), turn it on. Some Windows PCs turn it
   off by default.

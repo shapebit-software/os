@@ -104,11 +104,10 @@ private:
 
     void validate()
     {
-        const QVariantMap capabilities = m_engine->capabilities();
-        if (!capabilities.value(QStringLiteral("uefi")).toBool())
-            throw Failure{QStringLiteral("no-uefi"), QStringLiteral("This machine did not start in UEFI mode")};
-        if (!capabilities.value(QStringLiteral("tpm2")).toBool() || !QFile::exists(pcrPublicKey))
-            throw Failure{QStringLiteral("no-tpm2"), QStringLiteral("This machine has no usable TPM 2.0")};
+        // Again, as the firmware may have changed since the plan was set.
+        checkMachine(m_engine->capabilities());
+        if (!QFile::exists(pcrPublicKey))
+            throw Failure{QStringLiteral("no-pcr-key"), QStringLiteral("The medium has no PCR public key")};
         resolve();
 
         const QSettings settings(configuration, QSettings::IniFormat);

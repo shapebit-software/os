@@ -19,8 +19,10 @@ SimulatedEngine::SimulatedEngine(QObject *parent) : Engine(parent)
 
 QVariantMap SimulatedEngine::capabilities()
 {
-    return {{QStringLiteral("uefi"), true}, {QStringLiteral("secureBoot"), true},
-            {QStringLiteral("setupMode"), false}, {QStringLiteral("tpm2"), true},
+    // INSTALLER_SIMULATE_SECURE_BOOT: off, or setup for Setup Mode.
+    const QByteArray secureBoot = qgetenv("INSTALLER_SIMULATE_SECURE_BOOT");
+    return {{QStringLiteral("uefi"), true}, {QStringLiteral("secureBoot"), secureBoot.isEmpty()},
+            {QStringLiteral("setupMode"), secureBoot == "setup"}, {QStringLiteral("tpm2"), true},
             {QStringLiteral("locales"), QStringList{QStringLiteral("de_DE.UTF-8"), QStringLiteral("en_GB.UTF-8"),
                                                     QStringLiteral("en_US.UTF-8"), QStringLiteral("pl_PL.UTF-8")}}};
 }

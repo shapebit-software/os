@@ -2,9 +2,28 @@
 // disks; SimulatedEngine fakes them for UI development and tests.
 #pragma once
 
+#include "command.h"
 #include "disks.h"
 
 #include <QObject>
+
+// Checks that the machine can keep the disk's key in its TPM: UEFI, Secure
+// Boot on with the firmware's keys (not in Setup Mode), and a TPM 2.0.
+// Without Secure Boot, anything could start and ask the TPM for the key.
+// Throws Failure.
+inline void checkMachine(const QVariantMap &capabilities)
+{
+    const auto has = [&capabilities](const char *name) { return capabilities.value(QLatin1String(name)).toBool(); };
+    if (!has("uefi"))
+        throw Failure{QStringLiteral("no-uefi"), QStringLiteral("This machine did not start in UEFI mode")};
+    // Setup Mode has no keys, so Secure Boot is off in it too.
+    if (has("setupMode"))
+        throw Failure{QStringLiteral("setup-mode"), QStringLiteral("Secure Boot has no keys: the firmware is in Setup Mode")};
+    if (!has("secureBoot"))
+        throw Failure{QStringLiteral("no-secure-boot"), QStringLiteral("Secure Boot is off")};
+    if (!has("tpm2"))
+        throw Failure{QStringLiteral("no-tpm2"), QStringLiteral("This machine has no usable TPM 2.0")};
+}
 
 struct Plan {
     QString disk; // Disk::id

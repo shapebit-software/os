@@ -104,6 +104,16 @@ msgstr "ShapeBit memerlukan mesin yang dimulai dalam mode UEFI dan memiliki TPM 
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot tidak memiliki kunci. Pulihkan kunci bawaan pabriknya di pengaturan firmware komputer, lalu mulai lagi dari drive ini."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot mati. Nyalakan di pengaturan firmware komputer, lalu mulai lagi dari drive ini."
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "Disk tidak ditemukan."
 

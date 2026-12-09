@@ -243,6 +243,32 @@ private slots:
         QCOMPARE(backend->phase(), Phase::completed);
     }
 
+    // Without Secure Boot the disk page says what to do, and installs nothing.
+    // Last: it restarts the backend on a machine without it.
+    void diskPageNeedsSecureBoot()
+    {
+        const auto restart = [this](const QByteArray &secureBoot) {
+            m_backend.kill();
+            m_backend.waitForFinished();
+            QTRY_VERIFY(!QDBusConnection::sessionBus().interface()->isServiceRegistered(Names::service));
+            QProcessEnvironment environment = m_backend.processEnvironment();
+            environment.insert("INSTALLER_SIMULATE_SECURE_BOOT", QString::fromLatin1(secureBoot));
+            m_backend.setProcessEnvironment(environment);
+            m_backend.start(INSTALLER_BACKEND, {"--simulate"});
+            QTRY_VERIFY(QDBusConnection::sessionBus().interface()->isServiceRegistered(Names::service));
+        };
+        const auto problem = [] {
+            QQmlApplicationEngine engine;
+            engine.loadFromModule("Installer", "DiskPage");
+            const QObject *disk = engine.rootObjects().value(0);
+            return disk && !disk->property("supported").toBool() ? disk->property("problem").toString() : QString();
+        };
+        restart("off");
+        QCOMPARE(problem(), "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again.");
+        restart("setup");
+        QVERIFY(problem().startsWith("Secure Boot has no keys."));
+    }
+
 private:
     QObject *page() const { return m_stack->property("currentItem").value<QObject *>(); }
     QString heading() const { return page()->property("heading").toString(); }

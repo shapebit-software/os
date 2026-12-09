@@ -30,6 +30,12 @@ installer-backend (root)  →  sfdisk, cryptsetup, bootc, systemd-cryptenroll, h
   identity again when it accepts the plan, when the user confirms, and
   immediately before it erases the disk.
 
+The backend installs only on a machine with UEFI, Secure Boot on with its
+keys (not in Setup Mode), and a TPM 2.0 (`checkMachine` in
+[engine.h](backend/engine.h)), when it accepts the plan and again before it
+erases the disk: PCR 7 records whether Secure Boot is on, and without it
+anything could start and ask the TPM for the disk's key.
+
 On the target disk the backend creates the [disk layout](#disk-layout). It
 installs the system from the archive on
 the medium with bootc, enrolls a recovery key and this machine's TPM2 (PCR 7

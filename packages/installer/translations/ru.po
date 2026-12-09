@@ -104,6 +104,16 @@ msgstr "ShapeBit нужен компьютер, который загружае�
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "В Secure Boot нет ключей. Восстановите заводские ключи в настройках прошивки компьютера, затем снова загрузитесь с этого накопителя."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot выключен. Включите его в настройках прошивки компьютера, затем снова загрузитесь с этого накопителя."
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "Диски не найдены."
 

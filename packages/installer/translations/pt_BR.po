@@ -104,6 +104,16 @@ msgstr "O ShapeBit precisa de uma máquina que inicie em modo UEFI e tenha um TP
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "O Secure Boot não tem chaves. Restaure as chaves de fábrica nas configurações do firmware do computador e inicie por esta unidade novamente."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "O Secure Boot está desativado. Ative-o nas configurações do firmware do computador e inicie por esta unidade novamente."
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "Nenhum disco encontrado."
 

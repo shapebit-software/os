@@ -8,7 +8,20 @@ Step {
     id: page
 
     property var selected: null
-    readonly property bool supported: Backend.capabilities.uefi === true && Backend.capabilities.tpm2 === true
+    // What keeps ShapeBit from installing on this machine, as the backend
+    // checks it (backend/engine.h); empty when nothing does. Secure Boot must
+    // be on, for the TPM to keep the disk's key from anything else that starts.
+    readonly property string problem: {
+        const machine = Backend.capabilities
+        if (machine.uefi !== true || machine.tpm2 !== true)
+            return qsTr("ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0.")
+        if (machine.setupMode === true)
+            return qsTr("Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again.")
+        if (machine.secureBoot !== true)
+            return qsTr("Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again.")
+        return ""
+    }
+    readonly property bool supported: problem === ""
 
     function size(disk) {
         const gb = disk.size / 1e9
@@ -33,13 +46,14 @@ Step {
     onSelectedChanged: understood.checked = false
 
     Text {
+        objectName: "machineProblem"
         visible: !page.supported
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
         horizontalAlignment: Text.AlignHCenter
         color: Theme.danger
         font.pixelSize: 13
-        text: qsTr("ShapeBit needs a machine that starts in UEFI mode and has a TPM 2.0.")
+        text: page.problem
     }
 
     Panel {

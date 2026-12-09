@@ -104,6 +104,16 @@ msgstr "ShapeBit には、UEFI モードで起動し、TPM 2.0 を搭載した�
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "セキュアブートに鍵がありません。コンピューターのファームウェア設定で工場出荷時の鍵を復元してから、このドライブからもう一度起動してください。"
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "セキュアブートがオフです。コンピューターのファームウェア設定でオンにしてから、このドライブからもう一度起動してください。"
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "ディスクが見つかりません。"
 

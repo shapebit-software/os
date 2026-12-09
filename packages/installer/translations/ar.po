@@ -104,6 +104,16 @@ msgstr "يحتاج ShapeBit إلى جهاز يُقلع في وضع UEFI ويحت
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "لا يحتوي Secure Boot على مفاتيح. استعد مفاتيحه الافتراضية من إعدادات البرنامج الثابت للكمبيوتر، ثم ابدأ من هذا المحرك مرة أخرى."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot معطّل. شغّله من إعدادات البرنامج الثابت للكمبيوتر، ثم ابدأ من هذا المحرك مرة أخرى."
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "لم يُعثر على أقراص."
 

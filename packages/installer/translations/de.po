@@ -104,6 +104,16 @@ msgstr "ShapeBit braucht ein Gerät, das im UEFI-Modus startet und ein TPM 2.0 h
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot hat keine Schlüssel. Stellen Sie in den Firmware-Einstellungen des Computers die Werksschlüssel wieder her und starten Sie dann erneut von diesem Laufwerk."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "Secure Boot ist aus. Schalten Sie es in den Firmware-Einstellungen des Computers ein und starten Sie dann erneut von diesem Laufwerk."
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "Keine Datenträger gefunden."
 

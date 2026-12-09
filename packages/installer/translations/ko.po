@@ -104,6 +104,16 @@ msgstr "ShapeBit에는 UEFI 모드로 시작하고 TPM 2.0이 있는 컴퓨터�
 
 #, fuzzy
 msgctxt "DiskPage|"
+msgid "Secure Boot has no keys. Restore its factory keys in the computer's firmware settings, then start from this drive again."
+msgstr "보안 부팅에 키가 없습니다. 컴퓨터의 펌웨어 설정에서 공장 기본 키를 복원한 다음 이 드라이브로 다시 시작하세요."
+
+#, fuzzy
+msgctxt "DiskPage|"
+msgid "Secure Boot is off. Turn it on in the computer's firmware settings, then start from this drive again."
+msgstr "보안 부팅이 꺼져 있습니다. 컴퓨터의 펌웨어 설정에서 켠 다음 이 드라이브로 다시 시작하세요."
+
+#, fuzzy
+msgctxt "DiskPage|"
 msgid "No disks found."
 msgstr "디스크를 찾을 수 없어요."
 

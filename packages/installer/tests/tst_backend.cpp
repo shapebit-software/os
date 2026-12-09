@@ -121,6 +121,38 @@ private slots:
         QCOMPARE(plan.diskSize, 512110190592);
     }
 
+    // Without Secure Boot, anything could start and ask the TPM for the key.
+    void needsSecureBootAndATpm()
+    {
+        const QVariantMap good{{"uefi", true}, {"secureBoot", true}, {"setupMode", false}, {"tpm2", true}};
+        const auto check = [&](const char *name, bool value) {
+            QVariantMap capabilities = good;
+            capabilities.insert(name, value);
+            return code([&] { checkMachine(capabilities); });
+        };
+        QCOMPARE(code([&] { checkMachine(good); }), "ok");
+        QCOMPARE(check("uefi", false), "no-uefi");
+        QCOMPARE(check("secureBoot", false), "no-secure-boot");
+        QCOMPARE(check("tpm2", false), "no-tpm2");
+        // Setup Mode turns Secure Boot off; it says why.
+        QVariantMap setup = good;
+        setup.insert("secureBoot", false);
+        setup.insert("setupMode", true);
+        QCOMPARE(code([&] { checkMachine(setup); }), "setup-mode");
+    }
+
+    void refusesAPlanWithoutSecureBoot()
+    {
+        qputenv("INSTALLER_SIMULATE_SECURE_BOOT", "off");
+        SimulatedEngine engine;
+        Installer installer(&engine);
+        installer.SetPlan({{"disk", goodDisk}, {"userName", "dev"}});
+        sendPassword(installer, "secret");
+        installer.Install(goodDisk); // Refused: no plan.
+        qunsetenv("INSTALLER_SIMULATE_SECURE_BOOT");
+        QCOMPARE(installer.phase(), Phase::idle);
+    }
+
     void validatesSettings()
     {
         const QList<Disk> disks = parseDisks(lsblk);

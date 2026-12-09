@@ -129,6 +129,7 @@ void Installer::SetPlan(const QVariantMap &plan)
     closeSecret();
     m_planned = false;
     try {
+        checkMachine(m_engine->capabilities());
         m_plan = validatePlan(plan, m_engine->disks());
         m_planned = true;
         setPhase(Phase::idle);
