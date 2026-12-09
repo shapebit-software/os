@@ -21,6 +21,11 @@ UEFI Secure Boot → Fedora's shim (signed by Microsoft) → systemd-boot, signe
   the EFI System Partition, which holds no secrets.
 - The command line is machine-independent, as a UKI can't carry per-machine
   arguments: the root is found by its GPT type ([20-root.toml](kargs/20-root.toml)).
+- The initrd holds only what starts ShapeBit from its own disk
+  ([initrd.conf](initrd.conf)): no network boot, remote or virtual disks,
+  LVM, RAID, Clevis, FIDO2, or smart cards, nor NVIDIA's drivers and their
+  firmware, which the system loads later. That halves each UKI, of which the
+  ESP holds up to three and the medium two.
 
 ## Unlocking the disk
 

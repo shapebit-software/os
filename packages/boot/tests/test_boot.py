@@ -105,6 +105,13 @@ def test_nvpcrs_are_initialized(sh):
     assert all(row[-1] != "-" for row in rows), rows
 
 
+def test_the_initrd_holds_only_what_starts_from_the_local_disk(sh):
+    # initrd.conf: no network, remote disks, or NVIDIA firmware.
+    contents = sh("lsinitrd /usr/lib/modules/$(uname -r)/initramfs.img")
+    assert "NetworkManager" not in contents and "firmware/nvidia" not in contents
+    assert "disk-keys" in contents and "systemd-cryptsetup" in contents
+
+
 def test_disk_keys_ran_in_the_initrd(sh):
     assert "Finished disk-keys.service" in sh("journalctl -b -o cat -u disk-keys.service")
 

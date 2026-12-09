@@ -25,7 +25,8 @@ install: ## Install into DESTDIR
 	# disk-keys, which dracut puts in the initrd.
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/module-setup.sh disk-keys/disk-keys
 	install -Dm644 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/disk-keys.service
-	# systemd's NvPCRs, which only the initrd initializes.
+	# What the initrd holds, and systemd's NvPCRs, which only it initializes.
+	install -Dm644 initrd.conf $(usr)/lib/dracut/dracut.conf.d/90-initrd.conf
 	install -Dm755 nvpcr/module-setup.sh $(usr)/lib/dracut/modules.d/90nvpcr/module-setup.sh
 	install -Dm644 setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
 	install -Dm755 esp-shim $(usr)/libexec/esp-shim
