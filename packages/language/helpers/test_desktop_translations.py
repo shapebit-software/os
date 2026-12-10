@@ -64,7 +64,7 @@ def test_a_helper_follows_the_language_chosen_while_it_runs(tmp_path):
     folder = tmp_path / "locale" / "pl" / "LC_MESSAGES"
     folder.mkdir(parents=True)
     (tmp_path / "pl.po").write_text(CATALOG)
-    subprocess.run(["msgfmt", "-o", folder / "demo.mo", tmp_path / "pl.po"], check=True)
+    subprocess.run(["msgfmt", "-o", folder / "shapebit-demo.mo", tmp_path / "pl.po"], check=True)
     config = tmp_path / "config"
     translator = Translator("demo", tmp_path / "locale", {"XDG_CONFIG_HOME": str(config), "LANG": "en_US.UTF-8"})
     assert translator.gettext("Remove {name}") == "Remove {name}"

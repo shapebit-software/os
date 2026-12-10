@@ -108,8 +108,9 @@ while read -r name version; do
   if [ -z "$texts" ]; then echo "error: the crate $crate has no license text" >&2; exit 1; fi
   install -Dm644 -t $licenses/$crate $texts
 done <cargo-vendor.txt
+%find_lang %{name}
 
-%files
+%files -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/LGPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
@@ -124,7 +125,6 @@ done <cargo-vendor.txt
 %{_userunitdir}/sockets.target.wants/assistant.socket
 %{_libexecdir}/shapebit/assistant
 %{_datadir}/shapebit/assistant/
-%{_datadir}/shapebit/locale/*/LC_MESSAGES/assistant.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt

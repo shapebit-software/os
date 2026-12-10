@@ -1,5 +1,6 @@
 // A program's words in the person's language: gettext's .mo catalogs, from
-// /usr/share/shapebit/locale/<lang>/LC_MESSAGES/<domain>.mo, as
+// /usr/share/locale/<lang>/LC_MESSAGES/shapebit-<package>.mo, the domain named
+// as the package's RPM, as
 // desktop_translations (packages/language) reads them for the Python helpers.
 //
 // The language is the one Settings chose, read from its language.conf at each
@@ -11,7 +12,9 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-const LOCALE: &str = "/usr/share/shapebit/locale";
+const LOCALE: &str = "/usr/share/locale";
+// A package's domain: its RPM's name.
+const PREFIX: &str = "shapebit-";
 const SYSTEM: &str = "/etc/locale.conf";
 // Where gettext looks, first first.
 const KEYS: [&str; 4] = ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"];
@@ -157,15 +160,15 @@ pub struct Translator {
 }
 
 impl Translator {
-    /// The installed catalogs of DOMAIN.
-    pub fn new(domain: &str) -> Self {
-        Translator::from(domain, Path::new(LOCALE), Path::new(SYSTEM))
+    /// The installed catalogs of PACKAGE.
+    pub fn new(package: &str) -> Self {
+        Translator::from(package, Path::new(LOCALE), Path::new(SYSTEM))
     }
 
-    /// Catalogs in FOLDER, with SYSTEM as the system's language.
-    pub fn from(domain: &str, folder: &Path, system: &Path) -> Self {
+    /// PACKAGE's catalogs in FOLDER, with SYSTEM as the system's language.
+    pub fn from(package: &str, folder: &Path, system: &Path) -> Self {
         Translator {
-            domain: domain.to_string(),
+            domain: format!("{PREFIX}{package}"),
             folder: folder.to_path_buf(),
             system: system.to_path_buf(),
             loaded: Mutex::default(),
@@ -304,7 +307,7 @@ mod tests {
             ("Remove {name}", "Usuń {name}"),
             ("{n} file\0{n} files", "{n} plik\0{n} pliki\0{n} plików"),
         ];
-        std::fs::write(catalogs.join("demo.mo"), mo(&entries)).unwrap();
+        std::fs::write(catalogs.join("shapebit-demo.mo"), mo(&entries)).unwrap();
         let config = root.join("config");
         let translator = Translator::from("demo", &root.join("locale"), Path::new("/nonexistent"));
         let signed_in = environment(&[("XDG_CONFIG_HOME", config.to_str().unwrap()), ("LANG", "en_US.UTF-8")]);

@@ -60,8 +60,9 @@ default apps, and Distrobox's image.
 
 %install
 %make_install FEDORA=%{fedora}
+%find_lang %{name}
 
-%files
+%files -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %{_userunitdir}/app-update.service

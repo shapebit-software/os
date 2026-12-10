@@ -55,7 +55,8 @@ install-shell:
 
 # Its words in each language, compiled, drafts included
 # (packages/language/README.md): for the shell, as Qt's NAME.qm, and for its
-# helpers, as gettext's NAME.mo, from the same catalogs.
+# helpers, as gettext's shapebit-NAME.mo in the system's locale folder, the
+# domain named as the package's RPM, which the spec's %find_lang finds.
 CONVERTED += $(if $(wildcard po/*.po),po/*.po)
 install-translations:
 	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
@@ -64,8 +65,8 @@ install-translations:
 
 install-gettext:
 	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
-	  install -d $(data)/locale/$$l/LC_MESSAGES; \
-	  msgfmt --use-fuzzy -o $(data)/locale/$$l/LC_MESSAGES/$(NAME).mo $$po; done
+	  install -d $(share)/locale/$$l/LC_MESSAGES; \
+	  msgfmt --use-fuzzy -o $(share)/locale/$$l/LC_MESSAGES/shapebit-$(NAME).mo $$po; done
 
 # Its Rust programs (Cargo.toml), built offline with Fedora's crates
 # (.cargo/config.toml) into CARGO_TARGET_DIR, with CARGO_FLAGS, such as the

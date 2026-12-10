@@ -304,9 +304,10 @@ def status(packages):
 
 def spec_problems(package):
     """The compiled catalogs that a package's spec does not list: its .qm if
-    its catalog has QML's messages, which have a context, its .mo if it has
-    its helpers', which have none; a spec that owns all of %{_datadir}/shapebit/
-    lists them. A login screen theme keeps its .qm in its own folder, which
+    its catalog has QML's messages, which have a context, which a spec that
+    owns all of %{_datadir}/shapebit/ lists; its .mo if it has its helpers',
+    which have none, in the system's locale folder, which %find_lang finds and
+    %files -f takes. A login screen theme keeps its .qm in its own folder, which
     its metadata.desktop names (TranslationsDirectory), and SDDM loads it; a
     CMake program compiles its catalogs into itself (qt_add_lrelease)."""
     messages = [m for po in (package / "po").glob("*.po") for m in entries(po.read_text())]
@@ -316,16 +317,15 @@ def spec_problems(package):
     if not (package / f"{name}.spec").exists():
         return []
     spec = (package / f"{name}.spec").read_text()
-    if any(line.strip() in ("%{_datadir}/shapebit/", "%{_datadir}/shapebit") for line in spec.splitlines()):
-        return []
+    owns_all = any(line.strip() in ("%{_datadir}/shapebit/", "%{_datadir}/shapebit") for line in spec.splitlines())
     wanted = []
     own_place = (any("TranslationsDirectory=" in path.read_text() for path in package.rglob("metadata.desktop"))
                  or any("qt_add_lrelease" in path.read_text() for path in package.rglob("CMakeLists.txt")))
-    if any("msgctxt" in m for m in messages) and not own_place:
+    if any("msgctxt" in m for m in messages) and not own_place and not owns_all:
         wanted.append(f"%{{_datadir}}/shapebit/translations/*/{name}.qm")
     if any("msgctxt" not in m for m in messages):
-        wanted.append(f"%{{_datadir}}/shapebit/locale/*/LC_MESSAGES/{name}.mo")
-    return [f"packages/{name}/{name}.spec: %files does not list {w}" for w in wanted if w not in spec]
+        wanted += ["%find_lang %{name}", "-f %{name}.lang"]
+    return [f"packages/{name}/{name}.spec: does not have {w}" for w in wanted if w not in spec]
 
 
 def check(packages):

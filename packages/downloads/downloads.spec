@@ -39,14 +39,14 @@ extension qs.downloads.
 
 %install
 %make_install
+%find_lang %{name}
 
-%files
+%files -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %{_userunitdir}/downloads.service
 %{_userunitdir}/graphical-session.target.wants/
 %{_libexecdir}/shapebit/
-%{_datadir}/shapebit/locale/*/LC_MESSAGES/downloads.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt

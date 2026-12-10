@@ -34,8 +34,9 @@ installed before they are downloaded.
 
 %install
 %make_install
+%find_lang %{name}
 
-%files
+%files -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %{_prefix}/lib/tmpfiles.d/extras.conf

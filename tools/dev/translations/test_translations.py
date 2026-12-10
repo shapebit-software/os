@@ -229,9 +229,10 @@ def test_a_spec_lists_the_catalogs_its_package_compiles(tmp_path):
     (package / "po" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n\nmsgid "Remove"\nmsgstr ""\n')
     (package / "demo.spec").write_text("%files\n%{_datadir}/shapebit/shell/demo/\n")
     assert translations.spec_problems(package) == [
-        "packages/demo/demo.spec: %files does not list %{_datadir}/shapebit/translations/*/demo.qm",
-        "packages/demo/demo.spec: %files does not list %{_datadir}/shapebit/locale/*/LC_MESSAGES/demo.mo"]
-    (package / "demo.spec").write_text("%files\n%{_datadir}/shapebit/\n")
+        "packages/demo/demo.spec: does not have %{_datadir}/shapebit/translations/*/demo.qm",
+        "packages/demo/demo.spec: does not have %find_lang %{name}",
+        "packages/demo/demo.spec: does not have -f %{name}.lang"]
+    (package / "demo.spec").write_text("%install\n%find_lang %{name}\n%files -f %{name}.lang\n%{_datadir}/shapebit/\n")
     assert translations.spec_problems(package) == []
 
 

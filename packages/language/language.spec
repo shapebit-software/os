@@ -69,7 +69,6 @@ extension qs.language.
 %{_prefix}/lib64/qt6/qml/Translations/
 %dir %{_datadir}/shapebit/translations/
 %pycached %{python3_sitelib}/desktop_translations.py
-%dir %{_datadir}/shapebit/locale/
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt

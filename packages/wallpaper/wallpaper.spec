@@ -59,6 +59,7 @@ installer's medium have the wallpapers without the shell.
 
 %install
 %make_install
+%find_lang %{name}
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt
@@ -70,12 +71,11 @@ installer's medium have the wallpapers without the shell.
 %{_prefix}/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf
 %{_prefix}/lib/tmpfiles.d/wallpaper.conf
 
-%files shell
+%files shell -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %{_datadir}/shapebit/shell/wallpaper/
 %{_datadir}/shapebit/shell/extensions/wallpaper.qml
-%{_datadir}/shapebit/locale/*/LC_MESSAGES/wallpaper.mo
 %{_datadir}/shapebit/translations/*/wallpaper.qm
 %{_libexecdir}/shapebit/wallpaper-import
 %{_libexecdir}/shapebit/wallpaper/

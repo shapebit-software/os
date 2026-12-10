@@ -155,13 +155,9 @@ _("Remove {name}").format(name=name)
 ```
 
 The package requires `shapebit-language` and installs each catalog, compiled,
-as `/usr/share/shapebit/locale/LANGUAGE/LC_MESSAGES/NAME.mo`:
-
-```make
-	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
-	  install -d $(usr)/share/shapebit/locale/$$l/LC_MESSAGES; \
-	  msgfmt --use-fuzzy -o $(usr)/share/shapebit/locale/$$l/LC_MESSAGES/NAME.mo $$po; done
-```
+as `/usr/share/locale/LANGUAGE/LC_MESSAGES/shapebit-NAME.mo`, its domain named
+as its RPM (plumbing's `install-gettext`); its spec lists them with
+`%find_lang %{name}` and `%files -f %{name}.lang`.
 
 A Rust service marks its messages `tr()` and reads the same catalogs the same
 way, with [plumbing](../plumbing/src/translations.rs)'s reader.

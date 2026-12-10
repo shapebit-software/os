@@ -1,5 +1,6 @@
 """The desktop's helpers in the person's language: their catalogs, gettext's
-.mo files, from /usr/share/shapebit/locale/<lang>/LC_MESSAGES/<package>.mo.
+.mo files, from /usr/share/locale/<lang>/LC_MESSAGES/shapebit-<package>.mo,
+the domain named as the package's RPM.
 
     from desktop_translations import Translator
     _ = Translator("assistant").gettext
@@ -17,7 +18,9 @@ import pathlib
 
 __all__ = ["Translator", "languages"]
 
-LOCALE = pathlib.Path("/usr/share/shapebit/locale")
+LOCALE = pathlib.Path("/usr/share/locale")
+# A package's domain: its RPM's name.
+PREFIX = "shapebit-"
 # Where gettext looks, first first.
 KEYS = ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG")
 SYSTEM = pathlib.Path("/etc/locale.conf")
@@ -68,8 +71,8 @@ def languages(environment=None):
 class Translator:
     """A package's messages, in the language of the moment."""
 
-    def __init__(self, domain, folder=LOCALE, environment=None):
-        self.domain, self.folder, self.environment = domain, folder, environment
+    def __init__(self, package, folder=LOCALE, environment=None):
+        self.domain, self.folder, self.environment = PREFIX + package, folder, environment
         self.loaded = {}
 
     def current(self):

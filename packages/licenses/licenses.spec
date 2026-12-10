@@ -70,11 +70,11 @@ python3 notices/collect.py %{buildroot} %{cache}
  find . -mindepth 1 -maxdepth 1 -type d ! -name shapebit | sed 's|^\.|%%dir %{_datadir}/licenses|'
  find . -mindepth 2 -type d ! -path './shapebit*' | sed 's|^\.|%%dir %{_datadir}/licenses|'
  find . -type f ! -path './shapebit/*' | sed 's|^\.|%%license %{_datadir}/licenses|') >notices.files
+%find_lang %{name}
 
-%files -f notices.files
+%files -f notices.files -f %{name}.lang
 %license own/*
 %{_libexecdir}/shapebit/licenses
-%{_datadir}/shapebit/locale/*/LC_MESSAGES/licenses.mo
 
 %files shell
 %license own/GPL-3.0-or-later.txt

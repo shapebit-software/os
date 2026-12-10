@@ -49,6 +49,7 @@ without the shell.
 
 %install
 %make_install
+%find_lang %{name}
 
 %files
 %license LICENSES/LGPL-3.0-or-later.txt
@@ -56,11 +57,10 @@ without the shell.
 %{_prefix}/lib64/qt6/qml/Themes/
 %{_prefix}/lib/environment.d/60-themes.conf
 
-%files shell
+%files shell -f %{name}.lang
 %license LICENSES/LGPL-3.0-or-later.txt
 %{_datadir}/shapebit/shell/themes/
 %{_datadir}/shapebit/shell/extensions/themes.qml
-%{_datadir}/shapebit/locale/*/LC_MESSAGES/themes.mo
 %{_datadir}/shapebit/translations/*/themes.qm
 %{_libexecdir}/shapebit/theme-import
 %{_libexecdir}/shapebit/themes/
