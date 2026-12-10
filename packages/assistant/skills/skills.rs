@@ -1,7 +1,7 @@
 // Skills: instructions the model reads only when a request needs them, such
 // as how to write a longer text, so the prompt every request sends stays
 // short. The prompt lists each skill's name and description; the model reads
-// one with the use_skill action (actions/actions.rs).
+// one with the use_skill action (actions/reading.rs).
 //
 // A skill is a Markdown file with a header:
 //

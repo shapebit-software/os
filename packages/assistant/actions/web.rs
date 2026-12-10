@@ -1,4 +1,4 @@
-// The web, for the assistant's actions (actions.rs): a page's main text
+// The web, for the assistant's actions (reading.rs): a page's main text
 // (html.rs), and Wikipedia's articles. No page's JavaScript runs: a page that
 // needs it says so, and the person's browser can open it.
 //
