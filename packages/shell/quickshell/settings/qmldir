@@ -1,4 +1,7 @@
 module qs.settings
+AccentSwatches AccentSwatches.qml
+SettingsGaps SettingsGaps.qml
 SettingsRow SettingsRow.qml
+SettingsValue SettingsValue.qml
 SettingsWindow SettingsWindow.qml
 ShellEditor ShellEditor.qml

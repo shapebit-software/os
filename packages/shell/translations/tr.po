@@ -203,22 +203,27 @@ msgid "Fill behind its items"
 msgstr "Öğelerinin arkasındaki dolgu"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Tight"
 msgstr "Sıkı"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Normal"
 msgstr "Normal"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Wide"
 msgstr "Geniş"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
+msgid "Custom"
+msgstr "Özel"
+
+#, fuzzy
+msgctxt "AccentSwatches|"
 msgid "Custom"
 msgstr "Özel"
 
@@ -233,22 +238,22 @@ msgid "Reset %1"
 msgstr "%1 sıfırla"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Smaller gaps"
 msgstr "Daha küçük boşluklar"
 
 #, fuzzy, qt-format
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "%1 px"
 msgstr "%1 px"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Larger gaps"
 msgstr "Daha büyük boşluklar"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "AccentSwatches|"
 msgid "Custom accent hue"
 msgstr "Özel vurgu tonu"
 

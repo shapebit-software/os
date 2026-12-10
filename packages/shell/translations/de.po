@@ -203,22 +203,27 @@ msgid "Fill behind its items"
 msgstr "Füllung hinter ihren Elementen"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Tight"
 msgstr "Eng"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Normal"
 msgstr "Normal"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Wide"
 msgstr "Weit"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
+msgid "Custom"
+msgstr "Eigene"
+
+#, fuzzy
+msgctxt "AccentSwatches|"
 msgid "Custom"
 msgstr "Eigene"
 
@@ -233,22 +238,22 @@ msgid "Reset %1"
 msgstr "%1 zurücksetzen"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Smaller gaps"
 msgstr "Kleinere Abstände"
 
 #, fuzzy, qt-format
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "%1 px"
 msgstr "%1 px"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "SettingsGaps|"
 msgid "Larger gaps"
 msgstr "Größere Abstände"
 
 #, fuzzy
-msgctxt "SettingsRow|"
+msgctxt "AccentSwatches|"
 msgid "Custom accent hue"
 msgstr "Eigener Akzentfarbton"
 
