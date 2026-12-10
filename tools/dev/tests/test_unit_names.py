@@ -78,6 +78,8 @@ def test_every_unit_is_named_as_installed():
             text = (ROOT / path).read_text()
         except (UnicodeDecodeError, IsADirectoryError):
             continue
+        if not any(suffix in text for suffix in SUFFIXES):
+            continue
         problems += [f"{name}: {unit}" for unit in sorted(set(plain_names(text, found, sources)))]
     assert not problems, "units named without shapebit-:\n" + "\n".join(problems)
 
