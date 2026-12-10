@@ -43,7 +43,7 @@ Requires:       shapebit-shell = %{version}-%{release}
 Requires:       python3
 Requires:       python3-jsonschema
 Requires:       python3-pillow
-# The clips of transitions and the videos of states (ShapeBit/Wallpaper/Clip.qml,
+# The clips of transitions and the videos of states (qml-library/ShapeBit/Wallpaper/Clip.qml,
 # Loop.qml), WebM; and animations, WebP.
 Requires:       qt6-qtmultimedia
 Requires:       qt6-qtimageformats

@@ -4,7 +4,7 @@
 
 NAME := language
 # The module's sources, installed as the plugin they build (conformance).
-CONVERTED := ShapeBit/Translations/translations.cpp ShapeBit/Translations/translations.hpp
+CONVERTED := qml-library/ShapeBit/Translations/translations.cpp qml-library/ShapeBit/Translations/translations.hpp
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 qml   := $(usr)/lib64/qt6/qml/ShapeBit/Translations
@@ -13,7 +13,7 @@ BUILD ?= build
 .PHONY: build
 
 build: ## Build the module into BUILD/ShapeBit/Translations
-	cmake -S ShapeBit/Translations -B $(BUILD) -DCMAKE_BUILD_TYPE=RelWithDebInfo
+	cmake -S qml-library/ShapeBit/Translations -B $(BUILD) -DCMAKE_BUILD_TYPE=RelWithDebInfo
 	cmake --build $(BUILD)
 
 install: build install-shell-extension install-translations ## Install into DESTDIR

@@ -169,6 +169,18 @@ def test_a_spec_is_a_packages_or_a_recipes():
     assert wrong == []
 
 
+def test_a_shared_qml_module_is_in_its_packages_qml_library_folder():
+    """A module that other packages import, ShapeBit.NAME, is in
+    qml-library/ShapeBit/NAME/, the folders Qt finds it by (packages/README.md)."""
+    wrong = []
+    for path in files():
+        if path.name == "qmldir" and path.parts[0] == "packages":
+            module = re.search(r"^module (ShapeBit\.\w+)$", (ROOT / path).read_text(), re.M)
+            if module and path.parts[2:-1] != ("qml-library", *module[1].split(".")):
+                wrong.append(str(path))
+    assert wrong == []
+
+
 def test_a_qml_file_imports_its_module_for_the_types_of_its_other_folders():
     """A QML file of a module's root sees the types of the root; a file of
     one of its folders, which the qmldir lists, sees none of the module's,

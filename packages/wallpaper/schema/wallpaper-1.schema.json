@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/shapebit-software/os/main/packages/wallpaper/schema/wallpaper-1.schema.json",
   "title": "ShapeBit adaptive wallpaper",
-  "description": "wallpaper.json: an adaptive wallpaper, a folder of pictures that show by the season, the time of day, and the place. The OS shows the state that fits best (packages/wallpaper/ShapeBit/Wallpaper/adaptive.js).",
+  "description": "wallpaper.json: an adaptive wallpaper, a folder of pictures that show by the season, the time of day, and the place. The OS shows the state that fits best (packages/wallpaper/qml-library/ShapeBit/Wallpaper/adaptive.js).",
   "type": "object",
   "required": [
     "version",

@@ -2,7 +2,7 @@
 
 The shell in each person's language, and the settings of language: the
 package `shapebit-language`, the QML module `Translations`
-([Translations/](ShapeBit/Translations/)), which loads every package's catalog for
+([Translations/](qml-library/ShapeBit/Translations/)), which loads every package's catalog for
 the language into the shell and switches it at once, and the folder the
 catalogs are in; and `shapebit-language-shell`, the shell extension
 ([shell-extension/](shell-extension/extension.qml)): the input language on the bars, the keyboard

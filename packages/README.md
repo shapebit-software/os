@@ -40,6 +40,10 @@ capture's `camera/` and `silence/`; speech's `hearing/` and `engine/`.
 A package that is a single part, such as identity, stays flat, and no
 folder holds a single file.
 
+A QML module that other packages import, such as Themes, is in its package's
+`qml-library/`, in the folders Qt finds it by (`qml-library/ShapeBit/Themes/`),
+so that `qml-library/` is the folder to import from.
+
 What a package adds to the shell is always in its `shell-extension/`, even when that is
 all the package is, such as the clock: its QML module, `extension.qml`, and
 its `defaults.json`. Where the package has a `NAME-shell` subpackage, `shell-extension/`

@@ -247,7 +247,7 @@ TESTS := $(if $(PACKAGE),$(SCOPE),$(wildcard packages/*/*.spec) $(patsubst %/,%,
 TESTS := $(patsubst %/,%,$(dir $(filter %.spec,$(TESTS)))) $(filter-out %.spec,$(TESTS))
 junit = --junitxml=$(BUILD)/results/$(shell date -u +%Y%m%dT%H%M%SZ)-$1/junit.xml
 # The installer's CTest tests labelled $1.
-ctest = cmake -S packages/installer -DQML_MODULE_PATHS="$(abspath packages/themes);$(abspath packages/wallpaper)" -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
+ctest = cmake -S packages/installer -DQML_MODULE_PATHS="$(abspath packages/themes/qml-library);$(abspath packages/wallpaper/qml-library)" -B $(BUILD)/tests/installer -G Ninja && cmake --build $(BUILD)/tests/installer && \
   ctest --test-dir $(BUILD)/tests/installer -L $1 --output-on-failure
 # The system tests, on the machine that --machine says; each file's marker
 # says which machine it runs on.

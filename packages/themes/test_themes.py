@@ -67,7 +67,7 @@ def test_builtin_themes_are_themes_as_the_schema_says():
 
 
 def test_the_schema_names_the_roles_that_qml_declares():
-    declared = set(re.findall(r"property color (\w+)", read("packages/themes/ShapeBit/Themes/Roles.qml")))
+    declared = set(re.findall(r"property color (\w+)", read("packages/themes/qml-library/ShapeBit/Themes/Roles.qml")))
     assert set(ROLES) == declared
 
 
@@ -348,7 +348,7 @@ TestCase {
     tests = tmp_path / "tests"
     tests.mkdir()
     (tmp_path / "tst_themes.qml").rename(tests / "tst_themes.qml")
-    result = subprocess.run([runner, "-platform", "offscreen", "-import", str(HERE), "-input", str(tests)],
+    result = subprocess.run([runner, "-platform", "offscreen", "-import", str(HERE / "qml-library"), "-input", str(tests)],
                             env={**os.environ, "QML_XHR_ALLOW_FILE_READ": "1", "XDG_DATA_HOME": str(tmp_path / "data")},
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr

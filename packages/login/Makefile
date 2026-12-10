@@ -8,7 +8,7 @@ install: ## Install into DESTDIR
 	install -Dm644 session/login.conf $(usr)/lib/sddm/sddm.conf.d/10-login.conf
 	install -Dm644 -t $(share)/sddm/themes/shapebit theme/*
 	# The parts the login screen and the lock screen share.
-	install -Dm644 -t $(usr)/lib64/qt6/qml/ShapeBit/Greeter $(filter-out ShapeBit/Greeter/tst_%,$(wildcard ShapeBit/Greeter/*.qml ShapeBit/Greeter/*.js)) ShapeBit/Greeter/qmldir
+	install -Dm644 -t $(usr)/lib64/qt6/qml/ShapeBit/Greeter $(filter-out qml-library/ShapeBit/Greeter/tst_%,$(wildcard qml-library/ShapeBit/Greeter/*.qml qml-library/ShapeBit/Greeter/*.js)) qml-library/ShapeBit/Greeter/qmldir
 	# The theme's words: SDDM loads LANGUAGE.qm from its TranslationsDirectory,
 	# in the system's language.
 	install -d $(share)/sddm/themes/shapebit/translations

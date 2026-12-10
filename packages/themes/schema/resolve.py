@@ -25,7 +25,7 @@ SOURCE = (FEATURE / "palette.toml").is_file()
 PALETTE = (FEATURE if SOURCE else SYSTEM) / "palette.toml"
 BUILTIN = (FEATURE if SOURCE else SYSTEM) / "builtin"
 SCHEMA = FEATURE / "schema" / "theme-1.schema.json" if SOURCE else SYSTEM / "theme-1.schema.json"
-# The parts of a theme, each a set of roles (ShapeBit/Themes/Roles.qml).
+# The parts of a theme, each a set of roles (qml-library/ShapeBit/Themes/Roles.qml).
 SECTIONS = ("window", "popover", "bar")
 
 

@@ -14,7 +14,7 @@ from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
-MODULE = package_dir(__file__) / "ShapeBit" / "Translations"
+MODULE = package_dir(__file__) / "qml-library" / "ShapeBit" / "Translations"
 TOOLS = ("cmake", "lupdate-qt6", "lrelease-qt6", "msgfmt")
 RUNNER = shutil.which("qmltestrunner-qt6") or shutil.which("qmltestrunner")
 
