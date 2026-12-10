@@ -17,7 +17,7 @@ from testkit import package_dir, sibling
 
 HERE = package_dir(__file__)
 
-spec = importlib.util.spec_from_file_location("resolve", HERE / "format/resolve.py")
+spec = importlib.util.spec_from_file_location("resolve", HERE / "schema/resolve.py")
 resolve = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(resolve)
 
@@ -27,7 +27,7 @@ ACCENTS = PALETTE["accents"]
 PRESETS = list(ACCENTS["presets"])
 THEMES = {path.stem: resolve.theme(path) for path in sorted((HERE / "builtin").glob("*.toml"))}
 LIGHT, DARK, NIGHT = THEMES["shapebit-light"], THEMES["shapebit-dark"], THEMES["shapebit-night"]
-ROLES = json.loads((HERE / "format/theme-1.schema.json").read_text())["$defs"]["roles"]["propertyNames"]["enum"]
+ROLES = json.loads((HERE / "schema/theme-1.schema.json").read_text())["$defs"]["roles"]["propertyNames"]["enum"]
 
 
 def read(path):
@@ -61,7 +61,7 @@ def test_json_is_resolved_from_the_toml():
 
 def test_builtin_themes_are_themes_as_the_schema_says():
     jsonschema = pytest.importorskip("jsonschema")
-    schema = json.loads((HERE / "format/theme-1.schema.json").read_text())
+    schema = json.loads((HERE / "schema/theme-1.schema.json").read_text())
     for path in (HERE / "builtin").glob("*.toml"):
         jsonschema.validate(resolve.load(path), schema)
 

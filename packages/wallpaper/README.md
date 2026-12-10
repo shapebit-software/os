@@ -16,15 +16,15 @@ extension, which chooses it.
   shell translates them (`WallpaperSettings.titleOf`); one's own keep theirs.
 - [pictures](pictures/): the build ([build.py](pictures/build.py)), which
   checks every wallpaper against the manifest's
-  [schema](manifest/wallpaper-1.schema.json), installs each picture in
+  [schema](schema/wallpaper-1.schema.json), installs each picture in
   `/usr/share/desktop/backgrounds` as a JPEG of high quality, about a sixth of
   the size, with a small preview, and writes the index, `backgrounds.json`:
   every wallpaper, its states, and how light each picture is along its edges.
   A mistake stops the build, saying what is wrong. It takes most of a
   minute, so the Makefile builds into `build/` and builds again only when an
   original or the build changes; installs, such as `make sync`'s, copy that.
-- [manifest](manifest/): the checks of a wallpaper and its
-  [schema](manifest/wallpaper-1.schema.json), and the measuring of its
+- [manifest](schema/): the checks of a wallpaper and its
+  [schema](schema/wallpaper-1.schema.json), and the measuring of its
   pictures, which the build and the importing share.
 - [importing](importing/): `wallpaper-import`, which adds the person's own
   wallpapers, a picture (up to 50 MB) or an adaptive wallpaper, a folder or
@@ -47,7 +47,7 @@ extension, which chooses it.
   moving or fading by the sun ([Layers](Wallpaper/Layers.qml)); [Choice](Wallpaper/Choice.qml) reads a person's
   choice, for the login screen; [Presets](Wallpaper/Presets.qml) tells, by
   how light a picture is along its edges, which the build and importing
-  measure ([manifest.py](manifest/manifest.py)), where the bars' text and
+  measure ([manifest.py](schema/manifest.py)), where the bars' text and
   icons on it are dark over a light one ([tone.js](Wallpaper/tone.js), the
   shell's Theme.over).
 - [choices](choices/): each person's choice is kept in

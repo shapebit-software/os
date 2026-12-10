@@ -22,7 +22,7 @@ built    := build/backgrounds
 # whose name has a space, which Make cannot name, is not the build's.
 originals := $(wildcard $(filter backgrounds/%,$(CONVERTED)))
 
-$(built)/backgrounds.json: $(originals) pictures/build.py manifest/manifest.py
+$(built)/backgrounds.json: $(originals) pictures/build.py schema/manifest.py
 	rm -rf $(built).new
 	python3 pictures/build.py backgrounds $(built).new
 	rm -rf $(built)
@@ -35,9 +35,9 @@ install: $(built)/backgrounds.json install-shell install-translations install-ge
 	cp -R $(built)/. $(data)/backgrounds/
 	install -Dm644 -t $(qmldir)/Wallpaper $(filter-out Wallpaper/tst_%,$(wildcard Wallpaper/*.qml Wallpaper/*.js)) Wallpaper/qmldir
 # The person's own wallpapers' importing, with the manifests' checks it
-# shares with the build (manifest/), in its own folder.
+# shares with the build (schema/), in its own folder.
 	install -Dm755 importing/wallpaper-import $(libexec)/wallpaper-import
-	install -Dm644 -t $(libexec)/wallpaper manifest/manifest.py manifest/wallpaper-1.schema.json
+	install -Dm644 -t $(libexec)/wallpaper schema/manifest.py schema/wallpaper-1.schema.json
 # Each person's folder, made theirs at their sign-in.
 	install -Dm755 choices/wallpaper-folder $(libexec)/wallpaper-folder
 	install -Dm644 choices/user-runtime-dir.conf $(systemd)/system/user-runtime-dir@.service.d/wallpaper.conf

@@ -12,7 +12,7 @@ from testkit import package_dir
 
 HERE = package_dir(__file__)
 PRESETS = (HERE / "Wallpaper/Presets.qml").read_text()
-SCHEMA = json.loads((HERE / "manifest/wallpaper-1.schema.json").read_text())
+SCHEMA = json.loads((HERE / "schema/wallpaper-1.schema.json").read_text())
 
 
 def build():
@@ -102,7 +102,7 @@ def test_a_file_the_build_does_not_read_does_not_stop_it(tmp_path):
     import shutil
     import subprocess
     shutil.copy(HERE / "Makefile", tmp_path)
-    for name in ("pictures/build.py", "manifest/manifest.py", "backgrounds/seasons/wallpaper.json",
+    for name in ("pictures/build.py", "schema/manifest.py", "backgrounds/seasons/wallpaper.json",
                  "backgrounds/seasons/day.png", "backgrounds/seasons/a note.pdf"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).touch()

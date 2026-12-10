@@ -1,7 +1,7 @@
 // The roles that colors play on a kind of surface, each a section of a theme
 // (Themes.named): its windows, its popovers, and its bars and what else the
 // shell draws over the wallpaper (window, popover, bar). These are
-// the names that themes set (format/theme-1.schema.json) and that the parts of
+// the names that themes set (schema/theme-1.schema.json) and that the parts of
 // the desktop read; no part reads a palette's color by name.
 import QtQuick
 

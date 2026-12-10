@@ -21,7 +21,7 @@ import zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 # Beside it in the source tree; installed, in its own folder.
-for place in (HERE.parent / "manifest", pathlib.Path("/usr/libexec/desktop/wallpaper")):
+for place in (HERE.parent / "schema", pathlib.Path("/usr/libexec/desktop/wallpaper")):
     if (place / "manifest.py").is_file():
         sys.path.insert(0, str(place))
         break

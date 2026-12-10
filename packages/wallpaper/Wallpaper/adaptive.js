@@ -1,6 +1,6 @@
 // Adaptive wallpapers: which of a wallpaper's states shows now, where the
 // computer is. Each state says when it fits, as its manifest has it
-// (wallpaper.json, packages/wallpaper/manifest/wallpaper-1.schema.json):
+// (wallpaper.json, packages/wallpaper/schema/wallpaper-1.schema.json):
 // { season, time, continent, area, sun, clock }, any of them; one without a
 // condition fits any. The build writes them to the index (backgrounds.json).
 .pragma library

@@ -1,6 +1,6 @@
 # The system's palette: every color by name, for the themes (builtin/, and
 # the person's own) to name, and the accents, the pens, and the signals,
-# which no theme changes. format/resolve.py resolves it into palette.json, which
+# which no theme changes. schema/resolve.py resolves it into palette.json, which
 # the QML module Themes and the portal read. What cannot read it keeps a copy
 # that names the color here, which test_themes.py checks: the boot splash
 # (Plymouth), the console's colors (kargs.d), and the compositor.

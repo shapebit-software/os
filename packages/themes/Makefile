@@ -10,13 +10,13 @@ themes := $(data)/themes
 # The palette and the built-in themes, each as written and resolved, and the
 # format, for themes to name in $schema.
 install: install-shell install-translations install-gettext ## Install into DESTDIR
-	install -Dm644 -t $(themes) palette.toml palette.json format/theme-1.schema.json
+	install -Dm644 -t $(themes) palette.toml palette.json schema/theme-1.schema.json
 	install -Dm644 -t $(themes)/builtin builtin/*.toml builtin/*.json
 	install -Dm644 -t $(usr)/lib64/qt6/qml/Themes Themes/qmldir Themes/Themes.qml Themes/Roles.qml
 	install -Dm644 themes.environment.conf $(usr)/lib/environment.d/60-themes.conf
 # The person's own themes' importing, with the resolver's checks it uses.
 	install -Dm755 importing/theme-import $(libexec)/theme-import
-	install -Dm755 format/resolve.py $(libexec)/themes/resolve.py
+	install -Dm755 schema/resolve.py $(libexec)/themes/resolve.py
 
 values: ## Resolve the palette and the built-in themes into their JSON (palette.json, builtin/*.json)
-	python3 format/resolve.py
+	python3 schema/resolve.py

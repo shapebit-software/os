@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """The wallpapers as the system has them, from the originals in SOURCE (the
-repository wallpapers), each checked (manifest/manifest.py): each picture
+repository wallpapers), each checked (schema/manifest.py): each picture
 installed in FOLDER as a JPEG of high quality, far smaller than the PNG it is
 made from, at the same place, with a small preview of it in FOLDER/previews;
 each clip of a transition as it is; and FOLDER/backgrounds.json, the index
@@ -16,7 +16,7 @@ import shutil
 import sys
 import tempfile
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "manifest"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "schema"))
 import manifest  # noqa: E402
 
 # High quality, with color at full resolution (4:4:4), so that flat colors

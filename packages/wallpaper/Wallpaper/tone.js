@@ -1,6 +1,6 @@
 // Whether dark text and icons read better than light ones along a
 // wallpaper's edges, and over it as a whole, by each edge's luminance, which the build and the
-// importing measure (manifest/manifest.py).
+// importing measure (schema/manifest.py).
 .pragma library
 
 // Relative luminance (WCAG) of sRGB channels from 0 to 1.

@@ -12,7 +12,7 @@ pytest.importorskip("jsonschema")
 from testkit import package_dir  # noqa: E402
 
 HERE = package_dir(__file__)
-spec = importlib.util.spec_from_file_location("manifest", HERE / "manifest/manifest.py")
+spec = importlib.util.spec_from_file_location("manifest", HERE / "schema/manifest.py")
 manifest = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(manifest)
 

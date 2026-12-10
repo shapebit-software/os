@@ -24,7 +24,7 @@ SYSTEM = pathlib.Path("/usr/share/desktop/themes")
 SOURCE = (FEATURE / "palette.toml").is_file()
 PALETTE = (FEATURE if SOURCE else SYSTEM) / "palette.toml"
 BUILTIN = (FEATURE if SOURCE else SYSTEM) / "builtin"
-SCHEMA = FEATURE / "format" / "theme-1.schema.json" if SOURCE else SYSTEM / "theme-1.schema.json"
+SCHEMA = FEATURE / "schema" / "theme-1.schema.json" if SOURCE else SYSTEM / "theme-1.schema.json"
 # The parts of a theme, each a set of roles (Themes/Roles.qml).
 SECTIONS = ("window", "popover", "bar")
 

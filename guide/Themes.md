@@ -108,6 +108,6 @@ Each part of a theme is a section with its own colors:
 | `[bar]` | The bars, the dock's buttons, and the quick actions: their text, `textStrong` and `textBody`, `fill` (a button whose panel is open), `line`, `surface` (the dock buttons' glass when the dock's colors are Theme, Light, or Dark), and `barSolid` and `barGlass` (a bar's own fill). A light theme's bar text must read on a light wallpaper, a dark theme's on a dark one: where a bar follows the wallpaper, the light theme colors it over light wallpapers and the dark theme over dark ones. |
 
 The full list of colors is in the theme format,
-[theme-1.schema.json](https://github.com/shapebit-software/os/blob/main/packages/themes/format/theme-1.schema.json).
+[theme-1.schema.json](https://github.com/shapebit-software/os/blob/main/packages/themes/schema/theme-1.schema.json).
 ShapeBit's own themes are good examples to copy from: they are in
 `/usr/share/desktop/themes/builtin`.

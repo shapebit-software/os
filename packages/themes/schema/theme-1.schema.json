@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/shapebit-software/os/main/packages/themes/format/theme-1.schema.json",
+  "$id": "https://raw.githubusercontent.com/shapebit-software/os/main/packages/themes/schema/theme-1.schema.json",
   "title": "Theme",
   "description": "A theme of the desktop's colors, version 1, as a TOML file (README.md). A theme may leave out any role: it takes those of the theme it extends, or else ShapeBit's of its kind.",
   "type": "object",

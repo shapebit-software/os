@@ -1,7 +1,7 @@
 // The desktop's colors for QML: the shell, the lock screen, the login screen,
 // and the installer import this module, and each one's Theme.qml picks its
 // roles from a theme: Themes.named(id). It reads the resolved files
-// (format/resolve.py) before anything is drawn: palette.json, for the
+// (schema/resolve.py) before anything is drawn: palette.json, for the
 // accents, the signals, and the pens, beside this folder in the source tree,
 // else in /usr/share/desktop/themes; and each theme's JSON, the person's,
 // the system's, or ShapeBit's. Reading them needs QML_XHR_ALLOW_FILE_READ=1
@@ -112,7 +112,7 @@ QtObject {
     }
 
     // A color from OKLCH: lightness and chroma, 0 to 1 and 0 to about 0.4,
-    // hue in degrees, and opacity, 1 if left out. format/resolve.py and the
+    // hue in degrees, and opacity, 1 if left out. schema/resolve.py and the
     // portal compute the same in Python.
     function oklch(l: real, c: real, h: real, alpha: real): color {
         const rgb = linear(l, c, h).map(x => {

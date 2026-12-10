@@ -19,7 +19,7 @@ package `shapebit-themes`.
 | --- | --- |
 | `palette.toml` | Every color by name; the accents to choose from; the pens and the signals (warnings, recording), which no theme changes. |
 | `builtin/` | ShapeBit Light and ShapeBit Dark, the appearances' defaults, and ShapeBit Night, the night glass of the login screen, the lock screen, and the installer. |
-| `format/` | The format, `theme-1.schema.json`, and `resolve.py`, which checks a theme and resolves it into JSON. |
+| `schema/` | The format, `theme-1.schema.json`, and `resolve.py`, which checks a theme and resolves it into JSON. |
 | `Themes/` | The QML module: `Themes.named(id)`, the accents, the signals, the pens; `Roles`, the role names. |
 | `importing/` | `theme-import`, which checks a person's own theme and keeps it, and lists the themes to choose from. |
 | `shell/` | The shell extension `qs.themes` (the subpackage `shapebit-themes-shell`, with `theme-import`): Light theme and Dark theme in Settings > Appearance, and the Themes page, whose tiles show each theme under the pointer for a moment (`Theme.previewTheme`) and add or delete one's own. |
