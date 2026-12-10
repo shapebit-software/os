@@ -76,7 +76,7 @@ def install_without_ui(password):
     """Install as `make disk` does, through installerctl: the update flow's
     installer is the download site's, whose pages its own run tested."""
     MACHINE.run("umask 077 && cat >/run/owner-password", input=password)
-    run(f"installerctl install --disk serial-target --user {OWNER} --password-file /run/owner-password "
+    run(f"shapebit-installerctl install --disk serial-target --user {OWNER} --password-file /run/owner-password "
         "--recovery-key-file /run/recovery-key")
 
 

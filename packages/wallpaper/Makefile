@@ -41,4 +41,4 @@ install: $(built)/backgrounds.json install-shell install-translations install-ge
 # Each person's folder, made theirs at their sign-in.
 	install -Dm755 choices/wallpaper-folder $(libexec)/wallpaper-folder
 	install -Dm644 choices/user-runtime-dir.conf $(systemd)/system/user-runtime-dir@.service.d/wallpaper.conf
-	install -Dm644 choices/wallpaper.tmpfiles $(usr)/lib/tmpfiles.d/wallpaper.conf
+	install -Dm644 choices/wallpaper.tmpfiles $(usr)/lib/tmpfiles.d/shapebit-wallpaper.conf

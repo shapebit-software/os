@@ -69,7 +69,7 @@ installer's medium have the wallpapers without the shell.
 %{_prefix}/lib64/qt6/qml/ShapeBit/Wallpaper/
 %{_libexecdir}/shapebit/wallpaper-folder
 %{_prefix}/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf
-%{_prefix}/lib/tmpfiles.d/wallpaper.conf
+%{_prefix}/lib/tmpfiles.d/shapebit-wallpaper.conf
 
 %files shell -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt

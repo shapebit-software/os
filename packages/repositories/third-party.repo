@@ -13,7 +13,7 @@ enabled=0
 baseurl=https://os.shapebit.software/rpms/fedora-$releasever-$basearch/
 repo_gpgcheck=1
 gpgcheck=0
-gpgkey=file:///usr/share/pki/rpm-gpg/third-party.asc
+gpgkey=file:///usr/share/pki/rpm-gpg/shapebit-third-party.asc
 metadata_expire=1h
 
 [shapebit-source]
@@ -22,5 +22,5 @@ baseurl=https://os.shapebit.software/rpms/fedora-$releasever-source/
 enabled=0
 repo_gpgcheck=1
 gpgcheck=0
-gpgkey=file:///usr/share/pki/rpm-gpg/third-party.asc
+gpgkey=file:///usr/share/pki/rpm-gpg/shapebit-third-party.asc
 metadata_expire=1h

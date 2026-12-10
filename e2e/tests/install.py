@@ -24,7 +24,7 @@ def page(name, timeout=30):
 
 def install_without_ui():
     sut.wait_for_ssh()
-    sut.wait_for(lambda: sut.ssh("installerctl disks").returncode == 0, 300)
+    sut.wait_for(lambda: sut.ssh("shapebit-installerctl disks").returncode == 0, 300)
     sut.install_without_ui(PASSWORD)
     assert "shapebit" in sut.run("lsblk -no PARTLABEL /dev/disk/by-id/virtio-target")
     sut.remove_medium(perl.autotest.query_isotovideo)
@@ -42,7 +42,7 @@ def run(self):
     assert sut.run("systemctl is-active shapebit-installer.service").strip() == "active"
     # The medium has no login screen.
     assert sut.ssh("rpm -q sddm").returncode != 0
-    disks = sut.run("installerctl disks")
+    disks = sut.run("shapebit-installerctl disks")
     assert '"id":"serial-target"' in disks
 
     send_key("ret")

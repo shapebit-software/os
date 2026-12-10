@@ -5,6 +5,6 @@
 [Desktop Entry]
 Type=Application
 Name=Settings
-Icon=settings
+Icon=software.shapebit.Settings
 Exec=qs --path /usr/share/shapebit/shell ipc call shell settings ""
 Categories=Settings;

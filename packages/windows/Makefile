@@ -28,6 +28,6 @@ install: install-shell install-translations ## Install into DESTDIR
 	install -Dm644 -t $(data)/compositor compositor/hyprland.lua compositor/layouts.lua compositor/shortcuts.lua compositor/workspaces.lua
 	# Where extensions' packages put their shortcuts (shortcuts.lua, shortcuts.load).
 	install -d $(data)/compositor/shortcuts.d
-	install -Dm644 -t $(share)/wayland-sessions session/desktop.desktop
+	install -Dm644 session/desktop.desktop $(share)/wayland-sessions/shapebit.desktop
 	install -Dm644 -t $(share)/glib-2.0/schemas session/window-buttons.gschema.override
 	install -Dm644 -t $(userunit)/wayland-wm@.service.d session/wayland-wm@.service.d/reload.conf

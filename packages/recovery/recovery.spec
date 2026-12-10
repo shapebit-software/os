@@ -47,7 +47,7 @@ install -Dm644 %{recovery_uki} %{buildroot}%{_prefix}/lib/shapebit/recovery/reco
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt
-%{_prefix}/lib/dracut/modules.d/90recovery/
+%{_prefix}/lib/dracut/modules.d/90shapebit-recovery/
 %{_libexecdir}/shapebit/recovery-entry
 %{_prefix}/lib/systemd/system/shapebit-recovery-entry.service
 %{_prefix}/lib/systemd/system/multi-user.target.wants/shapebit-recovery-entry.service

@@ -51,7 +51,7 @@ layout menus, and Settings > Windows, the shell extension qs.windows.
 %{_userunitdir}/wayland-wm@.service.d/
 %{_datadir}/shapebit/compositor/
 %{_datadir}/glib-2.0/schemas/window-buttons.gschema.override
-%{_datadir}/wayland-sessions/desktop.desktop
+%{_datadir}/wayland-sessions/shapebit.desktop
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt

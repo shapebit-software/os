@@ -647,7 +647,7 @@ def install(window=False):
         # The password and the recovery key stay in the machine's memory (/run).
         # The home takes the installer's own size, as a person's does.
         machine.run("umask 077 && cat >/run/owner-password", input=owner_password())
-        machine.run(f"installerctl install --disk serial-target --user {setting('OWNER_NAME')} "
+        machine.run(f"shapebit-installerctl install --disk serial-target --user {setting('OWNER_NAME')} "
                     f"--locale {setting('LOCALE')} "
                     f"--keyboard-layout {setting('KEYBOARD_LAYOUT')} --time-zone {setting('TIME_ZONE')} "
                     "--password-file /run/owner-password --recovery-key-file /run/recovery-key")

@@ -48,7 +48,7 @@ Singleton {
     function appOf(window: HyprlandToplevel): DesktopEntry {
         void DesktopEntries.applications.values;
         const cls = window?.lastIpcObject.class ?? "";
-        return cls === "org.quickshell" ? DesktopEntries.byId("settings") : cls ? DesktopEntries.heuristicLookup(cls) : null;
+        return cls === "org.quickshell" ? DesktopEntries.byId("software.shapebit.Settings") : cls ? DesktopEntries.heuristicLookup(cls) : null;
     }
 
     function focusWorkspace(id: int) {

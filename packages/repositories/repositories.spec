@@ -26,6 +26,6 @@ installed systems, with ShapeBit's key; and dnf's settings.
 %license LICENSES/MIT.txt
 %{_datadir}/dnf5/libdnf.conf.d/50-no-weak-deps.conf
 %{_datadir}/dnf5/repos.d/hyprland.repo
-%{_datadir}/dnf5/repos.d/third-party.repo
+%{_datadir}/dnf5/repos.d/shapebit-third-party.repo
 %{_datadir}/dnf5/repos.override.d/50-no-countme.repo
-%{_datadir}/pki/rpm-gpg/third-party.asc
+%{_datadir}/pki/rpm-gpg/shapebit-third-party.asc

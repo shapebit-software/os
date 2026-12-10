@@ -55,7 +55,7 @@ def session(host, home, wait_until):
     the home is already unlocked, with an application that starts with every
     session. Yields the user's D-Bus and hyprctl commands."""
     host.run(f"mkdir -p {os.path.dirname(AUTOLOGIN)}; rm -f {AUTOSTARTED}")
-    host.run(f"printf '[Autologin]\\nUser=%s\\nSession=desktop.desktop\\n' {USER} >{AUTOLOGIN}")
+    host.run(f"printf '[Autologin]\\nUser=%s\\nSession=shapebit.desktop\\n' {USER} >{AUTOLOGIN}")
     host.run(
         f"printf '[Desktop Entry]\\nType=Application\\nName=Check\\nExec=touch %s\\n' {AUTOSTARTED} >{AUTOSTART}"
     )

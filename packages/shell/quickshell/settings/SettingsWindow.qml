@@ -41,7 +41,7 @@ FloatingWindow {
         ] },
         // Every extension there is, on or off; those the shell needs stay
         // on. What goes wrong in one is in the journal, not here
-        // (desktop-extensions log NAME).
+        // (shapebit-extensions log NAME).
         { id: "extensions", name: qsTr("Extensions"), icon: "M6.5 2.5h3v2a1.5 1.5 0 0 0 3 0v-2h1v11h-11v-11h1v2a1.5 1.5 0 0 0 3 0z", rows:
             Extensions.available.map(name => Extensions.essential.includes(name)
                 ? { label: extensionName(name), detail: qsTr("Needed by the shell"), kind: "info" }

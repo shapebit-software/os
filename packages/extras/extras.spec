@@ -39,9 +39,9 @@ installed before they are downloaded.
 %files -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_prefix}/lib/tmpfiles.d/extras.conf
+%{_prefix}/lib/tmpfiles.d/shapebit-extras.conf
 %{_libexecdir}/shapebit/
 %{_datadir}/shapebit/
-%{_datadir}/licenses/gemma-4-e2b/
-%{_datadir}/licenses/gemma-4-e2b-vision/
-%{_datadir}/licenses/parakeet/
+%{_datadir}/licenses/shapebit-gemma-4-e2b/
+%{_datadir}/licenses/shapebit-gemma-4-e2b-vision/
+%{_datadir}/licenses/shapebit-parakeet/

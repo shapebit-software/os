@@ -43,7 +43,7 @@ def top_rows_lit(path):
 def run(self):
     folder = f"{home()}/.local/share/shapebit/extensions"
     sut.as_owner(f"mkdir -p {folder} && ln -sfn /usr/share/shapebit/extension-example {folder}/{EXAMPLE}"
-                 f" && HOME={home()} desktop-extensions enable {EXAMPLE} --yes")
+                 f" && HOME={home()} shapebit-extensions enable {EXAMPLE} --yes")
     sut.wait_for(lambda: scope() != "", 60)
     limits = sut.as_owner(f"systemctl --user show -p MemoryMax -p TasksMax -p BindsTo {scope()}")
     assert "MemoryMax=268435456" in limits, limits
@@ -69,5 +69,5 @@ def run(self):
     sut.as_owner(f"WAYLAND_DISPLAY={display} /tmp/notgrim -t ppm /tmp/denied.ppm")
     assert top_rows_lit("/tmp/allowed.ppm") > 0, "grim saw nothing"
     assert top_rows_lit("/tmp/denied.ppm") == 0, "a copy of grim saw the screen"
-    sut.as_owner(f"HOME={home()} desktop-extensions disable {EXAMPLE} && rm -f /tmp/allowed.ppm /tmp/denied.ppm /tmp/notgrim")
+    sut.as_owner(f"HOME={home()} shapebit-extensions disable {EXAMPLE} && rm -f /tmp/allowed.ppm /tmp/denied.ppm /tmp/notgrim")
     sut.wait_for(lambda: scope() == "", 30)

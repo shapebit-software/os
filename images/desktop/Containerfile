@@ -51,8 +51,8 @@ FROM ${FOUNDATION} AS packages-build
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
     --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
-    --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/third-party.repo \
-    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/third-party.asc \
+    --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/shapebit-third-party.repo \
+    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/shapebit-third-party.asc \
     dnf -y install --refresh --enablerepo=shapebit rpm-build rpmlint \
       $(cd /src && PACKAGES=/src /run/images/foundation/requires.sh --build $(ls */*.spec | grep -v '^installer/')) && \
     # The headers of the Hyprland the foundation has, exactly, for the
@@ -135,8 +135,8 @@ RUN --mount=type=bind,from=packages-build,source=/out,target=/run/packages \
 # The boot splash (Plymouth): ShapeBit's theme, packages/splash, with the
 # spinner theme's images, is the default in the distribution defaults. The
 # initramfs, rebuilt below, carries it.
-RUN sed -i 's/^Theme=.*/Theme=boot/' /usr/share/plymouth/plymouthd.defaults && \
-    test "$(plymouth-set-default-theme)" = boot
+RUN sed -i 's/^Theme=.*/Theme=shapebit/' /usr/share/plymouth/plymouthd.defaults && \
+    test "$(plymouth-set-default-theme)" = shapebit
 
 # The units that ShapeBit's packages enable or disable, in their presets
 # (50-*.preset), such as shapebit-os-update.timer, which checks for system updates
@@ -211,7 +211,7 @@ RUN <<'EOF'
 set -euo pipefail
 kernel=$(basename /usr/lib/modules/*)
 mkdir /parts
-dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add recovery /parts/initrd.img "$kernel"
+dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add shapebit-recovery /parts/initrd.img "$kernel"
 cp "/usr/lib/modules/$kernel/vmlinuz" /usr/lib/systemd/boot/efi/linuxx64.efi.stub /parts/
 echo "$kernel" >/parts/uname
 # Its own boot entry's title, and a sort key after the releases'.

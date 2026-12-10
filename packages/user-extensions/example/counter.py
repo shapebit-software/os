@@ -2,7 +2,7 @@
 """An example user extension: a count on the bar, and a panel that adds one,
 counts by itself, and shows how far it is to a hundred. Copy this folder to
 ~/.local/share/shapebit/extensions/ID/, with ID in manifest.json, or run
-desktop-extensions dev on it."""
+shapebit-extensions dev on it."""
 
 from shapebit.extension import Extension, button, progress, toggle, value
 

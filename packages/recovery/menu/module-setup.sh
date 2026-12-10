@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 # dracut module: the recovery image's initrd (recovery), only when asked for
-# (dracut --add recovery): the desktop image's build (images/desktop).
+# (dracut --add shapebit-recovery): the desktop image's build (images/desktop).
 
 check() { return 255; }
 

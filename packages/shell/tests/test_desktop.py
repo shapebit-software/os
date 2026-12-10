@@ -114,7 +114,7 @@ def test_sherpa_is_shapebits_build_on_fedoras_onnx_runtime(sh, host):
 
 def test_extras_can_be_downloaded_by_administrators(host, sh):
     assert host.file("/usr/libexec/shapebit/extra").mode & 0o111
-    assert "d /var/lib/extras 2775 root wheel" in host.file("/usr/lib/tmpfiles.d/extras.conf").content_string
+    assert "d /var/lib/extras 2775 root wheel" in host.file("/usr/lib/tmpfiles.d/shapebit-extras.conf").content_string
     catalog = json.loads(sh("EXTRAS_DIR=/tmp /usr/libexec/shapebit/extra list"))
     assert "parakeet" in [extra["id"] for extra in catalog["extras"]]
 

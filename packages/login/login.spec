@@ -45,6 +45,6 @@ its theme; and the secrets that the login password unlocks.
 %license LICENSES/MIT.txt
 %{_prefix}/lib/sddm/compositor.lua
 %{_prefix}/lib/sddm/sddm.conf.d/10-login.conf
-%{_prefix}/lib/tmpfiles.d/geoclue.conf
+%{_prefix}/lib/tmpfiles.d/shapebit-geoclue.conf
 %{_prefix}/lib64/qt6/qml/ShapeBit/Greeter/
-%{_datadir}/sddm/themes/login/
+%{_datadir}/sddm/themes/shapebit/

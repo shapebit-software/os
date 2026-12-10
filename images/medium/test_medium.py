@@ -15,17 +15,17 @@ STUB_INFO = "/sys/firmware/efi/efivars/StubInfo-4a67b082-0a4c-41cf-b6c7-440b29bb
 
 def disks(sh):
     # One JSON object per line.
-    return {disk["id"]: disk for disk in map(json.loads, sh("installerctl disks").splitlines())}
+    return {disk["id"]: disk for disk in map(json.loads, sh("shapebit-installerctl disks").splitlines())}
 
 
 def capabilities(sh):
-    return json.loads(sh("installerctl capabilities"))
+    return json.loads(sh("shapebit-installerctl capabilities"))
 
 
 def test_installer_preserves_the_system_license_materials(host, sh):
     assert host.file("/usr/share/licenses/shapebit-installer/GPL-3.0-or-later.txt").size > 0
     assert host.file("/usr/share/licenses/llama-server/LICENSE-llamafile").size > 0
-    assert host.file("/usr/share/licenses/parakeet/LICENSE-smart-turn").size > 0
+    assert host.file("/usr/share/licenses/shapebit-parakeet/LICENSE-smart-turn").size > 0
     assert host.file("/usr/share/licenses/malcontent-libs/COPYING").size > 0
     components = json.loads(sh("/usr/libexec/shapebit/licenses list"))["components"]
     assert {"cage", "wlroots", "shapebit"} <= {c["name"] for c in components}
@@ -125,7 +125,7 @@ def test_medium_itself_is_not_eligible(sh):
 
 
 def test_other_users_cannot_reach_the_backend(succeeds):
-    assert not succeeds("setpriv --reuid nobody --regid nobody --clear-groups installerctl disks")
+    assert not succeeds("setpriv --reuid nobody --regid nobody --clear-groups shapebit-installerctl disks")
 
 
 # What the medium holds of ShapeBit's: its composition, the packages it needs

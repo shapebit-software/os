@@ -1,10 +1,10 @@
 #!/usr/bin/bash
 # dracut module: the handover image's initrd (handover), only when asked for
-# (dracut --add handover): images/handover/build.sh.
+# (dracut --add shapebit-handover): images/handover/build.sh.
 
 check() { return 255; }
 
-depends() { echo disk-keys systemd-udevd; }
+depends() { echo shapebit-disk-keys systemd-udevd; }
 
 install() {
   inst_multiple cryptsetup udevadm od awk tail grep sort head chattr

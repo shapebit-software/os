@@ -13,7 +13,7 @@ ModuleName=two-step
 [two-step]
 Font=Cantarell 12
 TitleFont=Cantarell Light 30
-ImageDir=/usr/share/plymouth/themes/boot
+ImageDir=/usr/share/plymouth/themes/shapebit
 WatermarkHorizontalAlignment=.5
 WatermarkVerticalAlignment=.45
 HorizontalAlignment=.5

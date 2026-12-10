@@ -191,7 +191,7 @@ Singleton {
 
     // Which extensions the person turned off, and which of their own are on
     // and what each was given, kept in ~/.config/shapebit/extensions.json
-    // (desktop-extensions and extension-host change it too).
+    // (shapebit-extensions and extension-host change it too).
     SettingsFile {
         id: store
 

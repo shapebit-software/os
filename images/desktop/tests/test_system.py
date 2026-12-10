@@ -39,7 +39,7 @@ def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(
     assert set(sh("rpm -q --qf '%{VERSION}\\n' " + " ".join(own)).split()) == {version}
     paths = {"/usr/lib/os-release": "shapebit-identity",
              "/usr/libexec/shapebit/os-update": "shapebit-updates", "/usr/share/distrobox/distrobox.conf": "shapebit-apps",
-             "/usr/share/plymouth/themes/boot/throbber-0001.png": "shapebit-splash"}
+             "/usr/share/plymouth/themes/shapebit/throbber-0001.png": "shapebit-splash"}
     owners = sh("rpm -qf --qf '%{NAME}\\n' " + " ".join(paths)).split()
     assert owners == list(paths.values())
     # Every package of programs carries the GPL's text in its own folder (each
@@ -65,12 +65,12 @@ def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(
 
 def test_the_third_party_repositories_ship_turned_off_with_their_keys(host, sh):
     # A record of where packages came from; installed systems never fetch from them.
-    for name in ("hyprland", "third-party"):
+    for name in ("hyprland", "shapebit-third-party"):
         path = f"/usr/share/dnf5/repos.d/{name}.repo"
         assert sh(f"rpm -qf --qf '%{{NAME}}' {path}") == "shapebit-repositories"
         text = host.file(path).content_string
         assert "enabled=1" not in text and text.count("enabled=0") == text.count("\n[")
-    assert host.file("/usr/share/pki/rpm-gpg/third-party.asc").contains("BEGIN PGP PUBLIC KEY BLOCK")
+    assert host.file("/usr/share/pki/rpm-gpg/shapebit-third-party.asc").contains("BEGIN PGP PUBLIC KEY BLOCK")
     enabled = sh("dnf repo list --enabled --quiet")
     assert "hyprland" not in enabled and "shapebit" not in enabled
 

@@ -32,7 +32,7 @@ read-only, as `/app`, and its data folder, which it writes, as its home,
 `/data` (`~/.local/share/shapebit/extension-data/ID/`); and nothing else: no
 network, no D-Bus, none of the person's files, no other process. A
 permission adds one thing, once the person agrees, as Settings > Extensions
-and `desktop-extensions enable` ask:
+and `shapebit-extensions enable` ask:
 
 | Permission | Gives |
 | --- | --- |
@@ -79,8 +79,8 @@ seconds, and turned off after 5 failures in 10 minutes.
 
 [extension.py](sdk/extension.py), as shapebit.extension, installed for Python,
 writes and reads these lines; [example](example/) is one to start from, a
-counter. `desktop-extensions dev FOLDER` links a folder in place, turns it
-on, and follows its log; `desktop-extensions log ID` shows what went wrong.
+counter. `shapebit-extensions dev FOLDER` links a folder in place, turns it
+on, and follows its log; `shapebit-extensions log ID` shows what went wrong.
 
 ## How it grows
 

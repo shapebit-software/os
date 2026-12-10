@@ -63,7 +63,7 @@ restart into a new version, the shell extension qs.updates.
 %{_unitdir}/shapebit-os-update.timer
 %{_unitdir}/shapebit-os-update@.service
 %{_unitdir}/shapebit-os-rollback.service
-%{_prefix}/lib/tmpfiles.d/os-update.conf
+%{_prefix}/lib/tmpfiles.d/shapebit-os-update.conf
 %{_libexecdir}/shapebit/os-update
 %{_datadir}/shapebit/os-update/
 %{_datadir}/polkit-1/rules.d/50-os-update.rules

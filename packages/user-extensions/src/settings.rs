@@ -1,5 +1,5 @@
 //! Which user extensions are on, and what the person gave each, from
-//! ~/.config/shapebit/extensions.json, which the shell and desktop-extensions
+//! ~/.config/shapebit/extensions.json, which the shell and shapebit-extensions
 //! write: `on`, a list of ids, and `granted`, each id's permissions by name.
 //! The host only reads it, but for turning off one that keeps failing.
 

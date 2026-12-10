@@ -38,7 +38,7 @@ Environment=QML_XHR_ALLOW_FILE_READ=1
 # cage shows the window full screen; a title bar would only add dead controls.
 Environment=QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 ExecStartPre=-+/usr/bin/plymouth deactivate
-ExecStart=/usr/bin/cage -- /usr/bin/installer
+ExecStart=/usr/bin/cage -- /usr/bin/shapebit-installer
 ExecStartPost=-+/usr/bin/plymouth quit --retain-splash
 Restart=always
 RestartSec=2

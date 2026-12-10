@@ -12,7 +12,7 @@ install: $(built) install-shell install-translations ## Install into DESTDIR
 	install -d $(userunit)/graphical-session.target.wants
 	ln -sf ../shapebit-extension-host.service $(userunit)/graphical-session.target.wants/shapebit-extension-host.service
 # For those who write one: the helper, and an example to start from
-# (desktop-extensions dev /usr/share/shapebit/extension-example).
+# (shapebit-extensions dev /usr/share/shapebit/extension-example).
 	install -Dm644 sdk/extension.py $(python)/shapebit/extension.py
 	install -Dm644 -t $(data)/extension-example example/manifest.json
 	install -Dm755 -t $(data)/extension-example example/counter.py

@@ -18,7 +18,7 @@ kernel=$(basename /usr/lib/modules/*)
 mkdir /parts
 # Only what unlocks the disk with the TPM, not even a file system
 # (packages/boot/initrd/small-initrd.conf).
-dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add handover --omit btrfs \
+dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add shapebit-handover --omit btrfs \
   /parts/initrd.img "$kernel"
 cp "/usr/lib/modules/$kernel/vmlinuz" /usr/lib/systemd/boot/efi/linuxx64.efi.stub /parts/
 echo "$kernel" >/parts/uname

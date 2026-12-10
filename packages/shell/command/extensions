@@ -7,11 +7,11 @@ the shell and extension-host watch (services/arrangement/Extensions.qml), so
 a change applies at once. Turning on one of the person's own gives it what
 it asks for, once they agree, or with --yes.
 
-Usage: desktop-extensions list
-       desktop-extensions enable NAME [--yes]
-       desktop-extensions disable NAME
-       desktop-extensions log NAME
-       desktop-extensions dev FOLDER [--yes]   one's own from a folder: linked, on, and its log"""
+Usage: shapebit-extensions list
+       shapebit-extensions enable NAME [--yes]
+       shapebit-extensions disable NAME
+       shapebit-extensions log NAME
+       shapebit-extensions dev FOLDER [--yes]   one's own from a folder: linked, on, and its log"""
 
 import json
 import os
@@ -167,7 +167,7 @@ def main(argv):
     if len(argv) == 2 and argv[0] in ("enable", "disable", "dev"):
         why = dev(argv[1], yes) if argv[0] == "dev" else turn(argv[1], argv[0] == "enable", yes)
         if why:
-            print(f"desktop-extensions: {why}", file=sys.stderr)
+            print(f"shapebit-extensions: {why}", file=sys.stderr)
             return 1
         return 0
     if len(argv) == 2 and argv[0] == "log":

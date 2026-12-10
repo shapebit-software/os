@@ -9,7 +9,7 @@ import pytest
 pytestmark = pytest.mark.system_image
 
 
-THEME = "/usr/share/plymouth/themes/boot"
+THEME = "/usr/share/plymouth/themes/shapebit"
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +34,7 @@ def test_console_background_is_the_splash_color(kargs):
 
 
 def test_splash_theme_is_the_default(sh):
-    assert sh("plymouth-set-default-theme").strip() == "boot"
+    assert sh("plymouth-set-default-theme").strip() == "shapebit"
 
 
 def test_splash_theme_has_the_logo_and_the_spinner(host):
@@ -45,7 +45,7 @@ def test_splash_theme_has_the_logo_and_the_spinner(host):
 def test_initramfs_carries_the_splash(sh):
     files = sh("lsinitrd /usr/lib/modules/*/initramfs.img")
     assert "usr/bin/plymouthd" in files
-    assert f"{THEME[1:]}/boot.plymouth" in files
+    assert f"{THEME[1:]}/shapebit.plymouth" in files
     assert f"{THEME[1:]}/watermark.png" in files
     # The spinner's images, which the theme links to (packages/splash/Makefile).
     assert f"{THEME[1:]}/throbber-0001.png" in files

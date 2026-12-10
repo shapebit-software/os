@@ -67,7 +67,7 @@ from the thread that draws it, so one that stops answering starts again; one
 that fails again and again gives way to safe mode (`shapebit-shell-safe.service`),
 with only the extensions it needs (its defaults' `essential`). Each extension
 is on unless the person turned it off, in Settings > Extensions or with
-`desktop-extensions` ([command](command/desktop-extensions)), which lists
+`shapebit-extensions` ([command](command/extensions)), which lists
 them, turns them on and off, and shows what went wrong in one; Settings says
 nothing of errors. Each one's package says so with `Provides:
 shell-extension(NAME)`, and one with a part that works without the shell puts
@@ -149,7 +149,7 @@ one module `qs.services`, in folders that its `qmldir` lists:
 `arrangement/`, the extensions and the bars; `preferences/`, the settings
 and the theme; `compositor/`, Hyprland's IPC and the shortcuts),
 `controls/`, `bar/`, `settings/`, and `dialogs/`; and `extensions/`, empty
-here, where packages add theirs. [command](command/) is `desktop-extensions`;
+here, where packages add theirs. [command](command/) is `shapebit-extensions`;
 `shapebit-shell.service` and `shapebit-shell-safe.service` run it with the session, and
 `defaults.json` is its settings by default.
 

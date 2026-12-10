@@ -32,4 +32,4 @@ and its hand-off to the login screen without a black frame.
 %license LICENSES/LicenseRef-Brand.txt
 %{_prefix}/lib/bootc/kargs.d/30-splash.toml
 %{_unitdir}/sddm.service.d/
-%{_datadir}/plymouth/themes/boot/
+%{_datadir}/plymouth/themes/shapebit/

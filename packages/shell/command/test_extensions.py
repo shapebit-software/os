@@ -1,4 +1,4 @@
-"""desktop-extensions: lists the shell's extensions and the person's own,
+"""shapebit-extensions: lists the shell's extensions and the person's own,
 turns them on and off in extensions.json as the shell and extension-host
 keep it, keeps those the shell needs on, gives one of the person's own what
 it asks for only once they agree, and links one from a folder."""
@@ -10,7 +10,7 @@ import json
 import pytest
 from testkit import package_dir
 
-PATH = package_dir(__file__) / "command" / "desktop-extensions"
+PATH = package_dir(__file__) / "command" / "extensions"
 
 
 @pytest.fixture
@@ -27,8 +27,8 @@ def command(tmp_path, monkeypatch):
     weather.mkdir(parents=True)
     (weather / "manifest.json").write_text(json.dumps({"id": "org.example.weather", "name": "Weather", "version": "1",
                                                        "api": 1, "exec": "w.py", "permissions": {"network": True}}))
-    loader = importlib.machinery.SourceFileLoader("desktop_extensions", str(PATH))
-    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("desktop_extensions", loader))
+    loader = importlib.machinery.SourceFileLoader("extensions", str(PATH))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("extensions", loader))
     loader.exec_module(module)
     return module
 

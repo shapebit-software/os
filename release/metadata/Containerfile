@@ -4,8 +4,8 @@
 # context is packages/repositories, for ShapeBit's package repository.
 ARG FEDORA
 FROM registry.fedoraproject.org/fedora:${FEDORA}
-COPY third-party.repo /etc/yum.repos.d/third-party.repo
-COPY third-party.asc /usr/share/pki/rpm-gpg/third-party.asc
+COPY third-party.repo /etc/yum.repos.d/shapebit-third-party.repo
+COPY third-party.asc /usr/share/pki/rpm-gpg/shapebit-third-party.asc
 RUN dnf -y -q install --enablerepo=shapebit --setopt=install_weak_deps=False \
       python3-tuf python3-securesystemslib python3-cryptography && \
     dnf clean all

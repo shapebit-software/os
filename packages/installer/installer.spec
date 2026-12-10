@@ -104,11 +104,11 @@ done <cargo-vendor.txt
 %license LICENSES/LicenseRef-Brand.txt
 %license cargo-vendor.txt
 %license crates/*
-%{_bindir}/installer
-%{_bindir}/installerctl
+%{_bindir}/shapebit-installer
+%{_bindir}/shapebit-installerctl
 %{_prefix}/lib/systemd/system-preset/50-installer.preset
 %{_unitdir}/shapebit-installer-backend.service
 %{_unitdir}/shapebit-installer.service
-%{_sysusersdir}/installer.conf
+%{_sysusersdir}/shapebit-installer.conf
 %{_libexecdir}/shapebit/installer-backend
 %{_datadir}/dbus-1/system.d/software.shapebit.Installer.conf
