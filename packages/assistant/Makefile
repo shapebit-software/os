@@ -2,7 +2,7 @@
 # is Rust, built with CARGO_FEATURES, such as online for its tests' providers.
 
 NAME := assistant
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 CARGO_FEATURES ?=
 CARGO_FLAGS = $(if $(CARGO_FEATURES),--features $(CARGO_FEATURES))

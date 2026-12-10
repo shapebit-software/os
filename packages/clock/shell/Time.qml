@@ -1,5 +1,5 @@
 // How the time and dates read, by the person's formats (Locales.qml) and
-// the settings kept in ~/.config/desktop/clock.json (SettingsFile.qml): on the bar, the lock screen, and elsewhere; and the
+// the settings kept in ~/.config/shapebit/clock.json (SettingsFile.qml): on the bar, the lock screen, and elsewhere; and the
 // system's time zone and whether it sets the time from the network, which
 // Settings > Language & Region changes through timedatectl, asking for an administrator.
 pragma Singleton

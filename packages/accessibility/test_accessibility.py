@@ -8,7 +8,7 @@ pytestmark = pytest.mark.system_installed
 
 
 def test_the_plugin_is_built_for_the_installed_hyprland(host, sh):
-    assert host.file("/usr/lib64/desktop/accessibility.so").is_file
+    assert host.file("/usr/lib64/shapebit/accessibility.so").is_file
     hyprland = sh("rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland").strip()
     assert f"hyprland = {hyprland}" in sh("rpm -q --requires shapebit-accessibility")
 
@@ -21,12 +21,12 @@ def test_the_screen_reader_and_its_voice_are_there(host):
 
 
 @pytest.mark.parametrize("path", [
-    "/usr/share/desktop/compositor/shortcuts.d/accessibility.lua",
-    "/usr/share/desktop/accessibility/login.lua",
-    "/usr/share/desktop/accessibility/filters/grayscale.frag",
-    "/usr/share/desktop/accessibility/filters/deuteranopia.frag",
-    "/usr/share/desktop/shell/extensions/accessibility.qml",
-    "/usr/share/desktop/shell/accessibility/defaults.json",
+    "/usr/share/shapebit/compositor/shortcuts.d/accessibility.lua",
+    "/usr/share/shapebit/accessibility/login.lua",
+    "/usr/share/shapebit/accessibility/filters/grayscale.frag",
+    "/usr/share/shapebit/accessibility/filters/deuteranopia.frag",
+    "/usr/share/shapebit/shell/extensions/accessibility.qml",
+    "/usr/share/shapebit/shell/accessibility/defaults.json",
 ])
 def test_what_the_compositor_and_the_shell_load_is_installed(host, path):
     assert host.file(path).is_file

@@ -20,7 +20,7 @@ hl.monitor({
 -- The person's displays as Settings > Display arranges them, which the shell
 -- keeps up to date (devices/shell/displays/Displays.qml): starting with them, the session
 -- opens on the primary display with each display where it belongs.
-pcall(dofile, (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/desktop/displays.lua")
+pcall(dofile, (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/shapebit/displays.lua")
 
 -- The layouts (layouts.lua) and the workspaces (workspaces.lua), next to
 -- this file. The shell calls these globals through dispatch requests.
@@ -39,7 +39,7 @@ hl.config({
         gaps_in     = gap / 2,
         gaps_out    = gap,
         border_size = 1,
-        -- windowEdge at 48% (/usr/share/desktop/themes/palette.toml).
+        -- windowEdge at 48% (/usr/share/shapebit/themes/palette.toml).
         col         = { active_border = "rgba(0b08127a)", inactive_border = "rgba(0b08127a)" },
         layout      = "lua:" .. layouts.default,
     },
@@ -70,7 +70,7 @@ hl.config({
         -- The shell owns the background. Until its wallpaper fades in (the
         -- layers animation), the screen has the night color that the boot
         -- splash and the login screen end on, so signing in has no black frame
-        -- (night in /usr/share/desktop/themes/palette.toml).
+        -- (night in /usr/share/shapebit/themes/palette.toml).
         force_default_wallpaper  = 0,
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,

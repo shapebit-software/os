@@ -16,8 +16,8 @@ DESTDIR  ?=
 usr      := $(DESTDIR)$(PREFIX)
 share    := $(usr)/share
 # The desktop's programs and data, apart from the system's.
-libexec  := $(usr)/libexec/desktop
-data     := $(share)/desktop
+libexec  := $(usr)/libexec/shapebit
+data     := $(share)/shapebit
 systemd  := $(usr)/lib/systemd
 userunit := $(systemd)/user
 # Python's own folder of modules, as a spec's %{python3_sitelib}; asked of

@@ -33,7 +33,7 @@ def test_applications_are_told_to_use_it(host):
 
 
 def test_its_keys_are_off_and_nothing_typed_leaves(host):
-    config = host.file("/usr/share/desktop/input-methods/fcitx5/config").content_string
+    config = host.file("/usr/share/shapebit/input-methods/fcitx5/config").content_string
     assert "[Hotkey/TriggerKeys]\n\n" in config
     assert "[Hotkey/EnumerateGroupForwardKeys]\n\n" in config
     assert "0=cloudpinyin" in config

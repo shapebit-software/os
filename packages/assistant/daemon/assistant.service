@@ -5,5 +5,5 @@ Description=Assistant
 After=graphical-session.target
 
 [Service]
-ExecStart=/usr/libexec/desktop/assistant serve
+ExecStart=/usr/libexec/shapebit/assistant serve
 Restart=on-failure

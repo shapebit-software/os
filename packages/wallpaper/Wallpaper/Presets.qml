@@ -1,4 +1,4 @@
-// The wallpapers to choose from, in /usr/share/desktop/backgrounds, as the
+// The wallpapers to choose from, in /usr/share/shapebit/backgrounds, as the
 // build installs them from the repository wallpapers (pictures/build.py): a
 // picture is one, named by its file name, such as "pebbles"; an adaptive
 // wallpaper is a folder of states, named by the folder, such as
@@ -19,7 +19,7 @@ QtObject {
     // always: nobody has chosen one there.
     readonly property string fallback: "pebbles.jpg"
     readonly property string installer: "pebbles.jpg"
-    readonly property string backgrounds: "/usr/share/desktop/backgrounds"
+    readonly property string backgrounds: "/usr/share/shapebit/backgrounds"
     readonly property string index: backgrounds + "/backgrounds.json"
     // The folders of the people's choices, each the person's own, with their
     // own wallpapers and their index, mine.json (importing/wallpaper-import).

@@ -5,7 +5,7 @@ import Quickshell.Io
 import qs.services
 
 // The assistant's settings in the desktop, kept in
-// ~/.config/desktop/assistant.json (SettingsFile.qml); its service keeps its
+// ~/.config/shapebit/assistant.json (SettingsFile.qml); its service keeps its
 // own, such as the model, in ~/.config/assistant/settings.json.
 Singleton {
     // The way it was last opened, "bubbles" or "panel"; whether its panel is

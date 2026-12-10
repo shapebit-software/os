@@ -84,4 +84,4 @@ def test_the_computer_answers_no_one_for_its_name(sh):
 def test_the_time_comes_only_from_authenticated_servers(sh):
     # chronyd reads ShapeBit's settings (packages/network/protection), each
     # server with NTS; none from DHCP.
-    assert "/usr/share/network/chrony.conf" in sh("systemctl show -p ExecStart chronyd")
+    assert "/usr/share/shapebit/network/chrony.conf" in sh("systemctl show -p ExecStart chronyd")

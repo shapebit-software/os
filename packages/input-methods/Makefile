@@ -1,7 +1,7 @@
 # Input methods: Fcitx5 in the session, for every key typed into a text field.
 
 NAME := input-methods
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 # The unit starts with the session, and when a program first calls Fcitx5
 # over D-Bus: dbus-broker activates a name only through a systemd unit, by

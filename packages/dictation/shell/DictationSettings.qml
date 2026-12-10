@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.services
 
-// Dictation's settings, kept in ~/.config/desktop/dictation.json
+// Dictation's settings, kept in ~/.config/shapebit/dictation.json
 // (SettingsFile.qml): whether a soft sound says it starts and stops; and
 // whether the speech model, which the assistant's voice uses too, loads
 // "ready", at sign-in, or "used", with the first recording, freed after

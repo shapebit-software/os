@@ -1,6 +1,6 @@
 # Welcome: the first steps of the desktop, with what extensions add.
 
 NAME := welcome
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-shell install-translations ## Install into DESTDIR

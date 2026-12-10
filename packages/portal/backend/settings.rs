@@ -23,7 +23,7 @@ const FONT_ROLES: [&str; 5] = ["system-ui", "sans-serif", "sans", "serif", "mono
 /// The shell's settings: the person's changes over its defaults, which the
 /// shell keeps (services/preferences/SettingsFile.qml).
 fn shell_settings_path() -> PathBuf {
-    glib::user_config_dir().join("desktop").join("shell.json")
+    glib::user_config_dir().join("shapebit").join("shell.json")
 }
 
 /// The person's fonts, which Settings writes (packages/fonts/shell/Fonts.qml).
@@ -68,11 +68,11 @@ fn system_data(name: &str) -> Option<PathBuf> {
         .find(|path| path.is_file())
 }
 
-/// The shell's settings: desktop/shell/defaults.json, with the person's
+/// The shell's settings: shapebit/shell/defaults.json, with the person's
 /// changes over it.
 fn shell_settings() -> Map<String, Value> {
     let mut chosen = Map::new();
-    let defaults = system_data("desktop/shell/defaults.json");
+    let defaults = system_data("shapebit/shell/defaults.json");
     for path in defaults.into_iter().chain([shell_settings_path()]) {
         if let Some(Value::Object(values)) = json_file(&path) {
             chosen.extend(values);
@@ -85,7 +85,7 @@ fn shell_settings() -> Map<String, Value> {
 /// desktop's palette; with no palette, none, which applications read as
 /// unset.
 fn accent_color() -> (f64, f64, f64) {
-    let palette = system_data("desktop/themes/palette.json").and_then(|p| json_file(&p));
+    let palette = system_data("shapebit/themes/palette.json").and_then(|p| json_file(&p));
     let Some(accents) = palette.as_ref().and_then(|p| p.get("accents")) else {
         return (-1.0, -1.0, -1.0);
     };

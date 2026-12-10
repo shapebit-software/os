@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """An example user extension: a count on the bar, and a panel that adds one,
 counts by itself, and shows how far it is to a hundred. Copy this folder to
-~/.local/share/desktop/extensions/ID/, with ID in manifest.json, or run
+~/.local/share/shapebit/extensions/ID/, with ID in manifest.json, or run
 desktop-extensions dev on it."""
 
 from desktop_extension import Extension, button, progress, toggle, value

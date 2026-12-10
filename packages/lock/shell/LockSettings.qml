@@ -1,6 +1,6 @@
 // When the computer locks, the screens turn off, and it sleeps while it is
 // idle, kept in
-// ~/.config/desktop/lock.json (SettingsFile.qml), which hypridle carries
+// ~/.config/shapebit/lock.json (SettingsFile.qml), which hypridle carries
 // out (Idle.qml).
 pragma Singleton
 import QtQuick

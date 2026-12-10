@@ -67,8 +67,8 @@ default apps, and Distrobox's image.
 %{_userunitdir}/app-update.service
 %{_userunitdir}/app-update.timer
 %{_userunitdir}/timers.target.wants/
-%{_libexecdir}/desktop/
+%{_libexecdir}/shapebit/
 %{_datadir}/applications/shapebit-mimeapps.list
-%{_datadir}/desktop/
+%{_datadir}/shapebit/
 %{_datadir}/distrobox/
 %{_datadir}/flatpak/remotes.d/flathub.flatpakrepo

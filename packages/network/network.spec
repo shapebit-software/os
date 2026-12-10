@@ -97,8 +97,8 @@ done <cargo-vendor.txt
 %license LICENSES/MIT.txt
 %license cargo-vendor.txt
 %license crates/*
-%{_libexecdir}/desktop/
-%{_datadir}/network/
+%{_libexecdir}/shapebit/
+%{_datadir}/shapebit/network/
 %{_unitdir}/firewall.service
 %{_unitdir}/firewall-ssh.service
 %{_unitdir}/chronyd.service.d/
@@ -107,6 +107,6 @@ done <cargo-vendor.txt
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
-%{_datadir}/desktop/shell/network/
-%{_datadir}/desktop/shell/extensions/network.qml
-%{_datadir}/desktop/translations/*/network.qm
+%{_datadir}/shapebit/shell/network/
+%{_datadir}/shapebit/shell/extensions/network.qml
+%{_datadir}/shapebit/translations/*/network.qm

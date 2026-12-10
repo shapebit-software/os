@@ -42,18 +42,18 @@ the disk in it.
 %install
 %make_install
 %if %{defined recovery_uki}
-install -Dm644 %{recovery_uki} %{buildroot}%{_prefix}/lib/recovery/recovery.efi
+install -Dm644 %{recovery_uki} %{buildroot}%{_prefix}/lib/shapebit/recovery/recovery.efi
 %endif
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %{_prefix}/lib/dracut/modules.d/90recovery/
-%{_libexecdir}/recovery-entry
+%{_libexecdir}/shapebit/recovery-entry
 %{_prefix}/lib/systemd/system/recovery-entry.service
 %{_prefix}/lib/systemd/system/multi-user.target.wants/recovery-entry.service
 
 %if %{defined recovery_uki}
 %files image
 %license LICENSES/GPL-3.0-or-later.txt
-%{_prefix}/lib/recovery/
+%{_prefix}/lib/shapebit/recovery/
 %endif

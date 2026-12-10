@@ -102,10 +102,10 @@ accessibility is the extension [accessibility](../accessibility/README.md).
 ## Settings
 
 Each extension's settings by default are its `defaults.json`, installed
-beside its QML as `/usr/share/desktop/shell/NAME/defaults.json`, and the
+beside its QML as `/usr/share/shapebit/shell/NAME/defaults.json`, and the
 shell's as `shell/defaults.json`; one name is one file's, so none can
 overwrite another's. The person's file,
-`~/.config/desktop/NAME.json`, holds only what differs from them, made with
+`~/.config/shapebit/NAME.json`, holds only what differs from them, made with
 the first change and gone when nothing differs, so a changed default reaches
 everyone who has not changed it
 ([SettingsFile](quickshell/services/preferences/SettingsFile.qml),

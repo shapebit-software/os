@@ -62,7 +62,7 @@ def tpm2(machine):
 def os_update(machine, code, *args):
     """CODE run on the machine with os-update's module as os_update, as root."""
     load = ("import importlib.machinery as m, importlib.util as u, shutil, sys\n"
-            "loader = m.SourceFileLoader('os_update', '/usr/libexec/os-update')\n"
+            "loader = m.SourceFileLoader('os_update', '/usr/libexec/shapebit/os-update')\n"
             "os_update = u.module_from_spec(u.spec_from_loader('os_update', loader))\n"
             "loader.exec_module(os_update)\n"
             "os_update.RUN.mkdir(exist_ok=True)\n")

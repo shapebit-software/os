@@ -49,7 +49,7 @@ LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 HOME = Path.home()
 USER_DIR = Path(os.environ.get("FLATPAK_USER_DIR") or Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "flatpak")
 APPSTREAM = USER_DIR / "appstream/flathub" / os.uname().machine
-CACHE = Path(os.environ.get("XDG_CACHE_HOME") or HOME / ".cache") / "desktop/app-catalog.json"
+CACHE = Path(os.environ.get("XDG_CACHE_HOME") or HOME / ".cache") / "shapebit/app-catalog.json"
 # The app in the image, which only an update of the system changes.
 BUILT_IN = [("org.gnome.Nautilus", N_("Files"), N_("Browse and organize your files")),
             ("org.gnome.Ptyxis", N_("Terminal"), N_("Use the command line"))]

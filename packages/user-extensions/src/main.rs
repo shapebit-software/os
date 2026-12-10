@@ -73,12 +73,12 @@ impl Paths {
         Paths {
             extensions: var("EXTENSIONS_DIR")
                 .map(PathBuf::from)
-                .unwrap_or_else(|| data_home.join("desktop/extensions")),
-            data: data_home.join("desktop/extension-data"),
-            settings: config_home.join("desktop/extensions.json"),
+                .unwrap_or_else(|| data_home.join("shapebit/extensions")),
+            data: data_home.join("shapebit/extension-data"),
+            settings: config_home.join("shapebit/extensions.json"),
             socket: var("EXTENSIONS_SOCKET")
                 .map(PathBuf::from)
-                .unwrap_or_else(|| runtime.join(format!("desktop/extensions-{wayland}.sock"))),
+                .unwrap_or_else(|| runtime.join(format!("shapebit/extensions-{wayland}.sock"))),
             home,
             runtime,
             wayland,

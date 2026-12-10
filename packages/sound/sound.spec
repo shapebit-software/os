@@ -59,10 +59,10 @@ qs.sound.
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt
-%{_libexecdir}/desktop/
+%{_libexecdir}/shapebit/
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
-%{_datadir}/desktop/shell/sound/
-%{_datadir}/desktop/shell/extensions/sound.qml
-%{_datadir}/desktop/translations/*/sound.qm
+%{_datadir}/shapebit/shell/sound/
+%{_datadir}/shapebit/shell/extensions/sound.qml
+%{_datadir}/shapebit/translations/*/sound.qm

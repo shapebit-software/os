@@ -26,7 +26,7 @@ metadata names: the target `desktop:latest` at
 `https://updates.shapebit.software/`
 ([release](../../release/README.md#update-metadata)), checked with The Update
 Framework's client from the root that the image ships
-(`/usr/share/os-update/root.json`, from `updater/root.json`), then from the one
+(`/usr/share/shapebit/os-update/root.json`, from `updater/root.json`), then from the one
 it keeps in `/var/lib/os-update/metadata/`. Expired or failing metadata, or
 no root, is the state `failed`, with the reason, until the next check. The
 digest pins the image's content, so the image carries no signature of its

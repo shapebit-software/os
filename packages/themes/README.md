@@ -41,10 +41,10 @@ shell translates them (`ThemeSettings.titleOf`); one's own keep theirs.
 They are committed beside their TOML, so the source tree reads as the
 installed system does; `make themes` writes them, and `test_themes.py`
 fails when one is out of date. The image installs all of it in
-`/usr/share/desktop/themes`, and the module in Qt's own folder.
+`/usr/share/shapebit/themes`, and the module in Qt's own folder.
 
 The module reads the JSON when it loads, before anything is drawn: beside
-its folder in the source tree, else in `/usr/share/desktop/themes`. QML reads
+its folder in the source tree, else in `/usr/share/shapebit/themes`. QML reads
 local files only with `QML_XHR_ALLOW_FILE_READ=1`, which the session gets
 from `environment.d` (`themes.environment.conf`), and the login screen and
 the installer from their own units. The portal reads `palette.json` for the
@@ -55,8 +55,8 @@ names the color in the palette: the boot splash, the console's colors in
 ## Whose themes
 
 `Themes.named(id)` looks for a theme in three places, in order: the person's
-own, `~/.local/share/desktop/themes`; the system's, which packages add,
-`/usr/share/desktop/themes`, each theme's TOML with its JSON resolved;
+own, `~/.local/share/shapebit/themes`; the system's, which packages add,
+`/usr/share/shapebit/themes`, each theme's TOML with its JSON resolved;
 and ShapeBit's, `builtin/`. The shell's settings choose one for the light
 appearance and one for the dark (`lightTheme`, `darkTheme`); a theme that is
 gone, or of the other kind, gives way to ShapeBit's of that kind.

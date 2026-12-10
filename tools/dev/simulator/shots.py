@@ -57,7 +57,7 @@ SETTINGS = {"lock": {"autolock": "Never", "screenOff": "Never", "suspendPluggedI
 
 
 def prepare(home):
-    folder = home / ".config" / "desktop"
+    folder = home / ".config" / "shapebit"
     folder.mkdir(parents=True, exist_ok=True)
     for name, values in SETTINGS.items():
         path = folder / f"{name}.json"
@@ -68,7 +68,7 @@ def prepare(home):
 def set_language(home, language):
     """The person's language, as Settings writes it (LanguageSettings.qml),
     and its environment, which the shell starts in (Locales.qml)."""
-    folder = home / ".config" / "desktop"
+    folder = home / ".config" / "shapebit"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "language.json"
     settings = json.loads(path.read_text()) if path.exists() else {}

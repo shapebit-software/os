@@ -227,11 +227,11 @@ def test_a_spec_lists_the_catalogs_its_package_compiles(tmp_path):
     (package / "po").mkdir(parents=True)
     # A QML message has its file's context; a helper's has none.
     (package / "po" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n\nmsgid "Remove"\nmsgstr ""\n')
-    (package / "demo.spec").write_text("%files\n%{_datadir}/desktop/shell/demo/\n")
+    (package / "demo.spec").write_text("%files\n%{_datadir}/shapebit/shell/demo/\n")
     assert translations.spec_problems(package) == [
-        "packages/demo/demo.spec: %files does not list %{_datadir}/desktop/translations/*/demo.qm",
-        "packages/demo/demo.spec: %files does not list %{_datadir}/desktop/locale/*/LC_MESSAGES/demo.mo"]
-    (package / "demo.spec").write_text("%files\n%{_datadir}/desktop/\n")
+        "packages/demo/demo.spec: %files does not list %{_datadir}/shapebit/translations/*/demo.qm",
+        "packages/demo/demo.spec: %files does not list %{_datadir}/shapebit/locale/*/LC_MESSAGES/demo.mo"]
+    (package / "demo.spec").write_text("%files\n%{_datadir}/shapebit/\n")
     assert translations.spec_problems(package) == []
 
 

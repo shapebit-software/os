@@ -74,7 +74,7 @@ impl Engine {
             )
         } else {
             let program =
-                std::env::var("SPEECH_ENGINE").unwrap_or_else(|_| "/usr/libexec/desktop/speech-engine".into());
+                std::env::var("SPEECH_ENGINE").unwrap_or_else(|_| "/usr/libexec/shapebit/speech-engine".into());
             let mut command = Command::new("setpriv");
             command.args(["--pdeathsig", "TERM"]).arg(program);
             if rerun {

@@ -341,7 +341,7 @@ TestCase {
 }
 """ % (LIGHT["window"]["surface"], DARK["bar"]["textBody"], NAMED["night"], NAMED["violet"],
        resolve.palette(PALETTE)["signals"]["record"], len(PALETTE["pens"])))
-    mine = tmp_path / "data/desktop/themes"
+    mine = tmp_path / "data/shapebit/themes"
     mine.mkdir(parents=True)
     (mine / "sand.json").write_text(json.dumps({**LIGHT, "id": "sand", "title": "Sand",
                                                 "window": {**LIGHT["window"], "background": "#f3ead8"}}))

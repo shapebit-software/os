@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.services
 
-// Capture's settings, kept in ~/.config/desktop/capture.json (SettingsFile.qml).
+// Capture's settings, kept in ~/.config/shapebit/capture.json (SettingsFile.qml).
 Singleton {
     // Whether a screenshot opens for markup before it is saved; whether
     // screen recordings take sound from the microphone, and show the camera

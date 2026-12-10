@@ -10,7 +10,7 @@ voice pill, its button, and Settings > Assistant with its pages. The package
 installs it in the shell's folder, with [extension.qml](shell/extension.qml), which
 says what it adds to the shell ([Extension](../shell/quickshell/services/arrangement/Extension.qml)):
 the shell names no assistant. Its settings in the desktop are kept in
-`~/.config/desktop/assistant.json`. `make lint` checks its QML against the shell's
+`~/.config/shapebit/assistant.json`. `make lint` checks its QML against the shell's
 modules.
 
 One service ([daemon/](daemon/main.rs), `assistant.socket`) serves the whole

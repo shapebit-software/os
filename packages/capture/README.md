@@ -10,7 +10,7 @@ the hot corner, and Print. The package installs it in the shell's folder, with
 ([Extension](../shell/quickshell/services/arrangement/Extension.qml)), with
 Settings > Screenshots & Recording, which has the toolbar's choices and
 where screenshots go. Its settings are kept in
-`~/.config/desktop/capture.json`. `make lint` checks its QML against the
+`~/.config/shapebit/capture.json`. `make lint` checks its QML against the
 shell's modules.
 
 The overlay's panel is one row of icons: a selection, a window, or the

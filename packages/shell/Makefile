@@ -1,7 +1,7 @@
 # The shell: bars, dock, panels, Settings, notifications, and the lock screen.
 
 NAME := shell
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-translations ## Install into DESTDIR
 	# Every file of the shell's code, but its tests, beside the code they test.

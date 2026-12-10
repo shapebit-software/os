@@ -6,7 +6,7 @@ import "store.js" as Store
 // Settings of the shell (Settings.qml) or of an extension, by NAME, the
 // extension's own and no other's: the defaults beside its QML, in the
 // shell's NAME/defaults.json (the shell's, its defaults.json), with the
-// person's changes over them, kept in ~/.config/desktop/NAME.json or another
+// person's changes over them, kept in ~/.config/shapebit/NAME.json or another
 // directory (store.js). Its child, a JsonAdapter, holds what applies, each setting a
 // property of its type. A change to the adapter saves only what differs from
 // the defaults: the file is made with the first change and goes when nothing
@@ -29,7 +29,7 @@ QtObject {
 
     // The folder of the person's settings; another for settings that more
     // than the shell reads, such as the wallpaper, which the login screen does.
-    property string directory: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/desktop"
+    property string directory: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/shapebit"
     readonly property string path: directory + "/" + name + ".json"
     // What the package sets, and what the person changed of it.
     property var defaults: ({})

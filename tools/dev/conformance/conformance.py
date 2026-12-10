@@ -13,7 +13,7 @@ package, wherever it lives: in this repository or in one of its own.
 - Its spec requires each package whose QML module it imports (that module's
   qmldir, in a package beside it; NAME-shell when that package has a shell
   subpackage and the module is the extension's, qs.NAME), and each whose program it runs by its path,
-  /usr/libexec/desktop/NAME (a script or a Rust [[bin]] of a package beside
+  /usr/libexec/shapebit/NAME (a script or a Rust [[bin]] of a package beside
   it).
 - What adds to the shell, extensions/NAME.qml in the shell's folder, comes
   with `Provides: shell-extension(NAME)`, and nothing else provides one.
@@ -220,7 +220,7 @@ def qml_problems(feature):
             for module, owner in sorted(providers(feature).items()) if module in imported and owner not in required]
 
 
-HELPER = re.compile(r"/usr/libexec/desktop/([\w/.-]+)")
+HELPER = re.compile(r"/usr/libexec/shapebit/([\w/.-]+)")
 
 
 def helpers(feature):

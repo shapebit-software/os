@@ -77,11 +77,11 @@ done <cargo-vendor.txt
 %license LICENSES/MIT.txt
 %license cargo-vendor.txt
 %license crates/*
-%{_libexecdir}/desktop/extension-host
+%{_libexecdir}/shapebit/extension-host
 %{_userunitdir}/extension-host.service
 %{_userunitdir}/graphical-session.target.wants/extension-host.service
-%{_datadir}/desktop/shell/userextensions/
-%{_datadir}/desktop/shell/extensions/user-extensions.qml
-%{_datadir}/desktop/translations/*/user-extensions.qm
-%{_datadir}/desktop/extension-example/
+%{_datadir}/shapebit/shell/userextensions/
+%{_datadir}/shapebit/shell/extensions/user-extensions.qml
+%{_datadir}/shapebit/translations/*/user-extensions.qm
+%{_datadir}/shapebit/extension-example/
 %pycached %{python3_sitelib}/desktop_extension.py

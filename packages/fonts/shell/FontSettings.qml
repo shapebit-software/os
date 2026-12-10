@@ -1,4 +1,4 @@
-// The person's fonts, kept in ~/.config/desktop/fonts.json (SettingsFile.qml):
+// The person's fonts, kept in ~/.config/shapebit/fonts.json (SettingsFile.qml):
 // a family for each role, or empty for the system's; applied as they load
 // and as they change (Fonts.qml).
 pragma Singleton

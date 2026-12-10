@@ -1,4 +1,4 @@
-// How notifications behave, kept in ~/.config/desktop/notifications.json
+// How notifications behave, kept in ~/.config/shapebit/notifications.json
 // (SettingsFile.qml): Do Not Disturb, which holds banners back, except
 // critical ones, and when it ends by itself; when the bell shows; and what
 // each application's notifications do (Notifications.qml).

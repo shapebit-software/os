@@ -35,4 +35,4 @@ of downloads, and the ways around the desktop.
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/
+%{_datadir}/shapebit/

@@ -7,4 +7,4 @@ Requires=systemd-homed.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/libexec/home-sizes balance
+ExecStart=/usr/libexec/shapebit/home-sizes balance

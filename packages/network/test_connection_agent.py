@@ -35,7 +35,7 @@ def program(tmp_path_factory):
     destination = tmp_path_factory.mktemp("network")
     subprocess.run(["make", "-s", "-C", HERE, "install", f"DESTDIR={destination}"],
                    check=True)
-    return destination / "usr" / "libexec" / "desktop" / "connection-agent"
+    return destination / "usr" / "libexec" / "shapebit" / "connection-agent"
 
 
 def mock(bus, name, path, interface):

@@ -64,13 +64,13 @@ restart into a new version, the shell extension qs.updates.
 %{_unitdir}/os-update@.service
 %{_unitdir}/os-rollback.service
 %{_prefix}/lib/tmpfiles.d/os-update.conf
-%{_libexecdir}/os-update
-%{_datadir}/os-update/
+%{_libexecdir}/shapebit/os-update
+%{_datadir}/shapebit/os-update/
 %{_datadir}/polkit-1/rules.d/50-os-update.rules
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/shell/updates/
-%{_datadir}/desktop/shell/extensions/updates.qml
-%{_datadir}/desktop/translations/*/updates.qm
+%{_datadir}/shapebit/shell/updates/
+%{_datadir}/shapebit/shell/extensions/updates.qml
+%{_datadir}/shapebit/translations/*/updates.qm

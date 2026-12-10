@@ -295,7 +295,7 @@ Singleton {
 
         function run(args: var) {
             action = args[0];
-            command = ["/usr/libexec/desktop/wallpaper-import", settings.folder, ...args];
+            command = ["/usr/libexec/shapebit/wallpaper-import", settings.folder, ...args];
             running = true;
         }
 
@@ -356,10 +356,10 @@ Singleton {
             } else if (settings.wallpaper === "Image") {
                 settings.wallpaper = Backgrounds.Presets.standard;
             }
-            // The settings of earlier shells, in ~/.config/desktop/wallpaper.json,
+            // The settings of earlier shells, in ~/.config/shapebit/wallpaper.json,
             // move here once: Dusk, since removed, as the default, and a picture
             // of one's own as one of one's own wallpapers.
-            const earlier = (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/desktop/wallpaper.json";
+            const earlier = (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/shapebit/wallpaper.json";
             mover.command = ["sh", "-c", 'cat -- "$1" && rm -f -- "$1"', "sh", earlier];
             mover.running = true;
         }

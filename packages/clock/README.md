@@ -6,6 +6,6 @@ the package `shapebit-clock`, a shell extension ([extension.qml](shell/extension
 
 [Time](shell/Time.qml) keeps the time format, the region's date format, and what
 the clock on a bar shows (the weekday, the date, and the seconds, which are
-off at first), in `~/.config/desktop/clock.json`, and gives the patterns
+off at first), in `~/.config/shapebit/clock.json`, and gives the patterns
 ([clock.js](shell/clock.js)) that other extensions format with, such as the lock screen's; it changes the system's
 time zone and network time through timedatectl.

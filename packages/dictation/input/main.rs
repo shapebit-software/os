@@ -57,7 +57,7 @@ use crate::method::{Field, Method};
 use crate::text::{clean, punctuated};
 
 /// Installed, beside this program.
-const HEAR: &str = "/usr/libexec/desktop/hear";
+const HEAR: &str = "/usr/libexec/shapebit/hear";
 
 pub enum Event {
     /// A line from the shell; None at the end of the input.

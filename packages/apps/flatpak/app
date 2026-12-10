@@ -38,7 +38,7 @@ except ImportError:  # without shapebit-language, as in its tests: English
     Translator = None
 _ = Translator("apps").gettext if Translator else str
 
-DATA = Path("/usr/share/desktop/browsers")
+DATA = Path("/usr/share/shapebit/browsers")
 # The image's copy of Flathub's remote; elsewhere, as in the unit tests, Flathub's.
 FLATHUB = "/usr/share/flatpak/remotes.d/flathub.flatpakrepo"
 if not os.path.exists(FLATHUB):

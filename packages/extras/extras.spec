@@ -39,8 +39,8 @@ installed before they are downloaded.
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %{_prefix}/lib/tmpfiles.d/extras.conf
-%{_libexecdir}/desktop/
-%{_datadir}/desktop/
+%{_libexecdir}/shapebit/
+%{_datadir}/shapebit/
 %{_datadir}/licenses/gemma-4-e2b/
 %{_datadir}/licenses/gemma-4-e2b-vision/
 %{_datadir}/licenses/parakeet/

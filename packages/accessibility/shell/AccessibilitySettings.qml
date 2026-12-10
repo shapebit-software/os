@@ -1,5 +1,5 @@
 // Settings > Accessibility's own settings, kept in
-// ~/.config/desktop/accessibility.json (SettingsFile.qml), which
+// ~/.config/shapebit/accessibility.json (SettingsFile.qml), which
 // Accessibility.qml applies as they load and change. The shell keeps those
 // that its own drawing follows: text size, contrast, transparency, and
 // motion (Settings.qml).

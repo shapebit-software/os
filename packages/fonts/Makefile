@@ -2,7 +2,7 @@
 # person's choice of them in Settings (shell, the extension qs.fonts).
 
 NAME := fonts
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 conf := 52-desktop-fonts.conf
 

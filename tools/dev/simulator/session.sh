@@ -38,7 +38,7 @@ python3 "$here/fakes.py" "$1"
 
 # The compositor, as the session starts it (packages/windows/session/desktop.desktop);
 # its sockets are the only ones in this runtime folder.
-start-hyprland -- --config /usr/share/desktop/compositor/hyprland.lua &
+start-hyprland -- --config /usr/share/shapebit/compositor/hyprland.lua &
 compositor=$!
 until [ -S "$XDG_RUNTIME_DIR"/hypr/*/.socket.sock ] && [ -S "$XDG_RUNTIME_DIR"/wayland-? ]; do
   kill -0 $compositor 2>/dev/null || { echo "error: the compositor did not start" >&2; exit 1; }

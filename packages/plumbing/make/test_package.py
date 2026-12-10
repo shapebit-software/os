@@ -42,7 +42,7 @@ def make(package, *arguments):
 def test_installs_the_shell_extension_as_shell_has_it_without_its_tests(demo, tmp_path):
     root = tmp_path / "root"
     assert make(demo, "install", f"DESTDIR={root}").returncode == 0
-    shell = root / "usr/share/desktop/shell"
+    shell = root / "usr/share/shapebit/shell"
     assert sorted(str(p.relative_to(shell)) for p in shell.rglob("*") if p.is_file()) == [
         "demo/defaults.json", "demo/logic.js", "demo/parts/Part.qml", "demo/qmldir", "extensions/demo.qml"]
 
@@ -50,8 +50,8 @@ def test_installs_the_shell_extension_as_shell_has_it_without_its_tests(demo, tm
 def test_the_shells_module_may_have_another_name(demo, tmp_path):
     root = tmp_path / "root"
     assert make(demo, "install", f"DESTDIR={root}", "SHELL_MODULE=demos").returncode == 0
-    assert (root / "usr/share/desktop/shell/demos/qmldir").is_file()
-    assert (root / "usr/share/desktop/shell/extensions/demo.qml").is_file()
+    assert (root / "usr/share/shapebit/shell/demos/qmldir").is_file()
+    assert (root / "usr/share/shapebit/shell/extensions/demo.qml").is_file()
 
 
 def test_lists_the_targets_of_the_package_and_the_rules(demo):

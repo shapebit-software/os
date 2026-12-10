@@ -115,7 +115,7 @@ Singleton {
     }
 
     function helper(): string {
-        return "/usr/libexec/desktop/dictate";
+        return "/usr/libexec/shapebit/dictate";
     }
 
     function send(message: var) {

@@ -17,5 +17,5 @@ Type=oneshot
 TimeoutStartSec=15min
 ExecCondition=/bin/sh -c '! busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Metered | grep -qE " [13]$"'
 # A list that couldn't be refreshed doesn't hold up the updates.
-ExecStart=-/usr/libexec/desktop/app-catalog refresh
-ExecStart=/usr/libexec/desktop/downloads add update install apps "App updates"
+ExecStart=-/usr/libexec/shapebit/app-catalog refresh
+ExecStart=/usr/libexec/shapebit/downloads add update install apps "App updates"

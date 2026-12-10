@@ -1,5 +1,5 @@
 """The desktop's helpers in the person's language: their catalogs, gettext's
-.mo files, from /usr/share/desktop/locale/<lang>/LC_MESSAGES/<package>.mo.
+.mo files, from /usr/share/shapebit/locale/<lang>/LC_MESSAGES/<package>.mo.
 
     from desktop_translations import Translator
     _ = Translator("assistant").gettext
@@ -17,7 +17,7 @@ import pathlib
 
 __all__ = ["Translator", "languages"]
 
-LOCALE = pathlib.Path("/usr/share/desktop/locale")
+LOCALE = pathlib.Path("/usr/share/shapebit/locale")
 # Where gettext looks, first first.
 KEYS = ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG")
 SYSTEM = pathlib.Path("/etc/locale.conf")

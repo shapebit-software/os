@@ -1,6 +1,6 @@
 // Whether Welcome has been finished or skipped, and whether it last closed
 // without having been online, so without its browser and apps, kept in
-// ~/.config/desktop/welcome.json (SettingsFile.qml); and the screen it is
+// ~/.config/shapebit/welcome.json (SettingsFile.qml); and the screen it is
 // open on. Until it is done, it opens with the session.
 pragma Singleton
 import QtQuick

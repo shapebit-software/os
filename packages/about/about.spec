@@ -52,5 +52,5 @@ storage.
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt
-%{_libexecdir}/desktop/storage
-%{_datadir}/desktop/
+%{_libexecdir}/shapebit/storage
+%{_datadir}/shapebit/

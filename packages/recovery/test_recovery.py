@@ -43,8 +43,8 @@ def esp(machine):
 
 
 def test_the_esp_holds_the_recovery_image_the_release_carries(machine, esp):
-    machine.run(f"cmp /usr/lib/recovery/recovery.efi {esp}/EFI/Linux/recovery.efi")
-    found = sections(machine, "/usr/lib/recovery/recovery.efi")
+    machine.run(f"cmp /usr/lib/shapebit/recovery/recovery.efi {esp}/EFI/Linux/recovery.efi")
+    found = sections(machine, "/usr/lib/shapebit/recovery/recovery.efi")
     assert {".linux", ".initrd", ".pcrpkey"} <= found.keys()
     assert ".pcrsig" not in found, "the TPM must never open the disk in the recovery image"
     assert "\nshapebit-recovery,1," in found[".sbat"]

@@ -91,7 +91,7 @@ Singleton {
     Process {
         id: measurer
 
-        command: ["/usr/libexec/home-sizes", "room"]
+        command: ["/usr/libexec/shapebit/home-sizes", "room"]
         stdout: StdioCollector {
             onStreamFinished: users.room = Number(text.trim()) || 0
         }

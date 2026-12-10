@@ -44,5 +44,5 @@ administrator's password.
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt
-%{_datadir}/desktop/
-%{_libexecdir}/desktop/recovery-key
+%{_datadir}/shapebit/
+%{_libexecdir}/shapebit/recovery-key

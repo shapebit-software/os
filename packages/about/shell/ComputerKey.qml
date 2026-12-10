@@ -74,7 +74,7 @@ Singleton {
 
         property string which
 
-        command: ["pkexec", "/usr/libexec/computer-key", which]
+        command: ["pkexec", "/usr/libexec/shapebit/computer-key", which]
         onAnswered: answer => {
             // Nothing when the password was not given: pkexec did not
             // run it.

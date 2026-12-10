@@ -30,7 +30,7 @@ Singleton {
     JsonCommand {
         id: reader
 
-        command: ["/usr/libexec/home-sizes", "state"]
+        command: ["/usr/libexec/shapebit/home-sizes", "state"]
         onAnswered: state => {
             if (!state)
                 return;

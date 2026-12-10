@@ -203,8 +203,8 @@ mod tests {
             id: "org.example.weather".into(),
             name: "Weather".into(),
             version: "1".into(),
-            folder: PathBuf::from("/home/ann/.local/share/desktop/extensions/org.example.weather"),
-            exec: PathBuf::from("/home/ann/.local/share/desktop/extensions/org.example.weather/weather.py"),
+            folder: PathBuf::from("/home/ann/.local/share/shapebit/extensions/org.example.weather"),
+            exec: PathBuf::from("/home/ann/.local/share/shapebit/extensions/org.example.weather/weather.py"),
             permissions,
         }
     }
@@ -239,7 +239,7 @@ mod tests {
         assert!(!line.contains("--share-net"));
         // Of the home, only its own folder, read-only.
         assert_eq!(line.matches("/home/ann").count(), 1);
-        assert!(line.contains("--ro-bind /home/ann/.local/share/desktop/extensions/org.example.weather /app"));
+        assert!(line.contains("--ro-bind /home/ann/.local/share/shapebit/extensions/org.example.weather /app"));
         assert!(!line.contains("wayland"));
         assert!(line.contains("--unshare-user --disable-userns"));
         assert!(!line.contains("bus"));

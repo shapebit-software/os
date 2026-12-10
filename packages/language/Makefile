@@ -5,7 +5,7 @@
 NAME := language
 # The module's sources, installed as the plugin they build (conformance).
 CONVERTED := Translations/translations.cpp Translations/translations.hpp
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 qml   := $(usr)/lib64/qt6/qml/Translations
 BUILD ?= build

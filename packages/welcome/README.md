@@ -5,7 +5,7 @@ extension ([extension.qml](shell/extension.qml)).
 
 [Welcome](shell/Welcome.qml) opens with the session until it is finished or
 skipped, as [WelcomeSettings](shell/WelcomeSettings.qml) keeps in
-`~/.config/desktop/welcome.json`. Its steps are those that extensions add
+`~/.config/shapebit/welcome.json`. Its steps are those that extensions add
 (`welcome` in Extension.qml), such as the network's, the browsers' and
 apps', and the extras', in their order; what they choose goes in through
 the one queue of downloads ([Setup](shell/Setup.qml)), and then come the ways

@@ -60,6 +60,10 @@ Requires:       google-noto-sans-mono-fonts
 # (the QML module Wallpaper), which the OS under the medium has.
 Requires:       shapebit-themes = %{version}-%{release}
 Requires:       shapebit-wallpaper = %{version}-%{release}
+# What the backend runs on the installed disk's ESP: the shim (esp-shim) and
+# the recovery image's boot entry (recovery-entry).
+Requires:       shapebit-boot = %{version}-%{release}
+Requires:       shapebit-recovery = %{version}-%{release}
 
 %description
 ShapeBit's installer: the full-screen interface, the backend that installs the
@@ -106,5 +110,5 @@ done <cargo-vendor.txt
 %{_unitdir}/installer-backend.service
 %{_unitdir}/installer.service
 %{_sysusersdir}/installer.conf
-%{_libexecdir}/installer-backend
+%{_libexecdir}/shapebit/installer-backend
 %{_datadir}/dbus-1/system.d/software.shapebit.Installer.conf

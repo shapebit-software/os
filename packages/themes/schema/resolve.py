@@ -20,7 +20,7 @@ import tomllib
 # This package's folder in the source tree; installed, with the import
 # helper (importing/theme-import), it reads the system's.
 FEATURE = pathlib.Path(__file__).resolve().parent.parent
-SYSTEM = pathlib.Path("/usr/share/desktop/themes")
+SYSTEM = pathlib.Path("/usr/share/shapebit/themes")
 SOURCE = (FEATURE / "palette.toml").is_file()
 PALETTE = (FEATURE if SOURCE else SYSTEM) / "palette.toml"
 BUILTIN = (FEATURE if SOURCE else SYSTEM) / "builtin"

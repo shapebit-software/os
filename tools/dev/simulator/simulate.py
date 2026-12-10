@@ -33,7 +33,7 @@ HIDDEN = "shapebit-simulator-headless"
 # The hidden display's size, which the shots are.
 SIZE = "1600x900"
 # The shell, as its unit runs it; from outside its session, so on any display.
-SHELL = ["qs", "--path", "/usr/share/desktop/shell"]
+SHELL = ["qs", "--path", "/usr/share/shapebit/shell"]
 IPC = [*SHELL, "ipc", "--any-display"]
 
 
@@ -83,7 +83,7 @@ def prepare(home, hidden=False):
     sync.main([])
     # What a sign-in makes, as systemd does there (user-runtime-dir@):
     # the person's wallpaper folder (packages/wallpaper/choices).
-    engine("exec", sync.simulator(), "sh", "-c", 'install -d /var/lib/wallpaper && /usr/libexec/desktop/wallpaper-folder "$1"',
+    engine("exec", sync.simulator(), "sh", "-c", 'install -d /var/lib/wallpaper && /usr/libexec/shapebit/wallpaper-folder "$1"',
            "sh", str(os.getuid()), check=True)
 
 

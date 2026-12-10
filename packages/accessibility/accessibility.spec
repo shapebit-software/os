@@ -124,9 +124,9 @@ done <cargo-vendor.txt
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_libdir}/desktop/accessibility.so
-%{_datadir}/desktop/accessibility/
-%{_datadir}/desktop/compositor/shortcuts.d/accessibility.lua
+%{_libdir}/shapebit/accessibility.so
+%{_datadir}/shapebit/accessibility/
+%{_datadir}/shapebit/compositor/shortcuts.d/accessibility.lua
 %{_userunitdir}/screen-reader.service
 
 %files shell
@@ -135,7 +135,7 @@ done <cargo-vendor.txt
 %license LICENSES/MIT.txt
 %license cargo-vendor.txt
 %license crates/*
-%{_datadir}/desktop/shell/accessibility/
-%{_datadir}/desktop/shell/extensions/accessibility.qml
-%{_libexecdir}/desktop/on-screen-keyboard
-%{_datadir}/desktop/translations/*/accessibility.qm
+%{_datadir}/shapebit/shell/accessibility/
+%{_datadir}/shapebit/shell/extensions/accessibility.qml
+%{_libexecdir}/shapebit/on-screen-keyboard
+%{_datadir}/shapebit/translations/*/accessibility.qm

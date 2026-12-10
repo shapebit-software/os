@@ -36,7 +36,7 @@ pub const PORTAL: &str = "org.freedesktop.impl.portal.";
 
 /// The desktop's folder in the runtime directory.
 pub fn runtime() -> PathBuf {
-    glib::user_runtime_dir().join("desktop")
+    glib::user_runtime_dir().join("shapebit")
 }
 
 /// The shell's socket, one for each Wayland display (portal/shell/Portal.qml).

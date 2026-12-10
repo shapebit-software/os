@@ -9,7 +9,7 @@ time, the notifications, the input language, and the person. [Idle](shell/Idle.q
 runs hypridle ([idle.js](shell/idle.js)), which locks after the idle time and
 before the computer sleeps, turns the screens off, and suspends after the
 time chosen plugged in or on battery, as [LockSettings](shell/LockSettings.qml)
-keeps them in `~/.config/desktop/lock.json`: locking in Settings > Account,
+keeps them in `~/.config/shapebit/lock.json`: locking in Settings > Account,
 the rest in Settings > Power. The extension provides
 `lock`, which the shell needs: its shortcuts work on the lock screen only
 where an extension says so.

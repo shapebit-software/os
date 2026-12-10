@@ -67,13 +67,13 @@ extension qs.language.
 %files
 %license LICENSES/LGPL-3.0-or-later.txt
 %{_prefix}/lib64/qt6/qml/Translations/
-%dir %{_datadir}/desktop/translations/
+%dir %{_datadir}/shapebit/translations/
 %pycached %{python3_sitelib}/desktop_translations.py
-%dir %{_datadir}/desktop/locale/
+%dir %{_datadir}/shapebit/locale/
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/shell/language/
-%{_datadir}/desktop/shell/extensions/language.qml
-%{_datadir}/desktop/translations/*/language.qm
+%{_datadir}/shapebit/shell/language/
+%{_datadir}/shapebit/shell/extensions/language.qml
+%{_datadir}/shapebit/translations/*/language.qm

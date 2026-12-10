@@ -21,4 +21,4 @@ hl.config({
 
 hl.window_rule({ match = { class = ".*" }, fullscreen = true })
 
-pcall(dofile, "/usr/share/desktop/accessibility/login.lua")
+pcall(dofile, "/usr/share/shapebit/accessibility/login.lua")

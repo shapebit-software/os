@@ -22,8 +22,8 @@ EXTENSIONS = "qml|js|py|rs|lua|sh|md|cpp|hpp|h|toml|service|socket|timer|spec|js
 PATH = re.compile(rf"(?<![\w/.}}$~@:*%<>{{-])((?:\.\./)*[A-Za-z0-9_][\w.-]*(?:/[\w.-]+)+\.(?:{EXTENSIONS}))(?![\w/])")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 # Folders of the repository's that are also installed or generated ones:
-# desktop/ in /usr/share and ~/.config, and build/, the root's output.
-ELSEWHERE = {"desktop", "build"}
+# shapebit/ in /usr/share and ~/.config, and build/, the root's output.
+ELSEWHERE = {"shapebit", "build"}
 SKIPPED_SUFFIXES = {".po", ".png", ".svg", ".jpg", ".asc", ".txt"}
 
 
@@ -95,7 +95,7 @@ def test_a_moved_file_is_caught_and_an_installed_path_is_not():
     folders = {"sound", "volume", "shell", "lock"}
     known = ends(["packages/sound/volume/Audio.qml", "packages/lock/Idle.qml"])
     text = """// as volume/Audio.qml and packages/lock/Idle.qml do, not shell/services/Audio.qml;
-// installed as extensions/sound.qml, /usr/share/desktop/shell/sound/Audio.qml, NAME/NAME.spec;
+// installed as extensions/sound.qml, /usr/share/shapebit/shell/sound/Audio.qml, NAME/NAME.spec;
 // see [the README](nowhere/README.md) and https://example.org/a/b.qml"""
     assert list(missing(pathlib.Path("packages/sound/README.md"), text, folders, known)) == [
         "shell/services/Audio.qml", "[link] nowhere/README.md"]

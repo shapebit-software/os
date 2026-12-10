@@ -286,7 +286,7 @@ pub fn dynamic_launcher(
 
 /// Pictures applications set as the wallpaper, kept while they are.
 fn wallpapers() -> PathBuf {
-    glib::user_data_dir().join("desktop").join("wallpapers")
+    glib::user_data_dir().join("shapebit").join("wallpapers")
 }
 
 /// A picture an application sets as the wallpaper, kept as the shell's,

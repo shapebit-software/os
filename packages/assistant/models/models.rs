@@ -5,7 +5,7 @@
 // computer or online, is one entry in a catalog:
 //
 // - inference/models.json, from the OS, installed to
-//   /usr/share/desktop/assistant/models.json ($ASSISTANT_MODELS in tests):
+//   /usr/share/shapebit/assistant/models.json ($ASSISTANT_MODELS in tests):
 //   the local models, each an extra (packages/extras), run by llama-server on
 //   demand (language-model@.socket).
 // - $XDG_CONFIG_HOME/assistant/models.json: the person's own, the online ones
@@ -60,7 +60,7 @@ fn vendor() -> PathBuf {
     env("ASSISTANT_MODELS")
         .map(PathBuf::from)
         .filter(|p| p.exists())
-        .unwrap_or_else(|| PathBuf::from("/usr/share/desktop/assistant/models.json"))
+        .unwrap_or_else(|| PathBuf::from("/usr/share/shapebit/assistant/models.json"))
 }
 
 fn extras() -> PathBuf {

@@ -89,7 +89,7 @@ PanelWindow {
     Process {
         id: helper
 
-        command: ["/usr/libexec/desktop/on-screen-keyboard"]
+        command: ["/usr/libexec/shapebit/on-screen-keyboard"]
         running: board.visible
         stdinEnabled: true
         stdout: SplitParser {

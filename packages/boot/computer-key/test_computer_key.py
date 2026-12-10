@@ -110,7 +110,7 @@ def test_a_key_made_at_a_restart_opens_the_disk_and_the_one_before_stops_once_ke
     opens = "cryptsetup open --test-passphrase --disable-external-tokens --key-file=- " + computer_key.DISK
 
     def computer(step):
-        done = machine.ssh(f"/usr/libexec/computer-key {step}")
+        done = machine.ssh(f"/usr/libexec/shapebit/computer-key {step}")
         assert done.returncode == 0, done.stdout + done.stderr
         return json.loads(done.stdout)
 

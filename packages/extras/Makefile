@@ -3,7 +3,7 @@
 NAME := extras
 # Others' license texts, which the License tag does not name.
 NOTICES := model-licenses
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-shell install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) extra/extra

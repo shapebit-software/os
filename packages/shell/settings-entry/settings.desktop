@@ -6,5 +6,5 @@
 Type=Application
 Name=Settings
 Icon=settings
-Exec=qs --path /usr/share/desktop/shell ipc call shell settings ""
+Exec=qs --path /usr/share/shapebit/shell ipc call shell settings ""
 Categories=Settings;

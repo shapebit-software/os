@@ -1,7 +1,7 @@
 # Splash: the boot splash, and its hand-off to the login screen.
 
 NAME := splash
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 # The theme takes the images of Fedora's spinner theme, except its watermark,
 # where that theme is installed (in the image build: the spec's BuildRequires).

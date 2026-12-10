@@ -66,6 +66,6 @@ one's own: the shell extension qs.fonts.
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/shell/fonts/
-%{_datadir}/desktop/shell/extensions/fonts.qml
-%{_datadir}/desktop/translations/*/fonts.qm
+%{_datadir}/shapebit/shell/fonts/
+%{_datadir}/shapebit/shell/extensions/fonts.qml
+%{_datadir}/shapebit/translations/*/fonts.qm

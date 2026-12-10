@@ -52,15 +52,15 @@ without the shell.
 
 %files
 %license LICENSES/LGPL-3.0-or-later.txt
-%{_datadir}/desktop/themes/
+%{_datadir}/shapebit/themes/
 %{_prefix}/lib64/qt6/qml/Themes/
 %{_prefix}/lib/environment.d/60-themes.conf
 
 %files shell
 %license LICENSES/LGPL-3.0-or-later.txt
-%{_datadir}/desktop/shell/themes/
-%{_datadir}/desktop/shell/extensions/themes.qml
-%{_datadir}/desktop/locale/*/LC_MESSAGES/themes.mo
-%{_datadir}/desktop/translations/*/themes.qm
-%{_libexecdir}/desktop/theme-import
-%{_libexecdir}/desktop/themes/
+%{_datadir}/shapebit/shell/themes/
+%{_datadir}/shapebit/shell/extensions/themes.qml
+%{_datadir}/shapebit/locale/*/LC_MESSAGES/themes.mo
+%{_datadir}/shapebit/translations/*/themes.qm
+%{_libexecdir}/shapebit/theme-import
+%{_libexecdir}/shapebit/themes/

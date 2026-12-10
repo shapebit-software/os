@@ -202,7 +202,7 @@ def generate(image, directory):
     release = os_release(image_file(image, "/usr/lib/os-release"))
     # Each installed RPM provides at least itself, so this lists every one.
     provides = image_run(image, "rpm", "-qa", "--qf", "[%{=NAME}\t%{PROVIDENAME}\t%{PROVIDEVERSION}\n]")
-    items = additions(release, json.loads(image_file(image, "/usr/share/desktop/extras.json")), bundled(provides))
+    items = additions(release, json.loads(image_file(image, "/usr/share/shapebit/extras.json")), bundled(provides))
     doc = to_spdx(scan(image, release["IMAGE_VERSION"], directory), items, installed(provides),
                   image_file(image, BRAND_FILE))
     (directory / FILE).write_text(json.dumps(doc, indent=1) + "\n")

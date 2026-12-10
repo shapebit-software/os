@@ -29,13 +29,13 @@ class Service:
     def __init__(self, tmp_path, settings, turn=False):
         self.fakes = tmp_path / "fakes"
         self.config = tmp_path / "config"
-        for folder in (self.fakes, self.config / "desktop"):
+        for folder in (self.fakes, self.config / "shapebit"):
             folder.mkdir(parents=True)
         self.models = tmp_path / "models"
         self.models.mkdir()
         if turn:
             (self.models / "smart-turn.onnx").write_bytes(b"model")
-        (self.config / "desktop" / "dictation.json").write_text(json.dumps(settings))
+        (self.config / "shapebit" / "dictation.json").write_text(json.dumps(settings))
         self.socket = tmp_path / "speech-model.sock"
         own = {"FAKES": str(self.fakes), "XDG_CONFIG_HOME": str(self.config), "SPEECH_CHECK_EVERY": "0.2"}
         self.env = {**os.environ, **own}
@@ -153,7 +153,7 @@ def test_loaded_after_sign_in_it_stays_until_the_setting_changes(service):
     time.sleep(1.5)
     assert model.process.poll() is None
     # The setting counts at once, not only at the next start.
-    (model.config / "desktop" / "dictation.json").write_text(json.dumps({"speechModel": "used", "speechModelMinutes": 0.01}))
+    (model.config / "shapebit" / "dictation.json").write_text(json.dumps({"speechModel": "used", "speechModelMinutes": 0.01}))
     assert model.process.wait(5) == 0
 
 

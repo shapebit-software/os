@@ -1,7 +1,7 @@
 # Apps: Flathub, the built-in apps, and installing and updating apps.
 
 NAME := apps
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-shell install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) flatpak/app flatpak/app-catalog

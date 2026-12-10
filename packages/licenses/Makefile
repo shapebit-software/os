@@ -4,7 +4,7 @@ NAME := licenses
 BUILD_ONLY := notices/collect.py
 # Others' license texts, which the License tag does not name.
 NOTICES := notices
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-shell install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) licenses

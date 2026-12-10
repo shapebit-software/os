@@ -89,7 +89,7 @@ Singleton {
     property var request: null
     property Socket asker: null
 
-    readonly property string runtime: `${Quickshell.env("XDG_RUNTIME_DIR")}/desktop`
+    readonly property string runtime: `${Quickshell.env("XDG_RUNTIME_DIR")}/shapebit`
     property string pictures: `${Quickshell.env("HOME")}/Pictures`
     property string videos: `${Quickshell.env("HOME")}/Videos`
     property string music: `${Quickshell.env("HOME")}/Music`
@@ -204,7 +204,7 @@ Singleton {
     }
 
     function helper(name: string): string {
-        return `/usr/libexec/desktop/${name}`;
+        return `/usr/libexec/shapebit/${name}`;
     }
 
     // The screenshot is saved, with markup or without.

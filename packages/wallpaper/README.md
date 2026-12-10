@@ -17,7 +17,7 @@ extension, which chooses it.
 - [pictures](pictures/): the build ([build.py](pictures/build.py)), which
   checks every wallpaper against the manifest's
   [schema](schema/wallpaper-1.schema.json), installs each picture in
-  `/usr/share/desktop/backgrounds` as a JPEG of high quality, about a sixth of
+  `/usr/share/shapebit/backgrounds` as a JPEG of high quality, about a sixth of
   the size, with a small preview, and writes the index, `backgrounds.json`:
   every wallpaper, its states, and how light each picture is along its edges.
   A mistake stops the build, saying what is wrong. It takes most of a

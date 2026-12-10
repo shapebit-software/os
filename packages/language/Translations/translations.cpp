@@ -28,7 +28,7 @@ QStringList catalogs(const QString &folder, const QString &language)
 } // namespace
 
 Translations::Translations(QQmlEngine *engine, QObject *parent)
-    : QObject(parent), m_engine(engine), m_folder(QStringLiteral("/usr/share/desktop/translations"))
+    : QObject(parent), m_engine(engine), m_folder(QStringLiteral("/usr/share/shapebit/translations"))
 {
     QQmlComponent mirror(engine);
     mirror.setData("import QtQuick\nQtObject { function apply(item, on) {"

@@ -348,10 +348,10 @@ impl Installation {
         ])?;
         let boot = format!("{TARGET}/boot");
         // Shim first, so that the firmware's factory keys start the system.
-        run(&["/usr/libexec/esp-shim", &boot])?;
+        run(&["/usr/libexec/shapebit/esp-shim", &boot])?;
         // The recovery image's boot entry, which the medium carries as the
         // payload does: a computer that never starts can still reach it.
-        run(&["/usr/libexec/recovery-entry", &boot])?;
+        run(&["/usr/libexec/shapebit/recovery-entry", &boot])?;
 
         // @machine holds /var and @people holds /home (/var/home). bootc filled
         // the stateroot's /var; move it into @machine, then mount both from

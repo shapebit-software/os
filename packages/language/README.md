@@ -13,7 +13,7 @@ Keyboard. The clock adds the time's rows to Language & Region
 would); the module goes once it does. The plan is issue #57.
 
 [Keyboard](shell/Keyboard.qml) keeps the layouts chosen and the keyboard's
-settings, in `~/.config/desktop/language.json`, and gives them to the
+settings, in `~/.config/shapebit/language.json`, and gives them to the
 compositor ([keyboard.js](shell/keyboard.js)): how keys repeat, the key for
 special characters (xkb's Compose), and whether each window keeps its own
 layout, which the shell switches to as the window takes the focus, since the
@@ -92,13 +92,13 @@ source text as the code writes it.
   `pragma Translator: "NAME"`: Qt looks a string up by the name of the file
   it runs from, which is `extensions/NAME.qml`.
 - The package installs each, compiled, as
-  `/usr/share/desktop/translations/LANGUAGE/PACKAGE.qm`, and lists the `.po`
+  `/usr/share/shapebit/translations/LANGUAGE/PACKAGE.qm`, and lists the `.po`
   files in `CONVERTED`:
 
   ```make
   	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
-  	  install -d $(usr)/share/desktop/translations/$$l; \
-  	  lrelease-qt6 -silent $$po -qm $(usr)/share/desktop/translations/$$l/NAME.qm; done
+  	  install -d $(usr)/share/shapebit/translations/$$l; \
+  	  lrelease-qt6 -silent $$po -qm $(usr)/share/shapebit/translations/$$l/NAME.qm; done
   ```
 
   Drafts, entries marked fuzzy, are compiled in too, so that a language
@@ -155,12 +155,12 @@ _("Remove {name}").format(name=name)
 ```
 
 The package requires `shapebit-language` and installs each catalog, compiled,
-as `/usr/share/desktop/locale/LANGUAGE/LC_MESSAGES/NAME.mo`:
+as `/usr/share/shapebit/locale/LANGUAGE/LC_MESSAGES/NAME.mo`:
 
 ```make
 	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
-	  install -d $(usr)/share/desktop/locale/$$l/LC_MESSAGES; \
-	  msgfmt --use-fuzzy -o $(usr)/share/desktop/locale/$$l/LC_MESSAGES/NAME.mo $$po; done
+	  install -d $(usr)/share/shapebit/locale/$$l/LC_MESSAGES; \
+	  msgfmt --use-fuzzy -o $(usr)/share/shapebit/locale/$$l/LC_MESSAGES/NAME.mo $$po; done
 ```
 
 A Rust service marks its messages `tr()` and reads the same catalogs the same

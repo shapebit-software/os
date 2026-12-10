@@ -176,7 +176,7 @@ def test_shells_portal_answers_and_listens(session):
     # D-Bus starts the shell's backend in the session, and the shell listens
     # for its questions.
     assert session.answers("org.freedesktop.impl.portal.desktop.shell", DESKTOP)
-    listing = session.host.run(f"ls /run/user/{session.uid}/desktop/")
+    listing = session.host.run(f"ls /run/user/{session.uid}/shapebit/")
     assert re.search(r"portal-wayland-.*\.sock", listing.stdout)
 
 
@@ -236,7 +236,7 @@ def test_session_starts_the_assistant_for_the_shell(session, wait_until):
 
 def test_session_runs_the_connection_agent(session):
     # It joins networks and pairs devices for the shell.
-    assert session.host.run(f"pgrep -u {USER} -f /usr/libexec/desktop/connection-agent").rc == 0
+    assert session.host.run(f"pgrep -u {USER} -f /usr/libexec/shapebit/connection-agent").rc == 0
 
 
 def test_session_lists_flatpak_applications(session):

@@ -7,7 +7,7 @@
 #        one it mounted; recovery-entry.service, none: the ESP systemd-boot
 #        started from)
 set -euo pipefail
-IMAGE=${IMAGE:-/usr/lib/recovery/recovery.efi}
+IMAGE=${IMAGE:-/usr/lib/shapebit/recovery/recovery.efi}
 VARS=${VARS:-/sys/firmware/efi/efivars}
 
 place() {

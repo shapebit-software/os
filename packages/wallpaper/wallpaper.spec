@@ -64,18 +64,18 @@ installer's medium have the wallpapers without the shell.
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %license LICENSES/CC-BY-SA-4.0.txt
-%{_datadir}/desktop/backgrounds/
+%{_datadir}/shapebit/backgrounds/
 %{_prefix}/lib64/qt6/qml/Wallpaper/
-%{_libexecdir}/desktop/wallpaper-folder
+%{_libexecdir}/shapebit/wallpaper-folder
 %{_prefix}/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf
 %{_prefix}/lib/tmpfiles.d/wallpaper.conf
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/shell/wallpaper/
-%{_datadir}/desktop/shell/extensions/wallpaper.qml
-%{_datadir}/desktop/locale/*/LC_MESSAGES/wallpaper.mo
-%{_datadir}/desktop/translations/*/wallpaper.qm
-%{_libexecdir}/desktop/wallpaper-import
-%{_libexecdir}/desktop/wallpaper/
+%{_datadir}/shapebit/shell/wallpaper/
+%{_datadir}/shapebit/shell/extensions/wallpaper.qml
+%{_datadir}/shapebit/locale/*/LC_MESSAGES/wallpaper.mo
+%{_datadir}/shapebit/translations/*/wallpaper.qm
+%{_libexecdir}/shapebit/wallpaper-import
+%{_libexecdir}/shapebit/wallpaper/

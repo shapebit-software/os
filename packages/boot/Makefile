@@ -2,7 +2,7 @@
 # the disk's keys.
 
 NAME := boot
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: ## Install into DESTDIR
 	install -Dm644 -t $(usr)/lib/bootc/kargs.d kargs/10-console.toml kargs/20-root.toml kargs/40-initrd.toml
@@ -19,6 +19,6 @@ install: ## Install into DESTDIR
 	install -Dm644 disk/disks.preset $(systemd)/system-preset/50-disks.preset
 	install -Dm755 initrd/nvpcr-module.sh $(usr)/lib/dracut/modules.d/90nvpcr/module-setup.sh
 	install -Dm644 disk/setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
-	install -Dm755 esp/esp-shim $(usr)/libexec/esp-shim
-	install -Dm755 computer-key/computer-key $(usr)/libexec/computer-key
+	install -Dm755 esp/esp-shim $(usr)/libexec/shapebit/esp-shim
+	install -Dm755 computer-key/computer-key $(usr)/libexec/shapebit/computer-key
 	install -Dm644 computer-key/computer-key.policy $(share)/polkit-1/actions/software.shapebit.computer-key.policy

@@ -11,7 +11,7 @@ Type=exec
 # Through a shell, with $XDG_RUNTIME_DIR rather than systemd's %t, so that the
 # simulator, which runs the session's commands without systemd, keeps it there
 # too (tools/dev/simulator/session.sh).
-ExecStart=/bin/sh -c 'mkdir -p "$XDG_RUNTIME_DIR/desktop" && exec wl-paste --type text --watch clipman store --max-items=1 --histpath="$XDG_RUNTIME_DIR/desktop/clipboard.json"'
+ExecStart=/bin/sh -c 'mkdir -p "$XDG_RUNTIME_DIR/shapebit" && exec wl-paste --type text --watch clipman store --max-items=1 --histpath="$XDG_RUNTIME_DIR/shapebit/clipboard.json"'
 Restart=on-failure
 
 [Install]

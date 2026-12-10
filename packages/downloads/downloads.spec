@@ -45,11 +45,11 @@ extension qs.downloads.
 %license LICENSES/MIT.txt
 %{_userunitdir}/downloads.service
 %{_userunitdir}/graphical-session.target.wants/
-%{_libexecdir}/desktop/
-%{_datadir}/desktop/locale/*/LC_MESSAGES/downloads.mo
+%{_libexecdir}/shapebit/
+%{_datadir}/shapebit/locale/*/LC_MESSAGES/downloads.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
-%{_datadir}/desktop/shell/downloads/
-%{_datadir}/desktop/shell/extensions/downloads.qml
-%{_datadir}/desktop/translations/*/downloads.qm
+%{_datadir}/shapebit/shell/downloads/
+%{_datadir}/shapebit/shell/extensions/downloads.qml
+%{_datadir}/shapebit/translations/*/downloads.qm

@@ -15,7 +15,7 @@ Singleton {
     id: user
 
     // One for each Wayland display, which the host knows too.
-    readonly property string path: `${Quickshell.env("XDG_RUNTIME_DIR")}/desktop/extensions-${Quickshell.env("WAYLAND_DISPLAY")}.sock`
+    readonly property string path: `${Quickshell.env("XDG_RUNTIME_DIR")}/shapebit/extensions-${Quickshell.env("WAYLAND_DISPLAY")}.sock`
     // Every extension there is: [{ id, name, version, permissions, state }],
     // state "on", "off", "asks" (for more than it was given), or "broken".
     property var catalog: []

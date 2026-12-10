@@ -19,7 +19,7 @@ def test_surfaces_are_chosen_by_name_or_its_start():
 
 
 def test_the_hidden_home_never_locks_and_keeps_its_other_settings(tmp_path):
-    folder = tmp_path / ".config" / "desktop"
+    folder = tmp_path / ".config" / "shapebit"
     folder.mkdir(parents=True)
     (folder / "lock.json").write_text(json.dumps({"autolock": "1 min", "other": 1}))
     shots.prepare(tmp_path)

@@ -1,5 +1,5 @@
 // The settings of the displays, the mice and touchpads, and the battery's
-// icon, kept in ~/.config/desktop/devices.json (SettingsFile.qml), applied to
+// icon, kept in ~/.config/shapebit/devices.json (SettingsFile.qml), applied to
 // the compositor as they load (Displays.qml, Pointer.qml).
 pragma Singleton
 import QtQuick

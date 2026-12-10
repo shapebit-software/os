@@ -11,7 +11,7 @@ use super::{Context, Done, Failed, Plan, number, run, text};
 use crate::system::{self, env, fill};
 use crate::translations::tr;
 
-const HELPERS: &str = "/usr/libexec/desktop";
+const HELPERS: &str = "/usr/libexec/shapebit";
 
 fn application_dirs() -> Vec<PathBuf> {
     let data = system::xdg("XDG_DATA_HOME", ".local/share");

@@ -7,7 +7,7 @@ BUILD_ONLY := pictures/build.py backgrounds/LICENSE
 # The pictures, the originals, which the system has as JPEGs: one wallpaper
 # each, or in a folder, an adaptive wallpaper's.
 CONVERTED := backgrounds/*.png backgrounds/*.jpg backgrounds/*.jpeg backgrounds/*/*.png backgrounds/*/*.jpg backgrounds/*/*.jpeg backgrounds/*/wallpaper.json
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 qmldir := $(usr)/lib64/qt6/qml
 

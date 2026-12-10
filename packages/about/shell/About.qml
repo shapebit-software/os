@@ -85,7 +85,7 @@ Singleton {
     JsonCommand {
         id: measurer
 
-        command: ["/usr/libexec/desktop/storage"]
+        command: ["/usr/libexec/shapebit/storage"]
         onAnswered: answer => about.storage = answer ?? {}
     }
     Process {

@@ -45,7 +45,7 @@ class Queue:
         self.mode = tmp_path / "mode"
         self.pid = tmp_path / "pid"
         self.mode.write_text("ok")
-        self.state = tmp_path / "state" / "desktop" / "downloads.json"
+        self.state = tmp_path / "state" / "shapebit" / "downloads.json"
         self.env = {**os.environ, "XDG_STATE_HOME": str(tmp_path / "state"), "DOWNLOADS_NO_WORKER": "1",
                     "LOG": str(self.log), "MODE": str(self.mode), "PID": str(self.pid),
                     **{f"DOWNLOADS_{name}": str(helper) for name in ("APP", "EXTRA")}}  # fmt: skip

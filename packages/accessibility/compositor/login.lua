@@ -6,8 +6,8 @@
 
 -- Allowed by its path, as a regular expression (RE2), as in the session,
 -- whose compositor asks before it loads a plugin.
-hl.permission({ binary = "^/usr/lib64/desktop/accessibility\\.so$", type = "plugin", mode = "allow" })
-hl.plugin.load("/usr/lib64/desktop/accessibility.so")
+hl.permission({ binary = "^/usr/lib64/shapebit/accessibility\\.so$", type = "plugin", mode = "allow" })
+hl.plugin.load("/usr/lib64/shapebit/accessibility.so")
 
 local levels = { 1, 1.5, 2, 3, 4, 6, 8 }
 local zoom = 1

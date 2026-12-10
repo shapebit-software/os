@@ -56,7 +56,7 @@ PALETTE = {"accents": {"default": "Blue", "custom": [0.6, 0.15],
 def program(tmp_path_factory):
     destination = tmp_path_factory.mktemp("portal")
     subprocess.run(["make", "-s", "-C", HERE, "install", f"DESTDIR={destination}"], check=True)
-    return destination / "usr" / "libexec" / "desktop" / "portal"
+    return destination / "usr" / "libexec" / "shapebit" / "portal"
 
 
 @pytest.fixture(scope="module")
@@ -111,20 +111,20 @@ class Portal:
         self.config = self.home / ".config"
         self.data = root / "share"
         self.fakes = root / "fakes"
-        for folder in (self.runtime / "desktop", self.home, self.config, self.data / "applications", self.fakes,
-                       self.data / "desktop" / "themes", self.data / "desktop" / "shell", self.runtime / "hypr" / "test"):
+        for folder in (self.runtime / "shapebit", self.home, self.config, self.data / "applications", self.fakes,
+                       self.data / "shapebit" / "themes", self.data / "shapebit" / "shell", self.runtime / "hypr" / "test"):
             folder.mkdir(parents=True, exist_ok=True)
         for name, script in FAKES.items():
             (self.fakes / name).write_text(script)
             (self.fakes / name).chmod(0o755)
         (self.data / "applications" / f"{APP}.desktop").write_text(
             "[Desktop Entry]\nType=Application\nName=Example\nIcon=org.example.App\nExec=true\n")
-        (self.data / "desktop" / "themes" / "palette.json").write_text(json.dumps(PALETTE))
-        (self.data / "desktop" / "shell" / "defaults.json").write_text(json.dumps({"accent": "Blue"}))
+        (self.data / "shapebit" / "themes" / "palette.json").write_text(json.dumps(PALETTE))
+        (self.data / "shapebit" / "shell" / "defaults.json").write_text(json.dumps({"accent": "Blue"}))
         self.keyfile = self.config / "glib-2.0" / "settings" / "keyfile"
         self.keyfile.parent.mkdir(parents=True)
         self.keyfile.write_text("[org/gnome/desktop/interface]\ncolor-scheme='prefer-dark'\nfont-name='system-ui 11'\n")
-        self.shell = Shell(self.runtime / "desktop" / "portal-test.sock")
+        self.shell = Shell(self.runtime / "shapebit" / "portal-test.sock")
         # Hyprland: its windows, and its events.
         self.windows = hyprland(self.runtime, {
             "activewindow": {"class": "org.example.App"},
@@ -286,7 +286,7 @@ def test_choosing_no_file_cancels_and_no_answer_ends(portal):
 
 
 def test_without_the_shell_a_question_ends(portal):
-    (portal.runtime / "desktop" / "portal-test.sock").unlink()
+    (portal.runtime / "shapebit" / "portal-test.sock").unlink()
     assert portal.call("FileChooser", "OpenFile", "(osssa{sv})", (portal.handle(), APP, "", "Open", {})) == (ENDED, {})
 
 
@@ -462,7 +462,7 @@ def test_a_launchers_picture_is_kept_in_the_runtime_folder(portal):
     question = portal.shell.asked[0]
     image = pathlib.Path(question["image"])
     assert question["icon"] == "org.example.App" and question["body"] == ""
-    assert image.parent == portal.runtime / "desktop" / "icons" and image.read_bytes() == b"\x89PNG data"
+    assert image.parent == portal.runtime / "shapebit" / "icons" and image.read_bytes() == b"\x89PNG data"
     assert question["fields"][0]["readOnly"] is True
     assert response == CHOSEN and results["name"] == "Example"
 
@@ -492,7 +492,7 @@ def test_a_monitor_tells_the_session_is_running(portal):
 def test_a_wallpaper_set_is_kept_and_one_refused_is_not(portal):
     picture = portal.root / "picture.jpg"
     picture.write_text("pixels")
-    wallpapers = portal.home / ".local" / "share" / "desktop" / "wallpapers"
+    wallpapers = portal.home / ".local" / "share" / "shapebit" / "wallpapers"
     portal.shell.reply = {"granted": True}
     result = portal.call("Wallpaper", "SetWallpaperURI", "(osssa{sv})",
                          (portal.handle(), APP, "", picture.as_uri(), {"show-preview": GLib.Variant("b", True)}))
@@ -589,8 +589,8 @@ def test_the_accent_is_the_color_themes_resolves(portal):
     accents = PALETTE["accents"]
     chosen = [(name, lch) for name, lch in accents["presets"].items()] + [("Custom", [*accents["custom"], 40])]
     for accent, lch in chosen:
-        (portal.config / "desktop").mkdir(exist_ok=True)
-        (portal.config / "desktop" / "shell.json").write_text(json.dumps({"accent": accent, "accentHue": 40}))
+        (portal.config / "shapebit").mkdir(exist_ok=True)
+        (portal.config / "shapebit" / "shell.json").write_text(json.dumps({"accent": accent, "accentHue": 40}))
 
         def resolved():
             (rgb,) = portal.call("Settings", "Read", "(ss)", ("org.freedesktop.appearance", "accent-color"))
@@ -600,8 +600,8 @@ def test_the_accent_is_the_color_themes_resolves(portal):
 
 def test_a_new_accent_and_a_changed_setting_are_told(portal):
     (before,) = portal.call("Settings", "Read", "(ss)", ("org.freedesktop.appearance", "accent-color"))
-    (portal.config / "desktop").mkdir(exist_ok=True)
-    (portal.config / "desktop" / "shell.json").write_text(json.dumps({"accent": "Red"}))
+    (portal.config / "shapebit").mkdir(exist_ok=True)
+    (portal.config / "shapebit" / "shell.json").write_text(json.dumps({"accent": "Red"}))
     unused, unused, (namespace, key, value) = portal.signal("SettingChanged")
     assert (namespace, key) == ("org.freedesktop.appearance", "accent-color") and value != before and value[0] > value[2]
     portal.signals.clear()

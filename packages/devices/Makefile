@@ -1,7 +1,7 @@
 # Devices: battery, brightness, displays, and mice and touchpads.
 
 NAME := devices
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-shell install-translations ## Install into DESTDIR
 # The power button's binding, which the compositor loads (windows/compositor/shortcuts.lua).

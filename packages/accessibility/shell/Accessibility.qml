@@ -16,7 +16,7 @@ import "accessibility.js" as A11y
 Singleton {
     id: service
 
-    readonly property string filters: "/usr/share/desktop/accessibility/filters"
+    readonly property string filters: "/usr/share/shapebit/accessibility/filters"
     readonly property var settings: AccessibilitySettings
 
     // What Settings chooses from (accessibility.js), for the extension,

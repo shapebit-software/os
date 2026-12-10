@@ -43,4 +43,4 @@ typed is sent to a server.
 %{_userunitdir}/dbus-org.fcitx.Fcitx5.service
 %{_userunitdir}/graphical-session.target.wants/
 %{_prefix}/lib/environment.d/60-input-methods.conf
-%{_datadir}/desktop/input-methods/
+%{_datadir}/shapebit/input-methods/

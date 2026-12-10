@@ -3,4 +3,4 @@
 # shell would hand it out. A computer that can't start offers the recovery
 # entry in the boot menu instead. Its first process is esp-guard, which
 # deletes the credentials and extensions that systemd-stub brings from the ESP.
-kargs = ["rd.shell=0", "rd.emergency=reboot", "rdinit=/usr/libexec/esp-guard"]
+kargs = ["rd.shell=0", "rd.emergency=reboot", "rdinit=/usr/libexec/shapebit/esp-guard"]

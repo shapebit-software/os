@@ -1,7 +1,7 @@
 # Portal: what applications ask of the desktop. The portal backend is Rust.
 
 NAME := portal
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: $(built) install-shell install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 $(PROGRAMS)/portal $(libexec)/portal

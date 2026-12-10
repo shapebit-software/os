@@ -14,4 +14,4 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(crate) Cargo.toml
 	install -Dm644 -t $(crate)/src src/*.rs
 	echo '{"files":{},"package":""}' >$(crate)/.cargo-checksum.json
-	install -Dm644 -t $(share)/plumbing make/package.mk
+	install -Dm644 -t $(data)/plumbing make/package.mk

@@ -33,4 +33,4 @@ the system's time zone and whether it takes the time from the network.
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/
+%{_datadir}/shapebit/

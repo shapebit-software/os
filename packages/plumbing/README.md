@@ -16,7 +16,7 @@ the rules:
 
 ```make
 NAME := devices
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-shell install-translations ## Install into DESTDIR
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/devices.lua

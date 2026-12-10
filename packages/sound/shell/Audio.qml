@@ -121,7 +121,7 @@ Singleton {
 
     Process {
         running: (audio.recording || audio.meters > 0) && !(audio.input?.audio?.muted ?? false)
-        command: ["setpriv", "--pdeathsig", "TERM", "/usr/libexec/desktop/microphone-level"]
+        command: ["setpriv", "--pdeathsig", "TERM", "/usr/libexec/shapebit/microphone-level"]
         stdout: SplitParser {
             onRead: line => audio.level = Number(line) || 0
         }

@@ -8,7 +8,7 @@ Requires=dbus.socket
 [Service]
 Type=dbus
 BusName=software.shapebit.Installer
-ExecStart=/usr/libexec/installer-backend
+ExecStart=/usr/libexec/shapebit/installer-backend
 # bootc install must switch to SELinux's install_t domain, which the policy
 # allows from unconfined_t but not from a service's default domain.
 SELinuxContext=-system_u:system_r:unconfined_t:s0

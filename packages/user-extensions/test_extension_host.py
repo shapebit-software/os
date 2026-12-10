@@ -97,14 +97,14 @@ class Shell:
 
 @pytest.fixture
 def session(tmp_path, host_binary):
-    extensions = tmp_path / "data" / "desktop" / "extensions"
+    extensions = tmp_path / "data" / "shapebit" / "extensions"
     counter = extensions / "example.counter"
     shutil.copytree(HERE / "example", counter)
     extension(extensions, "test.flood", FLOOD)
     extension(extensions, "test.crash", CRASH)
     extension(extensions, "test.silent", SILENT)
     extension(extensions, "test.unasked", SILENT, {"network": True})
-    config = tmp_path / "config" / "desktop"
+    config = tmp_path / "config" / "shapebit"
     config.mkdir(parents=True)
     on = ["example.counter", "test.flood", "test.crash", "test.silent", "test.unasked"]
     (config / "extensions.json").write_text(json.dumps({"on": on}))

@@ -11,7 +11,7 @@ import qs.services
 Singleton {
     id: settings
 
-    readonly property string helper: "/usr/libexec/desktop/theme-import"
+    readonly property string helper: "/usr/libexec/shapebit/theme-import"
     // Each { id, title, kind, origin }, origin "shapebit", "system", or
     // "mine": ShapeBit's, then the system's, then the person's own.
     property var themes: []

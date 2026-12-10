@@ -7,7 +7,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=exec
-ExecStart=/usr/libexec/desktop/extension-host
+ExecStart=/usr/libexec/shapebit/extension-host
 Restart=on-failure
 
 [Install]

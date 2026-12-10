@@ -1,7 +1,7 @@
 # Clipboard: copied text, kept after the application it came from closes.
 
 NAME := clipboard
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: ## Install into DESTDIR
 	install -Dm644 -t $(userunit) clipboard.service

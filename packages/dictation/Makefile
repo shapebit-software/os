@@ -2,7 +2,7 @@
 # dictate, is Rust.
 
 NAME := dictation
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: $(built) install-shell install-translations ## Install into DESTDIR
 	install -Dm755 $(PROGRAMS)/dictate $(libexec)/dictate

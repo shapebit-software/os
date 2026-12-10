@@ -77,4 +77,4 @@ def test_the_clock_moves_only_when_two_servers_agree():
 
 def test_chronyd_reads_these_settings():
     exec_start = text("chronyd.conf").splitlines()
-    assert "ExecStart=/usr/sbin/chronyd -n -f /usr/share/network/chrony.conf $OPTIONS" in exec_start
+    assert "ExecStart=/usr/sbin/chronyd -n -f /usr/share/shapebit/network/chrony.conf $OPTIONS" in exec_start

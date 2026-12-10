@@ -10,7 +10,7 @@ import json
 import os
 import socket
 
-SOCKET = os.path.join(os.environ["XDG_RUNTIME_DIR"], "desktop",
+SOCKET = os.path.join(os.environ["XDG_RUNTIME_DIR"], "shapebit",
                       f"portal-{os.environ['WAYLAND_DISPLAY']}.sock")
 
 

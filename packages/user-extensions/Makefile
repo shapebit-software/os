@@ -4,7 +4,7 @@
 NAME := user-extensions
 # Its module's folder in the shell's: qs.userextensions, as QML names allow.
 SHELL_MODULE := userextensions
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: $(built) install-shell install-translations ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(PROGRAMS)/extension-host
@@ -12,7 +12,7 @@ install: $(built) install-shell install-translations ## Install into DESTDIR
 	install -d $(userunit)/graphical-session.target.wants
 	ln -sf ../extension-host.service $(userunit)/graphical-session.target.wants/extension-host.service
 # For those who write one: the helper, and an example to start from
-# (desktop-extensions dev /usr/share/desktop/extension-example).
+# (desktop-extensions dev /usr/share/shapebit/extension-example).
 	install -Dm644 -t $(python) sdk/desktop_extension.py
 	install -Dm644 -t $(data)/extension-example example/manifest.json
 	install -Dm755 -t $(data)/extension-example example/counter.py

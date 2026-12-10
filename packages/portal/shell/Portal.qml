@@ -19,7 +19,7 @@ Singleton {
     id: portal
 
     // One for each Wayland display, which the backend knows too.
-    readonly property string path: `${Quickshell.env("XDG_RUNTIME_DIR")}/desktop/portal-${Quickshell.env("WAYLAND_DISPLAY")}.sock`
+    readonly property string path: `${Quickshell.env("XDG_RUNTIME_DIR")}/shapebit/portal-${Quickshell.env("WAYLAND_DISPLAY")}.sock`
 
     function answer(socket: Socket, answer: var) {
         socket.write(JSON.stringify(answer) + "\n");

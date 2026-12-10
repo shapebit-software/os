@@ -57,4 +57,4 @@ for crate in %{buildroot}%{cargo_registry}/plumbing-*/; do cp LICENSES/LGPL-3.0-
 
 %files make
 %license LICENSES/LGPL-3.0-or-later.txt
-%{_datadir}/plumbing/
+%{_datadir}/shapebit/plumbing/

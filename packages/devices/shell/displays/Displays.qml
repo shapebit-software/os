@@ -2,7 +2,7 @@
 // scale, and rotation, where it is beside the others, which other display it mirrors, and
 // the primary display, where the session starts, with its first workspace
 // and the pointer. The settings are the compositor's monitor rules, applied
-// as they change and kept in ~/.config/desktop/displays.lua, which the
+// as they change and kept in ~/.config/shapebit/displays.lua, which the
 // compositor runs as it starts (compositor/hyprland.lua), so that the session
 // starts with them.
 pragma Singleton
@@ -256,7 +256,7 @@ Singleton {
     FileView {
         id: file
         // Not DevicesSettings', which applies the displays as it is made.
-        path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/desktop/displays.lua"
+        path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/shapebit/displays.lua"
         blockLoading: true
     }
 }

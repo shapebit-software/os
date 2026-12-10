@@ -93,12 +93,12 @@ done <cargo-vendor.txt
 %license LICENSES/MIT.txt
 %license cargo-vendor.txt
 %license crates/*
-%{_libexecdir}/desktop/
+%{_libexecdir}/shapebit/
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/compositor/shortcuts.d/dictation.lua
-%{_datadir}/desktop/shell/dictation/
-%{_datadir}/desktop/shell/extensions/dictation.qml
-%{_datadir}/desktop/translations/*/dictation.qm
+%{_datadir}/shapebit/compositor/shortcuts.d/dictation.lua
+%{_datadir}/shapebit/shell/dictation/
+%{_datadir}/shapebit/shell/extensions/dictation.qml
+%{_datadir}/shapebit/translations/*/dictation.qm

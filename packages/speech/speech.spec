@@ -87,4 +87,4 @@ done <cargo-vendor.txt
 %{_userunitdir}/sockets.target.wants/speech-model.socket
 %{_userunitdir}/speech-model.service
 %{_userunitdir}/speech-model.socket
-%{_libexecdir}/desktop/
+%{_libexecdir}/shapebit/

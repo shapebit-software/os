@@ -314,7 +314,7 @@ Singleton {
     // The voice ----------------------------------------------------------
 
     function helper(): string {
-        return "/usr/libexec/desktop/hear";
+        return "/usr/libexec/shapebit/hear";
     }
 
     // Super, or the assistant's button, as assistant.js names what happens.

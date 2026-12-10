@@ -3,7 +3,7 @@
 // roles from a theme: Themes.named(id). It reads the resolved files
 // (schema/resolve.py) before anything is drawn: palette.json, for the
 // accents, the signals, and the pens, beside this folder in the source tree,
-// else in /usr/share/desktop/themes; and each theme's JSON, the person's,
+// else in /usr/share/shapebit/themes; and each theme's JSON, the person's,
 // the system's, or ShapeBit's. Reading them needs QML_XHR_ALLOW_FILE_READ=1
 // in the environment. It adds what needs computing: the accent, from the
 // person's choice, and colors from OKLCH.
@@ -16,7 +16,7 @@ QtObject {
 
     // The folder of the resolved files: this package's in the source tree,
     // where palette.json is beside this module's folder, or the system's.
-    readonly property url folder: read(Qt.resolvedUrl("../palette.json")) ? Qt.resolvedUrl("..") : "file:///usr/share/desktop/themes"
+    readonly property url folder: read(Qt.resolvedUrl("../palette.json")) ? Qt.resolvedUrl("..") : "file:///usr/share/shapebit/themes"
 
     // A file's JSON, or null where there is none.
     function read(url: url): var {
@@ -50,8 +50,8 @@ QtObject {
 
     // Where themes are, by id: the person's own (importing/theme-import), the
     // system's, which packages add, and ShapeBit's.
-    readonly property url mine: StandardPaths.writableLocation(StandardPaths.GenericDataLocation) + "/desktop/themes"
-    readonly property var places: [mine, "file:///usr/share/desktop/themes", folder + "/builtin"]
+    readonly property url mine: StandardPaths.writableLocation(StandardPaths.GenericDataLocation) + "/shapebit/themes"
+    readonly property var places: [mine, "file:///usr/share/shapebit/themes", folder + "/builtin"]
 
     // A theme by id, such as "shapebit-light": id, title, kind ("light" or
     // "dark"), and its window, popover, and bar, each Roles.

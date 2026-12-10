@@ -8,6 +8,6 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/libexec/os-update %i
+ExecStart=/usr/libexec/shapebit/os-update %i
 Nice=10
 IOSchedulingClass=idle

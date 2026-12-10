@@ -24,4 +24,4 @@ def test_the_plugin_is_allowed_where_it_is_loaded(name):
     path = re.search(r'hl\.plugin\.load\("([^"]+)"\)', text)
     assert rule and path
     assert re.fullmatch(lua_string(rule.group(1)), path.group(1))
-    assert path.group(1) == "/usr/lib64/desktop/accessibility.so"
+    assert path.group(1) == "/usr/lib64/shapebit/accessibility.so"

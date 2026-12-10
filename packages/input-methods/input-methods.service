@@ -14,7 +14,7 @@ BusName=org.fcitx.Fcitx5
 # (fcitx5.conf); an administrator's in /etc/xdg/fcitx5 come first. Set on its
 # command line, so that whatever runs the command, such as the simulator
 # (tools/dev/simulator), sets them too.
-ExecStart=/usr/bin/env XDG_CONFIG_DIRS=/etc/xdg:/usr/share/desktop/input-methods /usr/bin/fcitx5 --replace
+ExecStart=/usr/bin/env XDG_CONFIG_DIRS=/etc/xdg:/usr/share/shapebit/input-methods /usr/bin/fcitx5 --replace
 Restart=on-failure
 
 [Install]

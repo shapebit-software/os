@@ -7,7 +7,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=exec
-ExecStart=/usr/libexec/desktop/downloads run
+ExecStart=/usr/libexec/shapebit/downloads run
 
 [Install]
 WantedBy=graphical-session.target

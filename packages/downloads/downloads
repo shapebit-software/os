@@ -13,7 +13,7 @@
 # KIND is app, browser, extra, or update; ACTION is install or remove (a
 # browser only installs, and the update, of TARGET apps, too); a job's KEY is KIND:TARGET, and a target has one job at a time:
 # adding one again replaces it once it has ended. The state is JSON in
-# $XDG_STATE_HOME/desktop/downloads.json, which the shell watches:
+# $XDG_STATE_HOME/shapebit/downloads.json, which the shell watches:
 # {"jobs": [{"key", "kind", "action", "target", "name", "state", "note",
 # "percent", "error", "added", "deleteData", "cancel"}]}, the state "queued",
 # "running", "done", "failed", or "cancelled".
@@ -34,9 +34,9 @@ except ImportError:  # without shapebit-language, as in its tests: English
     Translator = None
 _ = Translator("downloads").gettext if Translator else str
 
-HELPERS = {name: Path(os.environ.get(f"DOWNLOADS_{name.upper().replace('-', '_')}", Path("/usr/libexec/desktop") / name))
+HELPERS = {name: Path(os.environ.get(f"DOWNLOADS_{name.upper().replace('-', '_')}", Path("/usr/libexec/shapebit") / name))
            for name in ("app", "extra")}
-STATE_DIR = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "desktop"
+STATE_DIR = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "shapebit"
 STATE = STATE_DIR / "downloads.json"
 ENDED = ("done", "failed", "cancelled")
 # How often a running job looks whether it was cancelled.

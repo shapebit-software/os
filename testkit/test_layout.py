@@ -49,7 +49,7 @@ FEATURES = sorted(p.parent for p in (ROOT / "packages").glob("*/*.spec"))
 
 # The one include a Makefile has: plumbing's rules, from PLUMBING or where
 # shapebit-plumbing-make installs them (packages/README.md).
-PLUMBING_INCLUDE = "include $(or $(PLUMBING),/usr/share/plumbing)/package.mk"
+PLUMBING_INCLUDE = "include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk"
 
 
 def test_a_package_builds_alone_not_with_its_neighbours():

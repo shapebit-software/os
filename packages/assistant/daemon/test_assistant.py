@@ -32,7 +32,7 @@ def program(features=""):
     target = HERE / "target" / (features or "default")
     subprocess.run(["make", "-s", "-C", HERE, "install", f"DESTDIR={destination}", f"CARGO_TARGET_DIR={target}",
                     f"CARGO_FEATURES={features}"], check=True)  # fmt: skip
-    return f"{destination}/usr/libexec/desktop/assistant"
+    return f"{destination}/usr/libexec/shapebit/assistant"
 
 # The system's commands, each logging how it was called, and the compositor's
 # windows (Setup). Brightness is 40%.

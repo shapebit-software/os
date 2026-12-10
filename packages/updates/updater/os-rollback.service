@@ -6,4 +6,4 @@ Description=Go back to the previous system release
 
 [Service]
 Type=oneshot
-ExecStart=/usr/libexec/os-update rollback
+ExecStart=/usr/libexec/shapebit/os-update rollback

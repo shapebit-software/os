@@ -49,13 +49,13 @@ layout menus, and Settings > Windows, the shell extension qs.windows.
 %files
 %license LICENSES/MIT.txt
 %{_userunitdir}/wayland-wm@.service.d/
-%{_datadir}/desktop/compositor/
+%{_datadir}/shapebit/compositor/
 %{_datadir}/glib-2.0/schemas/window-buttons.gschema.override
 %{_datadir}/wayland-sessions/desktop.desktop
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/shell/windows/
-%{_datadir}/desktop/shell/extensions/windows.qml
-%{_datadir}/desktop/translations/*/windows.qm
+%{_datadir}/shapebit/shell/windows/
+%{_datadir}/shapebit/shell/extensions/windows.qml
+%{_datadir}/shapebit/translations/*/windows.qm

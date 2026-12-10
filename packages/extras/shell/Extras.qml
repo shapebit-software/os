@@ -40,7 +40,7 @@ Singleton {
     }
 
     function helper(): string {
-        return "/usr/libexec/desktop/extra";
+        return "/usr/libexec/shapebit/extra";
     }
 
     function refresh() {

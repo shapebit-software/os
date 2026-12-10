@@ -7,4 +7,4 @@ Requires=speech-model.socket
 ConditionPathIsDirectory=/var/lib/extras/parakeet
 
 [Service]
-ExecStart=/usr/libexec/desktop/speech-engine --serve /var/lib/extras/parakeet
+ExecStart=/usr/libexec/shapebit/speech-engine --serve /var/lib/extras/parakeet

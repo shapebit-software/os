@@ -27,12 +27,12 @@ def test_desktop_command_is_installed(host, command):
 @pytest.mark.parametrize(
     "path",
     [
-        "/usr/libexec/desktop/share-picker",
-        "/usr/libexec/desktop/app",
-        "/usr/libexec/desktop/app-catalog",
-        "/usr/libexec/desktop/downloads",
-        "/usr/libexec/desktop/camera",
-        "/usr/libexec/desktop/skip-silence",
+        "/usr/libexec/shapebit/share-picker",
+        "/usr/libexec/shapebit/app",
+        "/usr/libexec/shapebit/app-catalog",
+        "/usr/libexec/shapebit/downloads",
+        "/usr/libexec/shapebit/camera",
+        "/usr/libexec/shapebit/skip-silence",
     ],
 )
 def test_desktop_helper_is_python(host, path):
@@ -42,8 +42,8 @@ def test_desktop_helper_is_python(host, path):
 
 
 # The helpers in Rust (their packages' Cargo.toml).
-@pytest.mark.parametrize("path", ["/usr/libexec/desktop/connection-agent", "/usr/libexec/desktop/portal",
-                                  "/usr/libexec/desktop/microphone-level"])
+@pytest.mark.parametrize("path", ["/usr/libexec/shapebit/connection-agent", "/usr/libexec/shapebit/portal",
+                                  "/usr/libexec/shapebit/microphone-level"])
 def test_desktop_helper_is_a_program(host, path):
     helper = host.file(path)
     assert helper.mode & 0o111
@@ -53,8 +53,8 @@ def test_desktop_helper_is_a_program(host, path):
 @pytest.mark.parametrize(
     "path",
     [
-        "/usr/share/desktop/shell/shell.qml",
-        "/usr/share/desktop/shell/defaults.json",
+        "/usr/share/shapebit/shell/shell.qml",
+        "/usr/share/shapebit/shell/defaults.json",
         "/usr/lib/systemd/user/clipboard.service",
         f"{PORTAL_DIR}/hyprland.portal",
         f"{PORTAL_DIR}/oo7-portal.portal",
@@ -78,7 +78,7 @@ def test_apps_shows_no_session_tools(host):
 
 @pytest.mark.parametrize("helper", ["dictate", "hear"])
 def test_dictation_helpers_are_installed(host, helper):
-    assert host.file(f"/usr/libexec/desktop/{helper}").mode & 0o111
+    assert host.file(f"/usr/libexec/shapebit/{helper}").mode & 0o111
 
 
 def test_the_assistant_has_its_sound_when_it_hears_a_request(host):
@@ -90,8 +90,8 @@ def test_the_assistant_has_its_sound_when_it_hears_a_request(host):
 def test_speech_has_its_runtime_but_no_speech_model(sh, host):
     # The engine gets as far as loading Parakeet only with its libraries in
     # place. Speech models are extras, downloaded when the person chooses.
-    assert host.file("/usr/libexec/desktop/speech-engine").mode & 0o111
-    assert "not found" not in sh("ldd /usr/libexec/desktop/speech-engine")
+    assert host.file("/usr/libexec/shapebit/speech-engine").mode & 0o111
+    assert "not found" not in sh("ldd /usr/libexec/shapebit/speech-engine")
     for path in ("/usr/share/parakeet", "/usr/share/whisper", "/usr/bin/whisper-cli", "/usr/lib64/dictation"):
         assert not host.file(path).exists
 
@@ -99,7 +99,7 @@ def test_speech_has_its_runtime_but_no_speech_model(sh, host):
 def test_sherpa_is_shapebits_build_on_fedoras_onnx_runtime(sh, host):
     # packages/speech/sherpa-onnx: one ONNX Runtime in the image, Fedora's, and the bundled
     # libraries' licenses with the package.
-    libraries = sh("ldd /usr/libexec/desktop/speech-engine")
+    libraries = sh("ldd /usr/libexec/shapebit/speech-engine")
     for library, package in (("libsherpa-onnx-c-api.so", "sherpa-onnx"), ("libonnxruntime.so", "onnxruntime")):
         path = next(line.split()[2] for line in libraries.splitlines() if library in line)
         assert sh("rpm -qf --qf '%%{NAME}' %s", path) == package
@@ -113,17 +113,17 @@ def test_sherpa_is_shapebits_build_on_fedoras_onnx_runtime(sh, host):
 
 
 def test_extras_can_be_downloaded_by_administrators(host, sh):
-    assert host.file("/usr/libexec/desktop/extra").mode & 0o111
+    assert host.file("/usr/libexec/shapebit/extra").mode & 0o111
     assert "d /var/lib/extras 2775 root wheel" in host.file("/usr/lib/tmpfiles.d/extras.conf").content_string
-    catalog = json.loads(sh("EXTRAS_DIR=/tmp /usr/libexec/desktop/extra list"))
+    catalog = json.loads(sh("EXTRAS_DIR=/tmp /usr/libexec/shapebit/extra list"))
     assert "parakeet" in [extra["id"] for extra in catalog["extras"]]
 
 
 def test_assistant_is_installed_and_starts_with_its_socket(host, sh):
-    assert host.file("/usr/libexec/desktop/assistant").mode & 0o111
+    assert host.file("/usr/libexec/shapebit/assistant").mode & 0o111
     # Built without the online providers' feature: it registers none.
-    sh("python3 -c 'assert b\"ASSISTANT_TEST_PROVIDERS\" not in open(\"/usr/libexec/desktop/assistant\", \"rb\").read()'")
-    assert host.file("/usr/share/desktop/assistant/skills/writing.md").content_string.startswith("---\nname: writing\n")
+    sh("python3 -c 'assert b\"ASSISTANT_TEST_PROVIDERS\" not in open(\"/usr/libexec/shapebit/assistant\", \"rb\").read()'")
+    assert host.file("/usr/share/shapebit/assistant/skills/writing.md").content_string.startswith("---\nname: writing\n")
     units = "/usr/lib/systemd/user"
     for unit in ("assistant.socket", "assistant.service", "language-model@.socket", "language-model@.service",
                  "language-model-ready@.service", "llama-server@.service"):
@@ -140,9 +140,9 @@ def test_speech_model_starts_with_its_socket(host):
 
 
 def test_assistant_model_is_an_extra_not_in_the_image(host, sh):
-    models = json.loads(host.file("/usr/share/desktop/assistant/models.json").content_string)
+    models = json.loads(host.file("/usr/share/shapebit/assistant/models.json").content_string)
     local = [m["extra"] for m in models if m["where"] == "local"]
-    catalog = json.loads(sh("EXTRAS_DIR=/tmp /usr/libexec/desktop/extra list"))
+    catalog = json.loads(sh("EXTRAS_DIR=/tmp /usr/libexec/shapebit/extra list"))
     assert "gemma-4-e2b" in local and set(local) <= {extra["id"] for extra in catalog["extras"]}
     assert not host.file("/var/lib/extras/gemma-4-e2b").exists
 
@@ -167,17 +167,17 @@ def test_compositor_configuration_is_valid(sh):
     sh(
         "setpriv --reuid=nobody --regid=nobody --clear-groups sh -c "
         "'XDG_RUNTIME_DIR=$(mktemp -d) exec Hyprland --verify-config "
-        "--config /usr/share/desktop/compositor/hyprland.lua'"
+        "--config /usr/share/shapebit/compositor/hyprland.lua'"
     )
 
 
 def test_compositor_shows_no_donation_or_news_windows(host):
-    compositor = host.file("/usr/share/desktop/compositor/hyprland.lua").content_string
+    compositor = host.file("/usr/share/shapebit/compositor/hyprland.lua").content_string
     assert "no_update_news = true" in compositor and "no_donation_nag = true" in compositor
 
 
 def test_compositor_does_not_move_the_pointer_to_focused_windows(host):
-    compositor = host.file("/usr/share/desktop/compositor/hyprland.lua").content_string
+    compositor = host.file("/usr/share/shapebit/compositor/hyprland.lua").content_string
     assert "cursor = { no_warps = true }" in compositor
 
 
@@ -209,15 +209,15 @@ def test_other_portals_are_the_shells(host, interface):
 
 def test_dbus_starts_the_shells_portal(host):
     service = "/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.shell.service"
-    assert "Exec=/usr/libexec/desktop/portal" in host.file(service).content_string.splitlines()
+    assert "Exec=/usr/libexec/shapebit/portal" in host.file(service).content_string.splitlines()
 
 
 def test_sharing_the_screen_asks_through_the_shell(host, sh):
     # Hyprland's portal reads its configuration from XDG_CONFIG_HOME/hypr only.
-    xdph = host.file("/usr/share/desktop/portal/hypr/xdph.conf").content_string
-    assert "custom_picker_binary = /usr/libexec/desktop/share-picker" in xdph
+    xdph = host.file("/usr/share/shapebit/portal/hypr/xdph.conf").content_string
+    assert "custom_picker_binary = /usr/libexec/shapebit/share-picker" in xdph
     unit = sh("systemctl --user --global cat xdg-desktop-portal-hyprland.service")
-    assert "Environment=XDG_CONFIG_HOME=/usr/share/desktop/portal" in unit.splitlines()
+    assert "Environment=XDG_CONFIG_HOME=/usr/share/shapebit/portal" in unit.splitlines()
 
 
 def test_distrobox_starts_from_this_fedoras_toolbox_image(host, sh):
@@ -246,7 +246,7 @@ def test_unfinished_downloads_go_on_at_sign_in(host):
 
 
 def test_system_update_check_is_installed(host):
-    assert host.file("/usr/libexec/os-update").mode & 0o111
+    assert host.file("/usr/libexec/shapebit/os-update").mode & 0o111
 
 
 def test_applications_outside_flatpak_use_the_portals(host):
@@ -265,7 +265,7 @@ def test_monospace_font_is_installed(sh):
 
 def test_the_desktops_files_are_their_features_packages(sh):
     # packages/: what each feature's Makefile installs, built with the image.
-    paths = {"/usr/libexec/desktop/extra": "shapebit-extras", "/usr/share/desktop/shell/shell.qml": "shapebit-shell",
+    paths = {"/usr/libexec/shapebit/extra": "shapebit-extras", "/usr/share/shapebit/shell/shell.qml": "shapebit-shell",
              "/usr/share/licenses/parakeet/NOTICE": "shapebit-extras",
-             "/usr/share/desktop/compositor/hyprland.lua": "shapebit-windows"}
+             "/usr/share/shapebit/compositor/hyprland.lua": "shapebit-windows"}
     assert sh("rpm -qf --qf '%{NAME}\\n' " + " ".join(paths)).split() == list(paths.values())

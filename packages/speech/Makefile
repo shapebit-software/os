@@ -6,7 +6,7 @@
 NAME := speech
 # What the engine's build reads the C APIs of sherpa-onnx and ONNX Runtime through (engine/build.rs).
 BUILD_ONLY := engine/models.h
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 # As the spec builds them; the unit tests run with the made-up models, in a
 # folder of their own.

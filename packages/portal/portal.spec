@@ -102,15 +102,15 @@ done <cargo-vendor.txt
 %license crates/*
 %{_prefix}/lib/environment.d/60-portals.conf
 %{_userunitdir}/xdg-desktop-portal-hyprland.service.d/
-%{_libexecdir}/desktop/
+%{_libexecdir}/shapebit/
 %{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.shell.service
-%{_datadir}/desktop/portal/
+%{_datadir}/shapebit/portal/
 %{_datadir}/xdg-desktop-portal/portals/shell.portal
 %{_datadir}/xdg-desktop-portal/shapebit-portals.conf
-%{_datadir}/desktop/locale/*/LC_MESSAGES/portal.mo
+%{_datadir}/shapebit/locale/*/LC_MESSAGES/portal.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
-%{_datadir}/desktop/shell/portal/
-%{_datadir}/desktop/shell/extensions/portal.qml
-%{_datadir}/desktop/translations/*/portal.qm
+%{_datadir}/shapebit/shell/portal/
+%{_datadir}/shapebit/shell/extensions/portal.qml
+%{_datadir}/shapebit/translations/*/portal.qm

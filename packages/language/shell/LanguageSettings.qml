@@ -1,4 +1,4 @@
-// The language's settings, kept in ~/.config/desktop/language.json
+// The language's settings, kept in ~/.config/shapebit/language.json
 // (SettingsFile.qml): the keyboard's (Keyboard.qml), the language and the formats
 // (Locales.qml), each applied as they load.
 pragma Singleton

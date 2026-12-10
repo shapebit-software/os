@@ -26,7 +26,7 @@ def test_the_base_images_own_unowned_files_and_caches_are_allowed():
 
 
 def test_a_file_the_build_adds_outside_a_package_is_reported():
-    found = ["/usr/libexec/os-update", "/usr/share/icons/Adwaita/scalable/new.svg", "/usr/share/mime/packages/x.xml"]
+    found = ["/usr/libexec/shapebit/os-update", "/usr/share/icons/Adwaita/scalable/new.svg", "/usr/share/mime/packages/x.xml"]
     assert packaged.unexpected(found, []) == found
 
 

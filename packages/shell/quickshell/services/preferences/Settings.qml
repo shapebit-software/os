@@ -1,5 +1,5 @@
 // The shell's settings, its defaults with the person's changes over them,
-// kept in ~/.config/desktop/shell.json (SettingsFile.qml): the bars, where
+// kept in ~/.config/shapebit/shell.json (SettingsFile.qml): the bars, where
 // the items are, the accent, the appearance, the windows' corners, edges,
 // and the space between them, and how the quick actions open; and where the
 // Settings window is. Extensions keep their own (Extension.qml). The shell

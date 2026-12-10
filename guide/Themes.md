@@ -110,4 +110,4 @@ Each part of a theme is a section with its own colors:
 The full list of colors is in the theme format,
 [theme-1.schema.json](https://github.com/shapebit-software/os/blob/main/packages/themes/schema/theme-1.schema.json).
 ShapeBit's own themes are good examples to copy from: they are in
-`/usr/share/desktop/themes/builtin`.
+`/usr/share/shapebit/themes/builtin`.

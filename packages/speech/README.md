@@ -22,4 +22,4 @@ words; where they go is for whoever asks.
 - Each phrase is written down once, when it ends, so nothing keeps the
   computer busy while the person speaks.
 - How long the model stays loaded is a dictation setting
-  (`~/.config/desktop/dictation.json`), which the engine reads.
+  (`~/.config/shapebit/dictation.json`), which the engine reads.

@@ -1,7 +1,7 @@
 # Repositories: where packages come from, and dnf's settings.
 
 NAME := repositories
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: ## Install into DESTDIR
 	install -Dm644 no-weak-deps.conf $(share)/dnf5/libdnf.conf.d/50-no-weak-deps.conf

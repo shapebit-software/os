@@ -41,8 +41,8 @@ def top_rows_lit(path):
 
 
 def run(self):
-    folder = f"{home()}/.local/share/desktop/extensions"
-    sut.as_owner(f"mkdir -p {folder} && ln -sfn /usr/share/desktop/extension-example {folder}/{EXAMPLE}"
+    folder = f"{home()}/.local/share/shapebit/extensions"
+    sut.as_owner(f"mkdir -p {folder} && ln -sfn /usr/share/shapebit/extension-example {folder}/{EXAMPLE}"
                  f" && HOME={home()} desktop-extensions enable {EXAMPLE} --yes")
     sut.wait_for(lambda: scope() != "", 60)
     limits = sut.as_owner(f"systemctl --user show -p MemoryMax -p TasksMax -p BindsTo {scope()}")

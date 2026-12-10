@@ -1,6 +1,6 @@
 #!/usr/bin/python3
-"""The person's own themes, in their folder, $XDG_DATA_HOME/desktop/themes
-(~/.local/share/desktop/themes): each one's TOML, as added, and its JSON,
+"""The person's own themes, in their folder, $XDG_DATA_HOME/shapebit/themes
+(~/.local/share/shapebit/themes): each one's TOML, as added, and its JSON,
 resolved, which the shell reads (Themes.named). Each is checked as the
 system's are (resolve.py), and refused where its main text would not read.
 Settings > Desktop > Themes runs it, as the person. It prints one line of
@@ -21,7 +21,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 # Beside it in the source tree; installed, in its own folder.
-for place in (HERE.parent / "schema", pathlib.Path("/usr/libexec/desktop/themes")):
+for place in (HERE.parent / "schema", pathlib.Path("/usr/libexec/shapebit/themes")):
     if (place / "resolve.py").is_file():
         sys.path.insert(0, str(place))
         break
@@ -50,7 +50,7 @@ class Refused(Exception):
 def mine():
     """The person's folder of themes."""
     data = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
-    return pathlib.Path(data) / "desktop" / "themes"
+    return pathlib.Path(data) / "shapebit" / "themes"
 
 
 def folders():

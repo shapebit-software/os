@@ -305,7 +305,7 @@ def status(packages):
 def spec_problems(package):
     """The compiled catalogs that a package's spec does not list: its .qm if
     its catalog has QML's messages, which have a context, its .mo if it has
-    its helpers', which have none; a spec that owns all of %{_datadir}/desktop/
+    its helpers', which have none; a spec that owns all of %{_datadir}/shapebit/
     lists them. A login screen theme keeps its .qm in its own folder, which
     its metadata.desktop names (TranslationsDirectory), and SDDM loads it; a
     CMake program compiles its catalogs into itself (qt_add_lrelease)."""
@@ -316,15 +316,15 @@ def spec_problems(package):
     if not (package / f"{name}.spec").exists():
         return []
     spec = (package / f"{name}.spec").read_text()
-    if any(line.strip() in ("%{_datadir}/desktop/", "%{_datadir}/desktop") for line in spec.splitlines()):
+    if any(line.strip() in ("%{_datadir}/shapebit/", "%{_datadir}/shapebit") for line in spec.splitlines()):
         return []
     wanted = []
     own_place = (any("TranslationsDirectory=" in path.read_text() for path in package.rglob("metadata.desktop"))
                  or any("qt_add_lrelease" in path.read_text() for path in package.rglob("CMakeLists.txt")))
     if any("msgctxt" in m for m in messages) and not own_place:
-        wanted.append(f"%{{_datadir}}/desktop/translations/*/{name}.qm")
+        wanted.append(f"%{{_datadir}}/shapebit/translations/*/{name}.qm")
     if any("msgctxt" not in m for m in messages):
-        wanted.append(f"%{{_datadir}}/desktop/locale/*/LC_MESSAGES/{name}.mo")
+        wanted.append(f"%{{_datadir}}/shapebit/locale/*/LC_MESSAGES/{name}.mo")
     return [f"packages/{name}/{name}.spec: %files does not list {w}" for w in wanted if w not in spec]
 
 

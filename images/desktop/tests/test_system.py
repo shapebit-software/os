@@ -38,7 +38,7 @@ def test_the_desktop_holds_its_composition_each_unchanged_at_the_images_version(
     assert set(own) == COMPOSITION
     assert set(sh("rpm -q --qf '%{VERSION}\\n' " + " ".join(own)).split()) == {version}
     paths = {"/usr/lib/os-release": "shapebit-identity",
-             "/usr/libexec/os-update": "shapebit-updates", "/usr/share/distrobox/distrobox.conf": "shapebit-apps",
+             "/usr/libexec/shapebit/os-update": "shapebit-updates", "/usr/share/distrobox/distrobox.conf": "shapebit-apps",
              "/usr/share/plymouth/themes/boot/throbber-0001.png": "shapebit-splash"}
     owners = sh("rpm -qf --qf '%{NAME}\\n' " + " ".join(paths)).split()
     assert owners == list(paths.values())
@@ -237,7 +237,7 @@ def test_shim_and_its_mok_manager_are_present(succeeds):
 
 
 def test_shims_placement_is_installed(host):
-    assert host.file("/usr/libexec/esp-shim").mode & 0o111
+    assert host.file("/usr/libexec/shapebit/esp-shim").mode & 0o111
 
 
 def test_no_secure_boot_keys_to_enroll(host):
@@ -248,7 +248,7 @@ def test_no_secure_boot_keys_to_enroll(host):
 def test_updates_are_checked_with_the_update_metadatas_root(host):
     # os-update installs from ShapeBit's image only what the metadata that
     # this root trusts names (packages/updates/README.md#update-metadata).
-    root = json.loads(host.file("/usr/share/os-update/root.json").content_string)
+    root = json.loads(host.file("/usr/share/shapebit/os-update/root.json").content_string)
     assert root["signed"]["_type"] == "root"
     # No signature is required of its images any more, which would refuse them.
     policy = host.file("/etc/containers/policy.json")

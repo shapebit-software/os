@@ -16,7 +16,7 @@
 // skill in that request; without it, the model's own (models.json).
 //
 // The OS's skills are in skills/ here, installed to
-// /usr/share/desktop/assistant/skills ($ASSISTANT_SKILLS in tests), and stay
+// /usr/share/shapebit/assistant/skills ($ASSISTANT_SKILLS in tests), and stay
 // as they are; the person's own are in $XDG_CONFIG_HOME/assistant/skills,
 // NAME.md, which Settings > Assistant adds, changes, and deletes (save,
 // delete). A skill of the person's with the name of one of the OS's is left
@@ -51,7 +51,7 @@ fn vendor() -> PathBuf {
     env("ASSISTANT_SKILLS")
         .map(PathBuf::from)
         .filter(|p| p.is_dir())
-        .unwrap_or_else(|| PathBuf::from("/usr/share/desktop/assistant/skills"))
+        .unwrap_or_else(|| PathBuf::from("/usr/share/shapebit/assistant/skills"))
 }
 
 fn own_dir() -> PathBuf {

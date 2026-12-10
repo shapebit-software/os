@@ -22,7 +22,7 @@ Singleton {
     // The running build (Account.qml).
     readonly property string version: Account.version
     // The version last announced, so each is announced once, kept in
-    // ~/.config/desktop/updates.json (SettingsFile.qml).
+    // ~/.config/shapebit/updates.json (SettingsFile.qml).
     property alias announced: kept.announced
     readonly property var status: {
         try {

@@ -46,7 +46,7 @@ PanelWindow {
     Process {
         running: captions.primary && AccessibilitySettings.liveCaptions && model.exists
         command: ["sh", "-c", "pw-record --rate 16000 --channels 1 --format s16 --raw -P '{ stream.capture.sink = true }' - "
-            + "| /usr/libexec/desktop/speech-engine --connect \"$XDG_RUNTIME_DIR/speech-model.sock\""]
+            + "| /usr/libexec/shapebit/speech-engine --connect \"$XDG_RUNTIME_DIR/speech-model.sock\""]
         stdout: SplitParser {
             onRead: line => {
                 let said = null;

@@ -46,7 +46,7 @@ CONFIG = pathlib.Path("/etc/os-update.conf")
 DEFAULTS = {
     "image": "ghcr.io/shapebit-software/desktop",
     "metadata": "https://updates.shapebit.software/",
-    "root": "/usr/share/os-update/root.json",
+    "root": "/usr/share/shapebit/os-update/root.json",
 }
 TARGET = "desktop:latest"
 # The most handovers in a row from the disk's PCR key to the release's.

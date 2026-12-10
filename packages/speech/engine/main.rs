@@ -80,14 +80,14 @@ pub const PAUSE: f64 = 0.5;
 pub const LONGEST_PHRASE: usize = 15;
 // Dictation's settings: the person's changes over the package's defaults
 // (the shell's services/preferences/SettingsFile.qml).
-const DEFAULTS: &str = "/usr/share/desktop/shell/dictation/defaults.json";
+const DEFAULTS: &str = "/usr/share/shapebit/shell/dictation/defaults.json";
 
 fn settings_file() -> PathBuf {
     std::env::var_os("XDG_CONFIG_HOME")
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config"))
-        .join("desktop/dictation.json")
+        .join("shapebit/dictation.json")
 }
 
 /// The service checks the setting this often, in seconds, as it waits.

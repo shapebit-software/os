@@ -44,5 +44,5 @@ what to share.
 %files
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_libexecdir}/desktop/
-%{_datadir}/desktop/
+%{_libexecdir}/shapebit/
+%{_datadir}/shapebit/

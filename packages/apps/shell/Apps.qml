@@ -57,7 +57,7 @@ Singleton {
     }
 
     function helper(name: string): string {
-        return `/usr/libexec/desktop/${name}`;
+        return `/usr/libexec/shapebit/${name}`;
     }
 
     function byId(id: string): var {

@@ -52,7 +52,7 @@ Singleton {
     property var joins: ({})
     property var pairs: ({})
 
-    readonly property string agentPath: "/usr/libexec/desktop/connection-agent"
+    readonly property string agentPath: "/usr/libexec/shapebit/connection-agent"
     // The agent's questions that are open, by its ids.
     property var asked: []
 

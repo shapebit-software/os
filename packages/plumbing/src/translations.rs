@@ -1,5 +1,5 @@
 // A program's words in the person's language: gettext's .mo catalogs, from
-// /usr/share/desktop/locale/<lang>/LC_MESSAGES/<domain>.mo, as
+// /usr/share/shapebit/locale/<lang>/LC_MESSAGES/<domain>.mo, as
 // desktop_translations (packages/language) reads them for the Python helpers.
 //
 // The language is the one Settings chose, read from its language.conf at each
@@ -11,7 +11,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-const LOCALE: &str = "/usr/share/desktop/locale";
+const LOCALE: &str = "/usr/share/shapebit/locale";
 const SYSTEM: &str = "/etc/locale.conf";
 // Where gettext looks, first first.
 const KEYS: [&str; 4] = ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"];

@@ -8,8 +8,8 @@
 
 -- The session's compositor asks before it loads a plugin (enforce_permissions);
 -- this one it allows, by its path, as a regular expression (RE2).
-hl.permission({ binary = "^/usr/lib64/desktop/accessibility\\.so$", type = "plugin", mode = "allow" })
-hl.plugin.load("/usr/lib64/desktop/accessibility.so")
+hl.permission({ binary = "^/usr/lib64/shapebit/accessibility\\.so$", type = "plugin", mode = "allow" })
+hl.plugin.load("/usr/lib64/shapebit/accessibility.so")
 
 local shell, held, locked = shortcuts.shell, shortcuts.held, shortcuts.locked
 -- The keys by their place: 8, =, and -, whatever the layout types there.

@@ -40,6 +40,6 @@ shortcuts, and the settings' store. See README.md.
 %{_bindir}/desktop-extensions
 %{_userunitdir}/shell.service
 %{_userunitdir}/shell-safe.service
-%{_datadir}/desktop/
+%{_datadir}/shapebit/
 %{_datadir}/applications/settings.desktop
 %{_datadir}/icons/hicolor/scalable/apps/settings.svg

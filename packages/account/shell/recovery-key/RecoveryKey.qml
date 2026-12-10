@@ -85,7 +85,7 @@ Singleton {
     JsonCommand {
         id: maker
 
-        command: ["/usr/libexec/desktop/recovery-key"]
+        command: ["/usr/libexec/shapebit/recovery-key"]
         onAnswered: told => {
             const answer = told ?? {};
             if (answer.key) {

@@ -36,7 +36,7 @@ def home(tmp_path, monkeypatch):
     """The person's data folder, and a system with no themes of packages."""
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
     monkeypatch.setattr(importer.resolve, "SYSTEM", tmp_path / "system")
-    return tmp_path / "data" / "desktop" / "themes"
+    return tmp_path / "data" / "shapebit" / "themes"
 
 
 def theme(tmp_path, name, text):

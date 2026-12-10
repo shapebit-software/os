@@ -8,8 +8,8 @@ The battery and the brightness are items on the bars, shown only where the
 computer has them, each with its panel. Settings > Display and Mouse &
 Touchpad change the displays and pointers, which
 [DevicesSettings](shell/DevicesSettings.qml) keeps in
-`~/.config/desktop/devices.json`; [Displays](shell/displays/Displays.qml) also writes the
-displays' rules to `~/.config/desktop/displays.lua`, which the compositor
+`~/.config/shapebit/devices.json`; [Displays](shell/displays/Displays.qml) also writes the
+displays' rules to `~/.config/shapebit/displays.lua`, which the compositor
 runs as it starts.
 
 - Brightness covers the built-in display's backlight (brightnessctl) and

@@ -36,7 +36,7 @@ PCR_KEY_LABEL = "software.shapebit.pcr-key"
 WITHDRAWN = " (withdrawn)"
 # The update metadata's root that the image ships, which os-update checks the
 # release it installs with (packages/updates/README.md#update-metadata).
-INSTALLED_ROOT = "/usr/share/os-update/root.json"
+INSTALLED_ROOT = "/usr/share/shapebit/os-update/root.json"
 
 
 def log(*args):

@@ -27,8 +27,8 @@ Singleton {
     // Extras do.
     signal ended(var job)
 
-    readonly property string helper: "/usr/libexec/desktop/downloads"
-    readonly property string directory: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/desktop"
+    readonly property string helper: "/usr/libexec/shapebit/downloads"
+    readonly property string directory: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/shapebit"
 
     function byKey(key: string): var {
         return jobs.find(j => j.key === key) ?? null;

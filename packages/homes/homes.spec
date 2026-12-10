@@ -36,4 +36,4 @@ system keeps its reserve (home-sizes).
 %{_unitdir}/home-sizes.timer
 %{_prefix}/lib/systemd/system-preset/50-home-sizes.preset
 %{_prefix}/lib/systemd/system-preset/50-homes.preset
-%{_libexecdir}/home-sizes
+%{_libexecdir}/shapebit/home-sizes

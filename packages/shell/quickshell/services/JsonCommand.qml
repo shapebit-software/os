@@ -1,5 +1,5 @@
 // A command that answers with one JSON document on its standard output, as
-// the desktop's helpers do (/usr/libexec/desktop): answered(answer) gives
+// the desktop's helpers do (/usr/libexec/shapebit): answered(answer) gives
 // what it printed, parsed, once it ends; or null when it printed nothing, as
 // when pkexec was not given the password, or what does not parse, which the
 // log tells, with the command's name. Started as a Process is: running, or its

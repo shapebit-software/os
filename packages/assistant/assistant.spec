@@ -122,14 +122,14 @@ done <cargo-vendor.txt
 %{_userunitdir}/language-model@.socket
 %{_userunitdir}/llama-server@.service
 %{_userunitdir}/sockets.target.wants/assistant.socket
-%{_libexecdir}/desktop/assistant
-%{_datadir}/desktop/assistant/
-%{_datadir}/desktop/locale/*/LC_MESSAGES/assistant.mo
+%{_libexecdir}/shapebit/assistant
+%{_datadir}/shapebit/assistant/
+%{_datadir}/shapebit/locale/*/LC_MESSAGES/assistant.mo
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_datadir}/desktop/compositor/shortcuts.d/assistant.lua
-%{_datadir}/desktop/shell/assistant/
-%{_datadir}/desktop/shell/extensions/assistant.qml
-%{_datadir}/desktop/translations/*/assistant.qm
+%{_datadir}/shapebit/compositor/shortcuts.d/assistant.lua
+%{_datadir}/shapebit/shell/assistant/
+%{_datadir}/shapebit/shell/extensions/assistant.qml
+%{_datadir}/shapebit/translations/*/assistant.qm

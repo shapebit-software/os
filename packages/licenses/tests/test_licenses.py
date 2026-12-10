@@ -53,7 +53,7 @@ PY""")
 def test_each_extra_has_its_license_texts_before_it_is_downloaded(sh):
     sh("""python3 - <<'PY'
 import json, pathlib
-for entry in json.load(open('/usr/share/desktop/extras.json')):
+for entry in json.load(open('/usr/share/shapebit/extras.json')):
     assert entry['licenses']
     for name in entry['licenses']:
         assert pathlib.Path('/usr/share/licenses', name).read_text().strip(), name
@@ -61,17 +61,17 @@ PY""")
 
 
 def test_settings_can_read_shared_and_collected_notices(sh):
-    result = json.loads(sh("/usr/libexec/desktop/licenses list"))
+    result = json.loads(sh("/usr/libexec/shapebit/licenses list"))
     assert not result.get("error")
     components = {c["name"]: c for c in result["components"]}
     assert {"shapebit", "llama-server", "sherpa-onnx", "parakeet", "gemma-4-e2b", "onnxruntime"} <= components.keys()
     for component in components.values():
         assert all(not f["name"].startswith(".") for f in component["files"])
-    sherpa = json.loads(sh("/usr/libexec/desktop/licenses read sherpa-onnx/LICENSE"))
+    sherpa = json.loads(sh("/usr/libexec/shapebit/licenses read sherpa-onnx/LICENSE"))
     assert "Apache License" in sherpa["text"]
-    text = json.loads(sh("/usr/libexec/desktop/licenses read onnxruntime/ThirdPartyNotices.txt"))
+    text = json.loads(sh("/usr/libexec/shapebit/licenses read onnxruntime/ThirdPartyNotices.txt"))
     assert "THIRD PARTY SOFTWARE NOTICES" in text["text"]
-    readme = json.loads(sh("/usr/libexec/desktop/licenses read libglvnd/README.md"))
+    readme = json.loads(sh("/usr/libexec/shapebit/licenses read libglvnd/README.md"))
     assert "Permission is hereby granted" in readme["text"]
     assert "kf6-filesystem" in components and "osinfo-db" in components
 
@@ -82,7 +82,7 @@ def test_settings_component_displays_the_local_license(host):
     # shell's folders: Quickshell resolves `qs.` imports from the folder of the
     # file it runs.
     result = host.run(
-        'root=$(mktemp -d) && ln -s /usr/share/desktop/shell/*/ "$root/" && '
+        'root=$(mktemp -d) && ln -s /usr/share/shapebit/shell/*/ "$root/" && '
         'cp /packages/licenses/tests/viewer.qml "$root/viewer.qml" && '
         'env QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QML_IMPORT_PATH="$root" '
         'XDG_RUNTIME_DIR="$root/runtime" XDG_CONFIG_HOME="$root/config" XDG_CACHE_HOME="$root/cache" '
@@ -139,7 +139,7 @@ def test_every_installed_package_has_its_license_text(sh, shapebits):
     # The same source by name, whatever its version: the base image's packages
     # can be older than the same source's packages installed after it, such as
     # systemd-boot-unsigned, whose texts are systemd's.
-    listed = {c["name"] for c in json.loads(sh("/usr/libexec/desktop/licenses list"))["components"]}
+    listed = {c["name"] for c in json.loads(sh("/usr/libexec/shapebit/licenses list"))["components"]}
     sources = {}
     for line in sh("rpm -qa --qf '%{NAME}\\t%{SOURCERPM}\\n'").splitlines():
         name, source = line.split("\t")

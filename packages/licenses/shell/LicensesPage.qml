@@ -16,7 +16,7 @@ Column {
     property string problem
     // It went to another list or text, which Settings shows from the top.
     signal navigated()
-    readonly property string helper: "/usr/libexec/desktop/licenses"
+    readonly property string helper: "/usr/libexec/shapebit/licenses"
     readonly property string query: search.text.toLowerCase()
     readonly property var shown: (opened ? opened.files : components).filter(c =>
         (c.name + (c.files ? " " + c.files.map(f => f.name).join(" ") : "")).toLowerCase().includes(query))

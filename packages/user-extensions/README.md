@@ -18,7 +18,7 @@ Settings rows. The shell itself does not change.
 
 ## An extension
 
-A folder in `~/.local/share/desktop/extensions/ID/`, named for its id, with
+A folder in `~/.local/share/shapebit/extensions/ID/`, named for its id, with
 `manifest.json` and its program:
 
 ```json
@@ -29,7 +29,7 @@ A folder in `~/.local/share/desktop/extensions/ID/`, named for its id, with
 The id has a dot, so it never takes a built-in extension's name; `exec` is in
 the folder. It runs with the system's programs, read-only, its folder,
 read-only, as `/app`, and its data folder, which it writes, as its home,
-`/data` (`~/.local/share/desktop/extension-data/ID/`); and nothing else: no
+`/data` (`~/.local/share/shapebit/extension-data/ID/`); and nothing else: no
 network, no D-Bus, none of the person's files, no other process. A
 permission adds one thing, once the person agrees, as Settings > Extensions
 and `desktop-extensions enable` ask:

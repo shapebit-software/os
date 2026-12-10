@@ -118,7 +118,7 @@ def test_a_program_run_by_its_path_not_required_is_found(tmp_path):
     (tmp_path / "queue" / "src").mkdir(parents=True)
     (tmp_path / "queue" / "src" / "queue").write_text("#!/usr/bin/python3\n")
     (tmp_path / "panel" / "system").mkdir(parents=True)
-    (tmp_path / "panel" / "system" / "panel.service").write_text("[Service]\nExecStart=/usr/libexec/desktop/queue run\n")
+    (tmp_path / "panel" / "system" / "panel.service").write_text("[Service]\nExecStart=/usr/libexec/shapebit/queue run\n")
     (tmp_path / "panel" / "panel.spec").write_text("Name: shapebit-panel\n")
     assert conformance.helper_problems(tmp_path / "panel") == [
         "panel.spec: runs queue but does not require shapebit-queue"]

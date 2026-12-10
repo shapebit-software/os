@@ -2,4 +2,4 @@
 # asks for it.
 [D-BUS Service]
 Name=org.freedesktop.impl.portal.desktop.shell
-Exec=/usr/libexec/desktop/portal
+Exec=/usr/libexec/shapebit/portal

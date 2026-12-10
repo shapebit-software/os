@@ -18,7 +18,7 @@ Singleton {
 
     // hypridle's configuration file: one for each shell, in the runtime
     // directory, which goes with the session.
-    readonly property string path: `${Quickshell.env("XDG_RUNTIME_DIR")}/desktop/idle-${Quickshell.processId}.conf`
+    readonly property string path: `${Quickshell.env("XDG_RUNTIME_DIR")}/shapebit/idle-${Quickshell.processId}.conf`
     // hypridle reaches this shell, by its process, through its IPC (Lock.qml).
     readonly property string lockCommand: `qs ipc --pid ${Quickshell.processId} call lock lock`
     // The computer sleeps after its own idle time, plugged in or on battery.

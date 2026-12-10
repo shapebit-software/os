@@ -7,5 +7,5 @@ depends() { echo systemd; }
 
 install() {
   inst_multiple rm
-  inst_script "$moddir/esp-guard" /usr/libexec/esp-guard
+  inst_script "$moddir/esp-guard" /usr/libexec/shapebit/esp-guard
 }

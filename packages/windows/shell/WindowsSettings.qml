@@ -1,4 +1,4 @@
-// The layout of new workspaces, kept in ~/.config/desktop/windows.json
+// The layout of new workspaces, kept in ~/.config/shapebit/windows.json
 // (SettingsFile.qml), which the compositor applies (compositor/layouts.lua).
 // The windows' corners, edges, and gaps are the shell's (Settings.qml), as
 // its own tiles follow them.

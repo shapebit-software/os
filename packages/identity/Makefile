@@ -2,7 +2,7 @@
 # of Fedora's identity package (identity.spec).
 
 NAME := identity
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 fedora = $(or $(FEDORA),$(error FEDORA is not set))
 version = $(or $(IMAGE_VERSION),$(error IMAGE_VERSION is not set))

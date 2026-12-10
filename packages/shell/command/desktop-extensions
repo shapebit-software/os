@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 """The shell's extensions from a terminal: the shell's own and the person's
-own (an id with a dot, in ~/.local/share/desktop/extensions/), which there
+own (an id with a dot, in ~/.local/share/shapebit/extensions/), which there
 are and whether each is on, turning one on or off, and what went wrong in
-one, from the journal. It changes ~/.config/desktop/extensions.json, which
+one, from the journal. It changes ~/.config/shapebit/extensions.json, which
 the shell and extension-host watch (services/arrangement/Extensions.qml), so
 a change applies at once. Turning on one of the person's own gives it what
 it asks for, once they agree, or with --yes.
@@ -19,9 +19,9 @@ import pathlib
 import subprocess
 import sys
 
-SHELL = pathlib.Path(os.environ.get("DESKTOP_SHELL", "/usr/share/desktop/shell"))
-CONFIG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or pathlib.Path.home() / ".config") / "desktop"
-DATA = pathlib.Path(os.environ.get("XDG_DATA_HOME") or pathlib.Path.home() / ".local" / "share") / "desktop"
+SHELL = pathlib.Path(os.environ.get("DESKTOP_SHELL", "/usr/share/shapebit/shell"))
+CONFIG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or pathlib.Path.home() / ".config") / "shapebit"
+DATA = pathlib.Path(os.environ.get("XDG_DATA_HOME") or pathlib.Path.home() / ".local" / "share") / "shapebit"
 FOLDERS = {"Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos"}
 
 

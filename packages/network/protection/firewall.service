@@ -9,8 +9,8 @@ Conflicts=shutdown.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/sbin/nft -f /usr/share/network/firewall.nft
-ExecReload=/usr/sbin/nft -f /usr/share/network/firewall.nft
+ExecStart=/usr/sbin/nft -f /usr/share/shapebit/network/firewall.nft
+ExecReload=/usr/sbin/nft -f /usr/share/shapebit/network/firewall.nft
 ExecStop=/usr/sbin/nft delete table inet firewall
 
 [Install]

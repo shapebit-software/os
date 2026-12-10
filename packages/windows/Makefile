@@ -1,7 +1,7 @@
 # Windows: the compositor, its layouts, workspaces, and shortcuts.
 
 NAME := windows
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 .PHONY: validate
 

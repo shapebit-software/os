@@ -1,7 +1,7 @@
 # Capture: screenshots, screen and voice recordings, and the camera.
 
 NAME := capture
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: install-shell install-translations ## Install into DESTDIR
 	install -Dm755 -t $(libexec) camera/camera silence/skip-silence

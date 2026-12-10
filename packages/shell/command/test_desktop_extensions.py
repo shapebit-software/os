@@ -23,7 +23,7 @@ def command(tmp_path, monkeypatch):
     monkeypatch.setenv("DESKTOP_SHELL", str(shell))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
-    weather = tmp_path / "data" / "desktop" / "extensions" / "org.example.weather"
+    weather = tmp_path / "data" / "shapebit" / "extensions" / "org.example.weather"
     weather.mkdir(parents=True)
     (weather / "manifest.json").write_text(json.dumps({"id": "org.example.weather", "name": "Weather", "version": "1",
                                                        "api": 1, "exec": "w.py", "permissions": {"network": True}}))
@@ -34,7 +34,7 @@ def command(tmp_path, monkeypatch):
 
 
 def settings(tmp_path):
-    path = tmp_path / "config" / "desktop" / "extensions.json"
+    path = tmp_path / "config" / "shapebit" / "extensions.json"
     return json.loads(path.read_text()) if path.exists() else None
 
 
@@ -61,7 +61,7 @@ def test_an_extension_that_is_not_there_is_refused(command):
 
 
 def test_other_settings_in_the_file_stay(command, tmp_path):
-    path = tmp_path / "config" / "desktop"
+    path = tmp_path / "config" / "shapebit"
     path.mkdir(parents=True)
     (path / "extensions.json").write_text(json.dumps({"on": ["org.example.weather"]}))
     command.main(["disable", "clock"])
@@ -86,6 +86,6 @@ def test_one_from_a_folder_is_linked_and_turned_on(command, tmp_path, monkeypatc
     (folder / "manifest.json").write_text(json.dumps({"id": "example.counter", "name": "Counter", "version": "1",
                                                       "api": 1, "exec": "counter.py", "permissions": {}}))
     assert command.main(["dev", str(folder)]) == 0
-    link = tmp_path / "data" / "desktop" / "extensions" / "example.counter"
+    link = tmp_path / "data" / "shapebit" / "extensions" / "example.counter"
     assert link.is_symlink() and link.resolve() == folder
     assert "example.counter" in settings(tmp_path)["on"]

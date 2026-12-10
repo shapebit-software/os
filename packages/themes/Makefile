@@ -1,7 +1,7 @@
 # Themes: the desktop's palette and themes, and the QML module that reads them.
 
 NAME := themes
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 themes := $(data)/themes
 

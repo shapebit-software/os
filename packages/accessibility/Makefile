@@ -6,7 +6,7 @@
 NAME := accessibility
 # The plugin's sources, installed as the plugin they build (conformance).
 BUILD_ONLY := keys/plugin.cpp keys/monitor.cpp keys/aids.cpp keys/monitor.hpp keys/aids.hpp
-include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
+include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 LIBDIR   ?= $(PREFIX)/lib64
 CXX      ?= g++
@@ -22,7 +22,7 @@ plugin: ## Build the compositor's plugin
 	  -o keys/accessibility.so keys/plugin.cpp keys/monitor.cpp keys/aids.cpp $(shell pkg-config --libs sdbus-c++) $(LDFLAGS)
 
 install: plugin $(built) install-shell install-translations ## Install into DESTDIR
-	install -Dm755 keys/accessibility.so $(DESTDIR)$(LIBDIR)/desktop/accessibility.so
+	install -Dm755 keys/accessibility.so $(DESTDIR)$(LIBDIR)/shapebit/accessibility.so
 	install -Dm644 -t $(data)/accessibility/filters filters/*.frag
 	install -Dm644 compositor/compositor.lua $(data)/compositor/shortcuts.d/accessibility.lua
 	install -Dm644 compositor/login.lua $(data)/accessibility/login.lua

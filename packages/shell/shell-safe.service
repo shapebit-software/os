@@ -11,7 +11,7 @@ Conflicts=shell.service
 
 [Service]
 Environment=SHELL_SAFE_MODE=1
-ExecStart=/usr/bin/qs --path /usr/share/desktop/shell
+ExecStart=/usr/bin/qs --path /usr/share/shapebit/shell
 Restart=on-failure
 WatchdogSec=20
 NotifyAccess=all
