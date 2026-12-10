@@ -333,9 +333,10 @@ def test_every_extra_fits_in_the_room_the_installer_leaves():
 def test_each_extra_lists_committed_license_texts():
     extra = runpy.run_path(str(EXTRA))
     for entry in json.loads(CATALOG.read_text()):
-        assert f"{entry['id']}/NOTICE" in entry["licenses"]
+        # In /usr/share/licenses, in the folder of the package that installs them.
+        assert f"shapebit-extras/{entry['id']}/NOTICE" in entry["licenses"]
         for name in entry["licenses"]:
-            assert ((HERE / "model-licenses") / name).read_text().strip(), name
+            assert ((HERE / "model-licenses") / name.removeprefix("shapebit-extras/")).read_text().strip(), name
         assert ((HERE / "model-licenses") / entry["id"] / "NOTICE").read_text() == extra["notice"](entry)
 
 

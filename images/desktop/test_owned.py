@@ -42,7 +42,7 @@ S.5......    /usr/lib/kernel/install.conf
 .M.......  g /usr/lib64/gio/modules/giomodule.cache
 S.5......  c /etc/ssh/sshd_config
 missing     /var/lib/sddm
-..5......    /usr/share/plymouth/plymouthd.defaults
+S.5......    /usr/share/plymouth/plymouthd.defaults
 missing     /usr/lib/modules/7.3.3-300.fc45.x86_64/extra/a.ko.xz
 missing     /run/sddm
 """.splitlines()
@@ -50,8 +50,8 @@ missing     /run/sddm
 
 def test_changed_files_are_those_under_usr_without_ghosts_or_the_kernel_version():
     assert packaged.changed(VERIFIED) == [
-        "..5...... /usr/share/plymouth/plymouthd.defaults",
         "S.5...... /usr/lib/kernel/install.conf",
+        "S.5...... /usr/share/plymouth/plymouthd.defaults",
         "missing /usr/lib/modules/KERNEL/extra/a.ko.xz",
     ]
 
