@@ -47,11 +47,26 @@ TOOLS = {p.name for p in (ROOT / "tools").iterdir() if p.is_dir() and p.name != 
 FEATURES = sorted(p.parent for p in (ROOT / "packages").glob("*/*.spec"))
 
 
+# The one include a Makefile has: plumbing's rules, from PLUMBING or where
+# shapebit-plumbing-make installs them (packages/README.md).
+PLUMBING_INCLUDE = "include $(or $(PLUMBING),/usr/share/plumbing)/package.mk"
+
+
 def test_a_package_builds_alone_not_with_its_neighbours():
-    """A plain Makefile, which includes nothing; a standard spec, with Source0,
-    and none of the old kit's macros."""
-    wrong = [f"{path.relative_to(ROOT)}: includes another file"
-             for path in (ROOT / "packages").glob("*/Makefile") if re.search(r"^\s*-?include\s", path.read_text(), re.M)]
+    """A Makefile that includes only plumbing's rules, which its spec
+    BuildRequires; a standard spec, with Source0, and none of the old kit's
+    macros."""
+    wrong = []
+    for path in (ROOT / "packages").glob("*/Makefile"):
+        text = path.read_text()
+        includes = re.findall(r"^\s*-?include\s.*$", text, re.M)
+        if path.parent.name == "plumbing":
+            continue
+        if includes != [PLUMBING_INCLUDE]:
+            wrong.append(f"{path.relative_to(ROOT)}: includes {includes}, not only plumbing's rules")
+        spec = path.parent / f"{path.parent.name}.spec"
+        if not re.search(r"^BuildRequires:\s*shapebit-plumbing-make\b", spec.read_text(), re.M):
+            wrong.append(f"{spec.relative_to(ROOT)}: does not BuildRequire shapebit-plumbing-make")
     for spec in (ROOT / "packages").glob("*/*.spec"):
         text = spec.read_text()
         if not re.search(r"^Source0:", text, re.M):
@@ -136,3 +151,19 @@ def test_no_folder_holds_a_single_file():
 def test_what_a_packages_gitignore_names_is_its_output_not_its_files(tmp_path):
     (tmp_path / ".gitignore").write_text("# The module as built.\nbuild\ntarget/\nkeys/plugin.so\n*.o\n")
     assert ignored_names(tmp_path) == {"build", "target"}
+
+
+def test_a_shell_extension_is_in_its_packages_shell_folder():
+    """What a package adds to the shell is in its shell/, even when that is all
+    it is (packages/README.md); the shell itself has its own layout."""
+    wrong = [str(p) for p in files() if p.name == "extension.qml" and p.parts[0] == "packages"
+             and p.parts[1] != "shell" and p.parts[2:] != ("shell", "extension.qml")]
+    assert wrong == []
+
+
+def test_a_recipe_is_in_its_packages_third_party_folder():
+    """A recipe of software that Fedora lacks, its spec and sources, is in the
+    third-party/ of the package that needs it."""
+    wrong = [str(p) for p in files() if p.parts[0] == "packages" and p.suffix == ".spec" and len(p.parts) > 3
+             and p.parts[2] != "third-party"]
+    assert wrong == []

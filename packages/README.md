@@ -14,23 +14,40 @@ How the computer works, from power-on to apps, and the packages of each part:
 | Signing in and the session | [login](login/), [windows](windows/README.md) (the compositor), [portal](portal/), [lock](lock/README.md), [account](account/README.md), [clipboard](clipboard/README.md) |
 | The desktop | [shell](shell/README.md), the frame, and its extensions: [accessibility](accessibility/README.md), [apps](apps/README.md), [assistant](assistant/README.md), [capture](capture/), [clock](clock/README.md), [dictation](dictation/README.md), [downloads](downloads/README.md), [extras](extras/), [language](language/README.md), [notifications](notifications/README.md), [tray](tray/README.md), [wallpaper](wallpaper/README.md), [welcome](welcome/README.md), [user-extensions](user-extensions/README.md) (the person's own), and the extensions of the packages above |
 | Installing | [installer](installer/README.md), only on the medium |
-| Building | [plumbing](plumbing/), what the Rust programs share, only in their builds |
+| Building | [plumbing](plumbing/), what the packages share, only in their builds: the Rust programs' crate and the Makefiles' rules |
 
 ## Building a package
 
 Each package builds from its own source archive, with its spec and native
 build entry point at the root. The spec uses Fedora's macros and lists the
 installed paths in `%files`. [rpms.sh](../images/build/rpms.sh) packages the
-source and includes the license texts. Most packages use a plain Makefile
+source and includes the license texts. Most packages use a GNU Makefile
 with `install` under `DESTDIR` and `PREFIX`. The installer uses CMake.
+
+What every Makefile does alike is plumbing's
+[package.mk](plumbing/make/package.mk), which it includes, from `PLUMBING`
+or else where `shapebit-plumbing-make` installs it, and which its spec
+BuildRequires: the paths, `help`, the test levels, the catalogs, the shell's
+part (`install-shell`), and Cargo's build. A Makefile names its package
+(`NAME`) and adds only its own install lines. The repository's tools and
+testkit point `PLUMBING` at this tree.
 
 A package's root holds its metadata: its spec, its build entry point, its
 README, and what it adds to the compositor (`shortcuts.lua`). Each part of the
 feature has a folder of its own, named for what it does, with its code, data,
 and tests: the assistant's `daemon/`, `actions/`, `models/`, and `skills/`;
 capture's `camera/` and `silence/`; speech's `hearing/` and `engine/`.
-A package that is a single part, such as identity or sound, stays flat, and no
-folder holds a single file. The tests of the whole package, such as its system
+A package that is a single part, such as identity, stays flat, and no
+folder holds a single file.
+
+What a package adds to the shell is always in its `shell/`, even when that is
+all the package is, such as the clock: its QML module, `extension.qml`, and
+its `defaults.json`. Where the package has a `NAME-shell` subpackage, `shell/`
+is exactly what that holds. A module of more than about 12 files has a folder
+for each sub-feature, such as devices' `battery/` and `displays/`, which its
+`qmldir` lists; a file in one imports its own module (`qs.NAME`) for the
+others, as the shell's `qs.services` does. A QML file keeps its name when it
+moves: the name is its translations' context. The tests of the whole package, such as its system
 tests, sit at its root, or in its `tests/` when there are several
 ([testing](../testkit/README.md#layout)).
 
@@ -62,7 +79,7 @@ without it. Another package that imports the module requires `NAME-shell`
 (conformance.py).
 
 Software that Fedora lacks is packaged and published separately. Keep the
-recipe in the feature that needs it, with its spec, `sources`, and any
-patches together. Speech keeps its recipe at
-[`sherpa-onnx/`](speech/sherpa-onnx/). See
+recipe in the `third-party/` of the feature that needs it, with its spec,
+`sources`, and any patches together. Speech keeps its recipe at
+[`third-party/sherpa-onnx/`](speech/third-party/sherpa-onnx/). See
 [repositories](repositories/README.md) for publication.
