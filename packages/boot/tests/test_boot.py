@@ -114,7 +114,7 @@ def test_nvpcrs_are_initialized(sh):
 
 
 def test_the_initrd_holds_only_what_starts_from_the_local_disk(sh):
-    # initrd.conf: no network, remote disks, or NVIDIA firmware.
+    # initrd/initrd.conf: no network, remote disks, or NVIDIA firmware.
     contents = sh("lsinitrd /usr/lib/modules/$(uname -r)/initramfs.img")
     assert "NetworkManager" not in contents and "firmware/nvidia" not in contents
     assert "disk-keys" in contents and "systemd-cryptsetup" in contents

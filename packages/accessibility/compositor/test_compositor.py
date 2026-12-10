@@ -17,7 +17,7 @@ def lua_string(text):
     return text.replace("\\\\", "\\")
 
 
-@pytest.mark.parametrize("name", ["compositor.lua", "login.lua"])
+@pytest.mark.parametrize("name", ["compositor/compositor.lua", "compositor/login.lua"])
 def test_the_plugin_is_allowed_where_it_is_loaded(name):
     text = (HERE / name).read_text()
     rule = re.search(r'hl\.permission\(\{ binary = "((?:[^"\\]|\\.)*)", type = "plugin", mode = "allow" \}\)', text)

@@ -1,7 +1,7 @@
 # IBM Plex Sans KR, Korean in IBM Plex, which Fedora lacks: every modern
 # Hangul syllable, but no Hanja, which come from the fonts after it. The
 # fonts package's chains put it after IBM Plex Sans, and first for Korean
-# text (52-desktop-fonts.conf). The weights the desktop draws, Regular,
+# text (configuration/52-desktop-fonts.conf). The weights the desktop draws, Regular,
 # Medium, SemiBold, and Bold, about 1 MB each; a lighter weight asked for
 # gets the nearest of them. Built and published by `dev external build`
 # (packages/repositories/README.md).

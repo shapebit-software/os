@@ -46,7 +46,7 @@ keys.
 %install
 %make_install
 # systemd-boot, signed with ShapeBit's key, and the certificate that the person
-# enrolls in shim's MOK manager (esp-shim).
+# enrolls in shim's MOK manager (esp/esp-shim).
 install -Dm644 %{signed_dir}/systemd-bootx64.efi.signed %{buildroot}%{_prefix}/lib/systemd/boot/efi/systemd-bootx64.efi.signed
 install -Dm644 %{signed_dir}/enroll-this-key.cer %{buildroot}%{_datadir}/secureboot/enroll-this-key.cer
 

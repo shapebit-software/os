@@ -58,7 +58,7 @@ Requires:       orca
 Requires:       speech-dispatcher
 Requires:       speech-dispatcher-espeak-ng
 Requires:       espeak-ng
-# Clicks of mouse keys and dwell click (compositor.lua); mono audio
+# Clicks of mouse keys and dwell click (compositor/compositor.lua); mono audio
 # (shell/Accessibility.qml).
 Requires:       wlrctl
 Requires:       wireplumber

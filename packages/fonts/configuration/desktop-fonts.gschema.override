@@ -1,5 +1,5 @@
 # GTK's fonts name the roles, not families, so that GTK applications follow
-# the fontconfig rules (52-desktop-fonts.conf), the person's choice first.
+# the fontconfig rules (configuration/52-desktop-fonts.conf), the person's choice first.
 # Flatpak applications, which lack those rules, get the families from the
 # portal (packages/portal).
 [org.gnome.desktop.interface]

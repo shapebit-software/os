@@ -7,7 +7,7 @@ menu and its boot entry, and `shapebit-recovery-image`, the image.
 The image is a UKI signed with the Secure Boot key, built in the desktop's
 image build from the installed system ([Containerfile](../../images/desktop/Containerfile)):
 its initrd is the [menu](menu/recovery) and what opens the disk, from the
-smallest recipe the handover image shares ([small-initrd.conf](../boot/small-initrd.conf)).
+smallest recipe the handover image shares ([small-initrd.conf](../boot/initrd/small-initrd.conf)).
 It never starts the system, and its PCR values carry no signature, so the
 TPM never opens the disk in it: everything but starting the previous release
 needs the recovery key.

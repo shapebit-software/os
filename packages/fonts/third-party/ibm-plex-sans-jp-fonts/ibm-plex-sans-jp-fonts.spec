@@ -1,6 +1,6 @@
 # IBM Plex Sans JP, Japanese in IBM Plex, which Fedora lacks: kana and kanji.
 # The fonts package's chains put it after IBM Plex Sans, and first for
-# Japanese text (52-desktop-fonts.conf). The weights the desktop draws,
+# Japanese text (configuration/52-desktop-fonts.conf). The weights the desktop draws,
 # Regular, Medium, SemiBold, and Bold, about 4 MB each; a lighter weight
 # asked for gets the nearest of them. Built and published by
 # `dev external build` (packages/repositories/README.md).

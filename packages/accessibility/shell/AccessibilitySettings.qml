@@ -26,7 +26,7 @@ Singleton {
     property alias slowKeysDelay: adapter.slowKeysDelay
     property alias bounceKeys: adapter.bounceKeys
     property alias bounceKeysDelay: adapter.bounceKeysDelay
-    // Mouse keys and dwell click (compositor.lua), the time in milliseconds.
+    // Mouse keys and dwell click (compositor/compositor.lua), the time in milliseconds.
     property alias mouseKeys: adapter.mouseKeys
     property alias dwellClick: adapter.dwellClick
     property alias dwellTime: adapter.dwellTime

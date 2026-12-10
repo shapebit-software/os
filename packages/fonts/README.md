@@ -5,7 +5,7 @@ ShapeBit builds ([ibm-plex-sans-sc-fonts](third-party/ibm-plex-sans-sc-fonts/ibm
 [jp](third-party/ibm-plex-sans-jp-fonts/ibm-plex-sans-jp-fonts.spec),
 [kr](third-party/ibm-plex-sans-kr-fonts/ibm-plex-sans-kr-fonts.spec)),
 and one fontconfig file that orders them
-([52-desktop-fonts.conf](52-desktop-fonts.conf)), a chain a role:
+([configuration/52-desktop-fonts.conf](configuration/52-desktop-fonts.conf)), a chain a role:
 
 | Role | Chain |
 | --- | --- |
@@ -23,7 +23,7 @@ Plex Sans JP or KR, Noto Serif CJK and Noto Sans Mono CJK in JP or KR), so
 that the characters it shares with Chinese are drawn as its readers write
 them; the serif and monospace chains' Noto CJK fonts draw all three. Programs name
 a role, never a family: the shell and the login screen too, and GTK, whose
-settings name them ([desktop-fonts.gschema.override](desktop-fonts.gschema.override)).
+settings name them ([configuration/desktop-fonts.gschema.override](configuration/desktop-fonts.gschema.override)).
 Flatpak applications see the fonts but not the rules, so the portal gives
 them the families the roles are ([portal](../portal/backend/settings.rs)).
 

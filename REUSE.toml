@@ -44,7 +44,7 @@ path = [
   "packages/assistant/inference/*.service",
   "packages/assistant/inference/*.socket",
   "packages/boot/kargs/**",
-  "packages/boot/setup-root-conf.toml",
+  "packages/boot/disk/setup-root-conf.toml",
   "packages/speech/engine/*.service",
   "packages/speech/engine/*.socket",
   "packages/clipboard/clipboard.service",
@@ -52,7 +52,7 @@ path = [
   "packages/user-extensions/extension-host.service",
   "packages/user-extensions/example/**",
   "packages/extras/extra/extras.tmpfiles",
-  "packages/homes/*.conf",
+  "packages/homes/homed/*.conf",
   "packages/homes/sizes/home-sizes.*",
   "packages/homes/sizes/user-sizes.conf",
   "packages/identity/os-release",
@@ -65,8 +65,8 @@ path = [
   "packages/installer/units.preset",
   "packages/network/protection/firewall*",
   "packages/network/protection/*.conf",
-  "packages/login/login.conf",
-  "packages/login/geoclue.tmpfiles",
+  "packages/login/session/login.conf",
+  "packages/login/session/geoclue.tmpfiles",
   "packages/portal/backend/portal.dbus.service",
   "packages/portal/backend/shell.portal",
   "packages/portal/**/*.conf",
@@ -86,18 +86,18 @@ path = [
   "packages/windows/session/**",
   "packages/windows/Makefile",
   "packages/windows/windows.spec",
-  "packages/login/compositor.lua",
-  "packages/accessibility/compositor.lua",
-  "packages/accessibility/login.lua",
+  "packages/login/session/compositor.lua",
+  "packages/accessibility/compositor/compositor.lua",
+  "packages/accessibility/compositor/login.lua",
   "packages/accessibility/screen-reader.service",
   "packages/accessibility/filters/*.frag",
   "packages/*/shortcuts.lua",
   "packages/*/defaults.json",
   "packages/*/shell/defaults.json",
   "packages/splash/plymouth/boot.plymouth",
-  "packages/apps/fedora.filter",
-  "packages/fonts/52-desktop-fonts.conf",
-  "packages/fonts/*.gschema.override",
+  "packages/apps/flatpak/fedora.filter",
+  "packages/fonts/configuration/52-desktop-fonts.conf",
+  "packages/fonts/configuration/*.gschema.override",
   "packages/input-methods/input-methods.service",
   "packages/input-methods/environment.conf",
   "packages/input-methods/fcitx5.conf",
@@ -116,7 +116,7 @@ SPDX-License-Identifier = "LicenseRef-Brand"
 
 # Artwork: the wallpapers, and Settings' icon.
 [[annotations]]
-path = ["packages/wallpaper/backgrounds/**", "packages/shell/settings.svg"]
+path = ["packages/wallpaper/backgrounds/**", "packages/shell/settings-entry/settings.svg"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 

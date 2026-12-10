@@ -38,7 +38,7 @@ BuildRequires:  gettext
 BuildRequires:  qt6-linguist
 # The share picker.
 Requires:       python3
-# Hyprland's portal, which portals.conf picks for global shortcuts and screen
+# Hyprland's portal, which backend/portals.conf picks for global shortcuts and screen
 # sharing; it asks the share picker what to share (xdph.conf).
 Requires:       xdg-desktop-portal-hyprland
 # Its words in the person's language, as Settings chose it (shapebit-language's

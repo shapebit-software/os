@@ -9,16 +9,16 @@ install: ## Install into DESTDIR
 	# disk-keys, which dracut puts in the initrd.
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/module-setup.sh disk-keys/disk-keys
 	install -Dm644 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/disk-keys.service
-	install -Dm755 -t $(usr)/lib/dracut/modules.d/90esp-guard esp-guard/module-setup.sh esp-guard/esp-guard
+	install -Dm755 -t $(usr)/lib/dracut/modules.d/90esp-guard esp/module-setup.sh esp/esp-guard
 	# The handover image's initrd (images/handover), only when asked for.
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90handover handover/module-setup.sh handover/handover
 	install -Dm644 -t $(usr)/lib/dracut/modules.d/90handover handover/handover.service handover/handover.target
 	# What the initrd holds, and systemd's NvPCRs, which only it initializes.
-	install -Dm644 initrd.conf $(usr)/lib/dracut/dracut.conf.d/90-initrd.conf
-	install -Dm644 small-initrd.conf $(usr)/lib/dracut/small-initrd.conf
-	install -Dm644 disks.preset $(systemd)/system-preset/50-disks.preset
-	install -Dm755 nvpcr-module.sh $(usr)/lib/dracut/modules.d/90nvpcr/module-setup.sh
-	install -Dm644 setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
-	install -Dm755 esp-shim $(usr)/libexec/esp-shim
+	install -Dm644 initrd/initrd.conf $(usr)/lib/dracut/dracut.conf.d/90-initrd.conf
+	install -Dm644 initrd/small-initrd.conf $(usr)/lib/dracut/small-initrd.conf
+	install -Dm644 disk/disks.preset $(systemd)/system-preset/50-disks.preset
+	install -Dm755 initrd/nvpcr-module.sh $(usr)/lib/dracut/modules.d/90nvpcr/module-setup.sh
+	install -Dm644 disk/setup-root-conf.toml $(usr)/lib/composefs/setup-root-conf.toml
+	install -Dm755 esp/esp-shim $(usr)/libexec/esp-shim
 	install -Dm755 computer-key/computer-key $(usr)/libexec/computer-key
 	install -Dm644 computer-key/computer-key.policy $(share)/polkit-1/actions/software.shapebit.computer-key.policy

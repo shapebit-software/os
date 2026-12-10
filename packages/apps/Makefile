@@ -5,7 +5,7 @@ include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
 
 install: install-shell install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) flatpak/app flatpak/app-catalog
-	install -Dm644 -t $(data)/browsers fedora.filter
+	install -Dm644 -t $(data)/browsers flatpak/fedora.filter
 	install -Dm644 -t $(userunit) flatpak/app-update.service flatpak/app-update.timer
 	install -d $(userunit)/timers.target.wants
 	ln -sf ../app-update.timer $(userunit)/timers.target.wants/app-update.timer

@@ -1,4 +1,4 @@
--- Accessibility on the login screen (packages/login/compositor.lua loads this
+-- Accessibility on the login screen (packages/login/session/compositor.lua loads this
 -- where it is): the same shortcuts as in the session, done in the compositor
 -- alone, as no shell runs there. Super+Alt+S starts and stops the screen
 -- reader, which hears the keyboard through the plugin (keys/); Super+Alt+8

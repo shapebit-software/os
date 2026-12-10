@@ -24,7 +24,7 @@ plugin: ## Build the compositor's plugin
 install: plugin $(built) install-shell install-translations ## Install into DESTDIR
 	install -Dm755 keys/accessibility.so $(DESTDIR)$(LIBDIR)/desktop/accessibility.so
 	install -Dm644 -t $(data)/accessibility/filters filters/*.frag
-	install -Dm644 compositor.lua $(data)/compositor/shortcuts.d/accessibility.lua
-	install -Dm644 login.lua $(data)/accessibility/login.lua
+	install -Dm644 compositor/compositor.lua $(data)/compositor/shortcuts.d/accessibility.lua
+	install -Dm644 compositor/login.lua $(data)/accessibility/login.lua
 	install -Dm644 -t $(userunit) screen-reader.service
 	install -Dm755 $(PROGRAMS)/on-screen-keyboard $(libexec)/on-screen-keyboard

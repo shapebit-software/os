@@ -16,8 +16,8 @@ install: install-translations ## Install into DESTDIR
 	install -d $(userunit)/graphical-session.target.wants
 	ln -sf ../shell.service $(userunit)/graphical-session.target.wants/shell.service
 	# Settings among the applications, named in each language as its window is.
-	install -Dm644 settings.desktop $(share)/applications/settings.desktop
-	install -Dm644 settings.svg $(share)/icons/hicolor/scalable/apps/settings.svg
+	install -Dm644 settings-entry/settings.desktop $(share)/applications/settings.desktop
+	install -Dm644 settings-entry/settings.svg $(share)/icons/hicolor/scalable/apps/settings.svg
 	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
 	  name=$$(grep -A2 '^msgctxt "SettingsWindow|"$$' $$po | grep -A1 '^msgid "Settings"$$' | sed -n 's/^msgstr "\(.*\)"$$/\1/p'); \
 	  test -z "$$name" || echo "Name[$$l]=$$name" >>$(share)/applications/settings.desktop; done

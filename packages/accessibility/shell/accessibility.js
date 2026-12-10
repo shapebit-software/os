@@ -69,13 +69,13 @@ function keysConfig(sticky, slow, slowDelay, bounce, bounceDelay) {
         + ", slow = " + (slow ? slowDelay : 0) + ", bounce = " + (bounce ? bounceDelay : 0) + " }) end end";
 }
 
-// Mouse keys and dwell click (compositor.lua's global `accessibility`).
+// Mouse keys and dwell click (compositor/compositor.lua's global `accessibility`).
 function pointerConfig(mouseKeys, dwell, dwellTime) {
     return "function() if accessibility then accessibility.mouseKeys(" + !!mouseKeys + "); accessibility.dwell("
         + (dwell ? dwellTime : 0) + ") end end";
 }
 
-// A custom event of the compositor's (compositor.lua): "dwell 0.50 X Y", the
+// A custom event of the compositor's (compositor/compositor.lua): "dwell 0.50 X Y", the
 // time passed of a dwell click and where the pointer rests, or "bell".
 function compositorEvent(data) {
     var parts = data.split(" ");

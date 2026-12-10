@@ -4,7 +4,7 @@
 -- entered without a serial, and Qt sets a cursor only with one.
 -- Nothing else is configured: no animations, and the night color of the boot
 -- splash behind the greeter until it draws; the only shortcuts are
--- accessibility's, where its package is (packages/accessibility/login.lua).
+-- accessibility's, where its package is (packages/accessibility/compositor/login.lua).
 hl.config({
     general    = { gaps_in = 0, gaps_out = 0, border_size = 0 },
     decoration = { rounding = 0, shadow = { enabled = false }, blur = { enabled = false } },

@@ -3,7 +3,7 @@
 // Pure, so that tst_fonts.qml checks it.
 
 // Each role: its setting, its name in fontconfig, and the system's font
-// (packages/fonts/52-desktop-fonts.conf).
+// (packages/fonts/configuration/52-desktop-fonts.conf).
 var roles = [
     { key: "ui", generic: "system-ui", system: "IBM Plex Sans" },
     { key: "sansSerif", generic: "sans-serif", system: "IBM Plex Sans" },

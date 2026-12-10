@@ -14,7 +14,7 @@ BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 # SDDM is the login screen; it draws with Mesa, and Fedora's presets enable
-# sddm.service. Its greeter runs in Hyprland (compositor.lua). SDDM needs a
+# sddm.service. Its greeter runs in Hyprland (session/compositor.lua). SDDM needs a
 # package that provides a greeter display server; sddm-wayland-generic is the
 # smallest, and brings Weston, which the greeter no longer uses.
 Requires:       sddm

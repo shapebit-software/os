@@ -9,7 +9,7 @@ first owner, an administrator (`wheel`), directly on the installed disk.
 systemd-homework leaves that Btrfs without SELinux labels, which keeps the
 login screen out of the home; homed mounts it with `defcontext=` so it reads
 as a home directory
-([selinux-labels.conf](selinux-labels.conf)).
+([homed/selinux-labels.conf](homed/selinux-labels.conf)).
 
 ## Storage
 

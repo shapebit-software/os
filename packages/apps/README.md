@@ -28,7 +28,7 @@ and whether it starts at sign-in ([AppPermissions](shell/AppPermissions.qml)).
   name, summary, description, and keywords show in the person's language
   where Flathub has them in it; its English name still finds it.
 - **Browsers** come from Flathub, but Chromium from Fedora's Flatpak
-  ([fedora.filter](fedora.filter)). Chrome is Flathub's package, which
+  ([flatpak/fedora.filter](flatpak/fedora.filter)). Chrome is Flathub's package, which
   downloads Google's build and checks it.
 - **ShapeBit never redistributes a third party's binaries**: they come from
   Flathub or the vendor. Other remotes may come as an advanced, per-person

@@ -37,7 +37,7 @@ def test_mono_audio_is_a_setting_of_wireplumber(sh):
 
 
 def test_the_login_screen_runs_the_plugin(host, wait_until):
-    # The login screen's compositor loads it (login.lua) and answers as the
+    # The login screen's compositor loads it (compositor/login.lua) and answers as the
     # greeter's user, once it has started after the boot.
     def plugins():
         runtime = host.run("ls -d /run/user/$(id -u sddm)").stdout.strip()

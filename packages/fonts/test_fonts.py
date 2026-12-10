@@ -1,5 +1,5 @@
 """The image's fonts: each role's chain, IBM Plex wherever it has the script,
-then Noto, then emoji (52-desktop-fonts.conf), as fontconfig orders them."""
+then Noto, then emoji (configuration/52-desktop-fonts.conf), as fontconfig orders them."""
 
 import pytest
 

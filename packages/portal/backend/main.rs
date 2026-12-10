@@ -4,7 +4,7 @@
 // opening a file or link with another application, permissions, the person's
 // details, running in the background, launchers, the wallpaper,
 // notifications, keeping the computer awake, and the settings applications
-// follow (portals.conf). The shell shows what the person decides (the file
+// follow (backend/portals.conf). The shell shows what the person decides (the file
 // chooser, the capture overlay, and the questions;
 // portal/dialogs/Portal.qml); each question goes to it over
 // its socket in the runtime directory, as one JSON line naming the portal,

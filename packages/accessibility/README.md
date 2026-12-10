@@ -27,8 +27,8 @@ and `shapebit-accessibility-shell`. What a person sees is in the
 | [filters/](filters/) | The color filters, the compositor's screen shaders. |
 | [on-screen-keyboard/](on-screen-keyboard/main.rs) | The on-screen keyboard's helper, Rust, while it shows: the letter rows of the active layout, from xkb, and Fcitx5's on-screen keyboard (its `virtualkeyboard` addon's D-Bus interfaces): what an input method composes and its candidates come to the keyboard, its keys and choices go to Fcitx5. |
 | [shell/](shell/) | The shell extension `qs.accessibility`: Settings > Accessibility, the quick switches, the on-screen keyboard, the flash, dwell click's ring, and live captions; `Accessibility.qml` applies the settings. |
-| `compositor.lua` | In the session's compositor: the shortcuts, loading the plugin, mouse keys, dwell click, and the bell. |
-| `login.lua` | On the login screen, which has no shell: the screen reader's and zoom's shortcuts. |
+| `compositor/compositor.lua` | In the session's compositor: the shortcuts, loading the plugin, mouse keys, dwell click, and the bell. |
+| `compositor/login.lua` | On the login screen, which has no shell: the screen reader's and zoom's shortcuts. |
 | `screen-reader.service` | Orca, which Settings starts and stops. |
 
 The shell keeps the settings its own drawing follows (text size, contrast,
@@ -42,7 +42,7 @@ ones ([themes](../themes/README.md)).
 - The plugin is built against the exact Hyprland of the image
   (`hyprland_version`, from the image build); it loads only there.
 - A setting that the compositor applies is a Lua call, guarded so that a
-  compositor without the plugin or `compositor.lua` ignores it.
+  compositor without the plugin or `compositor/compositor.lua` ignores it.
 - Pointer-only interactions say what does the same without a pointer, in a
   comment starting "Pointer only:".
 

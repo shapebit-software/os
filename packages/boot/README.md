@@ -13,7 +13,7 @@ UEFI Secure Boot → Fedora's shim (signed by Microsoft) → systemd-boot, signe
 
 - PCs keep their manufacturer's Secure Boot keys. Shim trusts ShapeBit's key
   only after a person enrolls it, once per computer, at the installer's first
-  boot ([guide](../../guide/Install.md)). [esp-shim](esp-shim) places shim on
+  boot ([guide](../../guide/Install.md)). [esp/esp-shim](esp/esp-shim) places shim on
   the medium and the installed disk; updates don't replace it yet.
 - The UKI bundles the kernel, initramfs, command line, and TPM policy in one
   signed file, and pins the system's composefs digest: if the system on disk
@@ -22,7 +22,7 @@ UEFI Secure Boot → Fedora's shim (signed by Microsoft) → systemd-boot, signe
 - The command line is machine-independent, as a UKI can't carry per-machine
   arguments: the root is found by its GPT type ([20-root.toml](kargs/20-root.toml)).
 - The initrd holds only what starts ShapeBit from its own disk
-  ([initrd.conf](initrd.conf)): no network boot, remote or virtual disks,
+  ([initrd/initrd.conf](initrd/initrd.conf)): no network boot, remote or virtual disks,
   LVM, RAID, Clevis, FIDO2, or smart cards, nor NVIDIA's drivers and their
   firmware, which the system loads later. That halves each UKI, of which the
   ESP holds up to three and the medium two.
@@ -49,7 +49,7 @@ runs, PCR 11 has moved on, so not even root can ask the TPM for the key, nor
 keep it past the hole that gave it root. The initrd never opens a shell, and
 restarts the computer when it fails ([40-initrd.toml](kargs/40-initrd.toml)).
 The same signature lets systemd initialize its NvPCRs in the initrd, with
-the units Fedora's initrd lacks ([nvpcr-module.sh](nvpcr-module.sh)).
+the units Fedora's initrd lacks ([initrd/nvpcr-module.sh](initrd/nvpcr-module.sh)).
 
 **Nothing from the ESP runs.** systemd-stub passes the initrd credentials and
 extensions it finds on the ESP, which anyone with the computer in hand can
@@ -57,7 +57,7 @@ write, and systemd accepts a credential encrypted to the TPM, which needs
 only the TPM's public key. PCR 12 and 13 measure them, but the TPM slot
 isn't bound to those: a credential could name a unit to run in the initrd,
 before the recovery key prompt, or reach the system. So the initrd's first
-process, [esp-guard](esp-guard/esp-guard), deletes them before systemd
+process, [esp-guard](esp/esp-guard), deletes them before systemd
 starts; `systemd.import_credentials=no` would also drop the hypervisor's
 (SMBIOS) credentials, which the test machines sign in with. Only signed UKI
 add-ons are taken.

@@ -8,7 +8,7 @@ conf := 52-desktop-fonts.conf
 
 # fontconfig's way: the rules in conf.avail, turned on by a link in conf.d.
 install: install-shell install-translations ## Install into DESTDIR
-	install -Dm644 $(conf) $(share)/fontconfig/conf.avail/$(conf)
+	install -Dm644 configuration/$(conf) $(share)/fontconfig/conf.avail/$(conf)
 	install -d $(DESTDIR)/etc/fonts/conf.d
 	ln -sf $(PREFIX)/share/fontconfig/conf.avail/$(conf) $(DESTDIR)/etc/fonts/conf.d/$(conf)
-	install -Dm644 -t $(share)/glib-2.0/schemas desktop-fonts.gschema.override
+	install -Dm644 -t $(share)/glib-2.0/schemas configuration/desktop-fonts.gschema.override

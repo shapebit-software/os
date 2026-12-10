@@ -1,6 +1,6 @@
 // What Settings > Accessibility turns on, applied where it works: zoom and
 // the color filter in the compositor, sticky, slow, and bounce keys in its
-// plugin (keys/), mouse keys and dwell click in its Lua (compositor.lua), the
+// plugin (keys/), mouse keys and dwell click in its Lua (compositor/compositor.lua), the
 // screen reader as a unit of the session, the pointer's size and mono audio
 // in the compositor and WirePlumber, and what applications read of them in
 // GNOME's settings. It answers the shortcuts (extension.qml) and the
@@ -93,7 +93,7 @@ Singleton {
         run(["wpctl", "settings", "--save", "node.features.audio.mono", String(settings.monoAudio)]);
     }
 
-    // The shortcuts (compositor.lua).
+    // The shortcuts (compositor/compositor.lua).
     function toggleScreenReader() {
         settings.screenReader = !settings.screenReader;
     }

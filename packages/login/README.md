@@ -5,7 +5,7 @@ The login screen, and the secrets its password unlocks: the package `shapebit-lo
 [SDDM](https://github.com/sddm/sddm) shows the login screen on the first
 virtual terminal; its greeter runs in Hyprland, the desktop's compositor, with
 its own configuration
-([compositor.lua](compositor.lua)).
+([session/compositor.lua](session/compositor.lua)).
 Weston, SDDM's usual compositor, shows it without a cursor. The theme, in
 [theme](theme), draws
 the screen: the date and time, the accessibility and power menus, and the

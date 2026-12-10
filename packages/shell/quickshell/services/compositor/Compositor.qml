@@ -44,7 +44,7 @@ Singleton {
     // A window's application, by its class, looked up again when the
     // applications change, since the first lookup can come before they are
     // read. Settings, the shell's window, has Quickshell's class, which
-    // settings.desktop names.
+    // settings-entry/settings.desktop names.
     function appOf(window: HyprlandToplevel): DesktopEntry {
         void DesktopEntries.applications.values;
         const cls = window?.lastIpcObject.class ?? "";

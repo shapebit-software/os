@@ -1,5 +1,5 @@
 # IBM Plex Sans SC, Simplified Chinese in IBM Plex, which Fedora lacks: the
-# fonts package's chains put it after IBM Plex Sans (52-desktop-fonts.conf).
+# fonts package's chains put it after IBM Plex Sans (configuration/52-desktop-fonts.conf).
 # The weights the desktop draws, Regular, Medium, SemiBold, and Bold, about
 # 7 MB each; a lighter weight asked for gets the nearest of them. Built and
 # published by `dev external build` (packages/repositories/README.md).

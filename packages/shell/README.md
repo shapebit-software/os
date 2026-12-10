@@ -121,7 +121,7 @@ Settings is a window, not a layer over the desktop
 ([SettingsWindow](quickshell/settings/SettingsWindow.qml)): the compositor
 tiles and focuses it as any other, and nothing closes it but the person.
 It has Quickshell's application id, `org.quickshell`, which
-`Compositor.appOf` takes for [settings.desktop](settings.desktop): its name
+`Compositor.appOf` takes for [settings-entry/settings.desktop](settings-entry/settings.desktop): its name
 and icon in the dock and the window switcher, and its entry in Apps. Closed, it is only hidden, and `Settings.open("")`
 opens it where it was; a caller that means a place passes its section.
 

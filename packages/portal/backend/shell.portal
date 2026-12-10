@@ -1,5 +1,5 @@
 # The shell's portal backend (portal): everything applications ask of the
-# desktop but screen sharing, global shortcuts, and secrets. portals.conf
+# desktop but screen sharing, global shortcuts, and secrets. backend/portals.conf
 # picks it for the desktop.
 [portal]
 DBusName=org.freedesktop.impl.portal.desktop.shell
