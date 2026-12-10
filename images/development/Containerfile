@@ -37,9 +37,12 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,from=development-needs,source=/out,target=/run/needs \
     --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
     --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/shapebit-third-party.repo \
-    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/shapebit-third-party.asc \
-    dnf -y install --refresh --enablerepo=shapebit $(cat /run/needs/build) && \
-    dnf -y install --enablerepo=hyprland "hyprland-devel-$(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)"
+    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/shapebit-third-party.asc <<'EOF'
+set -euo pipefail
+mapfile -t requires </run/needs/build
+dnf -y install --refresh --enablerepo=shapebit "${requires[@]}"
+dnf -y install --enablerepo=hyprland "hyprland-devel-$(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)"
+EOF
 
 # The composition (development.spec): building and packaging, lint and
 # validate, the unit and integration tests (with the fake system services that
@@ -49,9 +52,12 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
 # lrelease (Fedora has no package of the tools alone), stays out of the
 # simulator's app list.
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
-    --mount=type=bind,from=development-needs,source=/out,target=/run/needs \
-    dnf -y install --setopt=install_weak_deps=False $(cat /run/needs/composition) && \
-    rm /usr/share/applications/qt6-linguist.desktop
+    --mount=type=bind,from=development-needs,source=/out,target=/run/needs <<'EOF'
+set -euo pipefail
+mapfile -t requires </run/needs/composition
+dnf -y install --setopt=install_weak_deps=False "${requires[@]}"
+rm /usr/share/applications/qt6-linguist.desktop
+EOF
 
 # /home is a folder here, not the bootc image's link to /var/home, so that the
 # developer's folders, which dev container mounts at their paths on the host, resolve

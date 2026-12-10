@@ -52,12 +52,15 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
     --mount=type=bind,source=repositories/hyprland.repo,target=/etc/yum.repos.d/hyprland.repo \
     --mount=type=bind,source=repositories/third-party.repo,target=/etc/yum.repos.d/shapebit-third-party.repo \
-    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/shapebit-third-party.asc \
-    dnf -y install --refresh --enablerepo=shapebit rpm-build rpmlint \
-      $(cd /src && PACKAGES=/src /run/images/foundation/requires.sh --build $(ls */*.spec | grep -v '^installer/')) && \
-    # The headers of the Hyprland the foundation has, exactly, for the
-    # accessibility plugin (packages/accessibility/accessibility.spec).
-    dnf -y install --enablerepo=hyprland "hyprland-devel-$(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)"
+    --mount=type=bind,source=repositories/third-party.asc,target=/usr/share/pki/rpm-gpg/shapebit-third-party.asc <<'EOF'
+set -euo pipefail
+requirements=$(cd /src && PACKAGES=/src /run/images/foundation/requires.sh --build $(ls */*.spec | grep -v '^installer/'))
+mapfile -t requires <<< "$requirements"
+dnf -y install --refresh --enablerepo=shapebit rpm-build rpmlint "${requires[@]}"
+# The headers of the Hyprland the foundation has, exactly, for the
+# accessibility plugin (packages/accessibility/accessibility.spec).
+dnf -y install --enablerepo=hyprland "hyprland-devel-$(rpm -q --qf '%{VERSION}-%{RELEASE}' hyprland)"
+EOF
 ARG IMAGE_VERSION
 ARG IMAGE_REVISION
 ARG SOURCE_DATE_EPOCH
@@ -184,9 +187,12 @@ RUN kernel=$(basename /usr/lib/modules/*) && mkdir /var/roothome && \
 FROM system AS licenses
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
-    --mount=type=bind,from=packages-build,source=/tmp/plumbing,target=/run/plumbing \
-    dnf -y install --setopt=localpkg_gpgcheck=0 rpm-build /run/plumbing/shapebit-plumbing-make-*.rpm \
-      $(PACKAGES=/src /run/images/foundation/requires.sh --build licenses/licenses.spec)
+    --mount=type=bind,from=packages-build,source=/tmp/plumbing,target=/run/plumbing <<'EOF'
+set -euo pipefail
+requirements=$(PACKAGES=/src /run/images/foundation/requires.sh --build licenses/licenses.spec)
+mapfile -t requires <<< "$requirements"
+dnf -y install --setopt=localpkg_gpgcheck=0 rpm-build /run/plumbing/shapebit-plumbing-make-*.rpm "${requires[@]}"
+EOF
 ARG IMAGE_VERSION
 ARG IMAGE_REVISION
 ARG SOURCE_DATE_EPOCH
@@ -205,9 +211,12 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
 FROM system AS recovery-parts
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
-    --mount=type=bind,from=packages-build,source=/tmp/plumbing,target=/run/plumbing \
-    dnf -y install --setopt=localpkg_gpgcheck=0 rpm-build /run/plumbing/shapebit-plumbing-make-*.rpm \
-      $(PACKAGES=/src /run/images/foundation/requires.sh --build recovery/recovery.spec)
+    --mount=type=bind,from=packages-build,source=/tmp/plumbing,target=/run/plumbing <<'EOF'
+set -euo pipefail
+requirements=$(PACKAGES=/src /run/images/foundation/requires.sh --build recovery/recovery.spec)
+mapfile -t requires <<< "$requirements"
+dnf -y install --setopt=localpkg_gpgcheck=0 rpm-build /run/plumbing/shapebit-plumbing-make-*.rpm "${requires[@]}"
+EOF
 ARG IMAGE_VERSION
 RUN <<'EOF'
 set -euo pipefail

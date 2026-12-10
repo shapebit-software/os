@@ -45,8 +45,9 @@ RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
 set -euo pipefail
 echo '%_netsharedpath /usr/share/wayland-sessions/hyprland.desktop:/usr/share/applications/uuctl.desktop' \
   >/etc/rpm/macros.netshared
+mapfile -t requires </run/needs/requires
 dnf -y install --refresh --disablerepo=fedora-cisco-openh264 --enablerepo=hyprland,shapebit --setopt=install_weak_deps=False \
-  --setopt='*.countme=0' $(cat /run/needs/requires)
+  --setopt='*.countme=0' "${requires[@]}"
 rm -rf /etc/rpm/macros.netshared /var/log/dnf5.log /var/lib/dnf /var/cache/ldconfig /run/dnf /run/sddm /var/cache/libX11
 EOF
 
