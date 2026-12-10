@@ -21,6 +21,7 @@
 
 - Name folders for features, responsibilities, or build steps. Use a tool’s native layout where it helps.
 - One word per thing: installer (the app), medium (its image), desktop (the image computers run), foundation, fedora.
+- Use the standard Linux names in the source (`po/`, `schema/`, units by type, D-Bus files by bus name) and keep them plain: no `shapebit`. Installed names in a namespace other packages share carry it, given by the install rule: `shapebit-<name>` for units, programs, tmpfiles, sysusers, catalogs and users; one `shapebit/` folder in `/usr`, `/var/lib`, `/run`, `/etc` and the XDG folders; `ShapeBit.<Name>` QML modules, the `shapebit` Python package, `software.shapebit.<Name>` ids (packages/README.md).
 - Dependencies follow the pipeline: `packages/` → `images/` → `release/`; `tools/` may read anything, and nothing calls `tools/`.
 - What an image holds is its composition, a metapackage in `images/<image>/`, never a folder grouping.
 - External packages live in the package that needs them.

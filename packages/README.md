@@ -83,3 +83,25 @@ recipe in the `third-party/` of the feature that needs it, with its spec,
 `sources`, and any patches together. Speech keeps its recipe at
 [`third-party/sherpa-onnx/`](speech/third-party/sherpa-onnx/). See
 [repositories](repositories/README.md) for publication.
+
+## Names
+
+Sources keep plain, standard names: gettext's `po/`, `schema/` for JSON
+schemas, units and `NAME.tmpfiles`/`NAME.sysusers` by type, D-Bus files by
+their bus name (`software.shapebit.Installer.conf`). What lands in a namespace
+every Fedora package shares carries the vendor name, as the RPMs do; the
+install rule gives it, never the source:
+
+| Installed | Name |
+| --- | --- |
+| units, tmpfiles, sysusers, `/usr/bin` programs, system users | `shapebit-NAME` (package.mk's `install-units`) |
+| private files | `/usr/share/shapebit`, `/usr/libexec/shapebit`, `/usr/lib64/shapebit`, and `shapebit/` in each person's XDG folders |
+| state, runtime, configuration | `/var/lib/shapebit/NAME`, `/run/shapebit/NAME`, `/etc/shapebit/NAME.conf` |
+| gettext catalogs | `/usr/share/locale/LANG/LC_MESSAGES/shapebit-PACKAGE.mo`; Qt's `.qm` stay private |
+| QML modules, Python modules | `ShapeBit.NAME`, `shapebit.NAME` |
+| desktop entries, D-Bus names | `software.shapebit.NAME` |
+| dracut modules, themes, session, model licenses | `90shapebit-NAME`; `shapebit`; `shapebit`; `licenses/shapebit-ID` |
+
+Drop-ins in another program's folder (`chronyd.service.d/`, `environment.d`,
+presets) keep functional names. [test_unit_names.py](../tools/dev/tests/test_unit_names.py)
+checks that every unit a file names is installed.
