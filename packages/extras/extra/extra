@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # Downloads what is too large for the OS image and not everyone needs, such as speech
-# and language models, for Welcome and Settings > Assistant (extras/offers/Extras.qml).
+# and language models, for Welcome and Settings > Assistant (extras/shell/Extras.qml).
 # extras.json lists them; to add one is to add an entry there. They go to /var/lib/
 # extras/ID, for everyone on the computer; administrators may write there
 # (extras.tmpfiles). What was downloaded stays until it is

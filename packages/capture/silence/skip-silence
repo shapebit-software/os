@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 # Shortens every quiet stretch of a recording to a short pause, so that what is
 # left is the speech and the file is smaller: Skip silence, for voice and camera
-# recordings (capture/overlay/Capture.qml). What is quiet is measured from the
+# recordings (capture/shell/Capture.qml). What is quiet is measured from the
 # recording itself, as microphones and rooms differ: how loud it is at its
 # quietest (the noise) and at its loudest (the voice), every 20 ms of its sound,
 # which ffmpeg decodes. ffmpeg then cuts the silences out (trim and concat),

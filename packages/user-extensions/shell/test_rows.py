@@ -9,7 +9,7 @@ import subprocess
 import pytest
 from testkit import package_dir
 
-BRIDGE = package_dir(__file__) / "bridge"
+BRIDGE = package_dir(__file__) / "shell"
 
 pytestmark = pytest.mark.integration
 

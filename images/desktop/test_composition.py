@@ -26,7 +26,8 @@ def subpackages():
 
 def test_the_desktop_holds_every_package_but_the_installer_and_plumbing():
     packages = {p.parent.name for p in PACKAGES.glob("*/*.spec")}
-    assert required(IMAGES / "desktop/desktop.spec") == packages - {"installer", "plumbing"} | subpackages()
+    # plumbing-make holds only what packages build with.
+    assert required(IMAGES / "desktop/desktop.spec") == packages - {"installer", "plumbing"} | subpackages() - {"plumbing-make"}
 
 
 def test_the_medium_names_the_installer_and_only_packages_that_exist():

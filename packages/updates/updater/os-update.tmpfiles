@@ -1,5 +1,5 @@
 # os-update's state for the shell, which watches it from the start of the
-# session (desktop updates/settings/OsUpdate.qml): there before the first check.
+# session (desktop updates/shell/OsUpdate.qml): there before the first check.
 d /run/os-update 0755 root root -
 f /run/os-update/status.json 0644 root root - {}
 # What os-update learned: the update metadata it trusts, the versions of

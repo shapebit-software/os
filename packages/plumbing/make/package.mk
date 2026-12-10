@@ -29,8 +29,10 @@ NAME ?= $(error NAME is not set: the package's name, before plumbing's package.m
 .PHONY: help install install-shell install-translations install-gettext test-unit test-integration
 .DEFAULT_GOAL := help
 
+# The Rust targets only with a Cargo.toml, as they are made only then.
 help: ## List the targets
-	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' \
+	  $(if $(wildcard Cargo.toml),,| grep -vE '^(build|test)[[:space:]]')
 
 # A level with no tests passes (pytest's exit status 5).
 test-unit: ## Run the unit tests

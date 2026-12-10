@@ -63,7 +63,7 @@ def test_lists_the_targets_of_the_package_and_the_rules(demo):
 def test_a_catalog_is_declared_as_converted(demo):
     (demo / "translations").mkdir()
     (demo / "translations" / "de.po").write_text("")
-    declared = make(demo, "--eval", "converted: ; @echo $(CONVERTED)", "converted").stdout.split()
+    declared = make(demo, "--eval", "converted: ; @echo '$(CONVERTED)'", "converted").stdout.split()
     assert declared == ["translations/*.po"]
 
 

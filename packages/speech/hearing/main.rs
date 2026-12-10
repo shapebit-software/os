@@ -1,5 +1,5 @@
 // Hears the microphone and writes down what is said, for dictation (dictation/input/main.rs)
-// and the assistant (assistant/conversation/Assistant.qml). It only turns speech into words:
+// and the assistant (assistant/shell/Assistant.qml). It only turns speech into words:
 // where they go is for whoever runs it. It talks over its standard input and output,
 // one JSON line at a time.
 //
@@ -33,7 +33,7 @@
 // over the recording again would say what was heard once more.
 //
 // In, {"do": ...}: "stop", "discard"; in voice mode also "pause", while the
-// assistant plays its sound (assistant/conversation/Assistant.qml), so that it
+// assistant plays its sound (assistant/shell/Assistant.qml), so that it
 // does not hear itself, and "resume". The end of the input discards, as do SIGINT and SIGTERM.
 //
 // Out: {"state": "listening", "level": 0..1, "quiet": bool, "idle": bool};

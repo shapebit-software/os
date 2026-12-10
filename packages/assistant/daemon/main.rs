@@ -19,7 +19,7 @@
 //                           "voice" {conversation}
 //   forget {id}             an ephemeral conversation, gone
 //   tidy {id, text}         dictated text tidied up by the model, for dictation's Tidy up
-//                           (dictation/overlay/Dictation.qml): "tidy" {id, text} as it is
+//                           (dictation/shell/Dictation.qml): "tidy" {id, text} as it is
 //                           written, then {id, text, done: true}, or {id, error}
 //   warm                    has the model start loading, and read the system prompt and
 //                           the tools (prime), for the request that follows
