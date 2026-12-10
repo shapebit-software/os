@@ -11,7 +11,7 @@
   completed, failed.
 -->
 <node>
-  <interface name="software.shapebit.Installer1">
+  <interface name="software.shapebit.Installer">
     <property name="Phase" type="s" access="read"/>
 
     <!-- uefi, secureBoot, setupMode, tpm2: booleans. locales: the locales

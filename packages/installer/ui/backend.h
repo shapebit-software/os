@@ -69,7 +69,7 @@ private:
     void setPhase(const QString &phase);
     void setError(const QString &error);
 
-    software::shapebit::Installer1 m_installer;
+    software::shapebit::Installer m_installer;
     bool m_available = false;
     QString m_phase;
     QVariantMap m_capabilities;

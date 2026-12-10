@@ -23,8 +23,8 @@ Backend::Backend(QObject *parent)
     : QObject(parent), m_installer(Names::service, Names::path, installerBus(session))
 {
     m_installer.setTimeout(30 * 1000);
-    connect(&m_installer, &software::shapebit::Installer1::PhaseChanged, this, &Backend::setPhase);
-    connect(&m_installer, &software::shapebit::Installer1::Failed, this,
+    connect(&m_installer, &software::shapebit::Installer::PhaseChanged, this, &Backend::setPhase);
+    connect(&m_installer, &software::shapebit::Installer::Failed, this,
             [this](const QString &, const QString &message) { setError(message); });
     refresh();
 }

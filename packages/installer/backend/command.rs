@@ -21,7 +21,7 @@ pub fn failure(code: &str, message: impl Into<String>) -> Failure {
     }
 }
 
-/// The D-Bus error software.shapebit.Installer1.Error.<code>, which allows no hyphens.
+/// The D-Bus error software.shapebit.Installer.Error.<code>, which allows no hyphens.
 impl zbus::DBusError for Failure {
     fn create_reply(&self, call: &Header<'_>) -> zbus::Result<Message> {
         Message::error(call, self.name()).build(&(self.message.as_str(),))

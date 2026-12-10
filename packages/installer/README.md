@@ -11,7 +11,7 @@ It runs from the installer medium, which the
 
 ```text
 installer (UI, user "installer", under cage)
-    │  D-Bus, system bus: interface/installer.xml
+    │  D-Bus, system bus: interface/software.shapebit.Installer.xml
     ▼
 installer-backend (root)  →  sfdisk, cryptsetup, bootc, systemd-cryptenroll, homectl
 ```

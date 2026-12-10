@@ -1,4 +1,4 @@
-// Names and types of installer.xml, as the UI uses them (backend/main.rs and
+// Names and types of software.shapebit.Installer.xml, as the UI uses them (backend/main.rs and
 // engine.rs name them for the backend).
 #pragma once
 
@@ -9,9 +9,9 @@
 #include <QVariantMap>
 
 namespace Names {
-inline const QString service = QStringLiteral("software.shapebit.Installer1");
-inline const QString path = QStringLiteral("/software/shapebit/Installer1");
-inline const QString error = QStringLiteral("software.shapebit.Installer1.Error.");
+inline const QString service = QStringLiteral("software.shapebit.Installer");
+inline const QString path = QStringLiteral("/software/shapebit/Installer");
+inline const QString error = QStringLiteral("software.shapebit.Installer.Error.");
 }
 
 namespace Phase {

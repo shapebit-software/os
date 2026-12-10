@@ -21,8 +21,8 @@ use serde_json::{Value, json};
 use zbus::message::Type;
 use zbus::{Connection, MatchRule, Message, MessageStream, OwnedVariant, Variant};
 
-const NAME: &str = "software.shapebit.Installer1";
-const PATH: &str = "/software/shapebit/Installer1";
+const NAME: &str = "software.shapebit.Installer";
+const PATH: &str = "/software/shapebit/Installer";
 const USAGE: &str = "Usage: installerctl [--session] capabilities | disks | networks
        installerctl [--session] install --disk ID --user NAME --password-file FILE --recovery-key-file FILE
                     [--real-name NAME] [--home-size BYTES] [--locale LOCALE] [--keyboard-layout LAYOUT]

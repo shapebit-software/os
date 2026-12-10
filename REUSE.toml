@@ -60,7 +60,7 @@ path = [
   "packages/identity/macros.dist",
   "packages/identity/dnf-defaults.conf",
   "packages/installer/**/*.service",
-  "packages/installer/backend/dbus-policy.conf",
+  "packages/installer/backend/software.shapebit.Installer.conf",
   "packages/installer/ui/sysusers.conf",
   "packages/installer/units.preset",
   "packages/network/protection/firewall*",

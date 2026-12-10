@@ -1,5 +1,5 @@
 // installer-backend: the privileged half of the installer, on D-Bus as
-// interface/installer.xml says.
+// interface/software.shapebit.Installer.xml says.
 // Usage: installer-backend             on the system bus, installs for real
 //        installer-backend --simulate  on the session bus, changes nothing
 
@@ -21,8 +21,8 @@ use command::Failure;
 use engine::{COMPLETED, Engine, Event};
 use installer::Installer;
 
-pub const NAME: &str = "software.shapebit.Installer1";
-const PATH: &str = "/software/shapebit/Installer1";
+pub const NAME: &str = "software.shapebit.Installer";
+const PATH: &str = "/software/shapebit/Installer";
 
 /// a{sv}
 type Map = HashMap<String, OwnedVariant>;
@@ -62,7 +62,7 @@ impl Service {
     }
 }
 
-#[interface(name = "software.shapebit.Installer1")]
+#[interface(name = "software.shapebit.Installer")]
 impl Service {
     #[zbus(property)]
     fn phase(&self) -> String {

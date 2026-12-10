@@ -107,4 +107,4 @@ done <cargo-vendor.txt
 %{_unitdir}/installer.service
 %{_sysusersdir}/installer.conf
 %{_libexecdir}/installer-backend
-%{_datadir}/dbus-1/system.d/installer.conf
+%{_datadir}/dbus-1/system.d/software.shapebit.Installer.conf

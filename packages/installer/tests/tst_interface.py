@@ -27,8 +27,8 @@ def install(disk, user):
 
 def send(method, *args):
     """A call as any client makes it, which installerctl does not offer."""
-    return subprocess.run(["dbus-send", "--session", "--print-reply", "--dest=software.shapebit.Installer1",
-                           "/software/shapebit/Installer1", method, *args], capture_output=True, text=True)
+    return subprocess.run(["dbus-send", "--session", "--print-reply", "--dest=software.shapebit.Installer",
+                           "/software/shapebit/Installer", method, *args], capture_output=True, text=True)
 
 
 def check(name, passed):
@@ -50,10 +50,10 @@ try:
     check("an invalid user name is refused", install("serial-SIM0002", "Root").returncode != 0)
     failure = install("serial-SIM0002", "fail")
     check("a failure is reported with its code", failure.returncode != 0 and "simulated: Simulated failure" in failure.stderr)
-    check("an error is named by its code", "software.shapebit.Installer1.Error.wrong_phase" in
-          send("software.shapebit.Installer1.Cancel").stderr)
+    check("an error is named by its code", "software.shapebit.Installer.Error.wrong_phase" in
+          send("software.shapebit.Installer.Cancel").stderr)
     check("the phase is a property", '"failed"' in send("org.freedesktop.DBus.Properties.Get",
-                                                         "string:software.shapebit.Installer1", "string:Phase").stdout)
+                                                         "string:software.shapebit.Installer", "string:Phase").stdout)
     installed = install("wwn-0x5000000000000001", "dev")
     check("an installation completes", installed.returncode == 0)
     check("every phase is reported in order", (installed.stdout + installed.stderr).split() == [
