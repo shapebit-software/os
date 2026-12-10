@@ -9,7 +9,7 @@ boot and every 6 hours, except on metered connections; Settings' **Check
 now** starts `shapebit-os-update@now.service`, which a polkit rule lets the person at
 the computer start. It downloads and stages the release that the update
 metadata names ([Update metadata](#update-metadata)), never restarts, and
-writes its state for the shell to `/run/os-update/status.json`.
+writes its state for the shell to `/run/shapebit/os-update/status.json`.
 
 Rules: an update never restarts the computer or ends a session; it is
 installed at the next restart or shutdown, and the previous release stays
@@ -27,7 +27,7 @@ metadata names: the target `desktop:latest` at
 ([release](../../release/README.md#update-metadata)), checked with The Update
 Framework's client from the root that the image ships
 (`/usr/share/shapebit/os-update/root.json`, from `updater/root.json`), then from the one
-it keeps in `/var/lib/os-update/metadata/`. Expired or failing metadata, or
+it keeps in `/var/lib/shapebit/os-update/metadata/`. Expired or failing metadata, or
 no root, is the state `failed`, with the reason, until the next check. The
 digest pins the image's content, so the image carries no signature of its
 own; the installer's payload and the update test's registry come from the
@@ -46,7 +46,7 @@ machine itself.
 - **Go back** is offered and allowed only if the previous release is
   neither below the target's `minimum` nor newer than its version, which a
   withdrawn release is. os-update records each release's version by digest
-  (`/var/lib/os-update/versions.json`), from `/usr/lib/os-release` for the
+  (`/var/lib/shapebit/os-update/versions.json`), from `/usr/lib/os-release` for the
   one that runs and from the target for the one it stages.
 - A previous release that is known to be below the `minimum` is deleted,
   boot entry, boot image and storage (`bootc delete-deployment`, hidden in
@@ -58,7 +58,7 @@ machine itself.
   restart.
 
 On another image, such as a developer's registry, it follows the tag
-(`bootc upgrade`). `/etc/os-update.conf` (TOML:
+(`bootc upgrade`). `/etc/shapebit/os-update.conf` (TOML:
 `image`, `metadata`, `root`) changes all three, as the update test does.
 
 ## Planned: trial boot

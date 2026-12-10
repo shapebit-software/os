@@ -26,7 +26,7 @@ Requires:       shapebit-language = %{version}-%{release}
 
 %description
 Downloads what is too large for the OS image and not everyone needs, such as
-speech and language models, into /var/lib/extras; their license texts are
+speech and language models, into /var/lib/shapebit/extras; their license texts are
 installed before they are downloaded.
 
 %prep

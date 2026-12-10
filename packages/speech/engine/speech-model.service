@@ -4,7 +4,7 @@
 [Unit]
 Description=Speech model
 Requires=shapebit-speech-model.socket
-ConditionPathIsDirectory=/var/lib/extras/parakeet
+ConditionPathIsDirectory=/var/lib/shapebit/extras/parakeet
 
 [Service]
-ExecStart=/usr/libexec/shapebit/speech-engine --serve /var/lib/extras/parakeet
+ExecStart=/usr/libexec/shapebit/speech-engine --serve /var/lib/shapebit/extras/parakeet

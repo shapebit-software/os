@@ -115,7 +115,7 @@ def machine(tmp_path):
                 "type": "systemd-recovery", "keyslots": [slot]}
 
         def request(self):
-            request = out / "machine" / "lib" / "disk-keys" / "new-recovery-key"
+            request = out / "machine" / "lib" / "shapebit" / "disk-keys" / "new-recovery-key"
             request.parent.mkdir(parents=True)
             request.touch()
             return request

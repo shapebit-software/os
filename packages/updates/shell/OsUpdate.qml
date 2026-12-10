@@ -1,6 +1,6 @@
 // System updates, which the OS image's os-update downloads and stages in the
 // background: the running system's version, and the state that os-update
-// writes to /run/os-update/status.json: "checking", "current", "skipped" (a
+// writes to /run/shapebit/os-update/status.json: "checking", "current", "skipped" (a
 // metered connection), "ready" with the version staged, "back" when the
 // previous release starts next, or "failed"; and whether a previous release
 // is there to go back to, which Go back starts (shapebit-os-rollback.service, which
@@ -100,7 +100,7 @@ Singleton {
     }
     FileView {
         id: statusFile
-        path: "/run/os-update/status.json"
+        path: "/run/shapebit/os-update/status.json"
         printErrors: false
         watchChanges: true
         onFileChanged: reload()

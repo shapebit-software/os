@@ -65,9 +65,9 @@ def test_shell_and_login_screen_keep_the_choice_in_one_folder():
     choice = (HERE / "ShapeBit/Wallpaper/Choice.qml").read_text()
     assert "Backgrounds.Presets.choices" in settings and 'name: "wallpaper"' in settings
     assert 'Presets.choices + "/" + user' in choice and '"/wallpaper.json"' in choice
-    assert 'readonly property string choices: "/var/lib/wallpaper"' in PRESETS
+    assert 'readonly property string choices: "/var/lib/shapebit/wallpaper"' in PRESETS
     tmpfiles = (HERE / "choices/wallpaper.tmpfiles").read_text()
-    assert "d /var/lib/wallpaper 0755 root root" in tmpfiles
+    assert "d /var/lib/shapebit/wallpaper 0755 root root" in tmpfiles
 
 
 def test_our_titles_and_the_words_of_our_states_are_in_the_catalogs():

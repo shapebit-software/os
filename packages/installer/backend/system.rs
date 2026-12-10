@@ -31,12 +31,12 @@ const PCR_POLICY_REF: &str = "initrd";
 const CONSOLE_KEYMAPS: &str = "/usr/lib/kbd/keymaps/xkb/";
 const ZONE_INFO: &str = "/usr/share/zoneinfo/";
 
-const INSTALL_KEY: &str = "/run/installer/key";
-const TOP: &str = "/run/installer/top";
-const TARGET: &str = "/run/installer/target";
+const INSTALL_KEY: &str = "/run/shapebit/installer/key";
+const TOP: &str = "/run/shapebit/installer/top";
+const TARGET: &str = "/run/shapebit/installer/target";
 const MAPPER_NAME: &str = "install-root";
 const MAPPER: &str = "/dev/mapper/install-root";
-const MACHINE_ID_FILE: &str = "/run/installer/machine-id";
+const MACHINE_ID_FILE: &str = "/run/shapebit/installer/machine-id";
 const HOMED_STATE: &str = "/var/lib/systemd/home";
 const HOMES: &str = "/var/home";
 // A runtime drop-in that points this system's systemd-homed at the target.

@@ -1,3 +1,3 @@
 # The unprivileged user that runs the installer UI. It has no home on disk;
 # shapebit-installer.service gives it one in memory.
-u installer - "Installer"
+u shapebit-installer - "Installer"

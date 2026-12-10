@@ -5,7 +5,7 @@
 // "four-seasons", which shows the one that fits now (adaptive.js). Its index,
 // backgrounds.json, lists them all, with their titles, their files, their
 // previews, and how light each is. Where each person's choice is kept,
-// /var/lib/wallpaper/USER, which the login screen reads too.
+// /var/lib/shapebit/wallpaper/USER, which the login screen reads too.
 pragma Singleton
 import QtQuick
 import ShapeBit.Themes
@@ -23,7 +23,7 @@ QtObject {
     readonly property string index: backgrounds + "/backgrounds.json"
     // The folders of the people's choices, each the person's own, with their
     // own wallpapers and their index, mine.json (importing/wallpaper-import).
-    readonly property string choices: "/var/lib/wallpaper"
+    readonly property string choices: "/var/lib/shapebit/wallpaper"
     // Ours, for the attribution of the index's: the repository wallpapers'
     // one license.
     readonly property string credit: qsTr("ShapeBit wallpapers · %1").arg("CC BY-SA 4.0")

@@ -19,7 +19,7 @@ Singleton {
     FileView {
         id: note
 
-        path: "/run/disk-keys/resealed"
+        path: "/run/shapebit/disk-keys/resealed"
         printErrors: false
         onLoaded: told.reload()
     }

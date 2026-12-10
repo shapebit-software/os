@@ -17,7 +17,7 @@ Conflicts=getty@tty1.service kmsconvt@tty1.service
 After=getty@tty1.service kmsconvt@tty1.service
 
 [Service]
-User=installer
+User=shapebit-installer
 PAMName=login
 TTYPath=/dev/tty1
 TTYReset=yes
@@ -29,8 +29,8 @@ StandardError=journal
 UtmpIdentifier=tty1
 UtmpMode=user
 # The user has no home on disk; Qt keeps its caches in memory.
-RuntimeDirectory=installer-ui
-Environment=HOME=%t/installer-ui
+RuntimeDirectory=shapebit/installer-ui
+Environment=HOME=%t/shapebit/installer-ui
 Environment=XDG_SESSION_TYPE=wayland
 Environment=QT_QPA_PLATFORM=wayland
 # Themes reads the colors' files (packages/themes/ShapeBit/Themes/Themes.qml).

@@ -36,7 +36,7 @@ except ImportError:  # without shapebit-language, as in its tests: English
 _ = Translator("extras").gettext if Translator else str
 
 CATALOG = os.environ.get("EXTRAS_CATALOG", "/usr/share/shapebit/extras.json")
-PLACE = pathlib.Path(os.environ.get("EXTRAS_DIR", "/var/lib/extras"))
+PLACE = pathlib.Path(os.environ.get("EXTRAS_DIR", "/var/lib/shapebit/extras"))
 TIMEOUT = 30
 CHUNK = 1024 * 1024
 

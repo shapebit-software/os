@@ -83,7 +83,7 @@ def prepare(home, hidden=False):
     sync.main([])
     # What a sign-in makes, as systemd does there (user-runtime-dir@):
     # the person's wallpaper folder (packages/wallpaper/choices).
-    engine("exec", sync.simulator(), "sh", "-c", 'install -d /var/lib/wallpaper && /usr/libexec/shapebit/wallpaper-folder "$1"',
+    engine("exec", sync.simulator(), "sh", "-c", 'install -d /var/lib/shapebit/wallpaper && /usr/libexec/shapebit/wallpaper-folder "$1"',
            "sh", str(os.getuid()), check=True)
 
 

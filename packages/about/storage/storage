@@ -56,7 +56,7 @@ def main(argv):
         "disk": {"total": disk_total, "free": disk_free},
         "home": {"total": home_total, "used": home_total - home_free},
         "apps": taken(data / "flatpak", place("SYSTEM_APPS", "/var/lib/flatpak")),
-        "extras": taken(place("EXTRAS", "/var/lib/extras")),
+        "extras": taken(place("EXTRAS", "/var/lib/shapebit/extras")),
         "trash": taken(data / "Trash"),
     }))
     return 0

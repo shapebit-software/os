@@ -278,14 +278,14 @@ TestCase {
     function test_ones_own_are_under_mine() {
         const index = Adaptive.merged(
             { pictures: { pebbles: { file: "pebbles.jpg" } }, adaptive: {} },
-            { pictures: { beach: { file: "/var/lib/wallpaper/mjs/pictures/beach.jpg" } },
-              adaptive: { meadow: { states: [{ id: "day", when: {}, file: "/var/lib/wallpaper/mjs/packages/meadow/day.png" }] } } });
+            { pictures: { beach: { file: "/var/lib/shapebit/wallpaper/mjs/pictures/beach.jpg" } },
+              adaptive: { meadow: { states: [{ id: "day", when: {}, file: "/var/lib/shapebit/wallpaper/mjs/packages/meadow/day.png" }] } } });
         compare(Object.keys(index.pictures).sort(), ["mine/beach", "pebbles"]);
         verify(index.pictures["mine/beach"].mine);
         const now = new Date();
-        compare(Adaptive.resolve("mine/beach", index, warsaw, now), "/var/lib/wallpaper/mjs/pictures/beach.jpg");
-        compare(Adaptive.resolve("mine/meadow", index, warsaw, now), "/var/lib/wallpaper/mjs/packages/meadow/day.png");
-        compare(Adaptive.resolve("mine/meadow/day", index, warsaw, now), "/var/lib/wallpaper/mjs/packages/meadow/day.png");
+        compare(Adaptive.resolve("mine/beach", index, warsaw, now), "/var/lib/shapebit/wallpaper/mjs/pictures/beach.jpg");
+        compare(Adaptive.resolve("mine/meadow", index, warsaw, now), "/var/lib/shapebit/wallpaper/mjs/packages/meadow/day.png");
+        compare(Adaptive.resolve("mine/meadow/day", index, warsaw, now), "/var/lib/shapebit/wallpaper/mjs/packages/meadow/day.png");
         compare(Adaptive.merged({}, null), { pictures: {}, adaptive: {} });
     }
 

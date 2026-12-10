@@ -1,7 +1,7 @@
 """The update metadata names the release (README.md#update-metadata): os-update
 stages the one it names, by digest, drops a staged release it no longer
 names, as after an Undo, and deletes a previous release below its minimum. Signed here with a test key, served from this host,
-and trusted through /etc/os-update.conf, which is removed after, so that
+and trusted through /etc/shapebit/os-update.conf, which is removed after, so that
 test_rollback.py follows the tag again. Runs after test_to_next.py, on the
 next build."""
 
@@ -47,10 +47,10 @@ def metadata(tmp_path_factory, request, sh, setting, serve_build):
     ref = setting("DEV_UPDATE_REF")
     host, repository = ref.split("/", 1)[0].split(":")[0], ref.rsplit(":", 1)[0]
     serve_build(request.config.getoption("--next2"), "next2")
-    sh("mkdir -p /var/lib/os-update-test && rm -rf /var/lib/os-update/metadata")
+    sh("mkdir -p /var/lib/os-update-test /etc/shapebit && rm -rf /var/lib/shapebit/os-update/metadata")
     sh(f"cat >/var/lib/os-update-test/root.json <<'EOF'\n{(served / '1.root.json').read_text()}\nEOF")
     sh(f"""printf 'image = "%s"\\nmetadata = "%s"\\nroot = "%s"\\n' {repository} """
-       f"http://{host}:{server.server_port}/ /var/lib/os-update-test/root.json >/etc/os-update.conf")
+       f"http://{host}:{server.server_port}/ /var/lib/os-update-test/root.json >/etc/shapebit/os-update.conf")
 
     versions = iter(range(1, 100))
 
@@ -64,7 +64,7 @@ def metadata(tmp_path_factory, request, sh, setting, serve_build):
         write("timestamp.json", Timestamp(version=n, expires=expires, snapshot_meta=MetaFile(n)))
 
     yield name
-    sh("rm -rf /etc/os-update.conf /var/lib/os-update-test /var/lib/os-update/metadata /var/lib/os-update/target.json")
+    sh("rm -rf /etc/shapebit/os-update.conf /var/lib/os-update-test /var/lib/shapebit/os-update/metadata /var/lib/shapebit/os-update/target.json")
     server.shutdown()
 
 
@@ -100,7 +100,7 @@ def test_a_previous_release_below_the_minimum_is_deleted_with_its_boot_entry(met
     metadata(booted, setting("NEXT_VERSION"), minimum=setting("NEXT_VERSION"))
     assert check_for_update() == "current "
     assert releases() == {"booted": booted, "staged": None, "rollback": None}
-    assert not json.loads(sh("cat /run/os-update/status.json"))["previous"]
+    assert not json.loads(sh("cat /run/shapebit/os-update/status.json"))["previous"]
     esp = "/run/os-update-test-esp"
     sh(f"mkdir -p {esp} && mount /dev/disk/by-partlabel/esp {esp}")
     try:

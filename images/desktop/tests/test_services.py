@@ -28,4 +28,4 @@ def test_battery_service_answers(sh):
 
 
 def test_system_update_status_is_there_for_the_shell(host):
-    assert isinstance(json.loads(host.file("/run/os-update/status.json").content_string), dict)
+    assert isinstance(json.loads(host.file("/run/shapebit/os-update/status.json").content_string), dict)

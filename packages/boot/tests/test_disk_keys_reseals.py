@@ -29,10 +29,10 @@ def test_after_the_recovery_key_the_tpm_opens_the_disk_again(machine, recovery_k
         machine.run("rm -f /run/recovery")
     [refused] = tpm2(machine)
     machine.reboot_typing(recovery_key.strip())
-    assert machine.ssh("test -e /run/disk-keys/resealed").returncode == 0
+    assert machine.ssh("test -e /run/shapebit/disk-keys/resealed").returncode == 0
     [token] = tpm2(machine)
     assert token["keyslots"] != refused["keyslots"] and token["tpm2_pubkey_ref"] == "initrd"
     # The next start needs no key.
     machine.reboot()
     assert "TPM2 token unlocks volume" in machine.run("journalctl -b -o cat -u systemd-cryptsetup@root.service")
-    assert machine.ssh("test -e /run/disk-keys/resealed").returncode != 0
+    assert machine.ssh("test -e /run/shapebit/disk-keys/resealed").returncode != 0

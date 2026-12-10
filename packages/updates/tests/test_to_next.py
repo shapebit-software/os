@@ -21,11 +21,11 @@ def test_os_update_reports_the_staged_build(sh, setting, state, publish, running
     sh("bootc switch --quiet %s", ref)
     # The installed system follows ShapeBit's image, so os-update would check
     # the update metadata (test_metadata.py); here it follows the tag instead.
-    sh(f"printf 'image = \"%s\"\\n' {ref.rsplit(':', 1)[0]} >/etc/os-update.conf")
+    sh(f"mkdir -p /etc/shapebit && printf 'image = \"%s\"\\n' {ref.rsplit(':', 1)[0]} >/etc/shapebit/os-update.conf")
     try:
         assert check_for_update() == f"ready {setting('NEXT_VERSION')}"
     finally:
-        sh("rm -f /etc/os-update.conf")
+        sh("rm -f /etc/shapebit/os-update.conf")
     assert running() == original, "os-update must not restart the system"
 
 

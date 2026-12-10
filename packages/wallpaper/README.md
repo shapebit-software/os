@@ -51,7 +51,7 @@ extension, which chooses it.
   icons on it are dark over a light one ([tone.js](ShapeBit/Wallpaper/tone.js), the
   shell's Theme.over).
 - [choices](choices/): each person's choice is kept in
-  `/var/lib/wallpaper/USER`, which their sign-in makes theirs and the login
+  `/var/lib/shapebit/wallpaper/USER`, which their sign-in makes theirs and the login
   screen reads, since their home is locked while they are signed out. The
   folder holds `wallpaper.json` and the copy of a picture of their own.
 - [shell](shell/): the extension ([extension.qml](shell/extension.qml)),

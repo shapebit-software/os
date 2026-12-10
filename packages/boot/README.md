@@ -77,7 +77,7 @@ So whatever changes the disk's keys happens in the initrd, where
   systemd-cryptsetup keeps in the kernel keyring for minutes
   (`KeyringMode=shared`), checks it, and wipes the refused one. Never with
   Secure Boot off or in Setup Mode, where PCR 7 would let unsigned code have
-  the key. It leaves `/run/disk-keys/resealed`, and the session says, once,
+  the key. It leaves `/run/shapebit/disk-keys/resealed`, and the session says, once,
   that the firmware or Secure Boot changed, in case nobody meant it
   ([TpmNotice.qml](../about/shell/TpmNotice.qml)).
 - It makes the recovery key an administrator asked for in Settings > About

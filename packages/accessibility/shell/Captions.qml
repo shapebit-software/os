@@ -38,7 +38,7 @@ PanelWindow {
         id: model
 
         readonly property bool exists: loaded
-        path: "/var/lib/extras/parakeet/tokens.txt"
+        path: "/var/lib/shapebit/extras/parakeet/tokens.txt"
         printErrors: false
         watchChanges: true
     }

@@ -1,8 +1,8 @@
 #!/usr/bin/bash
-# Makes /var/lib/wallpaper/NAME the folder of the person with the UID given,
+# Makes /var/lib/shapebit/wallpaper/NAME the folder of the person with the UID given,
 # theirs, at their sign-in (choices/user-runtime-dir.conf): their shell keeps
 # their wallpaper there, where the login screen reads it. Not for system users.
 set -eu
 uid=$1
 (( uid >= 1000 )) || exit 0
-install -d -o "$uid" -g "$(id -g "$uid")" -m 0755 "/var/lib/wallpaper/$(id -nu "$uid")"
+install -d -o "$uid" -g "$(id -g "$uid")" -m 0755 "/var/lib/shapebit/wallpaper/$(id -nu "$uid")"

@@ -102,9 +102,9 @@ def test_installer_took_the_screen_from_the_splash(host, wait_until):
 def test_ui_runs_as_an_unprivileged_user(host, wait_until):
     # cage starts the UI once shapebit-installer.service is up, so it may take a moment.
     def users():
-        return set(host.run("ps -o user= -C installer").stdout.split())
+        return set(host.run("ps -o user:32= -p \"$(pidof shapebit-installer)\"").stdout.split())
 
-    assert wait_until(lambda: users() == {"installer"})
+    assert wait_until(lambda: users() == {"shapebit-installer"})
 
 
 def test_backend_finds_uefi_and_a_tpm2(sh):

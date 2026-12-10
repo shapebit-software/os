@@ -119,7 +119,8 @@ struct Settings {
 impl Settings {
     fn read() -> Settings {
         Settings {
-            parakeet: std::env::var_os("SPEECH_PARAKEET").map_or("/var/lib/extras/parakeet".into(), PathBuf::from),
+            parakeet: std::env::var_os("SPEECH_PARAKEET")
+                .map_or("/var/lib/shapebit/extras/parakeet".into(), PathBuf::from),
             sounds: std::env::var_os("SPEECH_SOUNDS").is_some_and(|v| !v.is_empty()),
             quiet: seconds("SPEECH_QUIET", 4.0),
             idle: seconds("SPEECH_IDLE", 60.0),

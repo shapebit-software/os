@@ -1,7 +1,7 @@
 # os-update's state for the shell, which watches it from the start of the
 # session (desktop updates/shell/OsUpdate.qml): there before the first check.
-d /run/os-update 0755 root root -
-f /run/os-update/status.json 0644 root root - {}
+d /run/shapebit/os-update 0755 root root -
+f /run/shapebit/os-update/status.json 0644 root root - {}
 # What os-update learned: the update metadata it trusts, the versions of
 # releases, and the release last named.
-d /var/lib/os-update 0700 root root -
+d /var/lib/shapebit/os-update 0700 root root -

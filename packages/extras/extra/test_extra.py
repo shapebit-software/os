@@ -297,7 +297,7 @@ def test_live_speech_finds_what_its_extra_installs():
     for name in ("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt", "silero_vad_v5.onnx", "smart-turn.onnx"):
         assert name in names
         assert name in engine
-    assert "\"/var/lib/extras/parakeet\"" in (speech / "hearing" / "main.rs").read_text()
+    assert "\"/var/lib/shapebit/extras/parakeet\"" in (speech / "hearing" / "main.rs").read_text()
 
 
 def test_a_download_can_be_named(extras):

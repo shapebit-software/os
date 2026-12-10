@@ -8,7 +8,7 @@ set -uo pipefail
 DISK=${DISK:-/dev/disk/by-partlabel/shapebit}
 VARS=${VARS:-/sys/firmware/efi/efivars}
 PCR_KEY=${PCR_KEY:-/run/systemd/tpm2-pcr-public-key.pem}
-LOG_MOUNT=${LOG_MOUNT:-/run/recovery/log}
+LOG_MOUNT=${LOG_MOUNT:-/run/shapebit/recovery/log}
 GUID=4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
 key=   # the recovery key, once it opened the disk; in memory only
 

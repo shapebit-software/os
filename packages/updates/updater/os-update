@@ -11,7 +11,7 @@ longer names is dropped. Without the root, it installs nothing from ShapeBit's
 image. On another image, as a developer's registry: whatever the followed tag
 names (bootc upgrade).
 
-Writes the state for the shell to /run/os-update/status.json (made at boot,
+Writes the state for the shell to /run/shapebit/os-update/status.json (made at boot,
 os-update.tmpfiles; written in place, so the shell's watch on it holds):
 checking, current, skipped (a metered connection), ready (with the version),
 back (the previous release starts next), or failed (with the reason); and
@@ -24,7 +24,7 @@ key than the disk's TPM2 slot trusts, it puts the handover images that the
 metadata names, from the one key to the other, on the ESP, and has the next
 restart start them first (packages/boot/README.md#a-new-pcr-key).
 
-/etc/os-update.conf (TOML) may set image, metadata and root, for tests.
+/etc/shapebit/os-update.conf (TOML) may set image, metadata and root, for tests.
 Usage: os-update auto|now|rollback (shapebit-os-update@.service, auto skipping
 metered connections; shapebit-os-rollback.service)"""
 
@@ -40,9 +40,9 @@ import tempfile
 import time
 import tomllib
 
-RUN = pathlib.Path("/run/os-update")
-STATE = pathlib.Path("/var/lib/os-update")
-CONFIG = pathlib.Path("/etc/os-update.conf")
+RUN = pathlib.Path("/run/shapebit/os-update")
+STATE = pathlib.Path("/var/lib/shapebit/os-update")
+CONFIG = pathlib.Path("/etc/shapebit/os-update.conf")
 DEFAULTS = {
     "image": "ghcr.io/shapebit-software/desktop",
     "metadata": "https://updates.shapebit.software/",
@@ -413,7 +413,7 @@ def last_line(path):
 def main(command):
     if command not in ("auto", "now", "rollback"):
         sys.exit("usage: os-update auto|now|rollback")
-    RUN.mkdir(exist_ok=True)
+    RUN.mkdir(parents=True, exist_ok=True)
     # One run at a time, whether the timer or Check now started it.
     lock = open(RUN / "lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)

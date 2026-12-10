@@ -18,7 +18,7 @@ post_fail_hook = sut.journal_on_failure("dictation")
 DICTATE_BUTTON = (1192, 776)
 SHELL = "qs ipc --pid $(pgrep -x qs | head -n 1) call "
 CALL = SHELL + "dictation "
-PARAKEET = "/var/lib/extras/parakeet"
+PARAKEET = "/var/lib/shapebit/extras/parakeet"
 MICROPHONE = (
     "pw-cli create-node adapter '{ factory.name=support.null-audio-sink node.name=silent-microphone "
     "media.class=Audio/Source/Virtual object.linger=true audio.position=[MONO] }'"

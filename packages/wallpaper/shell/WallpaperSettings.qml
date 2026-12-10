@@ -1,5 +1,5 @@
 // The person's wallpaper, kept where the login screen reads it too:
-// /var/lib/wallpaper/USER/wallpaper.json (SettingsFile.qml), in the folder
+// /var/lib/shapebit/wallpaper/USER/wallpaper.json (SettingsFile.qml), in the folder
 // that their sign-in makes theirs (choices/). Their own wallpapers are kept
 // there as well, pictures and adaptive ones, with their index, mine.json,
 // since their home is locked while they are signed out: added and removed

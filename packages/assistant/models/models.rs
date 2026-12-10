@@ -64,7 +64,7 @@ fn vendor() -> PathBuf {
 }
 
 fn extras() -> PathBuf {
-    PathBuf::from(env("EXTRAS_DIR").unwrap_or_else(|| "/var/lib/extras".into()))
+    PathBuf::from(env("EXTRAS_DIR").unwrap_or_else(|| "/var/lib/shapebit/extras".into()))
 }
 
 fn own_path() -> PathBuf {

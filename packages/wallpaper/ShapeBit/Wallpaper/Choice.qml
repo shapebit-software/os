@@ -1,5 +1,5 @@
 // A person's wallpaper, as their shell keeps it in
-// /var/lib/wallpaper/USER/wallpaper.json, for what shows before they sign in,
+// /var/lib/shapebit/wallpaper/USER/wallpaper.json, for what shows before they sign in,
 // such as the login screen: the file it shows now (Backdrop.file), which for
 // an adaptive wallpaper is its state for the season, the time of day, and
 // the place kept there, looked at again each minute (adaptive.js); their own

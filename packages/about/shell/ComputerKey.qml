@@ -60,7 +60,7 @@ Singleton {
     Process {
         id: state
 
-        command: ["sh", "-c", "test -e /var/lib/disk-keys/new-recovery-key && echo asked; test -e /run/disk-keys/recovery-key && echo ready; true"]
+        command: ["sh", "-c", "test -e /var/lib/shapebit/disk-keys/new-recovery-key && echo asked; test -e /run/shapebit/disk-keys/recovery-key && echo ready; true"]
         stdout: StdioCollector {
             onStreamFinished: {
                 computer.asked = text.includes("asked");

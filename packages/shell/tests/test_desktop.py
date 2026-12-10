@@ -114,7 +114,7 @@ def test_sherpa_is_shapebits_build_on_fedoras_onnx_runtime(sh, host):
 
 def test_extras_can_be_downloaded_by_administrators(host, sh):
     assert host.file("/usr/libexec/shapebit/extra").mode & 0o111
-    assert "d /var/lib/extras 2775 root wheel" in host.file("/usr/lib/tmpfiles.d/shapebit-extras.conf").content_string
+    assert "d /var/lib/shapebit/extras 2775 root wheel" in host.file("/usr/lib/tmpfiles.d/shapebit-extras.conf").content_string
     catalog = json.loads(sh("EXTRAS_DIR=/tmp /usr/libexec/shapebit/extra list"))
     assert "parakeet" in [extra["id"] for extra in catalog["extras"]]
 
@@ -144,7 +144,7 @@ def test_assistant_model_is_an_extra_not_in_the_image(host, sh):
     local = [m["extra"] for m in models if m["where"] == "local"]
     catalog = json.loads(sh("EXTRAS_DIR=/tmp /usr/libexec/shapebit/extra list"))
     assert "gemma-4-e2b" in local and set(local) <= {extra["id"] for extra in catalog["extras"]}
-    assert not host.file("/var/lib/extras/gemma-4-e2b").exists
+    assert not host.file("/var/lib/shapebit/extras/gemma-4-e2b").exists
 
 
 def test_llama_server_is_shapebits_package_with_its_own_libraries(sh, host):

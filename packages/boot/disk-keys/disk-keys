@@ -17,8 +17,8 @@ set -uo pipefail
 
 PCR_KEY=${PCR_KEY:-/run/systemd/tpm2-pcr-public-key.pem}
 REF=initrd
-REQUEST=lib/disk-keys/new-recovery-key   # in @machine, the system's /var
-OUT=${OUT:-/run/disk-keys}
+REQUEST=lib/shapebit/disk-keys/new-recovery-key   # in @machine, the system's /var
+OUT=${OUT:-/run/shapebit/disk-keys}
 KEY_PATTERN='[cbdefghijklnrtuv]{8}(-[cbdefghijklnrtuv]{8}){7}'
 
 disk=$(cryptsetup status root | sed -n 's/^ *device: *//p')
@@ -91,7 +91,7 @@ typed_key() {
 # When the TPM refused, as after a firmware update or a change to Secure
 # Boot's keys (PCR 7), and the person typed the recovery key: a TPM2 slot for
 # this computer as it is now, checked, replacing the refused one; and a note
-# for the session, which says so (/run/disk-keys/resealed). Never with
+# for the session, which says so (/run/shapebit/disk-keys/resealed). Never with
 # Secure Boot off or in Setup Mode: PCR 7 would then let unsigned code have
 # the key.
 reseal() {

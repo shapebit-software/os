@@ -43,7 +43,7 @@ def test_login_screen_shows_the_selected_persons_wallpaper(host):
 
 def test_each_person_has_a_wallpaper_folder_at_sign_in(host):
     # /var is the machine's: systemd-tmpfiles makes the folder at boot.
-    assert "d /var/lib/wallpaper 0755 root root" in host.file("/usr/lib/tmpfiles.d/shapebit-wallpaper.conf").content_string
+    assert "d /var/lib/shapebit/wallpaper 0755 root root" in host.file("/usr/lib/tmpfiles.d/shapebit-wallpaper.conf").content_string
     dropin = host.file("/usr/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf")
     assert "/usr/libexec/shapebit/wallpaper-folder %i" in dropin.content_string
 

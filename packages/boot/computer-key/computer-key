@@ -25,8 +25,8 @@ DISK = "/dev/disk/by-partlabel/shapebit"
 # What disk-keys reads in the initrd, and what it leaves in /run, which is
 # memory. That they exist is no secret, so Settings sees it without asking;
 # the key itself only root reads.
-REQUEST = pathlib.Path("/var/lib/disk-keys/new-recovery-key")
-MADE = pathlib.Path("/run/disk-keys/recovery-key")
+REQUEST = pathlib.Path("/var/lib/shapebit/disk-keys/new-recovery-key")
+MADE = pathlib.Path("/run/shapebit/disk-keys/recovery-key")
 
 
 class Failure(Exception):
