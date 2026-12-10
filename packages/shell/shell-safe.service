@@ -1,5 +1,5 @@
 # The shell in safe mode, once the shell has failed again and again
-# (shell.service's OnFailure): only the extensions it needs load
+# (shapebit-shell.service's OnFailure): only the extensions it needs load
 # (Extensions.qml), and it says so. Starting the shell again, as a new
 # session does, ends it.
 [Unit]
@@ -7,7 +7,7 @@ Description=Shell, in safe mode
 PartOf=graphical-session.target
 After=graphical-session.target
 Requisite=graphical-session.target
-Conflicts=shell.service
+Conflicts=shapebit-shell.service
 
 [Service]
 Environment=SHELL_SAFE_MODE=1

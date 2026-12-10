@@ -74,7 +74,7 @@ def test_payload_is_readable(sh):
     sh("find /usr/share/installer/image -type f -exec cat {} + >/dev/null")
 
 
-@pytest.mark.parametrize("unit", ["installer-backend", "installer"])
+@pytest.mark.parametrize("unit", ["shapebit-installer-backend", "shapebit-installer"])
 def test_installer_is_running(host, unit):
     assert host.service(unit).is_running
 
@@ -100,7 +100,7 @@ def test_installer_took_the_screen_from_the_splash(host, wait_until):
 
 
 def test_ui_runs_as_an_unprivileged_user(host, wait_until):
-    # cage starts the UI once installer.service is up, so it may take a moment.
+    # cage starts the UI once shapebit-installer.service is up, so it may take a moment.
     def users():
         return set(host.run("ps -o user= -C installer").stdout.split())
 

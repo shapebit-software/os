@@ -61,7 +61,7 @@ RUN keep=shapebit-medium next=shapebit-medium && \
 # The units are enabled by the preset that the installer ships, which also
 # holds on the first boot, when systemd applies presets again.
 RUN systemctl set-default graphical.target && \
-    systemctl preset installer-backend.service installer.service
+    systemctl preset shapebit-installer-backend.service shapebit-installer.service
 
 # What the installer installs, and where the installed system updates from. An
 # OCI layout, not the archive: bootc would unpack an archive into /var/tmp first,

@@ -2,7 +2,7 @@
 // for a system update, without a password; it only downloads, never restarts.
 polkit.addRule(function (action, subject) {
   if (action.id == "org.freedesktop.systemd1.manage-units" &&
-      action.lookup("unit") == "os-update@now.service" &&
+      action.lookup("unit") == "shapebit-os-update@now.service" &&
       action.lookup("verb") == "start" &&
       subject.local && subject.active) {
     return polkit.Result.YES;

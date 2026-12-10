@@ -161,7 +161,7 @@ install as the [guide](../guide/Install.md) says. To run the system
 tests on it, log in on a console (Ctrl+Alt+F3), connect to the network, allow
 root to log in with `build/vm/ssh/id_ed25519.pub`, and run
 `make test-system GUEST=ADDRESS IMAGE_DIGEST=sha256:... OWNER_NAME=... LOCALE=... KEYBOARD_LAYOUT=... TIME_ZONE=...`.
-On the medium, `journalctl -b -u installer-backend.service` shows the
+On the medium, `journalctl -b -u shapebit-installer-backend.service` shows the
 installation.
 
 ## In CI

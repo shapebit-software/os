@@ -230,7 +230,7 @@ mod tests {
             &manifest(vec![]),
             Path::new("/data-dir"),
             &session(),
-            Some("extension-host.service"),
+            Some("shapebit-extension-host.service"),
         );
         let line = joined(&args);
         assert!(line.starts_with("systemd-run --user --scope"));
@@ -243,7 +243,7 @@ mod tests {
         assert!(!line.contains("wayland"));
         assert!(line.contains("--unshare-user --disable-userns"));
         assert!(!line.contains("bus"));
-        assert!(line.contains("BindsTo=extension-host.service"));
+        assert!(line.contains("BindsTo=shapebit-extension-host.service"));
         assert!(line.ends_with("-- /app/weather.py"));
     }
 

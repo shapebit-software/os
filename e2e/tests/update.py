@@ -34,7 +34,7 @@ def run(self):
     assert get_var("IMAGE_DIGEST") in json.dumps(status["status"]["rollback"]), "the installed system is gone"
     log = sut.run("journalctl -b -o cat -u systemd-cryptsetup@root.service")
     assert "TPM2 token unlocks volume" in log and "falling back" not in log
-    sut.run(f"systemctl stop os-update.timer && rm -r {LAYOUT}")
+    sut.run(f"systemctl stop shapebit-os-update.timer && rm -r {LAYOUT}")
 
 
 def test_flags(self):

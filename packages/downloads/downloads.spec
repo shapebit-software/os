@@ -44,7 +44,7 @@ extension qs.downloads.
 %files -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_userunitdir}/downloads.service
+%{_userunitdir}/shapebit-downloads.service
 %{_userunitdir}/graphical-session.target.wants/
 %{_libexecdir}/shapebit/
 

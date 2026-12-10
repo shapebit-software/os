@@ -55,7 +55,7 @@ def test_desktop_helper_is_a_program(host, path):
     [
         "/usr/share/shapebit/shell/shell.qml",
         "/usr/share/shapebit/shell/defaults.json",
-        "/usr/lib/systemd/user/clipboard.service",
+        "/usr/lib/systemd/user/shapebit-clipboard.service",
         f"{PORTAL_DIR}/hyprland.portal",
         f"{PORTAL_DIR}/oo7-portal.portal",
         "/usr/libexec/oo7-daemon",
@@ -125,18 +125,18 @@ def test_assistant_is_installed_and_starts_with_its_socket(host, sh):
     sh("python3 -c 'assert b\"ASSISTANT_TEST_PROVIDERS\" not in open(\"/usr/libexec/shapebit/assistant\", \"rb\").read()'")
     assert host.file("/usr/share/shapebit/assistant/skills/writing.md").content_string.startswith("---\nname: writing\n")
     units = "/usr/lib/systemd/user"
-    for unit in ("assistant.socket", "assistant.service", "language-model@.socket", "language-model@.service",
-                 "language-model-ready@.service", "llama-server@.service"):
+    for unit in ("shapebit-assistant.socket", "shapebit-assistant.service", "shapebit-language-model@.socket", "shapebit-language-model@.service",
+                 "shapebit-language-model-ready@.service", "shapebit-llama-server@.service"):
         assert host.file(f"{units}/{unit}").size > 0
-    assert host.file(f"{units}/sockets.target.wants/assistant.socket").linked_to == f"{units}/assistant.socket"
+    assert host.file(f"{units}/sockets.target.wants/shapebit-assistant.socket").linked_to == f"{units}/shapebit-assistant.socket"
 
 
 def test_speech_model_starts_with_its_socket(host):
     units = "/usr/lib/systemd/user"
-    for unit in ("speech-model.socket", "speech-model.service"):
+    for unit in ("shapebit-speech-model.socket", "shapebit-speech-model.service"):
         assert host.file(f"{units}/{unit}").size > 0
-    assert host.file(f"{units}/sockets.target.wants/speech-model.socket").linked_to == f"{units}/speech-model.socket"
-    assert "speech-engine --serve" in host.file(f"{units}/speech-model.service").content_string
+    assert host.file(f"{units}/sockets.target.wants/shapebit-speech-model.socket").linked_to == f"{units}/shapebit-speech-model.socket"
+    assert "speech-engine --serve" in host.file(f"{units}/shapebit-speech-model.service").content_string
 
 
 def test_assistant_model_is_an_extra_not_in_the_image(host, sh):
@@ -238,11 +238,11 @@ def test_image_viewer_opens_tiff(host):
 
 
 def test_apps_update_daily(host):
-    assert host.file("/usr/lib/systemd/user/timers.target.wants/app-update.timer").is_symlink
+    assert host.file("/usr/lib/systemd/user/timers.target.wants/shapebit-app-update.timer").is_symlink
 
 
 def test_unfinished_downloads_go_on_at_sign_in(host):
-    assert host.file("/usr/lib/systemd/user/graphical-session.target.wants/downloads.service").is_symlink
+    assert host.file("/usr/lib/systemd/user/graphical-session.target.wants/shapebit-downloads.service").is_symlink
 
 
 def test_system_update_check_is_installed(host):

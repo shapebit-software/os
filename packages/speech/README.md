@@ -10,7 +10,7 @@ words; where they go is for whoever asks.
   [extra](../extras/README.md), through the C API of sherpa-onnx (an external
   package, [sherpa-onnx/](third-party/sherpa-onnx/)), and hears when the person is done
   with Smart Turn, through ONNX Runtime's. It runs as its own user service,
-  `speech-model.service`, so that everything that hears shares one loaded
+  `shapebit-speech-model.service`, so that everything that hears shares one loaded
   model; captions (accessibility) reach it directly. Its build needs
   sherpa-onnx's development files; the tests build it with made-up models
   ([fake.rs](engine/fake.rs), `make fake-engine`).

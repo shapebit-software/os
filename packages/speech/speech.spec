@@ -48,7 +48,7 @@ Requires:       shapebit-extras = %{version}-%{release}
 Speech writes down what is said, with Parakeet on the computer through
 sherpa-onnx (third-party/sherpa-onnx/ here, published in ShapeBit's
 repository): hear, for dictation and the assistant's voice, and
-speech-model.service, which keeps the model loaded for them and for captions.
+shapebit-speech-model.service, which keeps the model loaded for them and for captions.
 
 %prep
 %autosetup -n speech
@@ -84,7 +84,7 @@ done <cargo-vendor.txt
 %license LICENSES/MIT.txt
 %license cargo-vendor.txt
 %license crates/*
-%{_userunitdir}/sockets.target.wants/speech-model.socket
-%{_userunitdir}/speech-model.service
-%{_userunitdir}/speech-model.socket
+%{_userunitdir}/sockets.target.wants/shapebit-speech-model.socket
+%{_userunitdir}/shapebit-speech-model.service
+%{_userunitdir}/shapebit-speech-model.socket
 %{_libexecdir}/shapebit/

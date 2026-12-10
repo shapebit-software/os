@@ -25,7 +25,7 @@ A home can only be resized while it is open, so
 - Signed in, each home gets an equal share of what the reserve and the other
   homes leave, and always 1 GiB beyond what it uses: at each sign-in, and
   every two minutes as the system and the homes fill the disk
-  (`home-sizes.timer`).
+  (`shapebit-home-sizes.timer`).
 - Signing out, before the person's processes end, the home shrinks to what it
   uses ([user-sizes.conf](sizes/user-sizes.conf)). The next sign-in grows it
   back only to that, not to a size that others have since been given.

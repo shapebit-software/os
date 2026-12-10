@@ -2,7 +2,7 @@
 // (shell/Assistant.qml): its conversations, one queue of requests in
 // the order sent, and the actions it takes (actions/actions.rs), through a
 // language model (models/models.rs). It runs as a user service of its own
-// (assistant.socket), so hiding or restarting the shell stops nothing.
+// (shapebit-assistant.socket), so hiding or restarting the shell stops nothing.
 //
 // Usage: assistant serve    the service, on the socket systemd passes, or else
 //                           on $ASSISTANT_SOCKET or $XDG_RUNTIME_DIR/assistant.sock

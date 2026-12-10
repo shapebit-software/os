@@ -2,14 +2,14 @@
 # graphical-session.target, once the compositor has given systemd its
 # environment (windows/compositor/hyprland.lua). A shell that stops answering
 # misses the watchdog and starts again; one that fails again and again gives
-# way to the shell in safe mode (shell-safe.service).
+# way to the shell in safe mode (shapebit-shell-safe.service).
 [Unit]
 Description=Shell
 PartOf=graphical-session.target
 After=graphical-session.target
 Requisite=graphical-session.target
-Conflicts=shell-safe.service
-OnFailure=shell-safe.service
+Conflicts=shapebit-shell-safe.service
+OnFailure=shapebit-shell-safe.service
 StartLimitIntervalSec=120
 StartLimitBurst=4
 

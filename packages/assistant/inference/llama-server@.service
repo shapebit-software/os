@@ -1,5 +1,5 @@
 # llama-server, with the model the extra %i downloaded, for as long as
-# language-model@%i.service needs it. It listens before the model is loaded,
+# shapebit-language-model@%i.service needs it. It listens before the model is loaded,
 # and answers 503 until then, which the assistant waits out. The prompt
 # cache needs one request at a time (--parallel 1); thinking is off, for
 # answers in a second or two; the context is bounded, for its memory. The

@@ -8,11 +8,11 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(usr)/lib/bootc/kargs.d kargs/10-console.toml kargs/20-root.toml kargs/40-initrd.toml
 	# disk-keys, which dracut puts in the initrd.
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/module-setup.sh disk-keys/disk-keys
-	install -Dm644 -t $(usr)/lib/dracut/modules.d/90disk-keys disk-keys/disk-keys.service
+	$(call install-units,$(usr)/lib/dracut/modules.d/90disk-keys,disk-keys/disk-keys.service)
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90esp-guard esp/module-setup.sh esp/esp-guard
 	# The handover image's initrd (images/handover), only when asked for.
 	install -Dm755 -t $(usr)/lib/dracut/modules.d/90handover handover/module-setup.sh handover/handover
-	install -Dm644 -t $(usr)/lib/dracut/modules.d/90handover handover/handover.service handover/handover.target
+	$(call install-units,$(usr)/lib/dracut/modules.d/90handover,handover/handover.service handover/handover.target)
 	# What the initrd holds, and systemd's NvPCRs, which only it initializes.
 	install -Dm644 initrd/initrd.conf $(usr)/lib/dracut/dracut.conf.d/90-initrd.conf
 	install -Dm644 initrd/small-initrd.conf $(usr)/lib/dracut/small-initrd.conf

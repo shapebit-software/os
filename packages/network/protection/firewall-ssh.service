@@ -6,8 +6,8 @@
 Description=Open the firewall for SSH in a test machine
 DefaultDependencies=no
 ConditionCredential=ssh.listen
-Requires=firewall.service
-After=firewall.service
+Requires=shapebit-firewall.service
+After=shapebit-firewall.service
 Before=network-pre.target
 
 [Service]
@@ -16,4 +16,4 @@ RemainAfterExit=yes
 ExecStart=/usr/sbin/nft add element inet firewall open { 22 }
 
 [Install]
-WantedBy=firewall.service
+WantedBy=shapebit-firewall.service

@@ -25,8 +25,8 @@ metadata names, from the one key to the other, on the ESP, and has the next
 restart start them first (packages/boot/README.md#a-new-pcr-key).
 
 /etc/os-update.conf (TOML) may set image, metadata and root, for tests.
-Usage: os-update auto|now|rollback (os-update@.service, auto skipping
-metered connections; os-rollback.service)"""
+Usage: os-update auto|now|rollback (shapebit-os-update@.service, auto skipping
+metered connections; shapebit-os-rollback.service)"""
 
 import base64
 import contextlib

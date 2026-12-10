@@ -48,7 +48,7 @@ def test_the_esp_holds_the_recovery_image_the_release_carries(machine, esp):
     assert {".linux", ".initrd", ".pcrpkey"} <= found.keys()
     assert ".pcrsig" not in found, "the TPM must never open the disk in the recovery image"
     assert "\nshapebit-recovery,1," in found[".sbat"]
-    assert "rd.systemd.unit=recovery.target" in found[".cmdline"]
+    assert "rd.systemd.unit=shapebit-recovery.target" in found[".cmdline"]
 
 
 def test_the_release_names_an_sbat_generation(machine, esp):
@@ -63,7 +63,7 @@ def test_the_menu_opens_the_disk_with_the_recovery_key_and_logs_it(machine, reco
     machine.ssh("systemctl reboot")
     machine.close()
     deadline = time.monotonic() + 300
-    while "rd.systemd.unit=recovery.target" not in machine.console()[offset:]:
+    while "rd.systemd.unit=shapebit-recovery.target" not in machine.console()[offset:]:
         assert time.monotonic() < deadline, "the recovery image did not start"
         time.sleep(2)
     # The menu is on the screen, whose keyboard QEMU's monitor types on.

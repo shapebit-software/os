@@ -9,7 +9,7 @@ install: $(built) install-shell install-translations ## Install into DESTDIR
 # What protects the computer on a network it does not trust: the firewall,
 # no answering for its name, and authenticated time (protection).
 	install -Dm644 -t $(data)/network protection/firewall.nft protection/chrony.conf
-	install -Dm644 -t $(systemd)/system protection/firewall.service protection/firewall-ssh.service
+	$(call install-units,$(systemd)/system,protection/firewall.service protection/firewall-ssh.service)
 	install -Dm644 protection/firewall.preset $(systemd)/system-preset/50-firewall.preset
 	install -Dm644 protection/resolved.conf $(systemd)/resolved.conf.d/10-no-answers.conf
 	install -Dm644 protection/chronyd.conf $(systemd)/system/chronyd.service.d/10-nts.conf

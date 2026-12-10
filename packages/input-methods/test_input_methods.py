@@ -17,10 +17,10 @@ def test_fcitx5_and_its_input_methods_are_there(host):
 
 
 def test_it_starts_with_the_session_and_by_d_bus(host):
-    assert host.file(f"{UNITS}/input-methods.service").is_file
-    assert host.file(f"{UNITS}/graphical-session.target.wants/input-methods.service").is_symlink
+    assert host.file(f"{UNITS}/shapebit-input-methods.service").is_file
+    assert host.file(f"{UNITS}/graphical-session.target.wants/shapebit-input-methods.service").is_symlink
     alias = host.file(f"{UNITS}/dbus-org.fcitx.Fcitx5.service")
-    assert alias.is_symlink and alias.linked_to == f"{UNITS}/input-methods.service"
+    assert alias.is_symlink and alias.linked_to == f"{UNITS}/shapebit-input-methods.service"
 
 
 def test_applications_are_told_to_use_it(host):

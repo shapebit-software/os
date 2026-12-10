@@ -39,7 +39,7 @@ def run(self):
     sut.wait_for_ssh()
     page("welcome")
     # The screen says that it is the installer; the system agrees.
-    assert sut.run("systemctl is-active installer.service").strip() == "active"
+    assert sut.run("systemctl is-active shapebit-installer.service").strip() == "active"
     # The medium has no login screen.
     assert sut.ssh("rpm -q sddm").returncode != 0
     disks = sut.run("installerctl disks")

@@ -40,7 +40,7 @@ BuildRequires:  rust-ring+default-devel
 BuildRequires:  gettext
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# The assistant's language model server (llama-server@.service), built from
+# The assistant's language model server (shapebit-llama-server@.service), built from
 # llama.cpp (third-party/llama-server/ here, published in ShapeBit's repository); Fedora's
 # llama-cpp is too old for Gemma 4. The model it serves is downloaded (extras).
 Requires:       llama-server
@@ -116,13 +116,13 @@ done <cargo-vendor.txt
 %license LICENSES/MIT.txt
 %license cargo-vendor.txt
 %license crates/*
-%{_userunitdir}/assistant.service
-%{_userunitdir}/assistant.socket
-%{_userunitdir}/language-model-ready@.service
-%{_userunitdir}/language-model@.service
-%{_userunitdir}/language-model@.socket
-%{_userunitdir}/llama-server@.service
-%{_userunitdir}/sockets.target.wants/assistant.socket
+%{_userunitdir}/shapebit-assistant.service
+%{_userunitdir}/shapebit-assistant.socket
+%{_userunitdir}/shapebit-language-model-ready@.service
+%{_userunitdir}/shapebit-language-model@.service
+%{_userunitdir}/shapebit-language-model@.socket
+%{_userunitdir}/shapebit-llama-server@.service
+%{_userunitdir}/sockets.target.wants/shapebit-assistant.socket
 %{_libexecdir}/shapebit/assistant
 %{_datadir}/shapebit/assistant/
 

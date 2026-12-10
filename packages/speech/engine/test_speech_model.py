@@ -1,4 +1,4 @@
-"""speech-engine (engine/) as speech-model.service, which keeps the speech model loaded
+"""speech-engine (engine/) as shapebit-speech-model.service, which keeps the speech model loaded
 between recordings, and --connect, through which captions reach it; built with
 made-up models (fake.rs) that write down how many samples they heard."""
 

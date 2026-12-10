@@ -22,10 +22,10 @@ def rules():
             if line.strip() and not line.strip().startswith("#")]
 
 
-def unit(name):
+def unit(path):
     parser = configparser.ConfigParser(strict=False, interpolation=None)
     parser.optionxform = str
-    parser.read_string(text(name))
+    parser.read_string(path.read_text())
     return parser
 
 
@@ -34,7 +34,7 @@ def test_the_firewall_drops_what_it_does_not_accept():
 
 
 def test_the_firewall_opens_no_port_but_the_ones_added_later():
-    # A port is opened only into @open, as firewall-ssh.service does.
+    # A port is opened only into @open, as shapebit-firewall-ssh.service does.
     ports = [rule for rule in rules() if "dport" in rule]
     assert ports == ["udp dport dhcpv6-client ip6 saddr fe80::/10 accept", "tcp dport @open accept"]
 
@@ -45,23 +45,23 @@ def test_the_firewall_replaces_itself_when_loaded_again():
 
 
 def test_the_firewall_is_in_place_before_any_network():
-    service = unit("firewall.service")
+    service = unit(HERE / "firewall.service")
     assert "network-pre.target" in service["Unit"]["Before"].split()
     assert service["Unit"]["DefaultDependencies"] == "no"
 
 
 def test_ssh_is_opened_only_with_the_test_machines_credential():
-    service = unit("firewall-ssh.service")
+    service = unit(HERE / "firewall-ssh.service")
     assert service["Unit"]["ConditionCredential"] == "ssh.listen"
     assert service["Service"]["ExecStart"] == "/usr/sbin/nft add element inet firewall open { 22 }"
 
 
 def test_both_units_are_enabled_by_the_preset():
-    assert text("firewall.preset").split("\n")[:2] == ["enable firewall.service", "enable firewall-ssh.service"]
+    assert text("firewall.preset").split("\n")[:2] == ["enable shapebit-firewall.service", "enable shapebit-firewall-ssh.service"]
 
 
 def test_the_computer_answers_no_one_for_its_name():
-    resolve = unit("resolved.conf")["Resolve"]
+    resolve = unit(HERE / "resolved.conf")["Resolve"]
     assert (resolve["LLMNR"], resolve["MulticastDNS"]) == ("no", "no")
 
 

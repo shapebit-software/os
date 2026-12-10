@@ -139,7 +139,7 @@ RUN sed -i 's/^Theme=.*/Theme=boot/' /usr/share/plymouth/plymouthd.defaults && \
     test "$(plymouth-set-default-theme)" = boot
 
 # The units that ShapeBit's packages enable or disable, in their presets
-# (50-*.preset), such as os-update.timer, which checks for system updates
+# (50-*.preset), such as shapebit-os-update.timer, which checks for system updates
 # (packages/updates), and sshd, which the firewall's preset keeps off
 # (packages/network). The installer writes the machine ID, so systemd does not
 # apply the presets again at the first boot: the image build does. Disabled
@@ -223,7 +223,7 @@ printf '%s\n' 'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/ma
 # The console, and what every initrd keeps to (packages/boot/kargs).
 kargs=$(python3 -c 'import tomllib, sys; print(" ".join(a for f in sys.argv[1:] for a in tomllib.load(open(f, "rb"))["kargs"]))' \
   /usr/lib/bootc/kargs.d/10-console.toml /usr/lib/bootc/kargs.d/40-initrd.toml)
-echo "$kargs rd.systemd.unit=recovery.target rd.systemd.gpt_auto=0 systemd.show_status=false" \
+echo "$kargs rd.systemd.unit=shapebit-recovery.target rd.systemd.gpt_auto=0 systemd.show_status=false" \
   >/parts/cmdline
 EOF
 

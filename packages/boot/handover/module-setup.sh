@@ -8,7 +8,7 @@ depends() { echo disk-keys systemd-udevd; }
 
 install() {
   inst_multiple cryptsetup udevadm od awk tail grep sort head chattr
-  inst_script "$moddir/handover" /usr/libexec/handover
-  inst_simple "$moddir/handover.service" "$systemdsystemunitdir/handover.service"
-  inst_simple "$moddir/handover.target" "$systemdsystemunitdir/handover.target"
+  inst_script "$moddir/handover" /usr/libexec/shapebit/handover
+  inst_simple "$moddir/shapebit-handover.service" "$systemdsystemunitdir/shapebit-handover.service"
+  inst_simple "$moddir/shapebit-handover.target" "$systemdsystemunitdir/shapebit-handover.target"
 }

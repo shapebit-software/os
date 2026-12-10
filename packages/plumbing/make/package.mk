@@ -8,6 +8,7 @@
 #   install-translations  its catalogs, po/, for the shell (Qt)
 #   install-gettext       the same catalogs, for its helpers (gettext)
 #   build, lock, test     its Rust programs, when it has a Cargo.toml
+#   $(call install-units,FOLDER,FILES)  its systemd units, each as shapebit-NAME
 #
 # Each install goes into DESTDIR under PREFIX, as rpm's %make_install does.
 
@@ -23,6 +24,10 @@ userunit := $(systemd)/user
 # Python's own folder of modules, as a spec's %{python3_sitelib}; asked of
 # Python only where a package installs a module there.
 python    = $(DESTDIR)$(shell python3 -c 'import sysconfig; print(sysconfig.get_path("purelib", vars={"base": "$(PREFIX)"}))')
+
+# Its systemd units into FOLDER, each named as installed: shapebit- and the
+# source file's name (AGENTS.md; tools/dev/tests/test_unit_names.py).
+install-units = for unit in $(2); do install -Dm644 $$unit $(1)/shapebit-$$(basename $$unit); done
 
 NAME ?= $(error NAME is not set: the package's name, before plumbing's package.mk)
 

@@ -8,7 +8,7 @@ depends() { echo systemd-cryptsetup tpm2-tss btrfs systemd-udevd; }
 
 install() {
   inst_multiple cryptsetup systemd-cryptenroll udevadm btrfs od awk tail grep chattr mount umount mkdir date
-  inst_script "$moddir/recovery" /usr/libexec/recovery
-  inst_simple "$moddir/recovery.service" "$systemdsystemunitdir/recovery.service"
-  inst_simple "$moddir/recovery.target" "$systemdsystemunitdir/recovery.target"
+  inst_script "$moddir/recovery" /usr/libexec/shapebit/recovery
+  inst_simple "$moddir/shapebit-recovery.service" "$systemdsystemunitdir/shapebit-recovery.service"
+  inst_simple "$moddir/shapebit-recovery.target" "$systemdsystemunitdir/shapebit-recovery.target"
 }

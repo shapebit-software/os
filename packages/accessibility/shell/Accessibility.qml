@@ -78,7 +78,7 @@ Singleton {
     }
 
     function screenReader() {
-        run(["systemctl", "--user", settings.screenReader ? "start" : "stop", "screen-reader.service"]);
+        run(["systemctl", "--user", settings.screenReader ? "start" : "stop", "shapebit-screen-reader.service"]);
         gsettings("org.gnome.desktop.a11y.applications", "screen-reader-enabled", String(settings.screenReader));
         gsettings("org.gnome.desktop.interface", "toolkit-accessibility", String(settings.screenReader));
     }

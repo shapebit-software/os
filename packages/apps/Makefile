@@ -6,9 +6,9 @@ include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 install: install-shell install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) flatpak/app flatpak/app-catalog
 	install -Dm644 -t $(data)/browsers flatpak/fedora.filter
-	install -Dm644 -t $(userunit) flatpak/app-update.service flatpak/app-update.timer
+	$(call install-units,$(userunit),flatpak/app-update.service flatpak/app-update.timer)
 	install -d $(userunit)/timers.target.wants
-	ln -sf ../app-update.timer $(userunit)/timers.target.wants/app-update.timer
+	ln -sf ../shapebit-app-update.timer $(userunit)/timers.target.wants/shapebit-app-update.timer
 	install -Dm644 flatpak/flathub.flatpakrepo $(share)/flatpak/remotes.d/flathub.flatpakrepo
 	install -Dm644 shapebit-mimeapps.list $(share)/applications/shapebit-mimeapps.list
 	# New Distrobox containers start from Fedora's toolbox image of this Fedora

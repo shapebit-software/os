@@ -3,7 +3,7 @@
 # system its reserve: the room for logs, apps, and staging an update. A home
 # can only be resized while it is open, so:
 #   - while signed in, each home gets an equal share of what the reserve and
-#     the other homes leave (balance: home-sizes.timer, and at each sign-in);
+#     the other homes leave (balance: shapebit-home-sizes.timer, and at each sign-in);
 #   - as its owner signs out, a home shrinks to what it uses (leave:
 #     user@.service), so that the next sign-in, which grows it back to its last
 #     size, doesn't take room that others have since been given;

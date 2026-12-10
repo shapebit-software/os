@@ -48,16 +48,16 @@ def run(self):
     limits = sut.as_owner(f"systemctl --user show -p MemoryMax -p TasksMax -p BindsTo {scope()}")
     assert "MemoryMax=268435456" in limits, limits
     assert "TasksMax=64" in limits, limits
-    assert "BindsTo=extension-host.service" in limits, limits
+    assert "BindsTo=shapebit-extension-host.service" in limits, limits
     # In its sandbox: its root has no home of the person's.
     pid = sut.as_owner(f"pgrep -u {sut.OWNER} -n -f /app/counter.py").strip()
     assert pid, "the example does not run"
     assert sut.run(f"ls /proc/{pid}/root/home 2>/dev/null | wc -l").strip() == "0"
-    log = sut.as_owner("journalctl --user -u extension-host -b --no-pager -o cat")
+    log = sut.as_owner("journalctl --user -u shapebit-extension-host -b --no-pager -o cat")
     lines = [line for line in log.splitlines() if line.startswith(f"{EXAMPLE}: ")]
     assert lines and lines[0].startswith(f"{EXAMPLE}: started"), log
     assert len(lines) == 1, "the example said what the host refused:\n" + "\n".join(lines)
-    shell = sut.as_owner("journalctl --user -u shell -b --no-pager -o cat")
+    shell = sut.as_owner("journalctl --user -u shapebit-shell -b --no-pager -o cat")
     assert "Extensions: " not in shell, [line for line in shell.splitlines() if "Extensions: " in line]
 
     # The screen: grim, which capture runs, sees it; a copy of it does not.

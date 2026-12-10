@@ -7,9 +7,9 @@ include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 # over D-Bus: dbus-broker activates a name only through a systemd unit, by
 # the alias dbus-NAME.service.
 install: ## Install into DESTDIR
-	install -Dm644 -t $(userunit) input-methods.service
+	$(call install-units,$(userunit),input-methods.service)
 	install -d $(userunit)/graphical-session.target.wants
-	ln -sf ../input-methods.service $(userunit)/graphical-session.target.wants/input-methods.service
-	ln -sf input-methods.service $(userunit)/dbus-org.fcitx.Fcitx5.service
+	ln -sf ../shapebit-input-methods.service $(userunit)/graphical-session.target.wants/shapebit-input-methods.service
+	ln -sf shapebit-input-methods.service $(userunit)/dbus-org.fcitx.Fcitx5.service
 	install -Dm644 environment.conf $(usr)/lib/environment.d/60-input-methods.conf
 	install -Dm644 fcitx5.conf $(data)/input-methods/fcitx5/config

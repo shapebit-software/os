@@ -29,7 +29,7 @@ and `shapebit-accessibility-shell`. What a person sees is in the
 | [shell/](shell/) | The shell extension `qs.accessibility`: Settings > Accessibility, the quick switches, the on-screen keyboard, the flash, dwell click's ring, and live captions; `Accessibility.qml` applies the settings. |
 | `compositor/compositor.lua` | In the session's compositor: the shortcuts, loading the plugin, mouse keys, dwell click, and the bell. |
 | `compositor/login.lua` | On the login screen, which has no shell: the screen reader's and zoom's shortcuts. |
-| `screen-reader.service` | Orca, which Settings starts and stops. |
+| `shapebit-screen-reader.service` | Orca, which Settings starts and stops. |
 
 The shell keeps the settings its own drawing follows (text size, contrast,
 transparency, motion; [Settings.qml](../shell/quickshell/services/preferences/Settings.qml)),

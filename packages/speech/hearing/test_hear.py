@@ -101,7 +101,7 @@ while True:
 
 
 class Service:
-    """speech-model.service's socket (engine/speech-engine --serve): each connection
+    """shapebit-speech-model.service's socket (engine/speech-engine --serve): each connection
     is one recording, after a line that says what it is, noted in "service-runs";
     once the audio ends, each line of "said" comes out as a phrase, then the end,
     unless "service-ends-early" is there."""

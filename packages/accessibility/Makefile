@@ -26,5 +26,5 @@ install: plugin $(built) install-shell install-translations ## Install into DEST
 	install -Dm644 -t $(data)/accessibility/filters filters/*.frag
 	install -Dm644 compositor/compositor.lua $(data)/compositor/shortcuts.d/accessibility.lua
 	install -Dm644 compositor/login.lua $(data)/accessibility/login.lua
-	install -Dm644 -t $(userunit) screen-reader.service
+	$(call install-units,$(userunit),screen-reader.service)
 	install -Dm755 $(PROGRAMS)/on-screen-keyboard $(libexec)/on-screen-keyboard

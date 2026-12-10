@@ -1,5 +1,5 @@
-enable firewall.service
-enable firewall-ssh.service
+enable shapebit-firewall.service
+enable shapebit-firewall-ssh.service
 # Nothing else listens on the network, though Fedora's presets enable it:
 # sshd, which test machines start with the credential ssh.listen
 # (systemd-ssh-generator) instead, and avahi, which tells the network the

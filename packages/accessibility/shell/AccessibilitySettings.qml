@@ -11,7 +11,7 @@ import qs.services
 import qs.accessibility
 
 Singleton {
-    // The screen reader, Orca (screen-reader.service).
+    // The screen reader, Orca (shapebit-screen-reader.service).
     property alias screenReader: adapter.screenReader
     // Zoom around the pointer, and how far, as accessibility.js's levels.
     property alias zoom: adapter.zoom

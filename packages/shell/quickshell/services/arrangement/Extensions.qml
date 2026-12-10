@@ -114,7 +114,7 @@ Singleton {
     }
 
     // Safe mode, which systemd starts after the shell failed again and again
-    // (shell-safe.service): only the extensions the shell needs load.
+    // (shapebit-shell-safe.service): only the extensions the shell needs load.
     readonly property bool safe: Quickshell.env("SHELL_SAFE_MODE") === "1"
     // Every extension there is, by name: the folder's files.
     property list<string> available

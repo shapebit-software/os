@@ -1,7 +1,7 @@
 # What the handover image's initrd starts instead of a system
-# (rd.systemd.unit=handover.target).
+# (rd.systemd.unit=shapebit-handover.target).
 [Unit]
 Description=Handover of the disk to a new PCR key
-Requires=sysinit.target handover.service
-After=sysinit.target handover.service
+Requires=sysinit.target shapebit-handover.service
+After=sysinit.target shapebit-handover.service
 AllowIsolate=yes

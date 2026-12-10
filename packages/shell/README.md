@@ -16,7 +16,7 @@ the system menu, the lock screen, the wallpaper, and so on
 
 The session starts Hyprland through [UWSM](https://github.com/Vladimir-csp/uwsm),
 with the compositor's configuration from [windows](../windows/); the shell is
-one of the session's units, `shell.service`.
+one of the session's units, `shapebit-shell.service`.
 
 ## Extensions
 
@@ -64,7 +64,7 @@ Rules:
 tap, a shortcut, what it provides, is guarded, and what it throws goes to the
 journal. The shell says it is alive to systemd's watchdog every few seconds,
 from the thread that draws it, so one that stops answering starts again; one
-that fails again and again gives way to safe mode (`shell-safe.service`),
+that fails again and again gives way to safe mode (`shapebit-shell-safe.service`),
 with only the extensions it needs (its defaults' `essential`). Each extension
 is on unless the person turned it off, in Settings > Extensions or with
 `desktop-extensions` ([command](command/desktop-extensions)), which lists
@@ -150,7 +150,7 @@ one module `qs.services`, in folders that its `qmldir` lists:
 and the theme; `compositor/`, Hyprland's IPC and the shortcuts),
 `controls/`, `bar/`, `settings/`, and `dialogs/`; and `extensions/`, empty
 here, where packages add theirs. [command](command/) is `desktop-extensions`;
-`shell.service` and `shell-safe.service` run it with the session, and
+`shapebit-shell.service` and `shapebit-shell-safe.service` run it with the session, and
 `defaults.json` is its settings by default.
 
 ## Not yet implemented

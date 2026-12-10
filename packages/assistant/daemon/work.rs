@@ -21,7 +21,7 @@ use crate::translations::tr;
 const CONTEXT: usize = 24;
 const ROUNDS: usize = 6;
 // A local model keeps what it read for this long after its last request: its
-// server stops after ten minutes without one (language-model@.service).
+// server stops after ten minutes without one (shapebit-language-model@.service).
 const PRIMED_FOR: Duration = Duration::from_secs(9 * 60);
 
 /// The person stopped the request.
@@ -497,7 +497,7 @@ impl Assistant {
 
     /// Keeps the chosen local model loaded, as the loading setting says:
     /// language-model-ready@ holds its server; without it, the server stops
-    /// after its last request (language-model@.service).
+    /// after its last request (shapebit-language-model@.service).
     pub fn apply_loading(self: &Arc<Self>) {
         let (keep, wanted, local) = {
             let s = self.lock();
@@ -518,7 +518,7 @@ impl Assistant {
             local.dedup();
             (keep, wanted, local)
         };
-        let unit = |extra: &String| format!("language-model-ready@{extra}.service");
+        let unit = |extra: &String| format!("shapebit-language-model-ready@{extra}.service");
         let stopped: Vec<String> = local.iter().filter(|e| !wanted.contains(e)).map(unit).collect();
         let started: Vec<String> = wanted.iter().map(unit).collect();
         for (verb, units) in [("stop", stopped), ("start", started)] {

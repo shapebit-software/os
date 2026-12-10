@@ -130,9 +130,9 @@ def turn(name, on, yes=False):
 
 def log(name, follow=False):
     if "." in name:
-        command = ["journalctl", "--user", "-u", "extension-host", "--no-pager", "-o", "short-iso", "-g", f"^{name}: "]
+        command = ["journalctl", "--user", "-u", "shapebit-extension-host", "--no-pager", "-o", "short-iso", "-g", f"^{name}: "]
     else:
-        command = ["journalctl", "--user", "-u", "shell", "-u", "shell-safe", "--no-pager", "-o", "short-iso",
+        command = ["journalctl", "--user", "-u", "shapebit-shell", "-u", "shapebit-shell-safe", "--no-pager", "-o", "short-iso",
                    "-g", f"Extensions: {name}:"]
     return subprocess.run(command + (["-f"] if follow else [])).returncode
 

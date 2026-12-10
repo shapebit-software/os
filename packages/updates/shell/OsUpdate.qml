@@ -3,10 +3,10 @@
 // writes to /run/os-update/status.json: "checking", "current", "skipped" (a
 // metered connection), "ready" with the version staged, "back" when the
 // previous release starts next, or "failed"; and whether a previous release
-// is there to go back to, which Go back starts (os-rollback.service, which
+// is there to go back to, which Go back starts (shapebit-os-rollback.service, which
 // asks for an administrator). A new
 // version, once ready, is announced once; the next restart or shutdown
-// installs it. Check now (Settings > Updates, extension.qml) starts os-update@now.service,
+// installs it. Check now (Settings > Updates, extension.qml) starts shapebit-os-update@now.service,
 // which the image's polkit rule lets the person at the computer start.
 pragma Singleton
 import QtQuick
@@ -89,14 +89,14 @@ Singleton {
 
     Process {
         id: starter
-        command: ["systemctl", "start", "--no-block", "os-update@now.service"]
+        command: ["systemctl", "start", "--no-block", "shapebit-os-update@now.service"]
     }
     Process {
         id: announcer
     }
     Process {
         id: rollback
-        command: ["systemctl", "start", "--no-block", "os-rollback.service"]
+        command: ["systemctl", "start", "--no-block", "shapebit-os-rollback.service"]
     }
     FileView {
         id: statusFile

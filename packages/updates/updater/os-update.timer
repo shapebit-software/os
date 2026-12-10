@@ -6,7 +6,7 @@ Description=Check for a system update every 6 hours
 OnBootSec=15min
 OnUnitActiveSec=6h
 RandomizedDelaySec=1h
-Unit=os-update@auto.service
+Unit=shapebit-os-update@auto.service
 
 [Install]
 WantedBy=timers.target

@@ -13,12 +13,12 @@ the shell names no assistant. Its settings in the desktop are kept in
 `~/.config/shapebit/assistant.json`. `make lint` checks its QML against the shell's
 modules.
 
-One service ([daemon/](daemon/main.rs), `assistant.socket`) serves the whole
+One service ([daemon/](daemon/main.rs), `shapebit-assistant.socket`) serves the whole
 session, outside the shell. It is Rust, built offline with Fedora's crates;
 its feature `online` registers the test providers, which no shipped build
 has. The local model, Gemma 4 E2B, runs in
 `llama-server` (an external package, [llama-server/](third-party/llama-server/)), started
-on demand by `language-model@.socket`; the model itself is an
+on demand by `shapebit-language-model@.socket`; the model itself is an
 [extra](../extras/README.md). Speech comes from dictation's speech model
 ([packages/dictation](../dictation/README.md)).
 

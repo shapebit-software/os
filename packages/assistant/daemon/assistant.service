@@ -1,4 +1,4 @@
-# The assistant (assistant/daemon/main.rs), started by assistant.socket; it stays
+# The assistant (assistant/daemon/main.rs), started by shapebit-assistant.socket; it stays
 # for the session, so hiding or restarting the shell stops nothing.
 [Unit]
 Description=Assistant

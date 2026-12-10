@@ -4,6 +4,6 @@ NAME := clipboard
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
 install: ## Install into DESTDIR
-	install -Dm644 -t $(userunit) clipboard.service
+	$(call install-units,$(userunit),clipboard.service)
 	install -d $(userunit)/graphical-session.target.wants
-	ln -sf ../clipboard.service $(userunit)/graphical-session.target.wants/clipboard.service
+	ln -sf ../shapebit-clipboard.service $(userunit)/graphical-session.target.wants/shapebit-clipboard.service

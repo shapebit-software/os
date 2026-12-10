@@ -1,4 +1,4 @@
-// The engine that writes the audio down: speech-model.service, through its
+// The engine that writes the audio down: shapebit-speech-model.service, through its
 // socket, where there is one, which keeps the model loaded between
 // recordings; otherwise, as in development, an engine of its own,
 // speech-engine, loaded for this one. Either reads the audio live, as it
@@ -38,7 +38,7 @@ pub struct Engine {
     waiting: Arc<AtomicUsize>,
 }
 
-/// Where the service listens (speech-model.socket).
+/// Where the service listens (shapebit-speech-model.socket).
 fn service() -> PathBuf {
     std::env::var_os("XDG_RUNTIME_DIR")
         .map(PathBuf::from)

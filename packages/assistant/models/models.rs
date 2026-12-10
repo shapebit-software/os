@@ -7,7 +7,7 @@
 // - inference/models.json, from the OS, installed to
 //   /usr/share/shapebit/assistant/models.json ($ASSISTANT_MODELS in tests):
 //   the local models, each an extra (packages/extras), run by llama-server on
-//   demand (language-model@.socket).
+//   demand (shapebit-language-model@.socket).
 // - $XDG_CONFIG_HOME/assistant/models.json: the person's own, the online ones
 //   that Settings > Assistant > Models adds (providers.rs). Their key, or the
 //   ChatGPT sign-in, is in the keyring, never in a file.
@@ -23,7 +23,7 @@
 // "vision": true if it reads pictures (online)}.
 //
 // A local model reads pictures once the extra of its vision projector, its
-// own extra's id with "-vision", holds mmproj.gguf; llama-server@.service
+// own extra's id with "-vision", holds mmproj.gguf; shapebit-llama-server@.service
 // loads it.
 
 use std::path::PathBuf;
@@ -232,7 +232,7 @@ fn local_socket(entry: &Value) -> PathBuf {
                 "systemctl",
                 "--user",
                 "start",
-                &format!("language-model@{extra}.socket"),
+                &format!("shapebit-language-model@{extra}.socket"),
             ],
             Duration::from_secs(30),
         );

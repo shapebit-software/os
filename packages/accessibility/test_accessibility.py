@@ -17,7 +17,7 @@ def test_the_screen_reader_and_its_voice_are_there(host):
     for command in ("orca", "speech-dispatcher", "espeak-ng", "wlrctl", "wtype"):
         assert host.exists(command), command
     assert host.file("/usr/lib64/speech-dispatcher-modules/sd_espeak-ng").is_file
-    assert host.file("/usr/lib/systemd/user/screen-reader.service").is_file
+    assert host.file("/usr/lib/systemd/user/shapebit-screen-reader.service").is_file
 
 
 @pytest.mark.parametrize("path", [

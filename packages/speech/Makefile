@@ -23,6 +23,6 @@ fake-engine: lock ## Build speech-engine with made-up models, for the tests
 
 install: $(built) ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(PROGRAMS)/hear $(PROGRAMS)/speech-engine
-	install -Dm644 -t $(userunit) engine/speech-model.socket engine/speech-model.service
+	$(call install-units,$(userunit),engine/speech-model.socket engine/speech-model.service)
 	install -d $(userunit)/sockets.target.wants
-	ln -sf ../speech-model.socket $(userunit)/sockets.target.wants/speech-model.socket
+	ln -sf ../shapebit-speech-model.socket $(userunit)/sockets.target.wants/shapebit-speech-model.socket

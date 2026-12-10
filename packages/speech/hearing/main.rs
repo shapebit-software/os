@@ -6,7 +6,7 @@
 // The engine writes it down with Parakeet, downloaded as an extra (extras/extra),
 // while the person speaks: each phrase when they pause, so the words so far come
 // phrase by phrase, a draft only ever shown. Parakeet tells its 25 languages
-// apart by itself. The engine is speech-model.service, which keeps Parakeet loaded
+// apart by itself. The engine is shapebit-speech-model.service, which keeps Parakeet loaded
 // between recordings as Settings says (engine.rs). At dictation's stop, it goes over the whole
 // recording once more (AGAIN_UP_TO), for the words that go in; so it does too should
 // the engine fail or fall behind. Without Parakeet, nothing can be written down, so

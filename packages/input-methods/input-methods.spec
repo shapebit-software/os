@@ -39,7 +39,7 @@ typed is sent to a server.
 
 %files
 %license LICENSES/MIT.txt
-%{_userunitdir}/input-methods.service
+%{_userunitdir}/shapebit-input-methods.service
 %{_userunitdir}/dbus-org.fcitx.Fcitx5.service
 %{_userunitdir}/graphical-session.target.wants/
 %{_prefix}/lib/environment.d/60-input-methods.conf

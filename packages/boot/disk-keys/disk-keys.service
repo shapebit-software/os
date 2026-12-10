@@ -14,4 +14,4 @@ Type=oneshot
 RemainAfterExit=yes
 # The user keyring, where systemd-cryptsetup keeps the key the person typed.
 KeyringMode=shared
-ExecStart=/usr/libexec/disk-keys
+ExecStart=/usr/libexec/shapebit/disk-keys

@@ -11,7 +11,7 @@ BuildArch:      noarch
 BuildRequires:  make
 # What every package's Makefile does alike (packages/plumbing).
 BuildRequires:  shapebit-plumbing-make
-# clipman keeps the last copy, which wl-paste hands it (clipboard.service).
+# clipman keeps the last copy, which wl-paste hands it (shapebit-clipboard.service).
 Requires:       clipman
 Requires:       wl-clipboard
 
@@ -28,5 +28,5 @@ application closes.
 
 %files
 %license LICENSES/MIT.txt
-%{_userunitdir}/clipboard.service
+%{_userunitdir}/shapebit-clipboard.service
 %{_userunitdir}/graphical-session.target.wants/

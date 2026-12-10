@@ -9,7 +9,7 @@
 //
 // Usage:
 //   speech-engine [--recorded] MODELS            one recording, on the standard input
-//   speech-engine --serve MODELS                 speech-model.service: one recording
+//   speech-engine --serve MODELS                 shapebit-speech-model.service: one recording
 //                                                 per connection on the socket systemd
 //                                                 passes, after a line of JSON,
 //                                                 {"recorded": bool}
@@ -137,7 +137,7 @@ fn loaded(models: &Path) -> Option<Models> {
 
 fn serve(models: &Path) -> ExitCode {
     let Some(listener) = plumbing::activation::listener() else {
-        eprintln!("speech-engine --serve: needs the socket from systemd (speech-model.socket)");
+        eprintln!("speech-engine --serve: needs the socket from systemd (shapebit-speech-model.socket)");
         return ExitCode::FAILURE;
     };
     let Some(models) = loaded(models) else {

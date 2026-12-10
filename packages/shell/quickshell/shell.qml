@@ -75,7 +75,7 @@ ShellRoot {
         SafeModeNotice {}
     }
 
-    // Alive, for systemd's watchdog (shell.service): from the thread that
+    // Alive, for systemd's watchdog (shapebit-shell.service): from the thread that
     // draws the shell, so a shell that stops answering misses it.
     Timer {
         interval: 5000
@@ -87,7 +87,7 @@ ShellRoot {
 
     // qs ipc call shell reload: reads every file again, also the modules it
     // imports from elsewhere, such as Themes, keeping the windows; how
-    // shell.service reloads (make sync). panel NAME opens a panel on the
+    // shapebit-shell.service reloads (make sync). panel NAME opens a panel on the
     // focused screen, as a shortcut does, and an empty name closes it;
     // settings SECTION opens Settings there, or with "" where it was, and
     // closeSettings closes it: for scripts, such as the simulator's shots

@@ -4,7 +4,7 @@
 # after the releases: placed by the installer, and replaced at the first start
 # of a release that carries another.
 # Usage: recovery-entry [ESP_MOUNTPOINT]   (the installer's backend gives the
-#        one it mounted; recovery-entry.service, none: the ESP systemd-boot
+#        one it mounted; shapebit-recovery-entry.service, none: the ESP systemd-boot
 #        started from)
 set -euo pipefail
 IMAGE=${IMAGE:-/usr/lib/shapebit/recovery/recovery.efi}

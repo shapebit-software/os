@@ -78,8 +78,8 @@ done <cargo-vendor.txt
 %license cargo-vendor.txt
 %license crates/*
 %{_libexecdir}/shapebit/extension-host
-%{_userunitdir}/extension-host.service
-%{_userunitdir}/graphical-session.target.wants/extension-host.service
+%{_userunitdir}/shapebit-extension-host.service
+%{_userunitdir}/graphical-session.target.wants/shapebit-extension-host.service
 %{_datadir}/shapebit/shell/userextensions/
 %{_datadir}/shapebit/shell/extensions/user-extensions.qml
 %{_datadir}/shapebit/translations/*/user-extensions.qm

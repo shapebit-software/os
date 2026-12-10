@@ -54,7 +54,7 @@ def check_for_update(sh):
     """What os-update finds, as "STATE VERSION"."""
 
     def run():
-        sh("systemctl start os-update@now.service")
+        sh("systemctl start shapebit-os-update@now.service")
         return sh("""jq -r '.state + " " + .version' /run/os-update/status.json""").rstrip("\n")
 
     return run

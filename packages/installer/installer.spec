@@ -107,8 +107,8 @@ done <cargo-vendor.txt
 %{_bindir}/installer
 %{_bindir}/installerctl
 %{_prefix}/lib/systemd/system-preset/50-installer.preset
-%{_unitdir}/installer-backend.service
-%{_unitdir}/installer.service
+%{_unitdir}/shapebit-installer-backend.service
+%{_unitdir}/shapebit-installer.service
 %{_sysusersdir}/installer.conf
 %{_libexecdir}/shapebit/installer-backend
 %{_datadir}/dbus-1/system.d/software.shapebit.Installer.conf

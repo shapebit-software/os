@@ -3,7 +3,7 @@
 # queue (downloads/downloads): installs apps from Flathub, or a browser, which
 # it makes their default; removes an app, with its data if asked, for
 # Settings > Apps (apps/shell/Apps.qml); or updates them all, for
-# app-update.timer.
+# shapebit-app-update.timer.
 # Usage: app install APP_ID...
 #        app install --browser chrome|chromium|firefox|epiphany
 #        app remove APP_ID [--delete-data]

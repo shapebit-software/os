@@ -86,7 +86,7 @@ impl Paths {
             messages: var("LC_MESSAGES").unwrap_or_default(),
             language: var("LANGUAGE").unwrap_or_default(),
             sandboxed: var("EXTENSION_SANDBOX").as_deref() != Some("none"),
-            unit: var("INVOCATION_ID").map(|_| "extension-host.service".into()),
+            unit: var("INVOCATION_ID").map(|_| "shapebit-extension-host.service".into()),
             hurry: if var("EXTENSION_HOST_FAST").is_some() { 100 } else { 1 },
         }
     }

@@ -10,7 +10,7 @@
 #        app-catalog details APP_ID
 #
 # refresh downloads Flathub's list of apps when there is none or it is old,
-# and reads it into the cache, so that searches answer at once: app-update.timer
+# and reads it into the cache, so that searches answer at once: shapebit-app-update.timer
 # runs it daily, and Settings > Apps only when there is no list yet. The others
 # never download: they read what there is.
 #

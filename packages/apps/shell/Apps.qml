@@ -64,7 +64,7 @@ Singleton {
         return installed.find(a => a.id === id) ?? null;
     }
 
-    // Settings > Apps has opened. The list of apps is app-update.timer's to
+    // Settings > Apps has opened. The list of apps is shapebit-app-update.timer's to
     // refresh; a search downloads it only if there is none yet (finder).
     function open() {
         lister.running = true;

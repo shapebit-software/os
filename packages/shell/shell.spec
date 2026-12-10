@@ -38,8 +38,8 @@ shortcuts, and the settings' store. See README.md.
 %license LICENSES/CC-BY-SA-4.0.txt
 %{_userunitdir}/graphical-session.target.wants/
 %{_bindir}/desktop-extensions
-%{_userunitdir}/shell.service
-%{_userunitdir}/shell-safe.service
+%{_userunitdir}/shapebit-shell.service
+%{_userunitdir}/shapebit-shell-safe.service
 %{_datadir}/shapebit/
 %{_datadir}/applications/settings.desktop
 %{_datadir}/icons/hicolor/scalable/apps/settings.svg

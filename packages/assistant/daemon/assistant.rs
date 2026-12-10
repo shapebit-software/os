@@ -278,7 +278,7 @@ impl Assistant {
         let changed = *s.seen.get(&id).unwrap_or(&sees) != sees;
         s.seen.insert(id, sees);
         if changed {
-            let unit = format!("llama-server@{}.service", models::text(&entry, "extra"));
+            let unit = format!("shapebit-llama-server@{}.service", models::text(&entry, "extra"));
             system::quietly(&["systemctl", "--user", "try-restart", &unit], Duration::from_secs(30));
         }
         changed

@@ -32,7 +32,7 @@ PanelWindow {
             id: text
 
             anchors.centerIn: parent
-            text: qsTr("Safe mode: the shell failed again and again, so only what it needs is on. Sign out and in, or run %1, to try again.").arg("systemctl --user restart shell")
+            text: qsTr("Safe mode: the shell failed again and again, so only what it needs is on. Sign out and in, or run %1, to try again.").arg("systemctl --user restart shapebit-shell")
             color: Theme.textOnDark
             font { family: Theme.font; pixelSize: Theme.fontSize(12) }
         }

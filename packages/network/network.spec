@@ -99,8 +99,8 @@ done <cargo-vendor.txt
 %license crates/*
 %{_libexecdir}/shapebit/
 %{_datadir}/shapebit/network/
-%{_unitdir}/firewall.service
-%{_unitdir}/firewall-ssh.service
+%{_unitdir}/shapebit-firewall.service
+%{_unitdir}/shapebit-firewall-ssh.service
 %{_unitdir}/chronyd.service.d/
 %{_prefix}/lib/systemd/system-preset/50-firewall.preset
 %{_prefix}/lib/systemd/resolved.conf.d/

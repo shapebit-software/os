@@ -65,8 +65,8 @@ default apps, and Distrobox's image.
 %files -f %{name}.lang
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
-%{_userunitdir}/app-update.service
-%{_userunitdir}/app-update.timer
+%{_userunitdir}/shapebit-app-update.service
+%{_userunitdir}/shapebit-app-update.timer
 %{_userunitdir}/timers.target.wants/
 %{_libexecdir}/shapebit/
 %{_datadir}/applications/shapebit-mimeapps.list

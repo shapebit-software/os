@@ -6,7 +6,7 @@ which the package installs in the shell's folder with
 [extension.qml](shell/extension.qml); Welcome, in the shell, offers the recommended
 apps. The work is done by
 [app-catalog](flatpak/app-catalog) and [app](flatpak/app), through the [downloads](../downloads/README.md)
-queue, and `app-update.timer` refreshes the catalogue and updates the apps
+queue, and `shapebit-app-update.timer` refreshes the catalogue and updates the apps
 daily, but not on a metered connection. The Default apps page sets each kind's types in the person's
 `mimeapps.list` with `gio mime` ([DefaultApps](shell/DefaultApps.qml));
 an app's page lists what the portals' permission store remembers for it

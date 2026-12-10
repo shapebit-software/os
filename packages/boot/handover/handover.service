@@ -8,7 +8,7 @@ After=systemd-pcrphase-initrd.service tpm2.target systemd-udevd.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/libexec/handover
+ExecStart=/usr/libexec/shapebit/handover
 # Its only trace: no journal outlives it.
 StandardOutput=journal+console
 StandardError=journal+console

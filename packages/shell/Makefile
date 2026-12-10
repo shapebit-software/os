@@ -12,9 +12,9 @@ install: install-translations ## Install into DESTDIR
 # Where extensions' packages put what they add (services/arrangement/Extensions.qml).
 	install -d $(data)/shell/extensions
 	install -Dm755 -t $(usr)/bin command/desktop-extensions
-	install -Dm644 -t $(userunit) shell.service shell-safe.service
+	$(call install-units,$(userunit),shell.service shell-safe.service)
 	install -d $(userunit)/graphical-session.target.wants
-	ln -sf ../shell.service $(userunit)/graphical-session.target.wants/shell.service
+	ln -sf ../shapebit-shell.service $(userunit)/graphical-session.target.wants/shapebit-shell.service
 	# Settings among the applications, named in each language as its window is.
 	install -Dm644 settings-entry/settings.desktop $(share)/applications/settings.desktop
 	install -Dm644 settings-entry/settings.svg $(share)/icons/hicolor/scalable/apps/settings.svg

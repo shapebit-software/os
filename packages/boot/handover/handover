@@ -9,7 +9,7 @@
 set -uo pipefail
 DISK=${DISK:-/dev/disk/by-partlabel/shapebit}
 VARS=${VARS:-/sys/firmware/efi/efivars}
-DISK_KEYS=${DISK_KEYS:-/usr/libexec/disk-keys}
+DISK_KEYS=${DISK_KEYS:-/usr/libexec/shapebit/disk-keys}
 GUID=4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
 
 # An EFI variable of systemd-boot's, its UTF-16 strings one per line: entry

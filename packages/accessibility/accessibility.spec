@@ -53,7 +53,7 @@ BuildRequires:  shapebit-plumbing
 BuildRequires:  rust-libc+default-devel
 # The plugin's Hyprland, exactly (keys/plugin.cpp).
 Requires:       hyprland = %{hyprland_version}
-# The screen reader and its voice (screen-reader.service).
+# The screen reader and its voice (shapebit-screen-reader.service).
 Requires:       orca
 Requires:       speech-dispatcher
 Requires:       speech-dispatcher-espeak-ng
@@ -127,7 +127,7 @@ done <cargo-vendor.txt
 %{_libdir}/shapebit/accessibility.so
 %{_datadir}/shapebit/accessibility/
 %{_datadir}/shapebit/compositor/shortcuts.d/accessibility.lua
-%{_userunitdir}/screen-reader.service
+%{_userunitdir}/shapebit-screen-reader.service
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt

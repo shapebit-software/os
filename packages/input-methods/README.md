@@ -15,7 +15,7 @@ the same list and which entry is active, over D-Bus
 of its own ([fcitx5.conf](fcitx5.conf), its settings for everyone), and all
 windows share its state, as they share the compositor's layout.
 
-- [input-methods.service](input-methods.service) runs it with the session,
+- [shapebit-input-methods.service](input-methods.service) runs it with the session,
   and starts it when a program first calls it: dbus-broker activates a name
   only through a unit, the alias `dbus-org.fcitx.Fcitx5.service`.
 - [environment.conf](environment.conf): Qt and GTK reach it through

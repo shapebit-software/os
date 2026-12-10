@@ -111,7 +111,7 @@ Singleton {
     Component.onCompleted: load()
     function load() {
         if (keepLoaded)
-            Quickshell.execDetached(["systemctl", "--user", "start", "--no-block", "speech-model.service"]);
+            Quickshell.execDetached(["systemctl", "--user", "start", "--no-block", "shapebit-speech-model.service"]);
     }
 
     function helper(): string {

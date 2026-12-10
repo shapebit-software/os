@@ -19,8 +19,8 @@ install: $(built) install-shell install-translations install-gettext ## Install 
 	install -Dm755 $(PROGRAMS)/assistant $(libexec)/assistant
 	install -Dm644 -t $(data)/assistant inference/models.json
 	install -Dm644 -t $(data)/assistant/skills $(wildcard skills/*.md)
-	install -Dm644 -t $(userunit) daemon/assistant.socket daemon/assistant.service inference/language-model@.socket \
-	  inference/language-model@.service inference/language-model-ready@.service inference/llama-server@.service
+	$(call install-units,$(userunit),daemon/assistant.socket daemon/assistant.service inference/language-model@.socket \
+	  inference/language-model@.service inference/language-model-ready@.service inference/llama-server@.service)
 	install -d $(userunit)/sockets.target.wants
-	ln -sf ../assistant.socket $(userunit)/sockets.target.wants/assistant.socket
+	ln -sf ../shapebit-assistant.socket $(userunit)/sockets.target.wants/shapebit-assistant.socket
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua

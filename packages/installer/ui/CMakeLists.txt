@@ -47,6 +47,6 @@ target_link_libraries(ui PUBLIC client Qt6::Quick Qt6::QuickControls2 PkgConfig:
 qt_add_executable(installer main.cpp)
 target_link_libraries(installer PRIVATE ui uiplugin)
 install(TARGETS installer)
-install(FILES ${PROJECT_SOURCE_DIR}/ui/installer.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES ${PROJECT_SOURCE_DIR}/ui/installer.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system RENAME shapebit-installer.service)
 # The unprivileged user that runs the UI.
 install(FILES ${PROJECT_SOURCE_DIR}/ui/installer.sysusers DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/sysusers.d RENAME installer.conf)

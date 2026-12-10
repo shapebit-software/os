@@ -3,7 +3,7 @@
 # says, and the shell starts it after sign-in when Settings loads it then.
 [Unit]
 Description=Speech model
-Requires=speech-model.socket
+Requires=shapebit-speech-model.socket
 ConditionPathIsDirectory=/var/lib/extras/parakeet
 
 [Service]

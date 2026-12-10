@@ -5,7 +5,7 @@
 # (downloads/shell/Downloads.qml), and the daily app updates (apps/flatpak/app-update.timer).
 # One job runs at a time, in a systemd user
 # service of its own, so it goes on if the shell stops; what a logout or
-# restart stopped starts again with the next session (downloads.service).
+# restart stopped starts again with the next session (shapebit-downloads.service).
 #
 # Usage: downloads add KIND ACTION TARGET NAME [--delete-data]
 #        downloads cancel KEY... | downloads clear | downloads run

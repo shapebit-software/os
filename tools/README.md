@@ -224,7 +224,7 @@ sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=usb
 Then `make sync` refreshes the running services of the features that
 changed and of the features that require them (their specs): each one
 reloads, if its unit says how (`ExecReload=`), or else restarts. The shell
-reloads its files in place (`shell.service`), the compositor its
+reloads its files in place (`shapebit-shell.service`), the compositor its
 configuration (a drop-in for UWSM's `wayland-wm@.service`). A service that a
 feature only extends with a drop-in, such as the login screen or
 systemd-homed, only reloads, as restarting it would end people's sessions; a

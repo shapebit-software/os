@@ -19,7 +19,7 @@ QML_ERROR = re.compile(r"ReferenceError|TypeError|is not a type|is not installed
 
 
 def shell_loaded_without_errors():
-    log = sut.as_owner("journalctl --user -b -u shell.service --no-pager -o cat", False)
+    log = sut.as_owner("journalctl --user -b -u shapebit-shell.service --no-pager -o cat", False)
     errors = [line for line in log.splitlines() if QML_ERROR.search(line)]
     assert not errors, "the shell logged QML errors:\n" + "\n".join(errors)
 

@@ -6,7 +6,7 @@ The one queue of everything the desktop downloads and installs: the package
 Everything goes through [downloads](downloads): the browser and apps from
 Welcome, installs and removals in Settings > Apps, extras, and the daily app
 updates. One job runs at a time, outside the shell, so it goes on if the
-shell restarts; `downloads.service` resumes what a logout stopped at the next
+shell restarts; `shapebit-downloads.service` resumes what a logout stopped at the next
 sign-in, and a download goes on where it stopped. Its QML,
 [queue](shell/), the module `qs.downloads` and a shell extension
 ([extension.qml](shell/extension.qml)), only shows the queue, from

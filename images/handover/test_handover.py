@@ -94,5 +94,5 @@ def test_handovers_move_the_slot_and_the_release_starts_after(machine, handovers
     [after] = tpm2(machine)
     assert after == before and slot_key(after) == release_key
     assert "TPM2 token unlocks volume" in machine.run("journalctl -b -o cat -u systemd-cryptsetup@root.service")
-    assert "earlier PCR keys" in machine.run("journalctl -b -o cat -u disk-keys.service")
+    assert "earlier PCR keys" in machine.run("journalctl -b -o cat -u shapebit-disk-keys.service")
     os_update(machine, "os_update.Bootc(sys.stderr).drop_handovers()\n")

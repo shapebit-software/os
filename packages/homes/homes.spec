@@ -32,8 +32,8 @@ system keeps its reserve (home-sizes).
 %{_prefix}/lib/systemd/homed.conf.d/
 %{_unitdir}/systemd-homed.service.d/
 %{_unitdir}/user@.service.d/10-home-sizes.conf
-%{_unitdir}/home-sizes.service
-%{_unitdir}/home-sizes.timer
+%{_unitdir}/shapebit-home-sizes.service
+%{_unitdir}/shapebit-home-sizes.timer
 %{_prefix}/lib/systemd/system-preset/50-home-sizes.preset
 %{_prefix}/lib/systemd/system-preset/50-homes.preset
 %{_libexecdir}/shapebit/home-sizes

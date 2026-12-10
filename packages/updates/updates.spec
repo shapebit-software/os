@@ -60,9 +60,9 @@ restart into a new version, the shell extension qs.updates.
 %license LICENSES/GPL-3.0-or-later.txt
 %license LICENSES/MIT.txt
 %{_prefix}/lib/systemd/system-preset/50-os-update.preset
-%{_unitdir}/os-update.timer
-%{_unitdir}/os-update@.service
-%{_unitdir}/os-rollback.service
+%{_unitdir}/shapebit-os-update.timer
+%{_unitdir}/shapebit-os-update@.service
+%{_unitdir}/shapebit-os-rollback.service
 %{_prefix}/lib/tmpfiles.d/os-update.conf
 %{_libexecdir}/shapebit/os-update
 %{_datadir}/shapebit/os-update/

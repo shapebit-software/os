@@ -3,17 +3,17 @@
 os-update, its timer, who may run it, and the update metadata's root it trusts:
 the package `shapebit-updates`.
 
-`os-update.timer` runs `os-update`
+`shapebit-os-update.timer` runs `os-update`
 ([os-update](updater/os-update)) soon after
 boot and every 6 hours, except on metered connections; Settings' **Check
-now** starts `os-update@now.service`, which a polkit rule lets the person at
+now** starts `shapebit-os-update@now.service`, which a polkit rule lets the person at
 the computer start. It downloads and stages the release that the update
 metadata names ([Update metadata](#update-metadata)), never restarts, and
 writes its state for the shell to `/run/os-update/status.json`.
 
 Rules: an update never restarts the computer or ends a session; it is
 installed at the next restart or shutdown, and the previous release stays
-installed: Settings > Updates > **Go back** starts `os-rollback.service`
+installed: Settings > Updates > **Go back** starts `shapebit-os-rollback.service`
 (`os-update rollback`, `bootc rollback`), which asks for an administrator,
 and which the metadata may refuse,
 and the previous release starts at the next restart. The TPM unlocks the new release without

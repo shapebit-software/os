@@ -39,10 +39,10 @@ def test_the_images_os_release_never_counts(tmp_path):
 
 
 def test_a_features_units_are_its_own_and_those_it_extends_templates_matching_instances(tmp_path):
-    tree = feature(tmp_path, "speech", {"usr/lib/systemd/user/speech-model.service": "",
+    tree = feature(tmp_path, "speech", {"usr/lib/systemd/user/shapebit-speech-model.service": "",
                                         "usr/lib/systemd/user/speech@.service": "",
                                         "usr/lib/systemd/system/sddm.service.d/10-a.conf": ""})
-    assert apply.units(tree, "user", "service") == ["speech-model.service", "speech@*.service"]
+    assert apply.units(tree, "user", "service") == ["shapebit-speech-model.service", "speech@*.service"]
     assert apply.units(tree, "system", "service.d") == ["sddm.service"]
     assert apply.units(tree, "system", "service") == []
 
@@ -56,7 +56,7 @@ def test_the_features_that_require_a_changed_one_are_refreshed_too(tmp_path):
 
 def test_the_simulator_runs_the_user_units_reload_commands(tmp_path):
     tree = feature(tmp_path, "shell", {
-        "usr/lib/systemd/user/shell.service": "[Service]\nExecStart=qs\nExecReload=-qs ipc call shell reload\n",
+        "usr/lib/systemd/user/shapebit-shell.service": "[Service]\nExecStart=qs\nExecReload=-qs ipc call shell reload\n",
         "usr/lib/systemd/user/foot.service.d/10-a.conf": "[Service]\nExecReload=+kill -USR1 $MAINPID\n"})
     assert apply.reload_commands(tree) == ["kill -USR1 $MAINPID", "qs ipc call shell reload"]
 

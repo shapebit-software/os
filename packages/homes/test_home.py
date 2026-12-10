@@ -104,7 +104,7 @@ def test_home_image_is_in_people(sh, home):
 
 def test_homes_share_the_disk_on_a_timer(sh):
     # home-sizes resizes the signed-in homes (README.md#storage).
-    assert sh("systemctl is-enabled home-sizes.timer").strip() == "enabled"
+    assert sh("systemctl is-enabled shapebit-home-sizes.timer").strip() == "enabled"
 
 
 def test_home_user_resolves_through_nss(sh, home):
@@ -134,9 +134,9 @@ def test_session_reaches_graphical_session_target(session, wait_until):
 
 def test_session_runs_the_shell_as_its_unit(session, wait_until):
     # Which make sync reloads in place (tools/dev/sync/apply.py).
-    assert wait_until(lambda: session.unit_active("shell.service"), timeout=20)
+    assert wait_until(lambda: session.unit_active("shapebit-shell.service"), timeout=20)
     shell = session.host.run(f"pgrep -u {USER} -x qs").stdout.split()[0]
-    assert "/shell.service" in session.host.file(f"/proc/{shell}/cgroup").content_string
+    assert "/shapebit-shell.service" in session.host.file(f"/proc/{shell}/cgroup").content_string
 
 
 def test_session_starts_xdg_autostart_applications(session, wait_until):
@@ -203,8 +203,8 @@ def test_session_keeps_copied_text(session):
 
 
 @pytest.mark.parametrize(
-    "unit", ["pipewire.service", "wireplumber.service", "pipewire-pulse.socket", "app-update.timer", "assistant.socket",
-             "speech-model.socket"]
+    "unit", ["pipewire.service", "wireplumber.service", "pipewire-pulse.socket", "shapebit-app-update.timer", "shapebit-assistant.socket",
+             "shapebit-speech-model.socket"]
 )
 def test_session_unit_is_active(session, unit, wait_until):
     assert wait_until(lambda: session.unit_active(unit))
@@ -213,7 +213,7 @@ def test_session_unit_is_active(session, unit, wait_until):
 def test_session_goes_on_with_unfinished_downloads(session, wait_until):
     # It ran at sign-in and, with nothing queued, ended at once and well.
     def ran():
-        show = session.host.run(f"systemctl --user -M {USER}@ show downloads.service -p ExecMainStartTimestampMonotonic -p Result")
+        show = session.host.run(f"systemctl --user -M {USER}@ show shapebit-downloads.service -p ExecMainStartTimestampMonotonic -p Result")
         values = dict(line.split("=", 1) for line in show.stdout.split())
         return values.get("ExecMainStartTimestampMonotonic", "0") != "0" and values.get("Result") == "success"
 
@@ -223,7 +223,7 @@ def test_session_goes_on_with_unfinished_downloads(session, wait_until):
 def test_session_starts_the_assistant_for_the_shell(session, wait_until):
     # The shell connects from the start, which starts the service; it answers
     # with its model, which isn't downloaded yet.
-    assert wait_until(lambda: session.unit_active("assistant.service"))
+    assert wait_until(lambda: session.unit_active("shapebit-assistant.service"))
     hello = session.host.run(
         f"setpriv --reuid={USER} --regid={USER} --init-groups python3 -c '"
         "import json, socket; s = socket.socket(socket.AF_UNIX); "

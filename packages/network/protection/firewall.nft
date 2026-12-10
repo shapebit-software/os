@@ -2,7 +2,7 @@
 # to its own connections pass, and what IPv6 needs to work on a network:
 # neighbour and router discovery, and DHCPv6's replies, which answer a
 # multicast request and so are not replies to the firewall's tracking. Ports
-# opened later, as a test machine's SSH (firewall-ssh.service), go in @open.
+# opened later, as a test machine's SSH (shapebit-firewall-ssh.service), go in @open.
 # ICMP's errors about the computer's own traffic pass as related; pings and
 # mDNS do not.
 table inet firewall

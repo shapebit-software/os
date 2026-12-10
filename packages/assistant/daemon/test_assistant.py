@@ -680,7 +680,7 @@ def test_a_local_models_server_restarts_when_its_vision_comes(tmp_path):
         (tmp_path / "extras" / "gemma-vision" / "mmproj.gguf").write_bytes(b"")
         made.client.send(op="models")
         made.client.wait(lambda e: e["event"] == "status" and e["model"]["sees"] is True)
-        assert "systemctl --user try-restart llama-server@gemma.service" in made.commands()
+        assert "systemctl --user try-restart shapebit-llama-server@gemma.service" in made.commands()
     finally:
         made.stop()
         made.model.close()
@@ -723,15 +723,15 @@ def test_a_local_model_is_kept_loaded_after_the_start_or_loads_when_used(tmp_pat
     made.start()
     try:
         assert made.state["loading"] == "ready"
-        wait_for(lambda: "systemctl --user start --no-block language-model-ready@gemma.service" in made.commands())
-        assert "systemctl --user stop --no-block language-model-ready@other.service" in made.commands()
+        wait_for(lambda: "systemctl --user start --no-block shapebit-language-model-ready@gemma.service" in made.commands())
+        assert "systemctl --user stop --no-block shapebit-language-model-ready@other.service" in made.commands()
         made.client.send(op="loading", mode="used")
         made.client.wait(lambda e: e["event"] == "settings" and e["loading"] == "used")
-        wait_for(lambda: made.commands()[-1] == "systemctl --user stop --no-block language-model-ready@gemma.service language-model-ready@other.service")
+        wait_for(lambda: made.commands()[-1] == "systemctl --user stop --no-block shapebit-language-model-ready@gemma.service shapebit-language-model-ready@other.service")
         assert made.settings()["loading"] == "used"
         made.client.send(op="loading", mode="ready")
         made.client.send(op="model", id="other")
-        wait_for(lambda: made.commands()[-1] == "systemctl --user start --no-block language-model-ready@other.service")
+        wait_for(lambda: made.commands()[-1] == "systemctl --user start --no-block shapebit-language-model-ready@other.service")
     finally:
         made.stop()
         made.model.close()

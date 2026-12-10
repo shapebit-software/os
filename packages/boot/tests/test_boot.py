@@ -121,7 +121,7 @@ def test_the_initrd_holds_only_what_starts_from_the_local_disk(sh):
 
 
 def test_disk_keys_ran_in_the_initrd(sh):
-    assert "Finished disk-keys.service" in sh("journalctl -b -o cat -u disk-keys.service")
+    assert "Finished shapebit-disk-keys.service" in sh("journalctl -b -o cat -u shapebit-disk-keys.service")
 
 
 def test_recovery_key_is_enrolled(sh):
