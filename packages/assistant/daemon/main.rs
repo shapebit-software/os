@@ -76,11 +76,13 @@ mod apis;
 mod assistant;
 #[path = "../models/chatgpt.rs"]
 mod chatgpt;
+mod conversations;
 #[path = "../actions/html.rs"]
 mod html;
 mod http;
 #[path = "../models/models.rs"]
 mod models;
+mod online;
 mod prompt;
 #[path = "../models/providers.rs"]
 mod providers;

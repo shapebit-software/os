@@ -1,6 +1,7 @@
 // The assistant's state, and what the shell asks of it (main.rs tells the
 // protocol). One lock holds it all, as one request is worked on at a time
-// (work.rs); what is said to the shell goes out under it, in order.
+// (work.rs); what is said to the shell goes out under it, in order. Online
+// models are in online.rs; the conversations kept, in conversations.rs.
 
 use std::collections::{HashMap, VecDeque};
 use std::io::Write;
@@ -13,6 +14,7 @@ use serde_json::{Map, Value, json};
 
 use crate::actions::{self, Context, GROUPS, Undo};
 use crate::chatgpt::{self, SignIn};
+use crate::conversations::{purge, settle};
 use crate::http::Stopper;
 use crate::models;
 use crate::prompt::{self, title_of, told_context};
@@ -20,9 +22,6 @@ use crate::providers;
 use crate::skills;
 use crate::system::{self, first, home, new_id, now, read_json, write_json};
 use crate::translations::tr;
-
-// How long a deleted conversation can be restored, in seconds.
-const RESTORE: f64 = 60.0;
 
 fn folder(variable: &str, fallback: &str) -> PathBuf {
     system::env(variable)
@@ -67,8 +66,8 @@ pub struct State {
     /// Whether the model read pictures when last looked at, by model id.
     seen: HashMap<String, bool>,
     /// The ChatGPT account signed in, {email}, and a sign-in under way.
-    account: Option<Value>,
-    signin: Option<SignIn>,
+    pub account: Option<Value>,
+    pub signin: Option<SignIn>,
     /// How to undo what each card did.
     pub undo: HashMap<String, Undo>,
     /// The last message of the request under way: its replies and cards go
@@ -83,7 +82,7 @@ pub struct Assistant {
 }
 
 /// A JSON value as Python's str() writes it, for what the shell sends.
-fn string(value: Option<&Value>) -> String {
+pub(crate) fn string(value: Option<&Value>) -> String {
     match value {
         None => String::new(),
         Some(Value::String(text)) => text.clone(),
@@ -92,7 +91,7 @@ fn string(value: Option<&Value>) -> String {
     }
 }
 
-fn event(name: &str, fields: Value) -> Value {
+pub(crate) fn event(name: &str, fields: Value) -> Value {
     let mut said = Map::new();
     said.insert("event".into(), json!(name));
     if let Value::Object(fields) = fields {
@@ -226,7 +225,7 @@ impl Assistant {
         }
     }
 
-    fn save_settings(&self, s: &State) {
+    pub(crate) fn save_settings(&self, s: &State) {
         let _ = write_json(
             &config().join("settings.json"),
             &Value::Object(s.settings.clone()),
@@ -251,29 +250,6 @@ impl Assistant {
     }
 
     // Telling the shell.
-
-    fn summaries(&self, s: &State) -> Vec<Value> {
-        let mut listed: Vec<Value> = s
-            .conversations
-            .values()
-            .filter(|c| c.get("ephemeral") != Some(&json!(true)))
-            .map(|c| {
-                let said: Vec<&Value> = c["messages"]
-                    .as_array()
-                    .into_iter()
-                    .flatten()
-                    .filter(|m| matches!(text(m, "role"), "user" | "assistant") && !text(m, "text").is_empty())
-                    .collect();
-                let snippet = said.last().map_or(String::new(), |m| first(text(m, "text"), 120));
-                json!({"id": c["id"], "title": c["title"], "updated": c["updated"], "snippet": snippet})
-            })
-            .collect();
-        listed.sort_by(|a, b| {
-            let updated = |v: &Value| v["updated"].as_f64().unwrap_or(0.0);
-            updated(b).partial_cmp(&updated(a)).unwrap_or(std::cmp::Ordering::Equal)
-        });
-        listed
-    }
 
     pub fn tell_conversations(&self, s: &mut State) {
         let listed = self.summaries(s);
@@ -341,7 +317,7 @@ impl Assistant {
                "providers": providers::describe(), "chatgpt": s.account, "tools": tools})
     }
 
-    fn tell_settings(&self, s: &mut State) {
+    pub(crate) fn tell_settings(&self, s: &mut State) {
         let fields = self.settings_fields(s);
         self.emit(s, "settings", fields);
     }
@@ -377,7 +353,7 @@ impl Assistant {
     }
 
     /// In a new thread, as what it does takes time.
-    fn later(self: &Arc<Self>, work: impl FnOnce(&Arc<Assistant>) + Send + 'static) {
+    pub(crate) fn later(self: &Arc<Self>, work: impl FnOnce(&Arc<Assistant>) + Send + 'static) {
         let me = self.clone();
         std::thread::spawn(move || work(&me));
     }
@@ -530,45 +506,10 @@ impl Assistant {
                 }
                 self.tell_settings(s);
             }
-            "provider-models" => {
-                let provider = string(field("provider"));
-                if !providers::providers().contains_key(&provider) {
-                    return Some(event(
-                        "provider-models",
-                        json!({"provider": field("provider"), "error": tr("This provider is not supported.")}),
-                    ));
-                }
-                let key = field("key").and_then(Value::as_str).unwrap_or("").to_string();
-                self.later(move |me| me.list_provider(&provider, &key));
-            }
+            "provider-models" => return self.provider_models(request),
             "add-model" => return Some(self.add_model(s, request)),
             "remove-model" => self.remove_model(s, &string(field("id"))),
-            "chatgpt-sign-in" | "chatgpt-sign-out" => {
-                if !providers::providers().contains_key("chatgpt") {
-                    return Some(event(
-                        "chatgpt",
-                        json!({"error": tr("This provider is not supported.")}),
-                    ));
-                }
-                if op == "chatgpt-sign-out" {
-                    self.later(|me| me.sign_out());
-                    return None;
-                }
-                if let Some(signin) = s.signin.take() {
-                    signin.cancel();
-                }
-                let me = self.clone();
-                return Some(
-                    match SignIn::new(Box::new(move |state, error| me.signed_in(state, error))) {
-                        Ok(signin) => {
-                            let url = signin.url.clone();
-                            s.signin = Some(signin);
-                            event("chatgpt", json!({"url": url}))
-                        }
-                        Err(error) => event("chatgpt", json!({"error": error})),
-                    },
-                );
-            }
+            "chatgpt-sign-in" | "chatgpt-sign-out" => return self.chatgpt(s, op),
             _ => {
                 let named = request.get("op").map_or("None".to_string(), |op| string(Some(op)));
                 return Some(event("error", json!({"text": format!("Unknown op {named}.")})));
@@ -577,129 +518,7 @@ impl Assistant {
         None
     }
 
-    // Online models.
-
-    fn list_provider(&self, provider: &str, key: &str) {
-        let listed = (|| {
-            let credential = if provider == "chatgpt" {
-                chatgpt::access_token()?
-            } else {
-                Some(key.trim().to_string())
-                    .filter(|k| !k.is_empty())
-                    .or_else(|| providers::secret(provider))
-                    .ok_or_else(|| tr("Enter the API key."))?
-            };
-            providers::list_models(provider, &credential)
-        })();
-        let mut s = self.lock();
-        match listed {
-            Ok(found) => self.emit(
-                &mut s,
-                "provider-models",
-                json!({"provider": provider, "models": found}),
-            ),
-            Err(error) => self.emit(&mut s, "provider-models", json!({"provider": provider, "error": error})),
-        }
-    }
-
-    fn add_model(self: &Arc<Self>, s: &mut State, request: &Map<String, Value>) -> Value {
-        let provider = string(request.get("provider"));
-        let model = request
-            .get("model")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .trim()
-            .to_string();
-        if !providers::providers().contains_key(&provider) || model.is_empty() {
-            return event("model-added", json!({"error": tr("Choose a provider and a model.")}));
-        }
-        let key = request
-            .get("key")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .trim()
-            .to_string();
-        let ready = if provider == "chatgpt" {
-            if s.account.is_some() {
-                Ok(())
-            } else {
-                Err(tr("Continue with ChatGPT first."))
-            }
-        } else if !key.is_empty() {
-            providers::keep_key(&provider, &key)
-        } else if providers::secret(&provider).is_none() {
-            Err(tr("Enter the API key."))
-        } else {
-            Ok(())
-        };
-        if let Err(error) = ready {
-            return event("model-added", json!({"error": error}));
-        }
-        let name = first(request.get("name").and_then(Value::as_str).unwrap_or("").trim(), 60);
-        let entry = providers::entry(&provider, &model, &name);
-        let id = models::text(&entry, "id").to_string();
-        let mut kept: Vec<Value> = models::own()
-            .into_iter()
-            .filter(|e| models::text(e, "id") != id)
-            .collect();
-        kept.push(entry);
-        models::save_own(&kept);
-        s.settings.insert("model".into(), json!(id));
-        self.save_settings(s);
-        self.tell_settings(s);
-        self.tell_status(s);
-        self.later(|me| me.apply_loading());
-        event("model-added", json!({"id": id}))
-    }
-
-    fn remove_model(self: &Arc<Self>, s: &mut State, id: &str) {
-        let mut kept = models::own();
-        let Some(at) = kept.iter().position(|e| models::text(e, "id") == id) else {
-            return;
-        };
-        let gone = kept.remove(at);
-        models::save_own(&kept);
-        let provider = models::text(&gone, "provider");
-        let by_key = providers::providers().get(provider).is_some_and(|p| p["auth"] == "key");
-        if by_key && !kept.iter().any(|e| models::text(e, "provider") == provider) {
-            providers::forget(provider);
-        }
-        if s.settings.get("model").and_then(Value::as_str) == Some(id) {
-            s.settings.insert("model".into(), json!(""));
-            self.save_settings(s);
-        }
-        self.tell_settings(s);
-        self.tell_status(s);
-        self.later(|me| me.apply_loading());
-    }
-
-    fn signed_in(&self, state: &str, error: Option<String>) {
-        let account = chatgpt::account();
-        let mut s = self.lock();
-        s.account = account;
-        if s.signin.as_ref().is_some_and(|signin| signin.state == state) {
-            s.signin = None;
-        }
-        let signed = s.account.is_some();
-        self.emit(&mut s, "chatgpt", json!({"signedIn": signed, "error": error}));
-        self.tell_settings(&mut s);
-    }
-
-    fn sign_out(self: &Arc<Self>) {
-        let warning = chatgpt::sign_out();
-        let mut s = self.lock();
-        s.account = None;
-        for entry in models::own()
-            .iter()
-            .filter(|e| models::text(e, "provider") == "chatgpt")
-        {
-            self.remove_model(&mut s, models::text(entry, "id"));
-        }
-        self.emit(&mut s, "chatgpt", json!({"signedIn": false, "error": warning}));
-        self.tell_settings(&mut s);
-    }
-
-    // Conversations.
+    // Requests, and what is done on their cards.
 
     fn send(&self, s: &mut State, request: &Map<String, Value>) -> Option<Value> {
         let said = string(request.get("text")).trim().to_string();
@@ -796,92 +615,6 @@ impl Assistant {
         let message = text(find_card(s, card).unwrap().1, "id").to_string();
         self.tell_message(s, &conversation, &message);
     }
-
-    /// An ephemeral conversation, gone with what it waited on; the activity
-    /// log keeps what was done.
-    fn forget(&self, s: &mut State, id: &str) {
-        if s.conversations
-            .get(id)
-            .is_none_or(|c| c.get("ephemeral") != Some(&json!(true)))
-        {
-            return;
-        }
-        s.conversations.shift_remove(id);
-        s.queue.retain(|(c, _)| c != id);
-        if s.current.as_ref().is_some_and(|(c, _)| c == id) {
-            self.stop(s);
-        }
-        self.tell_status(s);
-    }
-
-    fn delete(&self, s: &mut State, id: &str) {
-        let Some(conversation) = s.conversations.shift_remove(id) else {
-            return;
-        };
-        s.queue.retain(|(c, _)| c != id);
-        if s.current.as_ref().is_some_and(|(c, _)| c == id) {
-            self.stop(s);
-        }
-        purge();
-        let deleted = data().join("deleted");
-        let _ = std::fs::create_dir_all(&deleted);
-        let path = data().join("conversations").join(format!("{id}.json"));
-        if path.exists() {
-            let moved = deleted.join(format!("{id}.json"));
-            if std::fs::rename(&path, &moved).is_ok() {
-                if let Ok(file) = std::fs::File::options().write(true).open(&moved) {
-                    let _ = file.set_modified(std::time::SystemTime::now());
-                }
-            }
-        }
-        self.emit(s, "deleted", json!({"id": id, "title": conversation["title"]}));
-        self.tell_conversations(s);
-        self.tell_status(s);
-    }
-
-    fn restore(&self, s: &mut State, id: &str) {
-        let path = data().join("deleted").join(format!("{id}.json"));
-        let Some(mut conversation) = read_json(&path).filter(|c| text(c, "id") == id && !id.is_empty()) else {
-            return;
-        };
-        settle(&mut conversation);
-        self.save(&conversation);
-        s.conversations.insert(id.to_string(), conversation);
-        let _ = std::fs::remove_file(path);
-        self.tell_conversations(s);
-    }
-
-    fn search(&self, s: &State, query: &str) -> Vec<Value> {
-        let wanted = query.trim().to_lowercase();
-        self.summaries(s)
-            .into_iter()
-            .filter(|summary| {
-                wanted.is_empty()
-                    || text(summary, "title").to_lowercase().contains(&wanted)
-                    || s.conversations[text(summary, "id")]["messages"]
-                        .as_array()
-                        .into_iter()
-                        .flatten()
-                        .any(|m| string(m.get("text")).to_lowercase().contains(&wanted))
-            })
-            .map(|summary| summary["id"].clone())
-            .collect()
-    }
-}
-
-/// What a stop of the service ended: nothing is left under way.
-fn settle(conversation: &mut Value) {
-    for message in conversation["messages"].as_array_mut().into_iter().flatten() {
-        match text(message, "state") {
-            "queued" | "thinking" | "starting" | "answering" => message["state"] = json!("stopped"),
-            "proposed" | "running" => message["state"] = json!("cancelled"),
-            _ => {}
-        }
-        if let Some(fields) = message.as_object_mut() {
-            fields.remove("undoable");
-            fields.remove("images");
-        }
-    }
 }
 
 /// The activity log, without what is older than its days.
@@ -907,24 +640,6 @@ fn prune_activity(s: &State) {
         .map(|line| format!("{line}\n"))
         .collect();
     let _ = std::fs::write(path, kept);
-}
-
-/// Deleted conversations past the time to restore them.
-fn purge() {
-    let Ok(entries) = std::fs::read_dir(data().join("deleted")) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        let old = entry
-            .metadata()
-            .and_then(|m| m.modified())
-            .ok()
-            .and_then(|m| m.elapsed().ok())
-            .is_some_and(|age| age.as_secs_f64() > RESTORE);
-        if old && entry.path().extension().is_some_and(|e| e == "json") {
-            let _ = std::fs::remove_file(entry.path());
-        }
-    }
 }
 
 pub fn messages_mut<'a>(s: &'a mut State, conversation: &str) -> Option<&'a mut Vec<Value>> {
