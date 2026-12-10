@@ -23,7 +23,7 @@ Column {
             readonly property bool current: modelData.id === Assistant.model?.id
             readonly property string where: modelData.where === "local"
                 ? (modelData.ready ? "on this computer" : "not downloaded")
-                : `${Assistant.providers[modelData.provider]?.name ?? "online"}${modelData.provider === "chatgpt" ? " plan" : ""} · online`
+                : `${AssistantProviders.providers[modelData.provider]?.name ?? "online"}${modelData.provider === "chatgpt" ? " plan" : ""} · online`
 
             width: list.width
             height: 30

@@ -13,34 +13,34 @@ Column {
 
     // The form for adding a model from the registered providers.
     property bool adding
-    property string provider: Object.keys(Assistant.providers)[0] ?? ""
+    property string provider: Object.keys(AssistantProviders.providers)[0] ?? ""
     property string chosen
     readonly property string listing: provider
-    readonly property var listed: Assistant.providerModels[listing] ?? null
-    readonly property bool byPlan: (Assistant.providers[listing]?.auth ?? "plan") === "plan"
+    readonly property var listed: AssistantProviders.providerModels[listing] ?? null
+    readonly property bool byPlan: (AssistantProviders.providers[listing]?.auth ?? "plan") === "plan"
 
     function start() {
-        if (!Object.keys(Assistant.providers).length)
+        if (!Object.keys(AssistantProviders.providers).length)
             return;
         adding = true;
         chosen = "";
         keyField.text = "";
         nameField.text = "";
-        Assistant.addError = "";
-        if (byPlan && Assistant.chatgpt)
-            Assistant.listProvider("chatgpt", "");
+        AssistantProviders.addError = "";
+        if (byPlan && AssistantProviders.chatgpt)
+            AssistantProviders.listProvider("chatgpt", "");
     }
 
     function find() {
         chosen = "";
-        Assistant.listProvider(listing, byPlan ? "" : keyField.text);
+        AssistantProviders.listProvider(listing, byPlan ? "" : keyField.text);
     }
 
     function describe(model: var): string {
         if (model.where === "local")
             return model.ready ? qsTr("On this computer · nothing you ask leaves it")
                 : qsTr("On this computer · not downloaded yet: download it in Settings > Assistant");
-        const provider = Assistant.providers[model.provider];
+        const provider = AssistantProviders.providers[model.provider];
         return [provider?.name ?? qsTr("Online"), provider?.auth === "plan" ? qsTr("your ChatGPT plan") : qsTr("your API key"), model.model].filter(t => t).join(" · ");
     }
 
@@ -48,20 +48,20 @@ Column {
 
     onListingChanged: {
         chosen = "";
-        if (adding && byPlan && Assistant.chatgpt)
-            Assistant.listProvider("chatgpt", "");
+        if (adding && byPlan && AssistantProviders.chatgpt)
+            AssistantProviders.listProvider("chatgpt", "");
     }
 
     Connections {
-        target: Assistant
+        target: AssistantProviders
 
         function onModelAdded() {
             page.adding = false;
         }
 
         function onChatgptChanged() {
-            if (page.adding && page.byPlan && Assistant.chatgpt)
-                Assistant.listProvider("chatgpt", "");
+            if (page.adding && page.byPlan && AssistantProviders.chatgpt)
+                AssistantProviders.listProvider("chatgpt", "");
         }
     }
 
@@ -76,7 +76,7 @@ Column {
         width: page.width
         wrapMode: Text.Wrap
         text: qsTr("The assistant answers with one model at a time: choose it here, or in the assistant. Gemma runs on this computer.")
-            + " " + (Object.keys(Assistant.providers).length
+            + " " + (Object.keys(AssistantProviders.providers).length
                 ? qsTr("An online model gets what you ask, and what the assistant reads for it, on its provider's servers, under your account there.")
                 : qsTr("No online AI provider is enabled."))
         color: Theme.textMuted
@@ -163,7 +163,7 @@ Column {
                         visible: row.modelData.own
                         text: qsTr("Remove")
                         color: Theme.dangerInk
-                        onTapped: Assistant.removeModel(row.modelData.id)
+                        onTapped: AssistantProviders.removeModel(row.modelData.id)
                     }
                 }
             }
@@ -173,7 +173,7 @@ Column {
     // The ChatGPT account, while signed in: OpenAI asks that people see the
     // plan is used, and where to manage its usage.
     SettingsList {
-        visible: Assistant.providers.chatgpt !== undefined && Assistant.chatgpt !== null
+        visible: AssistantProviders.providers.chatgpt !== undefined && AssistantProviders.chatgpt !== null
 
         Item {
             width: parent.width
@@ -190,7 +190,7 @@ Column {
                 Text {
                     width: parent.width
                     elide: Text.ElideRight
-                    text: qsTr("ChatGPT · %1").arg(Assistant.chatgpt?.email || qsTr("signed in"))
+                    text: qsTr("ChatGPT · %1").arg(AssistantProviders.chatgpt?.email || qsTr("signed in"))
                     color: Theme.textStrong
                     font { family: Theme.font; pixelSize: Theme.fontSize(13); weight: Font.Medium }
                 }
@@ -209,19 +209,19 @@ Column {
 
                 SettingsLink {
                     text: qsTr("Manage usage")
-                    onTapped: Qt.openUrlExternally(Assistant.providers.chatgpt?.usage ?? "https://chatgpt.com/settings/usage")
+                    onTapped: Qt.openUrlExternally(AssistantProviders.providers.chatgpt?.usage ?? "https://chatgpt.com/settings/usage")
                 }
                 SettingsLink {
                     text: qsTr("Sign out")
                     color: Theme.dangerInk
-                    onTapped: Assistant.signOutChatgpt()
+                    onTapped: AssistantProviders.signOutChatgpt()
                 }
             }
         }
     }
 
     Item {
-        visible: Object.keys(Assistant.providers).length > 0
+        visible: Object.keys(AssistantProviders.providers).length > 0
         width: page.width
         height: 34
 
@@ -241,7 +241,7 @@ Column {
 
     // Adding one: the provider, how to sign in, the model, and its name.
     SettingsList {
-        visible: page.adding && Object.keys(Assistant.providers).length > 0
+        visible: page.adding && Object.keys(AssistantProviders.providers).length > 0
 
         Column {
             width: parent.width
@@ -249,7 +249,7 @@ Column {
             spacing: 10
 
             SettingsChoice {
-                options: Object.entries(Assistant.providers).map(([id, info]) => [info.name, id])
+                options: Object.entries(AssistantProviders.providers).map(([id, info]) => [info.name, id])
                 visible: options.length > 1
                 selected: page.provider
                 onPicked: value => page.provider = value
@@ -262,20 +262,20 @@ Column {
 
                 Note {
                     width: parent.width
-                    text: Assistant.chatgpt
-                        ? qsTr("Signed in as %1. Choose a model of your plan.").arg(Assistant.chatgpt.email || qsTr("your ChatGPT account"))
+                    text: AssistantProviders.chatgpt
+                        ? qsTr("Signed in as %1. Choose a model of your plan.").arg(AssistantProviders.chatgpt.email || qsTr("your ChatGPT account"))
                         : qsTr("Uses your ChatGPT Plus or Pro plan: no API key, and nothing billed beyond the plan. You sign in on OpenAI's page, in your browser.")
                 }
                 DialogButton {
-                    visible: !Assistant.chatgpt
+                    visible: !AssistantProviders.chatgpt
                     strong: true
-                    text: Assistant.signingIn ? qsTr("Finish in your browser…") : qsTr("Continue with ChatGPT")
-                    onActivated: Assistant.signInChatgpt()
+                    text: AssistantProviders.signingIn ? qsTr("Finish in your browser…") : qsTr("Continue with ChatGPT")
+                    onActivated: AssistantProviders.signInChatgpt()
                 }
                 Note {
-                    visible: Assistant.signInError !== ""
+                    visible: AssistantProviders.signInError !== ""
                     width: parent.width
-                    text: Assistant.signInError
+                    text: AssistantProviders.signInError
                     color: Theme.dangerInk
                 }
             }
@@ -332,8 +332,8 @@ Column {
                 hint: qsTr("Name in the assistant: %1").arg(page.listed?.models?.find(m => m.model === page.chosen)?.name ?? "")
             }
             Note {
-                visible: Assistant.addError !== ""
-                text: Assistant.addError
+                visible: AssistantProviders.addError !== ""
+                text: AssistantProviders.addError
                 color: Theme.dangerInk
             }
             Row {
@@ -343,7 +343,7 @@ Column {
                     visible: page.chosen !== ""
                     text: qsTr("Add")
                     strong: true
-                    onActivated: Assistant.addModel(page.listing, page.chosen,
+                    onActivated: AssistantProviders.addModel(page.listing, page.chosen,
                         nameField.text.trim() || (page.listed?.models?.find(m => m.model === page.chosen)?.name ?? ""),
                         page.byPlan ? "" : keyField.text)
                 }

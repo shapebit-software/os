@@ -70,25 +70,6 @@ Singleton {
     // "ready": the local model loads a little after sign-in and stays;
     // "used": it loads with a request, and goes after ten minutes unused.
     property string loading: "ready"
-    // The skills, { name, description, temperature, instructions, own }, and
-    // the actions, { name, description, risk, group }, as the model has them.
-    property var skills: []
-    property var tools: []
-    // The answer to the last skill saved or deleted: "" or why it failed.
-    property string skillError
-    signal skillSaved(name: string)
-    // The online providers, by id: { name, auth: "plan" or "key", usage: its
-    // page of usage }; the ChatGPT account signed in, { email }, or null; and
-    // what Settings > Assistant > Models is doing: the models a provider
-    // listed, by provider, each { models } or { error }; a sign-in under way;
-    // and the last error of adding a model.
-    property var providers: ({})
-    property var chatgpt: null
-    property var providerModels: ({})
-    property bool signingIn
-    property string signInError
-    property string addError
-    signal modelAdded(id: string)
     // The conversation deleted last, { id, title }, for Undo.
     property var deleted: null
     // The search's ids, or null with no search.
@@ -175,7 +156,7 @@ Singleton {
     // That an AI answers, wherever the assistant is used: people must know (the EU's
     // AI Act, article 50).
     readonly property string disclosure: model?.where === "online"
-        ? qsTr("Answers come from %1, online, and can be wrong.").arg(providers[model?.provider]?.name ?? qsTr("an online AI model"))
+        ? qsTr("Answers come from %1, online, and can be wrong.").arg(AssistantProviders.providers[model?.provider]?.name ?? qsTr("an online AI model"))
         : qsTr("Answers come from an AI model on this computer, and can be wrong.")
 
     function request(fields: var) {
@@ -645,44 +626,6 @@ Singleton {
         request({ op: "loading", mode });
     }
 
-    // previous: the skill's name before, when changing one.
-    function saveSkill(skill: var, previous: string) {
-        skillError = "";
-        request(Object.assign({ op: "save-skill", previous: previous || null }, skill));
-    }
-
-    // A provider's chat models, with the key typed, or the one kept.
-    function listProvider(provider: string, key: string) {
-        providerModels = Object.assign({}, providerModels, { [provider]: { listing: true } });
-        request({ op: "provider-models", provider, key: key || null });
-    }
-
-    function addModel(provider: string, model: string, name: string, key: string) {
-        addError = "";
-        request({ op: "add-model", provider, model, name, key: key || null });
-    }
-
-    function removeModel(id: string) {
-        request({ op: "remove-model", id });
-    }
-
-    // Continue with ChatGPT: the service gives the page, which opens in the
-    // person's browser, and is told when the sign-in ends.
-    function signInChatgpt() {
-        signInError = "";
-        signingIn = true;
-        request({ op: "chatgpt-sign-in" });
-    }
-
-    function signOutChatgpt() {
-        request({ op: "chatgpt-sign-out" });
-    }
-
-    function deleteSkill(name: string) {
-        skillError = "";
-        request({ op: "delete-skill", name });
-    }
-
     // Downloads the model, through the one queue.
     function getModel() {
         if (extra)
@@ -776,25 +719,12 @@ Singleton {
             applySettings(event);
             break;
         case "provider-models":
-            providerModels = Object.assign({}, providerModels, { [event.provider]: event.error ? { error: event.error } : { models: event.models } });
-            break;
         case "model-added":
-            addError = event.error ?? "";
-            if (event.id)
-                modelAdded(event.id);
-            break;
         case "chatgpt":
-            if (event.url) {
-                Qt.openUrlExternally(event.url);
-            } else {
-                signingIn = false;
-                signInError = event.error ?? "";
-            }
+            AssistantProviders.receive(event);
             break;
         case "skill":
-            skillError = event.error ?? "";
-            if (event.name)
-                skillSaved(event.name);
+            AssistantSkills.receive(event);
             break;
         case "deleted":
             deleted = { id: event.id, title: event.title };
@@ -821,10 +751,8 @@ Singleton {
         groups = event.groups;
         retention = event.retention;
         loading = event.loading ?? "ready";
-        skills = event.skills ?? [];
-        tools = event.tools ?? [];
-        providers = event.providers ?? ({});
-        chatgpt = event.chatgpt ?? null;
+        AssistantSkills.applySettings(event);
+        AssistantProviders.applySettings(event);
     }
 
     // The sound is 0.3 s long: then voice mode hears again.

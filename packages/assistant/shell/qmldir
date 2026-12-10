@@ -1,6 +1,8 @@
 module qs.assistant
 singleton Assistant Assistant.qml
+singleton AssistantProviders settings/AssistantProviders.qml
 singleton AssistantSettings settings/AssistantSettings.qml
+singleton AssistantSkills settings/AssistantSkills.qml
 AssistantBarButton AssistantBarButton.qml
 AssistantBubbles conversation/AssistantBubbles.qml
 AssistantButton AssistantButton.qml

@@ -23,7 +23,7 @@ Column {
     readonly property var temperatures: [[qsTr("Model's own"), null], [qsTr("Exact · 0.2"), 0.2], [qsTr("Balanced · 0.5"), 0.5], [qsTr("Creative · 0.8"), 0.8]]
 
     function edit(skill: var) {
-        Assistant.skillError = "";
+        AssistantSkills.skillError = "";
         previous = skill?.name ?? "";
         draft = { name: skill?.name ?? "", description: skill?.description ?? "",
                   temperature: skill?.temperature ?? null, instructions: skill?.instructions ?? "" };
@@ -33,7 +33,7 @@ Column {
     }
 
     function save() {
-        Assistant.saveSkill({ name: nameField.text, description: descriptionField.text, temperature: draft.temperature,
+        AssistantSkills.saveSkill({ name: nameField.text, description: descriptionField.text, temperature: draft.temperature,
                               instructions: instructionsEdit.text }, previous);
     }
 
@@ -48,7 +48,7 @@ Column {
     spacing: 12
 
     Connections {
-        target: Assistant
+        target: AssistantSkills
 
         function onSkillSaved() {
             page.draft = null;
@@ -150,10 +150,10 @@ Column {
                 }
             }
             Text {
-                visible: Assistant.skillError !== ""
+                visible: AssistantSkills.skillError !== ""
                 width: parent.width - 32
                 wrapMode: Text.Wrap
-                text: Assistant.skillError
+                text: AssistantSkills.skillError
                 color: Theme.dangerInk
                 font { family: Theme.font; pixelSize: Theme.fontSize(12) }
             }
@@ -175,7 +175,7 @@ Column {
 
     SettingsList {
         Repeater {
-            model: Assistant.skills
+            model: AssistantSkills.skills
 
             Item {
                 id: skill
@@ -245,7 +245,7 @@ Column {
                         visible: skill.modelData.own
                         text: qsTr("Delete")
                         color: Theme.dangerInk
-                        onTapped: Assistant.deleteSkill(skill.modelData.name)
+                        onTapped: AssistantSkills.deleteSkill(skill.modelData.name)
                     }
                 }
             }
@@ -258,7 +258,7 @@ Column {
 
     SettingsList {
         Repeater {
-            model: Assistant.tools
+            model: AssistantSkills.tools
 
             Item {
                 id: tool

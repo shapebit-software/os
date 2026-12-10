@@ -49,7 +49,7 @@ Extension {
             { label: qsTr("Voice & Dictation"), detail: qsTr("The speech model for dictation and voice, and the sounds they make"),
               value: "", open: () => Extensions.openPage("assistant-voice") },
             { label: qsTr("Skills and tools"), detail: qsTr("What the assistant knows how to do, and skills of your own"),
-              value: qsTr("%1 · %2").arg(qsTr("%n skill(s)", "", Assistant.skills.length)).arg(qsTr("%n tool(s)", "", Assistant.tools.length)),
+              value: qsTr("%1 · %2").arg(qsTr("%n skill(s)", "", AssistantSkills.skills.length)).arg(qsTr("%n tool(s)", "", AssistantSkills.tools.length)),
               open: () => Extensions.openPage("assistant-skills") },
             { label: qsTr("Permissions"), detail: qsTr("What it may do without asking, and the activity log"),
               value: qsTr("%1 of %2 allowed").arg(Assistant.grants.length).arg(Object.keys(Assistant.groups).length),

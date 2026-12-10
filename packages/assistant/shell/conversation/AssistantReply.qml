@@ -167,7 +167,7 @@ Column {
 
             Press {
                 name: qsTr("Manage usage")
-                onActivated: Qt.openUrlExternally(Assistant.providers.chatgpt?.usage ?? "https://chatgpt.com/settings/usage")
+                onActivated: Qt.openUrlExternally(AssistantProviders.providers.chatgpt?.usage ?? "https://chatgpt.com/settings/usage")
             }
             HoverHandler {
                 cursorShape: Qt.PointingHandCursor
