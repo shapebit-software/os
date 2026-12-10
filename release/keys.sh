@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generate the update metadata's keys once, in KEYS_DIR, outside build/; an
-# existing key is kept (release/README.md#signing). Each is Ed25519, with its
+# existing key is kept (release/README.md#signing). Each is ML-DSA-65, with its
 # public half beside it, .pub:
 # - release-root.key and release-root-2.key, the root keys, each of which
 #   alone signs root.json, and nothing else; encrypted with passphrases that
@@ -22,15 +22,26 @@ case $(realpath -m "$KEYS_DIR")/ in
 esac
 mkdir -p "$KEYS_DIR"
 umask 077
+work=$(mktemp -d "$KEYS_DIR/.metadata-keys.XXXXXX")
+trap 'rm -rf "$work"' EXIT
 for name in release-root release-root-2 release renewal; do
   key=$KEYS_DIR/$name.key
-  [[ -f $key ]] && continue
+  if [[ -f $key ]]; then
+    if ! openssl asn1parse -in "${key%.key}.pub" | grep -Eq 'OBJECT +:ML-DSA-65$'; then
+      echo "error: $key needs its ML-DSA-65 public key; use a fresh directory for new metadata keys" >&2
+      exit 1
+    fi
+    continue
+  fi
+  encryption=()
   if [[ $name == release-root* ]]; then
     echo "The root key $name: choose its passphrase, and keep it apart from the key"
-    openssl genpkey -algorithm ed25519 -aes-256-cbc -out "$key"
-  else
-    openssl genpkey -algorithm ed25519 -out "$key"
+    encryption=(-aes-256-cbc)
   fi
-  openssl pkey -in "$key" -pubout -out "${key%.key}.pub"
+  # cryptography loads the seed-only PKCS#8 representation of ML-DSA.
+  openssl genpkey -algorithm ML-DSA-65 -provparam ml-dsa.output_formats=seed-only "${encryption[@]}" \
+    -out "$work/private" -outpubkey "$work/public"
+  mv "$work/public" "${key%.key}.pub"
+  mv "$work/private" "$key"
   echo "Wrote $key"
 done

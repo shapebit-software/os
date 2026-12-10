@@ -3,6 +3,9 @@ checked as computers check it, through The Update Framework's client, with a
 fetcher that reads a folder instead of the network."""
 
 import datetime
+import os
+import shutil
+import subprocess
 import tempfile
 import pathlib
 
@@ -31,9 +34,33 @@ class Folder(FetcherInterface):
         return iter([path.read_bytes()])
 
 
+@pytest.mark.integration
+def test_generated_keys_load_in_the_release_signer(tmp_path):
+    keys_dir = tmp_path / "keys"
+    env = os.environ | {"KEYS_DIR": str(keys_dir), "PATH": f"{tmp_path}:{os.environ['PATH']}"}
+    # Supply a test passphrase for each encrypted root without a terminal.
+    openssl = tmp_path / "openssl"
+    openssl.write_text("#!/bin/sh\n"
+                       'case " $* " in *" -aes-256-cbc "*) set -- "$@" -pass pass:disposable-test-key ;; esac\n'
+                       f'exec "{shutil.which("openssl")}" "$@"\n')
+    openssl.chmod(0o755)
+    generate = pathlib.Path(__file__).resolve().parents[1] / "keys.sh"
+    subprocess.run([generate], env=env, check=True)
+    for name in ("release-root", "release-root-2", "release", "renewal"):
+        password = b"disposable-test-key" if name.startswith("release-root") else None
+        signer = metadata.signer((keys_dir / f"{name}.key").read_bytes(), password)
+        public = metadata.public_key((keys_dir / f"{name}.pub").read_bytes())
+        assert signer.public_key == public
+        assert public.scheme == "ml-dsa-65/1"
+        public.verify_signature(signer.sign(b"metadata"), b"metadata")
+    original = {p: p.read_bytes() for p in keys_dir.iterdir()}
+    subprocess.run([generate], env=env, check=True)
+    assert original == {p: p.read_bytes() for p in keys_dir.iterdir()}
+
+
 @pytest.fixture
 def keys():
-    return {role: CryptoSigner.generate_ed25519() for role in ("root", "release", "renewal")}
+    return {role: CryptoSigner.generate_mldsa(scheme="ml-dsa-65/1") for role in ("root", "release", "renewal")}
 
 
 @pytest.fixture
@@ -114,7 +141,7 @@ def test_refreshing_keeps_the_release_valid_for_days_more(published, keys):
 
 
 def test_a_release_named_with_another_key_is_refused(published, keys):
-    name(published, {**keys, "release": CryptoSigner.generate_ed25519()})
+    name(published, {**keys, "release": CryptoSigner.generate_mldsa(scheme="ml-dsa-65/1")})
     with pytest.raises(exceptions.UnsignedMetadataError):
         check(published)
 
@@ -187,7 +214,7 @@ def rotate(directory, signers, roots, release, renewal):
 
 
 def test_a_second_root_key_is_trusted_through_the_next_root(published, keys):
-    second = CryptoSigner.generate_ed25519()
+    second = CryptoSigner.generate_mldsa(scheme="ml-dsa-65/1")
     assert rotate(published, [keys["root"], second], [keys["root"], second], keys["release"], keys["renewal"]) \
         == (2, [])
     name(published, keys)
@@ -198,7 +225,7 @@ def test_a_second_root_key_is_trusted_through_the_next_root(published, keys):
 
 
 def test_a_root_that_the_current_root_keys_did_not_sign_is_refused(published, keys):
-    other = CryptoSigner.generate_ed25519()
+    other = CryptoSigner.generate_mldsa(scheme="ml-dsa-65/1")
     with pytest.raises(exceptions.UnsignedMetadataError):
         rotate(published, [other], [other], keys["release"], keys["renewal"])
     with pytest.raises(exceptions.UnsignedMetadataError):
@@ -211,7 +238,7 @@ def test_after_a_new_release_key_only_its_signature_names_a_release(published, k
     # keys trust a new one, which names the release before again.
     name(published, keys, version="202612071200")
     name(published, keys, digest=OLDER, version="202612141200")
-    new = CryptoSigner.generate_ed25519()
+    new = CryptoSigner.generate_mldsa(scheme="ml-dsa-65/1")
     assert rotate(published, [keys["root"]], [keys["root"]], new, keys["renewal"]) == (2, ["targets"])
     with pytest.raises(exceptions.UnsignedMetadataError):
         check(published)

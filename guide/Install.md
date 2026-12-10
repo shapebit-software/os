@@ -113,7 +113,8 @@ from then on. No password is needed. Use the arrow keys and **Enter**:
 
    <!-- fingerprint: the SHA-1 of images/seal/release-secureboot-ca.crt (images/seal/test_keys.py) -->
    ```text
-   The fingerprint is published here with the first beta.
+   15 4A EF 6A 67 C4 E6 BA 1C AC
+   5B 4F B2 47 CC 80 00 77 58 C5
    ```
 
    If it reads anything else, the installer isn't ShapeBit's: don't

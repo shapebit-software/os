@@ -84,13 +84,13 @@ requires it:
 ### The signing key, once
 
 Create the key on your own computer, put the private key in the environment
-"Signing" as the secret `RPM_SIGNING_KEY`, and commit the public key:
+`signing` as the secret `RPM_SIGNING_KEY`, and commit the public key:
 
 ```sh
 export GNUPGHOME=$(mktemp -d)
 gpg --batch --passphrase '' --quick-gen-key "ShapeBit packages" ed25519 sign never
 gpg --armor --export > packages/repositories/third-party.asc
-gpg --armor --export-secret-keys | gh secret set RPM_SIGNING_KEY --env Signing
+gpg --armor --export-secret-keys | gh secret set RPM_SIGNING_KEY --env signing
 rm -rf "$GNUPGHOME"
 ```
 

@@ -88,7 +88,7 @@ its own keys; the boot files were signed when the build was sealed
 of its own: computers install it by the digest that the metadata names, which
 pins its content.
 
-The update metadata's keys, Ed25519, made by `make release-key`
+The update metadata's keys, ML-DSA-65, made by `make release-key`
 ([keys.sh](keys.sh)), each a file on the runner only while metadata.py signs
 ([test_workflows.py](../.github/test_workflows.py)):
 
@@ -97,12 +97,12 @@ The update metadata's keys, Ed25519, made by `make release-key`
   sign the rest; either alone is enough, so that one lost key isn't the end
   of updates. They stay offline, apart from each other, with their
   passphrases kept apart too.
-- **The release key**, the secret `RELEASE_KEY` of **Release**, signs
+- **The release key**, the secret `RELEASE_KEY` of `release`, signs
   `targets.json`: the release that Promote and Undo name. If it leaks, its
   holder can name any image in `ghcr.io/shapebit-software/desktop`, which
   pushing there also takes, and it boots only if Secure Boot's key signed it.
-- **The renewal key**, `RENEWAL_KEY`, in **Release** and in **Update
-  metadata**, signs `snapshot.json` and `timestamp.json`, which say the
+- **The renewal key**, `RENEWAL_KEY`, in `release` and `update-metadata`, signs
+  `snapshot.json` and `timestamp.json`, which say the
   metadata is current. If it leaks, its holder can keep computers on a
   release, never give them another.
 - Promotion never re-signs boot files, so a development build can never become
@@ -144,9 +144,12 @@ own, signed with a test key
 
 Once, before the first Release that names a release:
 
-1. `make release-key` makes the three keys in `KEYS_DIR`.
+1. `make release-key` creates missing keys in `KEYS_DIR`. For an existing
+   setup, generate just the metadata keys with
+   `KEYS_DIR=/absolute/path/to/new-metadata-keys release/keys.sh` (OpenSSL 3.5
+   or later). Keep the boot signing keys in their existing directory.
 2. Their secrets: `RELEASE_KEY` and `RENEWAL_KEY` in the environment
-   **Release**, `RENEWAL_KEY` in a new environment **Update metadata**
+   `release`, and the same `RENEWAL_KEY` in `update-metadata`
    (`main` only, no reviewers), each the contents of its `.key` file.
 3. `release/release.py metadata-root KEYS_DIR/release-root.key
    KEYS_DIR/release.pub KEYS_DIR/renewal.pub`, with `GH_REPO`, `GH_TOKEN`
@@ -154,6 +157,14 @@ Once, before the first Release that names a release:
    and writes `packages/updates/updater/root.json`, to commit. Builds ship
    it; Candidate drafts no release without it, as computers without it
    could never update.
+
+Before any installations, a repository that has published only its original
+`1.root.json` can start over with ML-DSA-65. Back up
+`packages/updates/updater/root.json` outside the checkout and move it out
+of that path before step 3. The command reuses any root already there.
+Check that the newly written root uses `ml-dsa-65/1` for every key, then
+commit it and rebuild the candidate. Once releases are in use, follow the
+root rotation procedure below.
 
 ### A new root
 

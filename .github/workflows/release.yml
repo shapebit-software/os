@@ -6,7 +6,7 @@
 # instead moves desktop:latest and the metadata back to the release before, and
 # marks the last release withdrawn. "Minimum" is the oldest release computers
 # may go back to; empty, it stays.
-# Runs only by hand, in the environment "Release", which can require a
+# Runs only by hand, in the environment "release", which can require a
 # person's approval (Settings > Environments); only its first job has the
 # update metadata keys. If a step fails, running the workflow
 # again finishes the job. Then it deletes the versions of desktop that are no longer
@@ -49,7 +49,7 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    environment: Release
+    environment: release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/runner
@@ -75,7 +75,7 @@ jobs:
   prune:
     needs: release
     runs-on: ubuntu-24.04
-    environment: Release
+    environment: release
     permissions:
       contents: read
       packages: write

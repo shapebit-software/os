@@ -2,13 +2,13 @@
 # released desktop:latest, pinned by digest; its version is that OS version, and
 # there is one medium per OS version. Pushes the medium and its sources to the
 # private medium:<version>, which the test jobs pull, and tests the medium fully.
-# Then, once a person approves it in the environment "Installer", uploads it to
+# Then, once a person approves it in the environment "medium", uploads it to
 # the download server with the upload key, which checks it against its record
 # and publishes it (shapebit-software/infra), and moves medium:latest,
 # which Candidate installs, to it. A build that fails or is not approved stays
 # only as medium:<version>. To fix an installer bug: merge the fix, run
 # Candidate and Release, then run this. Only the build job has the release
-# keys, in the environment "Signing", and only while it builds.
+# keys, in the environment "signing", and only while it builds.
 name: Medium
 
 on:
@@ -49,7 +49,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    environment: Signing
+    environment: signing
     permissions:
       contents: read
       packages: write
@@ -101,13 +101,13 @@ jobs:
       pull: make pull-medium MEDIUM_REF=ghcr.io/shapebit-software/medium:${{ needs.build.outputs.version }}
       run: make test-e2e FLOW=install
 
-  # The upload key is a secret of the environment "Installer", and so is only
+  # The upload key is a secret of the environment "medium", and so is only
   # here, after approval.
   publish:
     name: Publish the installer
     needs: [build, scripted, openqa]
     runs-on: ubuntu-24.04
-    environment: Installer
+    environment: medium
     permissions:
       contents: read
       packages: write
@@ -127,7 +127,7 @@ jobs:
       - name: Prepare the upload key
         env:
           UPLOAD_KEY: ${{ secrets.UPLOAD_KEY }}
-          HOST_KEY: ${{ secrets.DOWNLOAD_SERVER_HOST_KEY }}
+          HOST_KEY: ${{ vars.DOWNLOAD_SERVER_HOST_KEY }}
         run: |
           if [ -z "$UPLOAD_KEY" ]; then echo "::error::UPLOAD_KEY is not set"; exit 1; fi
           if [ -z "$HOST_KEY" ]; then echo "::error::DOWNLOAD_SERVER_HOST_KEY is not set"; exit 1; fi

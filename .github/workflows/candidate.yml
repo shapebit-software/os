@@ -9,7 +9,7 @@
 # development image on it, and pushes them to foundation and development, as
 # latest, which every later job, Verification, and developers take
 # (images/README.md#foundation). Only the build job has the release keys, in
-# the environment "Signing", and only while it builds. "Bootstrap" is for when
+# the environment "signing", and only while it builds. "Bootstrap" is for when
 # no installer exists yet, and so nothing to update from: it skips the update
 # tests, and the Medium workflow tests the release in full before anyone
 # can download an installer.
@@ -86,7 +86,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
-    environment: Signing
+    environment: signing
     permissions:
       contents: read
       packages: write

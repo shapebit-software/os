@@ -16,8 +16,8 @@ BuildRequires:  shapebit-plumbing-make
 # Framework's client, and its signatures with cryptography (both ShapeBit's
 # own builds: third-party/python-tuf/, third-party/python-securesystemslib/).
 Requires:       python3-tuf
-Requires:       python3-securesystemslib
-Requires:       python3-cryptography
+Requires:       python3-securesystemslib >= 1.6.0
+Requires:       python3-cryptography >= 48
 # The image's version label, when it follows a tag instead.
 Requires:       skopeo
 # The handovers to a new PCR key: the slot's key (cryptsetup), the one-shot

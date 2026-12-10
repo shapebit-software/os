@@ -9,6 +9,7 @@ import subprocess
 
 import pytest
 from cryptography import x509
+from cryptography.hazmat.primitives.serialization import Encoding
 from cryptography.x509.oid import ExtendedKeyUsageOID
 
 
@@ -65,7 +66,7 @@ def test_a_development_key_from_before_the_ca_is_replaced(tmp_path):
 
 def mokmanager_fingerprint(path):
     """The SHA-1 of the certificate, as MokManager's [Fingerprint] shows it."""
-    digest = hashlib.sha1(certificate(path).public_bytes(x509.base.serialization.Encoding.DER)).hexdigest().upper()
+    digest = hashlib.sha1(certificate(path).public_bytes(Encoding.DER)).hexdigest().upper()
     pairs = [digest[i:i + 2] for i in range(0, 40, 2)]
     return f"{' '.join(pairs[:10])}\n{' '.join(pairs[10:])}"
 

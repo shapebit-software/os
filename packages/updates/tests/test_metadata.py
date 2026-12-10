@@ -27,7 +27,7 @@ def metadata(tmp_path_factory, request, sh, setting, serve_build):
     one version on each time, served to the machine; os-update trusts it."""
     from tuf.api.metadata import Metadata, MetaFile, Root, Snapshot, TargetFile, Targets, Timestamp
 
-    served, signer = tmp_path_factory.mktemp("metadata"), CryptoSigner.generate_ed25519()
+    served, signer = tmp_path_factory.mktemp("metadata"), CryptoSigner.generate_mldsa(scheme="ml-dsa-65/1")
     expires = datetime.datetime.now(datetime.UTC).replace(microsecond=0) + datetime.timedelta(days=1)
     root = Root(expires=expires, consistent_snapshot=False)
     for role in ("root", "targets", "snapshot", "timestamp"):

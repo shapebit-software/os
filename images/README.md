@@ -130,7 +130,7 @@ offline:
   `KEYS_DIR`; it is needed only to issue a new Secure Boot key. The Secure
   Boot key and certificate, with the CA's certificate, and the PCR key are
   the secrets `RELEASE_SECUREBOOT_KEY` and `RELEASE_PCR_KEY` of
-  the GitHub environment **Signing**, used only by the build jobs of the
+  the GitHub environment `signing`, used only by the build jobs of the
   Candidate and Medium workflows on `main`, and removed from the runner
   before tests run ([test_workflows.py](../.github/test_workflows.py)).
   Inside a build, only the steps that sign see them, as build secrets

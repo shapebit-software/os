@@ -335,7 +335,7 @@ def publish(directory, digest, version, days=7, signer=None):
     one key, into DIRECTORY; returns the key."""
     from tuf.api.metadata import Metadata, MetaFile, Root, Snapshot, TargetFile, Targets, Timestamp
 
-    signer = signer or CryptoSigner.generate_ed25519()
+    signer = signer or CryptoSigner.generate_mldsa(scheme="ml-dsa-65/1")
     expires = datetime.datetime.now(datetime.UTC).replace(microsecond=0) + datetime.timedelta(days=days)
     root = Root(expires=expires, consistent_snapshot=False)
     for role in ("root", "targets", "snapshot", "timestamp"):

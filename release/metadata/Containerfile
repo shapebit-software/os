@@ -7,5 +7,5 @@ FROM registry.fedoraproject.org/fedora:${FEDORA}
 COPY third-party.repo /etc/yum.repos.d/shapebit-third-party.repo
 COPY third-party.asc /usr/share/pki/rpm-gpg/shapebit-third-party.asc
 RUN dnf -y -q install --enablerepo=shapebit --setopt=install_weak_deps=False \
-      python3-tuf python3-securesystemslib python3-cryptography && \
+      python3-tuf 'python3-securesystemslib >= 1.6.0' 'python3-cryptography >= 48' && \
     dnf clean all
