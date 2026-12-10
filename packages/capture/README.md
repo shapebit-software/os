@@ -4,9 +4,9 @@ Screenshots and recordings of the screen, the voice, and the camera: the
 package `shapebit-capture`.
 
 Its user interface is its own QML, the module `qs.capture`
-([overlay/](overlay/)): the capture overlay, its button on the bars and in
+([shell/](shell/)): the capture overlay, its button on the bars and in
 the hot corner, and Print. The package installs it in the shell's folder, with
-[extension.qml](overlay/extension.qml), which says what it adds to the shell
+[extension.qml](shell/extension.qml), which says what it adds to the shell
 ([Extension](../shell/quickshell/services/arrangement/Extension.qml)), with
 Settings > Screenshots & Recording, which has the toolbar's choices and
 where screenshots go. Its settings are kept in

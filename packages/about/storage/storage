@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # What uses the computer's storage, for Settings > About > Storage
-# (settings/About.qml): the disk's size and what is free on it, the person's
+# (shell/About.qml): the disk's size and what is free on it, the person's
 # home and how full it is, and what their apps, the computer's extras, and
 # their trash take. Prints it as JSON, in bytes: {"disk": {"total", "free"},
 # "home": {"total", "used"}, "apps", "extras", "trash"}. What it cannot read

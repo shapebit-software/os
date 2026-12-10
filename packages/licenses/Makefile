@@ -31,11 +31,11 @@ test-integration: ## Run the integration tests
 	python3 -m pytest -m integration . || test $$? = 5
 
 install: ## Install into DESTDIR
-	install -Dm755 -t $(libexec) viewer/licenses
+	install -Dm755 -t $(libexec) licenses
 # What it shows in the shell: its QML, the module qs.licenses, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/licenses $(filter-out viewer/extension.qml viewer/tst_%,$(wildcard viewer/*.qml)) viewer/qmldir
-	install -Dm644 viewer/extension.qml $(data)/shell/extensions/licenses.qml
+	install -Dm644 -t $(data)/shell/licenses $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/licenses.qml
 # The texts that no source RPM of their package holds (notices/collect.py).
 	for f in $$(cd notices && find . -mindepth 2 -type f -not -path '*/__pycache__/*'); do install -Dm644 notices/$$f $(share)/licenses/$$f; done
 	# Its words in each language, compiled, drafts included

@@ -11,11 +11,11 @@ BuildArch:      noarch
 BuildRequires:  make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (overlay, overlay/extension.qml).
+# Its user interface, in the shell (overlay, shell/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Requires:       shapebit-portal-shell = %{version}-%{release}
 Provides:       shell-extension(capture)
-# Screenshots and recordings (overlay/Capture.qml), to the person's
+# Screenshots and recordings (shell/Capture.qml), to the person's
 # Pictures and Videos.
 Requires:       grim
 Requires:       slurp

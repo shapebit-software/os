@@ -20,7 +20,7 @@ def module(name, path):
     return result
 
 
-reader = module("license_reader", "viewer/licenses")
+reader = module("license_reader", "licenses")
 
 
 def test_reader_lists_shared_notices_and_reads_plain_text(tmp_path, monkeypatch):

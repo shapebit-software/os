@@ -27,7 +27,7 @@
 // at the end, {"state": "done", "text": ..., "inserted": bool, "copied": bool,
 // "app": ...}; {"state": "nothing"}; or {"state": "failed"}.
 //
-// --tidy puts a tidied version (overlay/Dictation.qml) in the place of what
+// --tidy puts a tidied version (shell/Dictation.qml) in the place of what
 // dictation inserted last, only where the field with the focus still ends, at the
 // cursor, with that text: not a secret field, nor one that moved on. In, first
 // {"text": ...}, what was inserted; then {"draft": ...}, the tidied text so far,

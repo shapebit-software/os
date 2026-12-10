@@ -26,7 +26,7 @@ BuildRequires:  cargo
 BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
 BuildRequires:  rust-serde_json+default-devel
-# What it shows in the shell (bridge/extension.qml).
+# What it shows in the shell (shell/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(user-extensions)
 # Each extension runs in bubblewrap, within a systemd scope's limits; the
@@ -61,9 +61,9 @@ install -d %{buildroot}%{_userunitdir}/graphical-session.target.wants
 ln -sf ../extension-host.service %{buildroot}%{_userunitdir}/graphical-session.target.wants/extension-host.service
 # What it shows in the shell, and what is for those who write one, as the
 # Makefile installs them.
-install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/userextensions bridge/*.qml bridge/*.js bridge/qmldir
+install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/userextensions shell/*.qml shell/*.js shell/qmldir
 rm %{buildroot}%{_datadir}/desktop/shell/userextensions/extension.qml %{buildroot}%{_datadir}/desktop/shell/userextensions/tst_*.qml
-install -Dm644 bridge/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/user-extensions.qml
+install -Dm644 shell/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/user-extensions.qml
 for po in translations/*.po; do l=$(basename $po .po); install -d %{buildroot}%{_datadir}/desktop/translations/$l
   lrelease-qt6 -silent $po -qm %{buildroot}%{_datadir}/desktop/translations/$l/user-extensions.qm; done
 install -Dm644 -t %{buildroot}%{python3_sitelib} sdk/desktop_extension.py

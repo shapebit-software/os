@@ -30,9 +30,9 @@ install: ## Install into DESTDIR
 	install -Dm755 -t $(libexec) camera/camera silence/skip-silence
 # What it shows in the shell: its QML, the module qs.capture, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/capture $(filter-out overlay/extension.qml overlay/tst_%,$(wildcard overlay/*.qml)) overlay/*.js overlay/qmldir
-	install -Dm644 overlay/extension.qml $(data)/shell/extensions/capture.qml
-	install -Dm644 defaults.json $(data)/shell/capture/defaults.json
+	install -Dm644 -t $(data)/shell/capture $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/*.js shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/capture.qml
+	install -Dm644 shell/defaults.json $(data)/shell/capture/defaults.json
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/capture.lua
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).

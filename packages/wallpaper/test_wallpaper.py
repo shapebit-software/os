@@ -39,7 +39,7 @@ def test_the_wallpapers_pass_the_builds_checks():
 
 def test_default_is_four_seasons_and_complete():
     assert 'readonly property string standard: "four-seasons"' in PRESETS
-    assert json.loads((HERE / "defaults.json").read_text())["wallpaper"] == "four-seasons"
+    assert json.loads((HERE / "shell" / "defaults.json").read_text())["wallpaper"] == "four-seasons"
     four = wallpapers()["adaptive"]["four-seasons"]
     # Each continent and each area, by each season, by day and night.
     assert len(four["states"]) == 9 * 4 * 2

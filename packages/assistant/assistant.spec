@@ -71,7 +71,7 @@ Requires:       shapebit-lock = %{version}-%{release}
 Requires:       shapebit-notifications = %{version}-%{release}
 Requires:       shapebit-sound-shell = %{version}-%{release}
 # The assistant's soft sound when it takes a spoken request
-# (conversation/Assistant.qml). Other packages bring it now; it is named so it stays.
+# (shell/Assistant.qml). Other packages bring it now; it is named so it stays.
 Requires:       sound-theme-freedesktop
 
 %description shell

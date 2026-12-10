@@ -27,8 +27,8 @@ test-integration: ## Run the integration tests
 install: ## Install into DESTDIR
 # What it shows in the shell: its QML, the module qs.account, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/account $(filter-out extension.qml tst_%,$(wildcard *.qml *.js)) qmldir
-	install -Dm644 extension.qml $(data)/shell/extensions/account.qml
+	install -Dm644 -t $(data)/shell/account $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/account.qml
 	install -Dm755 recovery/recovery-key $(usr)/libexec/desktop/recovery-key
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).

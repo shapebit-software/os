@@ -1,5 +1,5 @@
 // The assistant: one agent for the whole session, which the shell shows
-// (conversation/Assistant.qml): its conversations, one queue of requests in
+// (shell/Assistant.qml): its conversations, one queue of requests in
 // the order sent, and the actions it takes (actions/actions.rs), through a
 // language model (models/models.rs). It runs as a user service of its own
 // (assistant.socket), so hiding or restarting the shell stops nothing.

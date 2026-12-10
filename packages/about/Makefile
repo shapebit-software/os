@@ -28,8 +28,8 @@ install: ## Install into DESTDIR
 	install -Dm755 storage/storage $(usr)/libexec/desktop/storage
 # What it shows in the shell: its QML, the module qs.about, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/about $(filter-out settings/extension.qml settings/tst_%,$(wildcard settings/*.qml settings/*.js)) settings/qmldir
-	install -Dm644 settings/extension.qml $(data)/shell/extensions/about.qml
+	install -Dm644 -t $(data)/shell/about $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/about.qml
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).
 	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \

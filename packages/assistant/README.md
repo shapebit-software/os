@@ -5,9 +5,9 @@ server, and what the shell shows of it: the package `shapebit-assistant`.
 What a person sees is in the [guide](../../guide/Assistant.md).
 
 Its user interface is its own QML, the module `qs.assistant`
-([conversation/](conversation/)): the bubbles, the panel and the docked panel, the
+([shell/](shell/)): the bubbles, the panel and the docked panel, the
 voice pill, its button, and Settings > Assistant with its pages. The package
-installs it in the shell's folder, with [extension.qml](conversation/extension.qml), which
+installs it in the shell's folder, with [extension.qml](shell/extension.qml), which
 says what it adds to the shell ([Extension](../shell/quickshell/services/arrangement/Extension.qml)):
 the shell names no assistant. Its settings in the desktop are kept in
 `~/.config/desktop/assistant.json`. `make lint` checks its QML against the shell's

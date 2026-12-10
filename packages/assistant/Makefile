@@ -59,9 +59,9 @@ install: $(SERVICE) ## Install into DESTDIR
 	ln -sf ../assistant.socket $(userunit)/sockets.target.wants/assistant.socket
 # What it shows in the shell: its QML, the module qs.assistant, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/assistant $(filter-out conversation/extension.qml conversation/tst_%,$(wildcard conversation/*.qml)) conversation/assistant.js conversation/qmldir
-	install -Dm644 conversation/extension.qml $(data)/shell/extensions/assistant.qml
-	install -Dm644 defaults.json $(data)/shell/assistant/defaults.json
+	install -Dm644 -t $(data)/shell/assistant $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/assistant.js shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/assistant.qml
+	install -Dm644 shell/defaults.json $(data)/shell/assistant/defaults.json
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).

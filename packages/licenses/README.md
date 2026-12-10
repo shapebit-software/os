@@ -5,7 +5,7 @@ Licenses: the package `shapebit-licenses`.
 
 Every file under `/usr` comes from an RPM, so the RPM database is the complete
 list of what the system contains, and each entry brings its license, its
-source, and its SBOM entry. [licenses](viewer/licenses) shows each component's texts,
+source, and its SBOM entry. [licenses](licenses) shows each component's texts,
 from `/usr/share/licenses/` and from what the RPM database knows elsewhere,
 such as a Python package's metadata. ShapeBit's own licenses depend on the
 kind of file ([REUSE.toml](../../REUSE.toml)); a package's `License` names

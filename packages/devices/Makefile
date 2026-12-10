@@ -27,9 +27,9 @@ test-integration: ## Run the integration tests
 install: ## Install into DESTDIR
 # What it shows in the shell: its QML, the module qs.devices, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/devices $(filter-out extension.qml tst_%,$(wildcard *.qml *.js)) qmldir
-	install -Dm644 extension.qml $(data)/shell/extensions/devices.qml
-	install -Dm644 defaults.json $(data)/shell/devices/defaults.json
+	install -Dm644 -t $(data)/shell/devices $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/devices.qml
+	install -Dm644 shell/defaults.json $(data)/shell/devices/defaults.json
 # The power button's binding, which the compositor loads (windows/compositor/shortcuts.lua).
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/devices.lua
 	# Its words in each language, compiled, drafts included

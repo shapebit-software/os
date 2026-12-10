@@ -33,8 +33,8 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(data) extra/extras.json
 # What it shows in the shell: its QML, the module qs.extras, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/extras $(filter-out offers/extension.qml offers/tst_%,$(wildcard offers/*.qml)) offers/qmldir
-	install -Dm644 offers/extension.qml $(data)/shell/extensions/extras.qml
+	install -Dm644 -t $(data)/shell/extras $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/extras.qml
 	install -Dm644 extra/extras.tmpfiles $(usr)/lib/tmpfiles.d/extras.conf
 	install -d $(share)/licenses && cp -r model-licenses/. $(share)/licenses/
 	# Its words in each language, compiled, drafts included

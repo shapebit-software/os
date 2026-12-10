@@ -6,8 +6,8 @@ what the shell shows of its windows and workspaces: the package
 
 [compositor](compositor/) is its configuration: the layouts, the
 workspaces, and the keyboard shortcuts; [session](session/) starts it
-through UWSM. [workspaces](workspaces/) is its QML, the module `qs.windows`
-and a shell extension ([extension.qml](workspaces/extension.qml)): the
+through UWSM. [workspaces](shell/) is its QML, the module `qs.windows`
+and a shell extension ([extension.qml](shell/extension.qml)): the
 workspaces' maps on the dock, the tabs of the Tabs and Accordion layouts, the
 handles that resize tiles, the window switcher, the way out of full screen,
 the layout and window menus, and Settings > Windows.

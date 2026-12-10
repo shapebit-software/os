@@ -84,8 +84,8 @@ install -Dm644 protection/firewall.preset %{buildroot}%{_prefix}/lib/systemd/sys
 install -Dm644 protection/resolved.conf %{buildroot}%{_prefix}/lib/systemd/resolved.conf.d/10-no-answers.conf
 install -Dm644 protection/chronyd.conf %{buildroot}%{_unitdir}/chronyd.service.d/10-nts.conf
 # What it shows in the shell, as the Makefile installs it.
-install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/network $(ls connections/*.qml | grep -v '/tst_') connections/qmldir
-install -Dm644 connections/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/network.qml
+install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/network $(ls shell/*.qml | grep -v '/tst_') shell/qmldir
+install -Dm644 shell/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/network.qml
 for po in translations/*.po; do l=$(basename $po .po); install -d %{buildroot}%{_datadir}/desktop/translations/$l
   lrelease-qt6 -silent $po -qm %{buildroot}%{_datadir}/desktop/translations/$l/network.qm; done
 # Each crate's license texts, which their licenses require to ship with the

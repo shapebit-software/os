@@ -27,8 +27,8 @@ test-integration: ## Run the integration tests
 install: ## Install into DESTDIR
 # What it shows in the shell: its QML, the module qs.downloads, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/downloads $(filter-out queue/extension.qml queue/tst_%,$(wildcard queue/*.qml queue/*.js)) queue/qmldir
-	install -Dm644 queue/extension.qml $(data)/shell/extensions/downloads.qml
+	install -Dm644 -t $(data)/shell/downloads $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/downloads.qml
 	install -Dm755 -t $(usr)/libexec/desktop downloads
 	install -Dm644 -t $(usr)/lib/systemd/user downloads.service
 	install -d $(usr)/lib/systemd/user/graphical-session.target.wants

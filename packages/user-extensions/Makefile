@@ -48,8 +48,8 @@ install: build ## Install into DESTDIR
 	ln -sf ../extension-host.service $(userunit)/graphical-session.target.wants/extension-host.service
 # What it shows in the shell: its QML, the module qs.userextensions, in the
 # shell's folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/userextensions $(filter-out bridge/extension.qml bridge/tst_%,$(wildcard bridge/*.qml bridge/*.js)) bridge/qmldir
-	install -Dm644 bridge/extension.qml $(data)/shell/extensions/user-extensions.qml
+	install -Dm644 -t $(data)/shell/userextensions $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/user-extensions.qml
 # For those who write one: the helper, and an example to start from
 # (desktop-extensions dev /usr/share/desktop/extension-example).
 	install -Dm644 -t $(python) sdk/desktop_extension.py

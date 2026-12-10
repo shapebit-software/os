@@ -66,7 +66,7 @@ install: $(built)/backgrounds.json ## Install into DESTDIR
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
 	install -Dm644 -t $(data)/shell/wallpaper $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
 	install -Dm644 shell/extension.qml $(data)/shell/extensions/wallpaper.qml
-	install -Dm644 defaults.json $(data)/shell/wallpaper/defaults.json
+	install -Dm644 shell/defaults.json $(data)/shell/wallpaper/defaults.json
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).
 	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \

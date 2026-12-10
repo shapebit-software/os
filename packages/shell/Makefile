@@ -30,7 +30,7 @@ install: ## Install into DESTDIR
 	cd quickshell && find . -type f ! -name 'tst_*' ! -name 'test_*' ! -path '*/__pycache__/*' \
 	  -exec install -Dm644 {} $(data)/shell/{} \;
 	# The shell's settings by default (services/preferences/SettingsFile.qml).
-	install -Dm644 defaults.json $(data)/shell/defaults.json
+	install -Dm644 shell/defaults.json $(data)/shell/defaults.json
 # Where extensions' packages put what they add (services/arrangement/Extensions.qml).
 	install -d $(data)/shell/extensions
 	install -Dm755 -t $(usr)/bin command/desktop-extensions

@@ -42,8 +42,8 @@ test-integration: ## Run the integration tests
 install: $(LEVEL) ## Install into DESTDIR
 # What it shows in the shell: its QML, the module qs.sound, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/sound $(filter-out volume/extension.qml volume/tst_%,$(wildcard volume/*.qml volume/*.js)) volume/qmldir
-	install -Dm644 volume/extension.qml $(data)/shell/extensions/sound.qml
+	install -Dm644 -t $(data)/shell/sound $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/sound.qml
 	install -Dm755 $(LEVEL) $(usr)/libexec/desktop/microphone-level
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).

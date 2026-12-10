@@ -48,8 +48,8 @@ test-integration: ## Run the integration tests
 install: $(BACKEND) ## Install into DESTDIR
 # What it shows in the shell: its QML, the module qs.portal, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/portal $(filter-out dialogs/extension.qml dialogs/tst_%,$(wildcard dialogs/*.qml)) dialogs/qmldir
-	install -Dm644 dialogs/extension.qml $(data)/shell/extensions/portal.qml
+	install -Dm644 -t $(data)/shell/portal $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/portal.qml
 	install -Dm755 $(BACKEND) $(libexec)/portal
 	install -Dm755 -t $(libexec) screen-sharing/share-picker
 	install -Dm644 portals.conf $(share)/xdg-desktop-portal/shapebit-portals.conf

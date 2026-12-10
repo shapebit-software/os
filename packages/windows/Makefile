@@ -49,9 +49,9 @@ install: ## Install into DESTDIR
 	install -Dm644 -t $(data)/compositor compositor/hyprland.lua compositor/layouts.lua compositor/shortcuts.lua compositor/workspaces.lua
 # What it shows in the shell: its QML, the module qs.windows, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/windows $(filter-out workspaces/extension.qml workspaces/tst_%,$(wildcard workspaces/*.qml)) workspaces/qmldir
-	install -Dm644 workspaces/extension.qml $(data)/shell/extensions/windows.qml
-	install -Dm644 defaults.json $(data)/shell/windows/defaults.json
+	install -Dm644 -t $(data)/shell/windows $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/windows.qml
+	install -Dm644 shell/defaults.json $(data)/shell/windows/defaults.json
 	# Where extensions' packages put their shortcuts (shortcuts.lua, shortcuts.load).
 	install -d $(data)/compositor/shortcuts.d
 	install -Dm644 -t $(share)/wayland-sessions session/desktop.desktop

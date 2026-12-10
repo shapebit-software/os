@@ -1,4 +1,4 @@
-// The connection agent, which the shell runs (connections/Connectivity.qml) and talks
+// The connection agent, which the shell runs (shell/Connectivity.qml) and talks
 // to over its standard input and output, one JSON line at a time. It joins
 // Wi-Fi networks with the password the person types in the network panel and
 // pairs Bluetooth devices, which Quickshell cannot; it is NetworkManager's

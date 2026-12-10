@@ -49,9 +49,9 @@ install: $(PROGRAM) ## Install into DESTDIR
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/dictation.lua
 # What it shows in the shell: its QML, the module qs.dictation, in the shell's
 # folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/dictation $(filter-out overlay/extension.qml overlay/tst_%,$(wildcard overlay/*.qml)) overlay/qmldir
-	install -Dm644 overlay/extension.qml $(data)/shell/extensions/dictation.qml
-	install -Dm644 defaults.json $(data)/shell/dictation/defaults.json
+	install -Dm644 -t $(data)/shell/dictation $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
+	install -Dm644 shell/extension.qml $(data)/shell/extensions/dictation.qml
+	install -Dm644 shell/defaults.json $(data)/shell/dictation/defaults.json
 	# Its words in each language, compiled, drafts included
 	# (packages/language/README.md).
 	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \

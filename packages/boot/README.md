@@ -79,7 +79,7 @@ So whatever changes the disk's keys happens in the initrd, where
   Secure Boot off or in Setup Mode, where PCR 7 would let unsigned code have
   the key. It leaves `/run/disk-keys/resealed`, and the session says, once,
   that the firmware or Secure Boot changed, in case nobody meant it
-  ([TpmNotice.qml](../about/settings/TpmNotice.qml)).
+  ([TpmNotice.qml](../about/shell/TpmNotice.qml)).
 - It makes the recovery key an administrator asked for in Settings > About
   ([about](../about/README.md)), through [computer-key](computer-key/computer-key)
   and pkexec ([its polkit action](computer-key/computer-key.policy)): asked

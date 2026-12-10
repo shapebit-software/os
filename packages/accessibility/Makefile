@@ -62,7 +62,7 @@ install: plugin $(HELPER) ## Install into DESTDIR
 # shell's folder, its settings by default, and what it adds there
 # (packages/shell/quickshell/services/arrangement/Extension.qml).
 	install -Dm644 -t $(data)/shell/accessibility $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml shell/*.js)) shell/qmldir
-	install -Dm644 defaults.json $(data)/shell/accessibility/defaults.json
+	install -Dm644 shell/defaults.json $(data)/shell/accessibility/defaults.json
 	install -Dm644 shell/extension.qml $(data)/shell/extensions/accessibility.qml
 	install -Dm755 $(HELPER) $(usr)/libexec/desktop/on-screen-keyboard
 	# Its words in each language, compiled, drafts included

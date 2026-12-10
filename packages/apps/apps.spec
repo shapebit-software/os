@@ -13,7 +13,7 @@ BuildRequires:  make
 BuildRequires:  gettext
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (app-center, app-center/extension.qml).
+# Its user interface, in the shell (app-center, shell/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(apps)
 Requires:       shapebit-notifications = %{version}-%{release}

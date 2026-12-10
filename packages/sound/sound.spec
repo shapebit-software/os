@@ -18,14 +18,14 @@ BuildRequires:  cargo
 BuildRequires:  rust
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Sound (volume/Audio.qml), for applications through PulseAudio and ALSA too.
+# Sound (shell/Audio.qml), for applications through PulseAudio and ALSA too.
 Requires:       pipewire
 Requires:       wireplumber
 Requires:       pipewire-pulseaudio
 Requires:       pipewire-alsa
 Requires:       rtkit
 # pw-record (microphone-level), and pw-dump and pw-cli, which read and set
-# the devices' profiles (volume/Audio.qml).
+# the devices' profiles (shell/Audio.qml).
 Requires:       pipewire-utils
 
 %description
