@@ -40,7 +40,7 @@ GENERATED = [
 CHANGED = {
     # The boot splash is ShapeBit's (Containerfile); plymouth reads its
     # theme from here before the system's /etc exists.
-    "..5...... /usr/share/plymouth/plymouthd.defaults",
+    "S.5...... /usr/share/plymouth/plymouthd.defaults",
     # Fedora's onnxruntime links libonnxruntime.so.1 to an OpenVINO build that it
     # does not install; ldconfig links it to the library that is installed.
     "....L.... /usr/lib64/libonnxruntime.so.1",

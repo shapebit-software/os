@@ -125,7 +125,7 @@ def test_default_target_is_graphical(sh):
 
 @pytest.mark.parametrize(
     "unit",
-    ["sddm", "NetworkManager", "systemd-homed", "power-profiles-daemon", "shapebit-os-update.timer", "firewall"],
+    ["sddm", "NetworkManager", "systemd-homed", "power-profiles-daemon", "shapebit-os-update.timer", "shapebit-firewall"],
 )
 def test_unit_is_enabled(host, unit):
     assert host.service(unit).is_enabled

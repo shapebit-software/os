@@ -98,7 +98,8 @@ install rule gives it, never the source:
 | gettext catalogs | `/usr/share/locale/LANG/LC_MESSAGES/shapebit-PACKAGE.mo`; Qt's `.qm` stay private |
 | QML modules, Python modules | `ShapeBit.NAME`, `shapebit.NAME` |
 | desktop entries, D-Bus names | `software.shapebit.NAME` |
-| dracut modules, themes, session, model licenses | `90shapebit-NAME`; `shapebit`; `shapebit`; `licenses/shapebit-ID` |
+| dracut modules, themes, session | `90shapebit-NAME`; `shapebit`; `shapebit` |
+| others' license texts a package installs | in its folder, `licenses/shapebit-PACKAGE/NAME`, as the extras' models |
 
 Drop-ins in another program's folder (`chronyd.service.d/`, `environment.d`,
 presets) keep functional names. [test_unit_names.py](../tools/dev/tests/test_unit_names.py)

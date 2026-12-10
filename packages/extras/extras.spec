@@ -42,6 +42,6 @@ texts are installed before they are downloaded.
 %{_prefix}/lib/tmpfiles.d/shapebit-extras.conf
 %{_libexecdir}/shapebit/
 %{_datadir}/shapebit/
-%{_datadir}/licenses/shapebit-gemma-4-e2b/
-%{_datadir}/licenses/shapebit-gemma-4-e2b-vision/
-%{_datadir}/licenses/shapebit-parakeet/
+%{_datadir}/licenses/shapebit-extras/gemma-4-e2b/
+%{_datadir}/licenses/shapebit-extras/gemma-4-e2b-vision/
+%{_datadir}/licenses/shapebit-extras/parakeet/

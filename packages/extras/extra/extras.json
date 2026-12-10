@@ -59,10 +59,10 @@
       }
     ],
     "licenses": [
-      "parakeet/LICENSE-parakeet",
-      "parakeet/LICENSE-silero-vad",
-      "parakeet/LICENSE-smart-turn",
-      "parakeet/NOTICE"
+      "shapebit-extras/parakeet/LICENSE-parakeet",
+      "shapebit-extras/parakeet/LICENSE-silero-vad",
+      "shapebit-extras/parakeet/LICENSE-smart-turn",
+      "shapebit-extras/parakeet/NOTICE"
     ]
   },
   {
@@ -89,8 +89,8 @@
       }
     ],
     "licenses": [
-      "gemma-4-e2b/LICENSE",
-      "gemma-4-e2b/NOTICE"
+      "shapebit-extras/gemma-4-e2b/LICENSE",
+      "shapebit-extras/gemma-4-e2b/NOTICE"
     ]
   },
   {
@@ -118,8 +118,8 @@
       }
     ],
     "licenses": [
-      "gemma-4-e2b-vision/LICENSE",
-      "gemma-4-e2b-vision/NOTICE"
+      "shapebit-extras/gemma-4-e2b-vision/LICENSE",
+      "shapebit-extras/gemma-4-e2b-vision/NOTICE"
     ]
   }
 ]

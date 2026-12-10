@@ -266,6 +266,6 @@ def test_monospace_font_is_installed(sh):
 def test_the_desktops_files_are_their_features_packages(sh):
     # packages/: what each feature's Makefile installs, built with the image.
     paths = {"/usr/libexec/shapebit/extra": "shapebit-extras", "/usr/share/shapebit/shell/shell.qml": "shapebit-shell",
-             "/usr/share/licenses/parakeet/NOTICE": "shapebit-extras",
+             "/usr/share/licenses/shapebit-extras/parakeet/NOTICE": "shapebit-extras",
              "/usr/share/shapebit/compositor/hyprland.lua": "shapebit-windows"}
     assert sh("rpm -qf --qf '%{NAME}\\n' " + " ".join(paths)).split() == list(paths.values())

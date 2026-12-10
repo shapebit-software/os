@@ -9,6 +9,5 @@ install: install-shell install-translations install-gettext ## Install into DEST
 	install -Dm755 -t $(libexec) extra/extra
 	install -Dm644 -t $(data) extra/extras.json
 	install -Dm644 extra/extras.tmpfiles $(usr)/lib/tmpfiles.d/shapebit-extras.conf
-	# Each model's texts as a component of its own: licenses/shapebit-ID.
-	for model in model-licenses/*/; do \
-	  install -d $(share)/licenses/shapebit-$$(basename $$model) && cp -r $$model. $(share)/licenses/shapebit-$$(basename $$model)/; done
+	# Each model's texts in this package's folder, as licenses/shapebit-extras/ID.
+	install -d $(share)/licenses/shapebit-extras && cp -r model-licenses/. $(share)/licenses/shapebit-extras/

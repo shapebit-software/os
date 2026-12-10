@@ -64,7 +64,7 @@ def test_settings_can_read_shared_and_collected_notices(sh):
     result = json.loads(sh("/usr/libexec/shapebit/licenses list"))
     assert not result.get("error")
     components = {c["name"]: c for c in result["components"]}
-    assert {"shapebit", "llama-server", "sherpa-onnx", "parakeet", "gemma-4-e2b", "onnxruntime"} <= components.keys()
+    assert {"shapebit", "llama-server", "sherpa-onnx", "shapebit-extras", "onnxruntime"} <= components.keys()
     for component in components.values():
         assert all(not f["name"].startswith(".") for f in component["files"])
     sherpa = json.loads(sh("/usr/libexec/shapebit/licenses read sherpa-onnx/LICENSE"))
