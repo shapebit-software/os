@@ -582,7 +582,7 @@ def test_the_appearance_is_the_scheme_the_accent_contrast_and_motion(portal):
 
 
 def test_the_accent_is_the_color_themes_resolves(portal):
-    path = sibling("themes", __file__) / "format" / "resolve.py"
+    path = sibling("themes", __file__) / "schema" / "resolve.py"
     spec = importlib.util.spec_from_file_location("resolve", path)
     resolve = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(resolve)
