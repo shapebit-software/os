@@ -1,9 +1,9 @@
 # Fonts
 
 The system's fonts, from Fedora but for IBM Plex Sans SC, JP, and KR, which
-ShapeBit builds ([ibm-plex-sans-sc-fonts](ibm-plex-sans-sc-fonts/ibm-plex-sans-sc-fonts.spec),
-[jp](ibm-plex-sans-jp-fonts/ibm-plex-sans-jp-fonts.spec),
-[kr](ibm-plex-sans-kr-fonts/ibm-plex-sans-kr-fonts.spec)),
+ShapeBit builds ([ibm-plex-sans-sc-fonts](third-party/ibm-plex-sans-sc-fonts/ibm-plex-sans-sc-fonts.spec),
+[jp](third-party/ibm-plex-sans-jp-fonts/ibm-plex-sans-jp-fonts.spec),
+[kr](third-party/ibm-plex-sans-kr-fonts/ibm-plex-sans-kr-fonts.spec)),
 and one fontconfig file that orders them
 ([52-desktop-fonts.conf](52-desktop-fonts.conf)), a chain a role:
 

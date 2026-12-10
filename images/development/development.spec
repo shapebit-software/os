@@ -61,7 +61,7 @@ Requires:       python3-pytest-testinfra
 Requires:       python3-pillow
 Requires:       python3-jsonschema
 # The update metadata: os-update's tests and the update test sign it as a
-# release does (packages/updates/python-tuf/).
+# release does (packages/updates/third-party/python-tuf/).
 Requires:       python3-tuf
 # The wallpaper's clips, which QML lint reads (Wallpaper/Clip.qml).
 Requires:       qt6-qtmultimedia

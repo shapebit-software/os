@@ -148,7 +148,7 @@ def test_assistant_model_is_an_extra_not_in_the_image(host, sh):
 
 
 def test_llama_server_is_shapebits_package_with_its_own_libraries(sh, host):
-    # packages/assistant/inference/llama-server: every file is the package's, its libraries stay
+    # packages/assistant/third-party/llama-server: every file is the package's, its libraries stay
     # private, and its notices come with it.
     assert "version: " in sh("/usr/libexec/llama/llama-server --version 2>&1")
     assert "not found" not in sh("ldd /usr/libexec/llama/llama-server")

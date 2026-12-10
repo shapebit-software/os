@@ -12,7 +12,7 @@ BuildArch:      noarch
 BuildRequires:  make
 # os-update checks the update metadata that names the release with The Update
 # Framework's client, and its signatures with cryptography (both ShapeBit's
-# own builds: python-tuf/, python-securesystemslib/).
+# own builds: third-party/python-tuf/, third-party/python-securesystemslib/).
 Requires:       python3-tuf
 Requires:       python3-securesystemslib
 Requires:       python3-cryptography

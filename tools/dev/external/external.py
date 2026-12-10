@@ -1,7 +1,7 @@
 """External packages: software that Fedora lacks, which ShapeBit builds and
 publishes in its own repository (packages/repositories/README.md). Each is a
 recipe, a folder with its spec and a `sources` file, inside the package that
-needs it, such as packages/speech/sherpa-onnx/.
+needs it, such as packages/speech/third-party/sherpa-onnx/.
 
 Usage: dev external list [PACKAGE_FOLDER...]   the recipes
        dev external build NAME OUT             build NAME's RPMs offline into OUT (make rpm)

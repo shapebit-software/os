@@ -36,7 +36,7 @@ BuildRequires:  sherpa-onnx-devel
 # pw-record hears the microphone, and pw-play sounds its cues.
 Requires:       pipewire-utils
 # sherpa-onnx, which writes speech down, is not Fedora's: ShapeBit builds it
-# against Fedora's ONNX Runtime (sherpa-onnx/), which speech-engine also runs
+# against Fedora's ONNX Runtime (third-party/sherpa-onnx/), which speech-engine also runs
 # Smart Turn on, to hear when the person is done speaking in voice mode.
 Requires:       sherpa-onnx
 # Parakeet, which writes speech down, is an extra.
@@ -44,7 +44,7 @@ Requires:       shapebit-extras = %{version}-%{release}
 
 %description
 Speech writes down what is said, with Parakeet on the computer through
-sherpa-onnx (sherpa-onnx/ here, published in ShapeBit's repository): hear,
+sherpa-onnx (third-party/sherpa-onnx/ here, published in ShapeBit's repository): hear,
 for dictation and the assistant's voice, and speech-model.service, which keeps
 the model loaded for them and for captions.
 

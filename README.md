@@ -107,7 +107,7 @@ computers run and update; the **foundation** is what ShapeBit's packages run on.
 Dependencies go one way, down the line: `images/` reads `packages/`,
 `release/` reads `images/`' outputs, and none of them calls `tools/`, which may
 read anything. Software that Fedora lacks is an external package inside the
-package that needs it, such as `packages/speech/sherpa-onnx/` (a
+package that needs it, such as `packages/speech/third-party/sherpa-onnx/` (a
 folder with a `sources` file), built and published in ShapeBit's own repository
 ([packages/repositories](packages/repositories/README.md)). Tests live with the
 code they exercise, and their markers say their level

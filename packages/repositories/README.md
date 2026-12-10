@@ -36,11 +36,11 @@ requires it:
 
 | Package | Where | Why |
 | --- | --- | --- |
-| `ibm-plex-sans-sc-fonts` | `packages/fonts/ibm-plex-sans-sc-fonts/` | IBM Plex Sans SC, Simplified Chinese in the interface's font; Fedora has IBM Plex but not this family. The four weights the desktop draws. |
-| `ibm-plex-sans-jp-fonts` | `packages/fonts/ibm-plex-sans-jp-fonts/` | IBM Plex Sans JP, Japanese in the interface's font, as SC. |
-| `ibm-plex-sans-kr-fonts` | `packages/fonts/ibm-plex-sans-kr-fonts/` | IBM Plex Sans KR, Korean in the interface's font, as SC. |
-| `llama-server` | `packages/assistant/inference/llama-server/` | The assistant's language model server, from llama.cpp; Fedora's `llama-cpp` is too old for Gemma 4. Its libraries stay private in `/usr/libexec/llama`. |
-| `sherpa-onnx` | `packages/speech/sherpa-onnx/` | Speech recognition, for dictation, the assistant, and captions, as a C library; Fedora has no package. Built against Fedora's ONNX Runtime, not upstream's bundled copy. |
+| `ibm-plex-sans-sc-fonts` | `packages/fonts/third-party/ibm-plex-sans-sc-fonts/` | IBM Plex Sans SC, Simplified Chinese in the interface's font; Fedora has IBM Plex but not this family. The four weights the desktop draws. |
+| `ibm-plex-sans-jp-fonts` | `packages/fonts/third-party/ibm-plex-sans-jp-fonts/` | IBM Plex Sans JP, Japanese in the interface's font, as SC. |
+| `ibm-plex-sans-kr-fonts` | `packages/fonts/third-party/ibm-plex-sans-kr-fonts/` | IBM Plex Sans KR, Korean in the interface's font, as SC. |
+| `llama-server` | `packages/assistant/third-party/llama-server/` | The assistant's language model server, from llama.cpp; Fedora's `llama-cpp` is too old for Gemma 4. Its libraries stay private in `/usr/libexec/llama`. |
+| `sherpa-onnx` | `packages/speech/third-party/sherpa-onnx/` | Speech recognition, for dictation, the assistant, and captions, as a C library; Fedora has no package. Built against Fedora's ONNX Runtime, not upstream's bundled copy. |
 
 ### How it works
 
