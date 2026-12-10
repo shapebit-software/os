@@ -61,7 +61,7 @@ path = [
   "packages/identity/dnf-defaults.conf",
   "packages/installer/**/*.service",
   "packages/installer/backend/software.shapebit.Installer.conf",
-  "packages/installer/ui/sysusers.conf",
+  "packages/installer/ui/installer.sysusers",
   "packages/installer/units.preset",
   "packages/network/protection/firewall*",
   "packages/network/protection/*.conf",
