@@ -8,7 +8,7 @@
 Name:           shapebit-language
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
-Summary:        Language: the QML module ShapeBit.Translations, the helpers' module, and the catalogs
+Summary:        Language: ShapeBit.Translations, the helpers' module, and the catalogs
 License:        LGPL-3.0-or-later
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit

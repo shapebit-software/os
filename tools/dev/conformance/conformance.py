@@ -75,6 +75,18 @@ def name_problems(feature):
     return [f"{feature.name}.spec: Name is not shapebit-{feature.name}"]
 
 
+def text_problems(feature):
+    """Summaries and description lines that rpmlint finds too long, in the
+    image build: more than 79 characters."""
+    found, description = [], False
+    for number, line in enumerate(spec_of(feature).read_text().splitlines(), 1):
+        summary = re.match(r"Summary:\s*(.*)", line)
+        description = line.startswith("%description") or (description and not line.startswith("%"))
+        if (summary and len(summary[1]) > 79) or (description and not line.startswith("%") and len(line) > 79):
+            found.append(f"{feature.name}.spec:{number}: longer than 79 characters")
+    return found
+
+
 def sources(feature):
     """The files that the feature's Makefile installs."""
     excluded = declared_paths(feature, "BUILD_ONLY")
@@ -265,7 +277,7 @@ def extension_problems(feature):
 
 def problems(feature):
     feature = pathlib.Path(feature).resolve()
-    found = (name_problems(feature) + install_problems(feature) + license_problems(feature)
+    found = (name_problems(feature) + text_problems(feature) + install_problems(feature) + license_problems(feature)
              + qml_problems(feature) + helper_problems(feature) + extension_problems(feature))
     for unit in units(feature):
         found += unit_problems(unit)

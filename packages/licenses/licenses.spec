@@ -32,9 +32,9 @@ BuildRequires:  qt6-linguist
 # them in English.
 
 %description
-The reader of every component's license texts that
-Settings > About > Licenses shows; and the license notices that some installed Fedora
-packages lack, from their exact source RPMs. It shares each folder in
+The reader of every component's license texts that Settings > About >
+Licenses shows; and the license notices that some installed Fedora packages
+lack, from their exact source RPMs. It shares each folder in
 /usr/share/licenses with the package the notices are for.
 
 %package shell
@@ -48,8 +48,8 @@ Requires:       shapebit-account = %{version}-%{release}
 Requires:       shapebit-about = %{version}-%{release}
 
 %description shell
-Settings > About > Licenses, which reads every component's license texts: apart, so
-that the installer's medium keeps the texts without the shell.
+Settings > About > Licenses, which reads every component's license texts:
+apart, so that the installer's medium keeps the texts without the shell.
 
 %prep
 %autosetup -n licenses

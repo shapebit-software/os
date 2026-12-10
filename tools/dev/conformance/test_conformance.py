@@ -25,6 +25,19 @@ def test_every_package_is_named_for_its_folder(feature):
 
 
 @pytest.mark.parametrize("feature", FEATURES, ids=name)
+def test_every_summary_and_description_line_fits_rpmlint(feature):
+    assert conformance.text_problems(feature) == []
+
+
+def test_a_long_summary_or_description_line_is_found(tmp_path):
+    feature = tmp_path / "demo"
+    feature.mkdir()
+    (feature / "demo.spec").write_text(f"Summary: {'s' * 80}\n%description\n{'d' * 80}\n\n%prep\n{'p' * 80}\n")
+    assert conformance.text_problems(feature) == ["demo.spec:1: longer than 79 characters",
+                                                   "demo.spec:3: longer than 79 characters"]
+
+
+@pytest.mark.parametrize("feature", FEATURES, ids=name)
 def test_every_package_installs_its_files_and_no_test(feature):
     assert conformance.install_problems(feature) == []
 

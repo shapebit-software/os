@@ -28,8 +28,8 @@ Requires:       shapebit-themes = %{version}-%{release}
 %description
 The wallpapers to choose from, pictures and gradients, with Winter by
 default; Wallpaper, the QML module that draws them; and the folder of each
-person's choice, /var/lib/shapebit/wallpaper/USER, which the login screen reads, made
-theirs at their sign-in.
+person's choice, /var/lib/shapebit/wallpaper/USER, which the login screen
+reads, made theirs at their sign-in.
 
 %package shell
 Summary:        The wallpaper in the shell: below every window, and its settings
