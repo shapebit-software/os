@@ -22,7 +22,7 @@ package `shapebit-themes`.
 | `schema/` | The format, `theme-1.schema.json`, and `resolve.py`, which checks a theme and resolves it into JSON. |
 | `Themes/` | The QML module: `Themes.named(id)`, the accents, the signals, the pens; `Roles`, the role names. |
 | `importing/` | `theme-import`, which checks a person's own theme and keeps it, and lists the themes to choose from. |
-| `shell/` | The shell extension `qs.themes` (the subpackage `shapebit-themes-shell`, with `theme-import`): Light theme and Dark theme in Settings > Appearance, and the Themes page, whose tiles show each theme under the pointer for a moment (`Theme.previewTheme`) and add or delete one's own. |
+| `shell-extension/` | The shell extension `qs.themes` (the subpackage `shapebit-themes-shell`, with `theme-import`): Light theme and Dark theme in Settings > Appearance, and the Themes page, whose tiles show each theme under the pointer for a moment (`Theme.previewTheme`) and add or delete one's own. |
 
 A theme is TOML: `version`, `title`, `kind` (`light` or `dark`), and
 optionally `extends`, `authors`, its own `[colors]`, and the sections, each

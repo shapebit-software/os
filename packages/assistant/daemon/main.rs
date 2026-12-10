@@ -1,5 +1,5 @@
 // The assistant: one agent for the whole session, which the shell shows
-// (shell/Assistant.qml): its conversations, one queue of requests in
+// (shell-extension/Assistant.qml): its conversations, one queue of requests in
 // the order sent, and the actions it takes (actions/actions.rs), through a
 // language model (models/models.rs). It runs as a user service of its own
 // (shapebit-assistant.socket), so hiding or restarting the shell stops nothing.
@@ -19,7 +19,7 @@
 //                           "voice" {conversation}
 //   forget {id}             an ephemeral conversation, gone
 //   tidy {id, text}         dictated text tidied up by the model, for dictation's Tidy up
-//                           (dictation/shell/Dictation.qml): "tidy" {id, text} as it is
+//                           (dictation/shell-extension/Dictation.qml): "tidy" {id, text} as it is
 //                           written, then {id, text, done: true}, or {id, error}
 //   warm                    has the model start loading, and read the system prompt and
 //                           the tools (prime), for the request that follows

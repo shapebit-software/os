@@ -93,7 +93,7 @@ path = [
   "packages/accessibility/filters/*.frag",
   "packages/*/shortcuts.lua",
   "packages/*/defaults.json",
-  "packages/*/shell/defaults.json",
+  "packages/*/shell-extension/defaults.json",
   "packages/splash/plymouth/boot.plymouth",
   "packages/apps/flatpak/fedora.filter",
   "packages/fonts/configuration/52-desktop-fonts.conf",

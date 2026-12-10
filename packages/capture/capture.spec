@@ -13,11 +13,11 @@ BuildRequires:  make
 BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (overlay, shell/extension.qml).
+# Its user interface, in the shell (overlay, shell-extension/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Requires:       shapebit-portal-shell = %{version}-%{release}
 Provides:       shell-extension(capture)
-# Screenshots and recordings (shell/Capture.qml), to the person's
+# Screenshots and recordings (shell-extension/Capture.qml), to the person's
 # Pictures and Videos.
 Requires:       grim
 Requires:       slurp

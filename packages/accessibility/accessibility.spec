@@ -59,7 +59,7 @@ Requires:       speech-dispatcher
 Requires:       speech-dispatcher-espeak-ng
 Requires:       espeak-ng
 # Clicks of mouse keys and dwell click (compositor/compositor.lua); mono audio
-# (shell/Accessibility.qml).
+# (shell-extension/Accessibility.qml).
 Requires:       wlrctl
 Requires:       wireplumber
 
@@ -76,7 +76,7 @@ License:        GPL-3.0-or-later AND %{crates_license}
 Requires:       %{name} = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(accessibility)
-# Live captions use the speech model (shell/Captions.qml); the
+# Live captions use the speech model (shell-extension/Captions.qml); the
 # on-screen keyboard types with wtype, or through Fcitx5 while an input
 # method is active, and its helper reads keycaps from xkb (on-screen-keyboard/);
 # the captions hear with pw-record. It reads the active keyboard from the

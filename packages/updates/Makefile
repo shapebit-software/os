@@ -3,7 +3,7 @@
 NAME := updates
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: install-shell install-translations ## Install into DESTDIR
+install: install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm755 updater/os-update $(usr)/libexec/shapebit/os-update
 	$(call install-units,$(systemd)/system,updater/os-update@.service updater/os-rollback.service updater/os-update.timer)
 	install -Dm644 updater/os-update.preset $(systemd)/system-preset/50-os-update.preset

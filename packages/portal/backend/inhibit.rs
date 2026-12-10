@@ -1,6 +1,6 @@
 // Keeping the screen from locking, or the computer from sleeping, until the
 // application's request closes: logind holds them back, and hypridle follows
-// it (lock/shell/Idle.qml). Logging out and switching
+// it (lock/shell-extension/Idle.qml). Logging out and switching
 // users the shell does not hold back; it asks first.
 //
 // And the session's state, for an application that follows it: running, and

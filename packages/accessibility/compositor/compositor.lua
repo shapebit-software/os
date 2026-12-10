@@ -3,7 +3,7 @@
 -- shortcuts.load): its shortcuts; its plugin, which lets a screen reader hear
 -- the keyboard and gives sticky, slow, and bounce keys (keys/); mouse keys and
 -- dwell click, which the shell turns on through the global `accessibility`
--- (shell/Accessibility.qml); and a window's bell, which the shell may flash.
+-- (shell-extension/Accessibility.qml); and a window's bell, which the shell may flash.
 -- Clicks go through wlrctl, a virtual pointer; the pointer moves in here.
 
 -- The session's compositor asks before it loads a plugin (enforce_permissions);
@@ -21,7 +21,7 @@ shortcuts.bind("SUPER + code:20", "Zoom out", shell("zoom-out"), held)
 shortcuts.bind("SUPER + K", "On-screen keyboard", shell("keyboard"))
 
 -- A window's bell, for Settings > Accessibility > Flash the screen, as a
--- custom event (shell/Accessibility.qml).
+-- custom event (shell-extension/Accessibility.qml).
 hl.on("window.bell", function() hl.dispatch(hl.dsp.event("bell")) end)
 
 accessibility = {}

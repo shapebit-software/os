@@ -28,7 +28,7 @@ What every Makefile does alike is plumbing's
 [package.mk](plumbing/make/package.mk), which it includes, from `PLUMBING`
 or else where `shapebit-plumbing-make` installs it, and which its spec
 BuildRequires: the paths, `help`, the test levels, the catalogs, the shell's
-part (`install-shell`), and Cargo's build. A Makefile names its package
+part (`install-shell-extension`), and Cargo's build. A Makefile names its package
 (`NAME`) and adds only its own install lines. The repository's tools and
 testkit point `PLUMBING` at this tree.
 
@@ -40,9 +40,9 @@ capture's `camera/` and `silence/`; speech's `hearing/` and `engine/`.
 A package that is a single part, such as identity, stays flat, and no
 folder holds a single file.
 
-What a package adds to the shell is always in its `shell/`, even when that is
+What a package adds to the shell is always in its `shell-extension/`, even when that is
 all the package is, such as the clock: its QML module, `extension.qml`, and
-its `defaults.json`. Where the package has a `NAME-shell` subpackage, `shell/`
+its `defaults.json`. Where the package has a `NAME-shell` subpackage, `shell-extension/`
 is exactly what that holds. A module of more than about 12 files has a folder
 for each sub-feature, such as devices' `battery/` and `displays/`, which its
 `qmldir` lists; a file in one imports its own module (`qs.NAME`) for the

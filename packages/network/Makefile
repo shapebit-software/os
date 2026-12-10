@@ -4,7 +4,7 @@
 NAME := network
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: $(built) install-shell install-translations ## Install into DESTDIR
+install: $(built) install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(PROGRAMS)/connection-agent
 # What protects the computer on a network it does not trust: the firewall,
 # no answering for its name, and authenticated time (protection).

@@ -13,7 +13,7 @@ BuildRequires:  make
 BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (shell/extension.qml).
+# Its user interface, in the shell (shell-extension/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(welcome)
 # What the steps chose goes through the one queue of downloads (qs.downloads); the reminder is a notification (qs.notifications).

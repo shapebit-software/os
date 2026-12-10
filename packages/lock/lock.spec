@@ -13,7 +13,7 @@ BuildRequires:  make
 BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (shell/extension.qml).
+# Its user interface, in the shell (shell-extension/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(lock)
 Requires:       shapebit-themes = %{version}-%{release}
@@ -25,7 +25,7 @@ Requires:       shapebit-clock = %{version}-%{release}
 Requires:       shapebit-language-shell = %{version}-%{release}
 Requires:       shapebit-notifications = %{version}-%{release}
 Requires:       shapebit-wallpaper-shell = %{version}-%{release}
-# Idle time, the lock screen, and sleep (shell/Idle.qml).
+# Idle time, the lock screen, and sleep (shell-extension/Idle.qml).
 Requires:       hypridle
 
 %description

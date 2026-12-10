@@ -42,7 +42,7 @@ function shortcuts.report()
 end
 
 -- Super alone is an extension's, the assistant's (shortcuts.d/assistant.lua):
--- it tells a tap from holding (assistant/shell/assistant.js) by what
+-- it tells a tap from holding (assistant/shell-extension/assistant.js) by what
 -- happens here: "super-down" for Super pressed with no other key down,
 -- "super-other" for any other key while it is down, which makes it a
 -- shortcut, and "super-up". An input method, such as Fcitx5 while a text field
@@ -195,7 +195,7 @@ bind("ALT + code:49", "Next window of the app", switch("switch-app-next"), { rep
 bind("ALT + SHIFT + code:49", "Previous window of the app", switch("switch-app-previous"), { repeating = true })
 bind("SUPER + Q", "Close window", hl.dsp.window.close())
 -- Full screen covers the bars; the shell shows a button to end it in the
--- top right corner (windows/shell/windows/FullscreenExit.qml).
+-- top right corner (windows/shell-extension/windows/FullscreenExit.qml).
 bind("SUPER + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 bind("SUPER + W", "Window menu", shell("window-menu"))
 
@@ -229,8 +229,8 @@ bind("SUPER + B", "Bars", shell("bars"))
 bind("SUPER + space", "Next keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 bind("SUPER + SHIFT + space", "Previous keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all prev"))
 
--- The sound and media keys (sound/shell/Audio.qml), and the brightness keys, which
--- change the built-in display's (devices/shell/brightness/Brightness.qml), work on the lock
+-- The sound and media keys (sound/shell-extension/Audio.qml), and the brightness keys, which
+-- change the built-in display's (devices/shell-extension/brightness/Brightness.qml), work on the lock
 -- screen too; brightnessctl keeps it above fully dark.
 local held = { locked = true, repeating = true }
 local locked = { locked = true }

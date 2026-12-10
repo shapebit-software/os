@@ -18,7 +18,7 @@ hl.monitor({
 })
 
 -- The person's displays as Settings > Display arranges them, which the shell
--- keeps up to date (devices/shell/displays/Displays.qml): starting with them, the session
+-- keeps up to date (devices/shell-extension/displays/Displays.qml): starting with them, the session
 -- opens on the primary display with each display where it belongs.
 pcall(dofile, (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/shapebit/displays.lua")
 

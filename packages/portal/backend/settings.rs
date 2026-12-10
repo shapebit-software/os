@@ -26,7 +26,7 @@ fn shell_settings_path() -> PathBuf {
     glib::user_config_dir().join("shapebit").join("shell.json")
 }
 
-/// The person's fonts, which Settings writes (packages/fonts/shell/Fonts.qml).
+/// The person's fonts, which Settings writes (packages/fonts/shell-extension/Fonts.qml).
 fn chosen_fonts_path() -> PathBuf {
     glib::user_config_dir()
         .join("fontconfig")

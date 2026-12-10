@@ -356,6 +356,6 @@ TestCase {
 
 def test_shapebits_own_titles_are_in_the_catalogs():
     # Their files hold them in English; the shell translates them (ThemeSettings.titleOf).
-    table = set(re.findall(r'QT_TRANSLATE_NOOP\("themes", "([^"]+)"\)', (HERE / "shell/ThemeSettings.qml").read_text()))
+    table = set(re.findall(r'QT_TRANSLATE_NOOP\("themes", "([^"]+)"\)', (HERE / "shell-extension/ThemeSettings.qml").read_text()))
     titles = {json.loads(path.read_text())["title"] for path in (HERE / "builtin").glob("*.json")}
     assert titles == table

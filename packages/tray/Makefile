@@ -3,4 +3,4 @@
 NAME := tray
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: install-shell install-translations ## Install into DESTDIR
+install: install-shell-extension install-translations ## Install into DESTDIR

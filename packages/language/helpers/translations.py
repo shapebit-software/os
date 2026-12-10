@@ -38,7 +38,7 @@ def read(path):
 
 def chosen(environment):
     """What Settings > Language & Region wrote, {LANGUAGE, LC_MESSAGES, LANG},
-    or else the system's, or None without it (packages/language/shell/locales.js)."""
+    or else the system's, or None without it (packages/language/shell-extension/locales.js)."""
     config = environment.get("XDG_CONFIG_HOME") or os.path.join(environment.get("HOME", "/"), ".config")
     settings = read(pathlib.Path(config, "environment.d", "language.conf"))
     if settings == {}:

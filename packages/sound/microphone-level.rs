@@ -1,4 +1,4 @@
-// The microphone's level, for the bar's microphone (shell/Audio.qml), which
+// The microphone's level, for the bar's microphone (shell-extension/Audio.qml), which
 // runs this only while an application already records from it, or while
 // Settings > Sound shows the level: it hears the default microphone as one
 // more stream, keeps nothing, and prints the peak, from 0 to 1, ten times a

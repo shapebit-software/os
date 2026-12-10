@@ -4,7 +4,7 @@
 # where shapebit-plumbing-make installs it, which its spec BuildRequires; its
 # `install` names what it does of these and adds its own lines:
 #
-#   install-shell         its shell extension, shell/
+#   install-shell-extension its shell extension, shell-extension/
 #   install-translations  its catalogs, po/, for the shell (Qt)
 #   install-gettext       the same catalogs, for its helpers (gettext)
 #   build, lock, test     its Rust programs, when it has a Cargo.toml
@@ -31,7 +31,7 @@ install-units = for unit in $(2); do install -Dm644 $$unit $(1)/shapebit-$$(base
 
 NAME ?= $(error NAME is not set: the package's name, before plumbing's package.mk)
 
-.PHONY: help install install-shell install-translations install-gettext test-unit test-integration
+.PHONY: help install install-shell-extension install-translations install-gettext test-unit test-integration
 .DEFAULT_GOAL := help
 
 # The Rust targets only with a Cargo.toml, as they are made only then.
@@ -46,17 +46,17 @@ test-unit: ## Run the unit tests
 test-integration: ## Run the integration tests
 	python3 -m pytest -m integration . || test $$? = 5
 
-# Its shell extension (packages/shell/README.md): every file of shell/ but its
-# tests, as shell/ has them, its folders too, which its qmldir lists, as the
+# Its shell extension (packages/shell/README.md): every file of shell-extension/
+# but its tests, as shell-extension/ has them, its folders too, which its qmldir lists, as the
 # module qs.NAME in the shell's folder, with its settings by default
 # (defaults.json); and extension.qml, which says what it adds to the shell
 # (packages/shell/quickshell/services/arrangement/Extension.qml). The module's
 # folder is NAME's, unless SHELL_MODULE names another.
 SHELL_MODULE ?= $(NAME)
-install-shell:
-	cd shell && find . -type f ! -name 'tst_*' ! -name 'test_*' ! -name extension.qml ! -path '*/__pycache__/*' \
+install-shell-extension:
+	cd shell-extension && find . -type f ! -name 'tst_*' ! -name 'test_*' ! -name extension.qml ! -path '*/__pycache__/*' \
 	  -exec install -Dm644 {} $(data)/shell/$(SHELL_MODULE)/{} \;
-	install -Dm644 shell/extension.qml $(data)/shell/extensions/$(NAME).qml
+	install -Dm644 shell-extension/extension.qml $(data)/shell/extensions/$(NAME).qml
 
 # Its words in each language, compiled, drafts included
 # (packages/language/README.md): for the shell, as Qt's NAME.qm, and for its

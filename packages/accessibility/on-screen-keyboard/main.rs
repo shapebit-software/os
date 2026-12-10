@@ -1,5 +1,5 @@
 // The on-screen keyboard's helper, which runs while the keyboard shows
-// (shell/OnScreenKeyboard.qml), between it on standard input and output, one
+// (shell-extension/OnScreenKeyboard.qml), between it on standard input and output, one
 // JSON line or command a line, and the system:
 //
 // - The keycaps of a layout, from xkb, so that they follow the active one:

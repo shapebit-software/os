@@ -13,12 +13,12 @@ BuildRequires:  make
 BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (shell/extension.qml).
+# Its user interface, in the shell (shell-extension/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(account)
 # Settings > Users: the room for a new home (home-sizes).
 Requires:       shapebit-homes = %{version}-%{release}
-# The recovery key (shell/recovery-key/RecoveryKey.qml): made by recovery/recovery-key through
+# The recovery key (shell-extension/recovery-key/RecoveryKey.qml): made by recovery/recovery-key through
 # systemd-homed (python3-gobject's D-Bus), which checks a new password first
 # as homed does (python3-pwquality), shown as a QR code (qrencode),
 # copied (wl-clipboard); offered by Welcome (qs.welcome) and, until made, at

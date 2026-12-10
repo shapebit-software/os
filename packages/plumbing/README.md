@@ -7,7 +7,7 @@ image.
   as a crate of Fedora's registry (`shapebit-plumbing`).
 - `make/package.mk`: what every package's Makefile does alike
   (`shapebit-plumbing-make`): the paths under `DESTDIR` and `PREFIX`, `help`,
-  the test levels, the shell extension (`install-shell`), the catalogs
+  the test levels, the shell extension (`install-shell-extension`), the catalogs
   (`install-translations`, `install-gettext`), and Cargo's `build`, `lock`,
   and `test`. Its head says how a Makefile uses it.
 
@@ -18,7 +18,7 @@ the rules:
 NAME := devices
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: install-shell install-translations ## Install into DESTDIR
+install: install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/devices.lua
 ```
 

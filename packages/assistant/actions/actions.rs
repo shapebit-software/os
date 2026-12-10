@@ -14,7 +14,7 @@
 // An action is prepared first: what it would do, for its card, such as which
 // app "firefox" is; then run. A change returns how to undo it. What the shell
 // owns, such as Do Not Disturb, it asks of the shell
-// (shell/Assistant.qml) through `qs ipc`.
+// (shell-extension/Assistant.qml) through `qs ipc`.
 //
 // This file is the list of actions and what they share; the actions are in
 // reading.rs, screen.rs, settings.rs, and apps.rs.

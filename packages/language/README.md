@@ -5,26 +5,26 @@ package `shapebit-language`, the QML module `Translations`
 ([Translations/](ShapeBit/Translations/)), which loads every package's catalog for
 the language into the shell and switches it at once, and the folder the
 catalogs are in; and `shapebit-language-shell`, the shell extension
-([shell/](shell/extension.qml)): the input language on the bars, the keyboard
+([shell-extension/](shell-extension/extension.qml)): the input language on the bars, the keyboard
 layouts to switch between, Settings > Language & Region, and Settings >
 Keyboard. The clock adds the time's rows to Language & Region
 ([clock](../clock/README.md)). Quickshell's engine loads no catalogs itself
 ([quickshell#1081](https://github.com/quickshell-mirror/quickshell/pull/1081)
 would); the module goes once it does. The plan is issue #57.
 
-[Keyboard](shell/Keyboard.qml) keeps the layouts chosen and the keyboard's
+[Keyboard](shell-extension/Keyboard.qml) keeps the layouts chosen and the keyboard's
 settings, in `~/.config/shapebit/language.json`, and gives them to the
-compositor ([keyboard.js](shell/keyboard.js)): how keys repeat, the key for
+compositor ([keyboard.js](shell-extension/keyboard.js)): how keys repeat, the key for
 special characters (xkb's Compose), and whether each window keeps its own
 layout, which the shell switches to as the window takes the focus, since the
 compositor has one layout for all. Input methods, such as pinyin, are
 keyboards of the same list: the compositor has their layout in their place,
 and Fcitx5 the whole list and the active one, over D-Bus
 ([input-methods](../input-methods/README.md));
-[Locales](shell/Locales.qml) keeps each person's language and formats, which
+[Locales](shell-extension/Locales.qml) keeps each person's language and formats, which
 the shell takes at once and applications from the next sign-in, through
 systemd's `environment.d` (`language.conf`, `formats.conf`;
-[locales.js](shell/locales.js)), and changes the system's language, which
+[locales.js](shell-extension/locales.js)), and changes the system's language, which
 the login screen and new people get, through localectl. A person chooses
 from the languages there are catalogs of.
 
@@ -42,9 +42,9 @@ helpers read it the same way. `Translations.language` sets it, and
 A change of language in Settings switches the shell's words in place: the
 module loads the catalogs and retranslates every `qsTr` once. Only a change
 of the layout's direction, to or from Arabic, reloads the shell, once
-`language.conf` is written ([locales.js](shell/locales.js), `nextCatalog`),
+`language.conf` is written ([locales.js](shell-extension/locales.js), `nextCatalog`),
 since every window is laid out in its direction as it is made. A cover hides
-the reload ([LanguageCover.qml](shell/LanguageCover.qml)) until the new shell
+the reload ([LanguageCover.qml](shell-extension/LanguageCover.qml)) until the new shell
 has settled. Settings stays open across it.
 
 A word worked out outside a binding, such as in a handler or kept in a
@@ -116,7 +116,7 @@ Arabic, French, Russian, Portuguese (Brazil), Indonesian, Japanese, Korean,
 Turkish, German, Italian, Polish, and Bulgarian. A catalog for another one
 is a new file in every package's `po/`, from a line in `LANGUAGES`
 in translations.py, with its plural forms; its main locale in
-[locales.js](shell/locales.js) (`mainLocales`), its name for the assistant
+[locales.js](shell-extension/locales.js) (`mainLocales`), its name for the assistant
 ([assistant](../assistant/daemon/prompt.rs)), the apps' translations
 ([app](../apps/flatpak/app)), the shots
 ([shots.py](../../tools/dev/simulator/shots.py)), and a glossary.

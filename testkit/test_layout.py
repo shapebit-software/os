@@ -153,11 +153,11 @@ def test_what_a_packages_gitignore_names_is_its_output_not_its_files(tmp_path):
     assert ignored_names(tmp_path) == {"build", "target"}
 
 
-def test_a_shell_extension_is_in_its_packages_shell_folder():
-    """What a package adds to the shell is in its shell/, even when that is all
+def test_a_shell_extension_is_in_its_packages_shell_extension_folder():
+    """What a package adds to the shell is in its shell-extension/, even when that is all
     it is (packages/README.md); the shell itself has its own layout."""
     wrong = [str(p) for p in files() if p.name == "extension.qml" and p.parts[0] == "packages"
-             and p.parts[1] != "shell" and p.parts[2:] != ("shell", "extension.qml")]
+             and p.parts[1] != "shell" and p.parts[2:] != ("shell-extension", "extension.qml")]
     assert wrong == []
 
 

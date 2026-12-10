@@ -15,7 +15,7 @@ test: test-online
 test-online: lock
 	cargo test --offline --features online
 
-install: $(built) install-shell install-translations install-gettext ## Install into DESTDIR
+install: $(built) install-shell-extension install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 $(PROGRAMS)/assistant $(libexec)/assistant
 	install -Dm644 -t $(data)/assistant inference/models.json
 	install -Dm644 -t $(data)/assistant/skills $(wildcard skills/*.md)

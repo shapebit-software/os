@@ -3,5 +3,5 @@
 NAME := sound
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: $(built) install-shell install-translations ## Install into DESTDIR
+install: $(built) install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm755 $(PROGRAMS)/microphone-level $(libexec)/microphone-level

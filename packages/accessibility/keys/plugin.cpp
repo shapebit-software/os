@@ -2,7 +2,7 @@
 // that screen readers use (monitor.cpp), and sticky, slow, and bounce keys
 // (aids.cpp), which the shell turns on with
 // hl.plugin.accessibility.keys({ sticky, slow, bounce }), the delays in
-// milliseconds (shell/Accessibility.qml).
+// milliseconds (shell-extension/Accessibility.qml).
 //
 // Hyprland tells of a key before the keyboard's state takes it in: what the
 // plugin drops, it cancels there, and keeps from the state too by a hook on

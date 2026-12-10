@@ -16,7 +16,7 @@ build: ## Build the module into BUILD/ShapeBit/Translations
 	cmake -S ShapeBit/Translations -B $(BUILD) -DCMAKE_BUILD_TYPE=RelWithDebInfo
 	cmake --build $(BUILD)
 
-install: build install-shell install-translations ## Install into DESTDIR
+install: build install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm755 $(BUILD)/ShapeBit/Translations/libtranslations.so $(qml)/libtranslations.so
 	install -Dm644 -t $(qml) $(BUILD)/ShapeBit/Translations/qmldir $(BUILD)/ShapeBit/Translations/translations.qmltypes
 	install -d $(data)/translations

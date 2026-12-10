@@ -5,7 +5,7 @@ retiles beside it and takes the room back when the panel hides; a tap closes a
 docked panel too, and brings back what was open last. Super held is no tap:
 it would listen, and says why it cannot, as no model is downloaded here.
 The unit tests beside the desktop's code cover the rest: the rules
-(packages/assistant/shell/tst_assistant.qml), hearing
+(packages/assistant/shell-extension/tst_assistant.qml), hearing
 (test_dictate.py), and the requests (test_assistant.py)."""
 
 import sys
@@ -18,7 +18,7 @@ import sut
 post_fail_hook = sut.journal_on_failure("assistant")
 
 CALL = "qs ipc --pid $(pgrep -x qs | head -n 1) call assistant "
-# The panel's width until changed (assistant/shell/assistant.js), without the gap.
+# The panel's width until changed (assistant/shell-extension/assistant.js), without the gap.
 WIDTH = 340
 
 

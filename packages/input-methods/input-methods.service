@@ -1,7 +1,7 @@
 # Fcitx5, the input methods: every key typed into a text field passes through
 # it, and pinyin, Mozc, and Hangul turn it into Chinese, Japanese, and Korean.
 # Started with the session; the shell tells it which keyboard is active
-# (packages/language/shell/Keyboard.qml).
+# (packages/language/shell-extension/Keyboard.qml).
 [Unit]
 Description=Input methods
 After=graphical-session.target

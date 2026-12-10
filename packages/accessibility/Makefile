@@ -21,7 +21,7 @@ plugin: ## Build the compositor's plugin
 	$(CXX) -std=c++23 -shared -fPIC $(CXXFLAGS) $(shell pkg-config --cflags $(PLUGIN_DEPS)) \
 	  -o keys/accessibility.so keys/plugin.cpp keys/monitor.cpp keys/aids.cpp $(shell pkg-config --libs sdbus-c++) $(LDFLAGS)
 
-install: plugin $(built) install-shell install-translations ## Install into DESTDIR
+install: plugin $(built) install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm755 keys/accessibility.so $(DESTDIR)$(LIBDIR)/shapebit/accessibility.so
 	install -Dm644 -t $(data)/accessibility/filters filters/*.frag
 	install -Dm644 compositor/compositor.lua $(data)/compositor/shortcuts.d/accessibility.lua

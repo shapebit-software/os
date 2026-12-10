@@ -19,18 +19,18 @@ def demo(tmp_path):
     if not shutil.which("make"):
         pytest.skip("make is missing")
     package = tmp_path / "demo"
-    (package / "shell" / "parts").mkdir(parents=True)
-    (package / "shell" / "qmldir").write_text("module qs.demo\nPart 1.0 parts/Part.qml\n")
-    (package / "shell" / "extension.qml").write_text("Extension {}\n")
-    (package / "shell" / "defaults.json").write_text("{}\n")
-    (package / "shell" / "logic.js").write_text("")
-    (package / "shell" / "tst_logic.qml").write_text("")
-    (package / "shell" / "parts" / "Part.qml").write_text("Item {}\n")
-    (package / "shell" / "parts" / "test_part.py").write_text("")
+    (package / "shell-extension" / "parts").mkdir(parents=True)
+    (package / "shell-extension" / "qmldir").write_text("module qs.demo\nPart 1.0 parts/Part.qml\n")
+    (package / "shell-extension" / "extension.qml").write_text("Extension {}\n")
+    (package / "shell-extension" / "defaults.json").write_text("{}\n")
+    (package / "shell-extension" / "logic.js").write_text("")
+    (package / "shell-extension" / "tst_logic.qml").write_text("")
+    (package / "shell-extension" / "parts" / "Part.qml").write_text("Item {}\n")
+    (package / "shell-extension" / "parts" / "test_part.py").write_text("")
     (package / "Makefile").write_text(
         "NAME := demo\n"
         "include $(PLUMBING)/package.mk\n"
-        "install: install-shell ## Install into DESTDIR\n")
+        "install: install-shell-extension ## Install into DESTDIR\n")
     return package
 
 
@@ -68,7 +68,7 @@ def test_a_catalog_is_declared_as_converted(demo):
 
 
 def test_a_makefile_without_its_name_is_refused(demo, tmp_path):
-    (demo / "Makefile").write_text("include $(PLUMBING)/package.mk\ninstall: install-shell\n")
+    (demo / "Makefile").write_text("include $(PLUMBING)/package.mk\ninstall: install-shell-extension\n")
     result = make(demo, "install", f"DESTDIR={tmp_path / 'root'}")
     assert result.returncode != 0
     assert "NAME is not set" in result.stderr

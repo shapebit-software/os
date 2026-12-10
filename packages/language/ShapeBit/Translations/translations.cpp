@@ -147,7 +147,7 @@ QString Translations::fromEnvironment(const QStringList &folders)
     // The session's, but what Settings > Language & Region wrote since, in
     // environment.d's language.conf, which the session gets at the next
     // sign-in: so the shell, started again, is in it already
-    // (packages/language/shell/locales.js), as the Python helpers are
+    // (packages/language/shell-extension/locales.js), as the Python helpers are
     // (helpers/translations.py).
     QHash<QString, QString> values;
     for (const char *name : {"LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"})

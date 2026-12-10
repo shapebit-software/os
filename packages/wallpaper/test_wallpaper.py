@@ -39,7 +39,7 @@ def test_the_wallpapers_pass_the_builds_checks():
 
 def test_default_is_four_seasons_and_complete():
     assert 'readonly property string standard: "four-seasons"' in PRESETS
-    assert json.loads((HERE / "shell" / "defaults.json").read_text())["wallpaper"] == "four-seasons"
+    assert json.loads((HERE / "shell-extension" / "defaults.json").read_text())["wallpaper"] == "four-seasons"
     four = wallpapers()["adaptive"]["four-seasons"]
     # Each continent and each area, by each season, by day and night.
     assert len(four["states"]) == 9 * 4 * 2
@@ -61,7 +61,7 @@ def test_the_schema_and_the_build_have_the_same_words():
 
 def test_shell_and_login_screen_keep_the_choice_in_one_folder():
     # The shell writes wallpaper.json where Choice.qml reads it.
-    settings = (HERE / "shell/WallpaperSettings.qml").read_text()
+    settings = (HERE / "shell-extension/WallpaperSettings.qml").read_text()
     choice = (HERE / "ShapeBit/Wallpaper/Choice.qml").read_text()
     assert "Backgrounds.Presets.choices" in settings and 'name: "wallpaper"' in settings
     assert 'Presets.choices + "/" + user' in choice and '"/wallpaper.json"' in choice
@@ -76,7 +76,7 @@ def test_our_titles_and_the_words_of_our_states_are_in_the_catalogs():
     # name but the season and the time.
     import re
 
-    table = set(re.findall(r'QT_TRANSLATE_NOOP\("wallpaper", "([^"]+)"\)', (HERE / "shell/WallpaperSettings.qml").read_text()))
+    table = set(re.findall(r'QT_TRANSLATE_NOOP\("wallpaper", "([^"]+)"\)', (HERE / "shell-extension/WallpaperSettings.qml").read_text()))
 
     def title(stem):
         return " ".join(word.capitalize() for word in re.split(r"[-_ ]+", stem))

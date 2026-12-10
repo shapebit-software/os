@@ -28,7 +28,7 @@ Flatpak applications see the fonts but not the rules, so the portal gives
 them the families the roles are ([portal](../portal/backend/settings.rs)).
 
 Settings > Appearance chooses a font for each role and adds one's own: the
-extension in [shell/](shell/extension.qml), `shapebit-fonts-shell`. It
+extension in [shell-extension/](shell-extension/extension.qml), `shapebit-fonts-shell`. It
 writes the person's choice as rules of their own
 (`~/.config/fontconfig/conf.d/50-chosen-fonts.conf`), which apps follow as
 they start, and sets the shell's own (`Theme.font`, `Theme.mono`), which

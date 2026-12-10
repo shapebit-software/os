@@ -29,7 +29,7 @@ BuildRequires:  rust-serde_json+default-devel
 BuildRequires:  make
 # What every package's Makefile does alike (packages/plumbing).
 BuildRequires:  shapebit-plumbing-make
-# What it shows in the shell (shell/extension.qml).
+# What it shows in the shell (shell-extension/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(user-extensions)
 # Each extension runs in bubblewrap, within a systemd scope's limits; the

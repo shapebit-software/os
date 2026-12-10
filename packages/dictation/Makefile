@@ -4,6 +4,6 @@
 NAME := dictation
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: $(built) install-shell install-translations ## Install into DESTDIR
+install: $(built) install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm755 $(PROGRAMS)/dictate $(libexec)/dictate
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/dictation.lua

@@ -6,7 +6,7 @@
 // notifications, keeping the computer awake, and the settings applications
 // follow (backend/portals.conf). The shell shows what the person decides (the file
 // chooser, the capture overlay, and the questions;
-// portal/shell/Portal.qml); each question goes to it over
+// portal/shell-extension/Portal.qml); each question goes to it over
 // its socket in the runtime directory, as one JSON line naming the portal,
 // and the answer comes back as one. Screenshots that the person does not
 // pick, picking a color, notifications, which go to the shell's notification
@@ -39,7 +39,7 @@ pub fn runtime() -> PathBuf {
     glib::user_runtime_dir().join("shapebit")
 }
 
-/// The shell's socket, one for each Wayland display (portal/shell/Portal.qml).
+/// The shell's socket, one for each Wayland display (portal/shell-extension/Portal.qml).
 pub fn socket() -> PathBuf {
     runtime().join(format!(
         "portal-{}.sock",

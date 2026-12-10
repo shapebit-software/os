@@ -38,7 +38,7 @@ fn read(path: &Path) -> Option<HashMap<String, String>> {
 }
 
 /// What Settings > Language & Region wrote, or else the system's, or None
-/// without it (packages/language/shell/locales.js).
+/// without it (packages/language/shell-extension/locales.js).
 fn chosen(environment: &HashMap<String, String>, system: &Path) -> Option<HashMap<String, String>> {
     let config = match environment.get("XDG_CONFIG_HOME").filter(|c| !c.is_empty()) {
         Some(config) => PathBuf::from(config),

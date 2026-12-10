@@ -24,7 +24,7 @@ validate: ## Verify the compositor configuration
 	fi; \
 	status=$$?; rm -r $$runtime; exit $$status
 
-install: install-shell install-translations ## Install into DESTDIR
+install: install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm644 -t $(data)/compositor compositor/hyprland.lua compositor/layouts.lua compositor/shortcuts.lua compositor/workspaces.lua
 	# Where extensions' packages put their shortcuts (shortcuts.lua, shortcuts.load).
 	install -d $(data)/compositor/shortcuts.d

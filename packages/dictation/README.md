@@ -8,7 +8,7 @@ Speech written into the application in use: the package
   and the assistant's voice alike.
 - [dictate](input/main.rs), Rust, is the input method that delivers the words: the Wayland protocol from its generated bindings (method.rs), and what is done to the words (text.rs).
 - What the shell shows, its button, pills, and settings, is the module
-  `qs.dictation` ([overlay](shell/)), which [extension.qml](shell/extension.qml)
+  `qs.dictation` ([overlay](shell-extension/)), which [extension.qml](shell-extension/extension.qml)
   adds to the shell, with its shortcuts in [shortcuts.lua](shortcuts.lua).
 
 ## Rules

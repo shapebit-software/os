@@ -6,7 +6,7 @@ NAME := user-extensions
 SHELL_MODULE := userextensions
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: $(built) install-shell install-translations ## Install into DESTDIR
+install: $(built) install-shell-extension install-translations ## Install into DESTDIR
 	install -Dm755 -t $(libexec) $(PROGRAMS)/extension-host
 	$(call install-units,$(userunit),extension-host.service)
 	install -d $(userunit)/graphical-session.target.wants

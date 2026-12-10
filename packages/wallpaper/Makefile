@@ -28,7 +28,7 @@ $(built)/backgrounds.json: $(originals) pictures/build.py schema/manifest.py
 	rm -rf $(built)
 	mv $(built).new $(built)
 
-install: $(built)/backgrounds.json install-shell install-translations install-gettext ## Install into DESTDIR
+install: $(built)/backgrounds.json install-shell-extension install-translations install-gettext ## Install into DESTDIR
 # The pictures, as built; and the module that draws them, in Qt's own folder,
 # for the shell, the login screen, and the installer.
 	install -d $(data)/backgrounds

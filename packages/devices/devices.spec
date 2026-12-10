@@ -13,20 +13,20 @@ BuildRequires:  make
 BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (shell/extension.qml).
+# Its user interface, in the shell (shell-extension/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(devices)
-# The display's brightness (shell/brightness/Brightness.qml) and the power profile (shell/battery/BatteryPanel.qml).
+# The display's brightness (shell-extension/brightness/Brightness.qml) and the power profile (shell-extension/battery/BatteryPanel.qml).
 Requires:       brightnessctl
 # External displays' brightness, through DDC/CI, with its udev rule that
-# gives the person signed in their I2C buses (shell/brightness/Brightness.qml).
+# gives the person signed in their I2C buses (shell-extension/brightness/Brightness.qml).
 Requires:       ddcutil
 Requires:       power-profiles-daemon
-# Battery state (shell/battery/Battery.qml).
+# Battery state (shell-extension/battery/Battery.qml).
 Requires:       upower
-# Mice and touchpads that come and go (shell/pointer/Pointer.qml).
+# Mice and touchpads that come and go (shell-extension/pointer/Pointer.qml).
 Requires:       systemd-udev
-# busctl (shell/battery/Battery.qml), systemd-inhibit (shell/PowerButton.qml).
+# busctl (shell-extension/battery/Battery.qml), systemd-inhibit (shell-extension/PowerButton.qml).
 Requires:       systemd
 
 %description

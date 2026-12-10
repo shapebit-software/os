@@ -13,7 +13,7 @@ BuildRequires:  make
 BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its user interface, in the shell (shell/extension.qml).
+# Its user interface, in the shell (shell-extension/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(about)
 # The system's version (qs.account), as Updates says it (qs.updates).
@@ -27,7 +27,7 @@ Requires:       shapebit-notifications = %{version}-%{release}
 # pkexec (polkit), shown as the account's recovery key is (qs.account).
 Requires:       shapebit-boot = %{version}-%{release}
 Requires:       polkit
-# What it reads (shell/About.qml): the processor (lscpu), the graphics
+# What it reads (shell-extension/About.qml): the processor (lscpu), the graphics
 # (lspci), Secure Boot (mokutil), the name and the home (hostnamectl,
 # homectl); what it does: copies the details (wl-copy) and empties the
 # trash (gio); and the storage helper (storage/storage).

@@ -3,7 +3,7 @@
 NAME := portal
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: $(built) install-shell install-translations install-gettext ## Install into DESTDIR
+install: $(built) install-shell-extension install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 $(PROGRAMS)/portal $(libexec)/portal
 	install -Dm755 -t $(libexec) screen-sharing/share-picker
 	install -Dm644 backend/portals.conf $(share)/xdg-desktop-portal/shapebit-portals.conf

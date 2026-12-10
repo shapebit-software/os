@@ -1,16 +1,16 @@
 # Apps
 
 Built-in apps, and installing others from Flathub: the package `shapebit-apps`.
-Settings > Apps is its own QML, the module `qs.apps` ([shell/](shell/)),
+Settings > Apps is its own QML, the module `qs.apps` ([shell-extension/](shell-extension/)),
 which the package installs in the shell's folder with
-[extension.qml](shell/extension.qml); Welcome, in the shell, offers the recommended
+[extension.qml](shell-extension/extension.qml); Welcome, in the shell, offers the recommended
 apps. The work is done by
 [app-catalog](flatpak/app-catalog) and [app](flatpak/app), through the [downloads](../downloads/README.md)
 queue, and `shapebit-app-update.timer` refreshes the catalogue and updates the apps
 daily, but not on a metered connection. The Default apps page sets each kind's types in the person's
-`mimeapps.list` with `gio mime` ([DefaultApps](shell/DefaultApps.qml));
+`mimeapps.list` with `gio mime` ([DefaultApps](shell-extension/DefaultApps.qml));
 an app's page lists what the portals' permission store remembers for it
-and whether it starts at sign-in ([AppPermissions](shell/AppPermissions.qml)).
+and whether it starts at sign-in ([AppPermissions](shell-extension/AppPermissions.qml)).
 
 ## Rules
 

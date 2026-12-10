@@ -6,7 +6,7 @@ and Hangul for Korean turn what is typed into characters, on this computer.
 
 One list of keyboards, layouts and input methods alike, chosen in Settings >
 Keyboard and switched with Super+Space
-([Keyboard.qml](../language/shell/Keyboard.qml)): the compositor has each
+([Keyboard.qml](../language/shell-extension/Keyboard.qml)): the compositor has each
 input method's layout in its place (pinyin's is `us`, Mozc's `jp`, Hangul's
 `kr`), so shortcuts and
 programs without an input method keep working, and the shell tells Fcitx5

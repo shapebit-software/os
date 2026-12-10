@@ -54,15 +54,15 @@ extension, which chooses it.
   `/var/lib/shapebit/wallpaper/USER`, which their sign-in makes theirs and the login
   screen reads, since their home is locked while they are signed out. The
   folder holds `wallpaper.json` and the copy of a picture of their own.
-- [shell](shell/): the extension ([extension.qml](shell/extension.qml)),
+- [shell](shell-extension/): the extension ([extension.qml](shell-extension/extension.qml)),
   the module `qs.wallpaper`: the wallpaper below every window; in Settings >
-  Appearance, what it is ([WallpaperRow](shell/WallpaperRow.qml)), and the
-  Wallpapers page ([WallpapersPage](shell/WallpapersPage.qml)): the
+  Appearance, what it is ([WallpaperRow](shell-extension/WallpaperRow.qml)), and the
+  Wallpapers page ([WallpapersPage](shell-extension/WallpapersPage.qml)): the
   adaptive wallpapers and the pictures, the system's and one's own, an
   adaptive one's states by season, time of day, and here, and adding and
   deleting one's own; and the backdrop it provides as `backdrop`
   (Extensions.provided), such as to Settings and the lock screen.
-  [WallpaperSettings](shell/WallpaperSettings.qml) keeps the choice, and
+  [WallpaperSettings](shell-extension/WallpaperSettings.qml) keeps the choice, and
   one's own, in the person's folder.
 
 The login screen shows the selected person's wallpaper; the installer, where

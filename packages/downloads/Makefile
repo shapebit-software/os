@@ -3,7 +3,7 @@
 NAME := downloads
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: install-shell install-translations install-gettext ## Install into DESTDIR
+install: install-shell-extension install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) downloads
 	$(call install-units,$(userunit),downloads.service)
 	install -d $(userunit)/graphical-session.target.wants

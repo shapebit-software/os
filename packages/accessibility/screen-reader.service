@@ -1,5 +1,5 @@
 # The screen reader, Orca, for the session: Settings > Accessibility > Screen
-# reader and Super+Alt+S start and stop it (shell/Accessibility.qml). It hears
+# reader and Super+Alt+S start and stop it (shell-extension/Accessibility.qml). It hears
 # the keyboard through the compositor's keyboard monitor (keys/), and speaks
 # with speech-dispatcher and espeak-ng.
 [Unit]

@@ -3,7 +3,7 @@
 NAME := apps
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: install-shell install-translations install-gettext ## Install into DESTDIR
+install: install-shell-extension install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) flatpak/app flatpak/app-catalog
 	install -Dm644 -t $(data)/browsers flatpak/fedora.filter
 	$(call install-units,$(userunit),flatpak/app-update.service flatpak/app-update.timer)

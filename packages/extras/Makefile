@@ -5,7 +5,7 @@ NAME := extras
 NOTICES := model-licenses
 include $(or $(PLUMBING),/usr/share/shapebit/plumbing)/package.mk
 
-install: install-shell install-translations install-gettext ## Install into DESTDIR
+install: install-shell-extension install-translations install-gettext ## Install into DESTDIR
 	install -Dm755 -t $(libexec) extra/extra
 	install -Dm644 -t $(data) extra/extras.json
 	install -Dm644 extra/extras.tmpfiles $(usr)/lib/tmpfiles.d/shapebit-extras.conf
