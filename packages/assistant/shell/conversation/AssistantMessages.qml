@@ -11,6 +11,7 @@ import Quickshell
 import qs.controls
 import qs.services
 import "../assistant.js" as Logic
+import qs.assistant
 
 Column {
     id: list

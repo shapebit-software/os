@@ -167,3 +167,35 @@ def test_a_recipe_is_in_its_packages_third_party_folder():
     wrong = [str(p) for p in files() if p.parts[0] == "packages" and p.suffix == ".spec" and len(p.parts) > 3
              and p.parts[2] != "third-party"]
     assert wrong == []
+
+
+def test_a_qml_file_imports_its_module_for_the_types_of_its_other_folders():
+    """A QML file of a module's root sees the types of the root; a file of
+    one of its folders, which the qmldir lists, sees none of the module's,
+    not even its neighbours': it imports the module for them, as the root
+    does for a folder's. Files of conversation/ that used their neighbours
+    without the import kept the whole assistant from loading."""
+    wrong = []
+    for qmldir in (ROOT / p for p in files() if p.name == "qmldir"):
+        listed = qmldir.read_text()
+        module = re.search(r"^module (\S+)", listed, re.M)
+        if not module:
+            continue
+        where = {}
+        for line in listed.splitlines():
+            words = line.split()
+            if len(words) >= 2 and words[-1].endswith(".qml"):
+                where[words[1] if words[0] == "singleton" else words[0]] = (qmldir.parent / words[-1]).parent
+        importing = re.compile(rf"^import {re.escape(module.group(1))}\s*$", re.M)
+        # A QML test runs from a copy beside its code, outside the shell.
+        for qml in (q for q in qmldir.parent.rglob("*.qml") if not q.name.startswith("tst_")):
+            text = qml.read_text()
+            if importing.search(text):
+                continue
+            code = re.sub(r"\"[^\"\n]*\"|'[^'\n]*'|`[^`]*`", "", re.sub(r"//.*", "", text))
+            used = sorted(name for name, folder in where.items()
+                          if name != qml.stem and (folder != qml.parent or folder != qmldir.parent)
+                          and re.search(rf"\b{name}\b", code))
+            if used:
+                wrong.append(f"{qml.relative_to(ROOT)}: {', '.join(used)}")
+    assert wrong == []
