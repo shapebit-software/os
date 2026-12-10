@@ -15,6 +15,7 @@ test, which qmltestrunner runs. With CI set, a test that a skipif marker skips
 fails instead: in CI, a missing tool must not pass for a passing test."""
 
 import os
+import pathlib
 import shutil
 import signal
 import socket
@@ -45,6 +46,11 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "unit: a unit test, which testkit's plugin marks: one with no level's marker")
+    # Plumbing's rules for the packages' Makefiles that tests run: this tree's,
+    # where testkit is in it; else where shapebit-plumbing-make installs them.
+    rules = pathlib.Path(__file__).resolve().parents[1] / "packages/plumbing/make"
+    if (rules / "package.mk").is_file():
+        os.environ.setdefault("PLUMBING", str(rules))
 
 
 def pytest_ignore_collect(collection_path, config):

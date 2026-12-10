@@ -19,6 +19,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        speech.tar.gz
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust

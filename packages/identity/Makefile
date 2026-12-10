@@ -1,25 +1,8 @@
 # Identity: ShapeBit's identity, with the image's version and commit, in place
 # of Fedora's identity package (identity.spec).
-# A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
-# package's own tests.
 
-PREFIX   ?= /usr
-DESTDIR  ?=
-usr      := $(DESTDIR)$(PREFIX)
-share    := $(usr)/share
-
-.PHONY: help install test-unit test-integration
-.DEFAULT_GOAL := help
-
-help: ## List the targets
-	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
-
-# A level with no tests passes (pytest's exit status 5).
-test-unit: ## Run the unit tests
-	python3 -m pytest -m unit . || test $$? = 5
-
-test-integration: ## Run the integration tests
-	python3 -m pytest -m integration . || test $$? = 5
+NAME := identity
+include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
 
 fedora = $(or $(FEDORA),$(error FEDORA is not set))
 version = $(or $(IMAGE_VERSION),$(error IMAGE_VERSION is not set))

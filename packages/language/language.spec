@@ -14,6 +14,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        language.tar.gz
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  qt6-qtbase-devel

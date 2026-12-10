@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        downloads.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # Its helpers' catalogs, compiled (msgfmt).
 BuildRequires:  gettext
 # Its catalogs, compiled (lrelease).

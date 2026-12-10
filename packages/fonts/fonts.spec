@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        fonts.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 # The fonts, each under the SIL Open Font License, from Fedora, but for

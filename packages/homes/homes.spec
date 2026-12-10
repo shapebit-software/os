@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        homes.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 Requires:       python3
 # systemd-homed and homectl.
 Requires:       systemd-udev

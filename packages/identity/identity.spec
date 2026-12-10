@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        identity.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # In place of Fedora's identity packages, whose release file, CPE, and software
 # tags name Fedora, a trademark that a system made from Fedora may not carry
 # (https://fedoraproject.org/wiki/Legal:Trademark_guidelines), as Fedora's

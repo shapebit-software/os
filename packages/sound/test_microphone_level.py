@@ -16,7 +16,7 @@ LEVEL = HERE / "target" / "release" / "microphone-level"
 
 @pytest.fixture(scope="module", autouse=True)
 def built():
-    subprocess.run(["make", "-s", "-C", HERE, LEVEL.relative_to(HERE)], check=True)
+    subprocess.run(["make", "-s", "-C", HERE, "build"], check=True)
 
 
 def test_each_tenth_of_a_second_is_its_peak(tmp_path):

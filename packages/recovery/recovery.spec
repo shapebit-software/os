@@ -12,6 +12,8 @@ Vendor:         ShapeBit
 Source0:        recovery.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # The menu's initrd: dracut, cryptsetup, systemd-cryptenroll, btrfs.
 Requires:       dracut
 Requires:       cryptsetup

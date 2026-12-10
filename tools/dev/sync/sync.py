@@ -36,6 +36,12 @@ def simulator():
     return os.environ.get("SIMULATOR") or SIMULATOR
 
 
+def plumbed():
+    """The environment, with plumbing's rules for the Makefiles from this tree
+    (packages/plumbing/README.md)."""
+    return {**os.environ, "PLUMBING": str(ROOT / "packages/plumbing/make")}
+
+
 def stage(directory):
     """Each feature's /usr, from its install rules, in DIRECTORY/<feature>."""
     shutil.rmtree(directory, ignore_errors=True)
@@ -44,7 +50,7 @@ def stage(directory):
         subprocess.run(["make", "-s", "-C", makefile.parent, "install", f"DESTDIR={directory / feature}",
                         f"IMAGE_VERSION={machine.setting('IMAGE_VERSION')}",
                         f"IMAGE_REVISION={machine.setting('IMAGE_REVISION')}",
-                        f"FEDORA={machine.setting('FEDORA_VERSION')}"], check=True)
+                        f"FEDORA={machine.setting('FEDORA_VERSION')}"], check=True, env=plumbed())
 
 
 def requires(feature):

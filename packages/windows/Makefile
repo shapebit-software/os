@@ -1,30 +1,9 @@
 # Windows: the compositor, its layouts, workspaces, and shortcuts.
-# A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
-# package's own tests.
 
-PREFIX   ?= /usr
-DESTDIR  ?=
-usr      := $(DESTDIR)$(PREFIX)
-share    := $(usr)/share
-systemd  := $(usr)/lib/systemd
-userunit := $(systemd)/user
-data     := $(share)/desktop
+NAME := windows
+include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
 
-# Its catalogs, installed compiled (packages/language/README.md).
-CONVERTED := translations/*.po
-
-.PHONY: help install test-unit test-integration
-.DEFAULT_GOAL := help
-
-help: ## List the targets
-	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
-
-# A level with no tests passes (pytest's exit status 5).
-test-unit: ## Run the unit tests
-	python3 -m pytest -m unit . || test $$? = 5
-
-test-integration: ## Run the integration tests
-	python3 -m pytest -m integration . || test $$? = 5
+.PHONY: validate
 
 # Hyprland refuses to run as root, as a CI container is, and needs a runtime
 # directory even to verify its configuration, which it reads from a copy
@@ -45,20 +24,10 @@ validate: ## Verify the compositor configuration
 	fi; \
 	status=$$?; rm -r $$runtime; exit $$status
 
-install: ## Install into DESTDIR
+install: install-shell install-translations ## Install into DESTDIR
 	install -Dm644 -t $(data)/compositor compositor/hyprland.lua compositor/layouts.lua compositor/shortcuts.lua compositor/workspaces.lua
-# What it shows in the shell: its QML, the module qs.windows, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extension.qml).
-	install -Dm644 -t $(data)/shell/windows $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/qmldir
-	install -Dm644 shell/extension.qml $(data)/shell/extensions/windows.qml
-	install -Dm644 shell/defaults.json $(data)/shell/windows/defaults.json
 	# Where extensions' packages put their shortcuts (shortcuts.lua, shortcuts.load).
 	install -d $(data)/compositor/shortcuts.d
 	install -Dm644 -t $(share)/wayland-sessions session/desktop.desktop
 	install -Dm644 -t $(share)/glib-2.0/schemas session/window-buttons.gschema.override
 	install -Dm644 -t $(userunit)/wayland-wm@.service.d session/wayland-wm@.service.d/reload.conf
-	# Its words in each language, compiled, drafts included
-	# (packages/language/README.md).
-	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
-	  install -d $(data)/translations/$$l; \
-	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/windows.qm; done

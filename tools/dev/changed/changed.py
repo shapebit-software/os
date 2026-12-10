@@ -1,6 +1,7 @@
 """The packages that a change touches, so that CI checks only those
 (testkit/README.md): the packages with changed files, and those that depend on
-them, again and again: whose specs require them, or whose tests read their
+them, again and again: whose specs require them or build with them, such
+as with plumbing's rules, or whose tests read their
 files (packages/NAME/ in a test); every package is built, linted, and tested
 with the tools (tools/), so a change to one touches every package.
 A change anywhere else, such as
@@ -30,7 +31,10 @@ def dependents():
     graph = {name: set() for name in names}
     for name in names:
         spec = (PACKAGES / name / f"{name}.spec").read_text()
-        required = re.findall(r"^Requires:\s*shapebit-(\S+)", spec, re.M)
+        # What it requires or builds with, such as plumbing's rules: a
+        # subpackage, such as plumbing-make, is its package's.
+        required = {other if other in graph else other.rsplit("-", 1)[0]
+                    for other in re.findall(r"^(?:Build)?Requires:\s*shapebit-(\S+)", spec, re.M)}
         tests = [p for p in (PACKAGES / name).rglob("*")
                  if p.name.startswith(("test_", "tst_")) and p.suffix in (".py", ".qml", ".cpp")]
         read = {other for test in tests

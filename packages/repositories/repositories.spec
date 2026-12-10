@@ -10,6 +10,8 @@ Source0:        repositories.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 %description
 The repositories that packages come from beside Fedora's, turned off on
 installed systems, with ShapeBit's key; and dnf's settings.

@@ -10,6 +10,8 @@ Vendor:         ShapeBit
 Source0:        splash.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 BuildRequires:  plymouth-theme-spinner
 # The theme takes its images from Fedora's spinner theme, by links that this
 # package makes.

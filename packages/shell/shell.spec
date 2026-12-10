@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        shell.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 # The shell, its colors (the QML module Themes), and its words in the

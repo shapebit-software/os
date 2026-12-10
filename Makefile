@@ -104,6 +104,10 @@ export ENGINE FEDORA_VERSION FOUNDATION FOUNDATION_CACHE DEV_IMAGE DEVELOPMENT_C
 # Checks that run here leave no bytecode in the tree.
 export PYTHONDONTWRITEBYTECODE := 1
 
+# Plumbing's rules, which every package's Makefile includes, from this tree
+# (packages/plumbing/README.md).
+export PLUMBING := $(CURDIR)/packages/plumbing/make
+
 .DEFAULT_GOAL := help
 .PHONY: help help-all foundation development enter setup clean FORCE
 

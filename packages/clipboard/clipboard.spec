@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        clipboard.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # clipman keeps the last copy, which wl-paste hands it (clipboard.service).
 Requires:       clipman
 Requires:       wl-clipboard

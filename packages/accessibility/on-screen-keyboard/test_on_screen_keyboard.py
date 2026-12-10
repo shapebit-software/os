@@ -17,7 +17,7 @@ from testkit import package_dir
 pytestmark = pytest.mark.integration
 
 HERE = package_dir(__file__)
-# The helper, built here (make helper).
+# The helper, built here (make build).
 PROGRAM = HERE / "target" / "release" / "on-screen-keyboard"
 BACKEND = "org.fcitx.Fcitx5.VirtualKeyboardBackend"
 
@@ -67,7 +67,7 @@ def backend(session_bus):
 
 @pytest.fixture(scope="session", autouse=True)
 def built():
-    subprocess.run(["make", "-s", "-C", HERE, "helper"], check=True)
+    subprocess.run(["make", "-s", "-C", HERE, "build"], check=True)
 
 
 @pytest.fixture

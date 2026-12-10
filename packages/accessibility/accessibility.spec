@@ -25,6 +25,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        accessibility.tar.gz
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 BuildRequires:  gcc-c++
@@ -106,7 +108,7 @@ installer's medium can keep the screen reader without the shell.
 %cargo_vendor_manifest
 
 %install
-%make_install LIBDIR=%{_libdir} HELPER=target/rpm/on-screen-keyboard
+%make_install LIBDIR=%{_libdir} PROGRAMS=target/rpm
 # Each crate's license texts, which their licenses require to ship with the
 # program, from Fedora's registry, in crates/, which %files lists as license
 # texts: rpm puts them, with the crates' list, in the package's own folder.

@@ -18,6 +18,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        dictation.tar.gz
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust
@@ -72,7 +74,7 @@ extension qs.dictation.
 %cargo_vendor_manifest
 
 %install
-%make_install PROGRAM=target/rpm/dictate
+%make_install PROGRAMS=target/rpm
 # Each crate's license texts, which their licenses require to ship with the
 # program, from Fedora's registry, in crates/, which %files lists as license
 # texts: rpm puts them, with the crates' list, in the package's own folder.

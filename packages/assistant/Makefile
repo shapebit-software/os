@@ -1,74 +1,26 @@
-# The assistant: answers and actions, on the computer or online.
-# A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
-# package's own tests. The service is Rust (Cargo.toml), built offline with
-# Fedora's crates (.cargo/config.toml) into CARGO_TARGET_DIR, with
-# CARGO_FEATURES, such as online for its tests' providers; its lock is made
-# again for the crates there are.
+# The assistant: answers and actions, on the computer or online. The service
+# is Rust, built with CARGO_FEATURES, such as online for its tests' providers.
 
-PREFIX   ?= /usr
-DESTDIR  ?=
-usr      := $(DESTDIR)$(PREFIX)
-share    := $(usr)/share
-systemd  := $(usr)/lib/systemd
-userunit := $(systemd)/user
-# The desktop's programs and data, apart from the system's.
-libexec  := $(usr)/libexec/desktop
-data     := $(share)/desktop
+NAME := assistant
+include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
 
-CARGO_TARGET_DIR ?= target
-export CARGO_TARGET_DIR
 CARGO_FEATURES ?=
-# The service installed: the one built here, or one built already, as
-# rpmbuild's (assistant.spec).
-SERVICE  ?= $(CARGO_TARGET_DIR)/release/assistant
+CARGO_FLAGS = $(if $(CARGO_FEATURES),--features $(CARGO_FEATURES))
+# Its unit tests run without the features, and again with online's.
+CARGO_TEST_FLAGS :=
 
-# Its catalogs, installed compiled (packages/language/README.md).
-CONVERTED := translations/*.po
+.PHONY: test-online
 
-.PHONY: help install build lock test test-unit test-integration $(CARGO_TARGET_DIR)/release/assistant
-.DEFAULT_GOAL := help
-
-help: ## List the targets
-	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
-
-lock:
-	cargo generate-lockfile --offline --quiet
-
-build: $(CARGO_TARGET_DIR)/release/assistant ## Build the service
-$(CARGO_TARGET_DIR)/release/assistant: lock
-	cargo build --release --offline $(if $(CARGO_FEATURES),--features $(CARGO_FEATURES))
-
-test: lock ## Run the service's unit tests
-	cargo test --offline
+test: test-online
+test-online: lock
 	cargo test --offline --features online
 
-# A level with no tests passes (pytest's exit status 5).
-test-unit: ## Run the unit tests
-	python3 -m pytest -m unit . || test $$? = 5
-
-test-integration: ## Run the integration tests
-	python3 -m pytest -m integration . || test $$? = 5
-
-install: $(SERVICE) ## Install into DESTDIR
-	install -Dm755 $(SERVICE) $(libexec)/assistant
+install: $(built) install-shell install-translations install-gettext ## Install into DESTDIR
+	install -Dm755 $(PROGRAMS)/assistant $(libexec)/assistant
 	install -Dm644 -t $(data)/assistant inference/models.json
 	install -Dm644 -t $(data)/assistant/skills $(wildcard skills/*.md)
 	install -Dm644 -t $(userunit) daemon/assistant.socket daemon/assistant.service inference/language-model@.socket \
 	  inference/language-model@.service inference/language-model-ready@.service inference/llama-server@.service
 	install -d $(userunit)/sockets.target.wants
 	ln -sf ../assistant.socket $(userunit)/sockets.target.wants/assistant.socket
-# What it shows in the shell: its QML, the module qs.assistant, in the shell's
-# folder, and what it adds there (packages/shell/quickshell/services/arrangement/Extensions.qml).
-	install -Dm644 -t $(data)/shell/assistant $(filter-out shell/extension.qml shell/tst_%,$(wildcard shell/*.qml)) shell/assistant.js shell/qmldir
-	install -Dm644 shell/extension.qml $(data)/shell/extensions/assistant.qml
-	install -Dm644 shell/defaults.json $(data)/shell/assistant/defaults.json
 	install -Dm644 shortcuts.lua $(data)/compositor/shortcuts.d/assistant.lua
-	# Its words in each language, compiled, drafts included
-	# (packages/language/README.md).
-	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
-	  install -d $(data)/translations/$$l; \
-	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/assistant.qm; done
-	# Its helpers' words in each language, compiled (packages/language/README.md).
-	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
-	  install -d $(data)/locale/$$l/LC_MESSAGES; \
-	  msgfmt --use-fuzzy -o $(data)/locale/$$l/LC_MESSAGES/assistant.mo $$po; done

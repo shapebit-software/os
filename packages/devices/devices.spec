@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        devices.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 # Its user interface, in the shell (shell/extension.qml).

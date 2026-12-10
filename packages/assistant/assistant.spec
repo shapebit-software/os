@@ -18,6 +18,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        assistant.tar.gz
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust
@@ -94,7 +96,7 @@ Super, which opens it, the shell extension qs.assistant.
   sed -n 's/^\([^ ]*\) \(v[^ ]*\).*/\1 \2/p' | grep -v '^assistant ' | sort -u >cargo-vendor.txt
 
 %install
-%make_install SERVICE=target/rpm/assistant
+%make_install PROGRAMS=target/rpm
 # Each crate's license texts, which their licenses require to ship with the
 # program, from Fedora's registry, in crates/, which %files lists as license
 # texts: rpm puts them, with the crates' list, in the package's own folder.

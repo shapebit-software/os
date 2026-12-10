@@ -10,6 +10,8 @@ Vendor:         ShapeBit
 Source0:        updates.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # os-update checks the update metadata that names the release with The Update
 # Framework's client, and its signatures with cryptography (both ShapeBit's
 # own builds: third-party/python-tuf/, third-party/python-securesystemslib/).

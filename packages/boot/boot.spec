@@ -14,6 +14,8 @@ Vendor:         ShapeBit
 Source0:        boot.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # The base image ships only GRUB; bootc installs systemd-boot from this package,
 # and the *.signed copy in it when present: this package's, signed from exactly
 # that version. Requires with a macro are left out of what the image build

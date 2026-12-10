@@ -26,6 +26,9 @@ BuildRequires:  cargo
 BuildRequires:  rust
 # The crates of Cargo.toml: each crate's features that it turns on.
 BuildRequires:  rust-serde_json+default-devel
+BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 # What it shows in the shell (shell/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(user-extensions)
@@ -55,20 +58,7 @@ draws.
 %cargo_vendor_manifest
 
 %install
-install -Dm755 target/rpm/extension-host %{buildroot}%{_libexecdir}/desktop/extension-host
-install -Dm644 -t %{buildroot}%{_userunitdir} extension-host.service
-install -d %{buildroot}%{_userunitdir}/graphical-session.target.wants
-ln -sf ../extension-host.service %{buildroot}%{_userunitdir}/graphical-session.target.wants/extension-host.service
-# What it shows in the shell, and what is for those who write one, as the
-# Makefile installs them.
-install -Dm644 -t %{buildroot}%{_datadir}/desktop/shell/userextensions shell/*.qml shell/*.js shell/qmldir
-rm %{buildroot}%{_datadir}/desktop/shell/userextensions/extension.qml %{buildroot}%{_datadir}/desktop/shell/userextensions/tst_*.qml
-install -Dm644 shell/extension.qml %{buildroot}%{_datadir}/desktop/shell/extensions/user-extensions.qml
-for po in translations/*.po; do l=$(basename $po .po); install -d %{buildroot}%{_datadir}/desktop/translations/$l
-  lrelease-qt6 -silent $po -qm %{buildroot}%{_datadir}/desktop/translations/$l/user-extensions.qm; done
-install -Dm644 -t %{buildroot}%{python3_sitelib} sdk/desktop_extension.py
-install -Dm644 -t %{buildroot}%{_datadir}/desktop/extension-example example/manifest.json
-install -Dm755 -t %{buildroot}%{_datadir}/desktop/extension-example example/counter.py
+%make_install PROGRAMS=target/rpm
 # Each crate's license texts, which their licenses require to ship with the
 # program, from Fedora's registry, in crates/, which %files lists as license
 # texts: rpm puts them, with the crates' list, in the package's own folder.

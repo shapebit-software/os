@@ -9,6 +9,8 @@ Vendor:         ShapeBit
 Source0:        input-methods.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 BuildRequires:  systemd-rpm-macros
 # Fcitx5, with pinyin for Chinese, Mozc for Japanese, and Hangul for Korean,
 # which all convert on this computer; Qt and GTK applications reach it

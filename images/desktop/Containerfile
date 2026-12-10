@@ -66,8 +66,11 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
     --mount=type=bind,from=signed,source=/signed,target=/run/signed <<'EOF'
 set -euo pipefail
 export PACKAGES=/src LICENSES=/run/licenses
-# First the crate the Rust packages build with, into Fedora's registry here,
-# as their other crates are; it is not in the image (packages/plumbing).
+# First plumbing: the crate the Rust packages build with, into Fedora's
+# registry here, as their other crates are, and the rules every package's
+# Makefile includes (shapebit-plumbing-make); neither is in the image
+# (packages/plumbing). The stages below that build a package alone install
+# the rules from here.
 /run/images/build/rpms.sh /tmp/plumbing /src/plumbing/plumbing.spec
 rpm -i --nosignature /tmp/plumbing/*.rpm
 rm -r /tmp/rpm
@@ -79,8 +82,9 @@ rm -r /tmp/rpm
 rpmlint --config /run/images/build/rpmlint.toml /tmp/plumbing/*.rpm /out/*.rpm
 EOF
 
-# A package built away from this tree, with nothing of ShapeBit's installed:
-# what shows that a standard package could live in a repository of its own.
+# A package built away from this tree, with nothing of ShapeBit's installed
+# but plumbing's rules, which its spec BuildRequires: what shows that a
+# standard package could live in a repository of its own.
 # Homes, copied alone with the texts of the licenses its spec names, as a repository of its own
 # keeps it, installs with its Makefile and builds its RPM from its folder as a
 # tarball, with rpm-build alone. The os stage depends on it, so every OS build
@@ -88,7 +92,9 @@ EOF
 # unit tests too, in make test-integration.
 FROM ${FOUNDATION} AS standalone
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
-    dnf -y install --setopt=install_weak_deps=False rpm-build make
+    --mount=type=bind,from=packages-build,source=/tmp/plumbing,target=/run/plumbing \
+    dnf -y install --setopt=install_weak_deps=False --setopt=localpkg_gpgcheck=0 rpm-build make \
+      /run/plumbing/shapebit-plumbing-make-*.rpm
 ARG IMAGE_VERSION
 RUN --mount=type=bind,target=/src --mount=type=bind,from=license-texts,target=/run/licenses <<'EOF'
 set -euo pipefail
@@ -176,7 +182,8 @@ RUN kernel=$(basename /usr/lib/modules/*) && \
 FROM system AS licenses
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
-    dnf -y install rpm-build \
+    --mount=type=bind,from=packages-build,source=/tmp/plumbing,target=/run/plumbing \
+    dnf -y install --setopt=localpkg_gpgcheck=0 rpm-build /run/plumbing/shapebit-plumbing-make-*.rpm \
       $(PACKAGES=/src /run/images/foundation/requires.sh --build licenses/licenses.spec)
 ARG IMAGE_VERSION
 ARG IMAGE_REVISION
@@ -196,7 +203,9 @@ RUN --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/imag
 FROM system AS recovery-parts
 RUN --mount=type=cache,target=/var/cache/libdnf5,sharing=locked \
     --mount=type=bind,target=/src --mount=type=bind,from=images,target=/run/images \
-    dnf -y install rpm-build $(PACKAGES=/src /run/images/foundation/requires.sh --build recovery/recovery.spec)
+    --mount=type=bind,from=packages-build,source=/tmp/plumbing,target=/run/plumbing \
+    dnf -y install --setopt=localpkg_gpgcheck=0 rpm-build /run/plumbing/shapebit-plumbing-make-*.rpm \
+      $(PACKAGES=/src /run/images/foundation/requires.sh --build recovery/recovery.spec)
 ARG IMAGE_VERSION
 RUN <<'EOF'
 set -euo pipefail

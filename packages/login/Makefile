@@ -1,27 +1,7 @@
 # Login: the login screen, and the secrets it unlocks.
-# A plain GNU Makefile: install into DESTDIR under PREFIX, and run this
-# package's own tests.
 
-PREFIX   ?= /usr
-DESTDIR  ?=
-usr      := $(DESTDIR)$(PREFIX)
-share    := $(usr)/share
-
-# Its catalogs, installed compiled (packages/language/README.md).
-CONVERTED := translations/*.po
-
-.PHONY: help install test-unit test-integration
-.DEFAULT_GOAL := help
-
-help: ## List the targets
-	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
-
-# A level with no tests passes (pytest's exit status 5).
-test-unit: ## Run the unit tests
-	python3 -m pytest -m unit . || test $$? = 5
-
-test-integration: ## Run the integration tests
-	python3 -m pytest -m integration . || test $$? = 5
+NAME := login
+include $(or $(PLUMBING),/usr/share/plumbing)/package.mk
 
 install: ## Install into DESTDIR
 	install -Dm644 compositor.lua $(usr)/lib/sddm/compositor.lua

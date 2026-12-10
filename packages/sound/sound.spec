@@ -13,6 +13,8 @@ URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
 Source0:        sound.tar.gz
 BuildRequires:  make
+# What every package's Makefile does alike (packages/plumbing).
+BuildRequires:  shapebit-plumbing-make
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  rust
@@ -53,7 +55,7 @@ qs.sound.
 %cargo_build
 
 %install
-%make_install LEVEL=target/rpm/microphone-level
+%make_install PROGRAMS=target/rpm
 
 %files
 %license LICENSES/GPL-3.0-or-later.txt

@@ -30,20 +30,28 @@ import sys
 import tempfile
 import tomllib
 
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 SKIP_DIRS = {"build", "target", "tests", "__pycache__", "LICENSES"}
 BUILD_FILES = {"Makefile", "CMakeLists.txt", "Cargo.toml", "Cargo.lock"}
 
 
+def plumbed():
+    """The environment, with plumbing's rules for the Makefiles from this tree
+    (packages/plumbing/README.md)."""
+    return {**os.environ, "PLUMBING": str(ROOT / "packages/plumbing/make")}
+
+
 def declared_paths(feature, variable):
-    """The paths that the feature's Makefile lists in VARIABLE: BUILD_ONLY, the
-    files used only to build, or NOTICES, the folders of others' license texts."""
-    makefile = feature / "Makefile"
-    if not makefile.is_file():
+    """The paths that the feature's Makefile lists in VARIABLE, as make reads
+    it, with plumbing's rules: BUILD_ONLY, the files used only to build,
+    CONVERTED, those installed in another form, or NOTICES, the folders of
+    others' license texts."""
+    if not (feature / "Makefile").is_file():
         return set()
-    # A line may go on in the next, after a backslash, as make reads it.
-    return {path.rstrip("/") for line in makefile.read_text().replace("\\\n", " ").splitlines()
-            if (match := re.fullmatch(rf"{variable}\s*:?=\s*(.*)", line))
-            for path in match[1].split()}
+    value = subprocess.run(["make", "-s", "--no-print-directory", "-C", feature,
+                            "--eval", f"declared-paths: ; @echo $({variable})", "declared-paths"],
+                           check=True, capture_output=True, text=True, env=plumbed()).stdout
+    return {path.rstrip("/") for path in value.split()}
 
 
 def source_files(feature):
@@ -86,7 +94,7 @@ def is_test(path):
 def install(feature, destination):
     """What the feature's Makefile installs into destination."""
     subprocess.run(["make", "-C", feature, "install", f"DESTDIR={destination}", "FEDORA=45", "IMAGE_VERSION=test",
-                    "IMAGE_REVISION=test"], check=True, capture_output=True)
+                    "IMAGE_REVISION=test"], check=True, capture_output=True, env=plumbed())
     return [p for p in pathlib.Path(destination).rglob("*") if p.is_file() and not p.is_symlink()]
 
 

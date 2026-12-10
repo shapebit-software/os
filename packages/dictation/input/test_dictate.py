@@ -20,13 +20,13 @@ from testkit.fixtures import hyprland
 pytestmark = pytest.mark.integration
 
 HERE = package_dir(__file__)
-# The program, built here (make program).
+# The program, built here (make build).
 DICTATE = HERE / "target" / "release" / "dictate"
 
 
 @pytest.fixture(scope="session", autouse=True)
 def built():
-    subprocess.run(["make", "-s", "-C", HERE, "program"], check=True)
+    subprocess.run(["make", "-s", "-C", HERE, "build"], check=True)
 
 # As speech's hear: listens until "stop", then says "said" as the words, or nothing.
 # Files in FAKES make it fail before it listens ("cannot-hear") or after the stop

@@ -31,6 +31,11 @@ def test_the_testing_library_touches_everything():
     assert changed.touched(["testkit/fixtures.py"], GRAPH) is None
 
 
+def test_plumbings_rules_touch_every_package_that_builds_with_them():
+    found = changed.touched(["packages/plumbing/make/package.mk"], GRAPH)
+    assert set(GRAPH) - {"installer"} <= found
+
+
 def test_a_package_without_dependents_only_touches_itself():
     assert changed.touched(["packages/identity/Makefile"], GRAPH) == {"identity"}
 
