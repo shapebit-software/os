@@ -171,8 +171,10 @@ RUN authselect enable-feature with-systemd-homed && rm -r /var/lib/authselect &&
 
 # The initramfs must carry /usr/lib/composefs/setup-root-conf.toml and
 # ShapeBit's os-release, so it is rebuilt after the packages are in place.
-RUN kernel=$(basename /usr/lib/modules/*) && \
-    dracut --force "/usr/lib/modules/$kernel/initramfs.img" "$kernel"
+# dracut copies /root, bootc's link to var/roothome, which the image's empty
+# /var lacks until boot: the folder is there while it runs, and gone after.
+RUN kernel=$(basename /usr/lib/modules/*) && mkdir /var/roothome && \
+    dracut --force "/usr/lib/modules/$kernel/initramfs.img" "$kernel" && rmdir /var/roothome
 
 # The notices that some installed RPMs lack, from their exact source RPMs, as
 # part of shapebit-licenses (packages/licenses), at the image's version: built on the
@@ -210,7 +212,8 @@ ARG IMAGE_VERSION
 RUN <<'EOF'
 set -euo pipefail
 kernel=$(basename /usr/lib/modules/*)
-mkdir /parts
+# The folder that /root links to, which dracut copies (as for the desktop's).
+mkdir /parts /var/roothome
 dracut --quiet --reproducible --conf /usr/lib/dracut/small-initrd.conf --add shapebit-recovery /parts/initrd.img "$kernel"
 cp "/usr/lib/modules/$kernel/vmlinuz" /usr/lib/systemd/boot/efi/linuxx64.efi.stub /parts/
 echo "$kernel" >/parts/uname

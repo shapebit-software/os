@@ -182,6 +182,13 @@ def test_initramfs_leaves_var_to_fstab(sh):
     assert re.search(r'^mount = "none"', conf, re.M)
 
 
+def test_initramfs_has_roots_home(sh):
+    # dracut copies /root, bootc's link to var/roothome, which the image lacks
+    # while it is built: without that folder, it failed and left /root out.
+    listing = sh("lsinitrd /usr/lib/modules/*/initramfs.img")
+    assert re.search(r" root -> var/roothome$", listing, re.M) and re.search(r" var/roothome$", listing, re.M)
+
+
 def test_signed_systemd_boot_is_the_boot_packages_signed_from_the_installed_version(host, sh):
     signed = "/usr/lib/systemd/boot/efi/systemd-bootx64.efi.signed"
     assert host.file(signed).size > 0
