@@ -89,6 +89,7 @@ tools/  ────────────┘  what works on it: never install
 
 | Path         | What it is                                                            |
 | ------------ | --------------------------------------------------------------------- |
+| `third-party/` | Recipes of software that Fedora lacks, which ShapeBit builds and publishes in its own repository ([third-party](third-party/README.md)). |
 | `packages/`  | What ShapeBit is made of: one standard Fedora package per folder, `shapebit-<folder>`, side by side, no folder grouping them ([packages](packages/README.md)). |
 | `images/`    | How the packages become images, a folder each: `foundation`, `development`, `desktop`, `medium`, and `seal`, which signs them with the boot keys; each image's composition, a metapackage, says what it holds ([images](images/README.md)). |
 | `release/`   | How a tested build reaches people: the steps of each image in `images/`, what they share, `registry/`, and `release.py`, the one command the workflows call; `sources/`, the source RPMs; `sbom/`, the SBOM; the update metadata ([release](release/README.md)). |

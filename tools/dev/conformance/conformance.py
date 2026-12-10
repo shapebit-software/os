@@ -55,14 +55,11 @@ def declared_paths(feature, variable):
 
 
 def source_files(feature):
-    """Walk the package without entering generated output or nested RPM recipes."""
+    """Walk the package without entering generated output."""
     for directory, folders, names in os.walk(feature):
         root = pathlib.Path(directory)
         folders[:] = sorted(folder for folder in folders
                             if folder not in SKIP_DIRS and not folder.startswith("."))
-        if root != feature and (root / f"{root.name}.spec").is_file():
-            folders.clear()
-            continue
         for name in sorted(names):
             if not name.startswith(".") and not is_test(root / name):
                 yield root / name

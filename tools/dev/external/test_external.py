@@ -1,7 +1,7 @@
 """External packages: software that ShapeBit builds and publishes in its own
-repository (packages/repositories/README.md), each in the feature folder that needs it, as a folder
+repository (packages/repositories/README.md), each a folder of third-party/
 with its spec and a sources file. Each Source is pinned by its hash, so a build
-gets exactly what was reviewed; and the feature requires the package it holds."""
+gets exactly what was reviewed; and a package of ShapeBit needs each."""
 
 import re
 
@@ -11,7 +11,7 @@ from testkit import package_dir
 import external as discovery
 
 PACKAGES_DIR = package_dir(__file__).parents[1] / "packages"
-PACKAGES = list(discovery.recipes(PACKAGES_DIR.iterdir()))
+PACKAGES = list(discovery.recipes())
 
 
 def test_external_packages_are_discovered():
@@ -19,32 +19,24 @@ def test_external_packages_are_discovered():
                                              "sherpa-onnx", "python-securesystemslib", "python-tuf"}
 
 
-def test_nested_spec_requires_sources(tmp_path):
-    package = tmp_path / "feature"
-    recipe = package / "engine" / "dependency"
-    recipe.mkdir(parents=True)
-    (package / "feature.spec").touch()
+def test_a_recipe_holds_its_spec_and_sources(tmp_path):
+    recipe = tmp_path / "dependency"
+    recipe.mkdir()
     (recipe / "dependency.spec").touch()
     with pytest.raises(ValueError, match="dependency.spec and sources"):
-        list(discovery.recipes([package]))
+        list(discovery.recipes([recipe]))
     (recipe / "sources").touch()
-    found = list(discovery.recipes([package]))
+    found = list(discovery.recipes([recipe]))
     assert found == [recipe]
     assert discovery.resolve("dependency", found) == discovery.resolve(str(recipe), found) == recipe
 
 
-def test_changes_to_the_old_recipe_path_trigger_publishing(monkeypatch):
-    old = "packages/demo/old/upstream"
-    new = "packages/demo/engine/upstream"
-
-    def git(args):
-        if args[1] == "diff":
-            return f"{old}/sources\0".encode()
-        folder = old if "before" in args else new
-        return f"{folder}/upstream.spec\0".encode()
-
-    monkeypatch.setattr(discovery.subprocess, "check_output", git)
-    assert discovery.changed("before", "after")
+@pytest.mark.parametrize("changed, publish", [("third-party/upstream/sources", True),
+                                              ("packages/repositories/third-party.repo", True),
+                                              ("packages/speech/speech.spec", False)])
+def test_a_change_to_a_recipe_triggers_publishing(monkeypatch, changed, publish):
+    monkeypatch.setattr(discovery.subprocess, "check_output", lambda args: f"{changed}\0".encode())
+    assert discovery.changed("before", "after") is publish
 
 
 def built(package):
@@ -55,11 +47,10 @@ def built(package):
 
 
 @pytest.mark.parametrize("package", PACKAGES, ids=lambda p: p.name)
-def test_the_feature_that_holds_an_external_package_requires_it(package):
-    feature = PACKAGES_DIR / package.relative_to(PACKAGES_DIR).parts[0]
-    spec = (feature / f"{feature.name}.spec").read_text()
-    required = set(re.findall(r"^Requires:\s*(\S+)", spec, re.M))
-    assert required & set(built(package)), f"{feature.name}.spec requires none of {built(package)}"
+def test_a_package_of_shapebit_needs_each_external_package(package):
+    needed = {name for spec in PACKAGES_DIR.glob("*/*.spec")
+              for name in re.findall(r"^(?:Build)?Requires:\s*(\S+)", spec.read_text(), re.M)}
+    assert needed & set(built(package)), f"no package requires any of {built(package)}"
 
 
 def spec_sources(spec):

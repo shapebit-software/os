@@ -8,7 +8,7 @@ words; where they go is for whoever asks.
   lines: [dictation](../dictation/README.md) and the assistant run it.
 - [speech-engine](engine/main.rs), Rust, writes speech down with Parakeet, an
   [extra](../extras/README.md), through the C API of sherpa-onnx (an external
-  package, [sherpa-onnx/](third-party/sherpa-onnx/)), and hears when the person is done
+  package, [sherpa-onnx/](../../third-party/sherpa-onnx/)), and hears when the person is done
   with Smart Turn, through ONNX Runtime's. It runs as its own user service,
   `shapebit-speech-model.service`, so that everything that hears shares one loaded
   model; captions (accessibility) reach it directly. Its build needs

@@ -1,6 +1,6 @@
 # Builds the external packages, what Fedora lacks, which ShapeBit packages
-# itself: each a folder with its spec and a sources file, in the feature that
-# needs it (packages/repositories/README.md); and publishes their dnf
+# itself: each a folder of third-party/ with its spec and a sources file
+# (third-party/README.md); and publishes their dnf
 # repository. A package whose version has no release yet is
 # built offline (tools/dev/external/external.py) and released as rpm-<name>-<version>-<release>, with
 # its binary and source RPMs as assets; those releases are never "latest", so
@@ -13,9 +13,9 @@ name: Third-party packages
 on:
   push:
     branches: [main]
-    # Where a recipe may be, or what builds one; the discover job then checks
-    # whether a recipe itself changed (tools/dev/external/external.py).
-    paths: ['packages/**', tools/dev/external/**, images/build/rpmlint.toml, Makefile, .github/workflows/third-party.yml]
+    # The recipes, or what builds or serves them; the discover job then checks
+    # what changed (tools/dev/external/external.py).
+    paths: ['third-party/**', 'packages/repositories/**', tools/dev/external/**, images/build/rpmlint.toml, Makefile, .github/workflows/third-party.yml]
   workflow_dispatch:
 
 permissions:

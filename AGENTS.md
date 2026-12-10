@@ -22,7 +22,7 @@
 - Name folders for features, responsibilities, or build steps. Use a tool’s native layout where it helps.
 - One word per thing: installer (the app), medium (its image), desktop (the image computers run), foundation, fedora.
 - Use the standard Linux names in the source (`po/`, `schema/`, units by type, D-Bus files by bus name) and keep them plain: no `shapebit`. Installed names in a namespace other packages share carry it, given by the install rule: `shapebit-<name>` for units, programs, tmpfiles, sysusers, catalogs and users; one `shapebit/` folder in `/usr`, `/var/lib`, `/run`, `/etc` and the XDG folders; `ShapeBit.<Name>` QML modules, the `shapebit` Python package, `software.shapebit.<Name>` ids (packages/README.md).
-- Dependencies follow the pipeline: `packages/` → `images/` → `release/`; `tools/` may read anything, and nothing calls `tools/`.
+- Dependencies follow the pipeline: `third-party/` → `packages/` → `images/` → `release/`; `tools/` may read anything, and nothing calls `tools/`.
 - What an image holds is its composition, a metapackage in `images/<image>/`, never a folder grouping.
 - External packages live in the package that needs them.
 - Verify with unit tests.
@@ -30,7 +30,7 @@
 - One folder, one part: a folder's root holds its entry point and its metadata (spec, Makefile, README); each other part has a folder of its own, named for what it does, with its code, data, and tests. A folder that is a single part stays flat, and no folder holds a single file: it stays where its folder would be, but where a tool names the folder. In a Python package, a part is a module named for what it does, and `__init__.py` holds no code but the package's few shared names. Install rules never install a test.
 - A package builds from its own source archive, with its spec and native build entry point at the root. Tests use `package_dir` and `sibling` (packages/README.md).
 - A package's shell extension is always in its `shell/`, even when it is the package's only part; a QML module of more than about 12 files has a folder for each sub-feature, which its `qmldir` lists.
-- A recipe of software that Fedora lacks is in the `third-party/` of the package that needs it.
+- A recipe of software that Fedora lacks is in `third-party/NAME/`, named as its RPM; the package that needs it requires it.
 - A Makefile includes nothing but plumbing's `package.mk`, which its spec BuildRequires (packages/plumbing).
 - Prefer built-in tools.
 - Workflows only call commands.

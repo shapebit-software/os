@@ -309,7 +309,7 @@ validate: ## Validate the compositor configuration, the specs' Requires, the lic
 	  SHORTCUTS="$(abspath $(filter-out packages/windows/%,$(wildcard packages/*/shortcuts.lua)))")
 	reuse lint --quiet
 	images/foundation/requires.sh --check
-	$(DEV) external licenses $(SCOPE)
+	$(DEV) external licenses
 	$(DEV) translations check $(SCOPE)
 # Each submodule that is checked out, such as the wallpapers' pictures, at
 # the commit this one pins: else the build would take other pictures than the

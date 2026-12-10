@@ -41,7 +41,7 @@ BuildRequires:  gettext
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
 # The assistant's language model server (shapebit-llama-server@.service), built from
-# llama.cpp (third-party/llama-server/ here, published in ShapeBit's repository); Fedora's
+# llama.cpp (third-party/llama-server/, published in ShapeBit's repository); Fedora's
 # llama-cpp is too old for Gemma 4. The model it serves is downloaded (extras).
 Requires:       llama-server
 # Its models are extras; it hears through speech (hear).

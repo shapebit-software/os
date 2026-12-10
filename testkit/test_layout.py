@@ -100,7 +100,7 @@ def test_a_packages_files_reach_only_their_own_package():
 # release/: their code may read the whole tree, but each test reaches
 # only its own folder, as a package's does.
 TOP = sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.is_symlink()
-             and not p.name.startswith(".") and p.name not in {"packages", "tools", "guide", "build", "LICENSES"})
+             and not p.name.startswith(".") and p.name not in {"packages", "third-party", "tools", "guide", "build", "LICENSES"})
 
 
 def test_a_root_folders_tests_reach_only_their_own_folder():
@@ -161,11 +161,11 @@ def test_a_shell_extension_is_in_its_packages_shell_folder():
     assert wrong == []
 
 
-def test_a_recipe_is_in_its_packages_third_party_folder():
-    """A recipe of software that Fedora lacks, its spec and sources, is in the
-    third-party/ of the package that needs it."""
-    wrong = [str(p) for p in files() if p.parts[0] == "packages" and p.suffix == ".spec" and len(p.parts) > 3
-             and p.parts[2] != "third-party"]
+def test_a_spec_is_a_packages_or_a_recipes():
+    """A spec is a package's, at its root, or a recipe's of software that
+    Fedora lacks, in third-party/NAME/ (third-party/README.md)."""
+    wrong = [str(p) for p in files() if p.suffix == ".spec" and p.parts[0] in {"packages", "third-party"}
+             and (len(p.parts) != 3 or p.name != f"{p.parts[1]}.spec")]
     assert wrong == []
 
 

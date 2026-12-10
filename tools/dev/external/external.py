@@ -1,11 +1,11 @@
 """External packages: software that Fedora lacks, which ShapeBit builds and
 publishes in its own repository (packages/repositories/README.md). Each is a
-recipe, a folder with its spec and a `sources` file, inside the package that
-needs it, such as packages/speech/third-party/sherpa-onnx/.
+recipe, a folder of third-party/ with its spec and a `sources` file, such as
+third-party/sherpa-onnx/ (third-party/README.md).
 
-Usage: dev external list [PACKAGE_FOLDER...]   the recipes
+Usage: dev external list [RECIPE_FOLDER...]    the recipes
        dev external build NAME OUT             build NAME's RPMs offline into OUT (make rpm)
-       dev external licenses [FOLDER...]       fail on a License not on Fedora's list (make validate)
+       dev external licenses [RECIPE_FOLDER...] fail on a License not on Fedora's list (make validate)
        dev external changed BASE HEAD          print true when a recipe changed (the Third-party workflow)
        dev external publish                    release each version without a release (the workflow)
        dev external repository                 write the signed repository of every release (the workflow)"""
@@ -18,27 +18,16 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
+RECIPES = ROOT / "third-party"
 FEDORA = "registry.fedoraproject.org/fedora"
 
 
-def recipes(packages):
-    for package in sorted(packages):
-        if not (package / f"{package.name}.spec").is_file():
-            continue
-        for dirname, folders, names in os.walk(package):
-            folder = pathlib.Path(dirname)
-            folders[:] = sorted(child for child in folders if not child.startswith(".")
-                                and child not in {"build", "target", "__pycache__"})
-            if folder == package:
-                continue
-            for name in sorted(names):
-                if not name.endswith(".spec"):
-                    continue
-                if name != f"{folder.name}.spec" or not (folder / "sources").is_file():
-                    raise ValueError(f"{folder / name}: expected {folder.name}.spec and sources together")
-                yield folder
-            if f"{folder.name}.spec" in names:
-                folders.clear()
+def recipes(folders=None):
+    """The recipe FOLDERS, or every recipe; each holds its spec and sources."""
+    for folder in sorted(folders or (p for p in RECIPES.iterdir() if p.is_dir())):
+        if not (folder / f"{folder.name}.spec").is_file() or not (folder / "sources").is_file():
+            raise ValueError(f"{folder}: expected {folder.name}.spec and sources together")
+        yield folder
 
 
 def resolve(request, found):
@@ -51,24 +40,18 @@ def resolve(request, found):
     return selected[0]
 
 def changed(base, head):
-    """Check both trees so moving or removing a recipe also triggers publishing."""
+    """Whether a recipe, the repository package, or a shared build file changed;
+    --no-renames lists both paths of a move."""
     if not base or not base.strip("0"):
         return True
     try:
         diff = subprocess.check_output(["git", "diff", "--name-only", "--no-renames", "-z", base, head])
-        trees = [subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "-z", ref, "--", "packages"])
-                 for ref in (base, head)]
     except subprocess.CalledProcessError:
         return True
-
-    owners = {p.parent for tree in trees for name in tree.decode().split("\0")
-              if (p := pathlib.PurePosixPath(name)).suffix == ".spec" and len(p.parts) > 3}
     shared = {"Makefile", "images/build/rpmlint.toml", ".github/workflows/third-party.yml", "tools/dev/external/external.py"}
     for name in diff.decode().split("\0"):
         path = pathlib.PurePosixPath(name)
-        if name in shared or path.is_relative_to("packages/repositories"):
-            return True
-        if any(path.is_relative_to(folder) for folder in owners):
+        if name in shared or path.is_relative_to("packages/repositories") or path.is_relative_to("third-party"):
             return True
     return False
 
@@ -144,10 +127,10 @@ def build(recipe, out):
 
 
 def license_problems(folders):
-    """The recipes in FOLDERS whose License is not on Fedora's list. ShapeBit's
-    brand terms are not, so its own packages are left out."""
+    """The recipes in FOLDERS, or all, whose License is not on Fedora's list.
+    ShapeBit's brand terms are not, so its own packages are not checked."""
     problems = []
-    for recipe in recipes([pathlib.Path(f) for f in folders] or (ROOT / "packages").iterdir()):
+    for recipe in recipes([pathlib.Path(f) for f in folders]):
         spec = recipe / f"{recipe.name}.spec"
         license = subprocess.run(["rpmspec", "-q", "--srpm", "--qf", "%{LICENSE}", spec],
                                  capture_output=True, text=True, check=True).stdout
@@ -164,7 +147,7 @@ def publish():
     """Build and release each recipe's version that has no release yet, as
     rpm-NAME-VERSION-RELEASE, never "latest", so they stay apart from the OS's."""
     fedora = fedora_version()
-    for recipe in recipes((ROOT / "packages").iterdir()):
+    for recipe in recipes():
         name = recipe.name
         # Expanded in Fedora, so that the dist tag matches the build.
         nvr = subprocess.run(
@@ -241,10 +224,10 @@ def main(argv):
     command, args = (argv[0], argv[1:]) if argv else (None, [])
     try:
         if command == "list":
-            for recipe in recipes([pathlib.Path(a) for a in args] or (ROOT / "packages").iterdir()):
+            for recipe in recipes([pathlib.Path(a) for a in args]):
                 print(recipe)
         elif command == "build" and len(args) == 2:
-            build(resolve(args[0], list(recipes((ROOT / "packages").iterdir()))), args[1])
+            build(resolve(args[0], list(recipes())), args[1])
         elif command == "licenses":
             problems = license_problems(args)
             for problem in problems:

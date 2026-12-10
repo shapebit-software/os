@@ -53,12 +53,6 @@ def pytest_configure(config):
         os.environ.setdefault("PLUMBING", str(rules))
 
 
-def pytest_ignore_collect(collection_path, config):
-    if collection_path.is_dir() and (collection_path / "sources").is_file():
-        return (collection_path / f"{collection_path.name}.spec").is_file()
-    return None
-
-
 def pytest_collect_file(file_path, parent):
     if file_path.name.startswith("tst_") and file_path.suffix == ".qml":
         return QmlFile.from_parent(parent, path=file_path)

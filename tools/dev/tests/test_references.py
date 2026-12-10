@@ -42,18 +42,10 @@ def ends(names):
     return found
 
 
-def recipes(names):
-    """The folders of others' software's recipes: a spec named for its folder,
-    below a package's root."""
-    return {str(path.parent) + "/" for name in names if (path := pathlib.Path(name)).suffix == ".spec"
-            and path.stem == path.parent.name and len(path.parts) > 3 and path.parts[0] == "packages"}
-
-
 def scanned(names):
-    skipped = tuple(recipes(names))
     for name in names:
         path = pathlib.Path(name)
-        if (path.suffix in SKIPPED_SUFFIXES or name.startswith(("LICENSES/", *skipped))
+        if (path.suffix in SKIPPED_SUFFIXES or name.startswith(("LICENSES/", "third-party/"))
                 or path.name.startswith(("test_", "tst_", "conftest"))):
             continue
         try:

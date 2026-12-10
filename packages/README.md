@@ -78,11 +78,9 @@ never requires the shell: the installer's medium holds network and licenses
 without it. Another package that imports the module requires `NAME-shell`
 (conformance.py).
 
-Software that Fedora lacks is packaged and published separately. Keep the
-recipe in the `third-party/` of the feature that needs it, with its spec,
-`sources`, and any patches together. Speech keeps its recipe at
-[`third-party/sherpa-onnx/`](speech/third-party/sherpa-onnx/). See
-[repositories](repositories/README.md) for publication.
+Software that Fedora lacks is packaged and published separately, from its
+recipe in the repository's [third-party/](../third-party/README.md); the
+package that needs it requires it.
 
 ## Names
 

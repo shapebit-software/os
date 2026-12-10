@@ -46,7 +46,7 @@ Requires:       shapebit-extras = %{version}-%{release}
 
 %description
 Speech writes down what is said, with Parakeet on the computer through
-sherpa-onnx (third-party/sherpa-onnx/ here, published in ShapeBit's
+sherpa-onnx (third-party/sherpa-onnx/, published in ShapeBit's
 repository): hear, for dictation and the assistant's voice, and
 shapebit-speech-model.service, which keeps the model loaded for them and for captions.
 

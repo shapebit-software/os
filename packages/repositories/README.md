@@ -36,17 +36,17 @@ requires it:
 
 | Package | Where | Why |
 | --- | --- | --- |
-| `ibm-plex-sans-sc-fonts` | `packages/fonts/third-party/ibm-plex-sans-sc-fonts/` | IBM Plex Sans SC, Simplified Chinese in the interface's font; Fedora has IBM Plex but not this family. The four weights the desktop draws. |
-| `ibm-plex-sans-jp-fonts` | `packages/fonts/third-party/ibm-plex-sans-jp-fonts/` | IBM Plex Sans JP, Japanese in the interface's font, as SC. |
-| `ibm-plex-sans-kr-fonts` | `packages/fonts/third-party/ibm-plex-sans-kr-fonts/` | IBM Plex Sans KR, Korean in the interface's font, as SC. |
-| `llama-server` | `packages/assistant/third-party/llama-server/` | The assistant's language model server, from llama.cpp; Fedora's `llama-cpp` is too old for Gemma 4. Its libraries stay private in `/usr/libexec/llama`. |
-| `sherpa-onnx` | `packages/speech/third-party/sherpa-onnx/` | Speech recognition, for dictation, the assistant, and captions, as a C library; Fedora has no package. Built against Fedora's ONNX Runtime, not upstream's bundled copy. |
+| `ibm-plex-sans-sc-fonts` | `third-party/ibm-plex-sans-sc-fonts/` | IBM Plex Sans SC, Simplified Chinese in the interface's font; Fedora has IBM Plex but not this family. The four weights the desktop draws. |
+| `ibm-plex-sans-jp-fonts` | `third-party/ibm-plex-sans-jp-fonts/` | IBM Plex Sans JP, Japanese in the interface's font, as SC. |
+| `ibm-plex-sans-kr-fonts` | `third-party/ibm-plex-sans-kr-fonts/` | IBM Plex Sans KR, Korean in the interface's font, as SC. |
+| `llama-server` | `third-party/llama-server/` | The assistant's language model server, from llama.cpp; Fedora's `llama-cpp` is too old for Gemma 4. Its libraries stay private in `/usr/libexec/llama`. |
+| `sherpa-onnx` | `third-party/sherpa-onnx/` | Speech recognition, for dictation, the assistant, and captions, as a C library; Fedora has no package. Built against Fedora's ONNX Runtime, not upstream's bundled copy. |
 
 ### How it works
 
 - **An external package is a folder with a `sources` file:** `NAME/NAME.spec`
   and `NAME/sources`, the SHA-512 of each of its Sources, as in Fedora's
-  package repositories, below the feature that needs it. ShapeBit's own
+  package repositories, in the repository's [third-party/](../../third-party/README.md). ShapeBit's own
   packages have no `sources` file; they are built from the repository.
   Upstream downloads during its build become Sources, so the build runs
   without network and the source RPM holds all the code. A patch goes beside

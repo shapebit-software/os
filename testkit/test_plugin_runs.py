@@ -135,14 +135,11 @@ def test_in_ci_a_missing_tool_fails_instead_of_skipping(run, monkeypatch):
     failed.stdout.fnmatch_lines(["*skipped in CI*the tool is missing*"])
 
 
-def test_package_collection_finds_colocated_tests_and_skips_rpm_recipes(run):
+def test_package_collection_finds_colocated_tests(run):
     result = run({
         "demo/demo.spec": "",
         "demo/test_flat.py": "def test_flat(): pass",
         "demo/feature/tst_colocated.qml": "import QtTest\nTestCase {}",
-        "demo/feature/upstream/upstream.spec": "",
-        "demo/feature/upstream/sources": "",
-        "demo/feature/upstream/test_foreign.py": "raise AssertionError('collected upstream tests')",
     }, "--collect-only", "demo")
     assert result.ret == pytest.ExitCode.OK
     result.stdout.fnmatch_lines(["*QmlTest*", "*test_flat*"], consecutive=False)
