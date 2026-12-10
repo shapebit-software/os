@@ -2,9 +2,9 @@
 // middle the person who signs in and their password.
 import QtQml
 import QtQuick
-import Greeter
+import ShapeBit.Greeter
 import SddmComponents as Sddm
-import Wallpaper
+import ShapeBit.Wallpaper
 
 Item {
     id: root

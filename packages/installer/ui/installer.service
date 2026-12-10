@@ -33,7 +33,7 @@ RuntimeDirectory=installer-ui
 Environment=HOME=%t/installer-ui
 Environment=XDG_SESSION_TYPE=wayland
 Environment=QT_QPA_PLATFORM=wayland
-# Themes reads the colors' files (packages/themes/Themes/Themes.qml).
+# Themes reads the colors' files (packages/themes/ShapeBit/Themes/Themes.qml).
 Environment=QML_XHR_ALLOW_FILE_READ=1
 # cage shows the window full screen; a title bar would only add dead controls.
 Environment=QT_WAYLAND_DISABLE_WINDOWDECORATION=1

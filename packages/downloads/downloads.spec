@@ -15,7 +15,7 @@ BuildRequires:  shapebit-plumbing-make
 BuildRequires:  gettext
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# Its helpers' words in the person's language (desktop_translations).
+# Its helpers' words in the person's language (shapebit.translations).
 Requires:       shapebit-language = %{version}-%{release}
 
 %description

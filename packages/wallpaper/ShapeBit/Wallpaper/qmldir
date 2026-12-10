@@ -1,4 +1,4 @@
-module Wallpaper
+module ShapeBit.Wallpaper
 singleton Presets 1.0 Presets.qml
 Backdrop 1.0 Backdrop.qml
 Choice 1.0 Choice.qml

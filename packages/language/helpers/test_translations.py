@@ -1,13 +1,16 @@
+import importlib.util
 import shutil
 import subprocess
-import sys
 
 import pytest
 
 from testkit import package_dir
 
-sys.path.insert(0, str(package_dir(__file__) / "helpers"))
-from desktop_translations import Translator, languages  # noqa: E402
+# Installed as shapebit.translations; here, by its file.
+spec = importlib.util.spec_from_file_location("translations", package_dir(__file__) / "helpers/translations.py")
+translations = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(translations)
+Translator, languages = translations.Translator, translations.languages
 
 CATALOG = """\
 msgid ""
@@ -48,9 +51,8 @@ def test_settings_choice_wins_over_the_environment_of_sign_in(tmp_path, monkeypa
     settings(tmp_path, "# Settings > Language & Region\nLANG=pl_PL.UTF-8\nLC_MESSAGES=pl_PL.UTF-8\nLANGUAGE=pl_PL:pl:en\n")
     assert languages({"XDG_CONFIG_HOME": str(tmp_path), "LANG": "bg_BG.UTF-8", "LANGUAGE": "bg:en"}) == ["pl_PL", "pl"]
     # Only the comment: the system's language, not the one of sign-in.
-    import desktop_translations
     system = tmp_path / "locale.conf"
-    monkeypatch.setattr(desktop_translations, "SYSTEM", system)
+    monkeypatch.setattr(translations, "SYSTEM", system)
     settings(tmp_path, "# Settings > Language & Region\n")
     system.write_text('LANG="fr_FR.UTF-8"\n')
     assert languages({"XDG_CONFIG_HOME": str(tmp_path), "LANG": "bg_BG.UTF-8", "LANGUAGE": "bg:en"}) == ["fr_FR.UTF-8"]

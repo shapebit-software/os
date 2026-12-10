@@ -77,7 +77,7 @@ seconds, and turned off after 5 failures in 10 minutes.
 
 ## Writing one
 
-[desktop_extension.py](sdk/desktop_extension.py), installed for Python,
+[extension.py](sdk/extension.py), as shapebit.extension, installed for Python,
 writes and reads these lines; [example](example/) is one to start from, a
 counter. `desktop-extensions dev FOLDER` links a folder in place, turns it
 on, and follows its log; `desktop-extensions log ID` shows what went wrong.

@@ -29,7 +29,7 @@ and the installer use.
 %package shell
 Summary:        The themes in the shell: their choice in Settings > Appearance, and one's own
 Requires:       %{name} = %{version}-%{release}
-# Its helpers' words in the person's language (desktop_translations).
+# Its helpers' words in the person's language (shapebit.translations).
 Requires:       shapebit-language = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 # Adding the person's own themes (importing/theme-import): the schema's checks.
@@ -54,7 +54,7 @@ without the shell.
 %files
 %license LICENSES/LGPL-3.0-or-later.txt
 %{_datadir}/shapebit/themes/
-%{_prefix}/lib64/qt6/qml/Themes/
+%{_prefix}/lib64/qt6/qml/ShapeBit/Themes/
 %{_prefix}/lib/environment.d/60-themes.conf
 
 %files shell -f %{name}.lang

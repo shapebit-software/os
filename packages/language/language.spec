@@ -8,7 +8,7 @@
 Name:           shapebit-language
 Version:        %{?image_version}%{!?image_version:0}
 Release:        1%{?dist}
-Summary:        Language: the QML module Translations, the helpers' module, and the catalogs
+Summary:        Language: the QML module ShapeBit.Translations, the helpers' module, and the catalogs
 License:        LGPL-3.0-or-later
 URL:            https://github.com/shapebit-software/os
 Vendor:         ShapeBit
@@ -32,7 +32,7 @@ Requires:       qt6-qttranslations
 %description
 Translations, the QML module that loads every package's catalog for the
 person's language, over the packages' English catalogs of plural forms, into
-the shell, and switches it at once; desktop_translations, the Python module
+the shell, and switches it at once; shapebit.translations, the Python module
 with which the desktop's helpers read theirs; and the folders those catalogs
 are in, one folder a language.
 
@@ -66,9 +66,10 @@ extension qs.language.
 
 %files
 %license LICENSES/LGPL-3.0-or-later.txt
-%{_prefix}/lib64/qt6/qml/Translations/
+%{_prefix}/lib64/qt6/qml/ShapeBit/Translations/
 %dir %{_datadir}/shapebit/translations/
-%pycached %{python3_sitelib}/desktop_translations.py
+%dir %{python3_sitelib}/shapebit/
+%pycached %{python3_sitelib}/shapebit/translations.py
 
 %files shell
 %license LICENSES/GPL-3.0-or-later.txt

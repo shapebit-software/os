@@ -109,9 +109,13 @@ def session(tmp_path, host_binary):
     on = ["example.counter", "test.flood", "test.crash", "test.silent", "test.unasked"]
     (config / "extensions.json").write_text(json.dumps({"on": on}))
     shell = Shell(tmp_path / "shell.sock")
+    # The SDK as it is installed: the module extension of the package shapebit.
+    python = tmp_path / "python" / "shapebit"
+    python.mkdir(parents=True)
+    (python / "extension.py").symlink_to(HERE / "sdk" / "extension.py")
     env = dict(os.environ, XDG_DATA_HOME=str(tmp_path / "data"), XDG_CONFIG_HOME=str(tmp_path / "config"),
                EXTENSIONS_SOCKET=str(tmp_path / "shell.sock"), EXTENSION_SANDBOX="none", EXTENSION_HOST_FAST="1",
-               PYTHONPATH=str(HERE / "sdk"))
+               PYTHONPATH=str(tmp_path / "python"))
     env.pop("INVOCATION_ID", None)
     host = subprocess.Popen([host_binary], env=env, stderr=subprocess.PIPE, text=True)
     yield shell, config / "extensions.json", host

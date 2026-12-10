@@ -4,7 +4,7 @@
 // a color (packages/themes/test_themes.py).
 pragma Singleton
 import QtQuick
-import Themes
+import ShapeBit.Themes
 import qs.services
 
 QtObject {

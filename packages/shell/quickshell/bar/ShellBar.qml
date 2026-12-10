@@ -12,7 +12,7 @@
 // Escape gives it back to the windows.
 pragma ComponentBehavior: Bound
 import QtQuick
-import Themes
+import ShapeBit.Themes
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland

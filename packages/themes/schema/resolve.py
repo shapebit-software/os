@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Resolve the palette (palette.toml) and themes (builtin/*.toml, and later the
-person's own) into the JSON that the QML module Themes and the portal read:
+person's own) into the JSON that the QML module ShapeBit.Themes and the portal read:
 every color as "#rrggbb", or "#aarrggbb" with an opacity, as Qt writes them,
 and every role a theme leaves out taken from the theme it extends, or else
 from ShapeBit's of its kind. The built-in themes' JSON and palette.json are
@@ -25,7 +25,7 @@ SOURCE = (FEATURE / "palette.toml").is_file()
 PALETTE = (FEATURE if SOURCE else SYSTEM) / "palette.toml"
 BUILTIN = (FEATURE if SOURCE else SYSTEM) / "builtin"
 SCHEMA = FEATURE / "schema" / "theme-1.schema.json" if SOURCE else SYSTEM / "theme-1.schema.json"
-# The parts of a theme, each a set of roles (Themes/Roles.qml).
+# The parts of a theme, each a set of roles (ShapeBit/Themes/Roles.qml).
 SECTIONS = ("window", "popover", "bar")
 
 

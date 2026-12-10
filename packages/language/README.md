@@ -2,7 +2,7 @@
 
 The shell in each person's language, and the settings of language: the
 package `shapebit-language`, the QML module `Translations`
-([Translations/](Translations/)), which loads every package's catalog for
+([Translations/](ShapeBit/Translations/)), which loads every package's catalog for
 the language into the shell and switches it at once, and the folder the
 catalogs are in; and `shapebit-language-shell`, the shell extension
 ([shell/](shell/extension.qml)): the input language on the bars, the keyboard
@@ -139,13 +139,13 @@ it is shown with `N_()`, which marks only; what only the AI model reads, such
 as a tool's description, stays English. Its messages go in the package's same
 `.po` files, without a context, beside the QML's: `sbd translations-update`
 extracts them with xgettext and keeps what is translated. The module
-`desktop_translations` ([helpers](helpers/desktop_translations.py)) reads the
+`desktop_translations` ([helpers](helpers/translations.py)) reads the
 person's language from Settings' `language.conf` at each call, so a service
 that runs all session follows a change at once:
 
 ```python
 try:
-    from desktop_translations import Translator
+    from shapebit.translations import Translator
 except ImportError:  # without shapebit-language, as in its tests: English
     Translator = None
 _ = Translator("NAME").gettext if Translator else str

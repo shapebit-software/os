@@ -28,7 +28,7 @@ for place in (HERE.parent / "schema", pathlib.Path("/usr/libexec/shapebit/wallpa
 import manifest  # noqa: E402
 
 try:
-    from desktop_translations import Translator
+    from shapebit.translations import Translator
 except ImportError:  # without shapebit-language, as in its tests: English
     Translator = None
 _ = Translator("wallpaper").gettext if Translator else str

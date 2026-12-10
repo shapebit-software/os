@@ -29,7 +29,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 try:
-    from desktop_translations import Translator
+    from shapebit.translations import Translator
 except ImportError:  # without shapebit-language, as in its tests: English
     Translator = None
 _ = Translator("downloads").gettext if Translator else str

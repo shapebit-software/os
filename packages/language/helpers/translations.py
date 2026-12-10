@@ -2,7 +2,7 @@
 .mo files, from /usr/share/locale/<lang>/LC_MESSAGES/shapebit-<package>.mo,
 the domain named as the package's RPM.
 
-    from desktop_translations import Translator
+    from shapebit.translations import Translator
     _ = Translator("assistant").gettext
     _("Remove {name}").format(name=name)
 

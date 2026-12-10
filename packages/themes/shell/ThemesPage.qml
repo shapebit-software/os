@@ -5,7 +5,7 @@
 // file chooser (`choose-file`); one's own can be deleted.
 pragma ComponentBehavior: Bound
 import QtQuick
-import Themes
+import ShapeBit.Themes
 import qs.controls
 import qs.services
 import qs.themes

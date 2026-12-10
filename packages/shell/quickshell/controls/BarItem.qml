@@ -2,7 +2,7 @@
 // the shell gives it the bar it is on, whether it is half size, and its size
 // across the bar. A button is a BarButton, which is one of these.
 import QtQuick
-import Themes
+import ShapeBit.Themes
 import qs.services
 
 Item {

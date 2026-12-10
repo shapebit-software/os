@@ -65,4 +65,4 @@ def test_desktop_starts_on_the_splash_color(host):
     assert re.search(r'background_color\s*=\s*"rgb\(1f1a3c\)"', compositor)
     assert 'night = "#1f1a3c"' in host.file("/usr/share/shapebit/themes/palette.toml").content_string
     assert '"background": "#1f1a3c"' in host.file("/usr/share/shapebit/themes/builtin/shapebit-night.json").content_string
-    assert "night: glass.background" in host.file("/usr/lib64/qt6/qml/Greeter/Style.qml").content_string
+    assert "night: glass.background" in host.file("/usr/lib64/qt6/qml/ShapeBit/Greeter/Style.qml").content_string

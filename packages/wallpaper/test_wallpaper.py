@@ -11,7 +11,7 @@ import pytest
 from testkit import package_dir
 
 HERE = package_dir(__file__)
-PRESETS = (HERE / "Wallpaper/Presets.qml").read_text()
+PRESETS = (HERE / "ShapeBit/Wallpaper/Presets.qml").read_text()
 SCHEMA = json.loads((HERE / "schema/wallpaper-1.schema.json").read_text())
 
 
@@ -62,7 +62,7 @@ def test_the_schema_and_the_build_have_the_same_words():
 def test_shell_and_login_screen_keep_the_choice_in_one_folder():
     # The shell writes wallpaper.json where Choice.qml reads it.
     settings = (HERE / "shell/WallpaperSettings.qml").read_text()
-    choice = (HERE / "Wallpaper/Choice.qml").read_text()
+    choice = (HERE / "ShapeBit/Wallpaper/Choice.qml").read_text()
     assert "Backgrounds.Presets.choices" in settings and 'name: "wallpaper"' in settings
     assert 'Presets.choices + "/" + user' in choice and '"/wallpaper.json"' in choice
     assert 'readonly property string choices: "/var/lib/wallpaper"' in PRESETS

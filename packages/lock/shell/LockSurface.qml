@@ -13,7 +13,7 @@ import qs.notifications
 import qs.services
 import qs.wallpaper
 // Last: its Avatar, not qs.account's.
-import Greeter
+import ShapeBit.Greeter
 
 Item {
     id: surface

@@ -5,7 +5,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import Installer
-import Wallpaper
+import ShapeBit.Wallpaper
 
 ApplicationWindow {
     id: window

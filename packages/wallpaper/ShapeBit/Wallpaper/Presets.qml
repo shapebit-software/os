@@ -8,7 +8,7 @@
 // /var/lib/wallpaper/USER, which the login screen reads too.
 pragma Singleton
 import QtQuick
-import Themes
+import ShapeBit.Themes
 import "tone.js" as Tone
 import "adaptive.js" as Adaptive
 

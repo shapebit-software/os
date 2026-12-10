@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pam
 import Quickshell.Wayland
-import Greeter
+import ShapeBit.Greeter
 import qs.lock
 import qs.services
 

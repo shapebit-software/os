@@ -21,7 +21,7 @@ Requires:       shapebit-shell = %{version}-%{release}
 Requires:       shapebit-downloads-shell = %{version}-%{release}
 Provides:       shell-extension(extras)
 Requires:       shapebit-welcome = %{version}-%{release}
-# Its helpers' words in the person's language (desktop_translations).
+# Its helpers' words in the person's language (shapebit.translations).
 Requires:       shapebit-language = %{version}-%{release}
 
 %description

@@ -27,7 +27,7 @@ import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
 try:
-    from desktop_translations import Translator, languages
+    from shapebit.translations import Translator, languages
 except ImportError:  # without shapebit-language, as in its tests: English
     Translator = None
     languages = list
@@ -107,7 +107,7 @@ SCRIPTS = {"zh_CN": "zh_Hans", "zh_SG": "zh_Hans", "zh_TW": "zh_Hant", "zh_HK": 
 
 
 def wanted_languages(names):
-    """The person's languages (desktop_translations.languages) as AppStream
+    """The person's languages (shapebit.translations.languages) as AppStream
     tags them, first first: "pl_PL.UTF-8" is "pl_PL", then "pl"."""
     wanted = []
     for name in names:

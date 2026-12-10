@@ -148,7 +148,7 @@ QString Translations::fromEnvironment(const QStringList &folders)
     // environment.d's language.conf, which the session gets at the next
     // sign-in: so the shell, started again, is in it already
     // (packages/language/shell/locales.js), as the Python helpers are
-    // (helpers/desktop_translations.py).
+    // (helpers/translations.py).
     QHash<QString, QString> values;
     for (const char *name : {"LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"})
         values.insert(QString::fromLatin1(name), qEnvironmentVariable(name));

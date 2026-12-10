@@ -1,11 +1,11 @@
 // The colors, fonts, and sizes every page shares. The colors are the roles of
 // ShapeBit Night, night glass over the backdrop, as on the login screen, from
 // Themes, which the installer medium carries in Qt's QML folder
-// (packages/themes/Themes in the source). Before anyone signs in, the accent
+// (packages/themes/ShapeBit/Themes in the source). Before anyone signs in, the accent
 // is the default one.
 pragma Singleton
 import QtQuick
-import Themes
+import ShapeBit.Themes
 
 QtObject {
     readonly property Roles glass: Themes.named("shapebit-night").window

@@ -13,8 +13,8 @@ BuildRequires:  make
 BuildRequires:  shapebit-plumbing-make
 # Its catalogs, compiled (lrelease).
 BuildRequires:  qt6-linguist
-# The shell, its colors (the QML module Themes), and its words in the
-# person's language (the QML module Translations).
+# The shell, its colors (the QML module ShapeBit.Themes), and its words in the
+# person's language (the QML module ShapeBit.Translations).
 Requires:       quickshell
 Requires:       shapebit-themes = %{version}-%{release}
 Requires:       shapebit-language = %{version}-%{release}

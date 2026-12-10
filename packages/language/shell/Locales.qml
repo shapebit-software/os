@@ -9,7 +9,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Translations
+import ShapeBit.Translations
 import qs.services
 import qs.language
 import "locales.js" as Logic

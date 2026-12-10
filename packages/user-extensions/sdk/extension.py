@@ -3,7 +3,7 @@ on its output, and what the person did, as lines on its input
 (packages/user-extensions/README.md). It ends when its input does, as when
 it is turned off.
 
-    from desktop_extension import Extension, button, value
+    from shapebit.extension import Extension, button, value
 
     extension = Extension()
     extension.item("now", label="18°", icon="weather-clear", panel="details")

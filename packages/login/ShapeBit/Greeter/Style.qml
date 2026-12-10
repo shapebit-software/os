@@ -1,11 +1,11 @@
 // The colors, the font, and the sizes that every part shares, on the login
 // screen and the lock screen. The colors are the roles of ShapeBit Night,
-// night glass over the backdrop (Themes, /usr/lib64/qt6/qml/Themes); before
+// night glass over the backdrop (Themes, /usr/lib64/qt6/qml/ShapeBit/Themes); before
 // anyone signs in, the accent is the default one, and the lock screen sets
 // the person's.
 pragma Singleton
 import QtQuick
-import Themes
+import ShapeBit.Themes
 
 QtObject {
     readonly property Roles glass: Themes.named("shapebit-night").window

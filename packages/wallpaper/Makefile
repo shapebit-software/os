@@ -33,7 +33,7 @@ install: $(built)/backgrounds.json install-shell install-translations install-ge
 # for the shell, the login screen, and the installer.
 	install -d $(data)/backgrounds
 	cp -R $(built)/. $(data)/backgrounds/
-	install -Dm644 -t $(qmldir)/Wallpaper $(filter-out Wallpaper/tst_%,$(wildcard Wallpaper/*.qml Wallpaper/*.js)) Wallpaper/qmldir
+	install -Dm644 -t $(qmldir)/ShapeBit/Wallpaper $(filter-out ShapeBit/Wallpaper/tst_%,$(wildcard ShapeBit/Wallpaper/*.qml ShapeBit/Wallpaper/*.js)) ShapeBit/Wallpaper/qmldir
 # The person's own wallpapers' importing, with the manifests' checks it
 # shares with the build (schema/), in its own folder.
 	install -Dm755 importing/wallpaper-import $(libexec)/wallpaper-import

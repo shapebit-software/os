@@ -67,7 +67,7 @@ def test_builtin_themes_are_themes_as_the_schema_says():
 
 
 def test_the_schema_names_the_roles_that_qml_declares():
-    declared = set(re.findall(r"property color (\w+)", read("packages/themes/Themes/Roles.qml")))
+    declared = set(re.findall(r"property color (\w+)", read("packages/themes/ShapeBit/Themes/Roles.qml")))
     assert set(ROLES) == declared
 
 
@@ -311,7 +311,7 @@ def test_the_qml_module_reads_the_themes(tmp_path):
     (tmp_path / "tst_themes.qml").write_text("""
 import QtQuick
 import QtTest
-import Themes
+import ShapeBit.Themes
 
 TestCase {
     name: "Themes"

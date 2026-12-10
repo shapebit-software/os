@@ -12,7 +12,7 @@ themes := $(data)/themes
 install: install-shell install-translations install-gettext ## Install into DESTDIR
 	install -Dm644 -t $(themes) palette.toml palette.json schema/theme-1.schema.json
 	install -Dm644 -t $(themes)/builtin builtin/*.toml builtin/*.json
-	install -Dm644 -t $(usr)/lib64/qt6/qml/Themes Themes/qmldir Themes/Themes.qml Themes/Roles.qml
+	install -Dm644 -t $(usr)/lib64/qt6/qml/ShapeBit/Themes ShapeBit/Themes/qmldir ShapeBit/Themes/Themes.qml ShapeBit/Themes/Roles.qml
 	install -Dm644 themes.environment.conf $(usr)/lib/environment.d/60-themes.conf
 # The person's own themes' importing, with the resolver's checks it uses.
 	install -Dm755 importing/theme-import $(libexec)/theme-import

@@ -22,7 +22,7 @@ BuildRequires:  python3-pillow
 BuildRequires:  python3-jsonschema
 # The posters of videos, their first frames.
 BuildRequires:  ffmpeg-free
-# The marks it is measured against (the QML module Themes).
+# The marks it is measured against (the QML module ShapeBit.Themes).
 Requires:       shapebit-themes = %{version}-%{release}
 
 %description
@@ -35,7 +35,7 @@ theirs at their sign-in.
 Summary:        The wallpaper in the shell: below every window, and its settings
 License:        GPL-3.0-or-later AND MIT
 Requires:       %{name} = %{version}-%{release}
-# Its helpers' words in the person's language (desktop_translations).
+# Its helpers' words in the person's language (shapebit.translations).
 Requires:       shapebit-language = %{version}-%{release}
 Requires:       shapebit-shell = %{version}-%{release}
 # Adding the person's own wallpapers (importing/wallpaper-import): their
@@ -43,7 +43,7 @@ Requires:       shapebit-shell = %{version}-%{release}
 Requires:       python3
 Requires:       python3-jsonschema
 Requires:       python3-pillow
-# The clips of transitions and the videos of states (Wallpaper/Clip.qml,
+# The clips of transitions and the videos of states (ShapeBit/Wallpaper/Clip.qml,
 # Loop.qml), WebM; and animations, WebP.
 Requires:       qt6-qtmultimedia
 Requires:       qt6-qtimageformats
@@ -66,7 +66,7 @@ installer's medium have the wallpapers without the shell.
 %license LICENSES/MIT.txt
 %license LICENSES/CC-BY-SA-4.0.txt
 %{_datadir}/shapebit/backgrounds/
-%{_prefix}/lib64/qt6/qml/Wallpaper/
+%{_prefix}/lib64/qt6/qml/ShapeBit/Wallpaper/
 %{_libexecdir}/shapebit/wallpaper-folder
 %{_prefix}/lib/systemd/system/user-runtime-dir@.service.d/wallpaper.conf
 %{_prefix}/lib/tmpfiles.d/wallpaper.conf

@@ -5,7 +5,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
-import Themes
+import ShapeBit.Themes
 import qs.services
 
 Singleton {

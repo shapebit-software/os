@@ -1,4 +1,4 @@
-module Greeter
+module ShapeBit.Greeter
 singleton Style 1.0 Style.qml
 Names 1.0 names.js
 Avatar 1.0 Avatar.qml

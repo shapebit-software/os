@@ -27,7 +27,7 @@ Requires:       shapebit-recovery-image = %{version}-%{release}
 # through the connection agent, the encrypted home it creates, and the
 # repositories the installed system takes packages from.
 Requires:       shapebit-themes = %{version}-%{release}
-# The installer's backdrop, the QML module Wallpaper (installer.spec).
+# The installer's backdrop, the QML module ShapeBit.Wallpaper (installer.spec).
 Requires:       shapebit-wallpaper = %{version}-%{release}
 Requires:       shapebit-fonts = %{version}-%{release}
 Requires:       shapebit-network = %{version}-%{release}

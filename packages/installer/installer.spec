@@ -56,8 +56,8 @@ Requires:       mesa-dri-drivers
 # The interface's fonts.
 Requires:       google-noto-sans-fonts
 Requires:       google-noto-sans-mono-fonts
-# The interface's colors, the QML module Themes, and its backdrop, Pebbles
-# (the QML module Wallpaper), which the OS under the medium has.
+# The interface's colors, the QML module ShapeBit.Themes, and its backdrop, Pebbles
+# (the QML module ShapeBit.Wallpaper), which the OS under the medium has.
 Requires:       shapebit-themes = %{version}-%{release}
 Requires:       shapebit-wallpaper = %{version}-%{release}
 # What the backend runs on the installed disk's ESP: the shim (esp-shim) and

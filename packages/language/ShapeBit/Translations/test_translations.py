@@ -14,7 +14,7 @@ from testkit import package_dir
 
 pytestmark = pytest.mark.integration
 
-MODULE = package_dir(__file__) / "Translations"
+MODULE = package_dir(__file__) / "ShapeBit" / "Translations"
 TOOLS = ("cmake", "lupdate-qt6", "lrelease-qt6", "msgfmt")
 RUNNER = shutil.which("qmltestrunner-qt6") or shutil.which("qmltestrunner")
 
@@ -84,7 +84,7 @@ def run(*command, cwd=None, env=None):
 
 @pytest.fixture(scope="module")
 def imports(tmp_path_factory):
-    """The folder to import Translations from: the module, built."""
+    """The folder to import ShapeBit.Translations from: the module, built."""
     if not RUNNER or not all(map(shutil.which, TOOLS)):
         pytest.skip("needs cmake, qt6-linguist, gettext, and qmltestrunner")
     build = tmp_path_factory.mktemp("build")
@@ -112,7 +112,7 @@ def catalogs(tmp_path_factory):
 
 def qml_test(directory, imports, body, env=None):
     test = directory / "tst_case.qml"
-    test.write_text("import QtQuick\nimport QtTest\nimport Translations\n\n" + textwrap.dedent(body))
+    test.write_text("import QtQuick\nimport QtTest\nimport ShapeBit.Translations\n\n" + textwrap.dedent(body))
     # No language chosen in Settings, but where a test says (language.conf).
     environment = {k: v for k, v in os.environ.items() if not k.startswith(("LC_", "LANG"))}
     environment |= {"XDG_CONFIG_HOME": str(directory / "no-settings")} | (env or {})
@@ -331,7 +331,7 @@ static QObject *generation(QQmlEngine &engine, const QByteArray &body)
 {
     engine.addImportPath(qEnvironmentVariable("IMPORTS"));
     QQmlComponent component(&engine);
-    component.setData("import QtQuick\nimport QtQuick.Window\nimport Translations\n" + body, QUrl());
+    component.setData("import QtQuick\nimport QtQuick.Window\nimport ShapeBit.Translations\n" + body, QUrl());
     QObject *object = component.create();
     if (!object)
         qFatal("%s", qPrintable(component.errorString()));

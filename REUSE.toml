@@ -16,10 +16,10 @@ path = "**"
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# Code that other programs embed: the QML modules Themes and Translations,
+# Code that other programs embed: the QML modules ShapeBit.Themes and Translations,
 # the helper for writing a user extension, and the Rust programs' plumbing.
 [[annotations]]
-path = ["packages/themes/**", "packages/language/Translations/**", "packages/language/test_language.py",
+path = ["packages/themes/**", "packages/language/ShapeBit/Translations/**", "packages/language/test_language.py",
         "packages/user-extensions/sdk/**", "packages/plumbing/**"]
 SPDX-FileCopyrightText = "Marcin Syngajewski"
 SPDX-License-Identifier = "LGPL-3.0-or-later"

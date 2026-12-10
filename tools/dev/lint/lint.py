@@ -36,12 +36,19 @@ def module(folder):
     return fields[1] if len(fields) == 2 else None
 
 
+def root(folder, name):
+    """The folder to import module NAME from, when FOLDER is where Qt looks for
+    it (ShapeBit.Themes in .../ShapeBit/Themes), or None."""
+    parts = name.split(".")
+    return folder.parents[len(parts) - 1] if list(folder.parts[-len(parts):]) == parts else None
+
+
 def linted(path):
     """Whether qmllint lints PATH: the shell's QML and a QML module's, but tests."""
     if path.suffix != ".qml" or path.name.startswith("tst_"):
         return False
     name = module(path.parent)
-    return path.is_relative_to(SHELL) or bool(name and (name.startswith("qs.") or name == path.parent.name))
+    return path.is_relative_to(SHELL) or bool(name and (name.startswith("qs.") or root(path.parent, name)))
 
 
 def qml(paths):
@@ -56,8 +63,8 @@ def qml(paths):
                 (qs / qmldir.parent.name).symlink_to(qmldir.parent)
             elif name and name.startswith("qs."):
                 (qs / name.removeprefix("qs.")).symlink_to(qmldir.parent)
-            elif name == qmldir.parent.name:
-                imports.append(qmldir.parent.parent)
+            elif name and root(qmldir.parent, name):
+                imports.append(root(qmldir.parent, name))
         options = [arg for path in [folder, *dict.fromkeys(imports)] for arg in ("-I", path)]
         return subprocess.run(["qmllint-qt6", "--max-warnings", "0", "--uncreatable-type", "disable",
                                *options, *paths]).returncode == 0

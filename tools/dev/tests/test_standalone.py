@@ -47,7 +47,7 @@ def test_installs_with_its_makefile(alone, rules, tmp_path):
     root = tmp_path / "root"
     subprocess.run(["make", "-s", "install", f"DESTDIR={root}"], cwd=alone, check=True, capture_output=True, env=rules)
     assert (root / "usr/share/shapebit/themes/palette.toml").is_file()
-    assert (root / "usr/lib64/qt6/qml/Themes/qmldir").is_file()
+    assert (root / "usr/lib64/qt6/qml/ShapeBit/Themes/qmldir").is_file()
 
 
 def test_runs_its_unit_tests_with_the_plugin_named(alone, tmp_path):
@@ -83,5 +83,5 @@ def test_builds_its_rpm_from_its_folder(alone, rules, tmp_path):
     rpm, = (tmp_path / "rpm/RPMS/noarch").glob("shapebit-themes-1-*.rpm")
     files = subprocess.run(["rpm", "-qlp", rpm], capture_output=True, text=True, check=True).stdout.split()
     assert "/usr/share/shapebit/themes/palette.toml" in files
-    assert "/usr/lib64/qt6/qml/Themes/qmldir" in files
+    assert "/usr/lib64/qt6/qml/ShapeBit/Themes/qmldir" in files
     assert "/usr/share/licenses/shapebit-themes/LGPL-3.0-or-later.txt" in files

@@ -20,7 +20,7 @@ import subprocess
 import sys
 
 try:
-    from desktop_translations import Translator
+    from shapebit.translations import Translator
 except ImportError:  # without shapebit-language, as in its tests: English
     Translator = None
 _ = Translator("licenses").gettext if Translator else str

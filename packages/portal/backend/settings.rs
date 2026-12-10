@@ -34,7 +34,7 @@ fn chosen_fonts_path() -> PathBuf {
         .join("50-chosen-fonts.conf")
 }
 
-/// A color from OKLCH as sRGB, as Themes makes them (/usr/lib64/qt6/qml/Themes)
+/// A color from OKLCH as sRGB, as Themes makes them (/usr/lib64/qt6/qml/ShapeBit/Themes)
 /// and packages/themes/schema/resolve.py; test_backend.py checks they agree.
 fn oklch(l: f64, c: f64, h: f64) -> (f64, f64, f64) {
     let (a, b) = (c * h.to_radians().cos(), c * h.to_radians().sin());

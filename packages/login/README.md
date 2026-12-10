@@ -16,7 +16,7 @@ their recovery key in its place ("Forgot your password?",
 [homes](../homes/README.md#recovery-key)), then chooses a new one in Settings.
 
 The screen's parts, such as the avatar, the password field, and the menus,
-are the QML module [Greeter](Greeter), which the lock screen
+are the QML module [ShapeBit.Greeter](ShapeBit/Greeter), which the lock screen
 ([lock](../lock/README.md)) shares, so the two look alike.
 
 Signing in starts the desktop session: Hyprland with the ShapeBit shell, run

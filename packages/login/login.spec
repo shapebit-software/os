@@ -25,8 +25,8 @@ Requires:       mesa-dri-drivers
 Requires:       oo7-daemon
 Requires:       oo7-portal
 Requires:       pam_oo7
-# The greeter's colors, the QML module Themes, and its backdrop, the selected
-# person's wallpaper (the QML module Wallpaper).
+# The greeter's colors, the QML module ShapeBit.Themes, and its backdrop, the selected
+# person's wallpaper (the QML module ShapeBit.Wallpaper).
 Requires:       shapebit-themes = %{version}-%{release}
 Requires:       shapebit-wallpaper = %{version}-%{release}
 
@@ -46,5 +46,5 @@ its theme; and the secrets that the login password unlocks.
 %{_prefix}/lib/sddm/compositor.lua
 %{_prefix}/lib/sddm/sddm.conf.d/10-login.conf
 %{_prefix}/lib/tmpfiles.d/geoclue.conf
-%{_prefix}/lib64/qt6/qml/Greeter/
+%{_prefix}/lib64/qt6/qml/ShapeBit/Greeter/
 %{_datadir}/sddm/themes/login/

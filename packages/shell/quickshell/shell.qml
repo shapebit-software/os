@@ -7,7 +7,7 @@ pragma ComponentBehavior: Bound
 import QtQml
 import Quickshell
 import Quickshell.Io
-import Translations
+import ShapeBit.Translations
 import qs.bar
 import qs.dialogs
 import qs.services

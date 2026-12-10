@@ -1,15 +1,17 @@
-"""desktop_extension: says hello first, then what it shows as one line each,
+"""shapebit.extension: says hello first, then what it shows as one line each,
 and hands each event to what was registered for its kind until its input
 ends."""
 
+import importlib.util
 import io
 import json
-import sys
 
 from testkit import package_dir
 
-sys.path.insert(0, str(package_dir(__file__) / "sdk"))
-import desktop_extension as sdk  # noqa: E402
+# Installed as shapebit.extension; here, by its file.
+spec = importlib.util.spec_from_file_location("extension", package_dir(__file__) / "sdk/extension.py")
+sdk = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sdk)
 
 
 def lines(output):

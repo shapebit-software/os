@@ -1,7 +1,7 @@
 // A program's words in the person's language: gettext's .mo catalogs, from
 // /usr/share/locale/<lang>/LC_MESSAGES/shapebit-<package>.mo, the domain named
 // as the package's RPM, as
-// desktop_translations (packages/language) reads them for the Python helpers.
+// shapebit.translations (packages/language) reads them for the Python helpers.
 //
 // The language is the one Settings chose, read from its language.conf at each
 // call, so that a service follows a change at once; that file with no

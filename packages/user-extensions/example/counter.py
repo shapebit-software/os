@@ -4,7 +4,7 @@ counts by itself, and shows how far it is to a hundred. Copy this folder to
 ~/.local/share/shapebit/extensions/ID/, with ID in manifest.json, or run
 desktop-extensions dev on it."""
 
-from desktop_extension import Extension, button, progress, toggle, value
+from shapebit.extension import Extension, button, progress, toggle, value
 
 extension = Extension()
 count = 0

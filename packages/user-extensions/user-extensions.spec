@@ -84,4 +84,5 @@ done <cargo-vendor.txt
 %{_datadir}/shapebit/shell/extensions/user-extensions.qml
 %{_datadir}/shapebit/translations/*/user-extensions.qm
 %{_datadir}/shapebit/extension-example/
-%pycached %{python3_sitelib}/desktop_extension.py
+%dir %{python3_sitelib}/shapebit/
+%pycached %{python3_sitelib}/shapebit/extension.py

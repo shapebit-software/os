@@ -16,7 +16,7 @@ QtObject {
 
     // The folder of the resolved files: this package's in the source tree,
     // where palette.json is beside this module's folder, or the system's.
-    readonly property url folder: read(Qt.resolvedUrl("../palette.json")) ? Qt.resolvedUrl("..") : "file:///usr/share/shapebit/themes"
+    readonly property url folder: read(Qt.resolvedUrl("../../palette.json")) ? Qt.resolvedUrl("../..") : "file:///usr/share/shapebit/themes"
 
     // A file's JSON, or null where there is none.
     function read(url: url): var {

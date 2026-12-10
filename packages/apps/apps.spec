@@ -46,7 +46,7 @@ Requires:       gst-thumbnailers
 Requires:       distrobox
 # The apps' helpers (app, app-catalog) talk to Flatpak through GObject.
 Requires:       python3-gobject
-# Its helpers' words in the person's language (desktop_translations).
+# Its helpers' words in the person's language (shapebit.translations).
 Requires:       shapebit-language = %{version}-%{release}
 
 %description

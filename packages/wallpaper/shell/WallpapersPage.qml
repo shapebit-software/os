@@ -10,7 +10,7 @@ import QtQuick
 import qs.controls
 import qs.services
 import qs.wallpaper
-import Wallpaper as Backgrounds
+import ShapeBit.Wallpaper as Backgrounds
 
 Column {
     id: page

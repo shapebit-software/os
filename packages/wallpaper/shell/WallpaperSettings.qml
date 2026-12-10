@@ -21,7 +21,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
 import qs.services
-import Wallpaper as Backgrounds
+import ShapeBit.Wallpaper as Backgrounds
 
 Singleton {
     id: settings

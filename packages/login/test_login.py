@@ -35,9 +35,9 @@ def test_login_screen_shows_the_selected_persons_wallpaper(host):
     # The module Wallpaper, which Qt finds in its own folder of QML modules,
     # draws it and reads the person's choice, which needs XMLHttpRequest to
     # read files.
-    assert "Choice 1.0 Choice.qml" in host.file("/usr/lib64/qt6/qml/Wallpaper/qmldir").content_string
+    assert "Choice 1.0 Choice.qml" in host.file("/usr/lib64/qt6/qml/ShapeBit/Wallpaper/qmldir").content_string
     assert host.file("/usr/share/shapebit/backgrounds/four-seasons/europe-winter-day.jpg").is_file
-    assert "import Wallpaper" in host.file("/usr/share/sddm/themes/login/Main.qml").content_string
+    assert "import ShapeBit.Wallpaper" in host.file("/usr/share/sddm/themes/login/Main.qml").content_string
     assert "GreeterEnvironment=QML_XHR_ALLOW_FILE_READ=1" in login_conf(host)
 
 

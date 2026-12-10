@@ -8,7 +8,7 @@
 // wallpaper. With Reduce transparency (Theme.solid), the theme's glass,
 // opaque, wherever it is.
 import QtQuick
-import Themes
+import ShapeBit.Themes
 import QtQuick.Effects
 import qs.services
 

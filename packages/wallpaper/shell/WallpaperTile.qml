@@ -5,7 +5,7 @@
 import QtQuick
 import qs.controls
 import qs.services
-import Wallpaper as Backgrounds
+import ShapeBit.Wallpaper as Backgrounds
 
 Column {
     id: tile
