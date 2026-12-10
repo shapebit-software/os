@@ -532,6 +532,19 @@ pub mod tests {
                 request.push_str(&line);
                 line.clear();
             }
+            // The body too, before answering: closing on a client still
+            // writing it would break its pipe.
+            let length = request
+                .lines()
+                .find_map(|header| {
+                    header
+                        .to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(str::to_owned)
+                })
+                .and_then(|value| value.trim().parse().ok())
+                .unwrap_or(0);
+            let _ = std::io::Read::read_exact(&mut reader, &mut vec![0; length]);
             if endless {
                 let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\ndata\r\n");
                 std::thread::sleep(Duration::from_secs(30));
