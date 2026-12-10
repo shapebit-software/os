@@ -1,5 +1,5 @@
 """The packages' translations (packages/language/README.md): each package's
-catalogs, gettext .po files in its translations/ folder, one a language, and
+catalogs, gettext .po files in its po/ folder, one a language, and
 en.po with only plural forms.
 
   update  writes the catalogs from the package's QML, JavaScript, and C++
@@ -38,7 +38,7 @@ PACKAGES = ROOT / "packages"
 # (packages/apps/flatpak/app's LANGUAGES too).
 LANGUAGES = ("zh_CN", "es", "ar", "fr", "ru", "pt_BR", "id", "ja", "ko", "tr", "de", "it", "pl", "bg")
 SOURCES = {".qml", ".js", ".cpp", ".hpp", ".h"}
-SKIP = {"build", "target", "tests", "translations", "__pycache__"}
+SKIP = {"build", "target", "tests", "po", "__pycache__"}
 MARKED = re.compile(r"\b(qsTr|qsTranslate|qsTrId|QT_TR_NOOP|QT_TRANSLATE_NOOP|QT_TRID_NOOP|tr)\s*\(")
 # A Python helper's: _() translates, N_() only marks, ngettext() counts.
 PYTHON_MARKED = re.compile(r"(?<![\w.])(_|N_|ngettext)\(")
@@ -189,7 +189,7 @@ def update(package):
     found = marked(list(sources(package)))
     files = [p.relative_to(package).as_posix() for p in found if not helper(p)]
     helpers = [p for p in found if helper(p)]
-    folder = package / "translations"
+    folder = package / "po"
     shortcuts = descriptions(package)
     if not files and not shortcuts and not helpers:
         return
@@ -219,7 +219,7 @@ def keep(package, before):
     """Gives a message whose English changed the translation it had, as a
     draft, with the English it had (#| msgid): a reviewer then fixes only
     what changed, and no reviewed translation is lost."""
-    folder = package / "translations"
+    folder = package / "po"
     with tempfile.TemporaryDirectory() as temporary:
         for language, text in before.items():
             po = folder / f"{language}.po"
@@ -235,7 +235,7 @@ def keep(package, before):
 def xgettext(package, files, before):
     """Adds the helpers' messages to the catalogs lupdate wrote, with the
     translations they had (before)."""
-    folder = package / "translations"
+    folder = package / "po"
     with tempfile.TemporaryDirectory() as temporary:
         temporary = pathlib.Path(temporary)
         template = temporary / "helpers.pot"
@@ -262,14 +262,14 @@ def xgettext(package, files, before):
 
 
 def lupdate(package, files):
-    folder = package / "translations"
+    folder = package / "po"
     # Without the files' lines, which change with every edit; //: comments
     # say where a string appears.
     common = ["lupdate-qt6", "-silent", "-no-obsolete", "-locations", "none", *files]
     for language in LANGUAGES:
-        subprocess.run([*common, "-target-language", language, "-ts", f"translations/{language}.po"], cwd=package, check=True)
+        subprocess.run([*common, "-target-language", language, "-ts", f"po/{language}.po"], cwd=package, check=True)
     english = folder / "en.po"
-    subprocess.run([*common, "-pluralonly", "-target-language", "en", "-ts", "translations/en.po"], cwd=package, check=True)
+    subprocess.run([*common, "-pluralonly", "-target-language", "en", "-ts", "po/en.po"], cwd=package, check=True)
     if counts(english.read_text())[1] == 0:
         english.unlink()
     # Qt writes the lines into a .po whatever -locations says.
@@ -286,7 +286,7 @@ def status(packages):
     totals = {language: [0, 0, 0] for language in LANGUAGES}
     for package in packages:
         for language in LANGUAGES:
-            po = package / "translations" / f"{language}.po"
+            po = package / "po" / f"{language}.po"
             if po.exists():
                 done, total = counts(po.read_text())
                 draft = drafts(po.read_text())
@@ -309,7 +309,7 @@ def spec_problems(package):
     lists them. A login screen theme keeps its .qm in its own folder, which
     its metadata.desktop names (TranslationsDirectory), and SDDM loads it; a
     CMake program compiles its catalogs into itself (qt_add_lrelease)."""
-    messages = [m for po in (package / "translations").glob("*.po") for m in entries(po.read_text())]
+    messages = [m for po in (package / "po").glob("*.po") for m in entries(po.read_text())]
     if not messages:
         return []
     name = package.name
@@ -331,7 +331,7 @@ def spec_problems(package):
 def check(packages):
     problems = []
     for package in packages:
-        for po in sorted((package / "translations").glob("*.po")):
+        for po in sorted((package / "po").glob("*.po")):
             result = subprocess.run(["msgfmt", "--check", "-o", "/dev/null", po], capture_output=True, text=True)
             if result.returncode:
                 problems.append(result.stderr.strip())

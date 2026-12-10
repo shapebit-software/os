@@ -101,7 +101,7 @@ def test_the_descriptions_of_shortcuts_are_read_from_lua(tmp_path):
 
 
 def test_sources_leave_out_tests_and_what_is_built(tmp_path):
-    for name in ("Main.qml", "logic.js", "tst_logic.qml", "build/Gen.qml", "translations/x.qml", "module/plugin.cpp", "README.md"):
+    for name in ("Main.qml", "logic.js", "tst_logic.qml", "build/Gen.qml", "po/x.qml", "module/plugin.cpp", "README.md"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text("")
     assert [p.relative_to(tmp_path).as_posix() for p in translations.sources(tmp_path)] == \
@@ -122,7 +122,7 @@ def test_update_writes_each_languages_catalog_and_keeps_what_is_translated(tmp_p
     (package / "Main.qml").write_text('import QtQuick\nItem { property string a: qsTr("Open") }\n')
     (package / "Plain.qml").write_text("import QtQuick\nItem {}\n")
     translations.update(package)
-    folder = package / "translations"
+    folder = package / "po"
     assert sorted(p.name for p in folder.iterdir()) == [f"{l}.po" for l in sorted(translations.LANGUAGES)]  # no en.po
     polish = folder / "pl.po"
     polish.write_text(polish.read_text().replace('msgid "Open"\nmsgstr ""', 'msgid "Open"\nmsgstr "Otwórz"'))
@@ -147,7 +147,7 @@ def test_a_reviewed_translation_whose_english_changed_comes_back_as_a_draft(tmp_
     package.mkdir()
     (package / "Main.qml").write_text('import QtQuick\nItem { property string a: qsTr("Remove the folder") }\n')
     translations.update(package)
-    polish = package / "translations" / "pl.po"
+    polish = package / "po" / "pl.po"
     polish.write_text(polish.read_text().replace('msgid "Remove the folder"\nmsgstr ""', 'msgid "Remove the folder"\nmsgstr "Usuń folder"'))
     (package / "Main.qml").write_text('import QtQuick\nItem { property string a: qsTr("Remove this folder") }\n')
     translations.update(package)
@@ -168,7 +168,7 @@ def test_each_language_has_its_number_of_plural_forms(tmp_path):
              "pl": 3, "bg": 2}
     assert set(forms) == set(translations.LANGUAGES)
     for language, count in forms.items():
-        [message] = translations.entries((package / "translations" / f"{language}.po").read_text())
+        [message] = translations.entries((package / "po" / f"{language}.po").read_text())
         assert sorted(k for k in message if k.startswith("msgstr")) == [f"msgstr[{i}]" for i in range(count)], language
         assert f"nplurals={count};" in translations.PLURALS[language]
 
@@ -176,7 +176,7 @@ def test_each_language_has_its_number_of_plural_forms(tmp_path):
 def test_a_package_with_no_strings_gets_no_catalogs(tmp_path):
     (tmp_path / "Main.qml").write_text("import QtQuick\nItem {}\n")
     translations.update(tmp_path)
-    assert not (tmp_path / "translations").exists()
+    assert not (tmp_path / "po").exists()
 
 
 def test_python_helpers_are_sources_with_or_without_a_suffix(tmp_path):
@@ -198,7 +198,7 @@ def test_a_helpers_messages_share_the_catalog_and_keep_their_translations(tmp_pa
     (package / "Main.qml").write_text('import QtQuick\nItem { property string a: qsTr("Open") }\n')
     (package / "helper").write_text('#!/usr/bin/python3\nprint(_("Remove {name}").format(name="x"))\nprint(N_("Open"))\n')
     translations.update(package)
-    polish = package / "translations" / "pl.po"
+    polish = package / "po" / "pl.po"
     text = polish.read_text()
     # The helper's "Open" has no context, the QML's its file's.
     assert 'msgctxt "Main|"\nmsgid "Open"' in text and '\n\nmsgid "Open"' in text
@@ -219,14 +219,14 @@ def test_a_helpers_messages_share_the_catalog_and_keep_their_translations(tmp_pa
     translations.update(package)
     assert translations.counts(polish.read_text()) == (1, 2)
     assert "Plural-Forms: nplurals=3" in polish.read_text()
-    assert not (package / "translations" / "en.po").exists()
+    assert not (package / "po" / "en.po").exists()
 
 
 def test_a_spec_lists_the_catalogs_its_package_compiles(tmp_path):
     package = tmp_path / "demo"
-    (package / "translations").mkdir(parents=True)
+    (package / "po").mkdir(parents=True)
     # A QML message has its file's context; a helper's has none.
-    (package / "translations" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n\nmsgid "Remove"\nmsgstr ""\n')
+    (package / "po" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n\nmsgid "Remove"\nmsgstr ""\n')
     (package / "demo.spec").write_text("%files\n%{_datadir}/desktop/shell/demo/\n")
     assert translations.spec_problems(package) == [
         "packages/demo/demo.spec: %files does not list %{_datadir}/desktop/translations/*/demo.qm",
@@ -237,9 +237,9 @@ def test_a_spec_lists_the_catalogs_its_package_compiles(tmp_path):
 
 def test_a_login_screen_theme_keeps_its_catalogs_in_its_own_folder(tmp_path):
     package = tmp_path / "demo"
-    (package / "translations").mkdir(parents=True)
+    (package / "po").mkdir(parents=True)
     (package / "theme").mkdir()
-    (package / "translations" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n')
+    (package / "po" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n')
     (package / "theme" / "metadata.desktop").write_text("[SddmGreeterTheme]\nTranslationsDirectory=translations\n")
     (package / "demo.spec").write_text("%files\n%{_datadir}/sddm/themes/demo/\n")
     assert translations.spec_problems(package) == []
@@ -247,9 +247,9 @@ def test_a_login_screen_theme_keeps_its_catalogs_in_its_own_folder(tmp_path):
 
 def test_a_program_that_compiles_its_catalogs_into_itself_lists_none(tmp_path):
     package = tmp_path / "demo"
-    (package / "translations").mkdir(parents=True)
+    (package / "po").mkdir(parents=True)
     (package / "ui").mkdir()
-    (package / "translations" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n')
+    (package / "po" / "pl.po").write_text('msgctxt "Main|"\nmsgid "Open"\nmsgstr ""\n')
     (package / "ui" / "CMakeLists.txt").write_text("qt_add_lrelease(TS_FILES pl.po)\n")
     (package / "demo.spec").write_text("%files\n%{_bindir}/demo\n")
     assert translations.spec_problems(package) == []

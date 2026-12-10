@@ -5,7 +5,7 @@
 # `install` names what it does of these and adds its own lines:
 #
 #   install-shell         its shell extension, shell/
-#   install-translations  its catalogs, translations/, for the shell (Qt)
+#   install-translations  its catalogs, po/, for the shell (Qt)
 #   install-gettext       the same catalogs, for its helpers (gettext)
 #   build, lock, test     its Rust programs, when it has a Cargo.toml
 #
@@ -56,14 +56,14 @@ install-shell:
 # Its words in each language, compiled, drafts included
 # (packages/language/README.md): for the shell, as Qt's NAME.qm, and for its
 # helpers, as gettext's NAME.mo, from the same catalogs.
-CONVERTED += $(if $(wildcard translations/*.po),translations/*.po)
+CONVERTED += $(if $(wildcard po/*.po),po/*.po)
 install-translations:
-	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
 	  install -d $(data)/translations/$$l; \
 	  lrelease-qt6 -silent $$po -qm $(data)/translations/$$l/$(NAME).qm; done
 
 install-gettext:
-	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
 	  install -d $(data)/locale/$$l/LC_MESSAGES; \
 	  msgfmt --use-fuzzy -o $(data)/locale/$$l/LC_MESSAGES/$(NAME).mo $$po; done
 

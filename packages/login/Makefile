@@ -12,6 +12,6 @@ install: ## Install into DESTDIR
 	# The theme's words: SDDM loads LANGUAGE.qm from its TranslationsDirectory,
 	# in the system's language.
 	install -d $(share)/sddm/themes/login/translations
-	for po in $(wildcard translations/*.po); do \
+	for po in $(wildcard po/*.po); do \
 	  lrelease-qt6 -silent $$po -qm $(share)/sddm/themes/login/translations/$$(basename $$po .po).qm; done
 	install -Dm644 session/geoclue.tmpfiles $(usr)/lib/tmpfiles.d/geoclue.conf

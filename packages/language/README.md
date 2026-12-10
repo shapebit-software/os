@@ -78,7 +78,7 @@ hues, and Latin text such as code.
 ## How a package is translated
 
 Its strings are marked with `qsTr()`, and its catalogs are gettext `.po`
-files in its `translations/` folder, one a language (`zh_CN.po`, `es.po`,
+files in its `po/` folder, one a language (`zh_CN.po`, `es.po`,
 `de.po`, and so on), and `en.po`, which holds only plural forms, so that a string missing in another
 language still reads as English does ("1 file", "2 files"). English is the
 source text as the code writes it.
@@ -96,7 +96,7 @@ source text as the code writes it.
   files in `CONVERTED`:
 
   ```make
-  	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+  	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
   	  install -d $(usr)/share/desktop/translations/$$l; \
   	  lrelease-qt6 -silent $$po -qm $(usr)/share/desktop/translations/$$l/NAME.qm; done
   ```
@@ -114,7 +114,7 @@ the line above says where a string appears, for the translator.
 ShapeBit speaks fifteen languages: English, Chinese (Simplified), Spanish,
 Arabic, French, Russian, Portuguese (Brazil), Indonesian, Japanese, Korean,
 Turkish, German, Italian, Polish, and Bulgarian. A catalog for another one
-is a new file in every package's `translations/`, from a line in `LANGUAGES`
+is a new file in every package's `po/`, from a line in `LANGUAGES`
 in translations.py, with its plural forms; its main locale in
 [locales.js](shell/locales.js) (`mainLocales`), its name for the assistant
 ([assistant](../assistant/daemon/prompt.rs)), the apps' translations
@@ -158,7 +158,7 @@ The package requires `shapebit-language` and installs each catalog, compiled,
 as `/usr/share/desktop/locale/LANGUAGE/LC_MESSAGES/NAME.mo`:
 
 ```make
-	for po in $(wildcard translations/*.po); do l=$$(basename $$po .po); \
+	for po in $(wildcard po/*.po); do l=$$(basename $$po .po); \
 	  install -d $(usr)/share/desktop/locale/$$l/LC_MESSAGES; \
 	  msgfmt --use-fuzzy -o $(usr)/share/desktop/locale/$$l/LC_MESSAGES/NAME.mo $$po; done
 ```

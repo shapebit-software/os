@@ -37,7 +37,7 @@ qt_add_qml_module(ui
 target_include_directories(ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 # Its catalogs (translations/LANGUAGE.po), compiled into the program at
 # :/i18n/LANGUAGE.qm: Backend.setLanguage loads one.
-file(GLOB catalogs CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/translations/*.po)
+file(GLOB catalogs CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/po/*.po)
 qt_add_lrelease(TS_FILES ${catalogs} OPTIONS -silent QM_FILES_OUTPUT_VARIABLE compiled)
 qt_add_resources(ui translations PREFIX /i18n BASE ${CMAKE_CURRENT_BINARY_DIR} FILES ${compiled})
 # libxkbcommon translates key codes for the chosen keyboard layout (see keyboard.h).
