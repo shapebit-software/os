@@ -24,7 +24,8 @@ def test_vars_add_the_runs_values_to_the_fixed_ones(tmp_path):
     assert values["OWNER_NAME"] == "dev"
     assert values["IMAGE_DIGEST"] == "sha256:abc"
     assert "ssh.authorized_keys.root=c3NoLWVkMjU1MTkgQUFBQQ== " in values["QEMU_APPEND"]
-    assert values["QEMU_APPEND"].endswith("io.systemd.credential:ssh.listen=22")
+    assert "io.systemd.credential:ssh.listen=22 " in values["QEMU_APPEND"]
+    assert "systemd.unit-dropin.sshd-extra.socket=" in values["QEMU_APPEND"]
 
 
 def test_vars_name_the_runs_paths(tmp_path):

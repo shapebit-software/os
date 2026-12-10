@@ -20,7 +20,6 @@ Usage: dev e2e install           everything from the medium (make test-e2e)
        dev e2e needle SCREENSHOT TAG X Y WIDTH HEIGHT [X Y WIDTH HEIGHT]... [--click]
 """
 
-import base64
 import hashlib
 import json
 import os
@@ -58,7 +57,6 @@ def run_vars(record, public_key, owner, medium_size, medium, pool, flow="install
     US layout's."""
     if flow not in ("install", "update") or (flow == "update") != bool(update_digest):
         raise ValueError(f"FLOW {flow!r} with UPDATE_DIGEST {update_digest!r}")
-    credential = base64.b64encode(pathlib.Path(public_key).read_bytes()).decode()
     pool = pathlib.Path(pool)
     return json.loads((E2E / "vars.json").read_text()) | {
         "CASEDIR": str(pool / "case"),
@@ -71,9 +69,8 @@ def run_vars(record, public_key, owner, medium_size, medium, pool, flow="install
         "QEMUTPM_PATH_PREFIX": str(pool / "tpm"),
         "HDDSIZEGB_1": int(medium_size.removesuffix("G")),
         "HDDSIZEGB_2": int(DISK_SIZE.removesuffix("G")),
-        "QEMU_APPEND": "global driver=cfi.pflash01,property=secure,value=on "
-        f"-smbios type=11,value=io.systemd.credential.binary:ssh.authorized_keys.root={credential} "
-        "-smbios type=11,value=io.systemd.credential:ssh.listen=22",
+        "QEMU_APPEND": " ".join(["global driver=cfi.pflash01,property=secure,value=on",
+                                 *(f"-smbios {value}" for value in machines.credentials(public_key))]),
         "OWNER_NAME": owner,
         "OWNER_PASSWORD": "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(24)),
         "IMAGE_DIGEST": json.loads(pathlib.Path(record).read_text())["image_digest"],

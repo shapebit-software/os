@@ -28,6 +28,7 @@ Usage: dev machine install [--window]  install to a new DISK from MEDIUM, as a p
                                        through the local update registry, and restart it
 """
 
+import base64
 import contextlib
 import datetime
 import importlib.util
@@ -179,6 +180,20 @@ def lend():
             print(f"Lent: {name}")
         if lent == set(wanted):
             print(f"Lent: {', '.join(sorted(lent)) or 'nothing'}; nothing changed")
+
+
+def credentials(public_key):
+    """The systemd credentials of every test machine, as QEMU's -smbios
+    values: the key root signs in with; ssh.listen, which starts SSH on port
+    22 (systemd-ssh-generator); and a drop-in for that socket, which accepts
+    no connection for the rest of 30 s after 50: the tests connect for each
+    command, several a second, and waited up to 20 s."""
+    def binary(name, data):
+        return f"type=11,value=io.systemd.credential.binary:{name}={base64.b64encode(data).decode()}"
+
+    return [binary("ssh.authorized_keys.root", pathlib.Path(public_key).read_bytes()),
+            "type=11,value=io.systemd.credential:ssh.listen=22",
+            binary("systemd.unit-dropin.sshd-extra.socket", b"[Socket]\nPollLimitIntervalSec=0\n")]
 
 
 def ssh_key():
@@ -438,8 +453,6 @@ class Machine:
     def qemu_args(self, gpu=False):
         """QEMU's arguments; with GPU, a virtual GPU that the host's renders
         for (virgl), as a window needs for the desktop to run smoothly."""
-        credential = subprocess.run(["base64", "-w0", f"{ssh_key()}.pub"], check=True, capture_output=True,
-                                    text=True).stdout
         tpm = self.file("tpm")
         args = [
             "-machine", "q35,smm=on,accel=kvm", "-cpu", "host", "-m", "4096", "-smp", "4",
@@ -454,8 +467,7 @@ class Machine:
             "-tpmdev", "emulator,id=tpm,chardev=tpm", "-device", "tpm-crb,tpmdev=tpm",
             "-vga", "none", "-device", "virtio-vga-gl" if gpu else "virtio-vga",
             "-nic", f"user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:{self.port}-:22",
-            "-smbios", f"type=11,value=io.systemd.credential.binary:ssh.authorized_keys.root={credential}",
-            "-smbios", "type=11,value=io.systemd.credential:ssh.listen=22",
+            *(arg for value in credentials(f"{ssh_key()}.pub") for arg in ("-smbios", value)),
         ]
         if self.medium:
             # Booting writes to the root; the snapshot keeps the medium as it was

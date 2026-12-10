@@ -1,5 +1,6 @@
 """machine.py, without a machine."""
 
+import base64
 import json
 import os
 import re
@@ -81,6 +82,7 @@ def test_the_machine_boots_secure_boot_firmware_with_a_tpm_and_the_key_as_a_cred
     assert "tpm-crb" in args and "serial=target" in args
     assert "ssh.authorized_keys.root=" in args
     assert "io.systemd.credential:ssh.listen=22" in args
+    assert "systemd.unit-dropin.sshd-extra.socket=" in args
     assert "serial=medium" not in args
 
 
@@ -165,3 +167,10 @@ def test_an_unknown_kind_of_device_is_refused(tmp_path, monkeypatch):
     monkeypatch.setenv("DEVICES", "printer")
     with pytest.raises(SystemExit):
         machines.usb_devices(tmp_path)
+
+
+def test_the_ssh_socket_takes_every_connection_the_tests_make(tmp_path):
+    key = tmp_path / "key.pub"
+    key.write_bytes(b"ssh-ed25519 AAAA")
+    (dropin,) = [value for value in machines.credentials(key) if "unit-dropin" in value]
+    assert base64.b64decode(dropin.split("=", 3)[3]) == b"[Socket]\nPollLimitIntervalSec=0\n"
