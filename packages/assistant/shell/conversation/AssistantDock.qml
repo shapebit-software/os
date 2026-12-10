@@ -23,9 +23,10 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.controls
 import qs.services
-import "assistant.js" as Logic
+import "../assistant.js" as Logic
 import qs.clock
 import qs.lock
+import qs.assistant
 
 PanelWindow {
     id: dock

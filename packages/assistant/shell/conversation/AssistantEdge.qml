@@ -9,6 +9,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.services
 import qs.lock
+import qs.assistant
 
 PanelWindow {
     id: edge

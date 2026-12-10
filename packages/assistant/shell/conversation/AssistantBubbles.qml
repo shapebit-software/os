@@ -14,6 +14,7 @@ import QtQuick
 import QtQuick.Effects
 import qs.controls
 import qs.services
+import qs.assistant
 
 Popout {
     id: panel

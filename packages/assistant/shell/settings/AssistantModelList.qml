@@ -6,6 +6,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.controls
 import qs.services
+import qs.assistant
 
 Column {
     id: list

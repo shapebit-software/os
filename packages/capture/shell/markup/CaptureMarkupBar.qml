@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Shapes
 import qs.controls
 import qs.services
+import qs.capture
 
 CaptureBar {
     id: markupBar

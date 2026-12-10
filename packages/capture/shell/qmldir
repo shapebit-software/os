@@ -2,19 +2,19 @@ module qs.capture
 singleton Capture Capture.qml
 singleton CaptureSettings CaptureSettings.qml
 singleton SharePicker SharePicker.qml
-CaptureBar CaptureBar.qml
+CaptureBar controls/CaptureBar.qml
 CaptureBarButton CaptureBarButton.qml
-CaptureCamera CaptureCamera.qml
-CaptureCameraView CaptureCameraView.qml
-CaptureChoice CaptureChoice.qml
-CaptureCountdown CaptureCountdown.qml
-CaptureDivider CaptureDivider.qml
-CaptureFlash CaptureFlash.qml
-CaptureMarkup CaptureMarkup.qml
-CaptureMarkupBar CaptureMarkupBar.qml
-CaptureOption CaptureOption.qml
-CaptureOverlay CaptureOverlay.qml
-CapturePanel CapturePanel.qml
-CapturePreview CapturePreview.qml
-CaptureSelection CaptureSelection.qml
-CaptureWindow CaptureWindow.qml
+CaptureCamera camera/CaptureCamera.qml
+CaptureCameraView camera/CaptureCameraView.qml
+CaptureChoice controls/CaptureChoice.qml
+CaptureCountdown overlay/CaptureCountdown.qml
+CaptureDivider controls/CaptureDivider.qml
+CaptureFlash overlay/CaptureFlash.qml
+CaptureMarkup markup/CaptureMarkup.qml
+CaptureMarkupBar markup/CaptureMarkupBar.qml
+CaptureOption controls/CaptureOption.qml
+CaptureOverlay overlay/CaptureOverlay.qml
+CapturePanel controls/CapturePanel.qml
+CapturePreview overlay/CapturePreview.qml
+CaptureSelection overlay/CaptureSelection.qml
+CaptureWindow overlay/CaptureWindow.qml

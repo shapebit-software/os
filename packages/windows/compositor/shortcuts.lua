@@ -230,7 +230,7 @@ bind("SUPER + space", "Next keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkb
 bind("SUPER + SHIFT + space", "Previous keyboard layout", hl.dsp.exec_cmd("hyprctl switchxkblayout all prev"))
 
 -- The sound and media keys (sound/volume/Audio.qml), and the brightness keys, which
--- change the built-in display's (devices/shell/Brightness.qml), work on the lock
+-- change the built-in display's (devices/shell/brightness/Brightness.qml), work on the lock
 -- screen too; brightnessctl keeps it above fully dark.
 local held = { locked = true, repeating = true }
 local locked = { locked = true }

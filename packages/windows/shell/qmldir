@@ -1,13 +1,13 @@
 module qs.windows
-singleton Dragging Dragging.qml
-FullscreenExit FullscreenExit.qml
-LayoutMenu LayoutMenu.qml
-singleton Layouts Layouts.qml
-Resizer Resizer.qml
-singleton Switcher Switcher.qml
-WindowMenu WindowMenu.qml
+singleton Dragging workspaces/Dragging.qml
+FullscreenExit windows/FullscreenExit.qml
+LayoutMenu layouts/LayoutMenu.qml
+singleton Layouts layouts/Layouts.qml
+Resizer layouts/Resizer.qml
+singleton Switcher switcher/Switcher.qml
+WindowMenu windows/WindowMenu.qml
 singleton WindowsSettings WindowsSettings.qml
-WindowSwitcher WindowSwitcher.qml
-WindowTabs WindowTabs.qml
-WorkspaceMap WorkspaceMap.qml
-Workspaces Workspaces.qml
+WindowSwitcher switcher/WindowSwitcher.qml
+WindowTabs layouts/WindowTabs.qml
+WorkspaceMap workspaces/WorkspaceMap.qml
+Workspaces workspaces/Workspaces.qml

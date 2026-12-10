@@ -1,16 +1,16 @@
 module qs.assistant
 singleton Assistant Assistant.qml
-singleton AssistantSettings AssistantSettings.qml
+singleton AssistantSettings settings/AssistantSettings.qml
 AssistantBarButton AssistantBarButton.qml
-AssistantBubbles AssistantBubbles.qml
+AssistantBubbles conversation/AssistantBubbles.qml
 AssistantButton AssistantButton.qml
-AssistantCard AssistantCard.qml
-AssistantDock AssistantDock.qml
-AssistantEdge AssistantEdge.qml
-AssistantGet AssistantGet.qml
-AssistantMessages AssistantMessages.qml
-AssistantModelList AssistantModelList.qml
-AssistantModelsPage AssistantModelsPage.qml
-AssistantReply AssistantReply.qml
-AssistantSkillsPage AssistantSkillsPage.qml
-VoicePill VoicePill.qml
+AssistantCard conversation/AssistantCard.qml
+AssistantDock conversation/AssistantDock.qml
+AssistantEdge conversation/AssistantEdge.qml
+AssistantGet conversation/AssistantGet.qml
+AssistantMessages conversation/AssistantMessages.qml
+AssistantModelList settings/AssistantModelList.qml
+AssistantModelsPage settings/AssistantModelsPage.qml
+AssistantReply conversation/AssistantReply.qml
+AssistantSkillsPage settings/AssistantSkillsPage.qml
+VoicePill conversation/VoicePill.qml

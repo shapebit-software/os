@@ -14,8 +14,9 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services
-import "assistant.js" as Logic
+import "../assistant.js" as Logic
 import qs.controls
+import qs.assistant
 
 ButtonPill {
     id: pill

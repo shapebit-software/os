@@ -1,17 +1,17 @@
 module qs.account
-singleton Account Account.qml
+singleton Account profile/Account.qml
 AccountField AccountField.qml
-AccountButton AccountButton.qml
-AccountPanel AccountPanel.qml
-AddUserPage AddUserPage.qml
-singleton Authorization Authorization.qml
-AuthorizationPrompt AuthorizationPrompt.qml
-Avatar Avatar.qml
-NamePage NamePage.qml
-PasswordPage PasswordPage.qml
-PictureControl PictureControl.qml
-singleton Users Users.qml
-singleton RecoveryKey RecoveryKey.qml
-KeyKeeper KeyKeeper.qml
-RecoveryKeyPage RecoveryKeyPage.qml
-RecoveryKeyView RecoveryKeyView.qml
+AccountButton menu/AccountButton.qml
+AccountPanel menu/AccountPanel.qml
+AddUserPage users/AddUserPage.qml
+singleton Authorization authorization/Authorization.qml
+AuthorizationPrompt authorization/AuthorizationPrompt.qml
+Avatar profile/Avatar.qml
+NamePage profile/NamePage.qml
+PasswordPage profile/PasswordPage.qml
+PictureControl profile/PictureControl.qml
+singleton Users users/Users.qml
+singleton RecoveryKey recovery-key/RecoveryKey.qml
+KeyKeeper recovery-key/KeyKeeper.qml
+RecoveryKeyPage recovery-key/RecoveryKeyPage.qml
+RecoveryKeyView recovery-key/RecoveryKeyView.qml

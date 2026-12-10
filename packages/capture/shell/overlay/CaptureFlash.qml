@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.controls
 import qs.services
+import qs.capture
 
 PanelWindow {
     id: confirmation

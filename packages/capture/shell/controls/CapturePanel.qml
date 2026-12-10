@@ -22,7 +22,8 @@ import QtQuick
 import QtQuick.Shapes
 import qs.controls
 import qs.services
-import "icons.js" as Icons
+import "../icons.js" as Icons
+import qs.capture
 
 CaptureBar {
     id: panel

@@ -8,6 +8,7 @@
 // flash where a screenshot saved without markup was taken (CaptureFlash.qml).
 import QtQuick
 import Quickshell
+import qs.capture
 
 Scope {
     id: overlay

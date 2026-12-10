@@ -1,12 +1,12 @@
 module qs.devices
-singleton Battery Battery.qml
-BatteryButton BatteryButton.qml
-BatteryPanel BatteryPanel.qml
-singleton Brightness Brightness.qml
-BrightnessButton BrightnessButton.qml
-BrightnessPanel BrightnessPanel.qml
+singleton Battery battery/Battery.qml
+BatteryButton battery/BatteryButton.qml
+BatteryPanel battery/BatteryPanel.qml
+singleton Brightness brightness/Brightness.qml
+BrightnessButton brightness/BrightnessButton.qml
+BrightnessPanel brightness/BrightnessPanel.qml
 singleton DevicesSettings DevicesSettings.qml
-DisplayArrangement DisplayArrangement.qml
-singleton Displays Displays.qml
-singleton Pointer Pointer.qml
+DisplayArrangement displays/DisplayArrangement.qml
+singleton Displays displays/Displays.qml
+singleton Pointer pointer/Pointer.qml
 singleton PowerButton PowerButton.qml

@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Effects
 import qs.services
+import qs.capture
 
 Item {
     id: view

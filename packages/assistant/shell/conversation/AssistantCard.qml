@@ -6,6 +6,7 @@
 import QtQuick
 import qs.controls
 import qs.services
+import qs.assistant
 
 Rectangle {
     id: card

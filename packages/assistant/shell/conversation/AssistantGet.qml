@@ -5,6 +5,7 @@ import QtQuick
 import qs.controls
 import qs.extras
 import qs.services
+import qs.assistant
 
 Column {
     id: get

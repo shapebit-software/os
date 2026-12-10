@@ -14,7 +14,7 @@ administrator makes a new recovery key for the disk
 [computer-key](../boot/computer-key/computer-key)): the computer makes it when
 it restarts, as only then can the TPM unseal the disk
 ([boot](../boot/README.md#unlocking-the-disk)); it is shown as the person's
-own key is ([RecoveryKeyView](../account/shell/RecoveryKeyView.qml)), and the old
+own key is ([RecoveryKeyView](../account/shell/recovery-key/RecoveryKeyView.qml)), and the old
 one stops working once they have it. An
 administrator renames the computer through hostnamectl. The Storage page
 shows what [storage](storage/storage) measures: the disk, the person's home,

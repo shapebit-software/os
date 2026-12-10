@@ -7,6 +7,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services
 import "selection.js" as Selection
+import qs.capture
 
 Item {
     id: selection

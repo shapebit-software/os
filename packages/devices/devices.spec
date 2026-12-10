@@ -16,17 +16,17 @@ BuildRequires:  qt6-linguist
 # Its user interface, in the shell (shell/extension.qml).
 Requires:       shapebit-shell = %{version}-%{release}
 Provides:       shell-extension(devices)
-# The display's brightness (shell/Brightness.qml) and the power profile (shell/BatteryPanel.qml).
+# The display's brightness (shell/brightness/Brightness.qml) and the power profile (shell/battery/BatteryPanel.qml).
 Requires:       brightnessctl
 # External displays' brightness, through DDC/CI, with its udev rule that
-# gives the person signed in their I2C buses (shell/Brightness.qml).
+# gives the person signed in their I2C buses (shell/brightness/Brightness.qml).
 Requires:       ddcutil
 Requires:       power-profiles-daemon
-# Battery state (shell/Battery.qml).
+# Battery state (shell/battery/Battery.qml).
 Requires:       upower
-# Mice and touchpads that come and go (shell/Pointer.qml).
+# Mice and touchpads that come and go (shell/pointer/Pointer.qml).
 Requires:       systemd-udev
-# busctl (shell/Battery.qml), systemd-inhibit (shell/PowerButton.qml).
+# busctl (shell/battery/Battery.qml), systemd-inhibit (shell/PowerButton.qml).
 Requires:       systemd
 
 %description

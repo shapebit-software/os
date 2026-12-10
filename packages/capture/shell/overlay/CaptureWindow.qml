@@ -18,6 +18,7 @@ import Quickshell.Wayland
 import qs.controls
 import qs.services
 import "selection.js" as Selection
+import qs.capture
 
 PanelWindow {
     id: window
