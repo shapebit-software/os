@@ -89,7 +89,7 @@ jobs:
     with:
       results: results-scripted
       pull: make pull-medium MEDIUM_REF=ghcr.io/shapebit-software/medium:${{ needs.build.outputs.version }}
-      run: make disk test-system SKIP="medium test-system-image"
+      run: make disk test-system SKIP="medium test-system-image" SIGNING_KEY=release
 
   # The medium itself, through its UI, and the desktop it installs, with openQA.
   openqa:

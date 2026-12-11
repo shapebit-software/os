@@ -153,7 +153,7 @@ jobs:
         skopeo copy -q --preserve-digests "docker://ghcr.io/shapebit-software/desktop/candidate:${{ needs.build.outputs.version }}" oci-archive:build/desktop.tar
         skopeo copy -q --preserve-digests "docker://ghcr.io/shapebit-software/desktop/candidate:${{ needs.build.outputs.version }}-update" oci-archive:build/desktop-next2.tar
       run: |
-        make disk SKIP=medium
+        make disk SKIP=medium SIGNING_KEY=release
         make test-system-update SKIP="disk update-builds" NEXT_ARCHIVE=build/desktop.tar
 
   # Install the latest release without the UI, whose screens its own release tested, update

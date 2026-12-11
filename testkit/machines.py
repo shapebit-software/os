@@ -232,7 +232,11 @@ def new_run(name):
 def ca_fingerprint():
     """The SHA-1 of the signing keys' CA certificate, as MokManager shows it:
     hexadecimal pairs, in capitals, with spaces."""
-    ca = path("KEYS_DIR") / f"{setting('SIGNING_KEY')}-secureboot-ca.crt"
+    signing_key = setting("SIGNING_KEY")
+    if signing_key == "release":
+        ca = ROOT / "images/seal/release-secureboot-ca.crt"
+    else:
+        ca = path("KEYS_DIR") / f"{signing_key}-secureboot-ca.crt"
     der = subprocess.run(["openssl", "x509", "-in", ca, "-outform", "DER"], check=True, capture_output=True).stdout
     digest = hashlib.sha1(der).hexdigest().upper()
     return " ".join(digest[i:i + 2] for i in range(0, 40, 2))

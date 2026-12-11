@@ -92,6 +92,23 @@ def test_the_medium_boots_first_and_stays_as_built(build):
     assert "snapshot=on" in args and "serial=medium,bootindex=1" in args
 
 
+@pytest.mark.parametrize("signing_key", ["release", "dev"])
+def test_mokmanager_fingerprint_uses_the_mediums_ca(build, monkeypatch, signing_key):
+    keys = build / "keys"
+    monkeypatch.setenv("KEYS_DIR", str(keys))
+    monkeypatch.setenv("SIGNING_KEY", signing_key)
+    if signing_key == "release":
+        ca = ROOT / "images/seal/release-secureboot-ca.crt"
+    else:
+        keys.mkdir()
+        ca = keys / "dev-secureboot-ca.crt"
+        subprocess.run(["openssl", "req", "-new", "-x509", "-newkey", "rsa:2048", "-noenc",
+                        "-subj", "/CN=Test Secure Boot CA", "-keyout", keys / "dev-secureboot-ca.key", "-out", ca],
+                       check=True, capture_output=True)
+    result = subprocess.check_output(["openssl", "x509", "-in", ca, "-noout", "-fingerprint", "-sha1"], text=True)
+    assert machines.ca_fingerprint() == result.strip().split("=")[1].replace(":", " ")
+
+
 def test_ssh_shares_one_connection_unless_the_machine_restarts_on_its_own(build):
     assert "ControlMaster=auto" in machines.Machine().ssh_options()
     assert "ControlMaster=auto" not in machines.Machine(multiplex=False).ssh_options()
