@@ -15,7 +15,7 @@ import subprocess
 import pytest
 from testkit import machines
 
-pytestmark = pytest.mark.system_installed
+pytestmark = pytest.mark.system_installed(update=False, development_keys=True)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = "/dev/disk/by-partlabel/shapebit"

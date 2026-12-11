@@ -1,7 +1,7 @@
 # Verifies every push and pull request (testkit/README.md#in-ci): the
 # static checks and the unit and integration tests, then, when the image's
-# inputs changed, the image's system tests, built with a throwaway key; it
-# publishes nothing. A new check goes in the stage it fits.
+# inputs changed, the image's system tests and the installed system's handover
+# test using development keys. A new check goes in the stage it fits.
 name: Verification
 
 on:
@@ -48,12 +48,17 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [[ $BASE =~ ^0+$ ]]; then BASE=$(git merge-base origin/main HEAD); fi
-          if git diff --quiet "$BASE" HEAD -- images Makefile tools LICENSES \
+          if git diff --quiet "$BASE" HEAD -- images Makefile tools LICENSES testkit .github/workflows/verification.yml \
             packages ':!packages/installer'; then
             echo "changed=false" >>"$GITHUB_OUTPUT"
           fi
       - if: steps.diff.outputs.changed != 'false'
         uses: ./.github/actions/runner
+        with:
+          kvm: true
       - name: Build and test the image
         if: steps.diff.outputs.changed != 'false'
         run: make test-system-image
+      - name: Test PCR key handover
+        if: steps.diff.outputs.changed != 'false'
+        run: make test-system SKIP=test-system-image TESTS=images/handover SIGNING_KEY=dev

@@ -1,5 +1,4 @@
-"""The system tests' plugin, on made-up tests in a pytest run of their own:
-the update test's order, and what it leaves out."""
+"""Test system test selection and ordering in a separate pytest run."""
 
 import textwrap
 
@@ -21,6 +20,9 @@ TESTS = {
                                       "def test_reboots():\n    pass\n",
     "tests/system/test_d_to_next.py": 'import pytest\npytestmark = pytest.mark.system_update(when="before")\n'
                                       "def test_to_next():\n    pass\n",
+    "tests/system/test_e_handover.py": "import pytest\n"
+                                      "pytestmark = pytest.mark.system_installed(update=False, development_keys=True)\n"
+                                      "def test_handover():\n    pass\n",
 }
 
 
@@ -48,4 +50,12 @@ def test_the_update_test_runs_its_own_around_the_installed_systems_but_the_reboo
 
 
 def test_without_an_update_every_test_keeps_its_place(pytester, monkeypatch):
+    monkeypatch.setenv("SIGNING_KEY", "dev")
+    assert collected(pytester, monkeypatch, "-m", "system_installed") == [
+        "test_services", "test_reboots", "test_handover",
+    ]
+
+
+def test_release_install_runs_without_development_keys(pytester, monkeypatch):
+    monkeypatch.setenv("SIGNING_KEY", "release")
     assert collected(pytester, monkeypatch, "-m", "system_installed") == ["test_services", "test_reboots"]

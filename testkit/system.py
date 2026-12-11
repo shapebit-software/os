@@ -7,6 +7,7 @@ installed machine (make test-system); or ssh://ADDRESS[:PORT], a machine that
 runs already, such as the booted medium (make disk) or a real computer
 (make test-system GUEST=...)."""
 
+import os
 import shlex
 import shutil
 import subprocess
@@ -38,16 +39,19 @@ def pytest_configure(config):
 
 
 def pytest_collection_modifyitems(config, items):
-    """The update test (--next): the system_update tests marked when="before"
-    run first and those marked when="after" last, around the installed
-    system's tests, but those marked update=False, such as the reboots that
-    the update test does enough of."""
-    if not config.getoption("--next", None):
+    """Select tests for the signing keys and order the update scenarios."""
+    updating = bool(config.getoption("--next", None))
+    release = os.environ.get("SIGNING_KEY") == "release"
+    if not (updating or release):
         return
     kept, dropped = [], []
     for item in items:
         installed = item.get_closest_marker("system_installed")
-        (dropped if installed and installed.kwargs.get("update") is False else kept).append(item)
+        if installed and ((updating and installed.kwargs.get("update") is False)
+                          or (release and installed.kwargs.get("development_keys"))):
+            dropped.append(item)
+        else:
+            kept.append(item)
 
     def place(item):
         update = item.get_closest_marker("system_update")
@@ -55,7 +59,7 @@ def pytest_collection_modifyitems(config, items):
 
     if dropped:
         config.hook.pytest_deselected(items=dropped)
-    items[:] = sorted(kept, key=place)
+    items[:] = sorted(kept, key=place) if updating else kept
 
 
 def pytest_terminal_summary(terminalreporter, config):
