@@ -4,7 +4,7 @@
 # GitHub can download, hold test results only, never an image. A failed run
 # can be re-run on the same build (testkit/README.md#in-ci). Called by Candidate
 # and Medium.
-name: Test on VMs
+name: Test On VMs
 
 on:
   workflow_call:

@@ -4,7 +4,7 @@
 # Medium, before what they build. For a push or a pull request, only of the
 # packages that the change touches (tools/dev/changed/changed.py);
 # scheduled runs check every package.
-name: Static checks and unit tests
+name: Static Checks And Unit Tests
 
 on:
   workflow_call:
