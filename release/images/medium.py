@@ -5,6 +5,7 @@ download server publishes, and a published medium pulled for the tests."""
 import json
 import lzma
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -60,16 +61,36 @@ def push(version, medium_image, medium, os_sources):
     push_sources(work / "sources", f"{MEDIA}:{version}-sources", f"ShapeBit medium {version}: sources")
 
 
-def files(version, directory):
+def version_digest(version):
+    if not re.fullmatch(r"[0-9]+", version):
+        sys.exit(f"error: invalid medium version: {version}")
+    ref = f"{MEDIA}:{version}"
+    if digest := registry.registry_digest(ref):
+        return digest
+    sys.exit(f"error: {ref} does not exist")
+
+
+def pin(version):
+    """Print the digest of a pushed medium for the jobs that test and publish it."""
+    print(f"DIGEST={version_digest(version)}")
+
+
+def files(ref, directory):
     """What the download server publishes, as it names them: the medium, its
     record, and its sources as the tar again, byte for byte, as the record says."""
+    digest = version_digest(ref) if re.fullmatch(r"[0-9]+", ref) else ref
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+        sys.exit(f"error: invalid medium digest: {digest}")
     directory = pathlib.Path(directory)
-    registry.pull(f"{MEDIA}:{version}", directory)
+    registry.pull(f"{MEDIA}@{digest}", directory)
+    record = json.loads((directory / RECORD_FILE).read_text())
+    version = record["version"]
+    if version_digest(version) != digest:
+        sys.exit(f"error: medium {version} no longer points to {digest}")
     with tempfile.TemporaryDirectory(dir=directory.parent) as work:
         registry.pull(f"{MEDIA}:{version}-sources", work)
         sources.write_tar(work, directory / SOURCES_TAR)
-    expected = json.loads((directory / RECORD_FILE).read_text())["sources_sha256"]
-    if outputs.sha256(directory / SOURCES_TAR) != expected:
+    if outputs.sha256(directory / SOURCES_TAR) != record["sources_sha256"]:
         sys.exit(f"error: {SOURCES_TAR} differs from the record")
 
 

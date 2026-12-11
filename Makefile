@@ -380,13 +380,15 @@ disk: $(DISK_FILE).json ## Install to a new disk: boot the medium in QEMU, check
 
 # The installer's settings (machine.py).
 $(BUILD)/disk.inputs: FORCE
-	$(call record,DISK_SIZE=$(DISK_SIZE) OWNER_NAME=$(OWNER_NAME) OWNER_PASSWORD=$(OWNER_PASSWORD) \
+	$(call record,MEDIUM=$(MEDIUM) CHECK_MEDIUM=$(CHECK_MEDIUM) DISK_SIZE=$(DISK_SIZE) \
+	  OWNER_NAME=$(OWNER_NAME) OWNER_PASSWORD=$(OWNER_PASSWORD) \
 	  RECOVERY_KEY=$(RECOVERY_KEY) LOCALE=$(LOCALE) KEYBOARD_LAYOUT=$(KEYBOARD_LAYOUT) TIME_ZONE=$(TIME_ZONE))
 
 # The disk's record, which the install writes last. A disk that booted since,
 # as in make vm, is newer than it, so make test installs again; the tests' clones leave it as it is.
 # To install again anyway: rm $(DISK_FILE).json
-$(DISK_FILE).json: $(call unless-skipped,medium,$(MEDIUM)) $(BUILD)/disk.inputs $(wildcard $(DISK_FILE))
+# A pulled medium writes its record last too. Depend on it without building the medium.
+$(DISK_FILE).json: $(if $(filter medium,$(SKIP)),$(MEDIUM).json,$(MEDIUM)) $(BUILD)/disk.inputs $(wildcard $(DISK_FILE))
 	$(MACHINES) install
 
 vm: ## Boot the installed disk in a window, with sound and USB devices (DEVICES); console here (Ctrl-A X quits)

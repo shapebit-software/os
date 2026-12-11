@@ -73,7 +73,8 @@ signatures (`release.py prune`).
 One installer is built per release, monthly, from `latest`, tested in full,
 and published after approval to
 [download.shapebit.software](https://download.shapebit.software/shapebit-medium.img.xz).
-To fix the installer, a new release comes first.
+An installer code fix needs a new release. For test changes, Medium can
+[retest an existing artifact by digest](../testkit/README.md#in-ci).
 
 Third-party software comes from Fedora (into the image), and from Flathub and
 Fedora's Flatpaks (onto the computer); ShapeBit mirrors none of it.

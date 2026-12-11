@@ -66,6 +66,7 @@ SETTINGS = {
     "SSH_PORT": "2222",
     "TEST_SSH_PORT": "2223",
     "BOOT_TIMEOUT": "300",
+    "CHECK_MEDIUM": "0",
     "OWNER_NAME": "dev",
     "OWNER_PASSWORD": "{VM}/owner-password",
     "RECOVERY_KEY": "{VM}/recovery-key",
@@ -260,10 +261,11 @@ def recorded(file, key):
 
 
 def checks_medium(medium):
-    """Whether `make disk` checks MEDIUM: only one built from this tree's commit.
+    """Whether `make disk` checks MEDIUM: one built from this tree's commit,
+    or a medium explicitly selected for testing with CHECK_MEDIUM=1.
     A published medium, such as the latest one the update test installs, was
     checked by its own release; this tree's checks may expect what it predates."""
-    return recorded(medium, "revision") == setting("IMAGE_REVISION")
+    return setting("CHECK_MEDIUM") == "1" or recorded(medium, "revision") == setting("IMAGE_REVISION")
 
 
 def archive():
@@ -658,11 +660,17 @@ def install(window=False):
         key = machine.run("cat /run/recovery-key")
         with os.fdopen(os.open(path("RECOVERY_KEY"), os.O_WRONLY | os.O_CREAT, 0o600), "w") as file:
             file.write(key)
-    except AssertionError:
+    except (AssertionError, OSError, subprocess.SubprocessError, SystemExit):
         # The machine is powered off next, and its journal, in memory, with it.
-        run = new_run("install")
-        machine.save_diagnostics(run)
-        print(f"Diagnostics in {run}", file=sys.stderr)
+        try:
+            run = new_run("install")
+            print(f"Diagnostics in {run}", file=sys.stderr)
+            serial = machine.file("serial.log")
+            if serial.exists():
+                shutil.copyfile(serial, run / serial.name)
+            machine.save_diagnostics(run)
+        except (OSError, subprocess.SubprocessError) as error:
+            print(f"warning: could not collect diagnostics: {error}", file=sys.stderr)
         raise
     finally:
         machine.stop()

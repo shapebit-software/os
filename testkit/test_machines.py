@@ -132,6 +132,52 @@ def test_only_a_medium_of_this_commit_is_checked(build, monkeypatch):
     assert machines.checks_medium(build / "medium.img")
     (build / "medium.img.json").write_text(json.dumps({"revision": "def"}))
     assert not machines.checks_medium(build / "medium.img")
+    monkeypatch.setenv("CHECK_MEDIUM", "1")
+    assert machines.checks_medium(build / "medium.img")
+
+
+def test_disk_is_reinstalled_when_the_pulled_medium_changes(build):
+    medium = build / "medium.img"
+    medium.touch()
+    record = medium.with_suffix(".img.json")
+    record.write_text('{"revision": "first"}')
+    disk = build / "disk.raw"
+    install = build / "install"
+    install.write_text('#!/bin/sh\ntouch "$DISK" "$DISK.json"\n')
+    install.chmod(0o755)
+    command = ["make", "--no-print-directory", "IN_DEV_IMAGE=1", "SKIP=medium", f"BUILD={build}",
+               f"MEDIUM={medium}", f"DISK={disk}", f"MACHINES={install}", "disk"]
+
+    def make_disk():
+        return subprocess.check_output(command, cwd=ROOT, text=True)
+
+    assert f"{install} install" in make_disk()
+    assert f"{install} install" not in make_disk()
+    record.write_text('{"revision": "second"}')
+    os.utime(record, ns=(record.stat().st_atime_ns, disk.with_suffix(".raw.json").stat().st_mtime_ns + 1_000_000))
+    assert f"{install} install" in make_disk()
+
+
+def test_install_keeps_the_console_when_secure_boot_enrollment_fails(build, monkeypatch):
+    monkeypatch.setenv("MEDIUM", str(build / "medium.img"))
+    monkeypatch.setenv("DISK_SIZE", "1M")
+    failure = subprocess.CalledProcessError(1, ["openssl"])
+
+    def fail_before_ssh(machine):
+        machine.file("serial.log").write_text("MokManager\n")
+        raise failure
+
+    def fail_to_collect_guest_diagnostics(self, results):
+        raise OSError("SSH unavailable")
+
+    monkeypatch.setattr(machines.Machine, "start", fail_before_ssh)
+    monkeypatch.setattr(machines.Machine, "save_diagnostics", fail_to_collect_guest_diagnostics)
+    monkeypatch.setattr(machines.Machine, "stop", lambda self: None)
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        machines.install()
+    assert error.value is failure
+    serial, = (build / "results").glob("*-install/serial.log")
+    assert serial.read_text() == "MokManager\n"
 
 
 def test_wait_until_returns_the_last_value(monkeypatch):

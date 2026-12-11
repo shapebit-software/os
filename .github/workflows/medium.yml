@@ -1,7 +1,8 @@
 # Builds the installer medium once a month, or when started by hand, from the
 # released desktop:latest, pinned by digest; its version is that OS version, and
 # there is one medium per OS version. Pushes the medium and its sources to the
-# private medium:<version>, which the test jobs pull, and tests the medium fully.
+# private medium:<version> and tests it by digest. A manual run can test an
+# existing medium by digest using the current tests.
 # Then, once a person approves it in the environment "medium", uploads it to
 # the download server with the upload key, which checks it against its record
 # and publishes it (shapebit-software/infra), and moves medium:latest,
@@ -15,6 +16,11 @@ on:
   schedule:
     - cron: "0 4 1 * *"
   workflow_dispatch:
+    inputs:
+      retest_digest:
+        description: Existing medium digest (sha256:…) to retest with current checks
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -46,7 +52,7 @@ jobs:
   build:
     name: Build and sign
     needs: checks
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.retest_digest
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     environment: signing
@@ -54,7 +60,7 @@ jobs:
       contents: read
       packages: write
     outputs:
-      version: ${{ steps.system.outputs.VERSION }}
+      digest: ${{ steps.medium.outputs.DIGEST }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -64,8 +70,7 @@ jobs:
 
       # The payload, and its sources; the build starts from the same image, DESKTOP_IMAGE.
       - name: Pull the released system and its sources
-        id: system
-        run: release/release.py latest build/desktop.tar "$RUNNER_TEMP/os-sources" | tee -a "$GITHUB_OUTPUT" "$GITHUB_ENV"
+        run: release/release.py latest build/desktop.tar "$RUNNER_TEMP/os-sources" >>"$GITHUB_ENV"
 
       - uses: ./.github/actions/release-keys
         with:
@@ -79,40 +84,67 @@ jobs:
         run: rm -rf "$RUNNER_TEMP/keys"
 
       - name: Push the medium and its sources
-        run: release/release.py medium "$VERSION" localhost/shapebit-medium:dev build/medium.img "$RUNNER_TEMP/os-sources"
+        id: medium
+        run: |
+          release/release.py medium "$VERSION" localhost/shapebit-medium:dev build/medium.img "$RUNNER_TEMP/os-sources"
+          release/release.py medium-digest "$VERSION" >>"$GITHUB_OUTPUT"
+
+  select:
+    name: Select medium
+    needs: [checks, build]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.checks.result == 'success' &&
+      (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.retest_digest))
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.digest.outputs.value }}
+    steps:
+      - name: Check the medium digest
+        id: digest
+        env:
+          DIGEST: ${{ inputs.retest_digest || needs.build.outputs.digest }}
+        run: |
+          if [[ ! $DIGEST =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::Expected a medium digest in sha256 format"
+            exit 1
+          fi
+          echo "value=$DIGEST" >>"$GITHUB_OUTPUT"
 
   # Install from the medium, without its UI, and run the system tests.
   scripted:
     name: Test install
-    needs: build
+    needs: select
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
     uses: ./.github/workflows/vm-test.yml
     with:
       results: results-scripted
-      pull: make pull-medium MEDIUM_REF=ghcr.io/shapebit-software/medium:${{ needs.build.outputs.version }}
-      run: make disk test-system SKIP="medium test-system-image" SIGNING_KEY=release
+      pull: make pull-medium MEDIUM_REF=ghcr.io/shapebit-software/medium@${{ needs.select.outputs.digest }}
+      run: make disk test-system SKIP="medium test-system-image" SIGNING_KEY=release CHECK_MEDIUM=1
 
   # The medium itself, through its UI, and the desktop it installs, with openQA.
   openqa:
     name: Test the installer's UI
-    needs: build
+    needs: select
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
     uses: ./.github/workflows/vm-test.yml
     with:
       results: results-openqa
-      pull: make pull-medium MEDIUM_REF=ghcr.io/shapebit-software/medium:${{ needs.build.outputs.version }}
+      pull: make pull-medium MEDIUM_REF=ghcr.io/shapebit-software/medium@${{ needs.select.outputs.digest }}
       run: make test-e2e FLOW=install
 
   # The upload key is a secret of the environment "medium", and so is only
   # here, after approval.
   publish:
     name: Publish the installer
-    needs: [build, scripted, openqa]
+    needs: [select, scripted, openqa]
+    if: ${{ !cancelled() && needs.select.result == 'success' && needs.scripted.result == 'success' && needs.openqa.result == 'success' }}
     runs-on: ubuntu-24.04
     environment: medium
     permissions:
       contents: read
       packages: write
     env:
-      VERSION: ${{ needs.build.outputs.version }}
+      DIGEST: ${{ needs.select.outputs.digest }}
       SERVER: installer-bot@download.shapebit.software
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -122,7 +154,7 @@ jobs:
       - uses: ./.github/actions/runner
 
       - name: Pull the medium and its sources
-        run: release/release.py medium-files "$VERSION" build/upload
+        run: release/release.py medium-files "$DIGEST" build/upload
 
       - name: Prepare the upload key
         env:
@@ -150,4 +182,4 @@ jobs:
         run: rm -f "$RUNNER_TEMP/upload-key"
 
       - name: Move medium:latest to it
-        run: skopeo copy -q --preserve-digests "docker://$MEDIA:$VERSION" "docker://$MEDIA:latest"
+        run: skopeo copy -q --preserve-digests "docker://$MEDIA@$DIGEST" "docker://$MEDIA:latest"

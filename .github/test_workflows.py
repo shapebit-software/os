@@ -5,6 +5,7 @@ for signing builds, and the update metadata's only where releases are named
 
 import pathlib
 import re
+import shlex
 
 GITHUB = pathlib.Path(__file__).parent
 USES = re.compile(r"^\s*(?:-\s*)?uses:\s*(\S+)(.*)$")
@@ -69,3 +70,9 @@ def test_steps_fail_when_a_piped_command_fails():
     # tee, and the step passed (Installer, run 45687181868).
     for path in GITHUB.glob("workflows/*.yml"):
         assert "\ndefaults:\n  run:\n    shell: bash\n" in path.read_text(), f"{path.name}: name the shell bash"
+
+
+def test_verification_watches_image_sources():
+    workflow = (GITHUB / "workflows/verification.yml").read_text().replace("\\\n", "")
+    paths = re.search(r'git diff --quiet "\$BASE" HEAD -- (.+); then', workflow)
+    assert paths and "images" in shlex.split(paths[1])

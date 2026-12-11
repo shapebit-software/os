@@ -48,7 +48,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [[ $BASE =~ ^0+$ ]]; then BASE=$(git merge-base origin/main HEAD); fi
-          if git diff --quiet "$BASE" HEAD -- image Makefile tools LICENSES \
+          if git diff --quiet "$BASE" HEAD -- images Makefile tools LICENSES \
             packages ':!packages/installer'; then
             echo "changed=false" >>"$GITHUB_OUTPUT"
           fi

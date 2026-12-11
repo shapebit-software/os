@@ -93,8 +93,9 @@ test. The engine, which runs the update registry, is the host's.
   image under test as other versions
   ([update.Containerfile](updates.Containerfile)), sealed again,
   which `make update-builds` makes in minutes.
-- **The medium.** `make disk` runs the `system_medium` tests on the booted
-  medium before it installs, and `make test-system-medium` runs only them.
+- **The medium.** `make disk` runs the `system_medium` tests before installing
+  from a medium built from this commit. `CHECK_MEDIUM=1` also runs them on a
+  medium built from another commit. `make test-system-medium` runs only them.
 - **The recovery key** stays on the host, and reaches the machine over
   standard input ([test_recovery_key.py](../packages/boot/tests/test_recovery_key.py)).
 - **After each run**, the journal, the failed units, `bootc status`, and the
@@ -177,18 +178,20 @@ A change touches the packages with changed files, and those that depend on
 them: whose specs require them, or whose tests read their files. Every
 package's tests run with this one's plugin, so a change here touches every
 package; so does a change outside `packages/`, or to what all packages share.
-Candidate and Installer test every package anyway.
+Candidate and Medium test every package.
 
 So each week a new OS, tested on the path existing computers take, and each
-month a new installer, from the OS that is out. An installer bug is fixed by a
-Candidate and a Release, then an Installer run. Candidate's **Bootstrap**
+month a new installer, from the OS that is out. An installer code fix needs
+Candidate, Release, and then Medium. Candidate's **Bootstrap**
 skips the update tests while no installer exists yet.
 
 The jobs on VMs are one reusable workflow, `vm-test.yml`. A flaky test job can
-be re-run with "Re-run failed jobs": the jobs pull what the build pushed, so
-the digest doesn't change. Actions artifacts hold test results only: anyone
-signed in can download them, and a release-signed image must not be public
-before it is released.
+be re-run with **Re-run failed jobs**, using the original commit and build.
+To test an existing installer medium after changing the tests, start a new
+**Medium** run on `main` and enter the artifact's `sha256:…` digest in
+`retest_digest`. Both VM jobs pull that digest. Publication still requires
+both tests to pass and approval in the `medium` environment.
+Actions artifacts hold only the test results.
 
 A third level, an agent that explores disposable VMs, is reserved; each bug it
 finds must become a system or e2e test.

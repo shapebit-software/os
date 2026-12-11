@@ -35,7 +35,9 @@ Usage, by a person rotating the PCR key (images/README.md#rotation):
                                                  sources; print DESKTOP_IMAGE= and VERSION=, for GITHUB_ENV
   release.py medium VERSION MEDIUM_IMAGE MEDIUM OS_SOURCES
       push a built medium and its sources to medium
-  release.py medium-files VERSION DIR         a pushed medium and its sources, checked, as
+  release.py medium-digest VERSION             print DIGEST= for GITHUB_OUTPUT
+  release.py medium-files DIGEST_OR_VERSION DIR
+                                                 a pushed medium and its sources, checked, as
                                                  the download server names them
 """
 
@@ -64,6 +66,7 @@ COMMANDS = {
     "prune": (0, "--dry-run", desktop.prune),
     "latest": (2, None, medium.latest),
     "medium": (4, None, medium.push),
+    "medium-digest": (1, None, medium.pin),
     "medium-files": (2, None, medium.files),
 }
 
